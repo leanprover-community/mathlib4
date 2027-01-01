@@ -5,10 +5,9 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+public import Mathlib.MeasureTheory.Function.AbsolutelyContinuousPath
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Calculus.MeanValue
@@ -25,17 +24,15 @@ then `γ' = 0` a.e., hence the integral of `dx` along `γ` is zero, not one.
 
 In this file we prove theorems about `curveIntegral` for *absolutely continuous* paths.
 This class includes piecewise $`C^1` paths and Lipschitz continuous paths.
+See `Path.AbsolutelyContinuous` for the definition and basic properties of this class.
 
 ## Main results
 
-- `AbsolutelyContinuousOnInterval.extend_symm`, `AbsolutelyContinuousOnInterval.extend_trans`:
-  the reverse of an absolutely continuous path and the concatenation of two such paths
-  are absolutely continuous.
-
 - `Path.ae_differentiableAt_extend_symm`, `Path.ae_differentiableAt_extend_trans`:
-  similar statements about paths that are differentiable a.e. on `[0, 1]`.
+  the reverse of a path that is differentiable a.e. on `[0, 1]` and the concatenation
+  of two such paths are differentiable a.e. on `[0, 1]`.
 
-- `ContinuousOn.curveIntegrable_of_absolutelyContinuousOnInterval`:
+- `ContinuousOn.curveIntegrable_of_absolutelyContinuous`:
   a continuous 1-form is curve integrable along an absolutely continuous path.
 
 - `curveIntegral_eq_sub_of_hasStrictFDerivAt`, `curveIntegral_eq_sub_of_eventually_hasFDerivAt`:
@@ -54,7 +51,7 @@ For example, this is the case for the path `t ↦ Set.indicator (Set.Icc 0 t) 1`
 Thus the theorems that compute the integral
 additionally assume that the path is differentiable a.e. on `[0, 1]`.
 In a finite dimensional space, this follows from absolute continuity,
-see `AbsolutelyContinuousOnInterval.ae_differentiableAt`.
+see `Path.AbsolutelyContinuous.ae_differentiableAt`.
 -/
 
 public section
@@ -63,56 +60,8 @@ open MeasureTheory Set Filter
 open scoped Topology unitInterval
 
 /-!
-### Operations on paths
+### Operations on a.e. differentiable paths
 -/
-
-namespace AbsolutelyContinuousOnInterval
-
-variable {X : Type*} [PseudoMetricSpace X] {x y z : X}
-
-/-- If a path is absolutely continuous, then so is the reversed path. -/
-theorem extend_symm {γ : Path x y} (h : AbsolutelyContinuousOnInterval γ.extend 0 1) :
-    AbsolutelyContinuousOnInterval γ.symm.extend 0 1 := by
-  have hφ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 1 - t) 0 1 :=
-    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
-  have hmaps : MapsTo (fun t : ℝ ↦ 1 - t) (uIcc 0 1) (uIcc 0 1) := by
-    rw [uIcc_of_le zero_le_one]
-    exact fun t ht ↦ ⟨by linarith [ht.2], by linarith [ht.1]⟩
-  have := h.comp_antitoneOn hφ (fun s _ t _ hst ↦ by linarith) hmaps
-  rwa [Path.extend_symm]
-
-/-- The concatenation of two absolutely continuous paths is absolutely continuous. -/
-theorem extend_trans {γ₁ : Path x y} {γ₂ : Path y z}
-    (h₁ : AbsolutelyContinuousOnInterval γ₁.extend 0 1)
-    (h₂ : AbsolutelyContinuousOnInterval γ₂.extend 0 1) :
-    AbsolutelyContinuousOnInterval (γ₁.trans γ₂).extend 0 1 := by
-  have hI : uIcc (0 : ℝ) 1 = Icc 0 1 := uIcc_of_le zero_le_one
-  have hI₁ : uIcc (0 : ℝ) (1 / 2) = Icc 0 (1 / 2) := uIcc_of_le (by norm_num)
-  have hI₂ : uIcc (1 / 2 : ℝ) 1 = Icc (1 / 2) 1 := uIcc_of_le (by norm_num)
-  have hφ₁ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 2 * t) 0 (1 / 2) :=
-    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
-  have hφ₂ : AbsolutelyContinuousOnInterval (fun t : ℝ ↦ 2 * t - 1) (1 / 2) 1 :=
-    ContDiffOn.absolutelyContinuousOnInterval (by fun_prop)
-  have H₁ := h₁.comp_monotoneOn hφ₁ (fun s _ t _ hst ↦ by linarith) <| by
-    rw [hI, hI₁]
-    exact fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have H₂ := h₂.comp_monotoneOn hφ₂ (fun s _ t _ hst ↦ by linarith) <| by
-    rw [hI, hI₂]
-    exact fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  refine AbsolutelyContinuousOnInterval.trans (H₁.congr fun t ht ↦ ?_) (H₂.congr fun t ht ↦ ?_)
-  · rw [hI₁] at ht
-    exact (Path.extend_trans_of_le_half _ _ ht.2).symm
-  · rw [hI₂] at ht
-    exact (Path.extend_trans_of_half_le _ _ ht.1).symm
-
-end AbsolutelyContinuousOnInterval
-
-/-- A path is absolutely continuous iff the reversed path is absolutely continuous. -/
-theorem absolutelyContinuousOnInterval_extend_symm {X : Type*} [PseudoMetricSpace X] {x y : X}
-    {γ : Path x y} :
-    AbsolutelyContinuousOnInterval γ.symm.extend 0 1 ↔
-      AbsolutelyContinuousOnInterval γ.extend 0 1 :=
-  ⟨fun h ↦ by simpa only [Path.symm_symm] using h.extend_symm, .extend_symm⟩
 
 section AEDifferentiable
 
@@ -162,16 +111,17 @@ then it is curve integrable along any absolutely continuous path in this set.
 
 See also `ContinuousOn.curveIntegrable_of_contDiffOn` for a version about $`C^1` paths
 that doesn't assume completeness of the space. -/
-theorem ContinuousOn.curveIntegrable_of_absolutelyContinuousOnInterval [CompleteSpace E]
-    {s : Set E} (hω : ContinuousOn ω s) (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
-    (hγs : ∀ t, γ t ∈ s) : CurveIntegrable ω γ := by
+theorem ContinuousOn.curveIntegrable_of_absolutelyContinuous [CompleteSpace E]
+    {s : Set E} (hω : ContinuousOn ω s) (hγ : γ.AbsolutelyContinuous) (hγs : ∀ t, γ t ∈ s) :
+    CurveIntegrable ω γ := by
+  have hint_deriv := hγ.absolutelyContinuousOnInterval.intervalIntegrable_deriv
   have hcont : Continuous fun t ↦ ω (γ.extend t) :=
     hω.comp_continuous (by fun_prop) fun _ ↦ hγs _
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (hcont.continuousOn (s := I))
   have hint : IntervalIntegrable (fun t ↦ ω (γ.extend t) (deriv γ.extend t)) volume 0 1 := by
-    refine (hγ.intervalIntegrable_deriv.norm.const_mul C).mono_fun' ?_ ?_
+    refine (hint_deriv.norm.const_mul C).mono_fun' ?_ ?_
     · exact (ContinuousLinearMap.apply 𝕜 F).aestronglyMeasurable_comp₂
-        (hγ.intervalIntegrable_deriv.aestronglyMeasurable_restrict_uIoc)
+        hint_deriv.aestronglyMeasurable_restrict_uIoc
         hcont.aestronglyMeasurable
     · refine (ae_restrict_mem measurableSet_uIoc).mono fun t ht ↦ ?_
       rw [uIoc_of_le zero_le_one] at ht
@@ -188,8 +138,7 @@ from `a` to `b`, then `∫ᶜ x in γ, ω x = f b - f a`.
 This version assumes that `f` is strictly differentiable at each point of the path. -/
 theorem curveIntegral_eq_sub_of_hasStrictFDerivAt [CompleteSpace F] {f : E → F}
     (hf : ∀ t, HasStrictFDerivAt f (ω (γ t)) (γ t))
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
-    (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
+    (hγ : γ.AbsolutelyContinuous) (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
     ∫ᶜ x in γ, ω x = f b - f a := by
   let _ : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   have hLip : LocallyLipschitzOn (range γ) f := by
@@ -198,7 +147,8 @@ theorem curveIntegral_eq_sub_of_hasStrictFDerivAt [CompleteSpace F] {f : E → F
     exact ⟨K, u, mem_nhdsWithin_of_mem_nhds hu, hK⟩
   obtain ⟨K, hK⟩ := hLip.exists_lipschitzOnWith_of_compact (isCompact_range γ.continuous)
   have hac : AbsolutelyContinuousOnInterval (f ∘ γ.extend) 0 1 :=
-    hK.comp_absolutelyContinuousOnInterval (fun t _ ↦ mem_range_self _) hγ
+    hK.comp_absolutelyContinuousOnInterval (fun t _ ↦ mem_range_self _)
+      hγ.absolutelyContinuousOnInterval
   have hderiv : ∀ᵐ t, t ∈ uIcc (0 : ℝ) 1 →
       HasDerivAt (f ∘ γ.extend) (ω (γ.extend t) (deriv γ.extend t)) t := by
     rw [uIcc_of_le zero_le_one]
@@ -223,8 +173,7 @@ This version assumes that `f` is a primitive of `ω` near each point of the path
 and `ω` is continuous at each point of the path. -/
 theorem curveIntegral_eq_sub_of_eventually_hasFDerivAt [CompleteSpace F] {f : E → F}
     (hf : ∀ t, ∀ᶠ x in 𝓝 (γ t), HasFDerivAt f (ω x) x) (hω : ∀ t, ContinuousAt ω (γ t))
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
-    (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
+    (hγ : γ.AbsolutelyContinuous) (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
     ∫ᶜ x in γ, ω x = f b - f a :=
   curveIntegral_eq_sub_of_hasStrictFDerivAt
     (fun t ↦ hasStrictFDerivAt_of_hasFDerivAt_of_continuousAt (hf t) (hω t)) hγ hγd
@@ -234,8 +183,7 @@ from `a` to `b` is equal to `ω (b - a)`.
 
 See also `curveIntegral_segment_const` for a `simp` lemma about segments. -/
 theorem curveIntegral_const [CompleteSpace F] (ω : E →L[𝕜] F)
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
-    (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
+    (hγ : γ.AbsolutelyContinuous) (hγd : ∀ᵐ t, t ∈ I → DifferentiableAt ℝ γ.extend t) :
     ∫ᶜ _ in γ, ω = ω (b - a) := by
   rw [curveIntegral_eq_sub_of_hasStrictFDerivAt (fun _ ↦ ω.hasStrictFDerivAt) hγ hγd, map_sub]
 
@@ -243,7 +191,7 @@ theorem curveIntegral_const [CompleteSpace F] (ω : E →L[𝕜] F)
 then the norm of `∫ᶜ x in γ, ω x` is at most `C` times the length of `γ`.
 
 If `γ` is absolutely continuous, then the assumption `hγ` follows from
-`AbsolutelyContinuousOnInterval.boundedVariationOn`.
+`Path.AbsolutelyContinuous.boundedVariationOn`.
 See also `norm_curveIntegral_segment_le` for a version about segments. -/
 theorem norm_curveIntegral_le_of_norm_le {C : ℝ} (hγ : BoundedVariationOn γ.extend I)
     (hC : ∀ t, ‖ω (γ t)‖ ≤ C) :

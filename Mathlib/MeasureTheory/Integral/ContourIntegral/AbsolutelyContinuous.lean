@@ -18,7 +18,7 @@ so we don't need to assume this.
 
 ## Main results
 
-- `ContinuousOn.contourIntegrable_of_absolutelyContinuousOnInterval`:
+- `ContinuousOn.contourIntegrable_of_absolutelyContinuous`:
   a continuous function is contour integrable along an absolutely continuous path.
 
 - `contourIntegral_eq_sub_of_hasStrictDerivAt`, `contourIntegral_eq_sub_of_eventually_hasDerivAt`:
@@ -41,11 +41,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b : ℂ} {f f
 
 /-- If a function `f` is continuous on a set `s`,
 then it is contour integrable along any absolutely continuous path in this set. -/
-theorem ContinuousOn.contourIntegrable_of_absolutelyContinuousOnInterval {s : Set ℂ}
-    (hf : ContinuousOn f s) (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1)
-    (hγs : ∀ t, γ t ∈ s) : ContourIntegrable f γ := by
+theorem ContinuousOn.contourIntegrable_of_absolutelyContinuous {s : Set ℂ}
+    (hf : ContinuousOn f s) (hγ : γ.AbsolutelyContinuous) (hγs : ∀ t, γ t ∈ s) :
+    ContourIntegrable f γ := by
   rw [contourIntegrable_iff_curveIntegrable]
-  refine ContinuousOn.curveIntegrable_of_absolutelyContinuousOnInterval ?_ hγ hγs
+  refine ContinuousOn.curveIntegrable_of_absolutelyContinuous ?_ hγ hγs
   exact ContinuousLinearMap.toSpanSingletonCLE.continuous.comp_continuousOn hf
 
 /-- **Fundamental theorem of calculus** for contour integrals:
@@ -54,11 +54,11 @@ and `f` has strict derivative `f'` at each point of the path,
 then `∫ᶜᵗ z in γ, f' z = f b - f a`. -/
 theorem contourIntegral_eq_sub_of_hasStrictDerivAt [CompleteSpace E]
     (hf : ∀ t, HasStrictDerivAt f (f' (γ t)) (γ t))
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1) :
+    (hγ : γ.AbsolutelyContinuous) :
     ∫ᶜᵗ z in γ, f' z = f b - f a := by
   rw [contourIntegral_eq_curveIntegral]
-  refine curveIntegral_eq_sub_of_hasStrictFDerivAt (fun t ↦ (hf t).hasStrictFDerivAt) hγ ?_
-  simpa only [uIcc_of_le zero_le_one] using hγ.ae_differentiableAt
+  exact curveIntegral_eq_sub_of_hasStrictFDerivAt (fun t ↦ (hf t).hasStrictFDerivAt) hγ
+    hγ.ae_differentiableAt
 
 /-- **Fundamental theorem of calculus** for contour integrals:
 if `γ` is an absolutely continuous path from `a` to `b`,
@@ -67,7 +67,7 @@ and `f'` is continuous at each point of the path,
 then `∫ᶜᵗ z in γ, f' z = f b - f a`. -/
 theorem contourIntegral_eq_sub_of_eventually_hasDerivAt [CompleteSpace E]
     (hf : ∀ t, ∀ᶠ z in 𝓝 (γ t), HasDerivAt f (f' z) z) (hf' : ∀ t, ContinuousAt f' (γ t))
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1) :
+    (hγ : γ.AbsolutelyContinuous) :
     ∫ᶜᵗ z in γ, f' z = f b - f a :=
   contourIntegral_eq_sub_of_hasStrictDerivAt
     (fun t ↦ hasStrictDerivAt_of_hasDerivAt_of_continuousAt (hf t) (hf' t)) hγ
@@ -75,7 +75,7 @@ theorem contourIntegral_eq_sub_of_eventually_hasDerivAt [CompleteSpace E]
 /-- The integral of a constant `y` along an absolutely continuous path from `a` to `b`
 is equal to `(b - a) • y`. -/
 theorem contourIntegral_const [CompleteSpace E] (y : E)
-    (hγ : AbsolutelyContinuousOnInterval γ.extend 0 1) :
+    (hγ : γ.AbsolutelyContinuous) :
     ∫ᶜᵗ _ in γ, y = (b - a) • y := by
   rw [contourIntegral_eq_sub_of_hasStrictDerivAt (f := (· • y)) (fun t ↦ ?_) hγ, sub_smul]
   simpa using (hasStrictDerivAt_id (γ t)).smul_const y
@@ -84,7 +84,7 @@ theorem contourIntegral_const [CompleteSpace E] (y : E)
 then the norm of `∫ᶜᵗ z in γ, f z` is at most `C` times the length of `γ`.
 
 If `γ` is absolutely continuous, then the assumption `hγ` follows from
-`AbsolutelyContinuousOnInterval.boundedVariationOn`. -/
+`Path.AbsolutelyContinuous.boundedVariationOn`. -/
 theorem norm_contourIntegral_le_of_norm_le {C : ℝ} (hγ : BoundedVariationOn γ.extend I)
     (hC : ∀ t, ‖f (γ t)‖ ≤ C) :
     ‖∫ᶜᵗ z in γ, f z‖ ≤ C * (eVariationOn γ.extend I).toReal := by

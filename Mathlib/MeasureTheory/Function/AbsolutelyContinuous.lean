@@ -442,7 +442,7 @@ theorem _root_.ContDiffOn.absolutelyContinuousOnInterval {E : Type*} [NormedAddC
   exact hK.absolutelyContinuousOnInterval
 
 /-- If `f` is absolutely continuous on `uIcc a b`, then `f` has bounded variation on `uIcc a b`. -/
-theorem boundedVariationOn (hf : AbsolutelyContinuousOnInterval f a b) :
+theorem boundedVariationOn {f : ℝ → X} (hf : AbsolutelyContinuousOnInterval f a b) :
     BoundedVariationOn f (uIcc a b) := by
   -- We may assume wlog that `a ≤ b`.
   wlog hab₀ : a ≤ b generalizing a b
