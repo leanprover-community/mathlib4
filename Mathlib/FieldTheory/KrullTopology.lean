@@ -266,3 +266,79 @@ theorem stabilizer_isOpen_of_isIntegral [Algebra.IsIntegral K L] (x : L) :
   simpa using (forall_mem_adjoin_smul_eq_self_iff K (S := {x}) g).symm
 
 end MulAction
+
+section ContinuousHom
+
+open scoped Topology
+
+variable {K L : Type*} [Field K] [Field L] [Algebra K L]
+
+/-- A subgroup of `Gal(L/K)` is open for the Krull topology if and only if it contains
+`E.fixingSubgroup` for some finite-dimensional intermediate field `E/K`. -/
+theorem krullTopology_isOpen_subgroup_iff_exists_fixingSubgroup_le (H : Subgroup Gal(L/K)) :
+    IsOpen (H : Set Gal(L/K)) ↔
+      ∃ E : IntermediateField K L, FiniteDimensional K E ∧ E.fixingSubgroup ≤ H := by
+  constructor
+  · intro hH
+    simpa [SetLike.coe_subset_coe] using
+      (krullTopology_mem_nhds_one_iff K L (H : Set Gal(L/K))).mp (hH.mem_nhds H.one_mem)
+  · rintro ⟨E, hE, hle⟩
+    exact Subgroup.isOpen_of_mem_nhds H
+      ((krullTopology_mem_nhds_one_iff K L (H : Set Gal(L/K))).mpr ⟨E, hE, hle⟩)
+
+/-- For a normal extension `L/K`, a subgroup of `Gal(L/K)` is open for the Krull topology if and
+only if it contains `E.fixingSubgroup` for some finite-dimensional normal intermediate field
+`E/K`. -/
+theorem krullTopology_isOpen_subgroup_iff_exists_normal_fixingSubgroup_le [Normal K L]
+    (H : Subgroup Gal(L/K)) :
+    IsOpen (H : Set Gal(L/K)) ↔
+      ∃ E : IntermediateField K L, FiniteDimensional K E ∧ Normal K E ∧ E.fixingSubgroup ≤ H := by
+  constructor
+  · intro hH
+    simpa [SetLike.coe_subset_coe] using
+      (krullTopology_mem_nhds_one_iff_of_normal K L (H : Set Gal(L/K))).mp (hH.mem_nhds H.one_mem)
+  · rintro ⟨E, hE, hN, hle⟩
+    exact Subgroup.isOpen_of_mem_nhds H
+      ((krullTopology_mem_nhds_one_iff_of_normal K L (H : Set Gal(L/K))).mpr ⟨E, hE, hN, hle⟩)
+
+/-- A group homomorphism from `Gal(L/K)` into a discrete group is continuous for the Krull
+topology if and only if its kernel contains `E.fixingSubgroup` for some finite-dimensional
+intermediate field `E/K`. -/
+theorem krullTopology_continuous_iff_exists_fixingSubgroup_le_ker
+    {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G] (φ : Gal(L/K) →* G) :
+    Continuous φ ↔
+      ∃ E : IntermediateField K L, FiniteDimensional K E ∧ E.fixingSubgroup ≤ φ.ker := by
+  rw [← krullTopology_isOpen_subgroup_iff_exists_fixingSubgroup_le φ.ker]
+  constructor
+  · intro hφ
+    exact hφ.isOpen_preimage {1} (isOpen_discrete _)
+  · intro hker
+    rw [continuous_discrete_rng]
+    intro g
+    refine isOpen_iff_mem_nhds.mpr fun σ hσ ↦ ?_
+    have hσg : φ σ = g := hσ
+    refine Filter.mem_of_superset ((hker.leftCoset σ).mem_nhds ⟨1, φ.ker.one_mem, mul_one σ⟩) ?_
+    rintro _ ⟨τ, hτ, rfl⟩
+    simp [Set.mem_preimage, hσg, MonoidHom.mem_ker.mp hτ]
+
+/-- For a normal extension `L/K`, a group homomorphism from `Gal(L/K)` into a discrete group is
+continuous for the Krull topology if and only if its kernel contains `E.fixingSubgroup` for some
+finite-dimensional normal intermediate field `E/K`. -/
+theorem krullTopology_continuous_iff_exists_normal_fixingSubgroup_le_ker [Normal K L]
+    {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G] (φ : Gal(L/K) →* G) :
+    Continuous φ ↔
+      ∃ E : IntermediateField K L, FiniteDimensional K E ∧ Normal K E ∧
+        E.fixingSubgroup ≤ φ.ker := by
+  rw [krullTopology_continuous_iff_exists_fixingSubgroup_le_ker,
+    ← krullTopology_isOpen_subgroup_iff_exists_fixingSubgroup_le,
+    krullTopology_isOpen_subgroup_iff_exists_normal_fixingSubgroup_le]
+
+/-- A group homomorphism from `Gal(L/K)` into a discrete group whose kernel contains
+`E.fixingSubgroup` for a finite-dimensional intermediate field `E/K` is continuous. -/
+lemma krullTopology_continuous_of_fixingSubgroup_le_ker
+    {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G] (φ : Gal(L/K) →* G)
+    (E : IntermediateField K L) [hE : FiniteDimensional K E] (h : E.fixingSubgroup ≤ φ.ker) :
+    Continuous φ :=
+  (krullTopology_continuous_iff_exists_fixingSubgroup_le_ker φ).mpr ⟨E, hE, h⟩
+
+end ContinuousHom
