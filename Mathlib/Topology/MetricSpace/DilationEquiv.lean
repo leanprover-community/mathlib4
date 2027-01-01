@@ -15,6 +15,8 @@ that `edist (f x) (f y) = r * edist x y` for some `r : ℝ≥0`, `r ≠ 0`.
 
 We also develop basic API about these equivalences.
 
+The definition only requires `EDist`; stronger metric assumptions are added when needed.
+
 ## TODO
 
 * Add missing lemmas (compare to other `*Equiv` structures).
@@ -29,7 +31,7 @@ open Dilation (ratio ratio_ne_zero edist_eq)
 
 section Class
 
-variable (F : Type*) (X Y : outParam Type*) [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+variable (F : Type*) (X Y : outParam Type*) [EDist X] [EDist Y]
 
 /-- Typeclass saying that `F` is a type of bundled equivalences such that all `e : F` are
 dilations. -/
@@ -43,16 +45,18 @@ end Class
 
 /-- Type of equivalences `X ≃ Y` such that `∀ x y, edist (f x) (f y) = r * edist x y` for some
 `r : ℝ≥0`, `r ≠ 0`. -/
-structure DilationEquiv (X Y : Type*) [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+structure DilationEquiv (X Y : Type*) [EDist X] [EDist Y]
     extends X ≃ Y, Dilation X Y
 
 @[inherit_doc] infixl:25 " ≃ᵈ " => DilationEquiv
 
 namespace DilationEquiv
 
-section PseudoEMetricSpace
+variable {X Y Z : Type*}
 
-variable {X Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
+section EDist
+
+variable [EDist X] [EDist Y] [EDist Z]
 
 @[macro_inline]
 instance : EquivLike (X ≃ᵈ Y) X Y where
@@ -103,7 +107,7 @@ lemma ratio_toDilation (e : X ≃ᵈ Y) : ratio e.toDilation = ratio e := rfl
 
 /-- Identity map as a `DilationEquiv`. -/
 @[simps! -fullyApplied apply]
-def refl (X : Type*) [PseudoEMetricSpace X] : X ≃ᵈ X where
+def refl (X : Type*) [EDist X] : X ≃ᵈ X where
   toEquiv := .refl X
   edist_eq' := ⟨1, one_ne_zero, fun _ _ ↦ by simp⟩
 
@@ -186,6 +190,12 @@ def toPerm : (X ≃ᵈ X) →* Equiv.Perm X where
 @[norm_cast]
 theorem coe_pow (e : X ≃ᵈ X) (n : ℕ) : ⇑(e ^ n) = e^[n] := by
   rw [← coe_toEquiv, ← toPerm_apply, map_pow, Equiv.Perm.coe_pow]; rfl
+
+end EDist
+
+section PseudoEMetricSpace
+
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 
 -- TODO: Once `IsometryEquiv` follows the `*EquivClass` pattern, replace this with an instance
 -- of `DilationEquivClass` assuming `IsometryEquivClass`.
