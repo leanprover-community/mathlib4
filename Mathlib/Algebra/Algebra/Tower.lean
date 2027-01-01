@@ -383,8 +383,6 @@ section Module
 variable [Semiring R] [Semiring S] [AddCommMonoid A]
 variable [Module R S] [Module S A] [Module R A] [IsScalarTower R S A]
 
-open IsScalarTower
-
 theorem smul_mem_span_smul_of_mem {s : Set S} {t : Set A} {k : S} (hks : k ∈ span R s) {x : A}
     (hx : x ∈ t) : k • x ∈ span R (s • t) :=
   span_induction (fun _ hc => subset_span <| Set.smul_mem_smul hc hx)
@@ -418,8 +416,8 @@ end Module
 
 section Algebra
 
-variable [CommSemiring R] [Semiring S] [AddCommMonoid A]
-variable [Algebra R S] [Module S A] [Module R A] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring S]
+variable [Algebra R S]
 
 /-- A variant of `Submodule.span_image` for `algebraMap`. -/
 theorem span_algebraMap_image (a : Set R) :

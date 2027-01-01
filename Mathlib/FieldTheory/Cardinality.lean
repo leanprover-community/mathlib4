@@ -31,7 +31,7 @@ public section
 
 local notation "‖" x "‖" => Fintype.card x
 
-open scoped Cardinal nonZeroDivisors
+open scoped Cardinal
 
 universe u
 

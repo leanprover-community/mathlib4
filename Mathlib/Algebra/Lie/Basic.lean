@@ -44,7 +44,7 @@ are partially unbundled.
 
 ## References
 
-* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_]
 
 ## Tags
 
@@ -260,15 +260,15 @@ instance LinearMap.instLieRingModule : LieRingModule L (M →ₗ[R] N) where
         simp [smul_sub] }
   add_lie x y f := by
     ext n
-    simp only [add_lie, coe_mk, AddHom.coe_mk, LinearMap.add_apply, map_add]
+    simp only [add_lie, coe_mk, AddHom.coe_mk, add_apply, map_add]
     abel
   lie_add x f g := by
     ext n
-    simp only [coe_mk, AddHom.coe_mk, lie_add, LinearMap.add_apply]
+    simp only [coe_mk, AddHom.coe_mk, lie_add, add_apply]
     abel
   leibniz_lie x y f := by
     ext n
-    simp only [lie_lie, coe_mk, AddHom.coe_mk, map_sub, LinearMap.add_apply, lie_sub]
+    simp only [lie_lie, coe_mk, AddHom.coe_mk, map_sub, add_apply, lie_sub]
     abel
 
 @[simp]
@@ -311,7 +311,7 @@ def LieRing.toNonUnitalNonAssocRing : NonUnitalNonAssocRing L :=
     zero_mul := zero_lie
     mul_zero := lie_zero }
 
-variable {ι κ : Type*}
+variable {ι : Type*}
 
 theorem sum_lie (s : Finset ι) (f : ι → L) (m : M) : ⁅∑ i ∈ s, f i, m⁆ = ∑ i ∈ s, ⁅f i, m⁆ :=
   map_sum ((LieRingModule.toEnd L M).flip m) f s

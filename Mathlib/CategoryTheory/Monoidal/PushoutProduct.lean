@@ -47,7 +47,7 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory CategoryTheory.Functor PushoutObjObj
+open Limits CategoryTheory.Functor PushoutObjObj
 
 variable {C : Type u} [Category.{v} C]
 

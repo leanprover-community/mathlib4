@@ -22,7 +22,7 @@ By flipping the arguments to a relation, we construct an equivalence `opEquivale
 
 @[expose] public section
 
-open SetRel
+open scoped SetRel
 
 namespace CategoryTheory
 

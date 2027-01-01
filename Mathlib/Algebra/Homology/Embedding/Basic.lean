@@ -175,7 +175,7 @@ end Embedding
 
 section
 
-variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A] [One A]
+variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A]
 
 /-- The embedding from `up' a` to itself via (· + b). -/
 @[to_dual (attr := simps!, implicit_reducible)

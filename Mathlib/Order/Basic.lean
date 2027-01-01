@@ -66,7 +66,7 @@ attribute [ext] LE
 
 section LE
 
-variable [LE α] {a b c : α}
+variable [LE α] {a b : α}
 
 @[to_dual self] protected lemma LE.le.ge (h : a ≤ b) : b ≥ a := h
 @[to_dual self] protected lemma GE.ge.le (h : a ≥ b) : b ≤ a := h
@@ -78,7 +78,7 @@ end LE
 
 section LT
 
-variable [LT α] {a b c : α}
+variable [LT α] {a b : α}
 
 @[to_dual self] protected lemma LT.lt.gt (h : a < b) : b > a := h
 @[to_dual self] protected lemma GT.gt.lt (h : a > b) : b < a := h

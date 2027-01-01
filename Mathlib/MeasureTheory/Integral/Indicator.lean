@@ -35,7 +35,8 @@ namespace MeasureTheory
 
 section TendstoIndicator
 
-open Set Filter ENNReal
+open Set Filter
+open scoped ENNReal
 
 open scoped Topology
 

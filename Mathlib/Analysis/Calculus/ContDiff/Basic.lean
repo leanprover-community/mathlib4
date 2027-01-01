@@ -21,15 +21,15 @@ derivative, differentiability, higher derivative, `C^n`, multilinear, Taylor ser
 
 public section
 
-open Set Fin Filter Function
+open Set Fin Function
 
-open scoped Topology ContDiff
+open scoped ContDiff
 
 attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
-  {s t : Set E} {f : E → F} {x : E} {b : E × F → G} {m n : ℕ∞ω}
+  {s t : Set E} {f : E → F} {x : E} {b : E × F → G} {n : ℕ∞ω}
   {p : E → FormalMultilinearSeries 𝕜 E F}
 
 /-! ### Constants -/
@@ -502,7 +502,7 @@ theorem HasFTaylorSeriesUpToOn.prodMk {n : ℕ∞ω}
   constructor
   · intro x hx; rw [← hf.zero_eq x hx, ← hg.zero_eq x hx]; rfl
   · intro m hm x hx
-    convert!
+    exact
       (L m).hasFDerivAt.comp_hasFDerivWithinAt x
         ((hf.fderivWithin m hm x hx).prodMk (hg.fderivWithin m hm x hx))
   · intro m hm

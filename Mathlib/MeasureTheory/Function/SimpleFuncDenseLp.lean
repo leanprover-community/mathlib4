@@ -46,11 +46,11 @@ For `E` finite-dimensional, simple functions `α →ₛ E` are dense in L^∞ --
 
 noncomputable section
 
-open Set Function Filter TopologicalSpace ENNReal EMetric Finset
+open Set Function Filter TopologicalSpace ENNReal Finset
 
-open scoped Topology ENNReal MeasureTheory
+open scoped Topology
 
-variable {α β ι E F 𝕜 : Type*}
+variable {α β E F 𝕜 : Type*}
 
 namespace MeasureTheory
 
@@ -62,7 +62,7 @@ namespace SimpleFunc
 
 section Lp
 
-variable [MeasurableSpace β] [MeasurableSpace E] [NormedAddCommGroup E] [NormedAddCommGroup F]
+variable [MeasurableSpace β] [MeasurableSpace E] [NormedAddCommGroup E]
   {p : ℝ≥0∞}
 
 theorem nnNorm_approxOn_le [OpensMeasurableSpace E] {f : β → E} (hf : Measurable f) {s : Set E}
@@ -403,9 +403,7 @@ open SimpleFunc
 
 namespace Lp
 
-open AEEqFun
-
-variable [MeasurableSpace α] [NormedAddCommGroup E] [NormedAddCommGroup F] (p : ℝ≥0∞)
+variable [MeasurableSpace α] [NormedAddCommGroup E] (p : ℝ≥0∞)
   (μ : Measure α)
 
 variable (E)
@@ -433,8 +431,10 @@ section Instances
 
 /-! Simple functions in Lp space form a `NormedSpace`. -/
 
-protected theorem eq' {f g : Lp.simpleFunc E p μ} : (f : α →ₘ[μ] E) = (g : α →ₘ[μ] E) → f = g :=
+protected theorem eq {f g : Lp.simpleFunc E p μ} : (f : α →ₘ[μ] E) = (g : α →ₘ[μ] E) → f = g :=
   Subtype.ext ∘ Subtype.ext
+
+@[deprecated (since := "2026-11-23")] protected alias eq' := MeasureTheory.Lp.simpleFunc.eq
 
 /-! Implementation note:  If `Lp.simpleFunc E p μ` were defined as a `𝕜`-submodule of `Lp E p μ`,
 then the next few lemmas, putting a normed `𝕜`-group structure on `Lp.simpleFunc E p μ`, would be
@@ -570,7 +570,7 @@ protected theorem memLp (f : Lp.simpleFunc E p μ) : MemLp (toSimpleFunc f) p μ
 
 theorem toLp_toSimpleFunc (f : Lp.simpleFunc E p μ) :
     toLp (toSimpleFunc f) (simpleFunc.memLp f) = f :=
-  simpleFunc.eq' (Classical.choose_spec f.property)
+  simpleFunc.eq (Classical.choose_spec f.property)
 
 theorem toSimpleFunc_toLp (f : α →ₛ E) (hfi : MemLp f p μ) : toSimpleFunc (toLp f hfi) =ᵐ[μ] f := by
   rw [← AEEqFun.mk_eq_mk]; exact Classical.choose_spec (toLp f hfi).property
@@ -821,7 +821,7 @@ end simpleFunc
 
 end Lp
 
-variable [MeasurableSpace α] [NormedAddCommGroup E] {f : α → E} {p : ℝ≥0∞} {μ : Measure α}
+variable [MeasurableSpace α] [NormedAddCommGroup E] {p : ℝ≥0∞} {μ : Measure α}
 
 /-- To prove something for an arbitrary `Lp` function in a second countable Borel normed group, it
 suffices to show that

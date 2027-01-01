@@ -27,8 +27,6 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMonoid
 
-open Multiset Subtype Function
-
 universe u
 
 variable {α : Type*} {β : Type*}
@@ -42,7 +40,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Filter
 
-variable (p : α → Prop) [DecidablePred p] {s t : Finset α}
+variable (p : α → Prop) [DecidablePred p]
 
 /-- `Finset.filter p s` is the set of elements of `s` that satisfy `p`.
 
@@ -54,7 +52,7 @@ def filter (s : Finset α) : Finset α :=
 end Finset.Filter
 
 namespace Mathlib.Meta
-open Lean Elab Term Meta Batteries.ExtendedBinder
+open Lean Elab Term Meta
 
 /-- Return `true` if `expectedType?` is `some (Finset ?α)`, throws `throwUnsupportedSyntax` if it is
 `some (Set ?α)`, and returns `false` otherwise. -/

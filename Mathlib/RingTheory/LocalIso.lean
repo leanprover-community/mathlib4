@@ -35,7 +35,7 @@ universe w v u
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- An `R`-algebra `S` is a local isomorphism if source locally (in the geometric sense),
 it is a standard open immersion. -/

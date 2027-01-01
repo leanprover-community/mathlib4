@@ -24,7 +24,7 @@ open Real Finset Set
 ## Definitions
 -/
 namespace Real
-variable {x y z : ℝ}
+variable {x y : ℝ}
 
 /-- The real power function `x ^ y`, defined as the real part of the complex power function.
 For `x > 0`, it is equal to `exp (y log x)`. For `x = 0`, one sets `0 ^ 0=1` and `0 ^ y=0` for
@@ -87,8 +87,6 @@ lemma rpow_eq_zero (hx : 0 ≤ x) (hy : y ≠ 0) : x ^ y = 0 ↔ x = 0 := by
 
 lemma rpow_ne_zero (hx : 0 ≤ x) (hy : y ≠ 0) : x ^ y ≠ 0 ↔ x ≠ 0 := by
   simp [hx, hy]
-
-open Real
 
 theorem rpow_def_of_neg {x : ℝ} (hx : x < 0) (y : ℝ) : x ^ y = exp (log x * y) * cos (y * π) := by
   rw [rpow_def, Complex.cpow_def, ite_eq_right]
@@ -368,7 +366,7 @@ end Complex
 /-! ### Positivity extension -/
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: exponentiation by a real number is positive (namely 1)
 when the exponent is zero. The other cases are done in `evalRpow`. -/
@@ -983,8 +981,6 @@ end Complex
 
 namespace Real
 
-variable {x : ℝ}
-
 section Sqrt
 
 theorem sqrt_eq_rpow (x : ℝ) : √x = x ^ (1 / (2 : ℝ)) := by
@@ -1048,7 +1044,7 @@ section Tactics
 -/
 namespace Mathlib.Meta.NormNum
 
-open Lean.Meta Qq
+open scoped Qq
 
 theorem IsNat.rpow_eq_pow {b : ℝ} {n : ℕ} (h : IsNat b n) (a : ℝ) : a ^ b = a ^ n := by
   rw [h.out, Real.rpow_natCast]

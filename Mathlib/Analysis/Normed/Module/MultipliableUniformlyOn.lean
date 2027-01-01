@@ -19,7 +19,7 @@ the form `∏' i, (1 + f i x)` for a sequence `f` of complex-valued functions.
 
 public section
 
-open Filter Function Complex Finset
+open Filter Complex
 
 variable {X ι : Type*} {s : Set X} {K : Set X} {u : ι → ℝ}
 

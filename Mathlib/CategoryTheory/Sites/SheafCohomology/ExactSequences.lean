@@ -74,8 +74,6 @@ noncomputable abbrev longSequence (h : n₀ + 1 = n₁ := by lia) :
   (ofHom (map S.f n₀)) (ofHom (map S.g n₀)) (ofHom (δ hS n₀ n₁ h))
   (ofHom (map S.f n₁)) (ofHom (map S.g n₁))
 
-open ComposableArrows
-
 theorem longSequence_exact : (longSequence hS n₀ n₁ h).Exact :=
   Ext.covariantSequence_exact _ hS n₀ n₁ h
 

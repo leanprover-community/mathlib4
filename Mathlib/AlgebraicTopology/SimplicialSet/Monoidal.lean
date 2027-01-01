@@ -27,8 +27,7 @@ category structure on `SSet`.
 
 universe u
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
-  Limits SimplicialObject.Truncated
+open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits
 
 open scoped Simplicial
 
@@ -443,8 +442,6 @@ lemma yonedaEquiv_snd {X Y : SSet.{u}} {n : SimplexCategory}
 namespace Truncated
 
 variable (n : ℕ)
-
-open MonoidalCategory
 
 instance : (truncation.{u} n).Monoidal :=
   inferInstanceAs ((Functor.whiskeringLeft _ _ _).obj _).Monoidal

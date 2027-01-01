@@ -59,7 +59,7 @@ end PiTensorProduct
 
 namespace TensorPower
 
-open scoped TensorProduct DirectSum
+open scoped DirectSum
 
 open PiTensorProduct
 

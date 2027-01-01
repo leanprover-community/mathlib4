@@ -15,7 +15,7 @@ This file defines the attributes used to register inclusion and hypothesis exten
 
 public meta section
 
-open Lean Meta Elab Term DiscrTreeExt
+open Lean Meta Elab DiscrTreeExt
 
 namespace Inclusion
 

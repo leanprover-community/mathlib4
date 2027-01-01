@@ -20,7 +20,7 @@ public section
 
 variable {α : Type*}
 
-open Function Int
+open Int
 
 section LinearOrderedField
 

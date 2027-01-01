@@ -23,13 +23,13 @@ The additive version `AddGroupTopology α` and corresponding results are provide
 
 @[expose] public section
 
-open Set TopologicalSpace Function
+open Set
 
 open scoped Topology
 
 universe u v w x
 
-variable {α : Type u} {β : Type v}
+variable {α : Type u}
 
 /-- A group topology on a group `α` is a topology for which multiplication and inversion
 are continuous. -/
@@ -61,7 +61,6 @@ theorem continuous_mul' (g : GroupTopology α) :
 theorem continuous_inv' (g : GroupTopology α) :
     haveI := g.toTopologicalSpace
     Continuous (Inv.inv : α → α) := by
-  let := g.toTopologicalSpace
   have := g.toIsTopologicalGroup
   exact continuous_inv
 
@@ -193,7 +192,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem coinduced_continuous {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) :
     Continuous[t, (coinduced f).toTopologicalSpace] f := by
   rw [continuous_sInf_rng]
-  rintro _ ⟨t', ht', rfl⟩
+  rintro - ⟨t', ht', rfl⟩
   exact continuous_iff_coinduced_le.2 ht'
 
 end GroupTopology

@@ -139,9 +139,9 @@ end
 
 section
 
-variable {R A B S : Type*}
-variable [CommRing R] [CommRing A] [Ring B] [CommRing S]
-variable [Algebra R A] [Algebra R B] (f : R →+* S)
+variable {R A B : Type*}
+variable [CommRing R] [CommRing A] [Ring B]
+variable [Algebra R A] [Algebra R B]
 
 theorem IsIntegral.map_of_comp_eq {R S T U : Type*} [CommRing R] [Ring S]
     [CommRing T] [Ring U] [Algebra R S] [Algebra T U] (φ : R →+* T) (ψ : S →+* U)
@@ -212,7 +212,7 @@ theorem isIntegral_iff_isIntegral_closure_finite {r : B} :
   · rcases hr with ⟨p, hmp, hpr⟩
     refine ⟨_, Finset.finite_toSet _, p.restriction, monic_restriction.2 hmp, ?_⟩
     rw [← aeval_def, ← aeval_map_algebraMap R r p.restriction, map_restriction, aeval_def, hpr]
-  rcases hr with ⟨s, _, hsr⟩
+  rcases hr with ⟨s, -, hsr⟩
   exact hsr.of_subring _
 
 @[stacks 09GH]

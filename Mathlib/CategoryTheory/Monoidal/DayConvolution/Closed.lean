@@ -30,7 +30,6 @@ the Day convolution monoidal structure.
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.MonoidalCategory
-open scoped ExternalProduct
 open Opposite Limits
 
 noncomputable section

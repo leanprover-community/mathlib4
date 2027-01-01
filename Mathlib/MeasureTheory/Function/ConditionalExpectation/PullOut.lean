@@ -16,7 +16,7 @@ import Mathlib.MeasureTheory.Function.Holder
 Let `Ω` be endowed with a measurable space structure `mΩ`, and let `m : MeasurableSpace Ω` such that
 `m ≤ mΩ`. Let `μ` be a measure over `Ω`. Let `B : F →L[ℝ] E →L[ℝ] G` a continuous bilinear map,
 `f : Ω → F` and `g : Ω → E` such that `fun ω ↦ B (f ω) (g ω)` is integrable, `g` is integrable
-and `f` is `AEStronglyMeasurable` with respect to `m`. The **pull-out** property of the conditional
+and `f` is `AEStronglyMeasurable` with respect to `m`. The *pull-out* property of the conditional
 expectation states that almost surely, `μ[B f g|m] = B f μ[g|m]`.
 
 We specialize this statement to the cases where `B` is scalar multiplication and multiplication.
@@ -37,9 +37,9 @@ conditional expectation, pull-out, bilinear map
 
 public section
 
-open MeasureTheory.Lp Filter ContinuousLinearMap
+open Filter
 
-open scoped NNReal ENNReal Topology MeasureTheory
+open scoped Topology
 
 namespace MeasureTheory
 

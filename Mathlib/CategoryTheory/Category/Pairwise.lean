@@ -33,8 +33,6 @@ noncomputable section
 
 universe v u
 
-open CategoryTheory
-
 open CategoryTheory.Limits
 
 namespace CategoryTheory

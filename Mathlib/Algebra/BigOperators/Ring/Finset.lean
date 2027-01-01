@@ -9,6 +9,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Multiset
+public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Int.Cast.Lemmas
@@ -26,7 +27,7 @@ assert_not_exists Field
 
 open Fintype
 
-variable {ι κ M R : Type*} {s s₁ s₂ : Finset ι} {i : ι}
+variable {ι κ M R : Type*} {s : Finset ι}
 
 namespace Finset
 
@@ -131,7 +132,7 @@ lemma prod_sum {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (f
       Disjoint (image (Pi.cons s a x) (pi s t)) (image (Pi.cons s a y) (pi s t)) := by
       intro x _ y _ h
       simp only [disjoint_iff_ne, mem_image]
-      rintro _ ⟨p₂, _, eq₂⟩ _ ⟨p₃, _, eq₃⟩ eq
+      rintro _ ⟨p₂, -, eq₂⟩ _ ⟨p₃, -, eq₃⟩ eq
       have : Pi.cons s a x p₂ a (mem_insert_self _ _)
               = Pi.cons s a y p₃ a (mem_insert_self _ _) := by rw [eq₂, eq₃, eq]
       rw [Pi.cons_same, Pi.cons_same] at this
@@ -289,12 +290,13 @@ theorem prod_range_natCast_sub (n k : ℕ) :
     rw [prod_eq_zero hnk, prod_eq_zero hnk] <;> simp
 
 end CommRing
+
 end Finset
 
 open Finset
 
 namespace Fintype
-variable {ι κ R : Type*} [Fintype ι] [Fintype κ] [CommSemiring R]
+variable {ι κ R : Type*} [Fintype ι] [CommSemiring R]
 
 lemma sum_pow (f : ι → R) (n : ℕ) : (∑ a, f a) ^ n = ∑ p : Fin n → ι, ∏ i, f (p i) := by
   simp [sum_pow']
@@ -319,6 +321,14 @@ protected lemma sum_div (hf : ∀ i ∈ s, n ∣ f i) : (∑ i ∈ s, f i) / n =
   rw [Nat.div_eq_iff_eq_mul_left hn (dvd_sum hf), sum_mul]
   refine sum_congr rfl fun s hs ↦ ?_
   rw [Nat.div_mul_cancel (hf _ hs)]
+
+theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih => simp [odd_mul, ih]
+
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
 
 @[simp, norm_cast]
 lemma cast_list_sum [AddMonoidWithOne R] (s : List ℕ) : (↑s.sum : R) = (s.map (↑)).sum :=
@@ -358,6 +368,14 @@ protected lemma sum_div (hf : ∀ i ∈ s, n ∣ f i) : (∑ i ∈ s, f i) / n =
   rw [Int.ediv_eq_iff_eq_mul_left hn (dvd_sum hf), sum_mul]
   refine sum_congr rfl fun s hs ↦ ?_
   rw [Int.ediv_mul_cancel (hf _ hs)]
+
+theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih => simp [odd_mul, ih]
+
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
 
 @[simp, norm_cast]
 lemma cast_list_sum [AddGroupWithOne R] (s : List ℤ) : (↑s.sum : R) = (s.map (↑)).sum :=

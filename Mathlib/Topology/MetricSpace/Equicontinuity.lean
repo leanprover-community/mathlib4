@@ -39,7 +39,7 @@ open Filter
 
 open scoped Topology Uniformity
 
-variable {X Y ι : Type*} [PseudoMetricSpace X]
+variable {X Y : Type*} [PseudoMetricSpace X]
 
 namespace Metric
 

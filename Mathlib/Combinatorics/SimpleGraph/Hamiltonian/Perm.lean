@@ -18,7 +18,7 @@ If `σ` is a cycle on a finset `s` and `G.Adj x (σ x)` for every `x`, then the 
 
 public section
 
-open Finset Function Equiv Equiv.Perm
+open Finset Equiv Equiv.Perm
 
 namespace SimpleGraph
 

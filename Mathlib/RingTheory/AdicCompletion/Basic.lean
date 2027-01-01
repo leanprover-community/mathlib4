@@ -37,7 +37,7 @@ with respect to an ideal `I`:
 
 suppress_compilation
 
-open Submodule Ideal Quotient
+open Submodule
 
 variable {R S T : Type*} [CommRing R] (I : Ideal R)
 variable (M : Type*) [AddCommGroup M] [Module R M]
@@ -399,10 +399,6 @@ theorem eval_surjective (n : ℕ) : Function.Surjective (eval I M n) := fun x �
 theorem range_eval (n : ℕ) : LinearMap.range (eval I M n) = ⊤ :=
   LinearMap.range_eq_top.2 (eval_surjective I M n)
 
-variable {I M}
-
-variable (I M)
-
 instance : IsHausdorff I (AdicCompletion I M) where
   haus' x h := ext fun n ↦ by
     refine smul_induction_on (SModEq.zero.1 <| h n) (fun r hr x _ ↦ ?_) (fun x y hx hy ↦ ?_)
@@ -519,9 +515,7 @@ theorem isAdicCauchy_iff (f : ℕ → M) :
     induction n, hmn using Nat.le_induction with
     | base => rfl
     | succ n hmn ih =>
-        trans
-        · exact ih
-        · refine SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
+        exact ih.trans <| SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
 
 /-- Construct `I`-adic Cauchy sequence from sequence satisfying the successive Cauchy condition. -/
 @[simps]

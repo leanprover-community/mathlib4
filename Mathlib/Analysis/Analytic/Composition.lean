@@ -391,7 +391,7 @@ theorem comp_id (p : FormalMultilinearSeries 𝕜 E F) (x : E) : p.comp (id 𝕜
       Composition.ne_ones_iff.1 hb
     obtain ⟨i, hi⟩ : ∃ (i : Fin b.blocks.length), b.blocks[i] = k :=
       List.get_of_mem hk
-    let j : Fin b.length := ⟨i.val, b.blocks_length ▸ i.prop⟩
+    let j : Fin b.length := ⟨i.val, b.blocks_length ▸ i.isLt⟩
     have A : 1 < b.blocksFun j := by convert! lt_k
     ext v
     rw [compAlongComposition_apply, _root_.zero_apply]
@@ -1266,7 +1266,7 @@ theorem comp_assoc (r : FormalMultilinearSeries 𝕜 G H) (q : FormalMultilinear
     one considers are the same, using a suitable congruence lemma to avoid dependent type issues.
     This dance has to be done three times, one for `r`, one for `q` and one for `p`. -/
   apply Finset.sum_congr rfl
-  rintro ⟨a, b⟩ _
+  rintro ⟨a, b⟩ -
   dsimp [sigmaEquivSigmaPi]
   -- check that the `r` components are the same. Based on `Composition.length_gather`
   apply r.congr (Composition.length_gather a b).symm

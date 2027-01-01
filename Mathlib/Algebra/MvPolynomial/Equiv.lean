@@ -41,7 +41,7 @@ equivalence, isomorphism, morphism, ring hom, hom
 
 noncomputable section
 
-open Polynomial Set Function Finsupp AddMonoidAlgebra
+open Polynomial Function Finsupp AddMonoidAlgebra
 
 universe u v w x
 
@@ -49,7 +49,7 @@ variable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a : R} {e : ℕ} {s : σ →₀ ℕ}
+variable {σ : Type*}
 
 section Equiv
 
@@ -664,7 +664,7 @@ theorem finSuccEquiv_coeff_coeff (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (
       simpa only [monomial_eq, C_1, one_mul, Finsupp.prod_pow, tail_apply,
         ite_eq_right hmj] using! coeff_monomial m j.tail (1 : R)
 
-theorem eval_eq_eval_mv_eval' (s : Fin n → R) (y : R) (f : MvPolynomial (Fin (n + 1)) R) :
+theorem eval_eq_eval_mv_eval (s : Fin n → R) (y : R) (f : MvPolynomial (Fin (n + 1)) R) :
     eval (Fin.cons y s : Fin (n + 1) → R) f =
       Polynomial.eval y (Polynomial.map (eval s) (finSuccEquiv R n f)) := by
   -- turn this into a def `Polynomial.mapAlgHom`
@@ -684,6 +684,9 @@ theorem eval_eq_eval_mv_eval' (s : Fin n → R) (y : R) (f : MvPolynomial (Fin (
     comp_apply, finSuccEquiv_apply, eval₂Hom_X', Fin.cases_zero, Polynomial.map_X,
     Polynomial.eval_X, Fin.cons_succ, Fin.cases_succ, Polynomial.map_C, eval_X, Polynomial.eval_C,
     implies_true, and_self, φ]
+
+@[deprecated (since := "2026-11-23")]
+alias eval_eq_eval_mv_eval' := MvPolynomial.eval_eq_eval_mv_eval
 
 theorem coeff_eval_eq_eval_coeff (s' : S₁ → R) (f : Polynomial (MvPolynomial S₁ R))
     (i : ℕ) : (Polynomial.map (eval s') f).coeff i = eval s' (f.coeff i) := by
@@ -857,6 +860,74 @@ lemma Polynomial.toMvPolynomial_injective (i : σ) :
 lemma Polynomial.toMvPolynomial_inj {i : σ} {p q : R[X]} :
     toMvPolynomial (R := R) i p = toMvPolynomial i q ↔ p = q :=
   ⟨fun h ↦ Polynomial.toMvPolynomial_injective i h, fun h ↦ by rw [h]⟩
+
+lemma Polynomial.toMvPolynomial_eq_rename_optionEquivLeft_symm (p : R[X]) (i : σ) :
+    p.toMvPolynomial i = ((MvPolynomial.optionEquivLeft R Empty).symm
+      (p.mapEquiv (MvPolynomial.isEmptyAlgEquiv R Empty).symm)).rename fun _ ↦ i := by
+  induction p using Polynomial.induction_on' with
+  | add => simp_all
+  | monomial => simp [← C_mul_X_pow_eq_monomial]
+
+@[simp]
+lemma Polynomial.degreeOf_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).degreeOf i = p.natDegree := by
+  rw [toMvPolynomial_eq_rename_optionEquivLeft_symm,
+    MvPolynomial.degreeOf_rename_of_injective (Function.injective_of_subsingleton fun _ ↦ i) none,
+    ← MvPolynomial.natDegree_optionEquivLeft, AlgEquiv.apply_symm_apply, natDegree_mapEquiv]
+
+@[simp]
+lemma Polynomial.degreeOf_toMvPolynomial_of_ne (p : R[X]) {i j : σ} (h : i ≠ j) :
+    (p.toMvPolynomial i).degreeOf j = 0 := by
+  classical
+  rw [toMvPolynomial_eq_rename_optionEquivLeft_symm, MvPolynomial.degreeOf_def,
+    MvPolynomial.degrees_rename_of_injective (Function.injective_of_subsingleton _)]
+  simp [Multiset.mem_replicate, h.symm]
+
+@[simp]
+lemma Polynomial.degrees_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).degrees = .replicate p.natDegree i := by
+  classical
+  ext j
+  rw [← MvPolynomial.degreeOf_def, Multiset.count_replicate]
+  split_ifs with h <;> simp [h]
+
+@[simp]
+lemma Polynomial.totalDegree_toMvPolynomial (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).totalDegree = p.natDegree := by
+  apply le_antisymm
+  · simpa using (p.toMvPolynomial i).totalDegree_le_degrees_card
+  · simpa using (p.toMvPolynomial i).degreeOf_le_totalDegree i
+
+@[simp]
+lemma Polynomial.toMvPolynomial_monomial (n : ℕ) (r : R) (i : σ) :
+    (monomial n r).toMvPolynomial i = .monomial (.single i n) r := by
+  simp [toMvPolynomial, MvPolynomial.monomial_eq]
+
+@[simp]
+lemma Polynomial.coeff_toMvPolynomial_single (p : R[X]) (i : σ) (d : ℕ) :
+    (p.toMvPolynomial i).coeff (.single i d) = p.coeff d := by
+  induction p using Polynomial.induction_on' with
+  | add => simp_all
+  | monomial =>
+    classical
+    simp [(Finsupp.single_injective i).eq_iff, Finsupp.single_apply]
+
+lemma Polynomial.coeff_toMvPolynomial_eq_zero (p : R[X]) {i j : σ} (hij : i ≠ j) {d : σ →₀ ℕ}
+    (h : d j ≠ 0) :
+    (p.toMvPolynomial i).coeff d = 0 := by
+  induction p using Polynomial.induction_on' with
+  | add => simp_all
+  | monomial n a =>
+    classical
+    aesop
+
+lemma Polynomial.support_toMvPolynomial [DecidableEq σ] (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).support = p.support.image (.single i) := by
+  ext d
+  by_cases h : d.support ⊆ {i}
+  · have h : d = .single i (d i) := Finsupp.eq_single_iff.mpr ⟨h, by simp⟩
+    grind [coeff_toMvPolynomial_single]
+  · grind [coeff_toMvPolynomial_eq_zero]
 
 @[simp]
 lemma MvPolynomial.eval_comp_toMvPolynomial (f : σ → R) (i : σ) :

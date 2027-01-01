@@ -123,7 +123,7 @@ theorem zorn_le₀ (s : Set α) (ih : ∀ c ⊆ s, IsLEChain c → ∃ ub ∈ s,
       let ⟨ub, hubs, hub⟩ :=
         ih (Subtype.val '' c) (fun _ ⟨⟨_, hx⟩, _, h⟩ => h ▸ hx)
           (by
-            rintro _ ⟨p, hpc, rfl⟩ _ ⟨q, hqc, rfl⟩ hpq
+            rintro - ⟨p, hpc, rfl⟩ - ⟨q, hqc, rfl⟩ hpq
             exact hc hpc hqc fun t => hpq (Subtype.ext_iff.1 t))
       ⟨⟨ub, hubs⟩, fun ⟨_, _⟩ hc => hub _ ⟨_, hc, rfl⟩⟩
   ⟨m, hms, fun z hzs hmz => @h ⟨z, hzs⟩ hmz⟩
@@ -190,7 +190,7 @@ theorem IsChain.exists_maxChain (hc : IsChain r c) : ∃ M, @IsMaxChain _ r M �
 
 namespace Flag
 
-variable [Preorder α] {c : Set α} {s : Flag α} {a b : α}
+variable [Preorder α] {c : Set α} {a b : α}
 
 lemma _root_.IsLEChain.exists_subset_flag (hc : IsLEChain c) : ∃ s : Flag α, c ⊆ s :=
   let ⟨s, hs, hcs⟩ := hc.exists_maxChain; ⟨ofIsMaxChain s hs, hcs⟩

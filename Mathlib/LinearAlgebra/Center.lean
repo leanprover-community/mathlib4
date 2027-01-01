@@ -44,7 +44,7 @@ but they are not left multiplication by some element.
 
 public section
 
-open Module LinearMap LinearEquiv Set Finsupp
+open Module Set Finsupp
 
 namespace LinearMap
 
@@ -86,7 +86,7 @@ theorem commute_transvections_iff_of_basis
   refine ⟨b.coord i (f (b i)), fun r ↦ by simpa using congr(b.coord i $(hcomm i r)), ?_⟩
   ext x
   rw [← b.linearCombination_repr x, linearCombination_apply, map_finsuppSum]
-  simp only [LinearMap.smul_apply, one_apply_eq_self, smul_sum]
+  simp only [smul_apply, one_apply_eq_self, smul_sum]
   apply sum_congr
   intro j _
   simp [Subring.smul_def, h_allEq i j, hcomm j]
@@ -226,6 +226,6 @@ theorem exists_eq_smul_id_of_forall_notLinearIndependent
     nth_rewrite 1 [← b.linearCombination_repr (f (b i))]
     simp [linearCombination_unique]
   obtain ⟨a, rfl⟩ := exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent hV1 h
-  refine ⟨a, by simp [Subring.smul_def]⟩
+  exact ⟨a, by simp [Subring.smul_def]⟩
 
 end LinearMap

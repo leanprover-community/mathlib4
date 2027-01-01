@@ -20,7 +20,8 @@ public import Mathlib.Tactic.FunProp.Theorems
 public meta section
 
 namespace Mathlib
-open Lean Meta Qq
+open Lean Meta
+open scoped Qq
 
 namespace Meta.FunProp
 

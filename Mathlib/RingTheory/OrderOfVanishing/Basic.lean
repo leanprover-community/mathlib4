@@ -22,9 +22,10 @@ field of fractions
 
 @[expose] public section
 
-open LinearMap Pointwise IsLocalization Ideal WithZero
+open LinearMap IsLocalization Ideal
+open scoped Pointwise WithZero
 
-variable {R : Type*} {M : Type*} [AddCommMonoid M]
+variable {R : Type*}
 
 namespace Ring
 
@@ -42,7 +43,7 @@ lemma ord_one : ord R 1 = 0 := by
 
 end Ring
 
-variable [CommRing R] [Module R M]
+variable [CommRing R]
 
 /--
 The map `R ⧸ I →ₗ[R] R ⧸ (a • I)` defined by multiplication by `a`
@@ -182,7 +183,7 @@ lemma ord_le_ord_mul (a : R) (x : R) : ord R x ≤ ord R (a * x) := by
   simp only [ord]
   suffices Ideal.span {a * x} ≤ Ideal.span {x} by
     let g : (R ⧸ Ideal.span {a * x}) →ₗ[R] (R ⧸ Ideal.span {x}) := Submodule.factor this
-    refine Module.length_le_of_surjective (Submodule.factor this) (Submodule.factor_surjective this)
+    exact Module.length_le_of_surjective (Submodule.factor this) (Submodule.factor_surjective this)
   rw [Ideal.span_singleton_le_span_singleton]
   exact Dvd.intro_left (algebraMap R R a) rfl
 

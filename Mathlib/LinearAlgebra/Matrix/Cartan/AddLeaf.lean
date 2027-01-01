@@ -30,7 +30,7 @@ basic step in the classification of finite Cartan matrices, which removes one le
   `addLeaf M k a b` is a finite Cartan matrix only if `a = 0` and `b = 0`.
 -/
 
-open Function Matrix
+open Function
 
 public section
 
