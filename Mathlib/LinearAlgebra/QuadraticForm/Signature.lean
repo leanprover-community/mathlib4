@@ -6,6 +6,7 @@ Authors: David Loeffler
 
 module
 
+public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 
 /-!
@@ -156,6 +157,41 @@ lemma sigPos_add_finrank_le_of_nonpos [FiniteDimensional 𝕜 M]
   have := hV x (hWm hx)
   grind [restrict_apply]
 
+@[simp]
+lemma sigPos_zero [FiniteDimensional 𝕜 M] : sigPos (0 : QuadraticForm 𝕜 M) = 0 := by
+  apply Nat.eq_zero_of_le_zero
+  obtain ⟨V, hV, hpos⟩ := exists_finrank_eq_sigPos_and_posDef (0 : QuadraticForm 𝕜 M)
+  rw [← hV]
+  have hbot : V = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    by_contra hx0
+    have := hpos ⟨x, hx⟩ (by simpa using hx0)
+    simp at this
+  simp [hbot]
+
+@[simp]
+lemma sigNeg_zero [FiniteDimensional 𝕜 M] : sigNeg (0 : QuadraticForm 𝕜 M) = 0 := by
+  rw [sigNeg, neg_zero, sigPos_zero]
+
+lemma sigPos_eq_finrank_iff_posDef [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) :
+    sigPos Q = Module.finrank 𝕜 M ↔ Q.PosDef := by
+  constructor
+  · intro h x hx
+    obtain ⟨V, hV, hpos⟩ := exists_finrank_eq_sigPos_and_posDef Q
+    have htop : V = ⊤ := Submodule.eq_top_of_finrank_eq (hV.trans h)
+    have hmem : x ∈ V := htop.symm ▸ Submodule.mem_top
+    exact hpos ⟨x, hmem⟩ (by simpa using hx)
+  · intro hpos
+    apply le_antisymm (sigPos_le_finrank Q)
+    have htop : (Q.restrict (⊤ : Submodule 𝕜 M)).PosDef := fun v hv =>
+      hpos v.1 (by simpa using hv)
+    simpa [finrank_top] using le_sigPos_of_posDef Q htop
+
+lemma sigNeg_eq_finrank_iff_negDef [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) :
+    sigNeg Q = Module.finrank 𝕜 M ↔ (-Q).PosDef :=
+  sigPos_eq_finrank_iff_posDef (-Q)
+
 variable {ι : Type*} [Fintype ι] {w : ι → 𝕜} [IsStrictOrderedRing 𝕜]
 
 private lemma posDef_spanSubset (s : Set ι) (hs : ∀ i ∈ s, 0 < w i) :
@@ -252,5 +288,73 @@ lemma sigNeg_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 
     sigNeg Q = {i | w i < 0}.ncard := by
   rw [hQ.sigNeg_eq]
   exact sigNeg_weightedSumSquares
+
+lemma sigPos_add_sigNeg_le_finrank [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) :
+    sigPos Q + sigNeg Q ≤ Module.finrank 𝕜 M := by
+  have := sigPos_add_sigNeg_add_radical (Q := Q)
+  omega
+
+lemma sigPos_smul_of_pos [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) {a : 𝕜}
+    (ha : 0 < a) : sigPos (a • Q) = sigPos Q := by
+  have hiff : ∀ V : Submodule 𝕜 M, ((a • Q).restrict V).PosDef ↔ (Q.restrict V).PosDef :=
+    fun V => ⟨fun h v hv => pos_of_mul_pos_right (by simpa using h v hv) ha.le,
+      fun h v hv => by simpa using mul_pos ha (h v hv)⟩
+  apply le_antisymm
+  · obtain ⟨V, hV, hpos⟩ := exists_finrank_eq_sigPos_and_posDef (a • Q)
+    rw [← hV]
+    exact le_sigPos_of_posDef Q ((hiff V).mp hpos)
+  · obtain ⟨V, hV, hpos⟩ := exists_finrank_eq_sigPos_and_posDef Q
+    rw [← hV]
+    exact le_sigPos_of_posDef (a • Q) ((hiff V).mpr hpos)
+
+lemma sigPos_smul_of_neg [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) {a : 𝕜}
+    (ha : a < 0) : sigPos (a • Q) = sigNeg Q := by
+  have : a • Q = (-a) • (-Q) := by ext x; simp
+  rw [this, sigPos_smul_of_pos (-Q) (neg_pos.mpr ha), sigPos_neg]
+
+lemma sigNeg_smul_of_pos [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) {a : 𝕜}
+    (ha : 0 < a) : sigNeg (a • Q) = sigNeg Q := by
+  have h : -(a • Q) = a • (-Q) := by ext x; simp
+  rw [sigNeg, h, sigPos_smul_of_pos (-Q) ha, sigPos_neg]
+
+lemma sigNeg_smul_of_neg [FiniteDimensional 𝕜 M] (Q : QuadraticForm 𝕜 M) {a : 𝕜}
+    (ha : a < 0) : sigNeg (a • Q) = sigPos Q := by
+  have h : -(a • Q) = a • (-Q) := by ext x; simp
+  rw [sigNeg, h, sigPos_smul_of_neg (-Q) ha, sigNeg_neg]
+
+/-- Additivity of positive signature under orthogonal direct sum `Q₁.prod Q₂`. -/
+lemma sigPos_prod [Module 𝕜 M'] [FiniteDimensional 𝕜 M] [FiniteDimensional 𝕜 M']
+    (Q₁ : QuadraticForm 𝕜 M) (Q₂ : QuadraticForm 𝕜 M') :
+    sigPos (Q₁.prod Q₂) = sigPos Q₁ + sigPos Q₂ := by
+  have : Invertible (2 : 𝕜) := invertibleOfNonzero (NeZero.ne _)
+  obtain ⟨w₁, ⟨e₁⟩⟩ := Q₁.equivalent_weightedSumSquares
+  obtain ⟨w₂, ⟨e₂⟩⟩ := Q₂.equivalent_weightedSumSquares
+  have he : (Q₁.prod Q₂).Equivalent (weightedSumSquares 𝕜 (Sum.elim w₁ w₂)) := by
+    refine ⟨(e₁.prod e₂).trans
+      { toLinearEquiv := (LinearEquiv.sumArrowLequivProdArrow _ _ 𝕜 𝕜).symm
+        map_app' := fun p => by
+          rw [QuadraticMap.prod_apply, weightedSumSquares_apply, weightedSumSquares_apply,
+            weightedSumSquares_apply, Fintype.sum_sum_type]
+          rfl }⟩
+  rw [sigPos_of_equiv_weightedSumSquares he,
+      sigPos_of_equiv_weightedSumSquares ⟨e₁⟩,
+      sigPos_of_equiv_weightedSumSquares ⟨e₂⟩]
+  have hset : {i : Fin (Module.finrank 𝕜 M) ⊕ Fin (Module.finrank 𝕜 M') |
+      0 < Sum.elim w₁ w₂ i} =
+      (Sum.inl '' {i | 0 < w₁ i}) ∪ (Sum.inr '' {j | 0 < w₂ j}) := by
+    ext (i | j) <;> simp
+  rw [hset,
+      Set.ncard_union_eq (Set.disjoint_left.mpr
+        (by rintro _ ⟨i, _, rfl⟩ ⟨j, _, h⟩; cases h)),
+      Set.ncard_image_of_injective _ Sum.inl_injective,
+      Set.ncard_image_of_injective _ Sum.inr_injective]
+
+/-- Additivity of negative signature under orthogonal direct sum `Q₁.prod Q₂`. -/
+lemma sigNeg_prod [Module 𝕜 M'] [FiniteDimensional 𝕜 M] [FiniteDimensional 𝕜 M']
+    (Q₁ : QuadraticForm 𝕜 M) (Q₂ : QuadraticForm 𝕜 M') :
+    sigNeg (Q₁.prod Q₂) = sigNeg Q₁ + sigNeg Q₂ := by
+  have hneg : -(Q₁.prod Q₂) = (-Q₁).prod (-Q₂) := by
+    ext ⟨x, y⟩; simp [QuadraticMap.prod_apply, add_comm]
+  rw [sigNeg, hneg, sigPos_prod, sigPos_neg, sigPos_neg]
 
 end QuadraticForm
