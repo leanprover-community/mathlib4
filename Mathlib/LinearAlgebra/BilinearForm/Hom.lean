@@ -69,9 +69,8 @@ theorem sum_left {α} (t : Finset α) (g : α → M) (w : M) :
 theorem sum_right {α} (t : Finset α) (w : M) (g : α → M) :
     B w (∑ i ∈ t, g i) = ∑ i ∈ t, B w (g i) := map_sum _ _ _
 
-theorem sum_apply {α} (t : Finset α) (B : α → BilinForm R M) (v w : M) :
-    (∑ i ∈ t, B i) v w = ∑ i ∈ t, B i v w := by
-  simp only [coe_sum, Finset.sum_apply]
+protected theorem sum_apply {α} (t : Finset α) (B : α → BilinForm R M) (v w : M) :
+    (∑ i ∈ t, B i) v w = ∑ i ∈ t, B i v w := by simp
 
 /-- The linear map obtained from a `BilinForm` by fixing the right co-ordinate and evaluating in
 the left. -/
