@@ -71,6 +71,9 @@ instance : IsSimpleOrder Bool :=
 
 end Bool
 
+instance Fin.instIsSimpleOrder : IsSimpleOrder (Fin 2) :=
+  ⟨fun a => by simp [bot_eq_zero, top_eq_last]; omega⟩
+
 @[deprecated WellFoundedGT.isStronglyCoatomic +typeChanged (since := "2026-11-11")]
 instance (priority := 100) Finite.to_isCoatomic [PartialOrder α] [OrderTop α] [Finite α] :
     IsCoatomic α :=
