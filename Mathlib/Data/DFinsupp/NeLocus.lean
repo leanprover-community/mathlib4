@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.DFinsupp.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locus of unequal values of finitely supported dependent functions
 
@@ -24,7 +21,6 @@ Let `N : α → Type*` be a type family, assume that `N a` has a `0` for all `a 
 -/
 
 @[expose] public section
-
 
 variable {α : Type*} {N : α → Type*}
 
@@ -57,11 +53,11 @@ theorem coe_neLocus : ↑(f.neLocus g) = { x | f x ≠ g x } :=
 theorem neLocus_eq_empty {f g : Π₀ a, N a} : f.neLocus g = ∅ ↔ f = g :=
   ⟨fun h ↦
     ext fun a ↦ not_not.mp (mem_neLocus.not.mp (Finset.eq_empty_iff_forall_notMem.mp h a)),
-    fun h ↦ h ▸ by simp only [neLocus, Ne, not_true, Finset.filter_false]⟩
+    fun h ↦ h ▸ by simp [neLocus, Ne]⟩
 
 @[simp]
-theorem nonempty_neLocus_iff {f g : Π₀ a, N a} : (f.neLocus g).Nonempty ↔ f ≠ g :=
-  Finset.nonempty_iff_ne_empty.trans neLocus_eq_empty.not
+theorem nonempty_neLocus_iff {f g : Π₀ a, N a} : (f.neLocus g).Nonempty ↔ f ≠ g := by
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem neLocus_comm : f.neLocus g = g.neLocus f := by
   simp_rw [neLocus, Finset.union_comm, ne_comm]
@@ -135,11 +131,11 @@ theorem neLocus_eq_support_sub : f.neLocus g = (f - g).support := by
 
 @[simp]
 theorem neLocus_sub_left : neLocus (f - g₁) (f - g₂) = neLocus g₁ g₂ := by
-  simp only [sub_eq_add_neg, @neLocus_add_left α N _ _ _, neLocus_neg_neg]
+  simp [sub_eq_add_neg, @neLocus_add_left α N _ _ _]
 
 @[simp]
 theorem neLocus_sub_right : neLocus (f₁ - g) (f₂ - g) = neLocus f₁ f₂ := by
-  simpa only [sub_eq_add_neg] using @neLocus_add_right α N _ _ _ _ _ _
+  simpa only [sub_eq_add_neg] using @neLocus_add_right α N ..
 
 @[simp]
 theorem neLocus_self_add_right : neLocus f (f + g) = g.support := by

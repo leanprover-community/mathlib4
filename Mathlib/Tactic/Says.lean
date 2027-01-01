@@ -20,6 +20,7 @@ Once you've clicked to replace `X says` with `X says Y`,
 afterwards `X says Y` will only run `Y`.
 
 The typical usage case is:
+
 ```
 simp? [X] says simp only [X, Y, Z]
 ```
@@ -30,7 +31,7 @@ runs `X` and verifies that it still prints "Try this: Y".
 
 public meta section
 
-open Lean Elab Tactic
+open Lean Elab
 open Lean.Meta.Tactic.TryThis
 
 namespace Mathlib.Tactic.Says

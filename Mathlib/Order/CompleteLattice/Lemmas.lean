@@ -17,6 +17,7 @@ This file contains results on complete lattices that need more theory to develop
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -36,11 +37,9 @@ In lemma names,
 
 public section
 
-open Function OrderDual Set
+open Set
 
 variable {α β : Type*} {ι : Sort*}
-
-open OrderDual
 
 section
 

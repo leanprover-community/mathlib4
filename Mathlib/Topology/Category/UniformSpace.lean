@@ -9,11 +9,6 @@ public import Mathlib.CategoryTheory.Monad.Limits  -- shake: keep (used in `exam
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.UniformSpace.Completion
 
-import Mathlib.CategoryTheory.Adjunction.Reflective
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of uniform spaces
 
@@ -25,11 +20,9 @@ TODO: show that uniform spaces actually have all limits!
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory
-
 
 /-- An object in the category of uniform spaces. -/
 structure UniformSpaceCat : Type (u + 1) where
@@ -193,7 +186,6 @@ theorem hom_id (X : CpltSepUniformSpace) :
     ConcreteCategory.hom (𝟙 X : X ⟶ X) = ⟨id, uniformContinuous_id⟩ :=
   rfl
 
-@[simp]
 theorem hom_ofHom {X Y : Type u} [UniformSpace X] [UniformSpace Y]
     (f : { f : X → Y // UniformContinuous f }) : (UniformSpaceCat.ofHom f).hom = f :=
   rfl
@@ -210,7 +202,7 @@ open CpltSepUniformSpace
 @[simps map]
 noncomputable def completionFunctor : UniformSpaceCat ⥤ CpltSepUniformSpace where
   obj X := ↧(Completion X)
-  map f := ConcreteCategory.ofHom ⟨Completion.map f.1, Completion.uniformContinuous_map⟩
+  map f := ConcreteCategory.ofHom ⟨Completion.map f.hom', Completion.uniformContinuous_map⟩
   map_id _ := InducedCategory.hom_ext (hom_ext (by apply Completion.map_id))
   map_comp f g := InducedCategory.hom_ext (hom_ext (by
     exact (Completion.map_comp g.hom.property f.hom.property).symm))
@@ -259,7 +251,7 @@ noncomputable def adj : completionFunctor ⊣ forget₂ CpltSepUniformSpace Unif
       homEquiv_naturality_left_symm := fun {X' X Y} f g => by
         ext x
         dsimp [-Function.comp_apply]
-        erw [Completion.extension_map (γ := Y) g.hom.2 f.hom.2]
+        erw [Completion.extension_map (Z := Y) g.hom.property f.hom.property]
         rfl }
 
 noncomputable instance : Reflective (forget₂ CpltSepUniformSpace UniformSpaceCat) where

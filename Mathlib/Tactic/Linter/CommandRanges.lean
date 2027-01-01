@@ -22,13 +22,14 @@ This linter is strictly tied to the `#clear_deprecations` command in
 
 meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Mathlib.Linter
 
 /--
 The "commandRanges" linter logs the `getRange?` and the `getRangeWithTrailing?` for each command.
 The format is `[start, end, trailing]`, where
+
 * `start` is the start of the command,
 * `end` is the end of the command, not including trailing whitespace and comments,
 * `trailing` is the "syntactic end" of the command, so it contains all trailing whitespace and

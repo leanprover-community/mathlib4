@@ -30,9 +30,6 @@ compatibility condition `(r • s) • a = r • (s • a)`.
 
 @[expose] public section
 
-
-open scoped Pointwise
-
 universe u v w u₁ v₁
 
 variable (R : Type u) (S : Type v) (A : Type w) (B : Type u₁)
@@ -68,8 +65,6 @@ end Semiring
 end IsScalarTower
 
 namespace Subalgebra
-
-open IsScalarTower
 
 section Semiring
 
@@ -108,9 +103,11 @@ theorem restrictScalars_injective :
     Function.Injective (restrictScalars R : Subalgebra S A → Subalgebra R A) := fun U V H ↦
   ext fun x ↦ by rw [← mem_restrictScalars R, H, mem_restrictScalars]
 
-/-- Produces an `R`-algebra map from `U.restrictScalars R` given an `S`-algebra map from `U`.
+/--
+Produces an `R`-algebra map from `U.restrictScalars R` given an `S`-algebra map from `U`.
 
-This is a special case of `AlgHom.restrictScalars` that can be helpful in elaboration. -/
+This is a special case of `AlgHom.restrictScalars` that can be helpful in elaboration.
+-/
 @[simp]
 def ofRestrictScalars (U : Subalgebra S A) (f : U →ₐ[S] B) : U.restrictScalars R →ₐ[R] B :=
   f.restrictScalars R
@@ -147,8 +144,6 @@ end CommSemiring
 end Subalgebra
 
 namespace IsScalarTower
-
-open Subalgebra
 
 variable [CommSemiring R] [CommSemiring S] [CommSemiring A]
 variable [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]

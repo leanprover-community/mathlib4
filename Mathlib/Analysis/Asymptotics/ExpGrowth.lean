@@ -16,8 +16,8 @@ versions, using a `liminf` and a `limsup` respectively.
 
 ## Main definitions
 
-- `expGrowthInf`, `expGrowthSup`: respectively, `liminf` and `limsup` of `log (u n) / n`.
-- `expGrowthInfTopHom`, `expGrowthSupBotHom`: the functions `expGrowthInf`, `expGrowthSup`
+* `expGrowthInf`, `expGrowthSup`: respectively, `liminf` and `limsup` of `log (u n) / n`.
+* `expGrowthInfTopHom`, `expGrowthSupBotHom`: the functions `expGrowthInf`, `expGrowthSup`
   as homomorphisms preserving finitary `Inf`/`Sup` respectively.
 
 ## Tags

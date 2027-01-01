@@ -40,8 +40,6 @@ composition of partial equivs with `≫`.
 
 noncomputable section
 
-open TopologicalSpace
-
 variable {H : Type*}
 
 /- Notational shortcut for the composition of open partial homeomorphisms and partial equivs, i.e.,
@@ -83,7 +81,6 @@ the groupoid only depends on the values on the source.
 We use primes in the structure names as we will reformulate them below (without primes) using a
 `Membership` instance, writing `e ∈ G` instead of `e ∈ G.members`.
 -/
-
 
 /-- A structure groupoid is a set of open partial homeomorphisms of a topological space stable under
 composition and inverse. They appear in the definition of the smoothness class of a manifold. -/

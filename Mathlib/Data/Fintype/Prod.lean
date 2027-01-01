@@ -14,7 +14,6 @@ public import Mathlib.Data.Fintype.EquivFin
 
 public section
 
-
 open Function
 
 universe u v

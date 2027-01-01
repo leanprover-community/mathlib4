@@ -102,8 +102,7 @@ The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep 
 @[simp] lemma hom_id : (𝟙 A : A ⟶ A).hom = .id A.ρ := rfl
 
 /- Provided for rewriting. -/
-lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by
-  simp [Representation.IntertwiningMap.id]
+lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by simp
 
 @[simp] lemma hom_comp (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).hom = g.hom.comp f.hom := rfl
 
@@ -116,7 +115,7 @@ variable {A B} in
 
 variable {A B} in
 lemma hom_comm_apply (f : A ⟶ B) (g : G) (a : A) : f.hom (A.ρ g a) = B.ρ g (f.hom a) := by
-  simpa using congr($(f.hom.2 g) a)
+  simpa using congr($(f.hom.isIntertwining' g) a)
 
 variable {Z : Type w} [AddCommGroup Z] [Module k Z] {τ : Representation k G Z}
 
@@ -148,11 +147,9 @@ def mkIso (e : ρ.Equiv σ) : of ρ ≅ of σ where
   hom := ofHom e.toIntertwiningMap
   inv := ofHom e.symm.toIntertwiningMap
 
-@[simp]
 lemma mkIso_hom_hom_apply (e : ρ.Equiv σ) (x : X) :
     (mkIso e).hom.hom x = e.toLinearMap x := rfl
 
-@[simp]
 lemma mkIso_hom_hom_toLinearMap (e : ρ.Equiv σ) :
     (mkIso e).hom.hom.toLinearMap = e.toLinearMap := rfl
 
@@ -292,7 +289,6 @@ lemma trivial_V {V : Type w} [AddCommGroup V] [Module k V] : (trivial k G V).V =
 lemma trivial_ρ {V : Type w} [AddCommGroup V] [Module k V] (g : G) :
     (trivial k G V).ρ g = LinearMap.id := rfl
 
-@[simp]
 lemma trivial_ρ_apply {V : Type w} [AddCommGroup V] [Module k V] (g : G) (v : V) :
     (trivial k G V).ρ g v = v := rfl
 
@@ -439,7 +435,7 @@ def trivialFunctor : ModuleCat.{w} k ⥤ Rep.{w} k G where
 /-- A predicate for representations that fix every element. -/
 abbrev IsTrivial (A : Rep k G) := A.ρ.IsTrivial
 
-instance (X : ModuleCat k) : ((trivialFunctor k G).obj X).IsTrivial where
+instance (X : ModuleCat.{w} k) : ((trivialFunctor k G).obj X).IsTrivial where
 
 instance {V : Type w} [AddCommGroup V] [Module k V] :
     IsTrivial (Rep.trivial k G V) where
@@ -481,7 +477,7 @@ variable (k G)
 def RepToAction : Rep.{w} k G ⥤ Action (ModuleCat.{w} k) G where
   obj X := ⟨.of k X, (ModuleCat.endRingEquiv (.of k X)).symm.toMonoidHom.comp X.ρ⟩
   map f := ⟨f.toModuleCatHom, fun g ↦ ModuleCat.hom_ext <| by
-    simp [ModuleCat.endRingEquiv, f.hom.2]⟩
+    simp [ModuleCat.endRingEquiv, f.hom.isIntertwining']⟩
 
 lemma RepToAction_obj (X : Rep.{w} k G) : (RepToAction k G).obj X =
   ⟨.of k X, (ModuleCat.endRingEquiv (.of k X)).symm.toMonoidHom.comp X.ρ⟩ := rfl
@@ -522,15 +518,15 @@ instance : (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).Additive where
 
 /-- Forgetting `Rep` to `ModuleCat` is the same as first map to `Action`
   then forget to `ModuleCat`. -/
-abbrev forgetNatIsoActionForget : forget₂ (Rep.{w} k G) (ModuleCat k) ≅ (RepToAction k G) ⋙
-    Action.forget (ModuleCat k) G := .refl _
+abbrev forgetNatIsoActionForget : forget₂ (Rep.{w} k G) (ModuleCat.{w} k) ≅ (RepToAction k G) ⋙
+    Action.forget (ModuleCat.{w} k) G := .refl _
 
 instance preservesLimits_forget :
-    Limits.PreservesLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+    Limits.PreservesLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.preservesLimits_of_natIso (forgetNatIsoActionForget k G).symm
 
 instance preservesColimits_forget :
-    Limits.PreservesColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+    Limits.PreservesColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.preservesColimits_of_natIso (forgetNatIsoActionForget k G).symm
 
 variable {k G}
@@ -576,10 +572,10 @@ instance : Limits.HasLimits (Rep.{w} k G) :=
 instance : Limits.HasColimits (Rep.{w} k G) :=
   Adjunction.has_colimits_of_equivalence (repIsoAction k G).functor
 
-instance : Limits.ReflectsLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+instance : Limits.ReflectsLimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.reflectsLimits_of_reflectsIsomorphisms
 
-instance : Limits.ReflectsColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat k)) :=
+instance : Limits.ReflectsColimitsOfSize.{w, w} (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)) :=
   Limits.reflectsColimits_of_reflectsIsomorphisms
 
 instance : Abelian (Rep.{w} k G) := abelianOfEquivalence (RepToAction k G)
@@ -651,8 +647,8 @@ abbrev homLinearEquiv (X Y : Rep k G) : (X ⟶ Y) ≃ₗ[k] (X.ρ.IntertwiningMa
 
 section monoidal
 
-open MonoidalCategory CategoryTheory Representation.IntertwiningMap
-  Representation.TensorProduct
+open Representation.IntertwiningMap Representation.TensorProduct
+open scoped MonoidalCategory
 
 instance : MonoidalCategory (Rep.{u} k G) where
   tensorObj X Y := of (X.ρ.tprod Y.ρ)
@@ -702,7 +698,7 @@ lemma of_tensor {X Y : Type u} [AddCommGroup X] [AddCommGroup Y] [Module k X] [M
 lemma hom_hom_associator {X Y Z : Rep k G} : (α_ X Y Z).hom.hom =
     (Representation.TensorProduct.assoc X.ρ Y.ρ Z.ρ).toIntertwiningMap := by
   ext1
-  refine TensorProduct.ext_threefold fun x y z ↦ by rfl
+  exact TensorProduct.ext_threefold fun x y z ↦ by rfl
 
 @[simp]
 lemma hom_inv_associator {X Y Z : Rep k G} : (α_ X Y Z).inv.hom =
@@ -762,7 +758,7 @@ instance : SymmetricCategory (Rep.{u} k G) where
 end monoidal
 
 section MonoidalClosed
-open MonoidalCategory Action
+open scoped MonoidalCategory
 
 variable {G : Type v} [Group G] (A B C : Rep.{w} k G)
 
@@ -934,13 +930,13 @@ abbrev freeLiftLEquiv :
   homLinearEquiv _ _ ≪≫ₗ Representation.freeLiftLEquiv A.ρ α
 
 lemma free_ext (f g : free k G α ⟶ A)
-    (h : ∀ i : α, f.hom (single i (.single 1 1)) = g.hom (single i (.single 1 1))) : f = g := by
-  exact (freeLiftLEquiv k G α A).injective (funext_iff.2 h)
+    (h : ∀ i : α, f.hom (single i (.single 1 1)) = g.hom (single i (.single 1 1))) : f = g :=
+  (freeLiftLEquiv k G α A).injective (funext_iff.2 h)
 
 variable {A}
 section
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable (A B : Rep.{u} k G) (α : Type u) [DecidableEq α]
 
@@ -969,7 +965,7 @@ end Finsupp
 
 /-- The monoidal functor sending a type `H` with a `G`-action to the induced `k`-linear
 `G`-representation on `k[H].` -/
-@[simps]
+@[simps map]
 abbrev linearization : Action (Type w) G ⥤ Rep.{max w u} k G where
   obj X := .of <| .linearize k G X
   map f := Rep.ofHom <| Representation.linearizeMap f
@@ -1003,13 +999,9 @@ instance : (linearization k G).Monoidal where
 
 variable {k G}
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
-
-open scoped MonoidalCategory
-
 section
 
-open MonoidalCategory Representation.LinearizeMonoidal
+open Representation.LinearizeMonoidal
 
 lemma μ_def {X Y : Action (Type u) G} : Functor.LaxMonoidal.μ (linearization k G) X Y =
     ofHom (μ X Y) := rfl

@@ -16,10 +16,7 @@ and pullbacks/pushouts over a zero object are products/coproducts.
 
 @[expose] public section
 
-
 noncomputable section
-
-open CategoryTheory
 
 variable {C : Type*} [Category* C]
 
@@ -27,7 +24,7 @@ namespace CategoryTheory.Limits
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /-- The limit cone for the product with a zero object. -/
 def binaryFanZeroLeft (X : C) : BinaryFan (0 : C) X :=

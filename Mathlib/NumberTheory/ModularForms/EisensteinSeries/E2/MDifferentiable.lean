@@ -18,11 +18,10 @@ the Dedekind eta function.
 
 public section
 
-open UpperHalfPlane hiding I
-open Real Complex EisensteinSeries ModularForm
+open UpperHalfPlane Complex EisensteinSeries ModularForm
+open scoped Real
 
 open scoped Manifold
-
 
 --This proof was provided by Gauss to the sphere packing project.
 /-- The weight 2 Eisenstein series `E2` is MDifferentiable -/

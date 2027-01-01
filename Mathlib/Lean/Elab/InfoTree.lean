@@ -14,9 +14,6 @@ import Lean.Elab.Term.TermElabM
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additions to `Lean.Elab.InfoTree.Main`
 -/
@@ -25,7 +22,6 @@ public section
 
 namespace Lean.Elab
 
-open Lean.Meta
 open Lean.Meta.Tactic.TryThis
 
 /--
@@ -54,7 +50,7 @@ namespace InfoTree
 Finds the first result of `← f ctx info children` which is `some a`, descending the
 tree from the top. Merges and updates contexts as it descends the tree.
 
-`f` is **only** evaluated on nodes when some context is present. An initial context should be
+`f` is *only* evaluated on nodes when some context is present. An initial context should be
 provided via the `ctx?` argument if invoking `findSomeM?` during a larger traversal of the
 infotree. A failure to provide `ctx? := some ctx` when `t` is not the outermost `InfoTree` is thus
 likely to cause `findSomeM?` to always return `none`.
@@ -80,7 +76,7 @@ where
 Finds the first result of `f ctx info children` which is `some a`, descending the
 tree from the top. Merges and updates contexts as it descends the tree.
 
-`f` is **only** evaluated on nodes when some context is present. An initial context should be
+`f` is *only* evaluated on nodes when some context is present. An initial context should be
 provided via the `ctx?` argument if invoking `findSome?` during a larger traversal of the infotree.
 A failure to provide `ctx? := some ctx` when `t` is not the outermost `InfoTree` is thus likely to
 cause `findSome?` to always return `none`.
@@ -93,7 +89,7 @@ def findSome? {α} (f : ContextInfo → Info → PersistentArray InfoTree → Op
 Returns the value of `f ctx info children` on the outermost `.node info children` which has
 context, having merged and updated contexts appropriately.
 
-If `ctx?` is `some ctx`, `ctx` is used as an initial context. A `ctx?` of `none` should **only** be
+If `ctx?` is `some ctx`, `ctx` is used as an initial context. A `ctx?` of `none` should *only* be
 used when operating on the first node of the entire infotree. Otherwise, it is likely that no
 context will be found.
 -/
@@ -105,7 +101,7 @@ def onHighestNode? {α} (t : InfoTree) (ctx? : Option ContextInfo)
 Returns the context and `info` on the outermost `.node info _` which has
 context, having merged and updated contexts appropriately.
 
-If `ctx?` is `some ctx`, `ctx` is used as an initial context. A `ctx?` of `none` should **only** be
+If `ctx?` is `some ctx`, `ctx` is used as an initial context. A `ctx?` of `none` should *only* be
 used when operating on the first node of the entire infotree. Otherwise, it is likely that no
 context will be found.
 -/

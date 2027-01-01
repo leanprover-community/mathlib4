@@ -15,8 +15,7 @@ public import Mathlib.Tactic.NormNum.Basic
 This file provides a `norm_num` extension to prove that natural numbers are prime and compute
 its minimal factor. Todo: compute the list of all factors.
 
-
-## Implementation Notes
+## Implementation notes
 
 For numbers larger than 25 bits, the primality proof produced by `norm_num` is an expression
 that is thousands of levels deep, and the Lean kernel seems to raise a stack overflow when
@@ -29,7 +28,8 @@ Note: `evalMinFac.aux` does not raise a stack overflow, which can be checked by 
 
 public meta section
 
-open Nat Qq Lean Meta
+open Nat Lean Meta
+open scoped Qq
 
 namespace Mathlib.Meta.NormNum
 
@@ -200,7 +200,6 @@ theorem isNat_not_prime {n n' : ℕ} (h : IsNat n n') : ¬n'.Prime → ¬n.Prime
         evalMinFac.core nn nn q(.raw_refl _) n' | failure
       return .isTrue q(isNat_prime_2 $pn $r $p2n)
   core
-
 
 end NormNum
 

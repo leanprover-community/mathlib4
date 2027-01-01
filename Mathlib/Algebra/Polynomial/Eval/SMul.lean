@@ -13,6 +13,7 @@ import Mathlib.Algebra.Polynomial.Degree.Support
 # Evaluating polynomials and scalar multiplication
 
 ## Main results
+
 * `eval₂_smul`, `eval_smul`, `map_smul`, `comp_smul`: the functions preserve scalar multiplication
 * `Polynomial.leval`: `Polynomial.eval` as linear map
 -/
@@ -22,8 +23,6 @@ import Mathlib.Algebra.Polynomial.Degree.Support
 noncomputable section
 
 open Finset
-
-open Polynomial
 
 namespace Polynomial
 

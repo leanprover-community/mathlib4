@@ -17,36 +17,36 @@ import Mathlib.Tactic.NormNum.DivMod
 
 This file defines Coxeter groups and Coxeter systems.
 
-Let `B` be a (possibly infinite) type, and let $M = (M_{i,i'})_{i, i' \in B}$ be a matrix
-of natural numbers. Further assume that $M$ is a *Coxeter matrix* (`CoxeterMatrix`); that is, $M$ is
-symmetric and $M_{i,i'} = 1$ if and only if $i = i'$. The *Coxeter group* associated to $M$
+Let `B` be a (possibly infinite) type, and let $`M = (M_{i,i'})_{i, i' \in B}` be a matrix
+of natural numbers. Further assume that `M` is a _Coxeter matrix_ (`CoxeterMatrix`); that is, `M` is
+symmetric and $`M_{i,i'} = 1` if and only if `i = i'`. The _Coxeter group_ associated to `M`
 (`CoxeterMatrix.Group`) has the presentation
-$$\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.$$
-The elements $s_i$ are called the *simple reflections* (`CoxeterMatrix.simple`) of the Coxeter
+$$`\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.`
+The elements $`s_i` are called the _simple reflections_ (`CoxeterMatrix.simple`) of the Coxeter
 group. Note that every simple reflection is an involution.
 
-A *Coxeter system* (`CoxeterSystem`) is a group $W$, together with an isomorphism between $W$ and
-the Coxeter group associated to some Coxeter matrix $M$. By abuse of language, we also say that $W$
-is a Coxeter group (`IsCoxeterGroup`), and we may speak of the simple reflections $s_i \in W$
+A _Coxeter system_ (`CoxeterSystem`) is a group `W`, together with an isomorphism between `W` and
+the Coxeter group associated to some Coxeter matrix `M`. By abuse of language, we also say that `W`
+is a Coxeter group (`IsCoxeterGroup`), and we may speak of the simple reflections $`s_i \in W`
 (`CoxeterSystem.simple`). We state all of our results about Coxeter groups in terms of Coxeter
 systems where possible.
 
-Let $W$ be a group equipped with a Coxeter system. For all monoids $G$ and all functions
-$f \colon B \to G$ whose values satisfy the Coxeter relations, we may lift $f$ to a multiplicative
-homomorphism $W \to G$ (`CoxeterSystem.lift`) in a unique way.
+Let `W` be a group equipped with a Coxeter system. For all monoids `G` and all functions
+$`f \colon B \to G` whose values satisfy the Coxeter relations, we may lift `f` to a multiplicative
+homomorphism $`W \to G` (`CoxeterSystem.lift`) in a unique way.
 
-A *word* is a sequence of elements of $B$. The word $(i_1, \ldots, i_\ell)$ has a corresponding
-product $s_{i_1} \cdots s_{i_\ell} \in W$ (`CoxeterSystem.wordProd`). Every element of $W$ is the
+A _word_ is a sequence of elements of `B`. The word $`(i_1, \ldots, i_\ell)` has a corresponding
+product $`s_{i_1} \cdots s_{i_\ell} \in W` (`CoxeterSystem.wordProd`). Every element of `W` is the
 product of some word (`CoxeterSystem.wordProd_surjective`). The words that alternate between two
-elements of $B$ (`CoxeterSystem.alternatingWord`) are particularly important.
+elements of `B` (`CoxeterSystem.alternatingWord`) are particularly important.
 
-## Implementation details
+## Implementation notes
 
-Much of the literature on Coxeter groups conflates the set $S = \{s_i : i \in B\} \subseteq W$ of
-simple reflections with the set $B$ that indexes the simple reflections. This is usually permissible
-because the simple reflections $s_i$ of any Coxeter group are all distinct (a nontrivial fact that
-we do not prove in this file). In contrast, we try not to refer to the set $S$ of simple
-reflections unless necessary; instead, we state our results in terms of $B$ wherever possible.
+Much of the literature on Coxeter groups conflates the set $`S = \{s_i : i \in B\} \subseteq W` of
+simple reflections with the set `B` that indexes the simple reflections. This is usually permissible
+because the simple reflections $`s_i` of any Coxeter group are all distinct (a nontrivial fact that
+we do not prove in this file). In contrast, we try not to refer to the set `S` of simple
+reflections unless necessary; instead, we state our results in terms of `B` wherever possible.
 
 ## Main definitions
 
@@ -62,20 +62,19 @@ reflections unless necessary; instead, we state our results in terms of $B$ wher
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] chapter IV
-  pages 4--5, 13--15
-
-* [J. Baez, *Coxeter and Dynkin Diagrams*](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_], Chapter IV,
+  pages 4–5, 13–15
+* [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 
 ## TODO
 
 * The simple reflections of a Coxeter system are distinct.
 * Introduce some ways to actually construct some Coxeter groups. For example, given a Coxeter matrix
-  $M : B \times B \to \mathbb{N}$, a real vector space $V$, a basis $\{\alpha_i : i \in B\}$
-  and a bilinear form $\langle \cdot, \cdot \rangle \colon V \times V \to \mathbb{R}$ satisfying
-  $$\langle \alpha_i, \alpha_{i'}\rangle = - \cos(\pi / M_{i,i'}),$$ one can form the subgroup of
-  $GL(V)$ generated by the reflections in the $\alpha_i$, and it is a Coxeter group. We can use this
-  to combinatorially describe the Coxeter groups of type $A$, $B$, $D$, and $I$.
+  $`M : B \times B \to \mathbb{N}`, a real vector space `V`, a basis $`\{\alpha_i : i \in B\}`
+  and a bilinear form $`\langle \cdot, \cdot \rangle \colon V \times V \to \mathbb{R}` satisfying
+  $$`\langle \alpha_i, \alpha_{i'}\rangle = - \cos(\pi / M_{i,i'}),` one can form the subgroup of
+  `GL(V)` generated by the reflections in the $`\alpha_i`, and it is a Coxeter group. We can use
+  this to combinatorially describe the Coxeter groups of type `A`, `B`, `D`, and `I`.
 * State and prove Matsumoto's theorem.
 * Classify the finite Coxeter groups.
 
@@ -88,24 +87,24 @@ coxeter system, coxeter group
 
 open Function Set List
 
-/-! ### Coxeter groups -/
+/-! ### The Coxeter group of a Coxeter matrix -/
 
 namespace CoxeterMatrix
 
 variable {B B' : Type*} (M : CoxeterMatrix B) (e : B ≃ B')
 
-/-- The Coxeter relation associated to a Coxeter matrix $M$ and two indices $i, i' \in B$.
-That is, the relation $(s_i s_{i'})^{M_{i, i'}}$, considered as an element of the free group
-on $\{s_i\}_{i \in B}$.
-If $M_{i, i'} = 0$, then this is the identity, indicating that there is no relation between
-$s_i$ and $s_{i'}$. -/
+/-- The Coxeter relation associated to a Coxeter matrix `M` and two indices $`i, i' \in B`.
+That is, the relation $`(s_i s_{i'})^{M_{i, i'}}`, considered as an element of the free group
+on $`\{s_i\}_{i \in B}`.
+If $`M_{i, i'} = 0`, then this is the identity, indicating that there is no relation between
+$`s_i` and $`s_{i'}`. -/
 def relation (i i' : B) : FreeGroup B := (FreeGroup.of i * FreeGroup.of i') ^ M i i'
 
-/-- The set of all Coxeter relations associated to the Coxeter matrix $M$. -/
+/-- The set of all Coxeter relations associated to the Coxeter matrix `M`. -/
 def relationsSet : Set (FreeGroup B) := range <| uncurry M.relation
 
-/-- The Coxeter group associated to a Coxeter matrix $M$; that is, the group
-$$\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.$$ -/
+/-- The Coxeter group associated to a Coxeter matrix `M`; that is, the group
+$$`\langle \{s_i\}_{i \in B} \vert \{(s_i s_{i'})^{M_{i, i'}}\}_{i, i' \in B} \rangle.` -/
 protected abbrev Group : Type _ := PresentedGroup M.relationsSet
 
 /-- The simple reflection of the Coxeter group `M.Group` at the index `i`. -/
@@ -159,14 +158,11 @@ theorem simple_sq (i : B) : M.simple i ^ 2 = 1 :=
 
 @[simp]
 theorem inv_simple (i : B) : (M.simple i)⁻¹ = M.simple i :=
-  (eq_inv_of_mul_eq_one_right (M.simple_mul_simple_self i)).symm
+  inv_eq_of_mul_eq_one_right (M.simple_mul_simple_self i)
 
 @[simp]
-theorem simple_mul_simple_pow (i i' : B) : (M.simple i * M.simple i') ^ M i i' = 1 := by
-  have : (FreeGroup.of i * FreeGroup.of i') ^ M i i' ∈ M.relationsSet := ⟨(i, i'), rfl⟩
-  have : (PresentedGroup.mk _ ((FreeGroup.of i * FreeGroup.of i') ^ M i i') : M.Group) = 1 :=
-    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure this)
-  exact this
+theorem simple_mul_simple_pow (i i' : B) : (M.simple i * M.simple i') ^ M i i' = 1 :=
+  (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure ⟨(i, i'), rfl⟩)
 
 @[simp]
 theorem simple_mul_simple_pow' (i i' : B) : (M.simple i' * M.simple i) ^ M i i' = 1 :=
@@ -175,6 +171,7 @@ theorem simple_mul_simple_pow' (i i' : B) : (M.simple i' * M.simple i) ^ M i i' 
 theorem subgroupClosure_range_simple : Subgroup.closure (range M.simple) = ⊤ :=
   PresentedGroup.closure_range_of _
 
+open Pointwise in
 theorem submonoidClosure_range_simple : Submonoid.closure (range M.simple) = ⊤ := by
   have : range M.simple = range M.simple ∪ (range M.simple)⁻¹ := by
     simp_rw [inv_range, inv_simple, union_self]
@@ -220,6 +217,8 @@ protected def reindex (e : B ≃ B') : CoxeterSystem (M.reindex e) W :=
 /-- Push a Coxeter system through a group isomorphism. -/
 @[simps]
 protected def map (e : W ≃* H) : CoxeterSystem M H := ⟨e.symm.trans cs.mulEquiv⟩
+
+/-! #### Simple reflections -/
 
 /-- The simple reflection of `W` at the index `i`. -/
 def simple (i : B) : W := cs.mulEquiv.symm (M.simple i)
@@ -285,13 +284,14 @@ theorem commute_simple_of_eq_two {i i'} (h : M i i' = 2) : Commute (s i) (s i') 
 /-- The simple reflections of `W` generate `W` as a group. -/
 theorem subgroupClosure_range_simple : Subgroup.closure (range cs.simple) = ⊤ := by
   unfold simple
-  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← MonoidHom.map_closure,
+  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← Subgroup.map_closure,
     CoxeterMatrix.subgroupClosure_range_simple, Subgroup.map_top]
   exact MonoidHom.range_eq_top.2 (MulEquiv.surjective _)
 
 @[deprecated (since := "2026-11-08")]
 alias subgroup_closure_range_simple := subgroupClosure_range_simple
 
+open scoped Pointwise in
 /-- The simple reflections of `W` generate `W` as a monoid. -/
 theorem submonoidClosure_range_simple : Submonoid.closure (range cs.simple) = ⊤ := by
   have : range cs.simple = range cs.simple ∪ (range cs.simple)⁻¹ := by
@@ -301,7 +301,7 @@ theorem submonoidClosure_range_simple : Submonoid.closure (range cs.simple) = �
 @[deprecated (since := "2026-11-08")]
 alias submonoid_closure_range_simple := submonoidClosure_range_simple
 
-/-! ### Induction principles for Coxeter systems -/
+/-! #### Induction principles for Coxeter systems -/
 
 /-- If `p : W → Prop` holds for all simple reflections, it holds for the identity, and it is
 preserved under multiplication, then it holds for all elements of `W`. -/
@@ -340,7 +340,7 @@ theorem simple_induction_right {p : W → Prop} (w : W) (one : p 1)
     rw [Set.mem_range] at mi
     exact mi.choose_spec ▸ mul_simple_right _ _ ih
 
-/-! ### Homomorphisms from a Coxeter group -/
+/-! #### Homomorphisms from a Coxeter group -/
 
 /-- If two homomorphisms with domain `W` agree on all simple reflections, then they are equal. -/
 theorem ext_simple {G : Type*} [MulOneClass G] {φ₁ φ₂ : W →* G} (h : ∀ i, φ₁ (s i) = φ₂ (s i)) :
@@ -401,7 +401,7 @@ theorem injective_simple : Injective (simple : CoxeterSystem M W → B → W) :=
 
 end CoxeterSystem
 
-/-! ### Product of Coxeter systems -/
+/-! #### Product of Coxeter systems -/
 
 namespace CoxeterMatrix
 variable {B B' : Type*} (M : CoxeterMatrix B) (N : CoxeterMatrix B')
@@ -453,13 +453,13 @@ private def groupProdInv : M.Group × N.Group →* (prod M N).Group :=
       exact commute_simple_of_eq_two (prod M N).toCoxeterSystem (prod_inl_inr ..)
     · suffices (⊤ : Subgroup _).map (prodLeft M N) =
           .closure (.range ((M.prod N).simple ∘ .inl)) by apply this.le; simp
-      rw [← M.subgroupClosure_range_simple, MonoidHom.map_closure]
+      rw [← M.subgroupClosure_range_simple, Subgroup.map_closure]
       congr
       ext
       simp [prodLeft_simple]
     · suffices (⊤ : Subgroup _).map (prodRight M N) =
           .closure (.range ((M.prod N).simple ∘ .inr)) by apply this.le; simp
-      rw [← N.subgroupClosure_range_simple, MonoidHom.map_closure]
+      rw [← N.subgroupClosure_range_simple, Subgroup.map_closure]
       congr
       ext
       simp [prodRight_simple]
@@ -525,7 +525,7 @@ instance [IsCoxeterGroup W] [IsCoxeterGroup H] : IsCoxeterGroup (W × H) where
     obtain ⟨B, M, ⟨cs⟩⟩ := IsCoxeterGroup.nonempty_system W
     obtain ⟨B', N, ⟨cs'⟩⟩ := IsCoxeterGroup.nonempty_system H
     exact ⟨_, _, ⟨cs.prod cs'⟩⟩
-
+    
 /-! ### Words -/
 
 /-- The product of the simple reflections of `W` corresponding to the indices in `ω`. -/
@@ -613,7 +613,7 @@ lemma listTake_alternatingWord (i j : B) (p k : ℕ) (h : k < 2 * p) :
     if Even k then alternatingWord i j k else alternatingWord j i k := by
   induction k with
     | zero =>
-      simp only [take_zero, Even.zero, ↓reduceIte, alternatingWord]
+      simp [Even.zero, ↓reduceIte, alternatingWord]
     | succ k h' =>
       have hk : k < 2 * p := by lia
       apply h' at hk

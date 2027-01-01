@@ -24,7 +24,8 @@ universe v v₂ u u₂
 
 namespace CategoryTheory
 
-open Category Limits MonoidalCategory CartesianMonoidalCategory
+open Limits CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] {Y : C}
 
@@ -61,7 +62,7 @@ scoped notation:30 B " ^^ " A:30 => (ihom A).obj B
 
 end CartesianClosed
 
-open CartesianClosed
+open scoped CartesianClosed
 
 /-- The internal element which points at the given morphism. -/
 def internalizeHom {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] {A Y : C} [Closed A]
@@ -128,7 +129,8 @@ section Functor
 
 variable [CartesianMonoidalCategory D]
 
-/-- Transport the property of being Cartesian closed across an equivalence of categories.
+/--
+Transport the property of being Cartesian closed across an equivalence of categories.
 
 Note we didn't require any coherence between the choice of finite products here, since we transport
 along the `prodComparison` isomorphism.

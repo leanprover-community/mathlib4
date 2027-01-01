@@ -31,10 +31,9 @@ an s-finite kernel.
 
 @[expose] public section
 
+open MeasureTheory CompleteLattice
 
-open MeasureTheory ProbabilityTheory CompleteLattice
-
-open scoped MeasureTheory ENNReal NNReal
+open scoped ENNReal NNReal
 
 namespace ProbabilityTheory.Kernel
 
