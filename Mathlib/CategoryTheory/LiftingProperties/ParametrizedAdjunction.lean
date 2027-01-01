@@ -15,7 +15,6 @@ If we have a parametrized adjunction `adj₂ : F ⊣₂ G`,
 we show that `sq₁₂.ι` has the left lifting property with respect to
 `f₃` if and only if `f₂` has the left lifting property with respect
 to `sq₁₃.π`: this is the lemma `ParametrizedAdjunction.hasLiftingProperty_iff`.
-
 -/
 
 @[expose] public section
@@ -23,8 +22,6 @@ to `sq₁₃.π`: this is the lemma `ParametrizedAdjunction.hasLiftingProperty_i
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
-
-open Opposite
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃]

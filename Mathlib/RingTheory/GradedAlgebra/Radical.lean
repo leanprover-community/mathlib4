@@ -8,8 +8,9 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
 /-!
+# Radicals of homogeneous ideals
 
-This file contains a proof that the radical of any homogeneous ideal is a homogeneous ideal
+This file contains a proof that the radical of any homogeneous ideal is a homogeneous ideal.
 
 ## Main statements
 
@@ -23,7 +24,7 @@ This file contains a proof that the radical of any homogeneous ideal is a homoge
 * `HomogeneousIdeal.radical`: for any `I : HomogeneousIdeal 𝒜`, `I.radical` is the
   radical of `I` as a `HomogeneousIdeal 𝒜`.
 
-## Implementation details
+## Implementation notes
 
 Throughout this file, the indexing type `ι` of grading is assumed to be a
 linearly ordered cancellative monoid. This might be stronger than necessary but cancelling
@@ -36,7 +37,6 @@ homogeneous, radical
 -/
 
 @[expose] public section
-
 
 open GradedRing DirectSum SetLike Finset
 
@@ -57,7 +57,7 @@ theorem Ideal.IsHomogeneous.isPrime_of_homogeneous_mem_or_mem {I : Ideal A} (hI 
       /-
         The idea of the proof is the following :
         since `x * y ∈ I` and `I` homogeneous, then `proj i (x * y) ∈ I` for any `i : ι`.
-        Then consider two sets `{i ∈ x.support | xᵢ ∉ I}` and `{j ∈ y.support | yⱼ ∉ J}`;
+        Then consider two sets `{i ∈ x.support | xᵢ ∉ I}` and `{j ∈ y.support | yⱼ ∉ J}`
         let `max₁, max₂` be the maximum of the two sets, then `proj (max₁ + max₂) (x * y) ∈ I`.
         Then, `proj max₁ x ∉ I` and `proj max₂ j ∉ I`
         but `proj i x ∈ I` for all `max₁ < i` and `proj j y ∈ I` for all `max₂ < j`.

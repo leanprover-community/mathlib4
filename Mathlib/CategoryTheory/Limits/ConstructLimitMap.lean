@@ -31,7 +31,7 @@ variable {C : Type u₁} [Category.{v₁} C] {I : Type u₂} [Category.{v₂} I]
 
 namespace ConstructLimitMap
 
-variable {c : Cone D} {c' : Cone D'} (hc : IsLimit c) (hc' : IsLimit c') (f : c.pt ⟶ c'.pt)
+variable {c : Cone D} {c' : Cone D'} (hc : IsLimit c) (f : c.pt ⟶ c'.pt)
 
 private abbrev left (c : Cone D) : I ⥤ Under c.pt :=
   c.toStructuredArrow ⋙ StructuredArrow.toUnder c.pt D
@@ -39,7 +39,6 @@ private abbrev left (c : Cone D) : I ⥤ Under c.pt :=
 private abbrev right (c' : Cone D') (f : c.pt ⟶ c'.pt) : I' ⥤ Under c.pt :=
   (c'.toStructuredArrow ⋙ StructuredArrow.toUnder c'.pt D') ⋙ Under.map f
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The tautological natural transformation on the comma category of `f`-compatible squares,
 inducing `f` on limits (see `ConstructLimitMap.eq_isLimitMap`). -/
 @[simps]
@@ -51,7 +50,6 @@ variable [IsCofiltered I] [∀ i : I', PreservesColimit D.op (yoneda.obj (D'.obj
 
 include hc
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma isCofiltered_costructuredArrow (i' : I') :
     IsCofiltered (CostructuredArrow (left c) ((right c' f).obj i')) := by
   refine isCofiltered_costructuredArrow_of_isCofiltered_of_exists _ _ ?_ ?_
@@ -67,8 +65,6 @@ private lemma initial_snd : (Comma.snd (left c) (right c' f)).Initial := by
     have := isCofiltered_costructuredArrow hc f i'
     IsCofiltered.isConnected _
   exact Comma.initial_snd_of_isConnected_costructuredArrow _ _
-
-variable [IsCofiltered I']
 
 end ConstructLimitMap
 

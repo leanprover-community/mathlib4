@@ -21,9 +21,7 @@ commute with base change, as expressed by `IsBaseChange`.
 In particular, localization of modules commutes with binary and finite products.
 
 * `IsBaseChange.directSum`: base change for direct sums
-
 * Homomorphism modules
-
 -/
 
 public section
@@ -109,7 +107,7 @@ namespace IsBaseChange
 
 section DirectSum
 
-open TensorProduct LinearMap DirectSum
+open TensorProduct DirectSum
 
 variable {ι : Type*}
     {N : ι → Type*} [(i : ι) → AddCommMonoid (N i)] [(i : ι) → Module R (N i)]

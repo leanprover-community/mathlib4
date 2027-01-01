@@ -19,7 +19,8 @@ In particular if we take `R` to be `ℤ`, then this collapses into the tensor pr
 
 @[expose] public section
 
-open TensorProduct Function
+open Function
+open scoped TensorProduct
 
 variable {ι R' R : Type*} {A : ι → Type*}
 
@@ -76,7 +77,7 @@ nonrec theorem _root_.Commute.tprod {a₁ a₂ : Π i, A i} (ha : Commute a₁ a
 
 lemma smul_tprod_mul_smul_tprod (r s : R) (x y : Π i, A i) :
     (r • tprod R x) * (s • tprod R y) = (r * s) • tprod R (x * y) := by
-  simp only [mul_def, map_smul, LinearMap.smul_apply, mul_tprod_tprod, mul_comm r s, mul_smul]
+  simp [mul_def, mul_comm r s, mul_smul]
 
 instance instNonUnitalNonAssocSemiring : NonUnitalNonAssocSemiring (⨂[R] i, A i) where
   __ := instMul
@@ -124,11 +125,7 @@ variable [CommSemiring R] [∀ i, NonUnitalSemiring (A i)]
 variable [∀ i, Module R (A i)] [∀ i, SMulCommClass R (A i) (A i)] [∀ i, IsScalarTower R (A i) (A i)]
 
 protected lemma mul_assoc (x y z : ⨂[R] i, A i) : mul (mul x y) z = mul x (mul y z) := by
-  -- restate as an equality of morphisms so that we can use `ext`
-  suffices LinearMap.llcomp R _ _ _ mul ∘ₗ mul =
-      (LinearMap.llcomp R _ _ _ LinearMap.lflip.toLinearMap <|
-        LinearMap.llcomp R _ _ _ mul.flip ∘ₗ mul).flip by
-    congrm $this x y z
+  apply mul.assoc_iff.mpr
   ext x y z
   dsimp [← mul_def]
   simpa only [tprod_mul_tprod] using congr(tprod R $(mul_assoc x y z))
@@ -155,8 +152,7 @@ instance instAlgebra : Algebra R' (⨂[R] i, A i) where
   { toFun := (· • 1)
     map_one' := by simp
     map_mul' r s := show (r * s) • 1 = mul (r • 1) (s • 1) by
-      rw [LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower, LinearMap.smul_apply, mul_comm,
-        mul_smul]
+      rw [LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower, smul_apply, mul_comm, mul_smul]
       congr
       change (1 : ⨂[R] i, A i) = 1 * 1
       rw [mul_one]
@@ -165,13 +161,13 @@ instance instAlgebra : Algebra R' (⨂[R] i, A i) where
   commutes' r x := by
     simp only [RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
     change mul _ _ = mul _ _
-    rw [LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower, LinearMap.smul_apply]
+    rw [LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower, smul_apply]
     change r • (1 * x) = r • (x * 1)
     rw [mul_one, one_mul]
   smul_def' r x := by
     simp only [RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
     change _ = mul _ _
-    rw [LinearMap.map_smul_of_tower, LinearMap.smul_apply]
+    rw [LinearMap.map_smul_of_tower, smul_apply]
     change _ = r • (1 * x)
     rw [one_mul]
 
@@ -181,7 +177,7 @@ lemma algebraMap_apply (r : R') (i : ι) [DecidableEq ι] :
   have : Pi.mulSingle i (algebraMap R' (A i) r) = update (fun i ↦ 1) i (r • 1) := by
     rw [Algebra.algebraMap_eq_smul_one]; rfl
   rw [this, ← smul_one_smul R r (1 : A i), MultilinearMap.map_update_smul, update_eq_self,
-    smul_one_smul, Pi.one_def]
+    RingHom.id_apply, smul_one_smul, Pi.one_def]
 
 /--
 The map `Aᵢ ⟶ ⨂ᵢ Aᵢ` given by `a ↦ 1 ⊗ ... ⊗ a ⊗ 1 ⊗ ...`
@@ -192,7 +188,7 @@ def singleAlgHom [DecidableEq ι] (i : ι) : A i →ₐ[R] ⨂[R] i, A i where
   map_one' := by simp only [map_one]; rfl
   map_mul' a a' := by simp [map_mul]
   map_zero' := MultilinearMap.map_update_zero _ _ _
-  map_add' _ _ := MultilinearMap.map_update_add _ _ _ _ _
+  map_add' _ _ := MultilinearMap.map_update_add ..
   commutes' r := show tprodCoeff R _ _ = r • tprodCoeff R _ _ by
     rw [Algebra.algebraMap_eq_smul_one, ← Pi.one_apply, MonoidHom.mulSingle_apply, Pi.mulSingle,
       smul_tprodCoeff]
@@ -202,8 +198,7 @@ def singleAlgHom [DecidableEq ι] (i : ι) : A i →ₐ[R] ⨂[R] i, A i where
 Lifting a multilinear map to an algebra homomorphism from tensor product
 -/
 @[simps!]
-def liftAlgHom {S : Type*} [Semiring S] [Algebra R S]
-    (f : MultilinearMap R A S)
+def liftAlgHom {S : Type*} [Semiring S] [Algebra R S] (f : (Π i, A i) →ₘₗ[R] S)
     (one : f 1 = 1) (mul : ∀ x y, f (x * y) = f x * f y) : (⨂[R] i, A i) →ₐ[R] S :=
   AlgHom.ofLinearMap (lift f) (show lift f (tprod R 1) = 1 by simp [one]) <|
     LinearMap.map_mul_iff _ |>.mpr <| by aesop
@@ -214,7 +209,7 @@ def liftAlgHom {S : Type*} [Semiring S] [Algebra R S]
   Finset.map_noncommProd s x _ (tprodMonoidHom R)
 
 /-- To show two algebra morphisms from finite tensor products are equal, it suffices to show that
-they agree on elements of the form $1 ⊗ ⋯ ⊗ a ⊗ 1 ⊗ ⋯$. -/
+they agree on elements of the form `1 ⊗ ⋯ ⊗ a ⊗ 1 ⊗ ⋯`. -/
 @[ext high]
 theorem algHom_ext {S : Type*} [Finite ι] [DecidableEq ι] [Semiring S] [Algebra R S]
     ⦃f g : (⨂[R] i, A i) →ₐ[R] S⦄ (h : ∀ i, f.comp (singleAlgHom i) = g.comp (singleAlgHom i)) :

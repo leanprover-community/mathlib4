@@ -19,13 +19,12 @@ For commutative ring `R` and an `R`-module `M` and an injective module `D`, its 
 
 ## Main results
 
-- `CharacterModuleFunctor` : the contravariant functor of `R`-modules where `M ↦ M⋆` and
+* `CharacterModuleFunctor` : the contravariant functor of `R`-modules where `M ↦ M⋆` and
   an `R`-linear map `l : M ⟶ N` induces an `R`-linear map `l⋆ : f ↦ f ∘ l` where `f : N⋆`.
-- `LinearMap.dual_surjective_of_injective` : If `l` is injective then `l⋆` is surjective,
+* `LinearMap.dual_surjective_of_injective` : If `l` is injective then `l⋆` is surjective,
   in another word taking character module as a functor sends monos to epis.
-- `CharacterModule.homEquiv` : there is a bijection between linear map `Hom(N, M⋆)` and
+* `CharacterModule.homEquiv` : there is a bijection between linear map `Hom(N, M⋆)` and
   `(N ⊗ M)⋆` given by `curry` and `uncurry`.
-
 -/
 
 @[expose] public section
@@ -100,7 +99,7 @@ lemma dual_injective_of_surjective (f : A →ₗ[R] B) (hf : Function.Surjective
 
 lemma dual_surjective_of_injective (f : A →ₗ[R] B) (hf : Function.Injective f) :
     Function.Surjective (dual f) :=
-  (Module.Baer.of_divisible _).extension_property_addMonoidHom _ hf
+  (Module.Baer.of_isDivisibleBy _).extension_property_addMonoidHom _ hf
 
 /--
 Two isomorphic modules have isomorphic character modules.
@@ -243,8 +242,8 @@ lemma surjective_of_dual_injective (f : A →ₗ[R] A') (hf : Function.Injective
   obtain ⟨b, rfl⟩ := QuotientAddGroup.mk'_surjective _ a
   suffices eq : dual (Submodule.mkQ _) c = 0 from congr($eq b)
   refine hf ?_
-  rw [← LinearMap.comp_apply, ← dual_comp, LinearMap.range_mkQ_comp, dual_zero,
-    LinearMap.zero_apply, dual_apply, AddMonoidHom.zero_comp]
+  rw [← LinearMap.comp_apply, ← dual_comp, LinearMap.range_mkQ_comp, dual_zero, zero_apply,
+    dual_apply, AddMonoidHom.zero_comp]
 
 lemma dual_injective_iff_surjective {f : A →ₗ[R] A'} :
     Function.Injective (dual f) ↔ Function.Surjective f :=

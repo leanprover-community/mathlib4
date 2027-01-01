@@ -25,8 +25,6 @@ which is a continuous linear map `SeparationQuotient E →L[K] E`.
 
 assert_not_exists LinearIndependent
 
-open scoped Topology
-
 namespace SeparationQuotient
 
 section SMul
@@ -419,7 +417,7 @@ end Module
 
 section Algebra
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
-    [TopologicalSpace A] [IsTopologicalSemiring A] [ContinuousConstSMul R A]
+    [TopologicalSpace A] [IsTopologicalSemiring A]
 
 instance instAlgebra : Algebra R (SeparationQuotient A) where
   algebraMap := mkRingHom.comp (algebraMap R A)

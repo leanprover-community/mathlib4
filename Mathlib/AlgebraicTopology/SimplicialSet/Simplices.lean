@@ -24,7 +24,6 @@ not what is called "the category of simplices of `X`" in the literature
 * Extend the `S` structure to define the type of nondegenerate
   simplices of a simplicial set `X`, and also the type of nondegenerate
   simplices of a simplicial set `X` which do not belong to a given subcomplex.
-
 -/
 
 @[expose] public section
@@ -78,10 +77,10 @@ that is equal to `s`, but whose dimension if definitionally equal to `d`. -/
 @[implicit_reducible, simps dim]
 def cast : X.S where
   dim := d
-  simplex := _root_.cast (by simp only [hd]) s.simplex
+  simplex := _root_.cast (by simp [hd]) s.simplex
 
 lemma cast_eq_self : s.cast hd = s := by
-  obtain ⟨d, _, rfl⟩ := s.mk_surjective
+  obtain ⟨d, -, rfl⟩ := s.mk_surjective
   obtain rfl := hd
   rfl
 

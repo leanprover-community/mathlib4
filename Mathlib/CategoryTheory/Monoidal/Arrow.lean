@@ -19,7 +19,6 @@ given by the tensor product on `C`).
 
 If `C` also has pullbacks, then `Arrow C` has a monoidal closed structure given by the pullback-hom
 (the Leibniz construction given by the internal hom on `C`).
-
 -/
 
 public section
@@ -28,7 +27,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory CategoryTheory.Functor PushoutObjObj
+open Limits CategoryTheory.Functor PushoutObjObj
 
 variable {C : Type u} [Category.{v} C]
 

@@ -19,9 +19,6 @@ about it.
 
 In fact, it suffices to require that `(c • ·)` is only quasi-measure-preserving but we do not have a
 typeclass for quasi-measure-preserving actions yet.
-
-## Keywords
-
 -/
 
 public section
@@ -30,7 +27,7 @@ open MeasureTheory
 
 namespace DomMulAct
 
-variable {M N α β} [MeasurableSpace N] [MeasurableSpace α]
+variable {M N α β} [MeasurableSpace α]
   {μ : MeasureTheory.Measure α} [TopologicalSpace β]
 
 section SMul

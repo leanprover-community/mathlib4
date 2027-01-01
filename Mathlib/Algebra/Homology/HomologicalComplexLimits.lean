@@ -17,7 +17,6 @@ In this file, it is shown that if a category `C` has (co)limits of shape `J`,
 then it is also the case of the categories `HomologicalComplex C c`,
 and the evaluation functors `eval C c i : HomologicalComplex C c ⥤ C`
 commute to these.
-
 -/
 
 @[expose] public section
@@ -53,7 +52,7 @@ def isLimitOfEval (s : Cone F)
     apply (hs i).uniq ((eval C c i).mapCone t)
     intro j
     dsimp
-    simp only [← comp_f, hm]
+    simp [← comp_f, hm]
 
 variable [∀ (n : ι), HasLimit (F ⋙ eval C c n)]
 
@@ -129,8 +128,7 @@ def isColimitOfEval (s : Cocone F)
     apply (hs i).uniq ((eval C c i).mapCocone t)
     intro j
     dsimp
-    simp only [← comp_f, hm]
-
+    simp [← comp_f, hm]
 
 variable [∀ (n : ι), HasColimit (F ⋙ HomologicalComplex.eval C c n)]
 

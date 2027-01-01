@@ -14,14 +14,13 @@ import Mathlib.RingTheory.Flat.Localization
 # Flat ring homomorphisms
 
 In this file we define flat ring homomorphisms and show their meta properties.
-
 -/
 
 @[expose] public section
 
 universe u₁ u₂ u v
 
-open TensorProduct
+open scoped TensorProduct
 
 /-- A ring homomorphism `f : R →+* S` is flat if `S` is flat as an `R` module. -/
 @[algebraize Module.Flat]
@@ -77,7 +76,7 @@ lemma ofLocalizationSpanTarget : OfLocalizationSpanTarget Flat := by
   introv R hsp h
   algebraize_only [f]
   refine Module.flat_of_isLocalized_span _ _ s hsp _
-    (fun r ↦ Algebra.linearMap S <| Localization.Away r.1) ?_
+    (fun r ↦ Algebra.linearMap S <| Localization.Away r.val) ?_
   dsimp only [RingHom.Flat] at h
   convert! h; ext
   apply Algebra.smul_def
@@ -143,9 +142,9 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 lemma lTensor {f : B →ₐ[R] D} (hf : f.Flat) :
     (Algebra.TensorProduct.lTensor (S := S) A f).Flat := by
   algebraize [f.toRingHom, (Algebra.TensorProduct.lTensor (S := A) A f).toRingHom]
-  let e : A ⊗[R] D ≃ₐ[A ⊗[R] B] (A ⊗[R] B) ⊗[B] D :=
-    { __ := (Algebra.IsPushout.cancelBaseChangeAlg _ _ _ _ _).symm,
-      commutes' x := congr($(Algebra.IsPushout.cancelBaseChange_symm_comp_lTensor R B D A) x) }
+  let e : A ⊗[R] D ≃ₐ[A ⊗[R] B] (A ⊗[R] B) ⊗[B] D := .ofCommutes
+      (Algebra.IsPushout.cancelBaseChangeAlg ..).symm.toRingEquiv
+    fun x ↦ congr($(Algebra.IsPushout.cancelBaseChange_symm_comp_lTensor R B D A) x)
   exact .of_linearEquiv e.toLinearEquiv
 
 variable {A} in
@@ -242,7 +241,7 @@ instance : flat.IsStableUnderCobaseChange := by
 
 end CommRingCat
 
-open CategoryTheory Limits
+open Limits
 
 /-- If `S ⊗[R] S → S` is flat, then also `T ⊗[R] A → T ⊗[S] A` is flat. -/
 -- TODO: If necessary, generalize the universes here by composing with suitable `ULift`
@@ -257,7 +256,7 @@ lemma RingHom.Flat.mapOfCompatibleSMul {R S : Type u} (T A : Type u)
   apply MorphismProperty.of_isPushout _ h
   · exact CommRingCat.ofHom
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R S T)
-      (IsScalarTower.toAlgHom R S A)).toRingHom
+      (IsScalarTower.toAlgHom R S A))
   · exact CommRingCat.ofHom
       (RingHom.comp (Algebra.TensorProduct.includeLeft (S := R)).toRingHom (algebraMap S T))
   · refine .of_iso

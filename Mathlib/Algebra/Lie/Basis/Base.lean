@@ -12,9 +12,7 @@ public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
 /-!
-
 # The root system base associated to a Lie algebra basis
-
 -/
 
 @[expose] public section
@@ -71,7 +69,7 @@ lemma root_mem_or_mem_neg (χ : letI := b.isCartanSubalgebra; H.root) :
     have := b.iSup_cartan_borelLower_borelUpper_eq_top
     rw [borelLower_eq, borelUpper_eq, b.cartan_eq] at this
     rw [iSup_union, iSup_union]
-    simpa [iSup_and, iSup_comm (ι := H → K)] using this
+    simpa [iSup_and, iSup_comm (ι := H → K), FunLike.coe_sum] using this
   obtain ⟨χ, hχ⟩ := χ
   change χ.toLinear ∈ _ ∨ -χ.toLinear ∈ _
   replace hs : ⇑χ ∈ s :=
@@ -81,7 +79,7 @@ lemma root_mem_or_mem_neg (χ : letI := b.isCartanSubalgebra; H.root) :
     have hχ' : ¬ χ.IsZero := by simpa using hχ
     simp only [hχ', s, singleton_union, mem_union, mem_insert_iff, Weight.coe_eq_zero_iff,
       mem_ofPred_eq, false_or] at hs
-    simpa only [← LinearMap.coe_neg, ← Weight.coe_coe, LinearMap.coe_injective.eq_iff] using hs
+    simpa only [← FunLike.coe_neg, ← Weight.coe_coe, LinearMap.coe_injective.eq_iff] using hs
   refine hs.symm.imp (fun ⟨n, hn₀, hn⟩ ↦ ?_) (fun ⟨n, hn₀, hn⟩ ↦ ?_) <;> simpa [hn] using this n
 
 /-- The distinguished root system base associated to a basis. -/
@@ -169,8 +167,19 @@ lemma lieSpan_range_union_eq_top_of_mem_rootSpace [IsKilling K L] (b : (rootSyst
       rintro - ⟨i, rfl⟩
       simpa only [← (ef_sl2 i).lie_e_f, SetLike.mem_coe] using lie_mem _ (e_mem_S i) (f_mem_S i)
     simpa [H_le]
+  #adaptation_note /-- nightly-2026-10-07
+  The `suffices` proof here was previously solved by `grind`. Previously, `grind` did not introduce
+  any arguments because of the `noImplicitLambda` metadata produced by `have` / `suffices`.
+  This lead to a variable `α : H.root` in scope which `grind` could use in `h`. However, after
+  {url}`https://github.com/leanprover/lean4/pull/15745`, `grind` simply introduces the subtype `H.root`
+  with `cases eager Subtype`, leading to no value of type `α : H.root` being in scope and instead
+  only its components `val : Weight K (↥H) L` and `property : val ∈ {α | ¬α.IsZero}`. Because it
+  eagerly reduces the `Subtype.val` application in the goal here, it ends up not being able to
+  match against `h`, causing it to fail.
+  -/
   suffices h : ∀ α : H.root,
-    rootSpace H α ≤ S.toSubmodule ∧ rootSpace H (-α : Weight K H L) ≤ S.toSubmodule by grind
+      rootSpace H α ≤ S.toSubmodule ∧ rootSpace H (-α : Weight K H L) ≤ S.toSubmodule from
+    fun α => (h α).1
   refine fun α ↦ b.induction_add (p := fun α ↦
     rootSpace H α ≤ S.toSubmodule ∧ rootSpace H (-α : Weight K H L) ≤ S.toSubmodule) α ?_ ?_ ?_
   · rintro β hβ
@@ -187,7 +196,7 @@ lemma lieSpan_range_union_eq_top_of_mem_rootSpace [IsKilling K L] (b : (rootSyst
     constructor
     · have h_ne_bot : rootSpace H ((rootSystem H).root j + (rootSystem H).root i) ≠ ⊥ := by
         convert (k : Weight K H L).genWeightSpace_ne_bot
-        rw [← LinearMap.coe_add, add_comm, ← hk, rootSystem_root_apply, Weight.coe_coe]
+        rw [← FunLike.coe_add, add_comm, ← hk, rootSystem_root_apply, Weight.coe_coe]
       obtain ⟨x, hx, hlie⟩ := exists_mem_rootSpace_lie_ne_zero'
         (H.isNonZero_coe_root j) h_ne_bot (e_mem ⟨j, hj⟩) (ef_sl2 ⟨j, hj⟩).e_ne_zero
       have hmem : ⁅e ⟨j, hj⟩, x⁆ ∈ rootSpace H ((rootSystem H).root k) := by

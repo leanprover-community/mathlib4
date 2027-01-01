@@ -7,6 +7,9 @@ module
 import Mathlib.Tactic.Basic
 import Mathlib.Tactic.Contrapose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 example (p q : Prop) (h : ¬q → ¬p) : p → q := by
   contrapose
   guard_target = ¬q → ¬p

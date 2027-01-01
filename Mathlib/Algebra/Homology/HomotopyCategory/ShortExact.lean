@@ -19,7 +19,6 @@ we construct a quasi-isomorphism `descShortComplex S : mappingCone S.f ⟶ S.X�
 We obtain this by comparing the homology sequence of `S` and the homology
 sequence of the homology functor on the homotopy category, applied to the
 distinguished triangle attached to the mapping cone of `S.f`.
-
 -/
 
 @[expose] public section
@@ -33,7 +32,6 @@ variable {C : Type*} [Category* C] [Abelian C]
 
 namespace CochainComplex
 
-set_option backward.isDefEq.respectTransparency false in -- Needed in homologySequenceδ_triangleh
 @[reassoc]
 lemma homologySequenceδ_quotient_mapTriangle_obj
     (T : Triangle (CochainComplex C ℤ)) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
@@ -80,8 +78,6 @@ end
 
 variable {S}
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma homologySequenceδ_triangleh (n₀ : ℤ) (n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (homologyFunctor C (up ℤ) 0).homologySequenceδ (triangleh S.f) n₀ n₁ h =
       (homologyFunctorFactors C (up ℤ) n₀).hom.app _ ≫
@@ -91,8 +87,7 @@ lemma homologySequenceδ_triangleh (n₀ : ℤ) (n₁ : ℤ) (h : n₀ + 1 = n�
      cocycles `x' : A' ⟶ (mappingCone S.f).X n₀` -/
   dsimp
   rw [← cancel_mono ((homologyFunctorFactors C (up ℤ) n₁).hom.app _),
-    assoc, assoc, assoc, Iso.inv_hom_id_app,
-    ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _), Iso.inv_hom_id_app_assoc]
+    assoc, assoc, assoc, ← cancel_epi ((homologyFunctorFactors C (up ℤ) n₀).inv.app _)]
   apply yoneda.map_injective
   ext ⟨A⟩ (x : A ⟶ _)
   obtain ⟨A', π, _, x', w, hx'⟩ :=
@@ -132,8 +127,6 @@ lemma homologySequenceδ_triangleh (n₀ : ℤ) (n₁ : ℤ) (h : n₀ + 1 = n�
 
 open ComposableArrows
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 include hS in
 lemma quasiIso_descShortComplex : QuasiIso (descShortComplex S) where
   quasiIsoAt n := by
@@ -147,17 +140,9 @@ lemma quasiIso_descShortComplex : QuasiIso (descShortComplex S) where
         ((homologyFunctorFactors C (up ℤ) _).hom.app _)
         ((homologyFunctorFactors C (up ℤ) _).hom.app _)
         ((homologyFunctorFactors C (up ℤ) _).hom.naturality S.f)
-        (by
-          erw [(homologyFunctorFactors C (up ℤ) n).hom.naturality_assoc]
-          -- Disable `Fin.reduceFinMk`, otherwise `Precomp.obj_succ` does not fire. (https://github.com/leanprover-community/mathlib4/issues/27382)
-          dsimp [-Fin.reduceFinMk]
-          rw [← HomologicalComplex.homologyMap_comp, inr_descShortComplex])
-        (by
-          -- Disable `Fin.reduceFinMk`, otherwise `Precomp.obj_succ` does not fire. (https://github.com/leanprover-community/mathlib4/issues/27382)
-          dsimp [-Fin.reduceFinMk]
-          erw [homologySequenceδ_triangleh hS]
-          simp only [Functor.comp_obj, HomologicalComplex.homologyFunctor_obj, assoc,
-            Iso.inv_hom_id_app, comp_id])
+        (by simp [dsimp% (homologyFunctorFactors C (up ℤ) n).hom.naturality_assoc (inr S.f),
+            ← HomologicalComplex.homologyMap_comp])
+        (by simp [dsimp% homologySequenceδ_triangleh hS])
         ((homologyFunctorFactors C (up ℤ) _).hom.naturality S.f)
     have : IsIso ((homologyFunctorFactors C (up ℤ) n).hom.app (mappingCone S.f) ≫
         HomologicalComplex.homologyMap (descShortComplex S) n) := by
@@ -165,7 +150,9 @@ lemma quasiIso_descShortComplex : QuasiIso (descShortComplex S) where
         ((homologyFunctor C (up ℤ) 0).homologySequenceComposableArrows₅_exact _
           (mappingCone_triangleh_distinguished S.f) n _ rfl).δlast
         (composableArrows₅_exact hS n _ rfl).δlast φ
-      all_goals dsimp [φ]; infer_instance
+      all_goals
+        dsimp [φ, homMkSucc, homMk₄, homMk₃, homMk₂, homMk₁]
+        infer_instance
     apply IsIso.of_isIso_comp_left ((homologyFunctorFactors C (up ℤ) n).hom.app (mappingCone S.f))
 
 @[reassoc]

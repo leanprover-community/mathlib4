@@ -20,7 +20,6 @@ application of the functor `coyoneda.obj X` for all `X : Cᵒᵖ`.
 Similarly, a square is a pushout square iff the opposite
 square becomes a pullback square after the application of the
 functor `yoneda.obj X` for all `X : C`.
-
 -/
 
 public section
@@ -29,7 +28,7 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Opposite Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 

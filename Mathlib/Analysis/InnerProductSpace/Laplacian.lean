@@ -116,7 +116,7 @@ end secondDerivativeAPI
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {f f₁ f₂ : E → F} {x : E} {s : Set E}
 
@@ -240,6 +240,19 @@ The Laplacian of a constant function is zero.
     Laplacian.laplacian (fun (_ : E) ↦ c) = 0 := by
   simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, iteratedFDeriv_const_of_ne two_ne_zero,
     Pi.zero_def]
+
+/-- Right addition by a constant preserves the Laplacian. -/
+@[simp]
+theorem laplacian_comp_add_const {k : E} :
+    Δ (fun x ↦ f (x + k)) x = Δ f (x + k) := by
+  simp_rw [laplacian_eq_iteratedFDeriv_orthonormalBasis _ <| stdOrthonormalBasis ..,
+    iteratedFDeriv_comp_add_right]
+
+/-- Left addition by a constant preserves the Laplacian. -/
+@[simp]
+theorem laplacian_comp_const_add {k : E} :
+    Δ (fun x ↦ f (k + x)) x = Δ f (k + x) := by
+  simpa [add_comm] using laplacian_comp_add_const (f := f) (x := x) (k := k)
 
 /-!
 ## Congruence Lemmata for Δ

@@ -64,7 +64,7 @@ variable {ι} {α β : ι → Type*} (f f' : ∀ i, α i) (g g' : ∀ i, β i)
 
 theorem prod_def : Function.prod f g = fun i : ι => (f i, g i) := rfl
 
-@[simp, grind =] lemma prod_apply (i : ι) : Function.prod f g i = (f i, g i) := rfl
+@[simp, grind =] protected lemma prod_apply (i : ι) : Function.prod f g i = (f i, g i) := rfl
 
 variable {f f' g g'} in
 @[simp] theorem prod_inj : Function.prod f g = Function.prod f' g' ↔ f = f' ∧ g = g' := by
@@ -117,7 +117,7 @@ end Prod
 
 section Diag
 
-variable {α β γ : Type*} (f : α → β) (g : α → γ) (a b : α)
+variable {α β γ : Type*} (f : α → β) (g : α → γ) (a : α)
 
 theorem diag_def : Function.diag = fun a : α ↦ (a, a) := rfl
 
@@ -168,8 +168,6 @@ theorem Bijective.comp {g : β → φ} {f : α → β} : Bijective g → Bijecti
 
 theorem bijective_id : Bijective (@id α) :=
   ⟨injective_id, surjective_id⟩
-
-variable {f : α → β}
 
 theorem Injective.beq_eq {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (I : Injective f) {a b : α} : (f a == f b) = (a == b) := by

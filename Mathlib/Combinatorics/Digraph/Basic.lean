@@ -28,7 +28,6 @@ of digraphs on `V`.
 
 * `Digraph` is a structure for relations. Unlike `SimpleGraph`, the relation does not need to be
   symmetric or irreflexive.
-
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `Digraph` forms a
   `CompleteAtomicBooleanAlgebra`. In other words, this is the complete lattice of spanning subgraphs
   of the complete graph.

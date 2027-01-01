@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum.OfScientific
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 namespace GCongrTests
@@ -157,7 +160,7 @@ example {n' : ℕ} (hn' : 6 ≤ n') : 2 ^ ((n' + 1) * (n' + 1)) ≤ 2 ^ (n' * n'
   linarith
 
 example {F : ℕ → ℕ} (le_sum : ∀ {N : ℕ}, 6 ≤ N → 15 ≤ F N) {n' : ℕ} (hn' : 6 ≤ n') :
-    let A := F n';
+    let A := F n'
     A ! * (15 + 1) ^ n' ≤ A ! * (A + 1) ^ n' := by
   intro A
   gcongr

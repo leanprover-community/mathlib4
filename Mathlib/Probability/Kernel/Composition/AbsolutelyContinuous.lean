@@ -24,14 +24,11 @@ or mutually singular.
 ## Main statements
 
 * `absolutelyContinuous_compProd_iff'`: `μ ⊗ₘ κ ≪ ν ⊗ₘ η ↔ μ ≪ ν ∧ ∀ᵐ a ∂μ, κ a ≪ η a`.
-
 -/
 
 public section
 
-open ProbabilityTheory Filter
-
-open scoped ENNReal
+open ProbabilityTheory
 
 namespace MeasureTheory.Measure
 

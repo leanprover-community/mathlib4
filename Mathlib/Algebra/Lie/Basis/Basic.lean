@@ -15,6 +15,7 @@ In this file we define bases of semisimple Lie algebras. Given an indexing type 
 Lie algebra consists of a non-degenerate matrix of integers `A` indexed by `ι × ι` and generators
 `h i`, `e i`, `f i` indexed by `ι`, each forming an `sl₂` triple, and satisfying the Chevalley-Serre
 relations:
+
 * `⁅h i, h j⁆ = 0`
 * `⁅h j, e i⁆ =  A i j • e i`
 * `⁅h j, f i⁆ = -A i j • f i`
@@ -23,7 +24,7 @@ relations:
 This concept appears not to have a name in the informal literature and so we call it simply a basis.
 With further axioms (constraining the structure constants which appear in products of the form
 `⁅e i, e j⁆`, `⁅f i, f j⁆`) one obtains the concept of a Weyl or Chevalley basis.
-See e.g., [serre1965](Ch. V, §4, §6).
+See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §4, §6)].
 
 ## Main definitions / results:
 
@@ -35,7 +36,6 @@ See e.g., [serre1965](Ch. V, §4, §6).
 
 * Show that every semisimple Lie algebra has a basis.
 * Define Weyl, Chevalley bases.
-
 -/
 
 @[expose] public section
@@ -77,7 +77,6 @@ variable {ι R L : Type*} [Finite ι] [CommRing R] [LieRing L] [LieAlgebra R L]
   {H : LieSubalgebra R L} (b : Basis ι H)
 
 @[simp] lemma A_diag_eq_two [HasUniqueDiv L] (i : ι) : b.A i i = 2 := by
-  have : NoZeroSMulDivisors ℤ L := HasUniqueDiv.to_noZeroSMulDivisors_int
   have aux : (b.A i i - 2) • b.e i = 0 := by
     rw [sub_smul, ofNat_smul_eq_nsmul, ← (b.sl2 i).lie_h_e_nsmul, b.lie_h_e i i]; abel
   rwa [IsAddTorsionFree.zsmul_eq_zero_iff_left (b.sl2 i).e_ne_zero, sub_eq_zero] at aux
@@ -216,7 +215,7 @@ private lemma iSup_cartan_borelLower_borelUpper_eq_top_aux
       · rw [← lie_skew, neg_mem_iff]
         exact LieSubmodule.mem_sup_right <| LieSubalgebra.lie_mem _ hyu hv
 
-/-- Lemma 4.5 from [Geck][Geck2017]. -/
+/-- Lemma 4.5 from {cite "Geck2017"}[Geck]. -/
 lemma iSup_cartan_borelLower_borelUpper_eq_top :
     iSup ![H.toLieSubmodule, b.borelLower, b.borelUpper] = ⊤ := by
   suffices H.toLieSubmodule ⊔ b.borelLower ⊔ b.borelUpper = ⊤ by simpa
@@ -265,11 +264,11 @@ def baseSupp (i : ι) : Dual R H :=
 @[simp] lemma baseSupp_apply_h' (i j : ι) :
     b.baseSupp i (b.h' j) = b.A i j := by
   classical
-  simp only [baseSupp, LinearMap.coe_sum, Finset.sum_apply]
+  simp only [baseSupp, sum_apply]
   let e := LinearEquiv.ofEq _ _ b.coe_cartan_eq_span
   let f (k : ι) : R := b.A i k • (Basis.span b.linInd).repr (e <| b.h' j) k
   change ∑ k, f k = _
-  have : f = fun k ↦ if j = k then (b.A i k : R) else 0 := by
+  have : f = fun k ↦ if k = j then (b.A i k : R) else 0 := by
     have : (Basis.span b.linInd).repr (e <| b.h' j) = .single j 1 := Basis.span_repr_eq_single _ _
     ext k
     simp [f, this, Finsupp.single_apply]
@@ -323,14 +322,14 @@ lemma linearIndependent_baseSupp [IsDomain R] [CharZero R] :
 
 @[simp] lemma baseSupp_apply_smul_f (i : ι) (x : H) :
     b.baseSupp i x • b.f i = -⁅x, b.f i⁆ := by
-  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← LinearMap.neg_apply]
+  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← neg_apply]
   have := b.symm.baseSupp_apply_smul_e i x
   simp only [symm_baseSupp, Pi.neg_apply, symm_e] at this
   exact this
 
 variable [IsDomain R] [CharZero R]
 
-/-- Lemma 4.4 from [Geck][Geck2017]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
 lemma borelUpper_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelUpper ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • b.baseSupp i) := by
@@ -374,7 +373,7 @@ lemma borelUpper_le_biSup :
     convert mem_biSup_genWeightSpace_of hs hu hv
     rw [iSup_subtype', iSup_subtype', ← e.iSup_comp]; rfl
 
-/-- Lemma 4.4 from [Geck][Geck2017]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
 lemma borelLower_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelLower ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • (-b.baseSupp) i) := by
@@ -408,10 +407,10 @@ lemma iSupIndep_rootSpace :
   have hs0' : rootSpace H 0 = ⨆ i ∈ s0, LieModule.genWeightSpace L i := by simp [hs0]
   have hsU' : U = ⨆ i ∈ sU, LieModule.genWeightSpace L i := by
     simp only [hU, hsU, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hsV' : V = ⨆ i ∈ sV, LieModule.genWeightSpace L i := by
     simp only [hV, hsV, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hU0 : Disjoint s0 sU := by
     suffices ∀ g ∈ sU, g ≠ 0 by
       refine Set.disjoint_iff_forall_ne.mpr fun f hf g hg ↦ ?_
@@ -420,7 +419,7 @@ lemma iSupIndep_rootSpace :
     intro g hg contra
     obtain ⟨n, hn, rfl⟩ : ∃ n : ι → ℕ, n ≠ 0 ∧ g = -∑ i, n i • b.baseSupp i := by
       simpa [hsU] using hg
-    rw [neg_eq_zero, LinearMap.coe_zero_iff] at contra
+    rw [neg_eq_zero, FunLike.coe_zero_iff] at contra
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ n)
       (by simpa [Nat.cast_smul_eq_nsmul])
     exact hn <| funext fun i ↦ by simpa using this i
@@ -432,7 +431,7 @@ lemma iSupIndep_rootSpace :
     intro g hg contra
     obtain ⟨n, hn, rfl⟩ : ∃ n : ι → ℕ, n ≠ 0 ∧ g = ∑ i, n i • b.baseSupp i := by
       simpa [hsV] using hg
-    rw [LinearMap.coe_zero_iff] at contra
+    rw [FunLike.coe_zero_iff] at contra
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ n)
       (by simpa [Nat.cast_smul_eq_nsmul])
     exact hn <| funext fun i ↦ by simpa using this i
@@ -446,7 +445,7 @@ lemma iSupIndep_rootSpace :
     replace hn' : ∑ i, (((↑) : ℕ → R) ∘ (m + n)) i • b.baseSupp i = 0 := by
       rw [eq_neg_iff_add_eq_zero] at hn'
       change ⇑(∑ i, m i • b.baseSupp i + ∑ i, n i • b.baseSupp i) = 0 at hn'
-      simp_rw [LinearMap.coe_zero_iff, ← Finset.sum_add_distrib, ← add_smul, ← Pi.add_apply,
+      simp_rw [FunLike.coe_zero_iff, ← Finset.sum_add_distrib, ← add_smul, ← Pi.add_apply,
         ← Nat.cast_smul_eq_nsmul R] at hn'
       exact hn'
     have := Fintype.linearIndependent_iff.mp b.linearIndependent_baseSupp ((↑) ∘ (m + n)) hn'
