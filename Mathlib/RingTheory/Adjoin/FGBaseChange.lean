@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 lemma exists_fg_and_mem_baseChange {R A B : Type*} [CommSemiring R]
     [CommSemiring A] [Semiring B] [Algebra R A] [Algebra R B] (x : A ⊗[R] B) :

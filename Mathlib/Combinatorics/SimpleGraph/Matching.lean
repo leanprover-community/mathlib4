@@ -39,8 +39,8 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 ## TODO
 
-* Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
-* Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
+* Define an `other` function and prove useful results about it ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863`)
+* Provide a bicoloring for matchings ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120`)
 * Tutte's Theorem
 -/
 
@@ -60,6 +60,14 @@ The subgraph `M` of `G` is a matching if every vertex of `M` is incident to exac
 We say that the vertices in `M.support` are _matched_ or _saturated_.
 -/
 def IsMatching (M : Subgraph G) : Prop := ∀ ⦃v⦄, v ∈ M.verts → ∃! w, M.Adj v w
+
+/-- An equivalence between the vertices of a matching and its darts -/
+@[simps]
+noncomputable def IsMatching.toDart (h : M.IsMatching) : M.verts ≃ M.coe.Dart where
+  toFun v := ⟨⟨v, _⟩, h v.property |>.choose_spec.left.coe⟩
+  invFun d := d.fst
+  left_inv v := by simp
+  right_inv d := by ext <;> simp [h d.fst.property |>.choose_spec.right d.snd d.adj]
 
 /-- Given a vertex, returns the unique edge of the matching it is incident to. -/
 noncomputable def IsMatching.toEdge (h : M.IsMatching) (v : M.verts) : M.edgeSet :=
@@ -111,6 +119,17 @@ lemma IsMatching.not_adj_left_of_ne (hM : M.IsMatching) (hvw : v ≠ w) (huv : M
 
 lemma IsMatching.not_adj_right_of_ne (hM : M.IsMatching) (huv : u ≠ v) (huw : M.Adj u w) :
     ¬M.Adj v w := fun hvw ↦ huv <| hM.eq_of_adj_right huw hvw
+
+theorem IsMatching.cardinalMk_verts (h : M.IsMatching) :
+    Cardinal.mk M.verts = 2 * Cardinal.mk M.edgeSet := by
+  rw [h.toDart.cardinal_eq, cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet,
+    ← image_coe_edgeSet_coe, Cardinal.mk_image_eq <| Sym2.map.injective Subtype.val_injective]
+
+theorem IsMatching.encard_verts (h : M.IsMatching) : M.verts.encard = 2 * M.edgeSet.encard := by
+  simp [← ENat.card_coe_set_eq, ← Cardinal.toENat_mk, h.cardinalMk_verts]
+
+theorem IsMatching.ncard_verts (h : M.IsMatching) : M.verts.ncard = 2 * M.edgeSet.ncard := by
+  simp [Set.ncard_def, h.encard_verts]
 
 lemma IsMatching.sup (hM : M.IsMatching) (hM' : M'.IsMatching)
     (hd : Disjoint M.support M'.support) : (M ⊔ M').IsMatching := by
@@ -196,11 +215,11 @@ lemma IsMatching.exists_of_disjoint_sets_of_equiv {s t : Set V} (h : Disjoint s 
 
 protected lemma IsMatching.map {G' : SimpleGraph W} {M : Subgraph G} (f : G →g G')
     (hf : Injective f) (hM : M.IsMatching) : (M.map f).IsMatching := by
-  rintro _ ⟨v, hv, rfl⟩
+  rintro - ⟨v, hv, rfl⟩
   obtain ⟨v', hv'⟩ := hM hv
   use f v'
   refine ⟨⟨v, v', hv'.1, rfl, rfl⟩, ?_⟩
-  rintro _ ⟨w, w', hw, hw', rfl⟩
+  rintro - ⟨w, w', hw, hw', rfl⟩
   cases hf hw'.symm
   rw [hv'.2 w' hw]
 
@@ -302,7 +321,7 @@ section Finite
 lemma even_card_of_isPerfectMatching [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (c : ConnectedComponent G) (hM : M.IsPerfectMatching) :
     Even (Fintype.card c.supp) := by
-  #adaptation_note /-- https://github.com/leanprover/lean4/pull/5020
+  #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/5020`
   some instances that use the chain of coercions
   `[SetLike X], X → Set α → Sort _` are
   blocked by the discrimination tree. This can be fixed by redeclaring the instance for `X`
@@ -501,12 +520,11 @@ decreasing_by
   have := Fintype.ofFinite V
   simp_wf
   have := Walk.IsPath.length_lt hp
-  lia
+  lia [Nat.card_eq_fintype_card]
 
 lemma IsCycles.reachable_sdiff_toSubgraph_spanningCoe [Finite V] {v w : V} (hcyc : G.IsCycles)
-    (p : G.Walk v w) (hp : p.IsPath) : (G \ p.toSubgraph.spanningCoe).Reachable w v := by
-  have : Fintype V := Fintype.ofFinite V
-  exact reachable_sdiff_toSubgraph_spanningCoe_aux hcyc p hp
+    (p : G.Walk v w) (hp : p.IsPath) : (G \ p.toSubgraph.spanningCoe).Reachable w v :=
+  reachable_sdiff_toSubgraph_spanningCoe_aux hcyc p hp
 
 lemma IsCycles.reachable_deleteEdges [Finite V] (hadj : G.Adj v w)
     (hcyc : G.IsCycles) : (G.deleteEdges {s(v, w)}).Reachable v w := by

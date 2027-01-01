@@ -40,7 +40,8 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Category Limits CartesianMonoidalCategory MonoidalCategory Over
+open Category Limits CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
@@ -93,7 +94,6 @@ theorem unit_pullbackId_hom (X : C) [ChosenPullbacksAlong (𝟙 X)] :
 theorem pullbackId_hom_counit (X : C) [ChosenPullbacksAlong (𝟙 X)] :
     Functor.whiskerRight (pullbackId X).hom (Over.map (𝟙 X)) ≫ (id X).mapPullbackAdj.counit =
       (mapPullbackAdj (𝟙 X)).counit := by
-  have := Adjunction.rightAdjointUniq_hom_counit (mapPullbackAdj (𝟙 X)) (id X).mapPullbackAdj
   rw [pullbackId, Adjunction.rightAdjointUniq_hom_counit]
 
 /-- Every isomorphism has a functorial choice of pullbacks. -/
@@ -216,6 +216,10 @@ theorem hom_ext {W : C} {φ₁ φ₂ : W ⟶ pullbackObj f g} (h₁ : φ₁ ≫ 
 
 section Lift
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable {W : C} (a : W ⟶ Y) (b : W ⟶ Z) (h : a ≫ f = b ≫ g := by cat_disch)
 
 set_option backward.privateInPublic true in

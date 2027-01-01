@@ -309,11 +309,10 @@ protected def _root_.RingHom.withTopMap {R S : Type*}
 
 variable [CommSemiring α] [PartialOrder α] [OrderBot α]
   [CanonicallyOrderedAdd α] [PosMulStrictMono α]
-  {a a₁ a₂ b₁ b₂ : WithTop α}
+  {a₁ a₂ b₁ b₂ : WithTop α}
 
 @[gcongr]
 protected lemma mul_lt_mul (ha : a₁ < a₂) (hb : b₁ < b₂) : a₁ * b₁ < a₂ * b₂ := by
-  have := posMulStrictMono_iff_mulPosStrictMono.1 ‹_›
   lift a₁ to α using ha.lt_top.ne
   lift b₁ to α using hb.lt_top.ne
   obtain rfl | ha₂ := eq_or_ne a₂ ⊤

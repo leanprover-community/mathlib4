@@ -34,8 +34,6 @@ end AlgHom
 
 namespace Subalgebra
 
-open Algebra
-
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (S' : Subalgebra R S)
 
@@ -64,7 +62,7 @@ theorem mem_of_finsetSum_eq_one_of_pow_smul_mem
   let N := ι'.sup n
   have hN := Ideal.span_pow_eq_top _ this N
   apply (Algebra.ofId S' S).range.toSubmodule.mem_of_span_top_of_smul_mem _ hN
-  rintro ⟨_, _, ⟨i, hi, rfl⟩, rfl⟩
+  rintro ⟨-, -, ⟨i, hi, rfl⟩, rfl⟩
   change s' i ^ N • x ∈ _
   rw [← tsub_add_cancel_of_le (show n i ≤ N from Finset.le_sup hi), pow_add, mul_smul]
   refine Submodule.smul_mem _ (⟨_, pow_mem (hs i) _⟩ : S') ?_
@@ -80,8 +78,8 @@ end Subalgebra
 
 section MulSemiringAction
 
-variable (A B B' : Type*) [CommSemiring A] [Ring B] [Semiring B'] [Algebra A B] [Algebra A B']
-variable (G : Type*) [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
+variable (A B B' : Type*) [CommSemiring A] [Ring B] [Semiring B'] [Algebra A B']
+variable (G : Type*) [Monoid G] [MulSemiringAction G B]
   [MulSemiringAction G B'] [SMulCommClass G A B']
 
 /-- The set of fixed points under a group action, as a subring. -/

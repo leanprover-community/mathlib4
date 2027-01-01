@@ -50,8 +50,6 @@ group action
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
-
 variable {M N G H α β γ δ : Type*}
 
 -- `instSMulOfMul` carries priority 1100 in core, and `to_additive` copies that priority
@@ -409,7 +407,7 @@ lemma Commute.smul_left [Mul α] [SMulCommClass M α α] [IsScalarTower M α α]
 end
 
 section
-variable [Monoid M] [MulAction M α] {a : M}
+variable [Monoid M] [MulAction M α]
 
 @[to_additive]
 lemma smul_smul (a₁ a₂ : M) (b : α) : a₁ • a₂ • b = (a₁ * a₂) • b := (mul_smul _ _ _).symm
@@ -685,14 +683,14 @@ instance [Mul G] [IsLeftCancelMul G] : IsLeftCancelSMul G G where
 
 /-- A vector addition is cancellative if it is pointwise injective on the left and right.
 
-A group action is cancellative in this sense if and only if it is **free**.
+A group action is cancellative in this sense if and only if it is *free*.
 See `isCancelVAdd_iff_eq_zero_of_vadd_eq` for a more familiar condition. -/
 class IsCancelVAdd [VAdd G P] : Prop extends IsLeftCancelVAdd G P where
   protected right_cancel' : ∀ (a b : G) (c : P), a +ᵥ c = b +ᵥ c → a = b
 
 /-- A scalar multiplication is cancellative if it is pointwise injective on the left and right.
 
-A group action is cancellative in this sense if and only if it is **free**.
+A group action is cancellative in this sense if and only if it is *free*.
 See `isCancelSMul_iff_eq_one_of_smul_eq` for a more familiar condition. -/
 @[to_additive]
 class IsCancelSMul [SMul G P] : Prop extends IsLeftCancelSMul G P where

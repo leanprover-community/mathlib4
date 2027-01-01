@@ -48,7 +48,7 @@ open Set
 section PreorderSemiring
 
 variable (𝕜 : Type*) {E : Type*} [TopologicalSpace 𝕜] [Semiring 𝕜] [Preorder 𝕜] [AddCommMonoid E]
-  [TopologicalSpace E] [Module 𝕜 E] {A B : Set E}
+  [TopologicalSpace E] [Module 𝕜 E]
 
 /-- A set `B` is exposed with respect to `A` iff it maximizes some functional over `A` (and contains
 all points maximizing it). Written `IsExposed 𝕜 A B`. -/

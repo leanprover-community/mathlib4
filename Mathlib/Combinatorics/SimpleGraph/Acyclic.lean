@@ -251,7 +251,7 @@ theorem isTree_iff_existsUnique_path :
   · rintro ⟨hV, h⟩
     refine ⟨Connected.mk ?_, ?_⟩
     · intro v w
-      obtain ⟨p, _⟩ := h v w
+      obtain ⟨p, -⟩ := h v w
       exact p.reachable
     · rintro v w ⟨p, hp⟩ ⟨q, hq⟩
       simp [ExistsUnique.unique (h v w) hp hq]
@@ -343,7 +343,7 @@ theorem IsTree.ncard_edgeSet_add_one [Finite V] (hG : G.IsTree) :
     G.edgeSet.ncard + 1 = Nat.card V := by
   have := Fintype.ofFinite V
   have := Fintype.ofFinite G.edgeSet
-  simpa [edgeFinset] using hG.card_edgeFinset
+  simpa [edgeFinset, Nat.card_eq_fintype_card] using hG.card_edgeFinset
 
 /-- A minimally connected graph is a tree. -/
 lemma isTree_of_minimal_connected (h : Minimal Connected G) : IsTree G := by
@@ -396,7 +396,7 @@ lemma reachable_eq_of_maximal_isAcyclic (F : SimpleGraph V)
   let s : F.ConnectedComponent := .mk _ u
   have : v ∉ s := this ∘ s.reachable_of_mem_supp rfl
   have : ∃ d ∈ p.darts, d.fst ∈ s ∧ d.snd ∉ s := p.exists_boundary_dart s rfl this
-  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, _, hu, hv⟩
+  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, -, hu, hv⟩
   have : ¬F.Reachable v' u' := mt ConnectedComponent.sound <| s.mem_supp_iff u' |>.mp hu ▸ hv
   suffices F ⊔ edge v' u' ≤ F by grind [Adj.reachable, sup_le_iff, le_iff_adj]
   refine h.le_of_ge ⟨?_, h.prop.right.sup_edge_of_not_reachable this⟩ le_sup_left

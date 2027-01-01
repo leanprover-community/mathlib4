@@ -22,7 +22,7 @@ and exact and its precomposition with `F` is full if `F` is.
 
 universe v u
 
-open CategoryTheory Limits Opposite ZeroObject
+open CategoryTheory Limits
 
 namespace CategoryTheory.Abelian.IsGrothendieckAbelian
 

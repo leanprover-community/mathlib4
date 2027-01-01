@@ -28,11 +28,12 @@ universe u v w
 
 variable {F : Type*} {X : Type u} {β : Type v} {γ : Type w} [TopologicalSpace X]
 
-open BoundedContinuousFunction Bornology
+open Bornology
+open scoped BoundedContinuousFunction
 
 open scoped Topology
 
-open Filter Metric
+open Filter
 
 /--
 `C₀(X, β)` is the type of continuous functions `X → β` which vanish at infinity from a
@@ -243,7 +244,7 @@ theorem smul_apply [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSM
 
 section AddMonoid
 
-variable [AddMonoid β] [ContinuousAdd β] (f g : C₀(X, β))
+variable [AddMonoid β] [ContinuousAdd β]
 
 instance instAddMonoid : AddMonoid C₀(X, β) := fast_instance% FunLike.addMonoid
 
@@ -404,8 +405,6 @@ theorem toBCF_injective : Function.Injective (toBCF : C₀(X, β) → X →ᵇ �
 
 end
 
-variable {f g : C₀(X, β)}
-
 /-- The type of continuous functions vanishing at infinity, with the uniform distance induced by the
 inclusion `ZeroAtInftyContinuousMap.toBCF`, is a pseudo-metric space. -/
 noncomputable instance instPseudoMetricSpace : PseudoMetricSpace C₀(X, β) := fast_instance%
@@ -437,7 +436,7 @@ theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(X, β) → X →ᵇ
   rw [clusterPt_principal_iff] at hf
   have : Tendsto f (cocompact X) (𝓝 0) := by
     refine Metric.tendsto_nhds.mpr fun ε hε => ?_
-    obtain ⟨_, hg, g, rfl⟩ := hf (ball f (ε / 2)) (ball_mem_nhds f <| half_pos hε)
+    obtain ⟨-, hg, g, rfl⟩ := hf (ball f (ε / 2)) (ball_mem_nhds f <| half_pos hε)
     refine (Metric.tendsto_nhds.mp (zero_at_infty g) (ε / 2) (half_pos hε)).mp
       (Eventually.of_forall fun x hx => ?_)
     calc

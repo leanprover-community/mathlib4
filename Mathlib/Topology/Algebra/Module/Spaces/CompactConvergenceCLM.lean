@@ -37,8 +37,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Filter Function Set Topology ContinuousLinearMap
-open scoped UniformConvergence Uniformity
+open Set
+open scoped Topology
 
 section CompactSets
 

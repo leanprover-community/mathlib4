@@ -6,7 +6,9 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.RingTheory.Jacobson.Ring
-public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.KrullDimension.Basic
+
+import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 
 /-!
 # Zero-dimensional rings
@@ -19,7 +21,7 @@ public section
 
 section CommSemiring
 
-variable {R : Type*} [CommSemiring R] [Ring.KrullDimLE 0 R] (I : Ideal R)
+variable {R : Type*} [CommSemiring R] [Ring.KrullDimLE 0 R]
 
 lemma Ring.KrullDimLE.mem_minimalPrimes_iff {I J : Ideal R} :
     I ∈ J.minimalPrimes ↔ I.IsPrime ∧ J ≤ I :=
@@ -174,7 +176,7 @@ lemma Ring.KrullDimLE.isField_of_isReduced [IsReduced R] [IsLocalRing R] : IsFie
     nilradical_eq_zero, Ideal.zero_eq_bot]
 
 instance PrimeSpectrum.unique_of_ringKrullDimLE_zero [IsLocalRing R] : Unique (PrimeSpectrum R) :=
-  ⟨⟨IsLocalRing.closedPoint _⟩,
+  ⟨⟨IsLocalRing.maximalIdeal R, inferInstance⟩,
     fun _ ↦ PrimeSpectrum.ext (Ring.KrullDimLE.eq_maximalIdeal_of_isPrime _)⟩
 
 lemma PrimeSpectrum.subsingleton_iff_isField_of_isReduced

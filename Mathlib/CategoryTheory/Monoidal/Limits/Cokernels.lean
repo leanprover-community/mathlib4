@@ -22,7 +22,7 @@ cokernels of `f₁` and `f₂` are preserved by suitable tensor products.
 
 namespace CategoryTheory.Limits.CokernelCofork
 
-open MonoidalCategory MonoidalPreadditive
+open MonoidalCategory
 
 variable {C : Type*} [Category* C]
   [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]

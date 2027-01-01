@@ -56,7 +56,7 @@ namespace Module
 
 namespace End
 
-open Module Set
+open Set
 
 variable {K R : Type v} {V M : Type w} [CommRing R] [AddCommGroup M] [Module R M] [Field K]
   [AddCommGroup V] [Module K V]
@@ -138,8 +138,7 @@ lemma genEigenspace_one {f : End R M} {μ : R} :
 @[simp]
 lemma mem_genEigenspace_one {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ 1 ↔ f x = μ • x := by
-  rw [genEigenspace_one, LinearMap.mem_ker, LinearMap.sub_apply,
-    sub_eq_zero, LinearMap.smul_apply, one_apply_eq_self]
+  rw [genEigenspace_one, LinearMap.mem_ker, sub_apply, sub_eq_zero, smul_apply, one_apply_eq_self]
 
 -- `simp` can prove this using `genEigenspace_zero`
 lemma mem_genEigenspace_zero {f : End R M} {μ : R} {x : M} :
@@ -365,7 +364,7 @@ lemma maxUnifEigenspaceIndex_le_finrank [FiniteDimensional K V] (f : End K V) (�
 /-- Every generalized eigenvector is a generalized eigenvector for exponent `finrank K V`.
 (Lemma 8.20 of {cite "axler2024"}[Axler 2024]) -/
 lemma genEigenspace_le_genEigenspace_finrank [FiniteDimensional K V] (f : End K V)
-    (μ : K) (k : ℕ∞) : f.genEigenspace μ k ≤ f.genEigenspace μ (finrank K V) := by
+    (μ : K) (k : ℕ∞) : f.genEigenspace μ k ≤ f.genEigenspace μ (finrank K V) :=
   calc f.genEigenspace μ k
       ≤ f.genEigenspace μ ⊤ := (f.genEigenspace _).monotone le_top
     _ ≤ f.genEigenspace μ (finrank K V) := by
@@ -400,8 +399,9 @@ lemma isNilpotent_restrict_genEigenspace_nat (f : End R M) (μ : R) (k : ℕ)
   use k
   ext ⟨x, hx⟩
   rw [mem_genEigenspace_nat] at hx
-  rw [LinearMap.zero_apply, ZeroMemClass.coe_zero, ZeroMemClass.coe_eq_zero,
-    Module.End.pow_restrict, LinearMap.restrict_apply]
+  rw [zero_apply, ZeroMemClass.coe_zero, ZeroMemClass.coe_eq_zero, Module.End.pow_restrict,
+    LinearMap.restrict_apply]
+  ext
   simpa
 
 /-- The restriction of `f - μ • 1` to the generalized `μ`-eigenspace is nilpotent. -/
@@ -676,7 +676,7 @@ lemma disjoint_genEigenspace [IsDomain R] [IsTorsionFree R M]
 
 lemma injOn_genEigenspace [IsDomain R] [IsTorsionFree R M] (f : End R M) (k : ℕ∞) :
     InjOn (f.genEigenspace · k) {μ | f.genEigenspace μ k ≠ ⊥} := by
-  rintro μ₁ _ μ₂ hμ₂ hμ₁₂
+  rintro μ₁ - μ₂ hμ₂ hμ₁₂
   by_contra contra
   apply hμ₂
   simpa only [hμ₁₂, disjoint_self] using f.disjoint_genEigenspace contra k k
@@ -851,7 +851,7 @@ lemma genEigenspace_le_smul (f : Module.End R M) (μ t : R) (k : ℕ∞) :
   intro m hm
   simp_rw [mem_genEigenspace, ← exists_prop, LinearMap.mem_ker] at hm ⊢
   gconvert hm using 2 with l hlk hl
-  rw [mul_smul, ← smul_sub, smul_pow, LinearMap.smul_apply, hl, smul_zero]
+  rw [mul_smul, ← smul_sub, smul_pow, smul_apply, hl, smul_zero]
 
 lemma genEigenspace_inf_le_add
     (f₁ f₂ : End R M) (μ₁ μ₂ : R) (k₁ k₂ : ℕ∞) (h : Commute f₁ f₂) :
@@ -866,12 +866,12 @@ lemma genEigenspace_inf_le_add
   replace h : Commute (f₁ - μ₁ • 1) (f₂ - μ₂ • 1) :=
     (h.sub_right <| Algebra.commute_algebraMap_right μ₂ f₁).sub_left
       (Algebra.commute_algebraMap_left μ₁ _)
-  rw [this, h.add_pow', LinearMap.coe_sum, Finset.sum_apply]
+  rw [this, h.add_pow', sum_apply]
   constructor
   · simpa only [Nat.cast_add] using add_le_add hlk₁ hlk₂
   refine Finset.sum_eq_zero fun ⟨i, j⟩ hij ↦ ?_
   suffices (((f₁ - μ₁ • 1) ^ i) * ((f₂ - μ₂ • 1) ^ j)) m = 0 by
-    rw [LinearMap.smul_apply, this, smul_zero]
+    rw [smul_apply, this, smul_zero]
   rw [Finset.mem_antidiagonal] at hij
   obtain hi | hj : l₁ ≤ i ∨ l₂ ≤ j := by lia
   · rw [(h.pow_pow i j).eq, mul_apply_eq_comp, Module.End.pow_map_zero_of_le hi hl₁, map_zero]

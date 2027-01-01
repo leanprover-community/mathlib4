@@ -30,7 +30,7 @@ pointwise inverse is a genuine inverse.
 
 @[expose] public section
 
-open Filter Set Topology
+open Filter
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {𝕜' : Type*} [NontriviallyNormedField 𝕜']
   [NormedAlgebra 𝕜 𝕜'] {U : Set 𝕜} {f : 𝕜 → 𝕜'}

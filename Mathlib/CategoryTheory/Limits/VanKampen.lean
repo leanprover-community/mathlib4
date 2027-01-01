@@ -25,8 +25,8 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 
 ## References
 
-* https://ncatlab.org/nlab/show/van+Kampen+colimit
-* {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
+* {url}`https://ncatlab.org/nlab/show/van+Kampen+colimit`
+* {cite "adhesive2004"}[S. Lack, P. Sobociński, _Adhesive categories_]
 -/
 
 @[expose] public section
@@ -38,7 +38,7 @@ namespace CategoryTheory
 universe v' u' v u
 
 variable {J : Type v'} [Category.{u'} J] {C : Type u} [Category.{v} C]
-variable {K : Type*} [Category* K] {D : Type*} [Category* D]
+variable {D : Type*} [Category* D]
 
 /-- A (colimit) cocone over a diagram `F : J ⥤ C` is universal if it is stable under pullbacks. -/
 def IsUniversalColimit {F : J ⥤ C} (c : Cocone F) : Prop :=
@@ -81,7 +81,7 @@ theorem IsInitial.isVanKampenColimit [HasStrictInitialObjects C] {X : C} (h : Is
   have : F' = Functor.empty C := by apply Functor.hext <;> rintro ⟨⟨⟩⟩
   subst this
   have := h.isIso_to f
-  refine ⟨by rintro _ ⟨⟨⟩⟩,
+  exact ⟨by rintro - ⟨⟨⟩⟩,
     fun _ => ⟨IsColimit.ofIsoColimit h (Cocone.ext (asIso f).symm <| by rintro ⟨⟨⟩⟩)⟩⟩
 
 section Functor

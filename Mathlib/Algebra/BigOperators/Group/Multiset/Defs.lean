@@ -33,7 +33,7 @@ namespace Multiset
 
 section CommMonoid
 
-variable [CommMonoid M] [CommMonoid N] {s : Multiset M} {a : M} {m : Multiset ι} {f g : ι → M}
+variable [CommMonoid M] [CommMonoid N] {s : Multiset M} {m : Multiset ι}
 
 /-- Product of a multiset given a commutative monoid structure on `M`.
   `prod {a, b, c} = a * b * c` -/
@@ -110,7 +110,7 @@ theorem prod_induction (p : M → Prop) (s : Multiset M) (p_mul : ∀ a b, p a �
 theorem prod_induction_nonempty (p : M → Prop) (p_mul : ∀ a b, p a → p b → p (a * b)) (hs : s ≠ ∅)
     (p_s : ∀ a ∈ s, p a) : p s.prod := by
   induction s using Multiset.induction_on with
-  | empty => simp at hs
+  | zero => simp at hs
   | cons a s hsa =>
     rw [prod_cons]
     by_cases hs_empty : s = ∅

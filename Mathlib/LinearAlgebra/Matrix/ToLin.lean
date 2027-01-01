@@ -221,10 +221,10 @@ def LinearMap.toMatrixRight' [DecidableEq m] : ((m → R) →ₗ[R] n → R) ≃
     simp
   map_add' f g := by
     ext i j
-    simp only [Pi.add_apply, LinearMap.add_apply, Matrix.add_apply]
+    simp
   map_smul' c f := by
     ext i j
-    simp only [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, Matrix.smul_apply]
+    simp
 
 /-- A `Matrix m n R` is linearly equivalent over `Rᵐᵒᵖ` to a linear map `(m → R) →ₗ[R] (n → R)`,
 by having matrices act by right multiplication. -/
@@ -397,10 +397,10 @@ def LinearMap.toMatrix' : ((n → R) →ₗ[R] m → R) ≃ₗ[R] Matrix m n R w
       Matrix.mulVecLin_apply, of_apply]
   map_add' f g := by
     ext i j
-    simp only [Pi.add_apply, LinearMap.add_apply, of_apply, Matrix.add_apply]
+    simp
   map_smul' c f := by
     ext i j
-    simp only [Pi.smul_apply, LinearMap.smul_apply, RingHom.id_apply, of_apply, Matrix.smul_apply]
+    simp
 
 /--
 A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m → R)`.
@@ -827,7 +827,6 @@ lemma LinearMap.toMatrix_pow (f : M₁ →ₗ[R] M₁) (k : ℕ) :
 theorem Matrix.toLin_mul [Finite l] [DecidableEq m] (A : Matrix l m R) (B : Matrix m n R) :
     Matrix.toLin v₁ v₃ (A * B) = (Matrix.toLin v₂ v₃ A).comp (Matrix.toLin v₁ v₂ B) := by
   apply (LinearMap.toMatrix v₁ v₃).injective
-  have : DecidableEq l := fun _ _ ↦ Classical.propDecidable _
   rw [LinearMap.toMatrix_comp v₁ v₂ v₃]
   repeat' rw [LinearMap.toMatrix_toLin]
 
@@ -936,7 +935,7 @@ theorem LinearMap.toMatrixAlgEquiv_mul (f g : M₁ →ₗ[R] M₁) :
 theorem Matrix.toLinAlgEquiv_mul (A B : Matrix n n R) :
     Matrix.toLinAlgEquiv v₁ (A * B) =
       (Matrix.toLinAlgEquiv v₁ A).comp (Matrix.toLinAlgEquiv v₁ B) := by
-  convert! Matrix.toLin_mul v₁ v₁ v₁ A B
+  exact Matrix.toLin_mul v₁ v₁ v₁ A B
 
 @[simp]
 theorem LinearMap.isUnit_toMatrix_iff {f : M₁ →ₗ[R] M₁} : IsUnit (f.toMatrix v₁ v₁) ↔ IsUnit f :=
@@ -1025,9 +1024,11 @@ section Lmul
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 variable {m : Type*} [Fintype m] [DecidableEq m] (b : Basis m R S)
 
-theorem toMatrix_lmul' (x : S) (i j) :
+theorem toMatrix_lmul (x : S) (i j) :
     LinearMap.toMatrix b b (lmul R S x) i j = b.repr (x * b j) i := by
   simp only [LinearMap.toMatrix_apply', coe_lmul_eq_mul, LinearMap.mul_apply']
+
+@[deprecated (since := "2026-11-23")] alias toMatrix_lmul' := Algebra.toMatrix_lmul
 
 @[simp]
 theorem toMatrix_lsmul (x : R) :
@@ -1061,9 +1062,9 @@ theorem leftMulMatrix_apply (x : S) : leftMulMatrix b x = LinearMap.toMatrix b b
   rfl
 
 theorem leftMulMatrix_eq_repr_mul (x : S) (i j) : leftMulMatrix b x i j = b.repr (x * b j) i := by
-  -- This is defeq to just `toMatrix_lmul' b x i j`,
+  -- This is defeq to just `toMatrix_lmul b x i j`,
   -- but the unfolding goes a lot faster with this explicit `rw`.
-  rw [leftMulMatrix_apply, toMatrix_lmul' b x i j]
+  rw [leftMulMatrix_apply, toMatrix_lmul b x i j]
 
 theorem leftMulMatrix_mulVec_repr (x y : S) :
     leftMulMatrix b x *ᵥ b.repr y = b.repr (x * y) :=
@@ -1211,8 +1212,8 @@ lemma lie_end_of_apply_eq_smul {R M : Type*} [CommRing R] [AddCommGroup M] [Modu
     (hs : ∀ k, s (b k) = a k • b k) (i j : ι) :
     ⁅s, b.end (i, j)⁆ = (a i - a j) • b.end (i, j) := by
   refine b.ext fun k ↦ ?_
-  simp only [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, end_apply_apply, sub_smul,
-    LinearMap.smul_apply, smul_ite, smul_zero]
+  simp only [Ring.lie_def, sub_apply, mul_apply_eq_comp, end_apply_apply, sub_smul, smul_apply,
+    smul_ite, smul_zero]
   rcases eq_or_ne j k with rfl | hjk
   · simp [hs, Basis.end_apply_apply]
   · simp [hs, Basis.end_apply_apply, hjk]
@@ -1254,8 +1255,7 @@ def endVecRingEquivMatrixEnd :
   right_inv m := by ext; simp [Pi.single_apply, apply_ite]
   map_mul' f g := by
     ext
-    simp only [mul_apply_eq_comp, LinearMap.coe_mk, AddHom.coe_mk, Matrix.mul_apply,
-      LinearMap.coe_sum, Finset.sum_apply]
+    simp only [mul_apply_eq_comp, LinearMap.coe_mk, AddHom.coe_mk, Matrix.mul_apply, sum_apply]
     rw [← Fintype.sum_apply, ← map_sum]
     exact congr_arg₂ _ (by aesop) rfl
   map_add' f g := by ext; simp

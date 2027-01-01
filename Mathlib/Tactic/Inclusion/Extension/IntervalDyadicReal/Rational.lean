@@ -18,7 +18,7 @@ define dyadic interval enclosures for rational numbers.
 
 public meta section
 
-open Lean Qq
+open scoped Qq
 
 namespace Inclusion
 

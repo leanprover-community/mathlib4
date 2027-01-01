@@ -19,17 +19,17 @@ assert_not_exists Set.Subsingleton
 
 open Function
 
-variable {α M R : Type*}
+variable {R : Type*}
 
 theorem IsSquare.nonneg [Semiring R] [LinearOrder R]
-    [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R]
+    [ExistsAddOfLE R] [PosMulMono R] [IsOrderedAddMonoid R]
     {x : R} (h : IsSquare x) : 0 ≤ x := by
   rcases h with ⟨y, rfl⟩
   exact mul_self_nonneg y
 
 @[simp]
 lemma not_isSquare_of_neg [Semiring R] [LinearOrder R]
-    [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R]
+    [ExistsAddOfLE R] [PosMulMono R] [IsOrderedAddMonoid R]
     {x : R} (h : x < 0) : ¬ IsSquare x :=
   (h.not_ge ·.nonneg)
 
@@ -101,7 +101,7 @@ lemma pow_add_pow_eq_zero_iff_of_even [NoZeroDivisors R]
 
 end IsOrderedRing
 
-variable [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R} {m n : ℕ}
+variable [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R} {n : ℕ}
 
 /-- A function `f : α → R` is nonarchimedean if it satisfies the ultrametric inequality
   `f (a + b) ≤ max (f a) (f b)` for all `a b : α`. -/

@@ -24,7 +24,7 @@ We also define `rootMultiplicity`.
 
 noncomputable section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 open Finset
 
@@ -32,7 +32,7 @@ namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {a : R}
 
 section Semiring
 
@@ -434,7 +434,7 @@ theorem map_dvd_map [Ring S] (f : R →+* S) (hf : Function.Injective f) {x y : 
 
 @[simp]
 theorem modByMonic_one (p : R[X]) : p %ₘ 1 = 0 :=
-  (modByMonic_eq_zero_iff_dvd (by convert monic_one (R := R))).2 (one_dvd _)
+  (modByMonic_eq_zero_iff_dvd (monic_one (R := R))).2 (one_dvd _)
 
 @[simp]
 theorem divByMonic_one (p : R[X]) : p /ₘ 1 = p := by

@@ -43,7 +43,8 @@ namespace Set
 
 variable {M : Type w} (A : Set M) (L : FirstOrder.Language.{u, v}) [L.Structure M]
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder.Language
+open scoped FirstOrder
 
 variable {α : Type u₁} {β : Type*}
 
@@ -71,7 +72,7 @@ theorem definable_iff_exists_formula_sum :
   simp only [Term.constantsVarsEquivLeft_symm_apply, Term.realize_varsToConstants,
     coe_con, Term.realize_relabel]
   congr 1 with a
-  rcases a with (_ | _) | _ <;> rfl
+  rcases a with (- | -) | - <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem empty_definable_iff :
@@ -432,7 +433,7 @@ end FirstOrder
 
 section
 
-open FirstOrder FirstOrder.Language Set Function
+open FirstOrder FirstOrder.Language Function
 
 variable {M : Type*} (L : Language) [L.Structure M]
 variable {α β : Type*} (A : Set M)
@@ -580,7 +581,8 @@ variable [L.Structure M] [L'.Structure M]
 
 variable {α : Type u₁} {β : Type*}
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder.Language
+open scoped FirstOrder
 
 /-- A function from a Cartesian power of a structure to that structure is term-definable over
 a set `A` when the value of the function is given by a term with constants `A`. -/

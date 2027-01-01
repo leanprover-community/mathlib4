@@ -21,7 +21,7 @@ See {library_note}`foundational algebra order theory`.
 
 @[expose] public section
 
-open List Nat
+open Nat
 
 variable {α β : Type*}
 
@@ -172,7 +172,7 @@ lemma Nodup.le_nsmul_iff_le {s t : Multiset α} {n : ℕ} (h : s.Nodup) (hn : n 
 /-! ## Multiplicity of an element -/
 
 section
-variable [DecidableEq α] {s : Multiset α}
+variable [DecidableEq α]
 
 /-- `count a`, the multiplicity of `a` in a multiset, promoted to an `AddMonoidHom`. -/
 def countAddMonoidHom (a : α) : Multiset α →+ ℕ :=
@@ -200,7 +200,7 @@ theorem le_card_smul_iff_subset {s t : Multiset α} : s ≤ s.card • t ↔ s �
 lemma addHom_ext [AddZeroClass β] ⦃f g : Multiset α →+ β⦄ (h : ∀ x, f {x} = g {x}) : f = g := by
   ext s
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons a s ih => simp [← singleton_add, ih, h]
 
 theorem le_smul_dedup [DecidableEq α] (s : Multiset α) : ∃ n : ℕ, s ≤ n • dedup s :=

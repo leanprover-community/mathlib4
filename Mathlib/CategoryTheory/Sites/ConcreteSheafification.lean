@@ -15,7 +15,7 @@ We construct the sheafification of a presheaf over a site `C` with values in `D`
 `D` is a concrete category for which the forgetful functor preserves the appropriate (co)limits
 and reflects isomorphisms.
 
-We generally follow the approach of https://stacks.math.columbia.edu/tag/00W1
+We generally follow the approach of {url}`https://stacks.math.columbia.edu/tag/00W1`
 -/
 
 @[expose] public section
@@ -321,7 +321,7 @@ def meqOfSep (P : Cᵒᵖ ⥤ D)
     erw [toPlus_apply (T II.fst.fromMiddle) (t II.fst.fromMiddle) II.fst.toMiddle,
       toPlus_apply (T II.snd.fromMiddle) (t II.snd.fromMiddle) II.snd.toMiddle]
     rw [← ht, ← ht]
-    erw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply];
+    erw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply]
     rw [← (J.plusObj P).map_comp, ← (J.plusObj P).map_comp, ← op_comp, ← op_comp]
     exact s.condition
       { fst.hf := II.fst.from_middle_condition

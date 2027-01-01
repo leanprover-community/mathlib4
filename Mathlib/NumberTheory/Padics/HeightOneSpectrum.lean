@@ -135,8 +135,6 @@ theorem valuation_equiv_padicValuation (v : HeightOneSpectrum R) :
     padicValuation_le_one_iff, natGenerator_dvd_iff,
     map_natCast (IsIntegralClosure.intEquiv R) _ ▸ Ideal.apply_mem_of_equiv_iff]
 
-open Valuation
-
 /-- The uniform space isomorphism `ℚ ≃ᵤ ℚ`, where the LHS has the uniformity from
 `HeightOneSpectrum.valuation ℚ v` and the RHS has uniformity from
 `Rat.padicValuation (natGenerator v)`, for a height-one prime ideal
@@ -208,7 +206,7 @@ theorem adicCompletion.padicEquiv_bijOn (v : HeightOneSpectrum R) :
   · rw [← adicCompletionIntegers.coe_padicIntEquiv_apply v ⟨x, hx⟩]
     exact norm_le_one ((adicCompletionIntegers.padicIntEquiv v) ⟨x, hx⟩)
   · obtain ⟨x, hx⟩ := (adicCompletionIntegers.padicIntEquiv v).surjective ⟨y, hy⟩
-    refine ⟨x, x.property, by rw [← adicCompletionIntegers.coe_padicIntEquiv_apply, hx]⟩
+    exact ⟨x, x.property, by rw [← adicCompletionIntegers.coe_padicIntEquiv_apply, hx]⟩
 
 end Rat.HeightOneSpectrum
 

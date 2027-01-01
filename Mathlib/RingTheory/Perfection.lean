@@ -313,7 +313,7 @@ theorem coeff_surjective (h : Function.Surjective (frobenius R p)) (n : ℕ) :
       simp [h1, h1', this, pow_succ, pow_mul]
   · simp
 
-variable (R p)
+variable (p)
 
 /-- Given rings `R` and `S` of characteristic `p`, with `R` being perfect,
 any homomorphism `R →+* S` can be lifted to a homomorphism `R →+* Perfection S p`. -/
@@ -341,7 +341,7 @@ theorem hom_ext {R : Type u₁} [CommSemiring R] [CharP R p] [PerfectRing R p] {
     (hfg : ∀ x, coeff S p 0 (f x) = coeff S p 0 (g x)) : f = g :=
   (lift p R S).symm.injective <| RingHom.ext hfg
 
-variable {R} {S : Type u₂} [CommSemiring S] [CharP S p]
+variable {S : Type u₂} [CommSemiring S] [CharP S p]
 
 /-- A ring homomorphism `R →+* S` induces `Perfection R p →+* Perfection S p`. -/
 def map (φ : R →+* S) : Perfection R p →+* Perfection S p where
@@ -410,7 +410,7 @@ theorem mk' {f : P →+* R} (g : P ≃+* Perfection R p) (hfg : Perfection.lift 
         show Perfection.coeff R p n (Perfection.lift p P R f x) = Perfection.coeff R p n ⟨y, hy⟩ by
           simp [hfg, hx]⟩ }
 
-variable (p R P)
+variable (p R)
 
 /-- The canonical perfection map from the perfection of a ring. -/
 theorem of : PerfectionMap p (Perfection.coeff R p 0) :=
@@ -425,7 +425,7 @@ theorem id [PerfectRing R p] : PerfectionMap p (RingHom.id R) :=
           Nat.recOn n rfl fun n ih => injective_pow_p R p <| by
             rw [Function.iterate_succ_apply', frobeniusEquiv_symm_pow_p, ih, hf]⟩ }
 
-variable {p R P}
+variable {p R}
 
 /-- A perfection map induces an isomorphism to the perfection. -/
 noncomputable def equiv {π : P →+* R} (m : PerfectionMap p π) : P ≃+* Perfection R p :=
@@ -452,7 +452,7 @@ theorem comp_symm_equiv' {π : P →+* R} (m : PerfectionMap p π) :
     π.comp m.equiv.symm.toRingHom = Perfection.coeff R p 0 :=
   RingHom.ext m.comp_symm_equiv
 
-variable (p R P)
+variable (p R)
 
 /-- Given rings `R` and `S` of characteristic `p`, with `R` being perfect,
 any homomorphism `R →+* S` can be lifted to a homomorphism `R →+* P`,
@@ -478,7 +478,7 @@ theorem hom_ext [PerfectRing R p] {S : Type u₂} [CommSemiring S] [CharP S p] {
     {f g : R →+* P} (hfg : ∀ x, π (f x) = π (g x)) : f = g :=
   (lift p R S P π m).symm.injective <| RingHom.ext hfg
 
-variable {P} (p)
+variable (p)
 variable {S : Type u₂} [CommSemiring S] [CharP S p]
 variable {Q : Type u₄} [CommSemiring Q] [CharP Q p] [PerfectRing Q p]
 

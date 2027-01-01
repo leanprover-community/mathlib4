@@ -123,16 +123,16 @@ lemma coe_add_eq_top_iff : a + y = ⊤ ↔ y = ⊤ := by simp
 
 lemma _root_.IsAddLeftRegular.withTop (ha : IsAddLeftRegular a) :
     IsAddLeftRegular (a : WithTop α) := by
-  rintro (_ | b) (_ | c) <;> simp [none_eq_top, optionSome_eq_some, ← coe_add, ha.eq_iff]
+  rintro (- | b) (- | c) <;> simp [none_eq_top, optionSome_eq_some, ← coe_add, ha.eq_iff]
 
 lemma _root_.IsAddRightRegular.withTop (ha : IsAddRightRegular a) :
     IsAddRightRegular (a : WithTop α) := by
-  rintro (_ | b) (_ | c) <;> simp [none_eq_top, optionSome_eq_some, ← coe_add, ha.eq_iff]
+  rintro (- | b) (- | c) <;> simp [none_eq_top, optionSome_eq_some, ← coe_add, ha.eq_iff]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma _root_.AddLECancellable.withTop [LE α] (ha : AddLECancellable a) :
     AddLECancellable (a : WithTop α) := by
-  rintro (_ | b) (_ | c)
+  rintro (- | b) (- | c)
   · simp [none_eq_top]
   · simp [none_eq_top]
   · simp [optionSome_eq_some, ← coe_add, none_eq_top]
@@ -303,7 +303,7 @@ instance addMonoidWithOne : AddMonoidWithOne (WithTop α) where
 @[simp] lemma natCast_ne_top (n : ℕ) : (n : WithTop α) ≠ ⊤ := coe_ne_top
 @[simp] lemma natCast_lt_top [LT α] (n : ℕ) : (n : WithTop α) < ⊤ := coe_lt_top _
 
-@[simp] lemma coe_ofNat (n : ℕ) [n.AtLeastTwo] :
+@[simp, norm_cast] lemma coe_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : α) : WithTop α) = ofNat(n) := rfl
 @[simp] lemma coe_eq_ofNat (n : ℕ) [n.AtLeastTwo] (m : α) :
     (m : WithTop α) = ofNat(n) ↔ m = ofNat(n) :=
@@ -591,8 +591,10 @@ protected theorem add_lt_add_of_lt_of_le [Preorder α] [AddLeftMono α]
 lemma addLECancellable_of_ne_bot [LE α] [AddLeftReflectLE α]
     (hx : x ≠ ⊥) : AddLECancellable x := fun _b _c ↦ WithBot.le_of_add_le_add_left hx
 
-lemma addLECancellable_of_lt_bot [Preorder α] [AddLeftReflectLE α]
-    (hx : x < ⊥) : AddLECancellable x := addLECancellable_of_ne_bot hx.ne
+@[deprecated "This lemma is vacuous since `x < ⊥` never holds; use `addLECancellable_of_ne_bot`."
+  (since := "2026-11-04")]
+lemma addLECancellable_of_lt_bot [Preorder α]
+    (hx : x < ⊥) : AddLECancellable x := (not_lt_bot hx).elim
 
 lemma addLECancellable_coe [LE α] [AddLeftReflectLE α] (a : α) :
     AddLECancellable (a : WithBot α) := addLECancellable_of_ne_bot coe_ne_bot

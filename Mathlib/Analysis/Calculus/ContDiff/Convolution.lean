@@ -26,10 +26,10 @@ Criteria for a convolution of functions to be differentiable.
 -/
 
 public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory.Measure
 
-open Bornology ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open Bornology Metric Topology
+open scoped Pointwise
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 
@@ -37,7 +37,7 @@ variable {𝕜 : Type u𝕜} {G : Type uG} {E : Type uE} {E' : Type uE'} {F : Ty
   {P : Type uP}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup E']
-  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x : G} {y : E}
+  [NormedAddCommGroup F] {f : G → E} {g : G → E'}
 
 namespace MeasureTheory
 
@@ -319,7 +319,7 @@ theorem contDiffOn_convolution_right_with_param_aux {G : Type uP} {E' : Type uP}
         rintro ⟨p, y⟩ ⟨hp, hy⟩
         exact hgs p y hp hy
       apply ih (L.precompR (P × G) :) B
-      convert! hg.2.2
+      exact hg.2.2
   | top ih =>
     rw [contDiffOn_infty] at hg ⊢
     exact fun n ↦ ih n L hgs (hg n)

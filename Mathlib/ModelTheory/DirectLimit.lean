@@ -31,8 +31,6 @@ This file constructs the direct limit of a directed system of first-order embedd
 
 universe v w w' u₁ u₂
 
-open FirstOrder
-
 namespace FirstOrder
 
 namespace Language
@@ -80,7 +78,7 @@ Instead of `Σ i, G i`, we use the alias `Language.Structure.Sigma` which depend
 This way, Lean can infer what `L` and `f` are in the `Setoid` instance.
 Otherwise we have a "cannot find synthesization order" error.
 See also the discussion at
-https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/local.20instance.20cannot.20find.20synthesization.20order.20in.20porting
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/local.20instance.20cannot.20find.20synthesization.20order.20in.20porting`
 -/
 @[nolint unusedArguments]
 protected abbrev Structure.Sigma (f : ∀ i j, i ≤ j → G i ↪[L] G j) := Σ i, G i
@@ -403,7 +401,7 @@ variable (H_commuting : ∀ i j hij x, g j (f i j hij x) = f' i j hij (g i x))
 theorem equiv_lift_of {i : ι} (x : G i) :
     equiv_lift L ι G f G' f' g H_commuting (of L ι G f i x) = of L ι G' f' i (g i x) := rfl
 
-variable {L ι G f}
+variable {L}
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The direct limit of countably many countably generated structures is countably generated. -/

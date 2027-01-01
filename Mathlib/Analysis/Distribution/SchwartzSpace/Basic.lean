@@ -137,7 +137,7 @@ variable (f : 𝓢(E, F))
 /-- Auxiliary lemma, used in proving the more general result `isBigO_cocompact_rpow`. -/
 theorem isBigO_cocompact_zpow_neg_nat (k : ℕ) :
     f =O[cocompact E] (‖·‖ ^ (-k : ℤ)) := by
-  obtain ⟨d, _, hd'⟩ := f.decay k 0
+  obtain ⟨d, -, hd'⟩ := f.decay k 0
   simp only [norm_iteratedFDeriv_zero] at hd'
   simp_rw [isBigO_iff]
   refine ⟨d, Filter.Eventually.filter_mono Filter.cocompact_le_cofinite ?_⟩
@@ -366,11 +366,7 @@ instance instAddCommGroup : AddCommGroup 𝓢(E, F) := fast_instance% FunLike.ad
 
 @[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
-variable (E F)
-
 @[deprecated (since := "2026-06-10")] alias coeHom := FunLike.coeAddMonoidHom
-
-variable {E F}
 
 @[deprecated (since := "2026-06-10")] alias coe_coeHom := FunLike.coe_coeAddMonoidHom
 
@@ -1099,7 +1095,7 @@ section Integration
 
 /-! ### Integration -/
 
-open Real Filter MeasureTheory MeasureTheory.Measure Module
+open Real Filter MeasureTheory MeasureTheory.Measure
 
 variable [RCLike 𝕜]
 variable [NormedAddCommGroup D] [NormedSpace ℝ D]
@@ -1275,9 +1271,9 @@ section Lp
 /-! ### Inclusion into L^p space -/
 
 open MeasureTheory
-open scoped NNReal ENNReal
+open scoped ENNReal
 
-variable [NormedAddCommGroup D] [MeasurableSpace D] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedField 𝕜] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 variable (𝕜 F) in
@@ -1324,7 +1320,7 @@ variable [SecondCountableTopologyEither E F]
 
 /-- Schwartz functions are in `L^∞`; does not require `hμ.HasTemperateGrowth`. -/
 theorem memLp_top (f : 𝓢(E, F)) (μ : Measure E := by volume_tac) : MemLp f ⊤ μ := by
-  rcases f.decay 0 0 with ⟨C, _, hC⟩
+  rcases f.decay 0 0 with ⟨C, -, hC⟩
   refine memLp_top_of_bound f.continuous.aestronglyMeasurable C (ae_of_all μ fun x ↦ ?_)
   simpa using hC x
 

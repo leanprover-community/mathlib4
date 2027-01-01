@@ -24,14 +24,12 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## References
 
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_], §II.4
 -/
 
 @[expose] public section
 
 assert_not_exists Equiv.Perm.cycleType
-
-open scoped TensorProduct
 
 open TensorProduct
 
@@ -40,8 +38,8 @@ namespace Algebra
 namespace TensorProduct
 
 universe uR uS uA uB uC uD uE uF
-variable {R : Type uR} {S : Type uS} {T : Type*}
-variable {A : Type uA} {B : Type uB} {C : Type uC} {F : Type uF}
+variable {R : Type uR} {S : Type uS}
+variable {A : Type uA} {B : Type uB} {C : Type uC}
 
 /-!
 ### The `R`-algebra structure on `A ⊗[R] B`
@@ -501,7 +499,7 @@ lemma adjoin_one_tmul_image_eq_top [CommSemiring R] [CommSemiring A]
     [Semiring B] [Algebra R A] [Algebra R B]
     (s : Set B) (hs : adjoin R s = ⊤) : adjoin A (((1 : A) ⊗ₜ[R] ·) '' s) = ⊤ := by
   suffices h : adjoin A ((⊤ : Subalgebra R B).map (includeRight (A := A)) : Set (A ⊗[R] B)) = ⊤ by
-    simp [← h, ← hs, AlgHom.map_adjoin, adjoin_adjoin_of_tower]
+    simp [← h, ← hs, map_adjoin, adjoin_adjoin_of_tower]
   rw [← Algebra.toSubmodule_eq_top, ← top_le_iff, Algebra.map_top, ← Submodule.baseChange_top,
     Submodule.baseChange_eq_span, Submodule.map_top]
   exact span_le_adjoin _ _
@@ -542,10 +540,10 @@ def moduleAux : A ⊗[R] B →ₗ[R] M →ₗ[R] M :=
     { toFun := fun a => a • (Algebra.lsmul R R M : B →ₐ[R] Module.End R M).toLinearMap
       map_add' := fun r t => by
         ext
-        simp only [add_smul, LinearMap.add_apply]
+        simp [add_smul]
       map_smul' := fun n r => by
         ext
-        simp only [RingHom.id_apply, LinearMap.smul_apply, smul_assoc] }
+        simp }
 
 theorem moduleAux_apply (a : A) (b : B) (m : M) : moduleAux (a ⊗ₜ[R] b) m = a • b • m :=
   rfl
@@ -570,10 +568,10 @@ case the real fix is to address the ambiguity in notation, probably along the li
 @[instance_reducible]
 protected def module : Module (A ⊗[R] B) M where
   smul x m := moduleAux x m
-  zero_smul m := by simp only [(· • ·), map_zero, LinearMap.zero_apply]
-  smul_zero x := by simp only [(· • ·), map_zero]
-  smul_add x m₁ m₂ := by simp only [(· • ·), map_add]
-  add_smul x y m := by simp only [(· • ·), map_add, LinearMap.add_apply]
+  zero_smul m := by simp [(· • ·)]
+  smul_zero x := by simp [(· • ·)]
+  smul_add x m₁ m₂ := by simp [(· • ·)]
+  add_smul x y m := by simp [(· • ·)]
   one_smul m := by
     -- Porting note: was one `simp only`, not two
     simp only [(· • ·), Algebra.TensorProduct.one_def]
@@ -587,14 +585,13 @@ protected def module : Module (A ⊗[R] B) M where
     · intro z w hz hw a b
       -- Porting note: was one `simp only`, but random stuff doesn't work
       simp only [(· • ·)] at hz hw ⊢
-      simp only [moduleAux_apply, mul_add, map_add,
-        LinearMap.add_apply, moduleAux_apply, hz, hw]
+      simp [moduleAux_apply, mul_add, hz, hw]
     · intro a b z w hz hw
       simp only [(· • ·)] at hz hw ⊢
-      simp only [map_add, add_mul, LinearMap.add_apply, hz, hw]
+      simp [add_mul, hz, hw]
     · intro u v _ _ z w hz hw
       simp only [(· • ·)] at hz hw ⊢
-      simp only [add_mul, map_add, LinearMap.add_apply, hz, hw, add_add_add_comm]
+      simp [add_mul, hz, hw]
 
 attribute [local instance] TensorProduct.Algebra.module
 
@@ -622,7 +619,7 @@ lemma Submodule.map_range_rTensor_subtype_lid {R Q} [CommSemiring R] [AddCommMon
   rw [← map_top, ← Submodule.map_comp, map_top]
   refine le_antisymm ?_ fun q h ↦ Submodule.smul_induction_on h
     (fun r hr q _ ↦ ⟨⟨r, hr⟩ ⊗ₜ q, by simp⟩) (by simp +contextual [add_mem])
-  rintro _ ⟨t, rfl⟩
+  rintro - ⟨t, rfl⟩
   exact t.inductionOn (by simp +contextual [Submodule.smul_mem_smul])
     (by simp +contextual [add_mem])
 
@@ -635,7 +632,7 @@ variable (R S M) in
 theorem TensorProduct.mk_surjective (h : Function.Surjective (algebraMap R S)) :
     Function.Surjective (TensorProduct.mk R S M 1) := by
   rw [← LinearMap.range_eq_top, ← top_le_iff, ← span_tmul_eq_top, Submodule.span_le]
-  rintro _ ⟨x, y, rfl⟩
+  rintro - ⟨x, y, rfl⟩
   obtain ⟨x, rfl⟩ := h x
   rw [Algebra.algebraMap_eq_smul_one, smul_tmul]
   exact ⟨x • y, rfl⟩
@@ -644,7 +641,7 @@ variable (S) in
 lemma TensorProduct.flip_mk_surjective (h : Function.Surjective (algebraMap R T)) :
     Function.Surjective ((TensorProduct.mk R S T).flip 1) := by
   rw [← LinearMap.range_eq_top, ← top_le_iff, ← span_tmul_eq_top, Submodule.span_le]
-  rintro _ ⟨s, t, rfl⟩
+  rintro - ⟨s, t, rfl⟩
   obtain ⟨r, rfl⟩ := h t
   rw [Algebra.algebraMap_eq_smul_one, ← smul_tmul]
   exact ⟨r • s, rfl⟩

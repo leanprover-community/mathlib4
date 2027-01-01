@@ -23,9 +23,9 @@ universe v u
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Subobject Opposite
+open CategoryTheory CategoryTheory.Category CategoryTheory.Subobject Opposite
 
-variable {C : Type u} [Category.{v} C] {X Y Z : C}
+variable {C : Type u} [Category.{v} C] {X Y : C}
 
 namespace CategoryTheory
 
@@ -101,7 +101,6 @@ lemma pullback_equalizer {W : C} (h : W ⟶ X) [HasPullbacks C] :
     equalizerSubobject (h ≫ f) (h ≫ g) := by
   refine skeletal _ ⟨isoOfBothWays (homOfFactors ?_) (homOfFactors ?_)⟩
   · apply equalizerSubobject_factors
-    have := (Subobject.isPullback h (equalizerSubobject f g)).w
     rw [← reassoc_of% (Subobject.isPullback h (equalizerSubobject f g)).w,
       ← reassoc_of% (Subobject.isPullback h (equalizerSubobject f g)).w,
       equalizerSubobject_arrow_comp]

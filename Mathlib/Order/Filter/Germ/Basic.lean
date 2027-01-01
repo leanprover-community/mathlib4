@@ -181,7 +181,7 @@ abbrev Germ (l : Filter α) (β : Type*) : Type _ := l.Product fun _ => β
 
 namespace Germ
 
-variable {f g h : α → β}
+variable {f g : α → β}
 
 /-- The germ corresponding to a global function. -/
 @[coe]

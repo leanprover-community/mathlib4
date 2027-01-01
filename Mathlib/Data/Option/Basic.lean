@@ -126,7 +126,7 @@ theorem bind_pmap {α β γ} {p : α → Prop} (f : ∀ a, p a → β) (x : Opti
     pmap f x H >>= g = x.pbind fun a h ↦ g (f a (H _ h)) := by
   grind [cases Option, pmap]
 
-variable {f x}
+variable {x}
 
 theorem pbind_eq_none {f : ∀ a : α, a ∈ x → Option β}
     (h' : ∀ a (H : a ∈ x), f a H = none → x = none) : x.pbind f = none ↔ x = none := by

@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 
 universe u v
 
-open Cardinal Submodule Module
+open Cardinal Module
 
 namespace IsNoetherian
 

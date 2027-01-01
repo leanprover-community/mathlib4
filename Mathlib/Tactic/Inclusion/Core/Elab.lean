@@ -278,7 +278,7 @@ The rules for `HypothesisOp`s are:
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Elab Tactic
 open Lean.Parser.Tactic
 
 namespace Inclusion
