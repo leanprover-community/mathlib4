@@ -61,10 +61,10 @@ theorem star_mem_star [Star α] [InvolutiveStar α] :
     a⋆ ∈ s⋆ ↔ a ∈ s := by simp only [mem_star, star_star]
 
 @[simp]
-theorem star_preimage [Star α] : Star.star ⁻¹' s = s⋆ := rfl
+theorem star_preimage [Star α] : star ⁻¹' s = s⋆ := rfl
 
 @[simp]
-theorem image_star [Star α] [InvolutiveStar α] : Star.star '' s = s⋆ := by
+theorem image_star [Star α] [InvolutiveStar α] : star '' s = s⋆ := by
   simp only [← star_preimage]
   rw [image_eq_preimage_of_inverse] <;> intro <;> simp only [star_star]
 
