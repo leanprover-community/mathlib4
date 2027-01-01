@@ -372,6 +372,7 @@ theorem mem_insert : a ∈ insert b s ↔ a = b ∨ a ∈ s :=
 theorem mem_insert_self (a : α) (s : Finset α) : a ∈ insert a s :=
   mem_ndinsert_self a s.val
 
+variable (b) in
 theorem mem_insert_of_mem (h : a ∈ s) : a ∈ insert b s :=
   mem_ndinsert_of_mem h
 
@@ -445,7 +446,8 @@ theorem insert_subset_iff : insert a s ⊆ t ↔ a ∈ t ∧ s ⊆ t := by grind
 theorem insert_subset (ha : a ∈ t) (hs : s ⊆ t) : insert a s ⊆ t :=
   insert_subset_iff.mpr ⟨ha,hs⟩
 
-@[simp] theorem subset_insert (a : α) (s : Finset α) : s ⊆ insert a s := fun _b => mem_insert_of_mem
+@[simp] theorem subset_insert (a : α) (s : Finset α) : s ⊆ insert a s :=
+  fun _b => mem_insert_of_mem a
 
 @[gcongr, simp]
 theorem insert_subset_insert (a : α) {s t : Finset α} (h : s ⊆ t) : insert a s ⊆ insert a t := by
@@ -535,14 +537,14 @@ lemma Nonempty.exists_cons_eq {α} {s : Finset α} (hs : s.Nonempty) : ∃ t a h
 def subtypeInsertEquivOption {t : Finset α} {x : α} (h : x ∉ t) :
     { i // i ∈ insert x t } ≃ Option { i // i ∈ t } where
   toFun y := if h : ↑y = x then none else some ⟨y, (mem_insert.mp y.property).resolve_left h⟩
-  invFun y := (y.elim ⟨x, mem_insert_self _ _⟩) fun z => ⟨z, mem_insert_of_mem z.property⟩
+  invFun y := (y.elim ⟨x, mem_insert_self _ _⟩) fun z => ⟨z, mem_insert_of_mem x z.property⟩
   left_inv y := by grind
   right_inv := by rintro (_ | y) <;> grind
 
 /-- Split the added element of insert off a Pi type. -/
 @[simps!]
 def insertPiProd (f : α → Type*) (x : Π i ∈ insert a s, f i) : f a × Π i ∈ s, f i :=
-  (x a (mem_insert_self a s), fun i hi => x i (mem_insert_of_mem hi))
+  (x a (mem_insert_self a s), fun i hi => x i (mem_insert_of_mem a hi))
 
 /-- Combine a product with a pi type to pi of insert. -/
 def prodPiInsert (f : α → Type*) {a : α} (x : f a × Π i ∈ s, f i) : (Π i ∈ insert a s, f i) :=
@@ -567,7 +569,7 @@ theorem forall_mem_insert (a : α) (s : Finset α) (p : α → Prop) :
 /-- Useful in proofs by induction. -/
 theorem forall_of_forall_insert {p : α → Prop} {a : α} {s : Finset α}
     (H : ∀ x, x ∈ insert a s → p x) (x) (h : x ∈ s) : p x :=
-  H _ <| mem_insert_of_mem h
+  H _ <| mem_insert_of_mem a h
 
 end Insert
 

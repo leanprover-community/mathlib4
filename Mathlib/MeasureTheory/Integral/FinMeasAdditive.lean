@@ -137,19 +137,19 @@ theorem map_iUnion_fin_meas_set_eq_sum (T : Set α → β) (T_empty : T ∅ = 0)
       imp_true_iff, T_empty]
   intro a s has h hps h_disj
   rw [Finset.sum_insert has, ← h]
-  swap; · exact fun i hi => hps i (Finset.mem_insert_of_mem hi)
+  swap; · exact fun i hi => hps i (Finset.mem_insert_of_mem a hi)
   swap
   · exact fun i hi j hj hij =>
-      h_disj i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj) hij
+      h_disj i (Finset.mem_insert_of_mem a hi) j (Finset.mem_insert_of_mem a hj) hij
   rw [←
     h_add (S a) (⋃ i ∈ s, S i) (hS_meas a) (measurableSet_biUnion _ fun i _ => hS_meas i)
       (hps a (Finset.mem_insert_self a s))]
   · congr; convert! Finset.iSup_insert a s S
   · exact (measure_biUnion_lt_top s.finite_toSet fun i hi ↦
-      (hps i <| Finset.mem_insert_of_mem hi).lt_top).ne
+      (hps i <| Finset.mem_insert_of_mem a hi).lt_top).ne
   · simp_rw [Set.disjoint_iUnion_right]
     intro i hi
-    refine h_disj a (Finset.mem_insert_self a s) i (Finset.mem_insert_of_mem hi) fun hai ↦ ?_
+    refine h_disj a (Finset.mem_insert_self a s) i (Finset.mem_insert_of_mem a hi) fun hai ↦ ?_
     rw [← hai] at hi
     exact has hi
 

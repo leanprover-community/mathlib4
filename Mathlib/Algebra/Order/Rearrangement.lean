@@ -100,7 +100,7 @@ theorem MonovaryOn.sum_smul_comp_perm_le_sum_smul (hfg : MonovaryOn f g s)
   · specialize hamax (σ.symm a) h1s
     rw [Prod.Lex.toLex_le_toLex] at hamax
     rcases hamax with hamax | hamax
-    · exact hfg (mem_insert_of_mem h1s) (mem_insert_self _ _) hamax
+    · exact hfg (mem_insert_of_mem a h1s) (mem_insert_self _ _) hamax
     · exact hamax.2
   · specialize hamax (σ a) (mem_of_mem_insert_of_ne (hσ <| σ.injective.ne hσa.symm) hσa.symm)
     rw [Prod.Lex.toLex_le_toLex] at hamax

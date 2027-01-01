@@ -450,7 +450,7 @@ theorem det_updateRow_sum_aux (M : Matrix n n R) {j : n} (s : Finset n) (hj : j 
       have h : k ≠ j := fun h ↦ (h ▸ hj) (Finset.mem_insert_self _ _)
       rw [Finset.sum_insert hk, add_comm ((c k) • M k), ← add_assoc, det_updateRow_add,
         det_updateRow_smul, det_updateRow_eq_zero h, mul_zero, add_zero, h_ind]
-      exact fun h ↦ hj (Finset.mem_insert_of_mem h)
+      exact fun h ↦ hj (mem_insert_of_mem k h)
 
 /-- If we replace a row of a matrix by a linear combination of its rows, then the determinant is
 multiplied by the coefficient of that row. -/
@@ -563,7 +563,7 @@ theorem det_eq_of_forall_row_eq_smul_add_const_aux {A B : Matrix n n R} {s : Fin
       · rfl
       · exact hs i' fun h => hi' ((Finset.mem_insert.mp h).resolve_left hi'i)
     · exact k
-    · exact fun h => hk (Finset.mem_insert_of_mem h)
+    · exact fun h => hk (mem_insert_of_mem i h)
     · intro i' j'
       rw [updateRow_apply, Function.update_apply]
       split_ifs with hi'i

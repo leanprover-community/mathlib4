@@ -83,10 +83,10 @@ lemma isPrimary_finsetInf {ι : Type*} {s : Finset ι} {f : ι → Submodule R M
       simpa [hi] using hs
     simp only [inf_insert]
     have H ⦃x⦄ (hx : x ∈ s) : ((f x).colon Set.univ).radical = ((f y).colon Set.univ).radical := by
-      rw [hs' (mem_insert_of_mem hx), hs' (mem_insert_of_mem hy)]
+      rw [hs' (mem_insert_of_mem a hx), hs' (mem_insert_of_mem a hy)]
     refine IsPrimary.inf (hs (by simp)) (IH hy (fun x hx ↦ hs (by simp [hx])) H) ?_
     rw [colon_finsetInf, Ideal.radical_finset_inf hy H,
-      hs' (mem_insert_self _ _), hs' (mem_insert_of_mem hy)]
+      hs' (mem_insert_self _ _), hs' (mem_insert_of_mem a hy)]
 
 theorem IsPrimary.isPrime_radical_colon (hI : S.IsPrimary) : (S.colon .univ).radical.IsPrime := by
   refine isPrime_iff.mpr <| hI.imp (by simp) fun h x y ⟨n, hn⟩ ↦ ?_

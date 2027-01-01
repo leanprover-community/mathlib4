@@ -314,7 +314,7 @@ theorem tendsTo_eulerProduct_of_tendsTo (f : ι → ArithmeticFunction R)
     refine Finset.sum_congr rfl fun j hj ↦ ?_
     have h1 := hs' i (hw i (Finset.mem_insert_self i w)) j.1
       ((Nat.divisor_le (Nat.fst_mem_divisors_of_mem_antidiagonal hj)).trans hk)
-    have h2 := hw' (fun i hi ↦ hw i (Finset.mem_insert_of_mem hi)) j.2
+    have h2 := hw' (fun i hi ↦ hw i (Finset.mem_insert_of_mem _ hi)) j.2
       ((Nat.divisor_le (Nat.snd_mem_divisors_of_mem_antidiagonal hj)).trans hk)
     rw [h1, h2]
 

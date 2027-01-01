@@ -385,7 +385,7 @@ theorem IsSFiniteKernel.finsetSum {κs : ι → Kernel α β} (I : Finset ι)
     rw [Finset.sum_insert hi_notMem_I]
     have : IsSFiniteKernel (κs i) := h i (Finset.mem_insert_self _ _)
     have : IsSFiniteKernel (∑ x ∈ I, κs x) :=
-      h_ind fun i hiI => h i (Finset.mem_insert_of_mem hiI)
+      h_ind fun i hiI => h i (Finset.mem_insert_of_mem _ hiI)
     exact IsSFiniteKernel.add _ _
 
 theorem isSFiniteKernel_sum_of_denumerable [Denumerable ι] {κs : ι → Kernel α β}

@@ -142,10 +142,10 @@ lemma iIndepFun.charFunDual_map_finsetSum_eq_prod [NormedSpace ℝ E]
   | empty => ext; simp [show (0 : Ω → E) = fun _ ↦ 0 from rfl]
   | insert i s hi hs =>
     rw [Finset.sum_insert hi, IndepFun.charFunDual_map_add_eq_mul, Finset.prod_insert hi, hs]
-    · exact fun i hi ↦ (mX i (mem_insert_of_mem hi))
-    · exact hX.precomp (g := fun x : s ↦ ⟨x.val, mem_insert_of_mem x.property⟩) (fun _ ↦ by simp)
+    · exact fun i hi ↦ (mX i (mem_insert_of_mem _ hi))
+    · exact hX.precomp (g := fun x : s ↦ ⟨x.val, mem_insert_of_mem i x.property⟩) (fun _ ↦ by simp)
     · exact mX i (mem_insert_self i s)
-    · exact Finset.aemeasurable_sum s (fun i hi ↦ (mX i (mem_insert_of_mem hi)))
+    · exact Finset.aemeasurable_sum s (fun i hi ↦ (mX i (mem_insert_of_mem _ hi)))
     symm
     convert
       iIndepFun.indepFun_finsetSum_of_notMem₀ (i := ⟨i, mem_insert_self i s⟩) (f :=
