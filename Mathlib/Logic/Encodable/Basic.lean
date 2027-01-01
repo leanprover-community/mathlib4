@@ -6,6 +6,7 @@ Authors: Leonardo de Moura, Mario Carneiro
 module
 
 public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.ENat.Equiv
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
@@ -367,6 +368,9 @@ instance _root_.Int.encodable : Encodable ℤ :=
 
 instance _root_.PNat.encodable : Encodable ℕ+ :=
   ofEquiv _ Equiv.pnatEquivNat
+
+instance _root_.ENat.encodable : Encodable ℕ∞ :=
+  ofEquiv _ Equiv.enatEquivNat
 
 /-- The lift of an encodable type is encodable -/
 instance _root_.ULift.encodable [Encodable α] : Encodable (ULift α) :=

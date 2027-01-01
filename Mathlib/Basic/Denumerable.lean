@@ -162,6 +162,9 @@ instance int : Denumerable ℤ :=
 instance pnat : Denumerable ℕ+ :=
   fast_instance% Denumerable.mk' Equiv.pnatEquivNat
 
+instance enat : Denumerable ℕ∞ :=
+  fast_instance% Denumerable.mk' Equiv.enatEquivNat
+
 /-- The lift of a denumerable type is denumerable. -/
 instance ulift : Denumerable (ULift α) :=
   ofEquiv _ Equiv.ulift

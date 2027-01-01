@@ -161,6 +161,22 @@ theorem lift_eq_toNat_of_lt_top {x : ℕ∞} (hx : x < ⊤) : x.lift hx = x.toNa
   · rfl
 
 @[simp]
+theorem natSucc_zero : natSucc 0 = 1 :=
+  rfl
+
+@[simp]
+theorem natSucc_one : natSucc 1 = 2 :=
+  rfl
+
+@[simp]
+theorem natSucc_ofNat (n : ℕ) [n.AtLeastTwo] : natSucc ofNat(n) = n + 1 :=
+  rfl
+
+@[simp]
+theorem _root_.Nat.predENat_one : (1).predENat = 0 :=
+  rfl
+
+@[simp]
 theorem recTopCoe_zero {C : ℕ∞ → Sort*} (d : C ⊤) (f : ∀ a : ℕ, C a) : @recTopCoe C d f 0 = f 0 :=
   rfl
 

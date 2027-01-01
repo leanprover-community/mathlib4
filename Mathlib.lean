@@ -4094,6 +4094,7 @@ public import Mathlib.Data.ENNReal.Real
 public import Mathlib.Data.ENat.Basic
 public import Mathlib.Data.ENat.BigOperators
 public import Mathlib.Data.ENat.Defs
+public import Mathlib.Data.ENat.Equiv
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.ENat.Monoid
 public import Mathlib.Data.ENat.Pow
