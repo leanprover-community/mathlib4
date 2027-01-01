@@ -27,7 +27,9 @@ namespace AbelRuffini
 
 open IsAlgClosed Polynomial Polynomial.Gal
 
-variable (R : Type*) [CommRing R] (a b : ℕ)
+/-- A quintic polynomial that we will show is irreducible -/
+noncomputable def quintic : ℚ[X] :=
+  X ^ 5 - X - 1
 
 theorem degree_quintic : quintic.degree = 5 := by
   rw [quintic]

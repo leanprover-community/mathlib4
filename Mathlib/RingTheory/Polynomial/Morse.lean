@@ -26,10 +26,6 @@ polynomial whose roots have at most one collision modulo each maximal ideal.
 Such polynomials are called _Morse functions_ in Section 4.4 of
 {cite "serre-galois"}[Serre 2008].
 
-## TODO
-
-* Show that the Selmer polynomials `X ^ n - X - 1` have Galois group `S_n`.
-
 ## References
 
 * {cite "serre-galois"}[J.-P. Serre, _Topics in Galois Theory_], Section 4.4
