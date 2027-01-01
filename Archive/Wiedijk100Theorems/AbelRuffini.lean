@@ -50,8 +50,7 @@ theorem not_solvable_by_rad (x : ℂ) (hx : aeval x quintic = 0) : x ∉ solvabl
 
 /-- *Abel-Ruffini Theorem* -/
 theorem exists_not_solvable_by_rad : ∃ x : ℂ, IsAlgebraic ℚ x ∧ x ∉ solvableByRad ℚ ℂ := by
-  obtain ⟨x, hx⟩ := (splits (quintic.map (algebraMap ℚ ℂ))).exists_eval_eq_zero (by simp)
-  rw [eval_map_algebraMap] at hx
+  obtain ⟨x, hx⟩ := IsAlgClosed.exists_aeval_eq_zero ℂ quintic (by simp)
   exact ⟨x, ⟨quintic, irreducible_quintic.ne_zero, hx⟩, not_solvable_by_rad x hx⟩
 
 end AbelRuffini
