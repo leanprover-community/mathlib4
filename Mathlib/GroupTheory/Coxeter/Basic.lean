@@ -170,6 +170,7 @@ theorem simple_mul_simple_pow' (i i' : B) : (M.simple i' * M.simple i) ^ M i i' 
 theorem subgroupClosure_range_simple : Subgroup.closure (range M.simple) = ⊤ :=
   PresentedGroup.closure_range_of _
 
+open Pointwise in
 theorem submonoidClosure_range_simple : Submonoid.closure (range M.simple) = ⊤ := by
   have : range M.simple = range M.simple ∪ (range M.simple)⁻¹ := by
     simp_rw [inv_range, inv_simple, union_self]
