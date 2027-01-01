@@ -76,6 +76,7 @@ lemma hasLaw_congr (hXY : X =ᵐ[P] Y) : HasLaw X μ P ↔ HasLaw Y μ P where
   mp h := h.congr hXY.symm
   mpr h := h.congr hXY
 
+@[fun_prop]
 lemma _root_.MeasureTheory.MeasurePreserving.hasLaw (h : MeasurePreserving X P μ) :
     HasLaw X μ P where
   aemeasurable := h.aemeasurable
