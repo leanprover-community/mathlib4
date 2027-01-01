@@ -128,7 +128,7 @@ lemma natDegree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder 
     {s : Finset ι} (hs : s.Nonempty) {f : ι → R[X]} (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) :
     (∑ i ∈ s, f i).natDegree = s.sup' hs fun i ↦ (f i).natDegree := by
   rw [natDegree, degree_sum_of_leadingCoeff_mem_addSubmonoid hf, ← Finset.sup'_eq_sup hs]
-  exact WithBot.unbotD_bot_monotone ℕ |>.map_finset_sup' hs _
+  exact Monotone.map_finset_sup' (WithBot.unbotD_bot_monotone ℕ) hs _
 
 lemma natDegree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R] [AddLeftMono R]
     {s : Finset ι} {f : ι → R[X]} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
