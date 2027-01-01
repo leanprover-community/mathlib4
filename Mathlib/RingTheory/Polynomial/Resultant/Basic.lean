@@ -22,10 +22,6 @@ This file contains basic facts about resultant of two polynomials over commutati
 
 ## TODO
 
-* The eventual goal is to prove the following property:
-  `resultant (∏ a ∈ s, (X - C a)) f = ∏ a ∈ s, f.eval a`.
-  This allows us to write the `resultant f g` as the product of terms of the form `a - b` where `a`
-  is a root of `f` and `b` is a root of `g`.
 * Resultant of two binary forms (i.e. homogeneous polynomials in two variables), after binary forms
   are implemented.
 -/
@@ -681,6 +677,28 @@ lemma resultant_X_pow_left (g : R[X]) (m n : ℕ) (hn : g.natDegree ≤ n) :
 lemma resultant_X_pow_right (f : R[X]) (m n : ℕ) (hm : f.natDegree ≤ m) :
     f.resultant (X ^ n) m n = (-1) ^ (m * n) * f.coeff 0 ^ n := by
   convert resultant_X_sub_C_pow_right f 0 m n hm <;> simp [coeff_zero_eq_eval_zero]
+
+/-- `Res(∏ i ∈ s, (X - C (a i)), g) = ∏ i ∈ s, g.eval (a i)`. -/
+lemma resultant_prod_X_sub_C_left {ι : Type*} (s : Finset ι) (a : ι → R) (g : R[X])
+    (n : ℕ) (hn : g.natDegree ≤ n) :
+    (∏ i ∈ s, (X - C (a i))).resultant g (∏ i ∈ s, (X - C (a i))).natDegree n =
+      ∏ i ∈ s, g.eval (a i) := by
+  nontriviality R
+  rw [resultant_prod_left s (fun i => X - C (a i)) g n (by simp) hn]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [natDegree_X_sub_C, resultant_X_sub_C_left g n (a i) hn]
+
+/-- `Res(f, ∏ i ∈ s, (X - C (a i))) = (-1) ^ (m * #s) * ∏ i ∈ s, f.eval (a i)`. -/
+lemma resultant_prod_X_sub_C_right {ι : Type*} (s : Finset ι) (a : ι → R) (f : R[X])
+    (m : ℕ) (hm : f.natDegree ≤ m) :
+    f.resultant (∏ i ∈ s, (X - C (a i))) m (∏ i ∈ s, (X - C (a i))).natDegree =
+      (-1) ^ (m * s.card) * ∏ i ∈ s, f.eval (a i) := by
+  nontriviality R
+  rw [resultant_comm, resultant_prod_X_sub_C_left s a f m hm]
+  have hdeg : (∏ i ∈ s, (X - C (a i))).natDegree = s.card := by
+    rw [natDegree_prod_of_monic _ _ (fun i _ => monic_X_sub_C (a i))]
+    simp
+  rw [hdeg, mul_comm]
 
 lemma resultant_scaleRoots (f g : R[X]) (r : R) :
     resultant (f.scaleRoots r) (g.scaleRoots r) =
