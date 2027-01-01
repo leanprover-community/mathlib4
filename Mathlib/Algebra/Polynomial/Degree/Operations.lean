@@ -237,21 +237,32 @@ theorem natDegree_add_eq_of_leadingCoeff_add_ne_zero (h : leadingCoeff p + leadi
   rw [natDegree, degree_add_eq_of_leadingCoeff_add_ne_zero h]
   exact Monotone.map_max <| WithBot.unbotD_bot_monotone ℕ
 
+lemma degree_add_of_leadingCoeff_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).degree = max f.degree g.degree := by
+  rcases eq_or_ne f 0 with rfl | hf'
+  · simp
+  refine degree_add_eq_of_leadingCoeff_add_ne_zero ?_
+  contrapose hf'
+  have : ⟨_, hf⟩ = (0 : M) := isAddUnit_iff_eq_zero.mp
+    (IsAddUnit.of_add_eq_zero ⟨_, hg⟩ (Subtype.ext (by simp [hf'])))
+  simpa [← Subtype.coe_inj] using this
+
 lemma degree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
-    (f + g).degree = max f.degree g.degree := by
-  by_cases h : f = 0 ∧ g = 0
-  · simp [h]
-  apply degree_add_eq_of_leadingCoeff_add_ne_zero
-  simpa [add_eq_zero_iff_of_nonneg_left hf hg] using h
+    (f + g).degree = max f.degree g.degree :=
+  degree_add_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
+
+lemma natDegree_add_of_leadingCoeff_mem_addSubmonoid [SetLike S R] [AddSubmonoidClass S R] {M : S}
+    [Subsingleton (AddUnits M)] {f g : R[X]} (hf : f.leadingCoeff ∈ M) (hg : g.leadingCoeff ∈ M) :
+    (f + g).natDegree = max f.natDegree g.natDegree := by
+  rw [natDegree, degree_add_of_leadingCoeff_mem_addSubmonoid hf hg]
+  exact Monotone.map_max <| WithBot.unbotD_bot_monotone ℕ
 
 lemma natDegree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
-    (f + g).natDegree = max f.natDegree g.natDegree := by
-  by_cases h : f = 0 ∧ g = 0
-  · simp [h]
-  apply natDegree_add_eq_of_leadingCoeff_add_ne_zero
-  simpa [add_eq_zero_iff_of_nonneg_left hf hg] using h
+    (f + g).natDegree = max f.natDegree g.natDegree :=
+  natDegree_add_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
 
 lemma natDegree_eq_of_natDegree_add_lt_left (p q : R[X])
     (H : natDegree (p + q) < natDegree p) : natDegree p = natDegree q := by

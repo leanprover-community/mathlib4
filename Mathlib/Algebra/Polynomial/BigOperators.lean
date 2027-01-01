@@ -67,16 +67,22 @@ lemma natDegree_sum_le_of_forall_le {n : ℕ} (f : ι → S[X]) (h : ∀ i ∈ s
     natDegree (∑ i ∈ s, f i) ≤ n :=
   le_trans (natDegree_sum_le s f) <| (Finset.fold_max_le n).mpr <| by simpa
 
-lemma leadingCoeff_sum_nonneg [Semiring R] [PartialOrder R] [AddLeftMono R]
-    {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
-    0 ≤ (∑ i ∈ s, f i).leadingCoeff := by
+omit [Semiring S] in
+lemma leadingCoeff_sum_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R] [SetLike S R]
+    [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)] {f : ι → R[X]} {s : Finset ι}
+    (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) : (∑ i ∈ s, f i).leadingCoeff ∈ M := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s his h =>
     obtain ⟨hi, hs⟩ := (Finset.forall_mem_insert _ _ _).mp hf
     rw [Finset.sum_insert his]
-    exact leadingCoeff_add_nonneg hi (h hs)
+    exact leadingCoeff_add_mem_addSubmonoid hi (h hs)
+
+lemma leadingCoeff_sum_nonneg [Semiring R] [PartialOrder R] [AddLeftMono R]
+    {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
+    0 ≤ (∑ i ∈ s, f i).leadingCoeff :=
+  leadingCoeff_sum_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf
 
 lemma le_leadingCoeff_sum_of_forall_nonneg [Semiring R] [SemilatticeInf R] [AddLeftMono R]
     {f : ι → R[X]} {s : Finset ι} (hs : s.Nonempty) (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
@@ -90,8 +96,10 @@ lemma le_leadingCoeff_sum_of_forall_nonneg [Semiring R] [SemilatticeInf R] [AddL
     exact le_trans (inf_le_inf_left _ (hd ht))
       (le_leadingCoeff_add_of_nonneg hi (leadingCoeff_sum_nonneg ht))
 
-lemma degree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R]
-    [AddLeftMono R] {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
+omit [Semiring S] in
+lemma degree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R]
+    [SetLike S R] [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)]
+    {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) :
     (∑ i ∈ s, f i).degree = s.sup fun i ↦ (f i).degree := by
   classical
   induction s using Finset.induction_on with
@@ -99,18 +107,38 @@ lemma degree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R]
   | insert i s his h =>
     obtain ⟨hi, hs⟩ := (Finset.forall_mem_insert _ _ _).mp hf
     rw [Finset.sup_insert, ← h hs, Finset.sum_insert his]
-    exact degree_add_of_leadingCoeff_nonneg hi (leadingCoeff_sum_nonneg hs)
+    exact degree_add_of_leadingCoeff_mem_addSubmonoid hi (leadingCoeff_sum_mem_addSubmonoid hs)
 
-lemma natDegree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R]
+lemma degree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R]
     [AddLeftMono R] {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
+    (∑ i ∈ s, f i).degree = s.sup fun i ↦ (f i).degree :=
+  degree_sum_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf
+
+-- TODO: move where it belongs
+lemma Finset.sup'_eq_max'_image {α β : Type*} [LinearOrder β] {s : Finset α} (hs : s.Nonempty)
+    (f : α → β) : s.sup' hs f = (s.image f).max' (hs.image f) := by simp [sup', max']
+
+-- TODO: move where it belongs
+lemma Monotone.map_finset_sup' {α β γ : Type*} [LinearOrder β] [LinearOrder γ] {f : β → γ}
+    (hf : Monotone f) {s : Finset α} (hs : s.Nonempty) (g : α → β) :
+    f (s.sup' hs g) = s.sup' hs (f ∘ g) := by
+  simpa only [Finset.sup'_eq_max'_image, Finset.image_comp] using hf.map_finset_max' (hs.image g)
+
+omit [Semiring S] in
+lemma natDegree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R]
+    [SetLike S R] [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)]
+    {s : Finset ι} (hs : s.Nonempty) {f : ι → R[X]} (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) :
+    (∑ i ∈ s, f i).natDegree = s.sup' hs fun i ↦ (f i).natDegree := by
+  rw [natDegree, degree_sum_of_leadingCoeff_mem_addSubmonoid hf, ← Finset.sup'_eq_sup hs]
+  exact WithBot.unbotD_bot_monotone ℕ |>.map_finset_sup' hs _
+
+lemma natDegree_sum_of_leadingCoeff_nonneg [Semiring R] [PartialOrder R] [AddLeftMono R]
+    {s : Finset ι} {f : ι → R[X]} (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
     (∑ i ∈ s, f i).natDegree = s.sup fun i ↦ (f i).natDegree := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s his h =>
-    obtain ⟨hi, hs⟩ := (Finset.forall_mem_insert _ _ _).mp hf
-    rw [Finset.sup_insert, ← h hs, Finset.sum_insert his]
-    exact natDegree_add_of_leadingCoeff_nonneg hi (leadingCoeff_sum_nonneg hs)
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp
+  · rw [← Finset.sup'_eq_sup hs]
+    exact natDegree_sum_of_leadingCoeff_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hs hf
 
 lemma degree_sum_pow_eq_of_even [Semiring R] [LinearOrder R]
     [IsStrictOrderedRing R] [ExistsAddOfLE R] {s : Finset ι} (f : ι → R[X])
@@ -119,9 +147,9 @@ lemma degree_sum_pow_eq_of_even [Semiring R] [LinearOrder R]
   rw [leadingCoeff_pow]
   exact hn.pow_nonneg _
 
-lemma natDegree_sum_pow_eq_of_even [Semiring R] [LinearOrder R]
-    [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f : ι → R[X])
-    {n : ℕ} (hn : Even n) : (∑ i ∈ s, f i ^ n).natDegree = s.sup fun i ↦ (f i ^ n).natDegree := by
+lemma natDegree_sum_pow_eq_of_even [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
+    [ExistsAddOfLE R] {s : Finset ι} (f : ι → R[X]) {n : ℕ} (hn : Even n) :
+    (∑ i ∈ s, f i ^ n).natDegree = s.sup fun i ↦ (f i ^ n).natDegree := by
   refine natDegree_sum_of_leadingCoeff_nonneg fun i hi ↦ ?_
   rw [leadingCoeff_pow]
   exact hn.pow_nonneg _
