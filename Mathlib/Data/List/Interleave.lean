@@ -11,9 +11,6 @@ public import Mathlib.Order.SuccPred.Nat
 import Mathlib.Data.List.Chain
 import Mathlib.Data.List.ChainOfFn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interleaving lists
 
@@ -27,7 +24,7 @@ Interleaving of lists as an operation is defined in `Batteries/Data/List/Interle
 public section
 
 namespace List
-variable {α : Type*} {r s : α → α → Prop} {l l₁ l₂ l₃ l₄ : List α} {a b c : α}
+variable {α : Type*} {r s : α → α → Prop} {l l₁ l₂ : List α} {a b : α}
 
 variable (r) in
 /-- Relation for interleaving lists. `l₁.Interleaves l₂ r` means that `l₁` `r`-interleaves `l₂`,

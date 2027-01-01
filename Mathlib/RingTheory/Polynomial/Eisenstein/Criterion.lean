@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Polynomial.Content
 
 /-! # The Eisenstein criterion
 
-- `Polynomial.generalizedEisenstein` :
+* `Polynomial.generalizedEisenstein` :
   Let `R` be an integral domain
   and let `K` an `R`-algebra which is a field
   Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.
@@ -46,7 +46,6 @@ There are two obstructions, though :
 * Usually, one will only obtain irreducibility in `F[X]`, where `F` is the field
   of fractions of `R`. (If `R` is a UFD, this will be close to what is wanted,
   but not in general.)
-
 * The mod `P ^ 2` hypothesis will have to be rephrased to a condition
   in the second symbolic power of `P`. When `P` is a maximal ideal,
   that symbolic power coincides with `P ^ 2`, but not in general.
@@ -105,10 +104,11 @@ private lemma generalizedEisenstein_aux {q f g : R[X]} {p : ℕ}
     exact hg_div
   by_contra hg'
   apply hgP
-  rw [hg, leadingCoeff, coeff_add, ← hg, coeff_C, ite_eq_right hg', zero_add,
+  rw [hg, leadingCoeff, coeff_add, ← hg, coeff_C_apply, ite_eq_right hg', zero_add,
     mem_ker, ← coeff_map, hr, coeff_zero]
 
-/-- A generalized Eisenstein criterion
+/--
+A generalized Eisenstein criterion
 
 Let `R` be an integral domain and `K` an `R`-algebra which is a domain.
 Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.
@@ -117,7 +117,8 @@ whose leading coefficient is not zero in `K`
 and such that the image `f` in `K[X]` is a power of `q`.
 Assume moreover that `f.modByMonic q` is not zero in `(R ⧸ (P ^ 2))[X]`,
 where `P` is the kernel of `algebraMap R K`.
-Then `f` is irreducible. -/
+Then `f` is irreducible.
+-/
 theorem generalizedEisenstein {q f : R[X]} {p : ℕ}
     (hq_irr : Irreducible (q.map (algebraMap R K))) (hq_monic : q.Monic)
     (hf_prim : f.IsPrimitive)
@@ -189,7 +190,7 @@ theorem irreducible_of_eisenstein_criterion {f : R[X]} {P : Ideal R} (hP : P.IsP
     congr 1
     ext n
     simp only [coeff_map, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
-    simp only [coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero, sub_ite, sub_zero]
+    simp only [coeff_C_mul, coeff_X_pow_apply, mul_ite, mul_one, mul_zero, sub_ite, sub_zero]
     split_ifs with hn
     · rw [hn, leadingCoeff, sub_self]
       exact zero_mem _

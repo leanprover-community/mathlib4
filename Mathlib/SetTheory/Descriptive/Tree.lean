@@ -5,10 +5,7 @@ Authors: Sven Manthe
 -/
 module
 
-public import Mathlib.Order.CompleteLattice.SetLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Order.CompleteSublattice.SetLike
 
 /-!
 # Trees in the sense of descriptive set theory
@@ -120,7 +117,6 @@ lemma mem_pullSub_long (hl : x.length ≤ y.length) : y ∈ pullSub T x ↔ ∃ 
 
 @[simp] lemma mem_pullSub_self : x ∈ pullSub T x ↔ [] ∈ T := by
   simpa using mem_pullSub_append (y := [])
-
 
 variable (T x y)
 

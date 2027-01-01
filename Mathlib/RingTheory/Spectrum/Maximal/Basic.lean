@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maximal spectrum of a commutative (semi)ring
 
@@ -30,7 +27,7 @@ namespace MaximalSpectrum
 @[simps]
 def equivSubtype : MaximalSpectrum R ≃ {I : Ideal R // I.IsMaximal} where
   toFun I := ⟨I.asIdeal, I.isMaximal⟩
-  invFun I := ⟨I, I.2⟩
+  invFun I := ⟨I, I.property⟩
 
 theorem range_asIdeal : Set.range MaximalSpectrum.asIdeal = {J : Ideal R | J.IsMaximal} :=
   Set.ext fun J ↦

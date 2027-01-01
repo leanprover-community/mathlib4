@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Compactness.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally compact spaces
 
@@ -18,10 +15,10 @@ This file contains basic results about locally compact spaces.
 
 public section
 
-open Set Filter Topology TopologicalSpace
+open Set Filter Topology
 
 variable {X : Type*} {Y : Type*} {ι : Type*}
-variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
+variable [TopologicalSpace X] [TopologicalSpace Y]
 
 instance [WeaklyLocallyCompactSpace X] [WeaklyLocallyCompactSpace Y] :
     WeaklyLocallyCompactSpace (X × Y) where
@@ -175,8 +172,8 @@ theorem exists_mem_nhdsWithin_isCompact_mapsTo {K : Set X} [LocallyCompactPair K
     (hf : Continuous f) {x : X} (hx : x ∈ K) {V : Set Y} (hV : V ∈ 𝓝 (f x)) :
     ∃ L ∈ 𝓝[K] x, IsCompact L ∧ MapsTo f L V := by
   obtain ⟨L, hL, hLc, hLV⟩ :=
-    exists_mem_nhds_isCompact_mapsTo (x := ⟨x, hx⟩) (hf.comp continuous_subtype_val) hV
-  exact ⟨(↑) '' L, mem_nhds_subtype_iff_nhdsWithin.1 hL, hLc.image continuous_subtype_val,
+    exists_mem_nhds_isCompact_mapsTo (x := ⟨x, hx⟩) (hf.comp continuous_subtypeVal) hV
+  exact ⟨(↑) '' L, mem_nhds_subtype_iff_nhdsWithin.1 hL, hLc.image continuous_subtypeVal,
     mapsTo_image_iff.2 hLV⟩
 
 /-- In a locally compact space, for every containment `K ⊆ U` of a compact set `K` in an open

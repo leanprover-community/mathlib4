@@ -6,6 +6,7 @@ Authors: Amelia Livingston
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.CategoryTheory.Abelian.Ext
 public import Mathlib.RepresentationTheory.Rep.Iso
@@ -67,7 +68,7 @@ TODO: There's bad DefEq abuses in `Action` and the way we do `Rep.standardComple
 
 suppress_compilation
 
-open CategoryTheory Finsupp
+open CategoryTheory
 open scoped MonoidAlgebra
 
 universe u v w
@@ -119,7 +120,7 @@ def cechNerveTerminalFromIsoCompForget :
 
 variable (k)
 
-open AlgebraicTopology SimplicialObject.Augmented SimplicialObject CategoryTheory.Arrow
+open SimplicialObject.Augmented CategoryTheory.Arrow
 
 /-- The universal cover of the classifying space of `G` as a simplicial set, augmented by the map
 from `Fin 1 → G` to the terminal object in `Type u`. -/
@@ -246,7 +247,8 @@ def compForgetAugmentedIso :
 homotopy equivalent to the complex which is `k` at 0 and 0 elsewhere. -/
 def forget₂ToModuleCatHomotopyEquiv :
     HomotopyEquiv (standardComplex.forget₂ToModuleCat k G)
-      ((ChainComplex.single₀ (ModuleCat k)).obj ((forget₂ (Rep k G) _).obj <| Rep.trivial k G k)) :=
+      ((ChainComplex.single₀ (ModuleCat.{u} k)).obj
+        ((forget₂ (Rep k G) _).obj <| Rep.trivial k G k)) :=
   (HomotopyEquiv.ofIso (compForgetAugmentedIso k G).symm).trans <|
     (SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv
           (extraDegeneracyCompForgetAugmentedToModule k G)).trans
@@ -313,7 +315,7 @@ instance : QuasiIso (εToSingle₀ k G) := by
 end Exactness
 end standardComplex
 
-open HomologicalComplex.Hom standardComplex
+open standardComplex
 
 variable [Group G]
 
@@ -322,17 +324,20 @@ def standardResolution : ProjectiveResolution (Rep.trivial k G k) where
   complex := standardComplex k G
   π := εToSingle₀ k G
 
+instance {k G : Type u} [CommRing k] [Monoid G] : HasExt.{u} (Rep.{u} k G) :=
+  hasExt_of_enoughProjectives _
+
 /-- Given a `k`-linear `G`-representation `V`, `Extⁿ(k, V)` (where `k` is a trivial `k`-linear
 `G`-representation) is isomorphic to the `n`th cohomology group of `Hom(P, V)`, where `P` is the
 standard resolution of `k` called `standardComplex k G`. -/
 def standardResolution.extIso (V : Rep k G) (n : ℕ) :
-    ((Ext k (Rep k G) n).obj (Opposite.op <| Rep.trivial k G k)).obj V ≅
+    ModuleCat.of k (Abelian.Ext (Rep.trivial k G k) V n) ≅
       ((standardComplex k G).linearYonedaObj k V).homology n :=
-  (standardResolution k G).isoExt n V
+  (standardResolution k G).extIsoHomologyLinearYonedaObj V n
 
 namespace barComplex
 
-open Rep Finsupp
+open Finsupp
 
 variable (n)
 
@@ -432,9 +437,9 @@ def barResolution : ProjectiveResolution (Rep.trivial k G k) where
 /-- Given a `k`-linear `G`-representation `V`, `Extⁿ(k, V)` (where `k` is the trivial `k`-linear
 `G`-representation) is isomorphic to the `n`th cohomology group of `Hom(P, V)`, where `P` is the
 bar resolution of `k`. -/
-def barResolution.extIso (V : Rep k G) (n : ℕ) :
-    ((Ext k (Rep k G) n).obj (Opposite.op <| Rep.trivial k G k)).obj V ≅
-      ((barComplex k G).linearYonedaObj k V).homology n :=
-  (barResolution k G).isoExt n V
+abbrev barResolution.extIso (V : Rep k G) (n : ℕ) :
+  ModuleCat.of k (Abelian.Ext (Rep.trivial k G k) V n) ≅
+    ((barComplex k G).linearYonedaObj k V).homology n :=
+  (barResolution k G).extIsoHomologyLinearYonedaObj _ _
 
 end Rep

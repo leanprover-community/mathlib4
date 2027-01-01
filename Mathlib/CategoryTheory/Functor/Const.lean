@@ -23,8 +23,6 @@ We have `(const J).obj X ⋙ F ≅ (const J).obj (F.obj X)` for any `F : C ⥤ D
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory
-
 namespace CategoryTheory.Functor
 
 variable (J : Type u₁) [Category.{v₁} J]
@@ -32,7 +30,7 @@ variable {C : Type u₂} [Category.{v₂} C]
 
 /-- The functor sending `X : C` to the constant functor `J ⥤ C` sending everything to `X`.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def const : C ⥤ J ⥤ C where
   obj X :=
     { obj := fun _ => X
@@ -73,7 +71,6 @@ theorem opObjUnop_hom_app (X : Cᵒᵖ) (j : Jᵒᵖ) : (opObjUnop.{v₁, v₂} 
 theorem opObjUnop_inv_app (X : Cᵒᵖ) (j : Jᵒᵖ) : (opObjUnop.{v₁, v₂} X).inv.app j = 𝟙 _ :=
   rfl
 
-@[simp]
 theorem unop_functor_op_obj_map (X : Cᵒᵖ) {j₁ j₂ : J} (f : j₁ ⟶ j₂) :
     (unop ((Functor.op (const J)).obj X)).map f = 𝟙 (unop X) :=
   rfl
@@ -86,7 +83,7 @@ variable {D : Type u₃} [Category.{v₃} D]
 
 /-- These are actually equal, of course, but not definitionally equal
   (the equality requires `F.map (𝟙 _) = 𝟙 _`). A natural isomorphism is
-  more convenient than an equality between functors (compare id_to_iso). -/
+  more convenient than an equality between functors (compare `id_to_iso`). -/
 @[simps]
 def constComp (X : C) (F : C ⥤ D) : (const J).obj X ⋙ F ≅ (const J).obj (F.obj X) where
   hom := { app := fun _ => 𝟙 _ }

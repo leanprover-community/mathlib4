@@ -13,7 +13,7 @@ public import Mathlib.Data.WSeq.Relation
 Parallel computation of a computable sequence of computations by
 a diagonal enumeration.
 The important theorems of this operation are proven as
-terminates_parallel and exists_of_mem_parallel.
+`terminates_parallel` and `exists_of_mem_parallel`.
 (This operation is nondeterministic in the sense that it does not
 honor sequence equivalence (irrelevance of computation time).)
 -/
@@ -109,7 +109,7 @@ private theorem terminates_parallel.aux :
       rw [H2]
       refine @Computation.think_terminates _ _ ?_
       have := H1 _ h
-      rcases Seq.destruct S with (_ | ⟨_ | c, S'⟩) <;> apply IH <;> simp [this]
+      rcases Seq.destruct S with (- | ⟨- | c, S'⟩) <;> apply IH <;> simp [this]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem terminates_parallel {S : WSeq (Computation α)} {c} (h : c ∈ S) [T : Terminates c] :
@@ -130,7 +130,7 @@ theorem terminates_parallel {S : WSeq (Computation α)} {c} (h : c ∈ S) [T : T
         apply destruct_eq_pure
         rw [corec_eq, parallel.aux1]
         rw [h]
-        simp only [rmap]
+        simp
       rw [C]
       infer_instance
     · have C : corec parallel.aux1 (l, S) = _ := destruct_eq_think (by
@@ -148,7 +148,7 @@ theorem terminates_parallel {S : WSeq (Computation α)} {c} (h : c ∈ S) [T : T
         apply destruct_eq_pure
         rw [corec_eq, parallel.aux1]
         rw [h]
-        simp only [rmap]
+        simp
       rw [C]
       infer_instance
     · have C : corec parallel.aux1 (l, S) = _ := destruct_eq_think (by

@@ -5,13 +5,13 @@ Authors: Chris Hughes, Abhimanyu Pallavi Sudhir
 -/
 module
 
-public import Mathlib.Algebra.Order.CauSeq.BigOperators
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Tactic.NormNum.BigOperators
 public import Mathlib.Tactic.NormNum.NatFactorial
 
 import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.CauSeq.BigOperators
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Data.Nat.Choose.Sum
 
@@ -23,13 +23,12 @@ This file contains the definitions of the real and complex exponential function.
 ## Main definitions
 
 * `Complex.exp`: The complex exponential function, defined via its Taylor series
-
 * `Real.exp`: The real exponential function, defined as the real part of the complex exponential
 -/
 
 @[expose] public section
 
-open CauSeq Finset IsAbsoluteValue
+open CauSeq Finset
 open scoped ComplexConjugate
 
 namespace Complex
@@ -270,7 +269,7 @@ nonrec theorem exp_neg : exp (-x) = (exp x)⁻¹ :=
 theorem exp_sub : exp (x - y) = exp x / exp y := by
   simp [sub_eq_add_neg, exp_add, exp_neg, div_eq_mul_inv]
 
-open IsAbsoluteValue Nat
+open Nat
 
 theorem sum_le_exp_of_nonneg {x : ℝ} (hx : 0 ≤ x) (n : ℕ) : ∑ i ∈ range n, x ^ i / i ! ≤ exp x :=
   calc
@@ -538,7 +537,7 @@ end Complex
 
 namespace Real
 
-open Complex Finset
+open Complex
 
 nonrec theorem exp_bound {x : ℝ} (hx : |x| ≤ 1) {n : ℕ} (hn : 0 < n) :
     |exp x - ∑ m ∈ range n, x ^ m / m.factorial| ≤ |x| ^ n * (n.succ / (n.factorial * n)) := by
@@ -736,14 +735,14 @@ lemma exp_le_two_add_div_two_sub {x : ℝ} (hx : 0 ≤ x) (hx' : x < 2) :
 
 theorem prod_one_add_le_exp_sum {ι : Type*} (s : Finset ι) {f : ι → ℝ}
     (hf : ∀ i, 0 ≤ f i) : ∏ i ∈ s, (1 + f i) ≤ exp (∑ i ∈ s, f i) :=
-  (Finset.prod_le_prod₀ (fun i _ ↦ add_nonneg zero_le_one (hf i))
+  (Finset.prod_le_prod₀ (fun i _ ↦ by positivity [hf i])
     fun i _ ↦ (add_comm 1 (f i)).le.trans (add_one_le_exp _)).trans
     (exp_sum s f).symm.le
 
 end Real
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Real.exp` is always positive. -/
 @[positivity Real.exp _]

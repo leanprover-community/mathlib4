@@ -27,14 +27,13 @@ We will use this algebra isomorphism to prove the Cayley-Hamilton theorem.
 
 universe u v w
 
-open Polynomial TensorProduct
-open Algebra.TensorProduct (algHomOfLinearMapTensorProduct includeLeft)
+open Polynomial
 
 noncomputable section
 
 variable (R A : Type*)
 variable [CommSemiring R]
-variable [Semiring A] [Algebra R A]
+variable [Semiring A]
 
 open Matrix
 
@@ -66,8 +65,6 @@ noncomputable def matPolyEquiv : Matrix n n R[X] ≃ₐ[R] (Matrix n n R)[X] :=
     matPolyEquiv (diagonal fun _ : n => (X : R[X])) = X := by
   rw [← matPolyEquiv_symm_X, AlgEquiv.apply_symm_apply]
 
-open Finset
-
 unseal Algebra.TensorProduct.mul in
 theorem matPolyEquiv_coeff_apply_aux_1 (i j : n) (k : ℕ) (x : R) :
     matPolyEquiv (single i j <| monomial k x) = monomial k (single i j x) := by
@@ -78,7 +75,7 @@ theorem matPolyEquiv_coeff_apply_aux_1 (i j : n) (k : ℕ) (x : R) :
   simp only [one_pow,
     Algebra.TensorProduct.tmul_pow]
   rw [← smul_X_eq_monomial, ← TensorProduct.smul_tmul]
-  congr with i' <;> simp [single]
+  congr with i' <;> simp [single, Finsupp.single_apply, eq_comm]
 
 theorem matPolyEquiv_coeff_apply_aux_2 (i j : n) (p : R[X]) (k : ℕ) :
     (matPolyEquiv (single i j p)).coeff k = single i j (p.coeff k) := by
@@ -88,9 +85,10 @@ theorem matPolyEquiv_coeff_apply_aux_2 (i j : n) (p : R[X]) (k : ℕ) :
     simp [hp, hq, Matrix.add_apply, single_add]
   · intro k x
     simp only [matPolyEquiv_coeff_apply_aux_1, coeff_monomial, Finsupp.single_apply]
-    split_ifs <;>
-      · funext
-        simp
+    split_ifs
+    all_goals
+      funext
+      simp
 
 @[simp]
 theorem matPolyEquiv_coeff_apply (m : Matrix n n R[X]) (k : ℕ) (i j : n) :
@@ -177,6 +175,6 @@ lemma evalRingHom_mapMatrix_comp_polyToMatrix :
   ext <;> simp [RingHom.polyToMatrix, -AlgEquiv.symm_toRingEquiv, diagonal, apply_ite]
 
 lemma evalRingHom_mapMatrix_comp_compRingEquiv {m} [Fintype m] [DecidableEq m] :
-    (evalRingHom 0).mapMatrix.comp (compRingEquiv m n R[X]) =
+    (evalRingHom 0).mapMatrix.comp (compRingEquiv m n R[X]).toRingHom =
       (compRingEquiv m n R).toRingHom.comp (evalRingHom 0).mapMatrix.mapMatrix := by
   ext; simp

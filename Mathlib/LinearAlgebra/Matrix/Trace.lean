@@ -23,9 +23,6 @@ matrix, trace, diagonal
 
 @[expose] public section
 
-
-open Matrix
-
 namespace Matrix
 
 variable {ι m n p : Type*} {α R S : Type*}
@@ -44,7 +41,7 @@ def trace (A : Matrix n n R) : R :=
 
 @[simp] lemma trace_diagonal {o} [Fintype o] [DecidableEq o] (d : o → R) :
     trace (diagonal d) = ∑ i, d i := by
-  simp only [trace, diag_apply, diagonal_apply_eq]
+  simp [trace]
 
 variable (n R)
 
@@ -90,7 +87,7 @@ def traceLinearMap [Semiring α] [Module α R] : Matrix n n R →ₗ[α] R where
   map_add' := trace_add
   map_smul' := trace_smul
 
-variable {n α R}
+variable {n R}
 
 @[simp]
 theorem trace_list_sum (l : List (Matrix n n R)) : trace l.sum = (l.map trace).sum :=
@@ -177,11 +174,13 @@ theorem trace_mul_cycle' [NonUnitalCommSemiring R] (A : Matrix m n R) (B : Matri
     (C : Matrix p m R) : trace (A * (B * C)) = trace (C * (A * B)) := by
   rw [← Matrix.mul_assoc, trace_mul_comm]
 
-/-- The trace of a positive power of `A * B` is unchanged when the factors are reversed.
+/--
+The trace of a positive power of `A * B` is unchanged when the factors are reversed.
 The matrices `A` and `B` may be rectangular.
 
 This requires a positive exponent because the identity does not hold at exponent zero when the index
-types have different cardinalities. -/
+types have different cardinalities.
+-/
 theorem trace_mul_pow_comm_of_ne_zero [CommSemiring R] [DecidableEq m] [DecidableEq n]
     (A : Matrix m n R) (B : Matrix n m R) {k : ℕ} (hk : k ≠ 0) :
     trace ((A * B) ^ k) = trace ((B * A) ^ k) := by
@@ -190,10 +189,12 @@ theorem trace_mul_pow_comm_of_ne_zero [CommSemiring R] [DecidableEq m] [Decidabl
     rw [pow_succ, ← Matrix.mul_assoc, trace_mul_cycle, ← Matrix.mul_pow_mul, Matrix.mul_assoc,
       ← pow_succ]
 
-/-- For square matrices, the trace of any power of `A * B` is unchanged when the factors
+/--
+For square matrices, the trace of any power of `A * B` is unchanged when the factors
 are reversed.
 
-Unlike the rectangular version `trace_mul_pow_comm_of_ne_zero`, this also holds at exponent zero. -/
+Unlike the rectangular version `trace_mul_pow_comm_of_ne_zero`, this also holds at exponent zero.
+-/
 theorem trace_mul_pow_comm [CommSemiring R] [DecidableEq n] (A B : Matrix n n R) (k : ℕ) :
     trace ((A * B) ^ k) = trace ((B * A) ^ k) :=
   match k with

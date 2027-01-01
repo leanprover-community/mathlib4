@@ -35,7 +35,7 @@ variable {f' : α → E'} {g' : α → F'}
 variable {f'' : α → E''} {g'' : α → F''}
 variable {l : Filter α}
 
-/-! ### Simplification: absolute value -/
+/-! ## Simplification: absolute value -/
 
 section Abs
 
@@ -97,7 +97,7 @@ alias ⟨IsLittleO.of_abs_abs, IsLittleO.abs_abs⟩ := isLittleO_abs_abs
 
 end Abs
 
-/-! ### Simplification: negate -/
+/-! ## Simplification: negate -/
 
 @[simp]
 theorem isBigOWith_neg_right : (IsBigOWith c l f fun x => -g' x) ↔ IsBigOWith c l f g' := by
@@ -146,7 +146,7 @@ theorem IsBigO.eq_zero_imp (h : f'' =O[l] g'') : ∀ᶠ x in l, g'' x = 0 → f'
   let ⟨_C, hC⟩ := h.isBigOWith
   hC.eq_zero_imp
 
-/-! ### Addition and subtraction -/
+/-! ## Addition and subtraction -/
 
 section add_sub
 
@@ -247,7 +247,7 @@ theorem IsLittleO.sub_iff_right (h₁ : f₁ =o[l] g) : (fun x => f₁ x - f₂ 
 end add_sub
 
 /-!
-### Lemmas about `IsBigO (f₁ - f₂) g l` / `IsLittleO (f₁ - f₂) g l` treated as a binary relation
+## Lemmas about `IsBigO (f₁ - f₂) g l` / `IsLittleO (f₁ - f₂) g l` treated as a binary relation
 -/
 
 section IsBigOOAsRel
@@ -297,13 +297,14 @@ theorem IsLittleO.congr_of_sub (h : (fun x => f₁ x - f₂ x) =o[l] g) : f₁ =
 
 end IsBigOOAsRel
 
-/-! ### Zero and other constants -/
+/-! ## Zero and other constants -/
 
 section ZeroConst
 
 variable (g g' l)
 
-theorem isLittleO_zero : (fun _x => (0 : E')) =o[l] g' :=
+@[to_fun (attr := simp) isLittleO_fun_zero]
+theorem isLittleO_zero : (0 : α → E') =o[l] g' :=
   IsLittleO.of_bound fun c hc =>
     univ_mem' fun x => by simpa using mul_nonneg hc.le (norm_nonneg <| g' x)
 
@@ -313,7 +314,8 @@ theorem isBigOWith_zero (hc : 0 ≤ c) : IsBigOWith c l (fun _x => (0 : E')) g' 
 theorem isBigOWith_zero' : IsBigOWith 0 l (fun _x => (0 : E')) g :=
   IsBigOWith.of_bound <| univ_mem' fun x => by simp
 
-theorem isBigO_zero : (fun _x => (0 : E')) =O[l] g :=
+@[to_fun (attr := simp) isBigO_fun_zero]
+theorem isBigO_zero : (0 : α → E') =O[l] g :=
   isBigO_iff_isBigOWith.2 ⟨0, isBigOWith_zero' _ _⟩
 
 theorem isBigO_refl_left : (fun x => f' x - f' x) =O[l] g' :=
@@ -322,7 +324,7 @@ theorem isBigO_refl_left : (fun x => f' x - f' x) =O[l] g' :=
 theorem isLittleO_refl_left : (fun x => f' x - f' x) =o[l] g' :=
   (isLittleO_zero g' l).congr_left fun _x => (sub_self _).symm
 
-variable {g g' l}
+variable {l}
 
 @[simp]
 theorem isBigOWith_zero_right_iff : (IsBigOWith c l f'' fun _x => (0 : F')) ↔ f'' =ᶠ[l] 0 := by
@@ -366,7 +368,7 @@ theorem isBigO_pure {x} : f'' =O[pure x] g'' ↔ g'' x = 0 → f'' x = 0 :=
 
 end ZeroConst
 
-/-! ### Sum -/
+/-! ## Sum -/
 
 section Sum
 
@@ -422,7 +424,7 @@ theorem IsBigO.sum_congr (hAB : ∀ i ∈ s, A i =O[l] B i) :
 theorem IsLittleO.sum_congr (hAB : ∀ i ∈ s, A i =o[l] B i) :
     (fun H => ∑ i ∈ s, A i H) =o[l] fun H => ∑ i ∈ s, ‖B i H‖ := by
   induction s using Finset.cons_induction with
-  | empty => simp [isLittleO_zero]
+  | empty => simp
   | cons i s his h =>
   simp_rw [Finset.sum_cons]
   calc (fun H => A i H + ∑ j ∈ s, A j H)

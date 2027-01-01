@@ -23,11 +23,9 @@ noncomputable section
 
 open Polynomial
 
-open Finset (antidiagonal mem_antidiagonal)
+open Finset (antidiagonal)
 
 namespace PowerSeries
-
-open Finsupp (single)
 
 variable {R : Type*}
 
@@ -70,8 +68,8 @@ theorem trunc_one (n) : trunc (n + 1) (1 : R⟦X⟧) = 1 := by
 @[simp]
 theorem trunc_C (n) (a : R) : trunc (n + 1) (C a) = Polynomial.C a := by
   ext m
-  rw [coeff_trunc, coeff_C, Polynomial.coeff_C]
-  split_ifs with H <;> first | rfl | simp_all
+  rw [coeff_trunc, coeff_C, Polynomial.coeff_C, Finsupp.single_apply]
+  split_ifs with H <;> first | rfl | grind
 
 theorem trunc_succ (f : R⟦X⟧) (n : ℕ) :
     trunc n.succ f = trunc n f + Polynomial.monomial n (coeff n f) := by
@@ -80,7 +78,9 @@ theorem trunc_succ (f : R⟦X⟧) (n : ℕ) :
 theorem natDegree_trunc_lt (f : R⟦X⟧) (n) : (trunc (n + 1) f).natDegree < n + 1 := by
   simp +contextual [natDegree_le_iff_coeff_eq_zero, coeff_trunc]
 
-@[simp] lemma trunc_zero' {f : R⟦X⟧} : trunc 0 f = 0 := rfl
+@[simp] lemma trunc_zero {f : R⟦X⟧} : trunc 0 f = 0 := rfl
+
+@[deprecated (since := "2026-11-23")] alias trunc_zero' := PowerSeries.trunc_zero
 
 theorem degree_trunc_lt (f : R⟦X⟧) (n) : (trunc n f).degree < n := by
   simp +contextual [degree_lt_iff_coeff_zero, coeff_trunc]
@@ -89,15 +89,11 @@ theorem eval₂_trunc_eq_sum_range {S : Type*} [Semiring S] (s : S) (G : R →+*
     (trunc n f).eval₂ G s = ∑ i ∈ range n, G (coeff i f) * s ^ i := by
   cases n with
   | zero =>
-    rw [trunc_zero', range_zero, sum_empty, eval₂_zero]
+    rw [trunc_zero, range_zero, sum_empty, eval₂_zero]
   | succ n =>
-    have := natDegree_trunc_lt f n
-    rw [eval₂_eq_sum_range' (hn := this)]
-    apply sum_congr rfl
-    intro _ h
-    rw [mem_range] at h
-    congr
-    rw [coeff_trunc, ite_eq_left h]
+    rw [eval₂_eq_sum_range' _ <| degree_trunc_lt f (n + 1)]
+    congr! with _ h
+    simp_all [coeff_trunc]
 
 @[simp] theorem trunc_X (n) : trunc (n + 2) X = (Polynomial.X : R[X]) := by
   ext d
@@ -117,7 +113,7 @@ lemma trunc_X_of {n : ℕ} (hn : 2 ≤ n) : trunc n X = (Polynomial.X : R[X]) :=
 
 @[simp]
 lemma trunc_one_left (p : R⟦X⟧) : trunc (R := R) 1 p = .C (coeff 0 p) := by
-  ext i; simp +contextual [coeff_trunc, Polynomial.coeff_C]
+  ext i; simp +contextual [coeff_trunc, Finsupp.single_apply]
 
 lemma trunc_one_X : trunc (R := R) 1 X = 0 := by simp
 
@@ -158,8 +154,7 @@ Lemmas in this section involve the coercion `R[X] → R⟦X⟧`, so they may onl
 -/
 variable {R : Type*} [CommSemiring R]
 
-open Nat hiding pow_succ pow_zero
-open Finset Finset.Nat
+open Finset
 
 theorem trunc_trunc_of_le {n m} (f : R⟦X⟧) (hnm : n ≤ m := by rfl) :
     trunc n ↑(trunc m f) = trunc n f := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.DFinsupp.WellFounded
 public import Mathlib.Data.Finsupp.Lex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Well-foundedness of the lexicographic and product orders on `Finsupp`
 
@@ -28,7 +25,6 @@ All results are transferred from `DFinsupp` via `Finsupp.toDFinsupp`.
 -/
 
 public section
-
 
 variable {α N : Type*}
 

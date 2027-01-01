@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # General operations on functions
 -/
@@ -145,7 +142,7 @@ end Bicomp
 
 section Diag
 
-variable {α β γ : Type*} (f : α → β) (g : α → γ) (a b : α)
+variable {α β γ : Type*} (f : α → β) (g : α → γ) (a : α)
 
 theorem diag_def : Function.diag = fun a : α ↦ (a, a) := rfl
 
@@ -221,8 +218,6 @@ theorem bijective_id : Bijective (@id α) :=
 
 theorem bijective_dflip {α β : Sort*} {φ : α → β → Sort u₃} :
     Function.Bijective (dflip (φ := φ)) := ⟨injective_dflip, surjective_dflip⟩
-
-variable {f : α → β}
 
 theorem Injective.beq_eq {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (I : Injective f) {a b : α} : (f a == f b) = (a == b) := by

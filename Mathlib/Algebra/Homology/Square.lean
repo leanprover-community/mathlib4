@@ -19,7 +19,7 @@ The same results are obtained here for squares `sq : Square C` where
 @[expose] public section
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 namespace Square
 

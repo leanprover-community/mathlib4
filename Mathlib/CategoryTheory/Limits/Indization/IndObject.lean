@@ -1,11 +1,10 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.ConeCategory
 public import Mathlib.CategoryTheory.Limits.FinallySmall
 
 import Mathlib.CategoryTheory.Filtered.Small
@@ -23,7 +22,7 @@ and finally small. In this way, `CostructuredArrow yoneda A` can be thought of t
 indexing category for the representation of `A` as a small filtered colimit of representable
 presheaves.
 
-## Future work
+## TODO
 
 There are various useful ways to understand natural transformations between ind-objects in terms
 of their presentations.
@@ -38,7 +37,8 @@ as a property of presheaves `C ⥤ Type max v w`. This comes with significant te
 The recommended alternative is to consider ind-objects over `ULiftHom.{w} C` instead.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Chapter 6
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Chapter 6
 -/
 
 @[expose] public section
@@ -181,7 +181,7 @@ theorem isIndObject_of_isFiltered_of_finallySmall (A : Cᵒᵖ ⥤ Type v)
 
 /-- The recognition theorem for ind-objects: `A : Cᵒᵖ ⥤ Type v` is an ind-object if and only if
 `CostructuredArrow yoneda A` is filtered and finally `v`-small.
-Theorem 6.1.5 of [Kashiwara2006] -/
+Theorem 6.1.5 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem isIndObject_iff (A : Cᵒᵖ ⥤ Type v) : IsIndObject A ↔
     (IsFiltered (CostructuredArrow yoneda A) ∧ FinallySmall.{v} (CostructuredArrow yoneda A)) :=
   ⟨fun h => ⟨h.isFiltered, h.finallySmall⟩,

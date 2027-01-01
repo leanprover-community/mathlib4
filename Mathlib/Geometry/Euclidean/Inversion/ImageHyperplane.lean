@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Geometry.Euclidean.PerpBisector
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Image of a hyperplane under inversion
 
@@ -24,15 +21,14 @@ the center to itself, not to a point at infinity.
 
 We also prove that the inversion sends an affine subspace passing through the center to itself.
 
-## Keywords
+## Tags
 
 inversion
 -/
 
 public section
 
-open Metric AffineMap Set AffineSubspace
-open scoped Topology
+open Metric Set AffineSubspace
 
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P] {c x y : P} {R : ℝ}

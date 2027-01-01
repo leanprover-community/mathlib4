@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Monoidal.Internal.Limits
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in `Grp C`
 
@@ -24,7 +21,7 @@ We show that `Grp C` has limits.
 
 namespace CategoryTheory
 
-open CategoryTheory.Functor Grp Limits MonObj
+open CategoryTheory.Functor Grp Limits
 
 universe w v
 

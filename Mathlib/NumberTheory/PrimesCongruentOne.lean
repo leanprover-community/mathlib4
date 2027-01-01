@@ -16,12 +16,9 @@ We prove that, for any positive `k : ℕ`, there are infinitely many primes `p` 
 
 public section
 
-
 namespace Nat
 
-open Polynomial Nat Filter
-
-open scoped Nat
+open Polynomial Filter
 
 /-- For any positive `k : ℕ` there exists an arbitrarily large prime `p` such that
 `p ≡ 1 [MOD k]`. -/

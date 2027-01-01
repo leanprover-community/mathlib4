@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modules over a Dedekind domain
 
@@ -22,12 +19,9 @@ direct sum of its `p i ^ e i`-torsion submodules for some prime ideals `p i` and
 
 public section
 
-
 universe u v
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] {M : Type v} [AddCommGroup M] [Module R M]
-
-open scoped DirectSum
 
 namespace Submodule
 

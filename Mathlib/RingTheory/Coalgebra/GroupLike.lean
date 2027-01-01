@@ -28,7 +28,7 @@ variable {F R A B : Type*}
 
 section CommSemiring
 variable [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Coalgebra R A]
-  [Module R B] [Coalgebra R B] {a b : A}
+  [Module R B] [Coalgebra R B] {a : A}
 
 variable (R) in
 /-- A group-like element in a coalgebra is an element `a` such that `ε(a) = 1` and `Δ(a) = a ⊗ₜ a`,
@@ -87,7 +87,7 @@ lemma val_injective : Injective (val : GroupLike R A → A) := by rintro ⟨a, h
 @[simps]
 def valEquiv : GroupLike R A ≃ Subtype (IsGroupLikeElem R : A → Prop) where
   toFun a := ⟨a.val, a.isGroupLikeElem_val⟩
-  invFun a := ⟨a.1, a.2⟩
+  invFun a := ⟨a.val, a.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

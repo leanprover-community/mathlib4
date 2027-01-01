@@ -23,7 +23,7 @@ The counit is an isomorphism for compactly generated spaces, and we conclude tha
 
 universe u
 
-open Condensed CategoryTheory CompHaus
+open CategoryTheory CompHaus
 
 variable (X : CondensedSet.{u})
 
@@ -165,7 +165,6 @@ The functor from topological spaces to condensed sets restricted to compactly ge
 noncomputable def compactlyGeneratedToCondensedSet :
     CompactlyGenerated.{u, u + 1} ⥤ CondensedSet.{u} :=
   compactlyGeneratedToTop ⋙ topCatToCondensedSet
-
 
 /--
 The adjunction `condensedSetToTopCat ⊣ topCatToCondensedSet` restricted to compactly generated

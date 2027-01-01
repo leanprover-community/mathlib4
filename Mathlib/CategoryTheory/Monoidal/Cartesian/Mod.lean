@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.GroupTheory.GroupAction.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Module objects in cartesian monoidal categories
 
@@ -24,7 +21,8 @@ for every `Z : C`.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory CartesianMonoidalCategory
+open scoped MonoidalCategory
 
 namespace CategoryTheory
 universe v u
