@@ -21,28 +21,24 @@ noncomputable section
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {T : Type w}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p : R[X]}
 
 section
 
 variable [Semiring S]
-variable (f : R →+* S) (x : S)
+variable (f : R →+* S)
 
 @[simp]
 theorem eval₂_at_zero : p.eval₂ f 0 = f (coeff p 0) := by
-  simp +contextual only [eval₂_eq_sum, zero_pow_eq, mul_ite, mul_zero,
-    mul_one, sum, Classical.not_not, mem_support_iff, sum_ite_eq', ite_eq_left_iff, map_zero,
-    imp_true_iff]
+  simp +contextual [eval₂_eq_sum_coeff, zero_pow_eq, Finsupp.sum]
 
 @[simp]
 theorem eval₂_C_X : eval₂ C X p = p :=
@@ -56,10 +52,7 @@ section Eval
 theorem coeff_zero_eq_eval_zero (p : R[X]) : coeff p 0 = p.eval 0 :=
   calc
     coeff p 0 = coeff p 0 * 0 ^ 0 := by simp
-    _ = p.eval 0 := by
-      symm
-      rw [eval_eq_sum]
-      exact Finset.sum_eq_single _ (fun b _ hb => by simp [zero_pow hb]) (by simp)
+    _ = p.eval 0 := by simp +contextual [eval_eq_sum_coeff, Finsupp.sum_eq_single 0]
 
 theorem zero_isRoot_iff_coeff_zero_eq_zero {p : R[X]} : IsRoot p 0 ↔ p.coeff 0 = 0 := by
   rw [coeff_zero_eq_eval_zero, IsRoot]
@@ -76,8 +69,7 @@ variable (f : R →+* S)
 
 @[simp]
 theorem coeff_map (n : ℕ) : coeff (p.map f) n = f (coeff p n) := by
-  rw [map, eval₂_eq_sum, coeff_sum, sum]
-  simp_all
+  simp +contextual [map, eval₂_eq_sum_coeff, Finsupp.sum]
 
 lemma coeff_map_eq_comp (p : R[X]) (f : R →+* S) : (p.map f).coeff = f ∘ p.coeff := by
   ext n; exact coeff_map ..
@@ -108,7 +100,7 @@ theorem map_injective_iff : Function.Injective (map f) ↔ Function.Injective f 
 
 theorem map_surjective (hf : Function.Surjective f) : Function.Surjective (map f) := fun p =>
   p.induction_on'
-    (by rintro _ _ ⟨p, rfl⟩ ⟨q, rfl⟩; exact ⟨p + q, Polynomial.map_add f⟩)
+    (by rintro - - ⟨p, rfl⟩ ⟨q, rfl⟩; exact ⟨p + q, Polynomial.map_add f⟩)
     fun n s ↦
     let ⟨r, hr⟩ := hf s
     ⟨monomial n r, by rw [map_monomial f, hr]⟩
@@ -182,7 +174,7 @@ section Eval
 
 section
 
-variable [Semiring R] {p : R[X]} {x : R} [Semiring S] (f : R →+* S)
+variable [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S)
 
 theorem eval₂_hom (x : R) : p.eval₂ f (f x) = f (p.eval x) :=
   RingHom.comp_id f ▸ (hom_eval₂ p (RingHom.id R) f x).symm
@@ -190,8 +182,6 @@ theorem eval₂_hom (x : R) : p.eval₂ f (f x) = f (p.eval x) :=
 end
 
 section
-
-variable [CommSemiring R] {p : R[X]} [CommSemiring S]
 
 theorem evalRingHom_zero : evalRingHom 0 = constantCoeff :=
   DFunLike.ext _ _ fun p => p.coeff_zero_eq_eval_zero.symm
@@ -213,7 +203,7 @@ theorem support_map_of_injective [Semiring R] [Semiring S] (p : R[X]) {f : R →
   simp_rw [Finset.ext_iff, mem_support_iff, coeff_map, ← map_zero f, hf.ne_iff,
     forall_const]
 
-variable [CommSemiring R] [CommSemiring S] (f : R →+* S)
+variable [CommSemiring R] [CommSemiring S]
 
 theorem IsRoot.map (f : R →+* S) {x : R} {p : R[X]} (h : IsRoot p x) : IsRoot (p.map f) (f x) := by
   rw [IsRoot, eval_map, eval₂_hom, h.eq_zero, f.map_zero]

@@ -27,7 +27,8 @@ measure, mutually singular
 
 open Set CompleteLattice
 
-open MeasureTheory NNReal ENNReal Filter
+open ENNReal
+open scoped NNReal
 
 namespace MeasureTheory
 

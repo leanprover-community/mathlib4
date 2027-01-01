@@ -15,9 +15,10 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
 public section
 
-open MeasureTheory Measure ENNReal Set Filter
+open MeasureTheory Measure Filter
+open scoped ENNReal
 variable {α ε : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
-  [TopologicalSpace ε] [ContinuousENorm ε] {f : α → ε} {p : ℝ≥0∞} {x : α}
+  [TopologicalSpace ε] [ContinuousENorm ε] {f : α → ε} {p : ℝ≥0∞}
 
 namespace MeasureTheory
 

@@ -40,7 +40,7 @@ _non-unital_ continuous functional calculus.
 * `PreQuasiregular R`: a structure wrapping `R` that inherits a distinct `Monoid` instance when `R`
   is a non-unital semiring.
 * `Unitization.unitsFstOne`: the subgroup with carrier `{ x : (Unitization R A)ˣ | x.fst = 1 }`.
-* `unitsFstOne_mulEquiv_quasiregular`: the group isomorphism between
+* `unitsFstOneMulEquivQuasiregular`: the group isomorphism between
   `Unitization.unitsFstOne` and the units of `PreQuasiregular` (i.e., the quasiregular elements)
   which sends `(1, x) ↦ x`.
 * `IsQuasiregular x`: the proposition that `x : R` is a unit with respect to the monoid structure on
@@ -144,7 +144,7 @@ variable (R) in
 scalar part is `1 : R` (i.e., `Unitization.unitsFstOne`) is isomorphic to the group of units of
 `PreQuasiregular A`. -/
 @[simps]
-def unitsFstOne_mulEquiv_quasiregular : unitsFstOne R A ≃* (PreQuasiregular A)ˣ where
+def unitsFstOneMulEquivQuasiregular : unitsFstOne R A ≃* (PreQuasiregular A)ˣ where
   toFun x :=
     { val := PreQuasiregular.equiv x.val.val.snd
       inv := PreQuasiregular.equiv x⁻¹.val.val.snd
@@ -161,17 +161,35 @@ def unitsFstOne_mulEquiv_quasiregular : unitsFstOne R A ≃* (PreQuasiregular A)
           · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
               add_mul, inr_add, inr_mul]
             abel
-          · simp only [inr_zero, add_zero]
+          · simp
         inv_val := by
           convert congr((1 + $(add_inv_add_mul_eq_zero x) : Unitization R A))
           · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
               add_mul, inr_add, inr_mul]
             abel
-          · simp only [inr_zero, add_zero] }
+          · simp }
       property := by simp }
   left_inv x := Subtype.ext <| Units.ext <| by simpa using x.val.val.inl_fst_add_inr_snd_eq
   right_inv x := Units.ext <| by simp [-PreQuasiregular.equiv_symm_apply]
   map_mul' x y := Units.ext <| PreQuasiregular.equiv.symm.injective <| by simp
+
+@[deprecated (since := "2026-12-21")]
+alias unitsFstOne_mulEquiv_quasiregular := unitsFstOneMulEquivQuasiregular
+
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_apply :=
+  val_inv_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_inv_unitsFstOneMulEquivQuasiregular_symm_apply_coe
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_apply := val_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_unitsFstOneMulEquivQuasiregular_symm_apply_coe
 
 end Unitization
 
@@ -265,8 +283,8 @@ lemma isQuasiregular_iff_isUnit' (R : Type*) {A : Type*} [CommSemiring R] [NonUn
     IsQuasiregular x ↔ IsUnit (1 + x : Unitization R A) := by
   refine ⟨?_, fun hx ↦ ?_⟩
   · rintro ⟨u, rfl⟩
-    exact (Unitization.unitsFstOne_mulEquiv_quasiregular R).symm u |>.val.isUnit
-  · exact ⟨(Unitization.unitsFstOne_mulEquiv_quasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
+    exact (Unitization.unitsFstOneMulEquivQuasiregular R).symm u |>.val.isUnit
+  · exact ⟨(Unitization.unitsFstOneMulEquivQuasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
 
 alias ⟨IsQuasiregular.isUnit', _⟩ := isQuasiregular_iff_isUnit'
 
@@ -350,7 +368,6 @@ theorem NonUnitalAlgHom.apply_mem_quasispectrum {F : Type*} [FunLike F A R]
   rintro ⟨b, hb, -⟩
   replace hb := congr(φ $hb)
   have h1 : φ (r⁻¹ • a) = 1 := by simp [Units.smul_def, hr]
-  have := congr(φ ($(neg_add_cancel (r⁻¹ • a))))
   replace h1 : φ (-(r⁻¹ • a)) + 1 = 0 := by simp [← h1, ← map_add]
   grind =>
     have huv : (φ (-(r⁻¹ • a)) + 1) * φ b = 0
@@ -605,7 +622,7 @@ variable [IsScalarTower S A A] [SMulCommClass S A A]
 
 lemma mul_comm_iff {f : S → R} {a b : A} :
     QuasispectrumRestricts (a * b) f ↔ QuasispectrumRestricts (b * a) f := by
-  simp only [quasispectrumRestricts_iff, quasispectrum.mul_comm]
+  simp [quasispectrumRestricts_iff, quasispectrum.mul_comm]
 
 alias ⟨mul_comm, _⟩ := mul_comm_iff
 
@@ -619,7 +636,7 @@ theorem algebraMap_image (h : QuasispectrumRestricts a f) :
   exact ⟨quasispectrum.of_algebraMap_mem S ((h.rightInvOn hs).symm ▸ hs), h.rightInvOn hs⟩
 
 theorem image (h : QuasispectrumRestricts a f) : f '' quasispectrum S a = quasispectrum R a := by
-  simp only [← h.algebraMap_image, Set.image_image, h.left_inv _, Set.image_id']
+  simp [← h.algebraMap_image, Set.image_image, h.left_inv _]
 
 theorem apply_mem (h : QuasispectrumRestricts a f) {s : S} (hs : s ∈ quasispectrum S a) :
     f s ∈ quasispectrum R a :=
@@ -712,7 +729,7 @@ theorem algebraMap_image (h : SpectrumRestricts a f) :
   exact ⟨spectrum.of_algebraMap_mem S ((h.rightInvOn hs).symm ▸ hs), h.rightInvOn hs⟩
 
 theorem image (h : SpectrumRestricts a f) : f '' spectrum S a = spectrum R a := by
-  simp only [← h.algebraMap_image, Set.image_image, h.left_inv _, Set.image_id']
+  simp [← h.algebraMap_image, Set.image_image, h.left_inv _]
 
 theorem apply_mem (h : SpectrumRestricts a f) {s : S} (hs : s ∈ spectrum S a) :
     f s ∈ spectrum R a :=
@@ -740,7 +757,7 @@ lemma quasispectrumRestricts_iff_spectrumRestricts_inr'
     [Algebra R S'] [Algebra S' S] [Algebra R S] [IsScalarTower S' S A] [IsScalarTower R S A]
     {a : A} {f : S' → R} :
     QuasispectrumRestricts a f ↔ SpectrumRestricts (a : Unitization S A) f := by
-  simp only [quasispectrumRestricts_iff, SpectrumRestricts, Unitization.quasispectrum_inr_eq]
+  simp [quasispectrumRestricts_iff, SpectrumRestricts, Unitization.quasispectrum_inr_eq]
 
 theorem quasispectrumRestricts_iff_spectrumRestricts {R S A : Type*} [Semifield R] [Semifield S]
     [Ring A] [Algebra R S] [Algebra R A] [Algebra S A] {a : A} {f : S → R} :

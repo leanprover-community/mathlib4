@@ -81,8 +81,6 @@ spectral, spectral norm, spectral value, seminorm, norm, nonarchimedean
 
 open Polynomial
 
-open scoped Polynomial
-
 noncomputable section
 
 variable {R : Type*}
@@ -160,7 +158,7 @@ theorem spectralValue_X_sub_C (r : R) : spectralValue (X - C r) = ‖r‖ := by
 theorem spectralValue_X_pow (n : ℕ) : spectralValue (X ^ n : R[X]) = 0 := by
   rw [spectralValue]
   unfold spectralValueTerms
-  simp_rw [coeff_X_pow n, natDegree_X_pow]
+  simp_rw [coeff_X_pow_apply n, natDegree_X_pow]
   convert ciSup_const using 2
   · ext m
     by_cases hmn : m < n
@@ -402,8 +400,6 @@ theorem spectralNorm.eq_of_normalClosure {E : IntermediateField K L} {x : L} (g 
       spectralNorm K L x :=
   h_map ▸ spectralNorm.eq_of_normalClosure' E g
 
-variable (y : L)
-
 open Real
 
 /-- `spectralNorm K L (0 : L) = 0`. -/
@@ -422,7 +418,7 @@ theorem spectralNorm_zero_lt {y : L} (hy : y ≠ 0) (hy_alg : IsAlgebraic K y) :
   rw [spectralNorm, ne_eq, eq_comm, spectralValue_eq_zero_iff (minpoly.monic hy_alg.isIntegral)]
   intro h
   apply minpoly.coeff_zero_ne_zero hy_alg.isIntegral hy
-  rw [h, coeff_X_pow, ite_eq_right (ne_of_lt (minpoly.natDegree_pos hy_alg.isIntegral))]
+  rw [h, coeff_X_pow_apply, ite_eq_right (ne_of_lt (minpoly.natDegree_pos hy_alg.isIntegral))]
 
 /-- If `spectralNorm K L x = 0`, then `x = 0`. -/
 theorem eq_zero_of_map_spectralNorm_eq_zero {x : L} (hx : spectralNorm K L x = 0)
@@ -510,7 +506,7 @@ theorem isPowMul_spectralNorm_of_finiteDimensional_normal [IsUltrametricDist K] 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The spectral norm is a `K`-algebra norm on `L` when `L/K` is finite and normal.
   See also `spectralAlgNorm` for a more general construction. -/
-def spectralAlgNorm_of_finiteDimensional_normal [IsUltrametricDist K] : AlgebraNorm K L where
+def spectralAlgNormOfFiniteDimensionalNormal [IsUltrametricDist K] : AlgebraNorm K L where
   toFun     := spectralNorm K L
   map_zero' := by rw [spectralNorm_eq_invariantExtension K L, map_zero]
   add_le'   := by rw [spectralNorm_eq_invariantExtension]; exact map_add_le_add _
@@ -524,8 +520,15 @@ def spectralAlgNorm_of_finiteDimensional_normal [IsUltrametricDist K] : AlgebraN
     simp only [spectralNorm_eq_invariantExtension]
     exact eq_zero_of_map_eq_zero _
 
-theorem spectralAlgNorm_of_finiteDimensional_normal_def [IsUltrametricDist K] (x : L) :
-    spectralAlgNorm_of_finiteDimensional_normal K L x = spectralNorm K L x := rfl
+@[deprecated (since := "2026-12-21")]
+alias spectralAlgNorm_of_finiteDimensional_normal := spectralAlgNormOfFiniteDimensionalNormal
+
+theorem spectralAlgNormOfFiniteDimensionalNormal_def [IsUltrametricDist K] (x : L) :
+    spectralAlgNormOfFiniteDimensionalNormal K L x = spectralNorm K L x := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias spectralAlgNorm_of_finiteDimensional_normal_def :=
+  spectralAlgNormOfFiniteDimensionalNormal_def
 
 /-- The spectral norm is nonarchimedean when `L/K` is finite and normal.
   See also `isNonarchimedean_spectralNorm` for a more general result. -/
@@ -555,8 +558,6 @@ end FiniteNormal
 
 -- Now we let `L/K` be any algebraic extension.
 
-open scoped IntermediateField
-
 instance : SeminormClass (AlgebraNorm K ↥(normalClosure K (↥E) (AlgebraicClosure ↥E))) K
     ↥(normalClosure K (↥E) (AlgebraicClosure ↥E)) := AlgebraNormClass.toSeminormClass
 
@@ -581,7 +582,7 @@ theorem spectralNorm_neg {y : L} (hy : IsAlgebraic K y) :
   have hy : -y = (algebraMap K⟮y⟯ L) (-g) := rfl
   rw [← spectralNorm.eq_of_normalClosure g (IntermediateField.AdjoinSimple.algebraMap_gen K y), hy,
     ← spectralNorm.eq_of_normalClosure (-g) hy, map_neg,
-    ← spectralAlgNorm_of_finiteDimensional_normal_def]
+    ← spectralAlgNormOfFiniteDimensionalNormal_def]
   exact map_neg_eq_map _ _
 
 /-- The spectral norm is compatible with the action of `K`. -/
@@ -597,7 +598,7 @@ theorem spectralNorm_smul (k : K) {y : L} (hy : IsAlgebraic K y) :
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, smul_assoc]
   rw [← spectralNorm.eq_of_normalClosure g (IntermediateField.AdjoinSimple.algebraMap_gen K y), hgy,
     ← spectralNorm.eq_of_normalClosure (k • g) rfl, h]
-  rw [← spectralAlgNorm_of_finiteDimensional_normal_def]
+  rw [← spectralAlgNormOfFiniteDimensionalNormal_def]
   apply map_smul_eq_mul
 
 /-- The spectral norm is submultiplicative. -/
@@ -612,7 +613,7 @@ theorem spectralNorm_mul {x y : L} (hx : IsAlgebraic K x) (hy : IsAlgebraic K y)
   rw [hxy, ← spectralNorm.eq_of_normalClosure (gx * gy) hxy,
     ← spectralNorm.eq_of_normalClosure gx (IntermediateField.AdjoinPair.algebraMap_gen₁ K x y),
     ← spectralNorm.eq_of_normalClosure gy (IntermediateField.AdjoinPair.algebraMap_gen₂ K x y),
-    map_mul, ← spectralAlgNorm_of_finiteDimensional_normal_def]
+    map_mul, ← spectralAlgNormOfFiniteDimensionalNormal_def]
   exact map_mul_le_mul _ _ _
 
 section IsAlgebraic
@@ -674,8 +675,6 @@ end IsAlgebraic
 end NormedField
 
 section NontriviallyNormedField
-
-open IntermediateField
 
 universe u v
 
@@ -885,8 +884,6 @@ theorem spectralNorm_eq_norm_coeff_zero_rpow (x : L) :
   set E := (mapAlg K L (minpoly K x)).SplittingField
   have hspl : Splits (mapAlg K E (minpoly K x)) :=
     IsSplittingField.IsScalarTower.splits (K := L) E (minpoly K x)
-  have : Algebra.IsAlgebraic L E :=
-    IsSplittingField.IsScalarTower.isAlgebraic E (mapAlg K L (minpoly K x))
   have : Algebra.IsAlgebraic K E := Algebra.IsAlgebraic.trans K L E
   rw [one_div, Real.eq_rpow_inv (spectralNorm_nonneg x) (norm_nonneg ((minpoly K x).coeff 0)),
     Real.rpow_natCast, @spectralNorm.eq_of_tower K _ E,

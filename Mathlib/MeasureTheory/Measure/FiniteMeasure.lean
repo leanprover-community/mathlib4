@@ -80,7 +80,7 @@ considerations:
 
 ## References
 
-* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
+* {cite "billingsley1999"}[P. Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -91,7 +91,7 @@ weak convergence of measures, finite measure
 
 noncomputable section
 
-open BoundedContinuousFunction Filter MeasureTheory Set Topology
+open BoundedContinuousFunction Filter Set Topology
 open scoped ENNReal NNReal Function
 
 namespace MeasureTheory
@@ -460,7 +460,7 @@ theorem testAgainstNN_lipschitz_estimate (μ : FiniteMeasure Ω) (f g : Ω →�
   apply lintegral_mono
   have le_dist : ∀ ω, dist (f ω) (g ω) ≤ nnDist f g := BoundedContinuousFunction.dist_coe_le_dist
   intro ω
-  have le' : f ω ≤ g ω + nnDist f g := by
+  have le' : f ω ≤ g ω + nnDist f g :=
     calc f ω
      _ ≤ g ω + nnDist (f ω) (g ω) := NNReal.le_add_nnDist (f ω) (g ω)
      _ ≤ g ω + nnDist f g := (add_le_add_iff_left (g ω)).mpr (le_dist ω)

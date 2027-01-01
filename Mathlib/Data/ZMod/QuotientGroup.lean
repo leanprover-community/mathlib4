@@ -29,10 +29,10 @@ zmod, quotient group
 
 assert_not_exists Ideal TwoSidedIdeal
 
-open QuotientAddGroup Set ZMod
+open QuotientAddGroup ZMod
 open scoped IsMulCommutative
 
-variable (n : ℕ) {A : Type*} [AddGroup A]
+variable (n : ℕ)
 
 namespace Int
 

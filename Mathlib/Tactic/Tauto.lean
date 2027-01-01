@@ -21,7 +21,7 @@ public meta section
 
 namespace Mathlib.Tactic.Tauto
 
-open Lean Elab.Tactic Parser.Tactic Lean.Meta MVarId Batteries.Tactic
+open Lean Elab.Tactic Parser.Tactic Lean.Meta MVarId
 open Qq
 
 initialize registerTraceClass `tauto

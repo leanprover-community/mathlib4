@@ -32,8 +32,6 @@ namespace AlgebraicGeometry
 
 universe v v₁ v₂ u u₁
 
-variable {C : Type u₁} [Category.{v} C]
-
 section
 
 variable {X : Scheme.{u}} (U : X.Opens)
@@ -492,7 +490,7 @@ noncomputable def Scheme.Hom.preimageIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso
   apply IsOpenImmersion.isoOfRangeEq (f := (f ⁻¹ᵁ U).ι ≫ f) U.ι _
   dsimp
   rw [Set.range_comp, Opens.range_ι, Opens.range_ι]
-  refine @Set.image_preimage_eq _ _ f U.carrier f.homeomorph.surjective
+  exact @Set.image_preimage_eq _ _ f U.carrier f.homeomorph.surjective
 
 @[reassoc (attr := simp)]
 lemma Scheme.Hom.preimageIso_hom_ι {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso (C := Scheme) f]

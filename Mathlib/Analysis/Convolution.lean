@@ -86,10 +86,10 @@ The following notations are localized in the scope `Convolution`:
 assert_not_exists ContDiffAt HasDerivAt
 
 @[expose] public section
-open Set Function Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
+open Set Function Filter MeasureTheory MeasureTheory.Measure
 
-open ContinuousLinearMap Metric Topology
-open scoped Pointwise NNReal Filter
+open ContinuousLinearMap Metric
+open scoped Pointwise Topology
 
 universe u𝕜 uG uE uE' uE'' uF uF' uF'' uP
 
@@ -97,13 +97,13 @@ variable {𝕜 : Type u𝕜} {G : Type uG} {E : Type uE} {E' : Type uE'} {E'' : 
   {F' : Type uF'} {F'' : Type uF''} {P : Type uP}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup E'] [NormedAddCommGroup E'']
-  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x x' : G} {y : E}
+  [NormedAddCommGroup F] {f f' : G → E} {g g' : G → E'} {x : G}
 
 namespace MeasureTheory
 section NontriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜]
-variable [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 E''] [NormedSpace 𝕜 F]
+variable [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F]
 variable (L : E →L[𝕜] E' →L[𝕜] F)
 
 section NoMeasurability
@@ -579,7 +579,11 @@ protected theorem _root_.HasCompactSupport.convolution [T2Space G] (hcf : HasCom
       ((support_convolution_subset_swap L).trans <| add_subset_add subset_closure subset_closure)
       (hcg.isCompact.add hcf).isClosed
 
-variable [BorelSpace G] [TopologicalSpace P]
+variable [TopologicalSpace P]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace G]
 
 /-- The convolution `f * g` is continuous if `f` is locally integrable and `g` is continuous and
 compactly supported. Version where `g` depends on an additional parameter in a subset `s` of
@@ -621,7 +625,7 @@ theorem continuousOn_convolution_right_with_param {g : P → G → E'} {s : Set 
     simp +contextual [s', MapsTo]
   have B : ContinuousOn (fun a ↦ ∫ x, L (f x) (g' a x) ∂μ) s' := by
     apply continuousOn_integral_bilinear_of_locally_integrable_of_compact_support L k'_comp A _
-      (hf.integrableOn_isCompact k'_comp)
+      (by fun_prop)
     rintro ⟨p, x⟩ y ⟨hp, hx⟩ hy
     apply hgs p _ hp
     contrapose hy
@@ -652,6 +656,10 @@ theorem _root_.HasCompactSupport.continuous_convolution_right (hcg : HasCompactS
   exact continuousOn_convolution_right_with_param_comp L
     (continuousOn_univ.2 continuous_id) hcg
     (fun p x _ hx => image_eq_zero_of_notMem_tsupport hx) hf this
+
+end OpensMeasurableSpace
+
+variable [BorelSpace G]
 
 /-- The convolution is continuous if one function is integrable and the other is bounded and
 continuous. -/
@@ -787,7 +795,7 @@ theorem dist_convolution_le' {x₀ : G} {R ε : ℝ} {z₀ : E'} (hε : 0 ≤ ε
     swap; · refine fun t => mt fun ht : f t = 0 => ?_; simp_rw [ht, L.map_zero₂]
     rw [bddAbove_def]
     refine ⟨‖z₀‖ + ε, ?_⟩
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     refine norm_le_norm_add_const_of_dist_le (hg x ?_)
     rwa [mem_ball_iff_norm, norm_sub_rev, ← mem_ball_zero_iff]
   have h2 : ∀ t, dist (L (f t) (g (x₀ - t))) (L (f t) z₀) ≤ ‖L (f t)‖ * ε := by
@@ -815,7 +823,7 @@ theorem dist_convolution_le' {x₀ : G} {R ε : ℝ} {z₀ : E'} (hε : 0 ≤ ε
   refine (integral_mono (L.integrable_comp hif).norm (hif.norm.const_mul _) h3).trans_eq ?_
   rw [integral_const_mul]
 
-variable [NormedSpace ℝ E] [NormedSpace ℝ E'] [CompleteSpace E']
+variable [NormedSpace ℝ E'] [CompleteSpace E']
 
 /--
 Approximate `f ⋆ g` if the support of the `f` is bounded within a ball, and `g` is near `g x₀`

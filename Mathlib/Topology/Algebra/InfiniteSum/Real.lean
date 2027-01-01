@@ -16,11 +16,12 @@ in the reals.
 
 public section
 
-open Filter Finset NNReal
+open Filter Finset
+open scoped NNReal
 
 open scoped Topology
 
-variable {X β : Type*} [PseudoMetricSpace X] {f : ℕ → X} {a : X}
+variable {X : Type*} [PseudoMetricSpace X] {f : ℕ → X} {a : X}
 
 /-- If the distance between consecutive points of a sequence is estimated by a summable series,
 then the original sequence is a Cauchy sequence. -/

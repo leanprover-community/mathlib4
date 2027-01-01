@@ -77,7 +77,7 @@ variable {R}
 /-- The `Function.prod` of two morphisms is a morphism. -/
 @[simps!]
 def prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : A →ₐ[R] B × C :=
-  { f.toRingHom.prod g.toRingHom with
+  { f.toRingHom.prod g with
     commutes' := fun r => by simp }
 
 theorem coe_prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : ⇑(f.prod g) = Function.prod f g :=
@@ -106,7 +106,7 @@ def prodEquiv : (A →ₐ[R] B) × (A →ₐ[R] C) ≃ (A →ₐ[R] B × C) wher
 /-- `Prod.map` of two algebra homomorphisms. -/
 def prodMap {D : Type*} [Semiring D] [Algebra R D] (f : A →ₐ[R] B) (g : C →ₐ[R] D) :
     A × C →ₐ[R] B × D :=
-  { toRingHom := f.toRingHom.prodMap g.toRingHom
+  { toRingHom := f.toRingHom.prodMap g
     commutes' := fun r => by simp }
 
 end AlgHom

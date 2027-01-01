@@ -19,7 +19,8 @@ Multiplicative morphisms induce monoidal functors.
 
 universe u u'
 
-open CategoryTheory Discrete MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 variable (M : Type u) [Monoid M]
 

@@ -24,9 +24,9 @@ Define the gamma measure over the reals.
 
 @[expose] public section
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
-open MeasureTheory Real Set Filter Topology
+open MeasureTheory Real Set Filter
 
 /-- A Lebesgue Integral from -∞ to y can be expressed as the sum of one from -∞ to 0 and 0 to x -/
 lemma lintegral_Iic_eq_lintegral_Iio_add_Icc {y z : ℝ} (f : ℝ → ℝ≥0∞) (hzy : z ≤ y) :
@@ -95,8 +95,6 @@ lemma gammaPDFReal_nonneg {a r : ℝ} (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
   unfold gammaPDFReal
   split_ifs <;> positivity
 
-open Measure
-
 /-- The pdf of the gamma distribution integrates to 1 -/
 @[simp]
 lemma lintegral_gammaPDF_eq_one {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
@@ -120,8 +118,6 @@ lemma lintegral_gammaPDF_eq_one {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     simp_rw [gammaPDFReal, eq_true_intro hx, ite_true]
 
 end GammaPDF
-
-open MeasureTheory
 
 /-- Measure defined by the gamma distribution -/
 noncomputable

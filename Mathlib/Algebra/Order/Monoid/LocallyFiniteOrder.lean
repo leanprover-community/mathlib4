@@ -64,8 +64,8 @@ lemma card_Ico_one_mul [ExistsMulOfLE M] (a b : M)
 
 end Multiplicative
 
-variable {M G : Type*} [AddCancelCommMonoid M] [LinearOrder M] [IsOrderedAddMonoid M]
-    [LocallyFiniteOrder M] [AddCommGroup G] [LinearOrder G]
+variable {G : Type*}
+    [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] [LocallyFiniteOrder G]
 
 variable (G) in

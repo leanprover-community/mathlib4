@@ -41,7 +41,7 @@ assert_not_exists MonoidWithZero
 
 open Function
 
-variable {α β γ M N : Type*}
+variable {α β γ M : Type*}
 
 namespace Set
 

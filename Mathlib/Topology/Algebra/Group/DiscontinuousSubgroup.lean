@@ -15,7 +15,8 @@ import Mathlib.GroupTheory.Complement
 # Properly discontinuous actions of subgroups
 -/
 
-open Topology Pointwise Filter Set TopologicalSpace Subgroup
+open Set
+open scoped Pointwise
 
 public section
 

@@ -24,7 +24,7 @@ various instances.
 
 noncomputable section
 
-open Complex Filter Function Set TopologicalSpace Topology
+open Complex Function Set TopologicalSpace Topology
 
 open scoped ComplexConjugate
 
@@ -37,6 +37,7 @@ instance : TopologicalSpace ℍ :=
 theorem isEmbedding_coe : IsEmbedding ((↑) : ℍ → ℂ) :=
   coe_injective.isEmbedding_induced
 
+@[fun_prop]
 theorem isOpenEmbedding_coe : IsOpenEmbedding ((↑) : ℍ → ℂ) :=
   ⟨isEmbedding_coe, by simp [isOpen_upperHalfPlaneSet]⟩
 
@@ -116,8 +117,8 @@ lemma subset_verticalStrip_of_isCompact {K : Set ℍ} (hK : IsCompact K) :
     ∃ A B : ℝ, 0 < B ∧ K ⊆ verticalStrip A B := by
   rcases K.eq_empty_or_nonempty with rfl | hne
   · exact ⟨1, 1, Real.zero_lt_one, empty_subset _⟩
-  obtain ⟨u, _, hu⟩ := hK.exists_isMaxOn hne (_root_.continuous_abs.comp continuous_re).continuousOn
-  obtain ⟨v, _, hv⟩ := hK.exists_isMinOn hne continuous_im.continuousOn
+  obtain ⟨u, -, hu⟩ := hK.exists_isMaxOn hne (_root_.continuous_abs.comp continuous_re).continuousOn
+  obtain ⟨v, -, hv⟩ := hK.exists_isMinOn hne continuous_im.continuousOn
   exact ⟨|re u|, im v, v.im_pos, fun k hk ↦ ⟨isMaxOn_iff.mp hu _ hk, isMinOn_iff.mp hv _ hk⟩⟩
 
 theorem ModularGroup_T_zpow_mem_verticalStrip (z : ℍ) {N : ℕ} (hn : 0 < N) :
@@ -127,7 +128,7 @@ theorem ModularGroup_T_zpow_mem_verticalStrip (z : ℍ) {N : ℕ} (hn : 0 < N) :
   rw [modular_T_zpow_smul z (N * -n)]
   refine ⟨?_, by simp⟩
   have h : (N * (-n : ℝ) +ᵥ z).re = -N * Int.floor (z.re / N) + z.re := by
-    simp only [n, mul_neg, vadd_re, neg_mul]
+    simp [n]
   norm_cast at *
   rw [h, add_comm]
   simp only [neg_mul, Int.cast_neg, Int.cast_mul, Int.cast_natCast]
@@ -150,6 +151,8 @@ scoped notation "↑ₕ" f => f ∘ ofComplex
 lemma ofComplex_apply (z : ℍ) : ofComplex (z : ℂ) = z :=
   IsOpenEmbedding.toOpenPartialHomeomorph_left_inv ..
 
+@[simp] lemma coe_symm_ofComplex : ⇑ofComplex.symm = UpperHalfPlane.coe := rfl
+
 lemma ofComplex_apply_eq_ite (w : ℂ) :
     ofComplex w = if hw : 0 < w.im then ⟨w, hw⟩ else Classical.choice inferInstance := by
   split_ifs with hw
@@ -162,6 +165,9 @@ lemma ofComplex_apply_eq_ite (w : ℂ) :
 lemma ofComplex_apply_of_im_pos {z : ℂ} (hz : 0 < z.im) :
     ofComplex z = ⟨z, hz⟩ :=
   ofComplex_apply ⟨z, hz⟩
+
+lemma coe_ofComplex {z : ℂ} (hz : 0 < z.im) : (ofComplex z : ℂ) = z := by
+  simp [ofComplex_apply_of_im_pos hz]
 
 lemma ofComplex_apply_of_im_nonpos {w : ℂ} (hw : w.im ≤ 0) :
     ofComplex w = Classical.choice inferInstance := by
@@ -194,10 +200,13 @@ theorem periodic_comp_ofComplex {f : ℍ → ℂ} {h : ℝ} (hf : ∀ τ : ℍ, 
     simp [comp_apply, ofComplex_apply_of_im_nonpos this,
       ofComplex_apply_of_im_nonpos (not_lt.mp hw)]
 
-lemma eventuallyEq_coe_comp_ofComplex {z : ℂ} (hz : 0 < z.im) :
+lemma coe_comp_ofComplex_eventuallyEq_id {z : ℂ} (hz : 0 < z.im) :
     UpperHalfPlane.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds hz] with x hx
-  simp only [Function.comp_apply, ofComplex_apply_of_im_pos hx, id_eq]
+  simp [ofComplex_apply_of_im_pos hx]
+
+@[deprecated (since := "2026-12-29")]
+alias eventuallyEq_coe_comp_ofComplex := coe_comp_ofComplex_eventuallyEq_id
 
 @[fun_prop]
 lemma continuousOn_ofComplex_I_mul :

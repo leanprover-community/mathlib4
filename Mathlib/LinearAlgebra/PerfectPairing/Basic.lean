@@ -31,7 +31,7 @@ namespace LinearMap
 section CommSemiring
 variable {R M M' N N' : Type*} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid M']
   [AddCommMonoid N'] [CommSemiring R] [Module R M] [Module R M'] [Module R N] [Module R N']
-  {p : M →ₗ[R] N →ₗ[R] R} {x : M} {y : N}
+  {p : M →ₗ[R] N →ₗ[R] R}
 
 /-- For a ring `R` and two modules `M` and `N`, a perfect pairing is a bilinear map `M × N → R`
 that is bijective in both arguments. -/

@@ -32,8 +32,6 @@ universe v v₁ u u₁ u₂
 
 namespace CategoryTheory.Limits
 
-open WalkingPair
-
 variable {C : Type u} [Category.{v} C] {X Y : C}
 
 to_dual_name_hint Prod Coprod, Mono Epi
@@ -420,7 +418,7 @@ end ProdFunctor
 
 section swap
 
-variable {C} {s : BinaryFan X Y} {t : BinaryFan Y X}
+variable {C}
 
 /-- Construct `HasBinaryProduct Y X` from `HasBinaryProduct X Y`.
 This can't be an instance, as it would cause a loop in typeclass search. -/

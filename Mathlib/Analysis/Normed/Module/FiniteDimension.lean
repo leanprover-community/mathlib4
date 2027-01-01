@@ -52,11 +52,10 @@ universe u v w x
 
 noncomputable section
 
-open Asymptotics Filter Module Metric Module NNReal Set TopologicalSpace Topology
+open Filter Metric Module Set Topology
+open scoped Asymptotics NNReal
 
 namespace LinearIsometry
-
-open LinearMap
 
 variable {F E₁ : Type*} [SeminormedAddCommGroup F] [NormedAddCommGroup E₁]
 variable {R₁ : Type*} [Field R₁] [Module R₁ E₁] [Module R₁ F] [FiniteDimensional R₁ E₁]
@@ -295,9 +294,9 @@ protected theorem LinearIndependent.eventually {ι} [Finite ι] {f : ι → E}
     exact hg
   rw [LinearMap.ker_eq_bot]
   refine (hK.add_sub_lipschitzWith (LipschitzWith.of_dist_le_mul fun v u => ?_) hg).injective
-  simp only [dist_eq_norm, LinearMap.lsum_apply, Pi.sub_apply, LinearMap.sum_apply,
-    LinearMap.comp_apply, LinearMap.proj_apply, LinearMap.smulRight_apply, LinearMap.id_apply, ←
-    Finset.sum_sub_distrib, ← smul_sub, ← sub_smul, NNReal.coe_sum, coe_nnNorm, Finset.sum_mul]
+  simp only [LinearMap.lsum_apply, Pi.sub_apply, sum_apply, LinearMap.comp_apply,
+    LinearMap.proj_apply, LinearMap.smulRight_apply, LinearMap.id_apply, ← Finset.sum_sub_distrib,
+    ← smul_sub, dist_eq_norm, ← sub_smul, NNReal.coe_sum, coe_nnNorm, Finset.sum_mul]
   refine norm_sum_le_of_le _ fun i _ => ?_
   rw [norm_smul, mul_comm]
   gcongr
@@ -329,7 +328,6 @@ theorem isOpen_setOfPred_affineIndependent {ι : Type*} [Finite ι] :
   · simp_rw [affineIndependent_iff_linearIndependent_vsub 𝕜 _ i₀]
     let ι' := { x // x ≠ i₀ }
     cases nonempty_fintype ι
-    have : Fintype ι' := Subtype.fintype _
     convert_to!
       IsOpen ((fun (p : ι → E) (i : ι') ↦ p i -ᵥ p i₀) ⁻¹' {p : ι' → E | LinearIndependent 𝕜 p})
     exact isOpen_setOfPred_linearIndependent.preimage (by fun_prop)
@@ -429,14 +427,8 @@ bounded by `R` and at distance at least `1`. For a version not assuming `c` and 
 theorem exists_seq_norm_le_one_le_norm_sub' {c : 𝕜} (hc : 1 < ‖c‖) {R : ℝ} (hR : ‖c‖ < R)
     (h : ¬FiniteDimensional 𝕜 E) :
     ∃ f : ℕ → E, (∀ n, ‖f n‖ ≤ R) ∧ Pairwise fun m n => 1 ≤ ‖f m - f n‖ := by
-  have : Std.Symm fun x y : E => 1 ≤ ‖x - y‖ := by
-    constructor
-    intro x y hxy
-    rw [← norm_neg]
-    simpa
-  apply
-    exists_seq_of_forall_finset_exists' (fun x : E => ‖x‖ ≤ R) fun (x : E) (y : E) => 1 ≤ ‖x - y‖
-  rintro s -
+  have : Std.Symm fun x y : E => 1 ≤ ‖x - y‖ := by simp [symm_def, norm_sub_rev]
+  refine exists_seq_of_forall_finset_exists' (‖·‖ ≤ R) (1 ≤ ‖· - ·‖) fun s _ ↦ ?_
   exact exists_norm_le_le_norm_sub_of_finset hc hR h s
 
 theorem exists_seq_norm_le_one_le_norm_sub (h : ¬FiniteDimensional 𝕜 E) :
@@ -448,14 +440,14 @@ theorem exists_seq_norm_le_one_le_norm_sub (h : ¬FiniteDimensional 𝕜 E) :
 
 variable (𝕜)
 
-/-- **Riesz's theorem**: if a closed ball with center zero of positive radius is compact in a vector
+/-- *Riesz's theorem*: if a closed ball with center zero of positive radius is compact in a vector
 space, then the space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall₀ {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) (h : IsCompact (Metric.closedBall (0 : V) r)) :
     FiniteDimensional 𝕜 V :=
   .of_totallyBounded_nhds_zero 𝕜 (Metric.closedBall_mem_nhds 0 rpos) h.totallyBounded
 
-/-- **Riesz's theorem**: if a closed ball of positive radius is compact in a vector space, then the
+/-- *Riesz's theorem*: if a closed ball of positive radius is compact in a vector space, then the
 space is finite-dimensional. -/
 theorem FiniteDimensional.of_isCompact_closedBall {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {r : ℝ} (rpos : 0 < r) {c : V} (h : IsCompact (Metric.closedBall c r)) :
@@ -485,8 +477,6 @@ lemma ProperSpace.of_locallyCompact_module (V : Type*) [AddCommGroup V] [Topolog
   .of_locallyCompactSpace 𝕜
 
 end Riesz
-
-open ContinuousLinearMap
 
 /-- A family of continuous linear maps is continuous within `s` at `x` iff all its applications
 are. -/

@@ -46,7 +46,8 @@ the only remaining results are about `Lipschitz` and `Antilipschitz`.
 
 @[expose] public section
 
-open Real Set Filter Bornology NNReal ENNReal
+open Bornology ENNReal
+open scoped NNReal
 
 open scoped Uniformity
 
@@ -181,7 +182,7 @@ variable {p α β}
 theorem prod_edist_eq_card (f g : WithLp 0 (α × β)) :
     edist f g =
       (if edist f.fst g.fst = 0 then 0 else 1) + (if edist f.snd g.snd = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_edist_eq_add (hp : 0 < p.toReal) (f g : WithLp p (α × β)) :
     edist f g = (edist f.fst g.fst ^ p.toReal + edist f.snd g.snd ^ p.toReal) ^ (1 / p.toReal) :=
@@ -250,7 +251,7 @@ variable {p α β}
 
 theorem prod_dist_eq_card (f g : WithLp 0 (α × β)) : dist f g =
     (if dist f.fst g.fst = 0 then 0 else 1) + (if dist f.snd g.snd = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_dist_eq_add (hp : 0 < p.toReal) (f g : WithLp p (α × β)) :
     dist f g = (dist f.fst g.fst ^ p.toReal + dist f.snd g.snd ^ p.toReal) ^ (1 / p.toReal) :=
@@ -286,7 +287,7 @@ variable {p α β}
 @[simp]
 theorem prod_norm_eq_card (f : WithLp 0 (α × β)) :
     ‖f‖ = (if ‖f.fst‖ = 0 then 0 else 1) + (if ‖f.snd‖ = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_norm_eq_sup (f : WithLp ∞ (α × β)) : ‖f‖ = ‖f.fst‖ ⊔ ‖f.snd‖ := rfl
 
@@ -391,7 +392,7 @@ abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     · have : 0 < p.toReal := by rw [ENNReal.toReal_pos_iff_ne_top]; rintro rfl; norm_num at h
       simp only [prod_edist_eq_add, edist_dist, one_div, prod_dist_eq_add, this]
       rw [← ENNReal.ofReal_rpow_of_nonneg, ENNReal.ofReal_add, ← ENNReal.ofReal_rpow_of_nonneg,
-        ← ENNReal.ofReal_rpow_of_nonneg] <;> simp [Real.rpow_nonneg, add_nonneg]
+        ← ENNReal.ofReal_rpow_of_nonneg] <;> positivity
 
 attribute [local instance] WithLp.prodPseudoMetricAux
 
@@ -951,7 +952,7 @@ instance instProdIsBoundedSMul : IsBoundedSMul 𝕜 (WithLp p (α × β)) :=
         ← NNReal.mul_rpow, ← NNReal.mul_rpow]
       gcongr <;> exact nnNorm_smul_le _ _
 
-variable {𝕜 p α β}
+variable {𝕜 α β}
 
 /-- The canonical map `WithLp.equiv` between `WithLp ∞ (α × β)` and `α × β` as a linear isometric
 equivalence. -/
@@ -975,8 +976,6 @@ instance instProdNormSMulClass [SeminormedRing 𝕜] [Module 𝕜 α] [Module �
         ← NNReal.mul_rpow, ← NNReal.mul_rpow, smul_fst, smul_snd, nnNorm_smul, nnNorm_smul]
 
 section SeminormedAddCommGroup
-
-open ENNReal
 
 variable {p : ℝ≥0∞} {α β}
 

@@ -17,7 +17,7 @@ where `x` is an integral element over `R`.
 
 @[expose] public section
 
-open Module Polynomial PowerBasis
+open Module Polynomial
 
 variable {K S : Type*} [Field K] [CommRing S] [Algebra K S]
 
@@ -28,9 +28,9 @@ where `d` is the degree of the minimal polynomial of `x`. -/
 noncomputable def adjoin.powerBasisAux {x : S} (hx : IsIntegral K x) :
     Basis (Fin (minpoly K x).natDegree) K (K[(x : S)]) := by
   have hST : Function.Injective (algebraMap (K[(x : S)]) S) := Subtype.coe_injective
-  have hx' : IsIntegral K (⟨x, subset_adjoin (Set.mem_singleton x)⟩ : K[(x : S)]) :=
+  have hx' : IsIntegral K (⟨x, subset_adjoin (Set.mem_singleton_self x)⟩ : K[(x : S)]) :=
     isIntegral_algebraMap_iff.mp hx
-  apply Basis.mk (v := fun i : Fin _ ↦ ⟨x, subset_adjoin (Set.mem_singleton x)⟩ ^ (i : ℕ))
+  apply Basis.mk (v := fun i : Fin _ ↦ ⟨x, subset_adjoin (Set.mem_singleton_self x)⟩ ^ (i : ℕ))
   · have : LinearIndependent K _ := linearIndependent_pow
       (⟨x, self_mem_adjoin_singleton _ _⟩ : K[x])
     rwa [← minpoly.algebraMap_eq hST] at this
@@ -51,7 +51,7 @@ a version over a more general base ring. -/
 @[simps gen dim]
 noncomputable def adjoin.powerBasis {x : S} (hx : IsIntegral K x) :
     PowerBasis K K[(x : S)] where
-  gen := ⟨x, subset_adjoin (Set.mem_singleton x)⟩
+  gen := ⟨x, subset_adjoin (Set.mem_singleton_self x)⟩
   dim := (minpoly K x).natDegree
   basis := adjoin.powerBasisAux hx
   basis_eq_pow i := by rw [adjoin.powerBasisAux, Basis.mk_apply]
@@ -75,13 +75,9 @@ theorem _root_.PowerBasis.ofAdjoinEqTop_dim {x : S} (hx : IsIntegral K x)
 
 end Algebra
 
-open Algebra
-
 section IsIntegral
 
 namespace PowerBasis
-
-open Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra R S] [Algebra R K] [IsScalarTower R K S]
 variable {A : Type*} [CommRing A] [Algebra R A] [Algebra S A]
@@ -107,7 +103,7 @@ theorem repr_gen_pow_isIntegral (hB : IsIntegral R B.gen)
       natDegree_lt_natDegree_iff hQ]
     let : Nontrivial R := Nontrivial.of_polynomial_ne hQ
     exact degree_modByMonic_lt _ (minpoly.monic hB)
-  rw [this, aeval_eq_sum_range' hlt]
+  rw [this, aeval_eq_sum_range' (degree_le_natDegree.trans_lt <| mod_cast hlt)]
   simp only [map_sum, sum_apply]
   refine IsIntegral.sum _ fun j hj => ?_
   replace hj := Finset.mem_range.1 hj

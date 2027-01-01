@@ -20,7 +20,7 @@ replaced by `$(?m)`.
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Parser Elab Tactic Meta
+open Lean Elab Tactic
 
 initialize registerTraceClass `Tactic.congrm
 

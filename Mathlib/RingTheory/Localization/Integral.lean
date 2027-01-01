@@ -32,15 +32,13 @@ namespace IsLocalization
 
 section IntegerNormalization
 
-open Polynomial
-
 variable [IsLocalization M S]
 
 set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] Polynomial.algebra Polynomial.isLocalization in
 private theorem exists_integer_polynomial_multiple_and_support_subset (p : S[X]) :
     ∃ b ∈ M, ∃ (q : R[X]), q.map (algebraMap R S) = b • p ∧ q.support ⊆ p.support := by
-  obtain ⟨⟨_, b, hb, rfl⟩, h⟩ := exists_integer_multiple (Submonoid.map C M) p
+  obtain ⟨⟨-, b, hb, rfl⟩, h⟩ := exists_integer_multiple (Submonoid.map C M) p
   rw [Subtype.coe_mk, C_eq_algebraMap, algebraMap_smul] at h
   obtain ⟨q', h₁, h₂⟩ := exists_support_eq_of_mem_lifts h
   exact ⟨b, hb, q', h₁, h₂ ▸ support_smul b p⟩
@@ -175,8 +173,6 @@ variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]
 variable [Algebra R Rₘ] [IsLocalization M Rₘ]
 variable [Algebra S Sₘ] [IsLocalization (Algebra.algebraMapSubmonoid S M) Sₘ]
 variable {M}
-
-open Polynomial
 
 theorem RingHom.isIntegralElem_localization_at_leadingCoeff {R S : Type*} [CommSemiring R]
     [CommSemiring S] (f : R →+* S) (x : S) (p : R[X]) (hf : p.eval₂ f x = 0) (M : Submonoid R)
@@ -320,7 +316,7 @@ lemma IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_mk'
     [IsLocalization.Away r Sₘ] {x : S} {a : Submonoid.powers r}
     (hx : IsIntegral R (IsLocalization.mk' Sₘ x a)) : ∃ n, IsIntegral R (r ^ n * x) := by
   refine IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_algebraMap (Sₘ := Sₘ) hr ?_
-  obtain ⟨_, ⟨n, rfl⟩⟩ := a
+  obtain ⟨-, ⟨n, rfl⟩⟩ := a
   convert (hr.pow n).algebraMap.mul hx
   exact (mk'_spec'_mk ..).symm
 
@@ -343,7 +339,7 @@ lemma isIntegral_of_isIntegral_adjoin_of_mul_eq_one
     by_cases hi : i ∈ q.support
     · exact Finset.le_sup (f := (q.coeff · |>.natDegree)) hi
     · simp_all
-  let q' := q.sum fun i r ↦ X ^ i * r.reflect N
+  let q' := q.coeff.sum fun i r ↦ X ^ i * r.reflect N
   have (i : _) : aeval t (reflect N (q.coeff i)) = t ^ N * (aeval s (q.coeff i)) := by
     let : Invertible t := ⟨s, hst, (mul_comm _ _).trans hst⟩
     rw [aeval_def, ← eval₂_reflect_mul_pow _ _ N _ ((natDegree_reflect_le ..).trans (by simp [hN]))]
@@ -353,7 +349,7 @@ lemma isIntegral_of_isIntegral_adjoin_of_mul_eq_one
     · refine natDegree_sum_le_of_forall_le _ _ fun i hi ↦ ?_
       grw [natDegree_mul_le, natDegree_pow_le, natDegree_X_le, natDegree_reflect_le]
       simp [max_eq_left (hN _), le_natDegree_of_mem_supp _ hi]
-    · simp only [sum, finsetSum_coeff, coeff_X_pow_mul', coeff_reflect, q']
+    · simp only [Finsupp.sum, finsetSum_coeff, coeff_X_pow_mul', coeff_reflect, q']
       rw [Finset.sum_eq_single q.natDegree]
       · simp [hqm.leadingCoeff]
       · intro i hi₁ hi₂
@@ -362,9 +358,9 @@ lemma isIntegral_of_isIntegral_adjoin_of_mul_eq_one
         simpa [(le_natDegree_of_mem_supp _ hi₁).trans, revAt, this.not_ge] using
           coeff_eq_zero_of_natDegree_lt (by grind)
       · simp +contextual
-  · trans t ^ N * q.sum (t ^ · * φ.toRingHom ·)
-    · simp [φ, q', Polynomial.sum, ← aeval_def, this, mul_left_comm _ (t ^ N), ← Finset.mul_sum]
-    · simp_rw [mul_comm (t ^ _), ← eval₂_eq_sum, hqt, zero_mul]
+  · trans t ^ N * q.coeff.sum (t ^ · * φ.toRingHom ·)
+    · simp [φ, q', Finsupp.sum, ← aeval_def, this, mul_left_comm _ (t ^ N), ← Finset.mul_sum]
+    · simp_rw [mul_comm (t ^ _), ← eval₂_eq_sum_coeff, hqt, zero_mul]
 
 /-- If `t` is integral in `S[1/t]`, then it is integral in `S`. -/
 lemma IsLocalization.Away.isIntegral_of_isIntegral_map
@@ -387,8 +383,6 @@ variable (A)
 variable {L : Type*} [Field K] [Field L] [Algebra A K] [Algebra A L] [IsFractionRing A K]
 variable (C : Type*) [CommRing C] [IsDomain C] [Algebra C L] [IsIntegralClosure C A L]
 variable [Algebra A C] [IsScalarTower A C L]
-
-open Algebra
 
 /-- If the field `L` is an algebraic extension of the integral domain `A`,
 the integral closure `C` of `A` in `L` has fraction field `L`. -/
@@ -425,8 +419,6 @@ namespace integralClosure
 
 variable {L : Type*} [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
 
-open Algebra
-
 /-- If the field `L` is an algebraic extension of the integral domain `A`,
 the integral closure of `A` in `L` has fraction field `L`. -/
 theorem isFractionRing_of_algebraic [Algebra A L] [Algebra.IsAlgebraic A L]
@@ -459,12 +451,12 @@ protected lemma IsLocalization.integralClosure
     IsLocalization (Algebra.algebraMapSubmonoid (integralClosure R S) M)
       (integralClosure Rf Sf) := by
   refine ⟨⟨?_, ?_, ?_⟩⟩
-  · rintro ⟨_, f, hf, rfl⟩
+  · rintro ⟨-, f, hf, rfl⟩
     convert
       (IsLocalization.map_units (S := Rf) ⟨f, hf⟩).map (algebraMap Rf (integralClosure Rf Sf))
     simp [← IsScalarTower.algebraMap_apply]
   · rintro ⟨s, hs⟩
-    obtain ⟨⟨x, _, m₁, hm₁, rfl⟩, e⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid S M) s
+    obtain ⟨⟨x, -, m₁, hm₁, rfl⟩, e⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid S M) s
     simp only [← IsScalarTower.algebraMap_apply] at e
     obtain ⟨⟨m₂, hm₂⟩, hm₂s⟩ := IsIntegral.exists_multiple_integral_of_isLocalization M _ hs
     simp only [Submonoid.smul_def, Algebra.smul_def] at hm₂s
@@ -480,7 +472,7 @@ protected lemma IsLocalization.integralClosure
     have := congr(algebraMap _ Sf $e)
     have : algebraMap S Sf a = algebraMap S Sf b := by
       simpa only [← IsScalarTower.algebraMap_apply] using! this
-    obtain ⟨⟨_, m, hm, rfl⟩, h⟩ :=
+    obtain ⟨⟨-, m, hm, rfl⟩, h⟩ :=
       (IsLocalization.eq_iff_exists (Algebra.algebraMapSubmonoid S M) _).mp this
     refine ⟨⟨_, m, hm, rfl⟩, FaithfulSMul.algebraMap_injective (integralClosure R S) S ?_⟩
     simpa only [← IsScalarTower.algebraMap_apply]
@@ -508,9 +500,7 @@ theorem isAlgebraic_iff' [Field K] [IsDomain R] [Algebra R K] [Algebra S K]
   simp only [Algebra.isAlgebraic_def]
   constructor
   · intro h x
-    let := MulActionWithZero.nontrivial S K
     let := FractionRing.liftAlgebra R K
-    have := FractionRing.isScalarTower_liftAlgebra R K
     rw [IsFractionRing.isAlgebraic_iff R (FractionRing R) K, isAlgebraic_iff_isIntegral]
     obtain ⟨a : S, b, ha, rfl⟩ := div_surjective S x
     obtain ⟨f, hf₁, hf₂⟩ := h b
@@ -525,7 +515,7 @@ theorem isAlgebraic_iff' [Field K] [IsDomain R] [Algebra R K] [Algebra S K]
       (injective_iff_map_eq_zero (algebraMap S K)).1 (FaithfulSMul.algebraMap_injective _ _) _
         hf₂
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 variable {S K}
 

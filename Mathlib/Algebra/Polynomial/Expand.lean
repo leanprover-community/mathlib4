@@ -24,8 +24,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 
 universe u v w
 
-open Polynomial
-
 open Finset
 
 namespace Polynomial
@@ -46,8 +44,11 @@ variable {R}
 theorem expand_eq_comp_X_pow {f : R[X]} : expand R p f = f.comp (X ^ p) := rfl
 
 set_option backward.isDefEq.respectTransparency false in
-theorem expand_eq_sum {f : R[X]} : expand R p f = f.sum fun e a => C a * (X ^ p) ^ e := by
-  simp [expand, eval₂_eq_sum]
+theorem expand_eq_sum_coeff {f : R[X]} :
+    expand R p f = f.coeff.sum fun e a => C a * (X ^ p) ^ e := by
+  simp [expand, eval₂_eq_sum_coeff]
+
+@[deprecated (since := "2026-11-02")] alias expand_eq_sum := expand_eq_sum_coeff
 
 @[simp]
 theorem expand_C (r : R) : expand R p (C r) = C r :=
@@ -88,8 +89,8 @@ theorem derivative_expand (f : R[X]) : Polynomial.derivative (expand R p f) =
 
 theorem coeff_expand {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
     (expand R p f).coeff n = if p ∣ n then f.coeff (n / p) else 0 := by
-  simp only [expand_eq_sum]
-  simp_rw [coeff_sum, ← pow_mul, C_mul_X_pow_eq_monomial, coeff_monomial, Finsupp.single_apply, sum]
+  simp only [expand_eq_sum_coeff, Finsupp.sum, ← pow_mul, C_mul_X_pow_eq_monomial, Finset.sum_apply,
+    AddMonoidAlgebra.coeff_sum, coeff_monomial, FunLike.coe_sum, Finsupp.single_apply]
   split_ifs with h
   · rw [Finset.sum_eq_single (n / p), Nat.mul_div_cancel' h, ite_eq_left rfl]
     · intro b _ hb2
@@ -155,7 +156,7 @@ theorem leadingCoeff_expand {p : ℕ} {f : R[X]} (hp : 0 < p) :
   simp_rw [leadingCoeff, natDegree_expand, coeff_expand_mul hp]
 
 theorem monic_expand_iff {p : ℕ} {f : R[X]} (hp : 0 < p) : (expand R p f).Monic ↔ f.Monic := by
-  simp only [Monic, leadingCoeff_expand hp]
+  simp [Monic, leadingCoeff_expand hp]
 
 alias ⟨_, Monic.expand⟩ := monic_expand_iff
 
@@ -217,7 +218,7 @@ theorem contract_mul_expand {p : ℕ} (hp : p ≠ 0) (f g : R[X]) :
     (s₁ := (antidiagonal n).image fun x ↦ (x.1 * p, x.2 * p)), sum_image]
   · simp_rw [coeff_expand_mul hp.bot_lt, coeff_contract hp]
   · intro x hx y hy eq; simpa only [Prod.ext_iff, Nat.mul_right_cancel_iff hp.bot_lt] using eq
-  · simp_rw [subset_iff, mem_image, mem_antidiagonal]; rintro _ ⟨x, rfl, rfl⟩; simp_rw [add_mul]
+  · simp_rw [subset_iff, mem_image, mem_antidiagonal]; rintro - ⟨x, rfl, rfl⟩; simp_rw [add_mul]
   simp_rw [mem_image, mem_antidiagonal]
   intro ⟨x, y⟩ eq nex
   by_cases h : p ∣ y
@@ -254,7 +255,7 @@ variable [ExpChar R p]
 
 theorem expand_contract' [NoZeroDivisors R] {f : R[X]} (hf : Polynomial.derivative f = 0) :
     expand R p (contract p f) = f := by
-  obtain _ | @⟨_, hprime, hchar⟩ := ‹ExpChar R p›
+  obtain - | @⟨_, hprime, hchar⟩ := ‹ExpChar R p›
   · rw [expand_one, contract_one]
   · have := Fact.mk hchar; exact expand_contract p hf hprime.ne_zero
 

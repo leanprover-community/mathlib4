@@ -60,7 +60,7 @@ layer cake representation, Cavalieri's principle, tail probability formula
 
 public section
 
-open scoped ENNReal MeasureTheory Topology
+open scoped ENNReal Topology
 
 open Set MeasureTheory Filter Measure
 

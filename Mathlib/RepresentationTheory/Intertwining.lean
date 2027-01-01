@@ -154,7 +154,7 @@ lemma toLinearMap_sum {ι : Type*} (s : Finset ι) (f : ι → IntertwiningMap �
 
 lemma sum_apply {ι : Type*} (s : Finset ι) (f : ι → IntertwiningMap ρ σ) (v : V) :
     (∑ i ∈ s, f i) v = ∑ i ∈ s, f i v := by
-  simp [← toLinearMap_apply _ _ (∑ _ ∈ s, _), toLinearMap_sum, LinearMap.sum_apply]
+  simp [← toLinearMap_apply _ _ (∑ _ ∈ s, _), toLinearMap_sum]
 
 section group
 
@@ -481,7 +481,7 @@ end non_comm
 
 variable {A G V W U : Type*} [CommSemiring A] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
   [AddCommMonoid U] [Module A V] [Module A W] [Module A U] (ρ : Representation A G V)
-  (σ : Representation A G W) (τ : Representation A G U) (f : V →ₗ[A] W)
+  (σ : Representation A G W) (τ : Representation A G U)
 
 variable {ρ σ} in
 theorem Equiv.conj_apply_self (g : G) (φ : Equiv ρ σ) : φ.conj (ρ g) = σ g := by
@@ -515,7 +515,7 @@ instance : Module A (IntertwiningMap ρ σ) :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -608,7 +608,7 @@ instance : Monoid (IntertwiningMap ρ ρ) :=
     (fun f n => by
       induction n with
       | zero => rfl
-      | succ n ih => simp only [pow_succ, coe_mul, show f ^ (n + 1) = f ^ n * f from rfl, ih])
+      | succ n ih => simp [pow_succ, show f ^ (n + 1) = f ^ n * f from rfl, ih])
 
 instance : NatCast (IntertwiningMap ρ ρ) where
   natCast n := n • (1 : IntertwiningMap ρ ρ)

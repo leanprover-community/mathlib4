@@ -22,7 +22,7 @@ complexes indexed by `ℤ`, as well as the conditions
 
 @[expose] public section
 
-open CategoryTheory Category Limits ComplexShape ZeroObject
+open CategoryTheory Limits ComplexShape
 
 namespace CochainComplex
 
@@ -406,8 +406,8 @@ end Preadditive
 section HasZeroMorphisms
 
 variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
-  (K L : CochainComplex C ℤ) (φ : K ⟶ L) (e : K ≅ L)
-  [∀ (i : ℤ), K.HasHomology i] [∀ (i : ℤ), L.HasHomology i] (n : ℤ)
+  (K : CochainComplex C ℤ)
+  [∀ (i : ℤ), K.HasHomology i]
 
 /-- When `K` is a cochain complex indexed by `ℤ` and `n < i`, this is
 the isomorphism `(K.truncGE n).X i ≅ K.X i`. -/
@@ -461,7 +461,7 @@ end HasZeroMorphisms
 
 section Abelian
 
-variable [Abelian C] (K L : CochainComplex C ℤ)
+variable [Abelian C] (K : CochainComplex C ℤ)
 
 /-- The cokernel sequence of the monomorphism `K.ιTruncLE n`. -/
 noncomputable abbrev shortComplexTruncLE (n : ℤ) : ShortComplex (CochainComplex C ℤ) :=
