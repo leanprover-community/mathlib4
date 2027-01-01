@@ -62,6 +62,10 @@ lemma isIso_map_iff [W.IsIsoIff] {X Y : C} (f : X ⟶ Y) :
     IsIso (L.map f) ↔ W f := by
   simp [← W.inverseImage_isomorphisms_eq L]
 
+instance (priority := low) [W.IsIsoIff] : W.IsMultiplicative := by
+  rw [← W.inverseImage_isomorphisms_eq (W.Q)]
+  infer_instance
+
 end MorphismProperty
 
 end CategoryTheory

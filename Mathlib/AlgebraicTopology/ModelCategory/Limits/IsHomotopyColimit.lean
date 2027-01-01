@@ -369,6 +369,27 @@ lemma whisker [(weakEquivalences C).RespectsIso]
 
 end
 
+attribute [local instance] HasHomotopyCategory.standard in
+lemma weakEquivalence [(weakEquivalences C).IsIsoIff]
+    {F : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
+    {c' : Cocone F} (hc' : IsHomotopyColimit c') (f : c ⟶ c') :
+    WeakEquivalence f.hom := by
+  simp only [IsHomotopyColimit.iff'] at hc hc'
+  have fac : colimit.desc F c ≫ f.hom = colimit.desc F c' := by cat_disch
+  rw [← fac, Functor.map_comp] at hc'
+  rwa [weakEquivalence_iff_isIso_map toHomotopyCategory,
+    ← isIso_comp_left_iff ((homotopyColimitFunctorCounit' J C).app F ≫
+      toHomotopyCategory.map (colimit.desc F c)), Category.assoc]
+
+lemma weakEquivalence' [(weakEquivalences C).IsIsoIff]
+    {F F' : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
+    {c' : Cocone F'} (hc' : IsHomotopyColimit c')
+    (τ : F ⟶ F') (f : c.pt ⟶ c'.pt)
+    (comm : τ ≫ c'.ι = c.ι ≫ (Functor.const J).map f := by cat_disch)
+    (hτ : WeakEquivalence τ := by infer_instance) :
+    WeakEquivalence f :=
+  weakEquivalence hc (hc'.precompose τ) { hom := f }
+
 end IsHomotopyColimit
 
 end
@@ -383,32 +404,6 @@ instance [HasColimitsOfShape J C]
     HasHomotopyColimitsOfShape J C where
 
 namespace IsHomotopyColimit
-
-section
-
-variable [HasHomotopyColimitsOfShape J C]
-
-attribute [local instance] HasHomotopyCategory.standard in
-lemma weakEquivalence {F : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
-    {c' : Cocone F} (hc' : IsHomotopyColimit c') (f : c ⟶ c') :
-    WeakEquivalence f.hom := by
-  simp only [IsHomotopyColimit.iff'] at hc hc'
-  have fac : colimit.desc F c ≫ f.hom = colimit.desc F c' := by cat_disch
-  rw [← fac, Functor.map_comp] at hc'
-  rwa [weakEquivalence_iff_isIso_map toHomotopyCategory,
-    ← isIso_comp_left_iff ((homotopyColimitFunctorCounit' J C).app F ≫
-      toHomotopyCategory.map (colimit.desc F c)), Category.assoc]
-
-lemma weakEquivalence'
-    {F F' : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
-    {c' : Cocone F'} (hc' : IsHomotopyColimit c')
-    (τ : F ⟶ F') (f : c.pt ⟶ c'.pt)
-    (comm : τ ≫ c'.ι = c.ι ≫ (Functor.const J).map f := by cat_disch)
-    (hτ : WeakEquivalence τ := by infer_instance) :
-    WeakEquivalence f :=
-  weakEquivalence hc (hc'.precompose τ) { hom := f }
-
-end
 
 attribute [local instance] FunctorCategory.projectiveModelStructure.modelCategory
   HasHomotopyCategory.standard in
