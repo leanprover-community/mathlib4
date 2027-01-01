@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounding the coefficients of the quotient and remainder of polynomials
 
@@ -47,7 +44,7 @@ lemma coeff_divModByMonicAux_mem_span_pow_mul_span : ∀ (p q : S[X]) (hq : q.Mo
         _ ≤ spanCoeffs(q) ^ deg(p) * spanCoeffs(p) := by gcongr; exacts [le_sup_left, le_sup_right]
     split_ifs with hpq; swap
     · simpa using H₀ _
-    simp only [coeff_add, coeff_C_mul, coeff_X_pow]
+    simp only [coeff_add, coeff_C_mul, coeff_X_pow_apply]
     generalize hr : (p - q * (C p.leadingCoeff * X ^ (deg(p) - deg(q)))) = r
     by_cases hr' : r = 0
     · simp only [mul_ite, mul_one, mul_zero, hr', divModByMonicAux, degree_zero, le_bot_iff,
@@ -57,7 +54,7 @@ lemma coeff_divModByMonicAux_mem_span_pow_mul_span : ∀ (p q : S[X]) (hq : q.Mo
       exacts [H₀ _, zero_mem _]
     have H : span R coeffs(r) ≤ span R coeffs(p) ⊔ span R coeffs(q) * span R coeffs(p) := by
       rw [span_le, ← hr]
-      rintro _ ⟨i, rfl⟩
+      rintro - ⟨i, rfl⟩
       rw [coeff_sub, ← mul_assoc, coeff_mul_X_pow', coeff_mul_C]
       apply sub_mem
       · exact mem_of_le_of_mem le_sup_left (subset_span (mem_range_self _))

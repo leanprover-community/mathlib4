@@ -24,12 +24,10 @@ importing `Multiset.Defs`.
 ## Main definitions
 
 * `Multiset`: the type of finite sets with duplicates allowed.
-
 * `Coe (List α) (Multiset α)`: turn a list into a multiset by forgetting the order.
 * `Multiset.pmap`: map a partial function defined on a superset of the multiset's elements.
 * `Multiset.attach`: add a proof of membership to the elements of the multiset.
 * `Multiset.card`: number of elements of a multiset (counted with repetition).
-
 * `Membership α (Multiset α)` instance: `x ∈ s` if `x` has multiplicity at least one in `s`.
 * `Subset (Multiset α)` instance: `s ⊆ t` if every `x ∈ s` also enjoys `x ∈ t`.
 * `PartialOrder (Multiset α)` instance: `s ≤ t` if all `x` have multiplicity in
@@ -60,7 +58,7 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat
+open List
 
 variable {α : Type*} {β : Type v}
 
@@ -87,7 +85,7 @@ theorem quot_mk_to_coe (l : List α) : @Eq (Multiset α) ⟦l⟧ l :=
 theorem quot_mk_to_coe' (l : List α) : @Eq (Multiset α) (Quot.mk (· ≈ ·) l) l :=
   rfl
 
-@[simp]
+@[deprecated quot_mk_to_coe' (since := "2026-11-26")]
 theorem quot_mk_to_coe'' (l : List α) : @Eq (Multiset α) (Quot.mk Setoid.r l) l :=
   rfl
 
@@ -131,9 +129,7 @@ end Mem
 
 /-! ### `Multiset.Subset` -/
 
-
 section Subset
-variable {s : Multiset α} {a : α}
 
 /-- `s ⊆ t` is the lift of the list subset relation. It means that any
   element with nonzero multiplicity in `s` has nonzero multiplicity in `t`,
@@ -170,7 +166,6 @@ theorem mem_of_subset {s t : Multiset α} {a : α} (h : s ⊆ t) : a ∈ s → a
 end Subset
 
 /-! ### Partial order on `Multiset`s -/
-
 
 /-- `s ≤ t` means that `s` is a sublist of `t` (up to permutation).
   Equivalently, `s ≤ t` means that `count a s ≤ count a t` for all `a`. -/
@@ -214,7 +209,6 @@ theorem leInductionOn {C : Multiset α → Multiset α → Prop} {s t : Multiset
 end
 
 /-! ### Cardinality -/
-
 
 /-- The cardinality of a multiset is the sum of the multiplicities
   of all its elements, or simply the length of the underlying list. -/
@@ -309,7 +303,7 @@ instance decidableDforallMultiset {p : ∀ a ∈ m, Prop} [_hp : ∀ (a) (h : a 
     Decidable (∀ (a) (h : a ∈ m), p a h) :=
   @decidable_of_iff _ _
     (Iff.intro (fun h a ha => h ⟨a, ha⟩ (mem_attach _ _)) fun h ⟨_a, _ha⟩ _ => h _ _)
-    (@Multiset.decidableForallMultiset _ m.attach (fun a => p a.1 a.2) _)
+    (@Multiset.decidableForallMultiset _ m.attach (fun a => p a.val a.property) _)
 
 /-- decidable equality for functions whose domain is bounded by multisets -/
 instance decidableEqPiMultiset {β : α → Type*} [∀ a, DecidableEq (β a)] :
@@ -326,7 +320,7 @@ instance decidableDexistsMultiset {p : ∀ a ∈ m, Prop} [_hp : ∀ (a) (h : a 
   @decidable_of_iff _ _
     (Iff.intro (fun ⟨⟨a, ha₁⟩, _, ha₂⟩ => ⟨a, ha₁, ha₂⟩) fun ⟨a, ha₁, ha₂⟩ =>
       ⟨⟨a, ha₁⟩, mem_attach _ _, ha₂⟩)
-    (@Multiset.decidableExistsMultiset { a // a ∈ m } m.attach (fun a => p a.1 a.2) _)
+    (@Multiset.decidableExistsMultiset { a // a ∈ m } m.attach (fun a => p a.val a.property) _)
 
 end Decidable
 
@@ -370,7 +364,8 @@ end Nodup
 
 section SizeOf
 
-/-- Defines a size for a multiset by referring to the size of the underlying list.
+/--
+Defines a size for a multiset by referring to the size of the underlying list.
 
 This has to be defined before the definition of `Finset`, otherwise its automatically generated
 `SizeOf` instance will be wrong.

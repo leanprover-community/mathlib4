@@ -11,20 +11,20 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 /-!
 # The argument of a complex number.
 
-We define `arg : ℂ → ℝ`, returning a real number in the range $(-π, π]$,
+We define `arg : ℂ → ℝ`, returning a real number in the range `(-π, π]`,
 such that for `x ≠ 0`, `sin (arg x) = x.im / x.abs` and `cos (arg x) = x.re / x.abs`,
 while `arg 0` defaults to `0`
 -/
 
 @[expose] public section
 
-open Filter Metric Set
+open Filter Metric
 open scoped ComplexConjugate Real Topology
 
 namespace Complex
-variable {a x z : ℂ}
+variable {x z : ℂ}
 
-/-- `arg` returns values in the range $(-π, π]$, such that for `x ≠ 0`,
+/-- `arg` returns values in the range `(-π, π]`, such that for `x ≠ 0`,
   `sin (arg x) = x.im / x.abs` and `cos (arg x) = x.re / x.abs`,
   `arg 0` defaults to `0` -/
 noncomputable def arg (x : ℂ) : ℝ :=
@@ -72,7 +72,7 @@ lemma norm_mul_sin_arg (x : ℂ) : ‖x‖ * Real.sin (arg x) = x.im := by
   simpa [-norm_mul_cos_add_sin_mul_I] using! congr(im $(norm_mul_cos_add_sin_mul_I x))
 
 /--
-**Law of cosines** in `ℂ`: the squared distance between `a` and `b` is expressed in terms of their
+*Law of cosines* in `ℂ`: the squared distance between `a` and `b` is expressed in terms of their
 norms and the angle `a.arg - b.arg` between them. See `Complex.norm_sub_sq_eq_norm_sub_norm_sq_add`
 for the half-angle form.
 -/
@@ -84,7 +84,7 @@ theorem norm_sub_sq_eq_norm_sq_add_norm_sq_sub (a b : ℂ) :
   ring
 
 /--
-**Law of cosines** in `ℂ`, half-angle form: the squared distance between `a` and `b` is expressed in
+*Law of cosines* in `ℂ`, half-angle form: the squared distance between `a` and `b` is expressed in
 terms of their norms and the half-angle `(a.arg - b.arg) / 2`. See
 `Complex.norm_sub_sq_eq_norm_sq_add_norm_sq_sub` for the standard form, and
 `Complex.norm_exp_I_mul_ofReal_sub_one` for the chord from a point of the unit circle to `1`.
@@ -394,7 +394,7 @@ lemma norm_eq_one_iff' : ‖x‖ = 1 ↔ ∃ θ ∈ Set.Ioc (-π) π, exp (θ * 
       ring
     · rw [eq_sub_of_add_eq <| toIocMod_add_toIocDiv_zsmul _ _ θ, ofReal_sub,
       ofReal_zsmul, ofReal_mul, ofReal_ofNat, exp_mul_I_periodic.sub_zsmul_eq]
-  · rintro ⟨θ, _, rfl⟩
+  · rintro ⟨θ, -, rfl⟩
     exact ⟨θ, rfl⟩
 
 lemma image_exp_Ioc_eq_sphere : (fun θ : ℝ ↦ exp (θ * I)) '' Set.Ioc (-π) π = sphere 0 1 := by

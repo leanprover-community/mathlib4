@@ -31,7 +31,7 @@ namespace LinearMap
 section CommSemiring
 variable {R M M' N N' : Type*} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid M']
   [AddCommMonoid N'] [CommSemiring R] [Module R M] [Module R M'] [Module R N] [Module R N']
-  {p : M →ₗ[R] N →ₗ[R] R} {x : M} {y : N}
+  {p : M →ₗ[R] N →ₗ[R] R}
 
 /-- For a ring `R` and two modules `M` and `N`, a perfect pairing is a bilinear map `M × N → R`
 that is bijective in both arguments. -/
@@ -69,7 +69,7 @@ noncomputable def toPerfPair : M ≃ₗ[R] Dual R N :=
     IsPerfPair.bijective_left p
 
 @[simp] lemma toLinearMap_toPerfPair (x : M) : p.toPerfPair x = p x := rfl
-@[simp] lemma toPerfPair_apply (x : M) (y : N) : p.toPerfPair x y = p x y := rfl
+lemma toPerfPair_apply (x : M) (y : N) : p.toPerfPair x y = p x y := rfl
 
 @[simp] lemma apply_symm_toPerfPair_self (f : Dual R N) : p (p.toPerfPair.symm f) = f :=
   p.toPerfPair.apply_symm_apply f

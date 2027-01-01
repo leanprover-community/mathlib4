@@ -13,6 +13,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 # Edges, "triangles" and isos in simplicial sets
 
 Given a simplicial set `X`, we introduce two types:
+
 * Given `0`-simplices `x₀` and `x₁`, we define `Edge x₀ x₁`
   which is the type of `1`-simplices with faces `x₁` and `x₀` respectively;
 * Given `0`-simplices `x₀`, `x₁`, `x₂`, edges `e₀₁ : Edge x₀ x₁`, `e₁₂ : Edge x₁ x₂`,
@@ -32,8 +33,6 @@ of an edge `inv : Edge x₁ x₀` and simplices `homInvId : CompStruct hom inv (
 @[expose] public section
 
 universe v u
-
-open CategoryTheory
 
 open scoped Simplicial
 
@@ -95,6 +94,10 @@ lemma ext {e e' : Edge x₀ x₁} (h : e.edge = e'.edge) :
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (edge : X _⦋1⦌) (src_eq : X.δ 1 edge = x₀ := by cat_disch)
   (tgt_eq : X.δ 0 edge = x₁ := by cat_disch)
 
@@ -215,6 +218,10 @@ end
 
 section
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (simplex : X _⦋2⦌)
   (d₂ : X.δ 2 simplex = e₀₁.edge := by cat_disch)
   (d₀ : X.δ 0 simplex = e₁₂.edge := by cat_disch)
@@ -304,7 +311,6 @@ lemma toSubcomplex_simplex (h : CompStruct e₀₁ e₁₂ e₀₂) (A : X.Subco
     (mem : h.simplex ∈ A.obj _) :
     (h.toSubcomplex A mem).simplex = ⟨h.simplex, mem⟩ := rfl
 
-@[simp]
 lemma toSubcomplex_edge (e : Edge x₀ x₁) (A : X.Subcomplex)
     (h : e.edge ∈ A.obj _) :
   (e.toSubcomplex A h).edge = ⟨e.edge, h⟩ := rfl

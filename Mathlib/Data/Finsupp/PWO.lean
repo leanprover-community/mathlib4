@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Preorder.Finsupp
 public import Mathlib.Order.WellQuasiOrder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial well ordering on finsupps
 
@@ -29,7 +26,7 @@ Dickson, order, partial well order
 -/
 
 public section
-/-- A version of **Dickson's lemma**: `σ →₀ α` is well-quasi-ordered when `σ` is `Finite` and `α` is
+/-- A version of *Dickson's lemma*: `σ →₀ α` is well-quasi-ordered when `σ` is `Finite` and `α` is
 well-quasi-ordered.
 This version uses finsupps on a finite type as it is intended for use with `MVPowerSeries`.
 -/

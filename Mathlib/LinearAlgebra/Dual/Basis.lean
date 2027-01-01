@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 /-!
 # Bases of dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 This file concerns bases on dual vector spaces.
 
 ## Main definitions
@@ -34,14 +34,14 @@ This file concerns bases on dual vector spaces.
 
 @[expose] public section
 
-open Module Submodule LinearMap Function
+open Submodule LinearMap Function
 
 noncomputable section
 
 namespace Module.Basis
 
 universe u v w uR uM uK uV uι
-variable {R : Type uR} {M : Type uM} {V : Type uV} {ι : Type uι}
+variable {R : Type uR} {M : Type uM} {ι : Type uι}
 
 section CommSemiring
 
@@ -55,14 +55,13 @@ def toDual : M →ₗ[R] Module.Dual R M :=
 
 theorem toDual_apply (i j : ι) : b.toDual (b i) (b j) = if i = j then 1 else 0 := by
   rw [toDual, constr_basis b, constr_basis b]
-  simp only [eq_comm]
+  simp [eq_comm]
 
 @[simp]
 theorem toDual_linearCombination_left (f : ι →₀ R) (i : ι) :
     b.toDual (Finsupp.linearCombination R b f) (b i) = f i := by
-  rw [Finsupp.linearCombination_apply, Finsupp.sum, map_sum, LinearMap.sum_apply]
-  simp_rw [map_smul, LinearMap.smul_apply, toDual_apply, smul_eq_mul, mul_boole,
-    Finset.sum_ite_eq', Finsupp.if_mem_support]
+  simp_rw [Finsupp.linearCombination_apply, Finsupp.sum, map_sum, sum_apply, map_smul, smul_apply,
+    toDual_apply, smul_eq_mul, mul_boole, Finset.sum_ite_eq', Finsupp.if_mem_support]
 
 @[simp]
 theorem toDual_linearCombination_right (f : ι →₀ R) (i : ι) :
@@ -112,7 +111,7 @@ omit [DecidableEq ι] in
 theorem sum_dual_apply_smul_coord [Fintype ι] (f : Module.Dual R M) :
     (∑ x, f (b x) • b.coord x) = f := by
   ext m
-  simp_rw [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, mul_comm (f _), ← smul_eq_mul,
+  simp_rw [sum_apply, smul_apply, smul_eq_mul, mul_comm (f _), ← smul_eq_mul,
     ← f.map_smul, ← map_sum, Basis.coord_apply, Basis.sum_repr]
 
 section Finite
@@ -141,9 +140,9 @@ theorem dualBasis_apply_self (i j : ι) : b.dualBasis i (b j) =
 theorem linearCombination_dualBasis (f : ι →₀ R) (i : ι) :
     Finsupp.linearCombination R b.dualBasis f (b i) = f i := by
   cases nonempty_fintype ι
-  rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype, LinearMap.sum_apply]
-  · simp_rw [LinearMap.smul_apply, smul_eq_mul, dualBasis_apply_self, mul_boole,
-      Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ i)]
+  rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype, sum_apply]
+  · simp_rw [smul_apply, smul_eq_mul, dualBasis_apply_self, mul_boole, Finset.sum_ite_eq,
+      ite_eq_left (Finset.mem_univ i)]
   · intro
     rw [zero_smul]
 
@@ -163,6 +162,7 @@ theorem toDual_toDual : b.dualBasis.toDual.comp b.toDual = Dual.eval R M := by
   refine b.ext fun i => b.dualBasis.ext fun j => ?_
   rw [LinearMap.comp_apply, toDual_apply_left, coe_toDual_self, ← coe_dualBasis,
     Dual.eval_apply, Basis.repr_self, Finsupp.single_apply, dualBasis_apply_self]
+  exact if_congr eq_comm rfl rfl
 
 end Finite
 
@@ -228,8 +228,6 @@ end DualBases
 
 namespace Module.DualBases
 
-open LinearMap
-
 variable {R M ι : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {e : ι → M} {ε : ι → Dual R M}
@@ -252,8 +250,6 @@ def lc {ι} (e : ι → M) (l : ι →₀ R) : M :=
 theorem lc_def (e : ι → M) (l : ι →₀ R) : lc e l = Finsupp.linearCombination R e l :=
   rfl
 
-open Module
-
 variable (h : DualBases e ε)
 include h
 
@@ -269,7 +265,7 @@ theorem coeffs_lc (l : ι →₀ R) : h.coeffs (DualBases.lc e l) = l := by
   ext i
   rw [h.coeffs_apply, h.dual_lc]
 
-/-- For any `m : M n`, $\sum_{p ∈ Q n} (ε p m) • e p = m$ -/
+/-- For any `m : M n`, $`\sum_{p ∈ Q n} (ε p m) • e p = m` -/
 @[simp]
 theorem lc_coeffs (m : M) : DualBases.lc e (h.coeffs m) = m := h.total <| by simp [h.dual_lc]
 

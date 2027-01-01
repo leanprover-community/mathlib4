@@ -198,7 +198,7 @@ open scoped RealInnerProductSpace
 theorem hasStrictFDerivAt_norm_sq (x : F) :
     HasStrictFDerivAt (fun x => ‖x‖ ^ 2) (2 • (innerSL ℝ x)) x := by
   simp only [sq, ← @inner_self_eq_norm_mul_norm ℝ]
-  convert! (hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)
+  apply ((hasStrictFDerivAt_id x).inner ℝ (hasStrictFDerivAt_id x)).congr_fderiv
   ext y
   simp [two_smul, real_inner_comm]
 
@@ -284,8 +284,6 @@ end DerivInner
 section PiLike
 
 /-! ### Convenience aliases of `PiLp` lemmas for `EuclideanSpace` -/
-
-open ContinuousLinearMap
 
 variable {𝕜 ι H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
   {f : H → EuclideanSpace 𝕜 ι} {f' : H →L[𝕜] EuclideanSpace 𝕜 ι} {t : Set H} {y : H}

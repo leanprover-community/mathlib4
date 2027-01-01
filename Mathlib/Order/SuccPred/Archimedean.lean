@@ -42,13 +42,9 @@ section Preorder
 
 variable [Preorder α]
 
--- `to_dual` cannot yet reorder arguments of arguments
+@[to_dual]
 instance [SuccOrder α] [IsSuccArchimedean α] : IsPredArchimedean αᵒᵈ :=
   ⟨fun {a b} h => by convert! exists_succ_iterate_of_le h.ofDual⟩
-
-@[to_dual existing]
-instance [PredOrder α] [IsPredArchimedean α] : IsSuccArchimedean αᵒᵈ :=
-  ⟨fun {a b} h => by convert! exists_pred_iterate_of_le h.ofDual⟩
 
 section SuccOrder
 
@@ -172,7 +168,7 @@ lemma StrictMono.not_bddAbove_range_of_isSuccArchimedean [NoMaxOrder α] [SuccOr
   have h : ∀ a, ∃ a', f a < f a' := fun a ↦ (exists_gt a).imp (fun a' h ↦ hf h)
   apply Succ.rec
   · exact h a₀
-  rintro b _ ⟨a, hba⟩
+  rintro b - ⟨a, hba⟩
   exact (h a).imp (fun a' ↦ (succ_le_of_lt hba).trans_lt)
 
 @[to_dual]
@@ -186,7 +182,7 @@ section WellFounded
 
 variable [PartialOrder α]
 
--- `to_dual` cannot yet reorder arguments of arguments
+@[to_dual]
 instance (priority := 100) WellFoundedLT.toIsPredArchimedean [h : WellFoundedLT α]
     [PredOrder α] : IsPredArchimedean α :=
   ⟨fun {a b} => by
@@ -200,12 +196,6 @@ instance (priority := 100) WellFoundedLT.toIsPredArchimedean [h : WellFoundedLT 
     obtain ⟨k, hk⟩ := ih (pred b) hb (le_pred_of_lt hab)
     refine ⟨k + 1, ?_⟩
     rw [iterate_add_apply, iterate_one, hk]⟩
-
-@[to_dual existing]
-instance (priority := 100) WellFoundedGT.toIsSuccArchimedean [h : WellFoundedGT α]
-    [SuccOrder α] : IsSuccArchimedean α :=
-  let h : IsPredArchimedean αᵒᵈ := by infer_instance
-  ⟨h.exists_pred_iterate_of_le⟩
 
 end WellFounded
 
@@ -264,8 +254,8 @@ section OrderIso
 
 variable {X Y : Type*} [PartialOrder X] [PartialOrder Y]
 
--- `to_dual` cannot yet reorder arguments of arguments
 /-- `IsSuccArchimedean` transfers across equivalences between `SuccOrder`s. -/
+@[to_dual /-- `IsPredArchimedean` transfers across equivalences between `PredOrder`s. -/]
 protected lemma IsSuccArchimedean.of_orderIso [SuccOrder X] [IsSuccArchimedean X] [SuccOrder Y]
     (f : X ≃o Y) : IsSuccArchimedean Y where
   exists_succ_iterate_of_le {a b} h := by
@@ -277,20 +267,6 @@ protected lemma IsSuccArchimedean.of_orderIso [SuccOrder X] [IsSuccArchimedean X
     induction n generalizing a with
     | zero => simp
     | succ n IH => simp only [Function.iterate_succ', Function.comp_apply, IH, f.map_succ]
-
-/-- `IsPredArchimedean` transfers across equivalences between `PredOrder`s. -/
-@[to_dual existing]
-protected lemma IsPredArchimedean.of_orderIso [PredOrder X] [IsPredArchimedean X] [PredOrder Y]
-    (f : X ≃o Y) : IsPredArchimedean Y where
-  exists_pred_iterate_of_le {a b} h := by
-    refine (exists_pred_iterate_of_le ((map_inv_le_map_inv_iff f).mpr h)).imp ?_
-    intro n
-    rw [← f.apply_eq_iff_eq, EquivLike.apply_inv_apply]
-    rintro rfl
-    clear h
-    induction n generalizing b with
-    | zero => simp
-    | succ n IH => simp only [Function.iterate_succ', Function.comp_apply, IH, f.map_pred]
 
 end OrderIso
 
@@ -359,7 +335,7 @@ lemma strictMonoOn_of_lt_succ (hs : s.OrdConnected)
     (hf : ∀ a, ¬ IsMax a → a ∈ s → succ a ∈ s → f a < f (succ a)) : StrictMonoOn f s := by
   rintro a ha b hb hab
   obtain ⟨n, rfl⟩ := exists_succ_iterate_of_le hab.le
-  obtain _ | n := n
+  obtain - | n := n
   · simp at hab
   apply not_isMax_of_lt at hab
   induction n with
@@ -416,7 +392,7 @@ lemma strictMonoOn_of_pred_lt (hs : s.OrdConnected)
     (hf : ∀ a, ¬ IsMin a → a ∈ s → pred a ∈ s → f (pred a) < f a) : StrictMonoOn f s := by
   rintro a ha b hb hab
   obtain ⟨n, rfl⟩ := exists_pred_iterate_of_le hab.le
-  obtain _ | n := n
+  obtain - | n := n
   · simp at hab
   apply not_isMin_of_lt at hab
   induction n with

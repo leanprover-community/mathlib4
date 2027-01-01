@@ -35,7 +35,7 @@ If the name `h` is not explicitly provided, then `this` will be used as name.
 This tactic uses classical reasoning.
 It is a variant on the tactic `by_contra`.
 Examples:
-```lean
+```code lean
 example : 1 < 2 := by
   by_contra! h
   -- h : 2 ≤ 1 ⊢ False
@@ -69,8 +69,8 @@ macro_rules
   -- We have to use `revert h; rintro $pat` instead of `obtain $pat := h`,
   -- because if `$pat` is a variable, `obtain $pat := h` doesn't do anything.
   `(tactic| (
-    by_contra h;
-    try_push_not_at $cfg h; $replaceTac;
+    by_contra h
+    try_push_not_at $cfg h; $replaceTac
     revert h; rintro ($pat:rcasesPatMed)))
 
 end Mathlib.Tactic.ByContra

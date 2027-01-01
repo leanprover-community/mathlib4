@@ -25,7 +25,6 @@ set of subsets of `α` which is closed under finite intersections.
 
 public section
 
-
 variable {α : Type*} (S : Set (Set α))
 
 /-- A structure encapsulating the fact that a set of sets is closed under finite intersection. -/
@@ -115,7 +114,7 @@ open Set
 
 theorem mk₂ (h : ∀ ⦃s⦄, s ∈ S → ∀ ⦃t⦄, t ∈ S → s ∩ t ∈ S) :
     FiniteInter (insert (univ : Set α) S) where
-  univ_mem := Set.mem_insert Set.univ S
+  univ_mem := mem_insert_self Set.univ S
   inter_mem s hs t ht := by aesop
 
 end FiniteInter

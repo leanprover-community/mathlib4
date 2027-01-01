@@ -5,7 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-!
@@ -18,10 +17,9 @@ universe u
 
 public section
 
+open MeasureTheory Set
 
-open TopologicalSpace MeasureTheory Filter Set
-
-open scoped Topology Filter Interval
+open scoped Topology Interval
 
 variable {𝕜 : Type*} [RCLike 𝕜] {μ : Measure ℝ} {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedSpace 𝕜 E] {H : Type*} [NormedAddCommGroup H]

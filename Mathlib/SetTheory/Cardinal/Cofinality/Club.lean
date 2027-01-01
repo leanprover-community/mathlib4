@@ -10,11 +10,11 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 /-!
 # Club sets and stationary sets
 
-A subset of a well-ordered type `α` is called a **club set** when it is closed in the order topology
+A subset of a well-ordered type `α` is called a *club set* when it is closed in the order topology
 and cofinal. If `α` has no maximum, then an equivalent condition is that `α` is closed and
 unbounded; hence the name.
 
-A **stationary set** is a set which intersects all club sets.
+A *stationary set* is a set which intersects all club sets.
 
 ## Implementation notes
 
@@ -141,14 +141,14 @@ protected theorem sInter {s : Set (Set α)} (hα : cof α ≠ ℵ₀) (hsα : #s
   obtain hα | hα := hα.lt_or_gt
   · exact .sInter_of_cof_le_one (cof_lt_aleph0_iff.1 hα) hs
   refine ⟨.sInter fun x hx ↦ (hs x hx).dirSupClosed, fun a ↦ ?_⟩
-  choose f hf using fun x : s ↦ (hs _ x.2).isCofinal
+  choose f hf using fun x : s ↦ (hs _ x.property).isCofinal
   let g : ℕ → α := Nat.rec a fun _ IH ↦ sSup (.range (f · IH))
   have hg : BddAbove (.range g) := by
     refine .of_not_isCofinal fun hg ↦ (cof_le hg).not_gt (hα.trans_le' ?_)
     simpa using mk_range_le_lift (f := g)
   refine ⟨_, fun t ht ↦ ?_, le_csSup hg ⟨0, rfl⟩⟩
   apply (hs t ht).isLUB_mem (t := .range fun n ↦ f ⟨t, ht⟩ (g n)) _ (range_nonempty _)
-  · refine ⟨?_, fun b hb ↦ csSup_le' ?_⟩ <;> rintro _ ⟨n, rfl⟩
+  · refine ⟨?_, fun b hb ↦ csSup_le' ?_⟩ <;> rintro - ⟨n, rfl⟩
     · apply (le_csSup (.of_not_isCofinal _) _).trans (le_csSup hg ⟨n + 1, rfl⟩)
       · exact fun hg' ↦ (cof_le hg').not_gt (mk_range_le.trans_lt hsα)
       · use ⟨t, ht⟩
@@ -210,9 +210,9 @@ protected theorem diag [IsRegularCardinalOrder α] {f : α → Set α} (hα : co
       apply (Order.cof_le h).not_gt (hα.trans_le' _)
       simpa using mk_range_le_lift (f := fun n ↦ g^[n] a)
     refine ⟨⨆ n, g^[n] a, fun b hb ↦ ?_, hg'.1 ⟨0, rfl⟩⟩
-    obtain ⟨_, ⟨n, rfl⟩, hb, hn⟩ := hg'.exists_between hb
+    obtain ⟨-, ⟨n, rfl⟩, hb, hn⟩ := hg'.exists_between hb
     apply (hf b).isLUB_mem _ _ (hg'.inter_Ici_of_mem ⟨n + 1, rfl⟩)
-    · rintro _ ⟨⟨m, rfl⟩, hm⟩
+    · rintro - ⟨⟨m, rfl⟩, hm⟩
       rw [Set.mem_Ici, hgm.le_iff_le, Nat.add_one_le_iff] at hm
       cases m with
       | zero => contradiction
@@ -233,7 +233,7 @@ theorem _root_.Order.isNormal_iff_isClub_range {f : α → α} (hf : StrictMono 
 
 theorem isNormal_subtypeVal {s : Set α} (hs : IsClub s) :
     IsNormal (Subtype.val (p := (· ∈ s))) := by
-  apply IsNormal.of_dirSupClosed_range s.strictMono_coe
+  apply IsNormal.of_dirSupClosed_range s.subtypeVal_strictMono
   rw [Subtype.range_coe_subtype]
   exact hs.dirSupClosed
 
@@ -265,7 +265,6 @@ theorem exists_between [NoMaxOrder α] {s : Set α} (hs : IsClub s) {x : α} (hx
     ∃ l ∈ s, ∃ r ∈ s, l ≤ x ∧ x < r ∧ ∀ z ∈ s, l < z → r ≤ z := by
   have : Nonempty α := ⟨x⟩
   have := hs.nonempty.to_subtype
-  have := WellFoundedLT.toOrderBot s
   have := SuccOrder.ofLinearWellFoundedLT s
   have := hs.isCofinal.noMaxOrder
   have hbx : (⊥ : s) ≤ x := by
@@ -335,7 +334,7 @@ theorem isStationary_sUnion_iff_of_cof_le_one {s : Set (Set α)} (hα : cof α �
     contrapose! h
     simp_rw [not_isStationary_iff] at h ⊢
     choose f hf hxf using h
-    refine ⟨⋂ x : s, f _ x.2, ?_, ?_⟩
+    refine ⟨⋂ x : s, f _ x.property, ?_, ?_⟩
     · apply IsClub.iInter_of_cof_le_one hα
       simpa
     · rw [disjoint_sUnion_left]
@@ -382,7 +381,7 @@ theorem isStationary_sUnion_iff {s : Set (Set α)} (hα : cof α ≠ ℵ₀) (hs
     contrapose! h
     simp_rw [not_isStationary_iff] at h ⊢
     choose f hf hxf using h
-    refine ⟨⋂ x : s, f _ x.2, ?_, ?_⟩
+    refine ⟨⋂ x : s, f _ x.property, ?_, ?_⟩
     · apply IsClub.iInter hα <;> simpa
     · rw [disjoint_sUnion_left]
       exact fun x hx ↦ (hxf _ hx).mono_right (iInter_subset _ ⟨x, hx⟩)
@@ -412,7 +411,7 @@ theorem isStationary_union_iff (hα : cof α ≠ ℵ₀) :
     IsStationary (s ∪ t) ↔ IsStationary s ∨ IsStationary t := by
   simpa using isStationary_sUnion_iff_of_countable (s := {s, t}) hα
 
-/-- **Fodor's lemma**, or the **pressing down lemma**: if `α` has the order type of an uncountable
+/-- *Fodor's lemma*, or the *pressing down lemma*: if `α` has the order type of an uncountable
 regular cardinal, `s` is a stationary set, and `f : α → α` is a regressive function on `s`, there
 exists some stationary subset of `s` on which `f` is constant. -/
 @[wikidata Q1119050]

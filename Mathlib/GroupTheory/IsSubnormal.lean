@@ -21,6 +21,7 @@ These should cover most of the results needed in this case.
 ## Main Definition
 
 `IsSubnormal H`: A subgroup `H` of a group `G` satisfies `IsSubnormal` if
+
 * either `H = ⊤`;
 * or there is a subgroup `K` of `G` containing `H` and such that `H` is normal in `K` and
   `K` satisfies `IsSubnormal`.
@@ -34,7 +35,7 @@ These should cover most of the results needed in this case.
   reaching `⊤` in a finite number of steps.
 * `IsSubnormal.trans`: The relation of being `IsSubnormal` is transitive.
 
-## Implementation Notes
+## Implementation notes
 
 We deviate from the common informal definition of subnormality and use an inductive predicate.
 This turns out to be more convenient to work with.

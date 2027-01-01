@@ -14,9 +14,6 @@ public meta import Std.Data.Iterators.Combinators.Zip
 
 meta import Std.Data.Iterators.Producers.Range
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The "DocString" style linter
 
@@ -189,34 +186,27 @@ def docStringLinter : Linter where run := withSetOptionIn fun stx ↦ do
     if docStx.isMissing then continue -- this is probably superfluous, thanks to `some pos` above.
     -- ignore antiquotations from syntax patterns like `$(_)?`
     unless docStx.getKind == ``Parser.Command.docComment do continue
-    -- `docString` contains neither the leading whitespace after the `/--`, nor the trailing
-    -- whitespace before the `-/`: the parser stores both in the source info of the
-    -- surrounding atoms, and they are recovered below.
-    let docString ← try getDocStringText ⟨docStx⟩ catch _ => continue
-    if docString.trimAscii.isEmpty then
+    -- We read the text between `/--` and `-/` from the source file instead of from the syntax tree:
+    -- a Verso docstring is stored there as a parsed document rather than as a string.
+    let .node _ _ #[opener, .node _ _ #[_, closer]] := docStx | continue
+    let some startPos := opener.getTailPos? | continue
+    let some stopPos := closer.getPos? | continue
+    let docString : Substring.Raw := ⟨fm.source, startPos, stopPos⟩
+    let docTrim := docString.trim
+    if docTrim.isEmpty then
       Linter.logLintIf linter.style.docString.empty docStx m!"warning: this doc-string is empty"
       continue
     -- `startSubstring` is the whitespace between `/--` and the actual doc-string text.
-    let startSubstring := match docStx with
-      | .node _ _ #[(.atom si ..), _] => si.getTrailing?.getD default
-      | _ => default
+    let startSubstring := { docString with stopPos := docTrim.startPos }
     -- `endSubstring` is the whitespace between the actual doc-string text and the closing `-/`.
-    -- The text and the `-/` are the two children of the `commentBody` node, and the parser puts
-    -- the whitespace separating them into the trailing of the text atom.
-    let endSubstring := match docStx with
-      | .node _ _ #[_, .node _ _ #[(.atom si ..), _]] => si.getTrailing?.getD default
-      | _ => default
+    let endSubstring := { docString with startPos := docTrim.stopPos }
     -- We replace all line-breaks followed by `currIndent` spaces with a single space.
     let start := deindentString currIndent startSubstring.toString
     if !#["\n", " "].contains start then
       let startRange := {start := startSubstring.startPos, stop := startSubstring.stopPos}
       Linter.logLintIf linter.style.docString (.ofRange startRange)
         s!"error: doc-strings should start with a single space or newline"
-
-    let deIndentedDocString := deindentString currIndent docString
-
-    let docTrim := deIndentedDocString.trimAsciiEnd.copy
-    if docTrim.takeEnd 1 == ",".toSlice then
+    if docTrim.toString.endsWith "," then
       -- The comma is the last character of the doc-string text, so it sits immediately before
       -- the whitespace that `endSubstring` spans.
       let commaRange :=
@@ -232,7 +222,7 @@ def docStringLinter : Linter where run := withSetOptionIn fun stx ↦ do
     -- If Verso is already enabled for docstrings, then this check would be superfluous.
     if !doc.verso.get (← getOptions) &&
         getLinterValue linter.style.docStringVerso (← getLinterOptions) then do
-      logVersoErrors docStx (← lintVersoSyntax docString)
+      logVersoErrors docStx (← lintVersoSyntax docTrim.toString)
 
 initialize addLinter docStringLinter
 

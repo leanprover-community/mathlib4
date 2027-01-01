@@ -27,7 +27,7 @@ noncomputable section Real
 
 open Real Set MeasureTheory
 
-open scoped ENNReal Real Topology
+open scoped ENNReal
 
 /-- The polar coordinates are an open partial homeomorphism in `ℝ^2`, mapping `(r cos θ, r sin θ)`
 to `(r, θ)`. It is a homeomorphism between `ℝ^2 - (-∞, 0]` and `(0, +∞) × (-π, π)`. -/
@@ -222,7 +222,8 @@ end Complex
 
 section Pi
 
-open ENNReal MeasureTheory MeasureTheory.Measure
+open MeasureTheory MeasureTheory.Measure
+open scoped ENNReal
 
 variable {ι : Type*}
 

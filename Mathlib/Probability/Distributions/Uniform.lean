@@ -17,6 +17,7 @@ This file defines two related notions of uniform distributions, which will be un
 Defines the uniform distribution for any set with finite measure.
 
 ### Main definitions
+
 * `IsUniform X s P μ` : A random variable `X` has uniform distribution on `s` under `P` if the
   push-forward measure agrees with the rescaled restricted measure `μ`.
 
@@ -26,18 +27,18 @@ This file defines a number of uniform distributions from various inputs,
 uniformly drawing from the corresponding object.
 
 ### Main definitions
-`uniformOfFinset` gives each element in the set equal probability,
-with `0` probability for elements not in the set.
 
-`ofMultiset` draws randomly from the given `Multiset`, treating duplicate values as distinct.
-Each probability is given by the count of the element divided by the size of the `Multiset`
+* `uniformOfFinset` gives each element in the set equal probability,
+  with `0` probability for elements not in the set.
+* `ofMultiset` draws randomly from the given `Multiset`, treating duplicate values as distinct.
+  Each probability is given by the count of the element divided by the size of the `Multiset`
 -/
 
 @[expose] public section
 
-open scoped Finset MeasureTheory NNReal ENNReal
+open scoped Finset ENNReal
 
-open TopologicalSpace MeasureTheory.Measure PMF ProbabilityTheory
+open MeasureTheory.Measure ProbabilityTheory
 
 noncomputable section
 
@@ -190,8 +191,6 @@ namespace Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-open scoped NNReal ENNReal
-
 section UniformOfFinset
 
 /-- Uniform distribution taking the same non-zero probability on the nonempty finset `s` -/
@@ -248,7 +247,7 @@ theorem uniformOfFinset_apply :
       refine Finset.sum_congr rfl fun x hx ↦ ?_
       split_ifs with hx' <;> simp_all
     _ = #{x ∈ s | x ∈ t} / #s := by
-        simp only [div_eq_mul_inv, Finset.sum_const, nsmul_eq_mul]
+        simp [div_eq_mul_inv]
 
 @[deprecated (since := "2026-10-04")] alias _root_.PMF.toOuterMeasure_uniformOfFinset_apply :=
   uniformOfFinset_apply

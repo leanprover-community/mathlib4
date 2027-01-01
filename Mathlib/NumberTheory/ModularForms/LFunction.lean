@@ -11,18 +11,14 @@ public import Mathlib.NumberTheory.ModularForms.Bounds
 
 import Mathlib.Analysis.PSeries
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `L`-function of a modular form
 -/
 
 @[expose] public section
 
-open UpperHalfPlane hiding I
+open UpperHalfPlane Filter Complex Asymptotics
 open scoped Real Topology
-open Filter Complex Asymptotics
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
   {k : ℤ} (hk : 0 < k) {F : Type*} [FunLike F ℍ ℂ] (f : F) {s : ℂ}
@@ -177,7 +173,7 @@ lemma tendsto_L_nhdsNE_zero : Tendsto (L hk f) (𝓝[≠] 0) (𝓝 (-valueAtInft
 but fills in the removable singularity of `Λ hk f s * (2 / Gammaℂ s)` at `s = 0`. -/
 @[fun_prop]
 lemma continuousAt_L_zero : ContinuousAt (L hk f) 0 :=
-  continuousAt_iff_punctured_nhds.2 <| L_apply_zero hk f ▸ tendsto_L_nhdsNE_zero hk f
+  continuousAt_iff_nhdsNE.2 <| L_apply_zero hk f ▸ tendsto_L_nhdsNE_zero hk f
 
 /-- Shared conversion from the completed `Λ`-series to the ordinary `L`-series. -/
 private lemma hasSum_L_of_hasSum_Λ (hs : 0 < s.re)
