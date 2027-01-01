@@ -127,7 +127,6 @@ noncomputable
 def relativeGluingData : 𝒰.RelativeGluingData where
   functor := d.functor
   natTrans.app i := (d.cocone i).pt.hom
-  natTrans.naturality _ _ hij := d.transitionMap_hom hij
   equifibered _ _ hij := d.isPullback hij
 
 variable [Quiver.IsThin 𝒰.I₀] [Small.{u} 𝒰.I₀] [IsZariskiLocalAtTarget P]
