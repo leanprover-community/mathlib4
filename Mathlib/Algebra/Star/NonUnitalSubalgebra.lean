@@ -52,8 +52,7 @@ instance instStarAddMonoid {S R : Type*} [AddMonoid R] [Star R] [StarAddMonoid R
 antimultiplicative, involutive star operation), a star-closed non-unital subsemiring is itself a
 star ring. -/
 instance instStarRing {S R : Type*} [NonUnitalNonAssocSemiring R] [Star R] [StarRing R]
-    [SetLike S R] [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : StarRing s :=
-  { StarMemClass.instStarMul s, StarMemClass.instStarAddMonoid s with }
+    [SetLike S R] [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : StarRing s where
 
 /-- In a star `R`-module (i.e., `star (r • m) = (star r) • m`) any star-closed subset which is also
 closed under the scalar action by `R` is itself a star `R`-module. -/

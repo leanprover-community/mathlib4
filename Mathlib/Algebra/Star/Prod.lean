@@ -38,9 +38,7 @@ instance [AddMonoid R] [AddMonoid S] [Star R] [StarAddMonoid R] [Star S] [StarAd
   star_add _ _ := Prod.ext (star_add _ _) (star_add _ _)
 
 instance [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S] [Star R] [StarRing R] [Star S]
-    [StarRing S] : StarRing (R × S) :=
-  { (inferInstance : StarAddMonoid (R × S)),
-    (inferInstance : StarMul (R × S)) with }
+    [StarRing S] : StarRing (R × S) where
 
 instance {α : Type w} [SMul α R] [SMul α S] [Star α] [Star R] [Star S]
     [StarModule α R] [StarModule α S] : StarModule α (R × S) where
