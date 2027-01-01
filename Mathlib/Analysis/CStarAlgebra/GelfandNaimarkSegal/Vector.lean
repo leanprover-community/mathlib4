@@ -88,13 +88,15 @@ theorem PositiveLinearMap.GNSvec_exists :
     ∃ x, Tendsto (fun x ↦ ((f.toPreGNS x) : f.GNS)) (approximateUnit A) (𝓝 x) := by
   apply cauchy_map_iff_exists_tendsto.mp ∘ Metric.cauchy_iff.mpr
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
+  /- The overall strategy is to prove the filter is Cauchy by using ε to choose/construct a set that
+  is 'far enough' along the filter that its diameter is less then ε.
+  That is, we construct the set `mainSet` in the filter so that ∀ x, y ∈ mainSet, dist x y < ε. -/
   intro ε _
-  /- The overall strategy is that we prove the filter is Cauchy by using epsilon to choose/construct
-  a set that is 'far enough' along the filter that its diameter is less then ε.
-  That is, we construct a set t such that ∀ x ∈ t, ∀ y ∈ t, dist x y < ε. -/
+  /- `set1` and `set2` are other sets in the filter whose radii are sufficiently small to help us
+  construct `mainSet` out of their intersection -/
   obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 16) (by positivity))
   -- We choose this α to use as the third element in the triangle inequality with x and y
-  obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
+  obtain ⟨α⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
     (instNeBotApproximateUnit A) (unitInterval A ∩ set1) (by simp_all))
   obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp ((increasingApproximateUnit
     A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by bound [f.opNorm_nonneg]))
@@ -105,7 +107,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   simp only [mem_of_superset mainSetInFilter (subset_preimage_image _ _), mem_image, true_and,
   forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
   intro x hx y hy
-  -- Simplify goal via triangle inequality
+  -- We simplify the goal using the triangle inequality with element `α`
   suffices ∀ b ∈ mainSet, dist (f.toPreGNS b) (f.toPreGNS α) < ε / 2 by
     grw [dist_triangle]
     nth_rw 2 [dist_comm]
@@ -122,8 +124,8 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - f α < ε ^ 2 / 16 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 16 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
   calc
-    _ ≤ (f ((b - α) * (b - α))).re := by simp [dist_eq_norm, preGNS_norm_sq_re,
-      unitInterval.star_eq b, unitInterval.star_eq α]
+    _ ≤ (f ((b - α) * (b - α))).re := by
+      simp [dist_eq_norm, preGNS_norm_sq_re, unitInterval.star_eq b, unitInterval.star_eq α]
     _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
       noncomm_ring; (repeat grw [mul_self_le_of_nonneg_of_norm_le_one (by grind) (by grind)]); simp
     _ = (f b).re - (f (b * α)).re - (f (b * α)).re + (f α).re := by
