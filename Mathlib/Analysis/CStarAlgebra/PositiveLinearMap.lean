@@ -170,6 +170,16 @@ theorem toContinuousLinearMap_apply (x : A₁) : f.toContinuousLinearMap x = f x
       f₁.toContinuousLinearMap + f₂.toContinuousLinearMap :=
   rfl
 
+noncomputable
+instance : Norm (A₁ →ₚ[ℂ] A₂) where
+  norm f := f.toPositiveContinuousLinearMap.opNorm
+
+lemma opNorm_nonneg : 0 ≤ ‖f‖ :=
+  ContinuousLinearMap.opNorm_nonneg f.toContinuousLinearMap
+
+@[simp]
+lemma toPCL_toCLM_norm_coe : ‖f.toPositiveContinuousLinearMap.toContinuousLinearMap‖ = ‖f‖ := rfl
+
 end PositiveLinearMap
 
 end CStarAlgebra
