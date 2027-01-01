@@ -35,6 +35,10 @@ We use the filter version to prove that absolutely continuous functions are clos
   `AbsolutelyContinuousOnInterval.const_mul`;
 * multiplication - `AbsolutelyContinuousOnInterval.smul`,
   `AbsolutelyContinuousOnInterval.mul`;
+* gluing of two intervals - `AbsolutelyContinuousOnInterval.trans`;
+* precomposition with monotone and antitone absolutely continuous functions -
+  `AbsolutelyContinuousOnInterval.comp_monotoneOn`,
+  `AbsolutelyContinuousOnInterval.comp_antitoneOn`;
 
 and that absolutely continuous implies uniformly continuous in
 `AbsolutelyContinuousOnInterval.uniformContinuousOn`.
@@ -48,7 +52,8 @@ We use the `ε`-`δ` definition to prove that
 
 We conclude that
 
-* absolutely continuous functions are a.e. differentiable -
+* absolutely continuous functions with values in a finite dimensional space
+  are a.e. differentiable -
   `AbsolutelyContinuousOnInterval.ae_differentiableAt`;
 * if `f` is integrable on `uIcc a b`, then for any `c` in `uIcc a b`, `fun x ↦ ∫ v in c..x, f v`
   is absolutely continuous on `uIcc a b` -
@@ -327,6 +332,85 @@ theorem _root_.LipschitzOnWith.absolutelyContinuousOnInterval {f : ℝ → X} {K
     _ < (K + 1) * (ε / (K + 1)) := by gcongr; linarith
     _ = ε := by field
 
+/-- An auxiliary lemma for `AbsolutelyContinuousOnInterval.comp_monotoneOn`
+and `AbsolutelyContinuousOnInterval.comp_antitoneOn`. -/
+private theorem comp_aux {f : ℝ → X} {φ : ℝ → ℝ}
+    (hf : AbsolutelyContinuousOnInterval f c d)
+    (hφ : AbsolutelyContinuousOnInterval φ a b) (hmaps : MapsTo φ (uIcc a b) (uIcc c d))
+    (hdisj : ∀ x₁ ∈ uIcc a b, ∀ y₁ ∈ uIcc a b, ∀ x₂ ∈ uIcc a b, ∀ y₂ ∈ uIcc a b,
+      Disjoint (uIoc x₁ y₁) (uIoc x₂ y₂) → Disjoint (uIoc (φ x₁) (φ y₁)) (uIoc (φ x₂) (φ y₂))) :
+    AbsolutelyContinuousOnInterval (f ∘ φ) a b := by
+  have key : Tendsto (fun E : ℕ × (ℕ → ℝ × ℝ) ↦ (E.1, fun i ↦ (φ (E.2 i).1, φ (E.2 i).2)))
+      (totalLengthFilter ⊓ 𝓟 (disjWithin a b)) (totalLengthFilter ⊓ 𝓟 (disjWithin c d)) := by
+    refine tendsto_inf.2 ⟨tendsto_comap_iff.2 hφ, tendsto_principal.2 ?_⟩
+    rw [eventually_inf_principal]
+    filter_upwards with (n, I) hnI
+    exact ⟨fun i hi ↦ ⟨hmaps (hnI.1 i hi).1, hmaps (hnI.1 i hi).2⟩, fun i hi j hj hij ↦
+      hdisj _ (hnI.1 i hi).1 _ (hnI.1 i hi).2 _ (hnI.1 j hj).1 _ (hnI.1 j hj).2 (hnI.2 hi hj hij)⟩
+  exact hf.comp key
+
+/-- If `f` is absolutely continuous on `uIcc c d` and `φ` is a monotone absolutely continuous
+function on `uIcc a b` that maps this interval to `uIcc c d`,
+then `f ∘ φ` is absolutely continuous on `uIcc a b`. -/
+theorem comp_monotoneOn {f : ℝ → X} {φ : ℝ → ℝ}
+    (hf : AbsolutelyContinuousOnInterval f c d)
+    (hφ : AbsolutelyContinuousOnInterval φ a b) (hmono : MonotoneOn φ (uIcc a b))
+    (hmaps : MapsTo φ (uIcc a b) (uIcc c d)) : AbsolutelyContinuousOnInterval (f ∘ φ) a b := by
+  refine hf.comp_aux hφ hmaps fun x₁ hx₁ y₁ hy₁ x₂ hx₂ y₂ hy₂ h ↦ ?_
+  simp only [uIoc, Ioc_disjoint_Ioc, ← hmono.map_max hx₁ hy₁, ← hmono.map_max hx₂ hy₂,
+    ← hmono.map_min hx₁ hy₁, ← hmono.map_min hx₂ hy₂] at h ⊢
+  rw [← hmono.map_min (by grind) (by grind), ← hmono.map_max (by grind) (by grind)]
+  exact hmono (by grind) (by grind) h
+
+/-- If `f` is absolutely continuous on `uIcc c d` and `φ` is an antitone absolutely continuous
+function on `uIcc a b` that maps this interval to `uIcc c d`,
+then `f ∘ φ` is absolutely continuous on `uIcc a b`. -/
+theorem comp_antitoneOn {f : ℝ → X} {φ : ℝ → ℝ}
+    (hf : AbsolutelyContinuousOnInterval f c d)
+    (hφ : AbsolutelyContinuousOnInterval φ a b) (hanti : AntitoneOn φ (uIcc a b))
+    (hmaps : MapsTo φ (uIcc a b) (uIcc c d)) : AbsolutelyContinuousOnInterval (f ∘ φ) a b := by
+  refine hf.comp_aux hφ hmaps fun x₁ hx₁ y₁ hy₁ x₂ hx₂ y₂ hy₂ h ↦ ?_
+  simp only [uIoc, Ioc_disjoint_Ioc, ← hanti.map_max hx₁ hy₁, ← hanti.map_max hx₂ hy₂,
+    ← hanti.map_min hx₁ hy₁, ← hanti.map_min hx₂ hy₂] at h ⊢
+  rw [← hanti.map_max (by grind) (by grind), ← hanti.map_min (by grind) (by grind)]
+  exact hanti (by grind) (by grind) h
+
+/-- If `f` is absolutely continuous on `uIcc a b` and on `uIcc b c`,
+then it is absolutely continuous on `uIcc a c`. -/
+protected theorem trans {f : ℝ → X} (hab : AbsolutelyContinuousOnInterval f a b)
+    (hbc : AbsolutelyContinuousOnInterval f b c) : AbsolutelyContinuousOnInterval f a c := by
+  wlog hac : a ≤ c generalizing a c
+  · exact (this hbc.symm hab.symm (le_of_not_ge hac)).symm
+  rcases le_total b a with hba | hab'
+  · exact hbc.mono (by grind [uIcc_of_le])
+  rcases le_total c b with hcb | hbc'
+  · exact hab.mono (by grind [uIcc_of_le])
+  -- In the main case `a ≤ b ≤ c`, we estimate `dist (f x) (f y)` by the sum of similar distances
+  -- for `f (min x b)` and `f (max x b)`.
+  have h₁ : AbsolutelyContinuousOnInterval (f ∘ (min · b)) a c := by
+    refine hab.comp_monotoneOn
+      (LipschitzWith.id.min_const b).lipschitzOnWith.absolutelyContinuousOnInterval ?_ ?_
+    · exact (monotone_id.min monotone_const).monotoneOn _
+    · intro x hx
+      rw [uIcc_of_le hac] at hx
+      rw [uIcc_of_le hab']
+      exact ⟨le_min hx.1 hab', min_le_right _ _⟩
+  have h₂ : AbsolutelyContinuousOnInterval (f ∘ (max · b)) a c := by
+    refine hbc.comp_monotoneOn
+      (LipschitzWith.id.max_const b).lipschitzOnWith.absolutelyContinuousOnInterval ?_ ?_
+    · exact (monotone_id.max monotone_const).monotoneOn _
+    · intro x hx
+      rw [uIcc_of_le hac] at hx
+      rw [uIcc_of_le hbc']
+      exact ⟨le_max_right _ _, max_le hx.2 hbc'⟩
+  refine squeeze_zero (fun _ ↦ Finset.sum_nonneg fun _ _ ↦ dist_nonneg) (fun E ↦ ?_)
+    (by simpa using Tendsto.add h₁ h₂)
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun i _ ↦ ?_
+  generalize (E.2 i).1 = x, (E.2 i).2 = y
+  rcases le_total x b with hx | hx <;> rcases le_total y b with hy | hy <;>
+    simp [hx, hy, dist_triangle_left, add_comm, dist_comm]
+
 /-- If `f` is Lipschitz on a set containing `g '' uIcc a b` and `g` is absolutely continuous on
 `uIcc a b`, then `f ∘ g` is absolutely continuous on `uIcc a b`. -/
 theorem _root_.LipschitzOnWith.comp_absolutelyContinuousOnInterval
@@ -358,7 +442,7 @@ theorem _root_.ContDiffOn.absolutelyContinuousOnInterval {E : Type*} [NormedAddC
   exact hK.absolutelyContinuousOnInterval
 
 /-- If `f` is absolutely continuous on `uIcc a b`, then `f` has bounded variation on `uIcc a b`. -/
-theorem boundedVariationOn (hf : AbsolutelyContinuousOnInterval f a b) :
+theorem boundedVariationOn {f : ℝ → X} (hf : AbsolutelyContinuousOnInterval f a b) :
     BoundedVariationOn f (uIcc a b) := by
   -- We may assume wlog that `a ≤ b`.
   wlog hab₀ : a ≤ b generalizing a b
@@ -443,9 +527,10 @@ theorem boundedVariationOn (hf : AbsolutelyContinuousOnInterval f a b) :
     · norm_cast
     · simp only [Nat.cast_add, Nat.cast_one, δ']; field
 
-/-- If `f` is absolute continuous on `uIcc a b`, then `f'` exists a.e. on `uIcc a b`. -/
-theorem ae_differentiableAt {f : ℝ → ℝ} {a b : ℝ}
-    (hf : AbsolutelyContinuousOnInterval f a b) :
+/-- If `f` is an absolutely continuous function on `uIcc a b`
+taking values in a finite dimensional space, then `f'` exists a.e. on `uIcc a b`. -/
+theorem ae_differentiableAt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] {f : ℝ → V} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
     ∀ᵐ (x : ℝ), x ∈ uIcc a b → DifferentiableAt ℝ f x :=
   hf.boundedVariationOn.ae_differentiableAt_of_mem_uIcc
 
