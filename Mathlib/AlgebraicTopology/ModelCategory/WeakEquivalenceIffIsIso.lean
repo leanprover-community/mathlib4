@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.HomotopyCategory
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
+public import Mathlib.CategoryTheory.Localization.IsIsoIff
 
 import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
 
@@ -23,25 +24,28 @@ open CategoryTheory Limits
 
 namespace HomotopicalAlgebra
 
-variable {C D : Type*} [Category* C] [Category* D] [ModelCategory C]
-  (L : C ⥤ D) [L.IsHomotopyCategory]
+variable {C D : Type*} [Category* C] [Category* D]
 
-lemma exists_leftHomotopyRel_of_isIso
+lemma exists_leftHomotopyRel_of_isIso [ModelCategory C] (L : C ⥤ D) [L.IsHomotopyCategory]
     {X Y : C} [IsCofibrant X] [IsFibrant X] [IsCofibrant Y] [IsFibrant Y]
     (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
     ∃ (g : Y ⟶ X), LeftHomotopyRel (f ≫ g) (𝟙 X) ∧ LeftHomotopyRel (g ≫ f) (𝟙 Y) := by
   obtain ⟨g, hg⟩ := map_surjective_of_isLocalization L _ _ (inv (L.map f))
   exact ⟨g, by simp only [LeftHomotopyRel.iff_map_eq L]; cat_disch⟩
 
-lemma exists_rightHomotopyRel_of_isIso
+lemma exists_rightHomotopyRel_of_isIso [ModelCategory C] (L : C ⥤ D) [L.IsHomotopyCategory]
     {X Y : C} [IsCofibrant X] [IsFibrant X] [IsCofibrant Y] [IsFibrant Y]
     (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
     ∃ (g : Y ⟶ X), RightHomotopyRel (f ≫ g) (𝟙 X) ∧ RightHomotopyRel (g ≫ f) (𝟙 Y) := by
   obtain ⟨g, hg⟩ := map_surjective_of_isLocalization L _ _ (inv (L.map f))
   exact ⟨g, by simp only [RightHomotopyRel.iff_map_eq L]; cat_disch⟩
 
-lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
-    WeakEquivalence f := by
+instance [ModelCategory C] : (weakEquivalences C).IsIsoIff := by
+  let L := (weakEquivalences C).Q
+  rw [(weakEquivalences C).isIsoIff_iff L]
+  intro X Y f hf
+  simp only [MorphismProperty.inverseImage_iff, MorphismProperty.isomorphisms.iff] at hf
+  rw [← weakEquivalence_iff]
   wlog h : IsCofibrant X ∧ IsFibrant Y generalizing X Y
   · obtain ⟨X', _, p, _, _⟩ := CofibrantObject.HoCat.exists_resolution X
     obtain ⟨Y, _, i, _, _⟩ := FibrantObject.HoCat.exists_resolution Y
@@ -75,14 +79,22 @@ lemma weakEquivalence_of_isIso {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := 
       r := Arrow.homMk l (𝟙 Y) }
   exact h₆.weakEquivalence
 
-lemma weakEquivalence_iff_isIso {X Y : C} (f : X ⟶ Y) :
+variable [CategoryWithWeakEquivalences C] [(weakEquivalences C).IsIsoIff]
+  (L : C ⥤ D) [L.IsHomotopyCategory]
+
+lemma weakEquivalence_of_isIso_map
+    {X Y : C} (f : X ⟶ Y) (hf : IsIso (L.map f) := by infer_instance) :
+    WeakEquivalence f := by
+  rwa [(weakEquivalences C).isIso_map_iff L f, ← weakEquivalence_iff] at hf
+
+lemma weakEquivalence_iff_isIso_map {X Y : C} (f : X ⟶ Y) :
     WeakEquivalence f ↔ IsIso (L.map f) :=
-  ⟨fun _ ↦ inferInstance, fun _ ↦ weakEquivalence_of_isIso L f⟩
+  ⟨fun _ ↦ inferInstance, fun _ ↦ weakEquivalence_of_isIso_map L f⟩
 
 open MorphismProperty in
 lemma weakEquivalences_eq_inverseImage :
     weakEquivalences C = (isomorphisms D).inverseImage L := by
   ext
-  simp [← weakEquivalence_iff, weakEquivalence_iff_isIso L]
+  simp [← weakEquivalence_iff, weakEquivalence_iff_isIso_map L]
 
 end HomotopicalAlgebra

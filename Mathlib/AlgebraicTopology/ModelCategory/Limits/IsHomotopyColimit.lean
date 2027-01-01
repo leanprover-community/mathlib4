@@ -395,7 +395,7 @@ lemma weakEquivalence {F : J ⥤ C} {c : Cocone F} (hc : IsHomotopyColimit c)
   simp only [IsHomotopyColimit.iff'] at hc hc'
   have fac : colimit.desc F c ≫ f.hom = colimit.desc F c' := by cat_disch
   rw [← fac, Functor.map_comp] at hc'
-  rwa [weakEquivalence_iff_isIso toHomotopyCategory,
+  rwa [weakEquivalence_iff_isIso_map toHomotopyCategory,
     ← isIso_comp_left_iff ((homotopyColimitFunctorCounit' J C).app F ≫
       toHomotopyCategory.map (colimit.desc F c)), Category.assoc]
 

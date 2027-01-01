@@ -3272,6 +3272,7 @@ public import Mathlib.CategoryTheory.Localization.FiniteProducts
 public import Mathlib.CategoryTheory.Localization.FunctorCategory
 public import Mathlib.CategoryTheory.Localization.HasLocalization
 public import Mathlib.CategoryTheory.Localization.HomEquiv
+public import Mathlib.CategoryTheory.Localization.IsIsoIff
 public import Mathlib.CategoryTheory.Localization.Linear
 public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 public import Mathlib.CategoryTheory.Localization.LocallySmall
