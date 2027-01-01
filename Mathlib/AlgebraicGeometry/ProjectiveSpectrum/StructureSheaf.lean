@@ -45,7 +45,7 @@ Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
 
 ## References
 
-* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
@@ -54,9 +54,7 @@ noncomputable section
 
 namespace AlgebraicGeometry
 
-open scoped DirectSum Pointwise
-
-open DirectSum SetLike Localization TopCat TopologicalSpace CategoryTheory Opposite
+open SetLike Localization TopCat TopologicalSpace CategoryTheory Opposite
 
 variable {A σ : Type*}
 variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -94,7 +92,7 @@ namespace SectionSubring
 
 variable {𝒜}
 
-open Submodule SetLike.GradedMonoid HomogeneousLocalization
+open HomogeneousLocalization
 
 theorem zero_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) :
     (isLocallyFraction 𝒜).pred (0 : ∀ x : U.unop, at x.val) := fun x =>
@@ -127,7 +125,7 @@ theorem neg_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) (a : ∀ x : 
   rcases ha x with ⟨V, m, i, j, ⟨r, r_mem⟩, ⟨s, s_mem⟩, nin, hy⟩
   refine ⟨V, m, i, j, ⟨-r, neg_mem r_mem⟩, ⟨s, s_mem⟩, nin, fun y => ?_⟩
   simp only [ext_iff_val, val_mk] at hy
-  simp only [Pi.neg_apply, ext_iff_val, val_neg, hy, val_mk, neg_mk]
+  simp [ext_iff_val, hy, neg_mk]
 
 theorem mul_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) (a b : ∀ x : U.unop, at x.val)
     (ha : (isLocallyFraction 𝒜).pred a) (hb : (isLocallyFraction 𝒜).pred b) :
@@ -196,7 +194,7 @@ end ProjectiveSpectrum.StructureSheaf
 
 namespace ProjectiveSpectrum
 
-open TopCat.Presheaf ProjectiveSpectrum.StructureSheaf Opens
+open TopCat.Presheaf ProjectiveSpectrum.StructureSheaf
 
 /-- The structure sheaf on `Proj` 𝒜, valued in `CommRing`. -/
 def Proj.structureSheaf : Sheaf CommRingCat (ProjectiveSpectrum.top 𝒜) :=
@@ -210,7 +208,7 @@ end ProjectiveSpectrum
 
 section
 
-open AlgebraicGeometry.ProjectiveSpectrum ProjectiveSpectrum.StructureSheaf Opens
+open AlgebraicGeometry.ProjectiveSpectrum Opens
 
 section
 variable {U V : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ} (i : V ⟶ U)

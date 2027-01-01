@@ -24,11 +24,11 @@ transcendence
 
 public section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Function Set MvPolynomial Algebra
 
 universe u v
 
-variable {ι ι' R : Type*} {S : Type u} {A : Type v} {x : ι → A}
+variable {ι R : Type*} {S : Type u} {A : Type v} {x : ι → A}
 variable [CommRing R] [CommRing S] [CommRing A]
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
 
@@ -161,7 +161,7 @@ theorem algebraicIndependent_of_finite' (s : Set A)
       ∀ a ∈ s, a ∉ t → Transcendental (adjoin R t) a) :
     AlgebraicIndependent R ((↑) : s → A) :=
   algebraicIndependent_of_finite_type' hinj fun t hfin h i hi ↦ H _
-    (by rintro _ ⟨x, _, rfl⟩; exact x.property) (hfin.image _) h.image _ i.property
+    (by rintro - ⟨x, -, rfl⟩; exact x.property) (hfin.image _) h.image _ i.property
     (mt Subtype.val_injective.mem_set_image.mp hi)
 
 namespace AlgebraicIndependent

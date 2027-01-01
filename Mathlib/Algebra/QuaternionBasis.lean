@@ -27,7 +27,7 @@ import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
-open Quaternion
+open scoped Quaternion
 
 namespace QuaternionAlgebra
 

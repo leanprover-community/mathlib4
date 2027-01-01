@@ -245,8 +245,6 @@ def uIoc : α → α → Set α := fun a b => Ioc (min a b) (max a b)
 distinguished from a capital `i`. -/
 scoped[Interval] notation "Ι" => Set.uIoc
 
-open scoped Interval
-
 @[simp, grind =] lemma uIoc_of_le (h : a ≤ b) : Ι a b = Ioc a b := by simp [uIoc, h]
 @[simp, grind =] lemma uIoc_of_ge (h : b ≤ a) : Ι a b = Ioc b a := by simp [uIoc, h]
 

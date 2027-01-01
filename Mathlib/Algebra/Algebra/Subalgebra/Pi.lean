@@ -21,8 +21,6 @@ In this file we define the product of subalgebras as a subalgebra of the product
 
 @[expose] public section
 
-open Algebra
-
 namespace Subalgebra
 variable {ι R : Type*} {S : ι → Type*} [CommSemiring R] [∀ i, Semiring (S i)] [∀ i, Algebra R (S i)]
   {s : Set ι} {t t₁ t₂ : ∀ i, Subalgebra R (S i)} {x : ∀ i, S i}

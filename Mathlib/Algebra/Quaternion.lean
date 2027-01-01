@@ -703,7 +703,7 @@ abbrev Quaternion (R : Type*) [Zero R] [One R] [Neg R] :=
 @[inherit_doc]
 scoped[Quaternion] notation "ℍ[" R "]" => Quaternion R
 
-open Quaternion
+open scoped Quaternion
 
 /-- The equivalence between the quaternions over `R` and `R × R × R × R`. -/
 @[simps!]
@@ -722,7 +722,7 @@ theorem Quaternion.equivTuple_apply (R : Type*) [Zero R] [One R] [Neg R] (x : �
 
 namespace Quaternion
 
-variable {S T R : Type*} [CommRing R] (r x y : R) (a b : ℍ[R])
+variable {S R : Type*} [CommRing R] (r x y : R) (a b : ℍ[R])
 
 /-- Coercion `R → ℍ[R]`. -/
 @[deprecated "use the automatic coercion `↑` instead" (since := "2026-11-24")]
@@ -1060,8 +1060,8 @@ variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a : ℍ[R]}
 @[simp]
 theorem normSq_eq_zero : normSq a = 0 ↔ a = 0 := by
   refine ⟨fun h => ?_, fun h => h.symm ▸ normSq.map_zero⟩
-  rw [normSq_def', add_eq_zero_iff_of_nonneg, add_eq_zero_iff_of_nonneg, add_eq_zero_iff_of_nonneg]
-    at h
+  rw [normSq_def', add_eq_zero_iff_of_nonneg_left, add_eq_zero_iff_of_nonneg_left,
+    add_eq_zero_iff_of_nonneg_left] at h
   · apply ext a 0 <;> apply eq_zero_of_pow_eq_zero
     exacts [h.1.1.1, h.1.1.2, h.1.2, h.2]
   all_goals apply_rules [sq_nonneg, add_nonneg]
@@ -1098,7 +1098,7 @@ end LinearOrderedCommRing
 
 section Field
 
-variable [Field R] (a b : ℍ[R])
+variable [Field R]
 
 instance instNNRatCast : NNRatCast ℍ[R] where nnratCast q := (q : R)
 instance instRatCast : RatCast ℍ[R] where ratCast q := (q : R)
@@ -1181,8 +1181,6 @@ end Field
 end Quaternion
 
 namespace Cardinal
-
-open Quaternion
 
 section QuaternionAlgebra
 

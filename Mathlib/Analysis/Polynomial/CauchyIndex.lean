@@ -9,7 +9,6 @@ public import Mathlib.Analysis.Polynomial.SignRight
 public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.Analysis.Polynomial.Order
-import Mathlib.Basic.Sign.Basic
 
 /-!
 # The Cauchy index of a rational function
@@ -63,7 +62,6 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 -/
 
 open Polynomial Set SignType
-open scoped RatFunc
 
 public noncomputable section
 
@@ -303,7 +301,7 @@ theorem cauchyIndex_div_mod [IsStrictOrderedRing K] (p q : K[X]) :
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   conv_rhs => rw [← cauchyIndex_add_toRatFunc _ (q / p)]
-  rw [div_add' _ _ _ (algebraMap_ne_zero hp), ← map_mul, ← map_add, EuclideanDomain.mod_add_div']
+  rw [div_add _ _ _ (algebraMap_ne_zero hp), ← map_mul, ← map_add, EuclideanDomain.mod_add_div']
 
 /-- Scaling by a constant `c` scales the Cauchy index by `sign c`. -/
 theorem cauchyIndex_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) :

@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.Opposite
 
-set_option doc.verso.module false
-
 /-!
 # Ring involutions
 
@@ -22,7 +20,7 @@ We provide a coercion to a function `R → Rᵐᵒᵖ`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Involution_(mathematics)#Ring_theory>
+* {url}`https://en.wikipedia.org/wiki/Involution_(mathematics)#Ring_theory`
 
 ## Tags
 
@@ -102,8 +100,6 @@ theorem map_eq_zero_iff (f : RingInvo R) {x : R} : f x = 0 ↔ x = 0 :=
   f.toRingEquiv.map_eq_zero_iff
 
 end RingInvo
-
-open RingInvo
 
 section CommRing
 

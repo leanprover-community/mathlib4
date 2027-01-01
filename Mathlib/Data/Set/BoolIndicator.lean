@@ -17,8 +17,6 @@ See also `Set.indicator` and `Set.piecewise`.
 
 assert_not_exists RelIso
 
-open Bool
-
 namespace Set
 
 variable {α : Type*} (s : Set α)

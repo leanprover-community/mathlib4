@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.ModularForms.Derivative
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 
 import Mathlib.Analysis.Normed.Ring.InfiniteProd
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.DedekindEta
 
 /-!
 # The modular discriminant Δ
@@ -33,7 +31,7 @@ function, and proves its key properties including invariance under the generator
 
 ## References
 
-* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], section
+* {cite "diamondshurman2005"}[F. Diamond, J. Shurman, _A First Course in Modular Forms_], section
   1.2
 -/
 

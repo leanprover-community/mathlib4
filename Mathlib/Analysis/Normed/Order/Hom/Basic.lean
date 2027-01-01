@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
-import Mathlib.Algebra.Order.Hom.GroupNorm
-
 /-!
 # Constructing (semi)normed groups from (semi)normed homs
 

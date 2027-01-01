@@ -48,7 +48,7 @@ When the map `k` is given by `(r₁,...,rₙ) ↦ r₁*...*rₙ : ℝⁿ → ℝ
 
 namespace Asymptotics
 
-open Polynomial
+open scoped Polynomial
 
 open scoped Topology
 

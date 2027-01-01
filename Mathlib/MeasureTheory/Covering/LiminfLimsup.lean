@@ -26,7 +26,7 @@ carrying a uniformly locally doubling measure.
 
 public section
 
-open Set Filter Metric MeasureTheory TopologicalSpace
+open Set Filter Metric MeasureTheory
 
 open scoped NNReal ENNReal Topology
 
@@ -39,7 +39,7 @@ This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eve
 (which is itself an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`).
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932.
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`.
 -/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s : ℕ → Set X}
     (hs : ∀ i, IsClosed (s i)) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0)) (hrp : 0 ≤ r₁)
@@ -154,7 +154,7 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
 This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932.
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`.
 -/
 theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : ℕ → Set X} {M : ℝ}
     (hM : 0 < M) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0))
@@ -188,7 +188,7 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_thickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`. -/
 theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M)
     (r : ℕ → ℝ) (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
@@ -198,7 +198,7 @@ theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M 
         (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set X) := by
     clear p hr r; intro p r hr
     have hr' : Tendsto (fun i => M * r i) atTop (𝓝[>] 0) := by
-      convert TendstoNhdsWithinIoi.const_mul hM hr <;> simp only [mul_zero]
+      convert TendstoNhdsWithinIoi.const_mul hM hr <;> simp
     refine eventuallySubset_antisymm_iff.mpr ⟨?_, ?_⟩
     · exact blimsup_cthickening_ae_le_of_eventually_mul_le μ p (inv_pos.mpr hM) hr'
         (Eventually.of_forall fun i => by rw [inv_mul_cancel_left₀ hM.ne' (r i)])
@@ -214,7 +214,7 @@ theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M 
   have h₀ : ∀ i, p i ∧ 0 < r i → cthickening (r i) (s i) = cthickening (r' i) (s i) := by
     grind
   have h₁ : ∀ i, p i ∧ 0 < r i → cthickening (M * r i) (s i) = cthickening (M * r' i) (s i) := by
-    rintro i ⟨-, hi⟩; simp only [r', hi, ite_true]
+    rintro i ⟨-, hi⟩; simp [r', hi]
   have h₂ : ∀ i, p i ∧ r i ≤ 0 → cthickening (M * r i) (s i) = cthickening (r i) (s i) := by
     rintro i ⟨-, hi⟩
     have hi' : M * r i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hM.le hi
@@ -260,7 +260,7 @@ This lemma is a generalisation of Lemma 9 appearing on page 217 of
 See also `blimsup_cthickening_mul_ae_eq`.
 
 NB: The `: Set X` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
+{url}`https://github.com/leanprover-community/mathlib/issues/16932`. -/
 theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M) (r : ℕ → ℝ)
     (hr : Tendsto r atTop (𝓝 0)) :
     (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]

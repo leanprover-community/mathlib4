@@ -33,7 +33,7 @@ open scoped Finset
 
 public section
 
-open Fin Fin.NatCast
+open scoped Fin.NatCast
 
 variable {α β : Type*} [LinearOrder α] [CommGroup β]
   (F : Finset (α × α)) {k : ℕ} (h : #F = k) {a b : α}

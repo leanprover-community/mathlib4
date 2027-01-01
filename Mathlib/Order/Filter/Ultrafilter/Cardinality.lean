@@ -18,7 +18,8 @@ We prove there are `2 ^ 2 ^ #α` ultrafilters on an infinite type `α`.
 -/
 
 variable {α : Type*}
-open Cardinal Filter Set
+open Filter Set
+open scoped Cardinal
 
 section Finite
 variable [Finite α]

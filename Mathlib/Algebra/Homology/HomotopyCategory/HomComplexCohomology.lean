@@ -30,7 +30,7 @@ the type of morphisms between `K` and `L⟦n⟧` in the homotopy category.
 
 assert_not_exists TwoSidedIdeal
 
-open CategoryTheory Category Limits Preadditive
+open CategoryTheory Limits
 
 universe v u
 
@@ -236,7 +236,7 @@ def leftHomologyData' (hm : n + 1 = m) (hp : m + 1 = p) :
   wπ := by
     ext x
     dsimp
-    rw [CohomologyClass.mkAddMonoidHom_apply, CohomologyClass.mk_eq_zero_iff]
+    rw [CohomologyClass.mkAddMonoidHom_apply, zero_apply, CohomologyClass.mk_eq_zero_iff]
     exact ⟨n, hm, x, rfl⟩
   hπ :=
     Cofork.IsColimit.mk _
@@ -281,7 +281,7 @@ noncomputable def linearLeftHomologyData' [Linear R C] (hm : n + 1 = m) (hp : m 
     dsimp
     ext x
     dsimp
-    rw [CohomologyClass.mkLinearMap_apply, CohomologyClass.mk_eq_zero_iff]
+    rw [CohomologyClass.mkLinearMap_apply, zero_apply, CohomologyClass.mk_eq_zero_iff]
     refine ⟨n, hm, x, ?_⟩
     rw [HomComplex.Cocycle.isKernel'_lift_apply_coe_eq_δ R K L n m p hp]
   hπ :=

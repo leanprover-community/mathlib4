@@ -23,9 +23,7 @@ a restricted measure.
 
 public section
 
-open MeasureTheory.Lp Filter
-
-open scoped NNReal ENNReal Topology MeasureTheory
+open Filter
 
 namespace MeasureTheory
 
@@ -38,7 +36,6 @@ theorem condExp_ae_eq_restrict_zero (hs : MeasurableSet[m] s) (hf : f =ᵐ[μ.re
   swap; · simp_rw [condExp_of_not_le hm]; rfl
   by_cases hμm : SigmaFinite (μ.trim hm)
   swap; · simp_rw [condExp_of_not_sigmaFinite hm hμm]; rfl
-  have : SigmaFinite (μ.trim hm) := hμm
   have : SigmaFinite ((μ.restrict s).trim hm) := by
     rw [← restrict_trim hm _ hs]
     exact Restrict.sigmaFinite _ s
@@ -73,7 +70,6 @@ theorem condExp_indicator (hf_int : Integrable f μ) (hs : MeasurableSet[m] s) :
   swap; · simp_rw [condExp_of_not_le hm, Set.indicator_zero']; rfl
   by_cases hμm : SigmaFinite (μ.trim hm)
   swap; · simp_rw [condExp_of_not_sigmaFinite hm hμm, Set.indicator_zero']; rfl
-  have : SigmaFinite (μ.trim hm) := hμm
   -- use `have` to perform what should be the first calc step because of an error I don't
   -- understand
   have : s.indicator (μ[f | m]) =ᵐ[μ] s.indicator (μ[s.indicator f + sᶜ.indicator f | m]) := by
@@ -97,7 +93,7 @@ theorem condExp_indicator (hf_int : Integrable f μ) (hs : MeasurableSet[m] s) :
       filter_upwards [this] with x hx
       by_cases hxs : x ∈ s
       · simp only [hx, hxs, Set.indicator_of_mem]
-      · simp only [hxs, Set.indicator_of_notMem, not_false_iff]
+      · simp [hxs]
     _ =ᵐ[μ] s.indicator (μ[s.indicator f | m]) := by
       rw [Set.indicator_indicator, Set.inter_compl_self, Set.indicator_empty', add_zero]
     _ =ᵐ[μ] μ[s.indicator f | m] := by

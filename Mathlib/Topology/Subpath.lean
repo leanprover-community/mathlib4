@@ -29,7 +29,7 @@ Prove that `Path.truncateOfLE` and `Path.subpath` are reparameterizations of eac
 
 @[expose] public noncomputable section
 
-open Fin Function Set unitInterval
+open Fin Set unitInterval
 
 variable {X : Type*} [TopologicalSpace X] {a b : X}
 

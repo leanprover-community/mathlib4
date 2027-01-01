@@ -32,9 +32,7 @@ instance (X : C) : Category (EndMonoidal X) :=
 instance (X : C) : Inhabited (EndMonoidal X) :=
   ⟨𝟙 X⟩
 
-open Bicategory
-
-open MonoidalCategory
+open scoped Bicategory
 
 @[simps]
 instance (X : C) : MonoidalCategory (X ⟶ X) where
