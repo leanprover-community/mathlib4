@@ -40,7 +40,7 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 variable {X : Type*}
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
-variable [RKHS 𝕜 H X V] [CompleteSpace H]
+variable [RKHS 𝕜 H X V]
 variable {K : Matrix X X (V →L[𝕜] V)}
 
 namespace Matrix
@@ -53,7 +53,8 @@ def scalarize (K : Matrix X X (V →L[𝕜] V)) : Matrix (X × V) (X × V) 𝕜 
 
 @[simp]
 lemma scalarize_apply (K : Matrix X X (V →L[𝕜] V)) (x y : X) (u v : V) :
-    K.scalarize (x, v) (y, u) = ⟪v, K x y u⟫_𝕜 := rfl
+    K.scalarize (x, v) (y, u) = ⟪v, K x y u⟫_𝕜 :=
+  rfl
 
 lemma scalarize_injective :
     Function.Injective (Matrix.scalarize : Matrix X X (V →L[𝕜] V) → _) := by
@@ -79,7 +80,20 @@ end Matrix
 
 namespace RKHS
 
-variable [CompleteSpace V]
+variable (H) in
+/-- The feature map `(x, v) ↦ (f ↦ ⟪v, f x⟫)`. -/
+@[expose]
+def scalarFeatureMap : X × V → H →L[𝕜] 𝕜 := fun (x, v) ↦ innerSL 𝕜 v ∘L eval H x
+
+lemma ker_featureOperator_scalarFeatureMap : (featureOperator (scalarFeatureMap H)).ker = ⊥ := by
+  refine LinearMap.ker_eq_bot.mpr fun f g h ↦ ext fun x ↦ ext_inner_left 𝕜 fun v ↦ ?_
+  exact congr_fun h (x, v)
+
+lemma orthogonal_ker_featureOperator_scalarFeatureMap :
+    (featureOperator (scalarFeatureMap H)).kerᗮ = ⊤ := by
+  rw [ker_featureOperator_scalarFeatureMap, Submodule.bot_orthogonal_eq_top]
+
+variable [CompleteSpace H] [CompleteSpace V]
 
 /-- The scalarization of the kernel is the Gram matrix of the kernel functions. -/
 lemma scalarize_kernel :
@@ -98,50 +112,18 @@ open scoped ComplexOrder in
 instance [Fact K.PosSemidef] : Fact K.scalarize.PosSemidef := ⟨(Fact.out : K.PosSemidef).scalarize⟩
 
 variable (H) in
-/-- Type synonym for viewing the vector-valued RKHS `H` of functions `X → V` as a scalar-valued
-RKHS of functions `X × V → 𝕜` via `f ↦ ((x, v) ↦ ⟪v, f x⟫)`. -/
-@[expose, nolint unusedArguments]
-def Scalarization : Type _ := H
+/-- The vector-valued RKHS `H` of functions `X → V` viewed as a scalar-valued RKHS of functions
+`X × V → 𝕜` via `f ↦ ((x, v) ↦ ⟪v, f x⟫)`. -/
+abbrev Scalarization := OfFeatureMap (scalarFeatureMap H)
 
 namespace Scalarization
-
-instance : NormedAddCommGroup (Scalarization H) := inferInstanceAs (NormedAddCommGroup H)
-instance : InnerProductSpace 𝕜 (Scalarization H) := inferInstanceAs (InnerProductSpace 𝕜 H)
-instance : CompleteSpace (Scalarization H) := inferInstanceAs (CompleteSpace H)
-
-variable (𝕜 H) in
-/-- The identity map from `H` to its scalarization, as a linear isometric equivalence. -/
-@[expose]
-def toScalarization : H ≃ₗᵢ[𝕜] Scalarization H := .refl 𝕜 H
-
-instance instRKHS : RKHS 𝕜 (Scalarization H) (X × V) 𝕜 where
-  -- An element `f` coerces to `(x, v) ↦ ⟪v, f x⟫`.
-  coeCLM := (.pi fun (x, v) ↦ innerSL 𝕜 v ∘L eval H x) ∘L
-    (toScalarization 𝕜 H).symm.toLinearIsometry.toContinuousLinearMap
-  coeCLM_injective := by
-    simp only [coe_comp]
-    refine Function.Injective.comp ?_ (toScalarization 𝕜 H).symm.injective
-    intro _ _ h
-    ext x
-    exact ext_inner_left 𝕜 fun v ↦ congr_fun h (x, v)
-
-omit [CompleteSpace H] [CompleteSpace V] in
-@[simp]
-lemma toScalarization_apply (f : H) (x : X) (v : V) :
-    toScalarization 𝕜 H f (x, v) = ⟪v, f x⟫_𝕜 := by
-  rfl
-
-@[simp]
-lemma kerFun_scalarization (x : X) (v : V) (c : 𝕜) :
-    kerFun (Scalarization H) (x, v) c = toScalarization 𝕜 H (c • kerFun H x v) := by
-  refine ext_inner_right 𝕜 fun f ↦ ?_
-  obtain ⟨f, rfl⟩ := (toScalarization 𝕜 H).surjective f
-  simp [inner_smul_left, mul_comm]
 
 @[simp]
 lemma scalarKernel_scalarization : scalarKernel (Scalarization H) = (kernel H).scalarize := by
   ext ⟨x, v⟩ ⟨y, u⟩
-  simp [← kerFun_apply]
+  rw [scalarKernel_apply, OfFeatureMap.kernel_ofFeatureMap]
+  simp [scalarFeatureMap, kernel_apply, kerFun_eq_adjoint_eval, adjoint_comp,
+    adjoint_innerSL_apply]
 
 end Scalarization
 
@@ -151,19 +133,24 @@ variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] [Compl
 variable [RKHS 𝕜 H' (X × V) 𝕜]
 
 /-- A vector-valued RKHS `H` is isometrically isomorphic to any scalar-valued RKHS `H'`
-whose (scalar) kernel is the scalarization of the kernel of `H`. -/
+whose (scalar) kernel is the scalarization of the kernel of `H`.
+
+The linear isometric equivalence between `H` and its scalarization is
+`scalarizeEquiv scalarKernel_scalarization.symm`. -/
 def scalarizeEquiv (h : (kernel H).scalarize = scalarKernel H') :
     H ≃ₗᵢ[𝕜] H' :=
-  (toScalarization 𝕜 H).trans (equiv (scalarKernel_eq_iff.mp (scalarKernel_scalarization.trans h)))
+  ((LinearIsometryEquiv.ofTop _ _ orthogonal_ker_featureOperator_scalarFeatureMap).symm.trans
+    (featureOperator (scalarFeatureMap H)).ker.quotientEquivOrthogonal.symm).trans
+    (equiv (scalarKernel_eq_iff.mp (scalarKernel_scalarization.trans h)))
 
 @[simp]
 theorem scalarizeEquiv_apply (h : (kernel H).scalarize = scalarKernel H') (f : H) (x : X) (v : V) :
     scalarizeEquiv h f (x, v) = ⟪v, f x⟫_𝕜 := by
-  simp [scalarizeEquiv]
+  simp [scalarizeEquiv, scalarFeatureMap]
 
 theorem scalarizeEquiv_kerFun (h : (kernel H).scalarize = scalarKernel H') (x : X) (v : V) :
     scalarizeEquiv h (kerFun H x v) = kerFun H' (x, v) 1 := by
-  simp [scalarizeEquiv,
-    ← equiv_kerFun (scalarKernel_eq_iff.mp (scalarKernel_scalarization.trans h))]
+  ext ⟨y, u⟩
+  simp [← scalarKernel_apply, ← h]
 
 end RKHS
