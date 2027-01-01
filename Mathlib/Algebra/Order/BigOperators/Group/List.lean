@@ -136,10 +136,11 @@ lemma exists_lt_of_prod_lt [LinearOrder M] [MulRightMono M]
 @[deprecated (since := "2026-09-01")] alias exists_lt_of_prod_lt' := exists_lt_of_prod_lt
 
 @[to_additive]
-lemma exists_le_of_prod_le [LinearOrder M] [MulLeftStrictMono M]
-    [MulLeftMono M] [MulRightStrictMono M]
-    [MulRightMono M] {l : List ι} (hl : l ≠ []) (f g : ι → M)
+lemma exists_le_of_prod_le [LinearOrder M] [MulLeftStrictMono M] [MulRightStrictMono M]
+    {l : List ι} (hl : l ≠ []) (f g : ι → M)
     (h : (l.map f).prod ≤ (l.map g).prod) : ∃ x ∈ l, f x ≤ g x := by
+  have := mulLeftMono_of_mulLeftStrictMono M
+  have := mulRightMono_of_mulRightStrictMono M
   contrapose! h
   exact prod_lt_prod_of_ne_nil hl _ _ h
 
