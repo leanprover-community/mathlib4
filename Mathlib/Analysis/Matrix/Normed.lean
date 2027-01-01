@@ -393,7 +393,7 @@ theorem linfty_opNNNorm_sum_le_card_mul_of_forall_le [IsUltrametricDist α]
   simp
 
 theorem linfty_opNorm_sum_le_card_mul_of_forall_le [IsUltrametricDist α]
-    (M : β → Matrix m n α) (s : Finset β) (B : ℝ) (hB : 0 ≤ B) (hM : ∀ i ∈ s, ‖M i‖ ≤ B) :
+    {M : β → Matrix m n α} {s : Finset β} (B : ℝ) (hB : 0 ≤ B) (hM : ∀ i ∈ s, ‖M i‖ ≤ B) :
     ‖∑ k ∈ s, M k‖ ≤ Fintype.card n * B :=
   linfty_opNNNorm_sum_le_card_mul_of_forall_le (NNReal.mk B hB) hM
 
