@@ -642,8 +642,8 @@ theorem det_pos [DecidableEq n] [Nontrivial R'] [IsOrderedRing R'] [PosMulReflec
 section IsArtinianRing
 variable {K : Type*} [CommRing K] [IsArtinianRing K] [PartialOrder K] [StarRing K]
 
-protected theorem isUnit {A : Type*} [Ring A] [IsArtinianRing A] [StarRing A] [PartialOrder A]
-    [DecidableEq n] {M : Matrix n n A} (hM : M.PosDef) : IsUnit M :=
+protected theorem isUnit [IsArtinianRing R] [DecidableEq n] {M : Matrix n n R} (hM : M.PosDef) :
+    IsUnit M :=
   IsArtinianRing.isUnit_iff_isRegular.mpr hM.isRegular
 
 protected theorem inv [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : M⁻¹.PosDef := by
