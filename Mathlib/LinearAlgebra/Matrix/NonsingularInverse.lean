@@ -333,7 +333,7 @@ theorem mulVec_surjective_iff_exists_right_inverse
 
 end Semiring
 
-variable [DecidableEq m] {R K : Type*} [CommRing R] [Field K] [Fintype m]
+variable [DecidableEq m] {R K : Type*} [CommRing R] [Ring K] [Fintype m]
 
 theorem vecMul_surjective_iff_isUnit {A : Matrix m m R} :
     Function.Surjective A.vecMul ↔ IsUnit A := by
@@ -343,22 +343,18 @@ theorem mulVec_surjective_iff_isUnit {A : Matrix m m R} :
     Function.Surjective A.mulVec ↔ IsUnit A := by
   rw [mulVec_surjective_iff_exists_right_inverse, isUnit_iff_exists_inv]
 
-theorem vecMul_injective_iff_isUnit {A : Matrix m m K} :
+theorem vecMul_injective_iff_isUnit [IsArtinianRing K] {A : Matrix m m K} :
     Function.Injective A.vecMul ↔ IsUnit A := by
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [← vecMul_surjective_iff_isUnit]
-    exact LinearMap.surjective_of_injective (f := A.vecMulLinear) h
-  exact vecMul_injective_of_isUnit h
+  rw [IsArtinianRing.isUnit_iff_isRightRegular, isRightRegular_iff_vecMul_injective]
 
-theorem mulVec_injective_iff_isUnit {A : Matrix m m K} :
+theorem mulVec_injective_iff_isUnit [IsArtinianRing R] {A : Matrix m m R} :
     Function.Injective A.mulVec ↔ IsUnit A := by
   rw [← isUnit_transpose, ← vecMul_injective_iff_isUnit]
   simp_rw [vecMul_transpose]
 
-theorem linearIndependent_row_iff_isUnit {R : Type*} [Ring R] [IsArtinianRing R]
-    {A : Matrix m m R} : LinearIndependent R A.row ↔ IsUnit A := by
-  rw [IsArtinianRing.isUnit_iff_isRightRegular, isRightRegular_iff_vecMul_injective,
-    vecMul_injective_iff]
+theorem linearIndependent_row_iff_isUnit [IsArtinianRing K] {A : Matrix m m K} :
+    LinearIndependent K A.row ↔ IsUnit A := by
+  rw [← vecMul_injective_iff_isUnit, vecMul_injective_iff]
 
 @[deprecated (since := "2026-09-21")] alias linearIndependent_rows_iff_isUnit :=
   linearIndependent_row_iff_isUnit
@@ -378,16 +374,16 @@ theorem mulVec_surjective_of_invertible (A : Matrix m m R) [Invertible A] :
     Function.Surjective A.mulVec :=
   mulVec_surjective_iff_isUnit.2 <| isUnit_of_invertible A
 
-theorem vecMul_injective_of_invertible (A : Matrix m m K) [Invertible A] :
+theorem vecMul_injective_of_invertible [IsArtinianRing K] (A : Matrix m m K) [Invertible A] :
     Function.Injective A.vecMul :=
   vecMul_injective_iff_isUnit.2 <| isUnit_of_invertible A
 
-theorem mulVec_injective_of_invertible (A : Matrix m m K) [Invertible A] :
+theorem mulVec_injective_of_invertible [IsArtinianRing R] (A : Matrix m m R) [Invertible A] :
     Function.Injective A.mulVec :=
   mulVec_injective_iff_isUnit.2 <| isUnit_of_invertible A
 
-theorem linearIndependent_row_of_invertible {R : Type*} [Ring R] [IsArtinianRing R]
-    (A : Matrix m m R) [Invertible A] : LinearIndependent R A.row :=
+theorem linearIndependent_row_of_invertible [IsArtinianRing K] (A : Matrix m m K) [Invertible A] :
+    LinearIndependent K A.row :=
   linearIndependent_row_iff_isUnit.2 <| isUnit_of_invertible A
 
 @[deprecated (since := "2026-09-21")] alias linearIndependent_rows_of_invertible :=
