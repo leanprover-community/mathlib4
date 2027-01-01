@@ -15,10 +15,7 @@ import Mathlib.LinearAlgebra.Matrix.CharP
 
 public section
 
-
 open Polynomial Matrix
-
-open scoped Polynomial
 
 variable {n : Type*} [DecidableEq n] [Fintype n]
 

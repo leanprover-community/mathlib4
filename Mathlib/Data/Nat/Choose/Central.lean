@@ -29,7 +29,6 @@ This file proves properties of the central binomial coefficients (that is, `Nat.
 
 @[expose] public section
 
-
 namespace Nat
 
 /-- The central binomial coefficient, `Nat.choose (2 * n) n`.
@@ -90,10 +89,10 @@ theorem succ_mul_centralBinom_succ (n : ℕ) :
 
 /-- An exponential lower bound on the central binomial coefficient.
 This bound is of interest because it appears in
-[Tochiori's refinement of Erdős's proof of Bertrand's postulate][tochiori_bertrand].
+{cite "tochiori_bertrand"}[Tochiori's refinement of Erdős's proof of Bertrand's postulate].
 -/
 theorem four_pow_lt_mul_centralBinom (n : ℕ) (n_big : 4 ≤ n) : 4 ^ n < n * centralBinom n := by
-  induction n using Nat.strong_induction_on with | _ n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rcases lt_trichotomy n 4 with (hn | rfl | hn)
   · clear IH; exact False.elim ((not_lt.2 n_big) hn)
   · simp [centralBinom, choose]
@@ -120,7 +119,7 @@ theorem four_pow_le_two_mul_self_mul_centralBinom :
       4 ^ (n + 4) ≤ (n + 4) * centralBinom (n + 4) :=
         (four_pow_lt_mul_centralBinom _ le_add_self).le
       _ ≤ 2 * (n + 4) * centralBinom (n + 4) := by
-        rw [mul_assoc]; refine Nat.le_mul_of_pos_left _ zero_lt_two
+        rw [mul_assoc]; exact Nat.le_mul_of_pos_left _ zero_lt_two
 
 theorem four_pow_le_two_mul_add_one_mul_centralBinom (n : ℕ) :
     4 ^ n ≤ (2 * n + 1) * centralBinom n := by
@@ -134,6 +133,10 @@ theorem four_pow_le_two_mul_add_one_mul_centralBinom (n : ℕ) :
 theorem four_pow_le_two_mul_add_one_mul_central_binom (n : ℕ) :
     4 ^ n ≤ (2 * n + 1) * (2 * n).choose n :=
   four_pow_le_two_mul_add_one_mul_centralBinom n
+
+lemma four_pow_le_add_one_mul_choose (n : ℕ) : 4 ^ n ≤ (n + 1) * (2 * n + 1).choose n :=
+  (four_pow_le_two_mul_add_one_mul_centralBinom n).trans_eq (by
+    rw [centralBinom, add_one_mul_choose_eq, choose_symm_half, mul_comm])
 
 theorem two_dvd_centralBinom_succ (n : ℕ) : 2 ∣ centralBinom (n + 1) := by
   use (n + 1 + n).choose n

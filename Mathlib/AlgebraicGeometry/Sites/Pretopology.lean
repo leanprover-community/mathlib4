@@ -14,7 +14,7 @@ Given a multiplicative morphism property `P` that is stable under base change, w
 associated (pre)topology on the category of schemes, where coverings are given
 by jointly surjective families of morphisms satisfying `P`.
 
-## Implementation details
+## Implementation notes
 
 The pretopology is obtained from the precoverage `AlgebraicGeometry.Scheme.precoverage` defined in
 `Mathlib.AlgebraicGeometry.Sites.MorphismProperty`. The definition is postponed to this file,
@@ -95,7 +95,7 @@ def jointlySurjectiveTopology : GrothendieckTopology Scheme.{u} :=
   jointlySurjectivePretopology.toGrothendieck.copy
     (fun X ↦ {s | ↑s ∈ jointlySurjectivePretopology X}) <|
     funext fun _ ↦ Set.ext fun s ↦
-      ⟨fun ⟨_, hp, hps⟩ x ↦ let ⟨Y, u, hu, hmem⟩ := hp x;
+      ⟨fun ⟨_, hp, hps⟩ x ↦ let ⟨Y, u, hu, hmem⟩ := hp x
         ⟨Y, u, Presieve.map_monotone hps _ _ hu, hmem⟩,
       fun hs ↦ ⟨s, hs, le_rfl⟩⟩
 

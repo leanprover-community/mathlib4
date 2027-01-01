@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Join.Basic
 In this file, we promote the join construction to two pseudofunctors
 `Join.pseudofunctorLeft` and `Join.pseudofunctorRight`, expressing its pseudofunctoriality in
 each variable.
-
 -/
 
 @[expose] public section
@@ -30,7 +29,6 @@ open CategoryTheory.Functor
 
 section
 variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* D]
-
 
 variable (A) in
 /-- The structural isomorphism for composition of `pseudofunctorRight`. -/

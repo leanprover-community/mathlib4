@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.Regular.Basic
+public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.Algebra.Ring.Basic
 
 import Mathlib.Algebra.Regular.Opposite
@@ -62,10 +63,15 @@ theorem IsRightRegular.isUnit_of_finite (h : IsRightRegular r) : IsUnit r := by
   rwa [IsUnit.isUnit_iff_mulRight_bijective, ← Finite.injective_iff_bijective]
 
 theorem isRegular_iff_isUnit_of_finite : IsRegular r ↔ IsUnit r where
-  mp h := h.1.isUnit_of_finite
+  mp h := h.left.isUnit_of_finite
   mpr h := h.isRegular
 
 end Monoid
+
+theorem nonZeroDivisors_le_comap_toRingHom {G A : Type*} [Group G] [Semiring A]
+    [MulSemiringAction G A] (g : G) :
+    nonZeroDivisors A ≤ (nonZeroDivisors A).comap (MulSemiringAction.toRingHom G A g) :=
+  fun _ ↦ smul_mem_nonZeroDivisors g
 
 section Ring
 
@@ -81,11 +87,11 @@ lemma isRegular_iff_mem_nonZeroDivisors : IsRegular r ↔ r ∈ R⁰ := isRegula
 
 lemma le_nonZeroDivisorsLeft_iff_isLeftRegular {S : Submonoid R} :
     S ≤ nonZeroDivisorsLeft R ↔ ∀ s : S, IsLeftRegular (s : R) := by
-  simp_rw [IsConcreteLE.le_iff, isLeftRegular_iff_mem_nonZeroDivisorsLeft, Subtype.forall]
+  simp_rw [le_iff_mem_imp_mem, isLeftRegular_iff_mem_nonZeroDivisorsLeft, Subtype.forall]
 
 lemma le_nonZeroDivisorsRight_iff_isRightRegular {S : Submonoid R} :
     S ≤ nonZeroDivisorsRight R ↔ ∀ s : S, IsRightRegular (s : R) := by
-  simp_rw [IsConcreteLE.le_iff, isRightRegular_iff_mem_nonZeroDivisorsRight, Subtype.forall]
+  simp_rw [le_iff_mem_imp_mem, isRightRegular_iff_mem_nonZeroDivisorsRight, Subtype.forall]
 
 lemma le_nonZeroDivisors_iff_isRegular {S : Submonoid R} :
     S ≤ R⁰ ↔ ∀ s : S, IsRegular (s : R) := by

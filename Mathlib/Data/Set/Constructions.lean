@@ -21,11 +21,9 @@ set of subsets of `α` which is closed under finite intersections.
 
 `finiteInterClosure S` is endowed with a term of type `FiniteInter` using
 `finiteInterClosure_finiteInter`.
-
 -/
 
 public section
-
 
 variable {α : Type*} (S : Set (Set α))
 
@@ -116,7 +114,7 @@ open Set
 
 theorem mk₂ (h : ∀ ⦃s⦄, s ∈ S → ∀ ⦃t⦄, t ∈ S → s ∩ t ∈ S) :
     FiniteInter (insert (univ : Set α) S) where
-  univ_mem := Set.mem_insert Set.univ S
+  univ_mem := mem_insert_self Set.univ S
   inter_mem s hs t ht := by aesop
 
 end FiniteInter

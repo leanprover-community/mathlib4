@@ -15,8 +15,6 @@ public import Mathlib.Algebra.Module.Rat
 
 @[expose] public section
 
-open Function
-
 variable {M M₂ : Type*}
 
 /-- Reinterpret an additive homomorphism as a `ℚ`-linear map. -/

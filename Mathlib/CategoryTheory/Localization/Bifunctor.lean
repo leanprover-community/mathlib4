@@ -25,7 +25,6 @@ If `L₁ : C₁ ⥤ D₁` and `L₂ : C₂ ⥤ D₂` are localization functors f
 respectively, and `F : C₁ ⥤ C₂ ⥤ E` satisfies `MorphismProperty.IsInvertedBy₂ W₁ W₂ F`,
 we introduce `Localization.lift₂ F hF L₁ L₂ : D₁ ⥤ D₂ ⥤ E` which is a bifunctor
 which lifts `F`.
-
 -/
 
 @[expose] public section
@@ -34,8 +33,8 @@ namespace CategoryTheory
 
 open Category CategoryTheory.Functor
 
-variable {C₁ C₂ D₁ D₂ E E' : Type*} [Category* C₁] [Category* C₂]
-  [Category* D₁] [Category* D₂] [Category* E] [Category* E']
+variable {C₁ C₂ D₁ D₂ E : Type*} [Category* C₁] [Category* C₂]
+  [Category* D₁] [Category* D₂] [Category* E]
 
 namespace MorphismProperty
 
@@ -134,8 +133,6 @@ section
 
 variable (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂)
   (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
-  [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
-  [W₁.ContainsIdentities] [W₂.ContainsIdentities]
   (F : C₁ ⥤ C₂ ⥤ E) (F' : D₁ ⥤ D₂ ⥤ E)
   [Lifting₂ L₁ L₂ W₁ W₂ F F']
 

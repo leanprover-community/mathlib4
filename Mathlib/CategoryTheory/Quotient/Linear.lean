@@ -18,7 +18,6 @@ is an additive functor. In this file, assuming moreover that `C` is an `R`-linea
 and that the relation `r` is compatible with the scalar multiplication by any `a : R`, we
 show that `Quotient r` is an `R`-linear category and that `functor r : C ⥤ Quotient r`
 is an `R`-linear functor.
-
 -/
 
 @[expose] public section
@@ -47,7 +46,6 @@ lemma smul_eq (hr : ∀ (a : R) ⦃X Y : C⦄ (f₁ f₂ : X ⟶ Y) (_ : r f₁ 
     (a : R) {X Y : C} (f : X ⟶ Y) :
     letI := smul r hr
     a • (functor r).map f = (functor r).map (a • f) := rfl
-
 
 /-- Auxiliary definition for `Quotient.Linear.module`. -/
 @[instance_reducible]

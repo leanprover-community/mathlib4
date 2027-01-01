@@ -24,12 +24,11 @@ triangulated category and `C` an abelian category. However, the definition
 ease the formalization of the compatibilities with shifts of the
 functors `C ⥤ CochainComplex C ℤ` (or `C ⥤ DerivedCategory C` (TODO))
 which sends an object `X : C` to a complex where `X` sits in a single degree.
-
 -/
 
 @[expose] public section
 
-open CategoryTheory Category ZeroObject Limits Functor
+open CategoryTheory Category Functor
 
 variable (C D E E' : Type*) [Category* C] [Category* D] [Category* E] [Category* E']
   (A : Type*) [AddMonoid A] [HasShift D A] [HasShift E A] [HasShift E' A]

@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Sites.Coherent.ReflectsPreregular
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
 /-!
-
 # Categories of coherent sheaves
 
 Given a fully faithful functor `F : C ⥤ D` into a precoherent category, which preserves and reflects
@@ -30,7 +29,6 @@ We give the corresponding result for the regular topology as well (see
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -92,7 +90,7 @@ lemma eq_induced : haveI := F.reflects_precoherent
   rw [← exists_effectiveEpiFamily_iff_mem_induced F X]
   rw [← coherentTopology.mem_sieves_iff_hasEffectiveEpiFamily S]
 
-instance : haveI := F.reflects_precoherent;
+instance : haveI := F.reflects_precoherent
     F.IsDenseSubsite (coherentTopology C) (coherentTopology D) where
   functorPushforward_mem_iff := by simp [eq_induced F]
 
@@ -192,7 +190,7 @@ lemma eq_induced : haveI := F.reflects_preregular
   rw [← exists_effectiveEpi_iff_mem_induced F X]
   rw [← mem_sieves_iff_hasEffectiveEpi S]
 
-instance : haveI := F.reflects_preregular;
+instance : haveI := F.reflects_preregular
     F.IsDenseSubsite (regularTopology C) (regularTopology D) where
   functorPushforward_mem_iff := by simp [eq_induced F]
 
@@ -258,7 +256,6 @@ theorem isSheaf_iff_extensiveSheaf_of_projective [Preregular C] [FinitaryExtensi
     IsSheaf (coherentTopology C) F ↔ IsSheaf (extensiveTopology C) F := by
   rw [isSheaf_iff_preservesFiniteProducts_of_projective, isSheaf_iff_preservesFiniteProducts]
 
-set_option backward.defeqAttrib.useBackward true in
 /--
 The categories of coherent sheaves and extensive sheaves on `C` are equivalent if `C` is
 preregular, finitary extensive, and every object is projective.

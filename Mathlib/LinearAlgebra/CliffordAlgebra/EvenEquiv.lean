@@ -34,14 +34,12 @@ This file provides some notable isomorphisms regarding the even subalgebra, `Cli
 
 @[expose] public section
 
-
 namespace CliffordAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M)
 
 /-! ### Constructions needed for `CliffordAlgebra.equivEven` -/
-
 
 namespace EquivEven
 
@@ -70,7 +68,6 @@ theorem e0_mul_e0 : e0 Q * e0 Q = -1 :=
 theorem v_sq_scalar (m : M) : v Q m * v Q m = algebraMap _ _ (Q m) :=
   (ι_sq_scalar _ _).trans <| by simp
 
-set_option backward.defeqAttrib.useBackward true in
 theorem neg_e0_mul_v (m : M) : -(e0 Q * v Q m) = v Q m * e0 Q := by
   refine neg_eq_of_add_eq_zero_right ((ι_mul_ι_add_swap _ _).trans ?_)
   simp [QuadraticMap.polar]
@@ -225,10 +222,9 @@ def evenToNeg (Q' : QuadraticForm R M) (h : Q' = -Q) :
   even.lift Q
     { bilin := -(even.ι Q' :).bilin
       contract := fun m => by
-        simp_rw [LinearMap.neg_apply, EvenHom.contract, h, neg_apply, map_neg, neg_neg]
+        simp_rw [neg_apply, EvenHom.contract, h, neg_apply, map_neg, neg_neg]
       contract_mid := fun m₁ m₂ m₃ => by
-        simp_rw [LinearMap.neg_apply, neg_mul_neg, EvenHom.contract_mid, h, neg_apply, smul_neg,
-          neg_smul] }
+        simp_rw [neg_apply, neg_mul_neg, EvenHom.contract_mid, h, neg_apply, smul_neg, neg_smul] }
 
 @[simp]
 theorem evenToNeg_ι (Q' : QuadraticForm R M) (h : Q' = -Q) (m₁ m₂ : M) :
@@ -240,9 +236,11 @@ theorem evenToNeg_comp_evenToNeg (Q' : QuadraticForm R M) (h : Q' = -Q) (h' : Q 
   ext m₁ m₂ : 4
   simp [evenToNeg_ι]
 
-/-- The even subalgebras of the algebras with quadratic form `Q` and `-Q` are isomorphic.
+/--
+The even subalgebras of the algebras with quadratic form `Q` and `-Q` are isomorphic.
 
-Stated another way, `𝒞ℓ⁺(p,q,r)` and `𝒞ℓ⁺(q,p,r)` are isomorphic. -/
+Stated another way, `𝒞ℓ⁺(p,q,r)` and `𝒞ℓ⁺(q,p,r)` are isomorphic.
+-/
 @[simps!]
 def evenEquivEvenNeg : CliffordAlgebra.even Q ≃ₐ[R] CliffordAlgebra.even (-Q) :=
   AlgEquiv.ofAlgHom (evenToNeg Q _ rfl) (evenToNeg (-Q) _ (neg_neg _).symm)

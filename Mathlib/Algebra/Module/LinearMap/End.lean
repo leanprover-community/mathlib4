@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Module.Equiv.Opposite
+public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.Torsion.Free
 
 /-!
@@ -32,7 +33,7 @@ universe u v
 abbrev Module.End (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] :=
   M →ₗ[R] M
 
-variable {R R₂ S M M₁ M₂ M₃ N₁ : Type*}
+variable {R R₂ S M M₁ M₂ N₁ : Type*}
 
 open Function LinearMap
 
@@ -46,20 +47,26 @@ variable [Semiring R] [AddCommMonoid M] [AddCommGroup N₁] [Module R M] [Module
 
 instance : One (Module.End R M) := ⟨LinearMap.id⟩
 
+instance : IsOneApplyEqSelf (End R M) where
+
 instance : Mul (Module.End R M) := ⟨fun f g => LinearMap.comp f g⟩
+
+instance : IsMulApplyEqComp (End R M) where
 
 theorem one_eq_id : (1 : Module.End R M) = .id := rfl
 
 theorem mul_eq_comp (f g : Module.End R M) : f * g = f.comp g := rfl
 
-@[simp]
-theorem one_apply (x : M) : (1 : Module.End R M) x = x := rfl
+@[deprecated one_apply_eq_self +typeChanged (since := "2026-10-26")]
+protected theorem one_apply (x : M) : (1 : Module.End R M) x = x := rfl
 
-@[simp]
-theorem mul_apply (f g : Module.End R M) (x : M) : (f * g) x = f (g x) := rfl
+@[deprecated mul_apply_eq_comp +typeChanged (since := "2026-10-26")]
+protected theorem mul_apply (f g : Module.End R M) (x : M) : (f * g) x = f (g x) := rfl
 
+@[deprecated FunLike.coe_one_eq_id +typeChanged (since := "2026-10-26")]
 theorem coe_one : ⇑(1 : Module.End R M) = _root_.id := rfl
 
+@[deprecated FunLike.coe_mul_eq_comp +typeChanged (since := "2026-10-26")]
 theorem coe_mul (f g : Module.End R M) : ⇑(f * g) = f ∘ g := rfl
 
 instance instNontrivial [Nontrivial M] : Nontrivial (Module.End R M) := by
@@ -83,9 +90,10 @@ instance instSemiring : Semiring (Module.End R M) where
   natCast_zero := zero_smul ℕ (1 : M →ₗ[R] M)
   natCast_succ := fun n ↦ AddMonoid.nsmul_succ n (1 : M →ₗ[R] M)
 
-/-- See also `Module.End.natCast_def`. -/
-@[simp]
-theorem natCast_apply (n : ℕ) (m : M) : (↑n : Module.End R M) m = n • m := rfl
+instance : IsNatCastApplyEqSMul (End R M) where
+
+@[deprecated natCast_apply_eq_smul +typeChanged (since := "2026-10-26")]
+protected theorem natCast_apply (n : ℕ) (m : M) : (↑n : Module.End R M) m = n • m := rfl
 
 @[simp]
 theorem ofNat_apply (n : ℕ) [n.AtLeastTwo] (m : M) :
@@ -96,9 +104,10 @@ instance instRing : Ring (Module.End R N₁) where
   intCast_ofNat := natCast_zsmul _
   intCast_negSucc := negSucc_zsmul _
 
-/-- See also `Module.End.intCast_def`. -/
-@[simp]
-theorem intCast_apply (z : ℤ) (m : N₁) : (z : Module.End R N₁) m = z • m :=
+instance : IsIntCastApplyEqSMul (End R N₁) where
+
+@[deprecated intCast_apply_eq_smul +typeChanged (since := "2026-10-26")]
+protected theorem intCast_apply (z : ℤ) (m : N₁) : (z : Module.End R N₁) m = z • m :=
   rfl
 
 section
@@ -125,13 +134,16 @@ theorem isUnit_inv_apply_apply_of_isUnit {f : End R M} (h : IsUnit f) (x : M) :
     h.unit.inv (f x) = x :=
   (by simp : (h.unit.inv * f) x = x)
 
+@[deprecated FunLike.coe_pow_eq_iterate +typeChanged (since := "2026-10-26")]
 theorem coe_pow (f : End R M) (n : ℕ) : ⇑(f ^ n) = f^[n] := hom_coe_pow _ rfl (fun _ _ ↦ rfl) _ _
 
-theorem pow_apply (f : End R M) (n : ℕ) (m : M) : (f ^ n) m = f^[n] m := congr($(coe_pow f n) m)
+@[deprecated pow_apply_eq_iterate +typeChanged (since := "2026-10-26")]
+protected theorem pow_apply (f : End R M) (n : ℕ) (m : M) : (f ^ n) m = f^[n] m :=
+  congr($(coe_pow f n) m)
 
 theorem pow_map_zero_of_le {f : End R M} {m : M} {k l : ℕ} (hk : k ≤ l)
     (hm : (f ^ k) m = 0) : (f ^ l) m = 0 := by
-  rw [← Nat.sub_add_cancel hk, pow_add, mul_apply, hm, map_zero]
+  rw [← Nat.sub_add_cancel hk, pow_add, mul_apply_eq_comp, hm, map_zero]
 
 theorem commute_pow_left_of_commute
     [Semiring R₂] [AddCommMonoid M₂] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
@@ -176,7 +188,8 @@ theorem injective_of_iterate_injective {n : ℕ} (hn : n ≠ 0) (h : Injective (
 
 theorem surjective_of_iterate_surjective {n : ℕ} (hn : n ≠ 0) (h : Surjective (f' ^ n)) :
     Surjective f' := by
-  rw [← Nat.succ_pred_eq_of_pos (Nat.pos_iff_ne_zero.mpr hn), pow_succ', coe_mul] at h
+  rw [← Nat.succ_pred_eq_of_pos (Nat.pos_iff_ne_zero.mpr hn), pow_succ',
+    FunLike.coe_mul_eq_comp] at h
   exact Surjective.of_comp h
 
 /-- Scalar multiplication on the left, as a linear map. -/
@@ -192,7 +205,6 @@ end
 
 /-! ## Action by a module endomorphism. -/
 
-
 /-- The tautological action by `Module.End R M` (aka `M →ₗ[R] M`) on `M`.
 
 This generalizes `Function.End.applyMulAction`. -/
@@ -200,8 +212,8 @@ instance applyModule : Module (Module.End R M) M where
   smul := (· ·)
   smul_zero := map_zero
   smul_add := map_add
-  add_smul := LinearMap.add_apply
-  zero_smul := (LinearMap.zero_apply : ∀ m, (0 : M →ₗ[R] M) m = 0)
+  add_smul := add_apply
+  zero_smul := zero_apply
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
@@ -260,9 +272,11 @@ section Module
 variable (R M) [Semiring R] [AddCommMonoid M] [Module R M]
 variable [Semiring S] [Module S M] [SMulCommClass S R M]
 
-/-- Each element of the semiring defines a module endomorphism.
+/--
+Each element of the semiring defines a module endomorphism.
 
-This is a stronger version of `DistribMulAction.toModuleEnd`. -/
+This is a stronger version of `DistribMulAction.toModuleEnd`.
+-/
 @[simps]
 def Module.toModuleEnd : S →+* Module.End R M :=
   { DistribMulAction.toModuleEnd R M with
@@ -344,15 +358,17 @@ variable [Module R M] [Module R M₁] [Module R M₂] [Module S M₁] [Module S 
 variable [SMulCommClass R S M₁] [SMulCommClass R S M₂]
 variable (S)
 
-/-- Applying a linear map at `v : M`, seen as `S`-linear map from `M →ₗ[R] M₂` to `M₂`.
+/--
+Applying a linear map at `v : M`, seen as `S`-linear map from `M →ₗ[R] M₂` to `M₂`.
 
-See `LinearMap.applyₗ` for a version where `S = R`. -/
+See `LinearMap.applyₗ` for a version where `S = R`.
+-/
 @[simps]
 def applyₗ' : M →+ (M →ₗ[R] M₂) →ₗ[S] M₂ where
   toFun v :=
     { toFun := fun f => f v
-      map_add' := fun f g => f.add_apply g v
-      map_smul' := fun x f => f.smul_apply x v }
+      map_add' := fun f g => add_apply f g v
+      map_smul' := fun x f => smul_apply f x v }
   map_zero' := LinearMap.ext fun f => f.map_zero
   map_add' _ _ := LinearMap.ext fun f => f.map_add _ _
 
@@ -373,14 +389,15 @@ end Module
 
 section CommSemiring
 
-variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
-variable [Module R M] [Module R M₂] [Module R M₃]
-variable (f : M →ₗ[R] M₂)
+variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂]
+variable [Module R M] [Module R M₂]
 
-/-- Applying a linear map at `v : M`, seen as a linear map from `M →ₗ[R] M₂` to `M₂`.
+/--
+Applying a linear map at `v : M`, seen as a linear map from `M →ₗ[R] M₂` to `M₂`.
 See also `LinearMap.applyₗ'` for a version that works with two different semirings.
 
-This is the `LinearMap` version of `toAddMonoidHom.eval`. -/
+This is the `LinearMap` version of `toAddMonoidHom.eval`.
+-/
 @[simps]
 def applyₗ : M →ₗ[R] (M →ₗ[R] M₂) →ₗ[R] M₂ :=
   { applyₗ' R with
@@ -392,7 +409,8 @@ The family of linear maps `M₂ → M` parameterised by `f ∈ M₂ → R`, `x �
 
 This is also known as a rank-one operator.
 See `ContinuousLinearMap.smulRightL` for the continuous version of this, and see
-`InnerProductSpace.rankOne` for the rank-one operator on Hilbert spaces. -/
+`InnerProductSpace.rankOne` for the rank-one operator on Hilbert spaces.
+-/
 def smulRightₗ : (M₂ →ₗ[R] R) →ₗ[R] M →ₗ[R] M₂ →ₗ[R] M where
   toFun f :=
     { toFun := LinearMap.smulRight f

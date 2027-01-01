@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Sites.Monoidal
 public import Mathlib.Condensed.Light.Module
 
 /-!
-
 # Closed symmetric monoidal structure on light condensed modules
 
 We define a symmetric monoidal structure on light condensed modules by localizing the symmetric
@@ -26,7 +25,8 @@ universe u
 
 noncomputable section
 
-open CategoryTheory Monoidal Sheaf MonoidalCategory MonoidalClosed MonoidalClosed.FunctorCategory
+open CategoryTheory Monoidal Sheaf
+open scoped MonoidalClosed.FunctorCategory
 
 namespace LightCondensed
 

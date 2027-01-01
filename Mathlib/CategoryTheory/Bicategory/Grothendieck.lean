@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
 Given a category `𝒮` and any pseudofunctor `F` from `𝒮` to `Cat`, we associate to it a category
 `∫ F`, defined as follows:
+
 * Objects: pairs `(S, a)` where `S` is an object of the base category and `a` is an object of the
   category `F(S)`.
 * Morphisms: morphisms `(R, b) ⟶ (S, a)` are defined as pairs `(f, h)` where `f : R ⟶ S` is a
@@ -22,6 +23,7 @@ Given a category `𝒮` and any pseudofunctor `F` from `𝒮` to `Cat`, we assoc
 
 The category `∫ F` is equipped with a projection functor `∫ F ⥤ 𝒮`,
 given by projecting to the first factors, i.e.
+
 * On objects, it sends `(S, a)` to `S`
 * On morphisms, it sends `(f, h)` to `f`
 
@@ -29,6 +31,7 @@ given by projecting to the first factors, i.e.
 
 Given a category `𝒮` and any pseudofunctor `F` from `𝒮ᵒᵖ` to `Cat`,
 we associate to it a category `∫ᶜ F`, defined as follows:
+
 * Objects: pairs `(S, a)` where `S` is an object of the base category and `a` is an object of the
   category `F(S)`.
 * Morphisms: morphisms `(R, b) ⟶ (S, a)` are defined as pairs `(f, h)` where `f : R ⟶ S` is a
@@ -36,6 +39,7 @@ we associate to it a category `∫ᶜ F`, defined as follows:
 
 The category `∫ᶜ F` is equipped with a functor `∫ᶜ F ⥤ 𝒮`,
 given by projecting to the first factors, i.e.
+
 * On objects, it sends `(S, a)` to `S`
 * On morphisms, it sends `(f, h)` to `f`
 
@@ -46,7 +50,7 @@ The name `Grothendieck` is reserved for the construction on covariant pseudofunc
 This is consistent with the convention for the Grothendieck construction on 1-functors
 `CategoryTheory.Grothendieck`.
 
-## Future work / TODO
+## TODO
 
 1. Once the bicategory of pseudofunctors has been defined, show that this construction forms a
    pseudofunctor from `LocallyDiscrete 𝒮 ⥤ᵖ Catᵒᵖ` to `Cat`.
@@ -54,9 +58,9 @@ This is consistent with the convention for the Grothendieck construction on 1-fu
    `Pseudofunctor.Grothendieck`.
 
 ## References
-[Vistoli2008] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
-Angelo Vistoli
 
+* {cite "vistoli2004"}[A. Vistoli,
+  _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/
 
 @[expose] public section
@@ -65,7 +69,7 @@ namespace CategoryTheory.Pseudofunctor
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory.Functor Category Opposite Discrete Bicategory StrongTrans
+open CategoryTheory.Functor Category Opposite Bicategory StrongTrans
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 
@@ -150,8 +154,6 @@ instance category : Category (∫ F) where
     · simp
     · simp [mapComp_assoc_right_hom_app_assoc, Strict.associator_eqToIso]
 
-variable (F)
-
 /-- The projection `∫ F ⥤ 𝒮` given by projecting both objects and homs to the first factor. -/
 @[simps]
 def forget (F : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}) : ∫ F ⥤ 𝒮 where
@@ -163,10 +165,9 @@ section
 attribute [local simp]
   Strict.leftUnitor_eqToIso Strict.rightUnitor_eqToIso Strict.associator_eqToIso
 
-variable {F} {G : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
+variable {G : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
   {H : Pseudofunctor (LocallyDiscrete 𝒮) Cat.{v₂, u₂}}
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The Grothendieck construction is functorial: a strong natural transformation `α : F ⟶ G`
 induces a functor `Grothendieck.map : ∫ F ⥤ ∫ G`. -/
@@ -176,9 +177,9 @@ def map (α : F ⟶ G) : ∫ F ⥤ ∫ G where
     base := a.base
     fiber := (α.app ⟨a.base⟩).toFunctor.obj a.fiber }
   map {a b} f := {
-    base := f.1
-    fiber := (α.naturality f.1.toLoc).inv.toNatTrans.app a.fiber ≫
-      (α.app ⟨b.base⟩).toFunctor.map f.2 }
+    base := f.base
+    fiber := (α.naturality f.base.toLoc).inv.toNatTrans.app a.fiber ≫
+      (α.app ⟨b.base⟩).toFunctor.map f.fiber }
   map_id a := by
     ext
     · dsimp
@@ -310,8 +311,6 @@ instance category : Category (∫ᶜ F) where
     · simp
     · simp [← NatTrans.naturality_assoc, F.mapComp_assoc_right_inv_app, Strict.associator_eqToIso]
 
-variable (F)
-
 /-- The projection `∫ᶜ F ⥤ 𝒮` given by projecting both objects and homs to the first factor. -/
 @[simps]
 def forget (F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}) : ∫ᶜ F ⥤ 𝒮 where
@@ -323,10 +322,9 @@ section
 attribute [local simp]
   Strict.leftUnitor_eqToIso Strict.rightUnitor_eqToIso Strict.associator_eqToIso
 
-variable {F} {G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
+variable {G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
   {H : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The CoGrothendieck construction is functorial: a strong natural transformation `α : F ⟶ G`
 induces a functor `CoGrothendieck.map : ∫ᶜ F ⥤ ∫ᶜ G`. -/
@@ -336,9 +334,9 @@ def map (α : F ⟶ G) : ∫ᶜ F ⥤ ∫ᶜ G where
     base := a.base
     fiber := (α.app ⟨op a.base⟩).toFunctor.obj a.fiber }
   map {a b} f := {
-    base := f.1
-    fiber := (α.app ⟨op a.base⟩).toFunctor.map f.2 ≫
-      (α.naturality f.1.op.toLoc).hom.toNatTrans.app b.fiber }
+    base := f.base
+    fiber := (α.app ⟨op a.base⟩).toFunctor.map f.fiber ≫
+      (α.naturality f.base.op.toLoc).hom.toNatTrans.app b.fiber }
   map_id a := by
     ext1
     · dsimp

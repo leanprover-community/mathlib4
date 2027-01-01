@@ -395,12 +395,12 @@ theorem encard_commonNeighbors_le_edegree_right : (G.commonNeighbors u v).encard
 variable {G u v} in
 theorem Adj.encard_commonNeighbors_lt_edegree_left (hadj : G.Adj u v)
     (hfin : (G.commonNeighbors u v).Finite) : (G.commonNeighbors u v).encard < G.edegree u :=
-  hfin.encard_lt_encard hadj.commonNeighbors_ssubset_neighborSet_left
+  hfin.encard_lt_encard <| commonNeighbors_ssubset_neighborSet_left hadj
 
 variable {G u v} in
 theorem Adj.encard_commonNeighbors_lt_edegree_right (hadj : G.Adj u v)
     (hfin : (G.commonNeighbors u v).Finite) : (G.commonNeighbors u v).encard < G.edegree v :=
-  hfin.encard_lt_encard hadj.commonNeighbors_ssubset_neighborSet_right
+  hfin.encard_lt_encard <| commonNeighbors_ssubset_neighborSet_right hadj
 
 theorem edegree_map_apply (f : V ↪ W) : (G.map f).edegree (f v) = G.edegree v := by
   simp_rw [← encard_neighborSet, neighborSet_map, f.injective.encard_image]

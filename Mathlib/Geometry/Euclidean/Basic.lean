@@ -34,8 +34,7 @@ theorems that need it.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euclidean_space
-
+* {url}`https://en.wikipedia.org/wiki/Euclidean_space`
 -/
 
 public section
@@ -50,7 +49,6 @@ namespace EuclideanGeometry
 This section develops some geometrical definitions and results on
 Euclidean affine spaces.
 -/
-
 
 variable {V : Type*} {P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]

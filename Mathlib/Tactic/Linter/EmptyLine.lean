@@ -20,7 +20,7 @@ doc-string/module-doc.
 
 public meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Lean
 
@@ -30,7 +30,7 @@ def Substring.Raw.getRange : Substring.Raw → Syntax.Range
 
 namespace Syntax
 /-!
-### `Syntax` filters
+## `Syntax` filters
 -/
 
 /--

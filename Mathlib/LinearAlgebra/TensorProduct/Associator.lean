@@ -10,25 +10,22 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Associators and unitors for tensor products of modules over a commutative ring.
-
 -/
 
 @[expose] public section
 
 variable {R : Type*} [CommSemiring R]
-variable {R' : Type*} [Monoid R']
 variable {A M N P Q S T : Type*}
 variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P]
 variable [AddCommMonoid Q] [AddCommMonoid S] [AddCommMonoid T]
 variable [Module R M] [Module R N] [Module R Q] [Module R S] [Module R T]
-variable [DistribMulAction R' M]
-variable (M N)
+variable (M)
 
 namespace TensorProduct
 
 variable [Module R P]
 
-variable {M N}
+variable {M}
 
 section
 
@@ -112,8 +109,8 @@ theorem lid_eq_rid : TensorProduct.lid R R = TensorProduct.rid R R :=
 
 section CompatibleSMul
 
-variable (R A M N) [CommSemiring A] [Module A M] [Module A N]
-  [CompatibleSMul R A M N] [Module R A] [SMulCommClass R A A] [CompatibleSMul R A A M]
+variable (R A M N) [CommSemiring A] [Module A M]
+  [Module R A] [SMulCommClass R A A] [CompatibleSMul R A A M]
   [CompatibleSMul A R A M]
 
 /-- If the R- and A- action on A and M satisfy `CompatibleSMul` both ways,
@@ -133,8 +130,6 @@ lemma CompatibleSMul.of_algebraMap_surjective {A : Type*} [CommSemiring A] [Alge
     simp [smul_tmul]
 
 end CompatibleSMul
-
-open LinearMap
 
 section
 
@@ -221,7 +216,7 @@ def leftComm : M ⊗[R] (N ⊗[R] P) ≃ₗ[R] N ⊗[R] (M ⊗[R] P) :=
   let e₃ := TensorProduct.assoc R N M P
   e₁ ≪≫ₗ (e₂ ≪≫ₗ e₃)
 
-variable {M N P Q}
+variable {M N P}
 
 @[simp]
 theorem leftComm_tmul (m : M) (n : N) (p : P) : leftComm R M N P (m ⊗ₜ (n ⊗ₜ p)) = n ⊗ₜ (m ⊗ₜ p) :=
@@ -261,9 +256,10 @@ lemma rightComm_def : rightComm R M N P =
       (TensorProduct.assoc R _ _ _).symm := by
   apply LinearEquiv.toLinearMap_injective; ext; rfl
 
-variable (M N P Q)
+variable (M N P)
 
-/-- This special case is worth defining explicitly since it is useful for defining multiplication
+/--
+This special case is worth defining explicitly since it is useful for defining multiplication
 on tensor products of modules carrying multiplications (e.g., associative rings, Lie rings, ...).
 
 E.g., suppose `M = P` and `N = Q` and that `M` and `N` carry bilinear multiplications:
@@ -272,7 +268,8 @@ combined with this definition, yields a bilinear multiplication on `M ⊗ N`:
 `(M ⊗ N) ⊗ (M ⊗ N) → M ⊗ N`. In particular we could use this to define the multiplication in
 the `TensorProduct.semiring` instance (currently defined "by hand" using `TensorProduct.mul`).
 
-See also `mul_mul_mul_comm`. -/
+See also `mul_mul_mul_comm`.
+-/
 def tensorTensorTensorComm : M ⊗[R] N ⊗[R] (P ⊗[R] Q) ≃ₗ[R] M ⊗[R] P ⊗[R] (N ⊗[R] Q) :=
   (TensorProduct.assoc R (M ⊗[R] N) P Q).symm
     ≪≫ₗ congr (TensorProduct.rightComm R M N P) (.refl R Q)
@@ -304,7 +301,8 @@ theorem tensorTensorTensorComm_comp_map {V W : Type*}
 
 variable (M N P Q)
 
-/-- This special case is useful for describing the interplay between `dualTensorHomEquiv` and
+/--
+This special case is useful for describing the interplay between `dualTensorHomEquiv` and
 composition of linear maps.
 
 E.g., composition of linear maps gives a map `(M → N) ⊗ (N → P) → (M → P)`, and applying
@@ -338,9 +336,7 @@ variable [Module R P]
 
 namespace LinearMap
 
-variable {N}
-
-variable (g : P →ₗ[R] Q) (f : N →ₗ[R] P)
+variable (g : P →ₗ[R] Q)
 
 open TensorProduct (assoc lid rid)
 

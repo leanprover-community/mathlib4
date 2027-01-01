@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.ApplyWith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option autoImplicit true
 example (f : ∀ x : Nat, x = x → α) : α := by
   apply (config := {}) f
@@ -23,6 +26,7 @@ set_option warn.classDefReducibility false in
 def foo : Foo where
   val := 37
 
+set_option linter.concreteInstances false in
 def takeImplicit [f : Foo] : Nat :=
   f.val
 

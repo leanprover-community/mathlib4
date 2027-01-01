@@ -14,18 +14,16 @@ This file provides the basic API for covers of schemes. A cover of a scheme `X` 
 a morphism property `P` is a jointly surjective indexed family of scheme morphisms with
 target `X` all satisfying `P`.
 
-## Implementation details
+## Implementation notes
 
 The definition on the pullback of a cover along a morphism depends on results that
 are developed later in the import tree. Hence in this file, they have additional assumptions
 that will be automatically satisfied in later files. The motivation here is that we already
 know that these assumptions are satisfied for open immersions and hence the cover API for open
 immersions can be used to deduce these assumptions in the general case.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -50,8 +48,7 @@ abbrev Cover (K : Precoverage Scheme.{u}) := Precoverage.ZeroHypercover.{v} K
 
 variable {K}
 
-variable {X Y Z : Scheme.{u}} (𝒰 : X.Cover K) (f : X ⟶ Z) (g : Y ⟶ Z)
-variable [∀ x, HasPullback (𝒰.f x ≫ f) g]
+variable {X : Scheme.{u}}
 
 lemma Cover.exists_eq [JointlySurjective K] (𝒰 : X.Cover K) (x : X) :
     ∃ i y, 𝒰.f i y = x := by
@@ -165,7 +162,7 @@ def Cover.pushforwardIso [P.RespectsIso] [P.ContainsIdentities] [P.IsStableUnder
 
 /-- Adding map satisfying `P` into a cover gives another cover. -/
 @[simps toPreZeroHypercover]
-nonrec def Cover.add {X Y : Scheme.{u}} (𝒰 : X.Cover (precoverage P)) (f : Y ⟶ X)
+def Cover.add {X Y : Scheme.{u}} (𝒰 : X.Cover (precoverage P)) (f : Y ⟶ X)
     (hf : P f := by infer_instance) : X.Cover (precoverage P) where
   __ := 𝒰.toPreZeroHypercover.add f
   mem₀ := by

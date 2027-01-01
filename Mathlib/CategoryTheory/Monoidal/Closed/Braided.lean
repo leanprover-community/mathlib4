@@ -14,14 +14,13 @@ import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
 # Closed braided monoidal categories
 
 Interactions between monoidal closed and braided category structures.
-
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Category MonoidalCategory Limits
+open MonoidalCategory Limits
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 

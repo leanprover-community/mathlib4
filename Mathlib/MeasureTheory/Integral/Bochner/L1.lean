@@ -49,18 +49,15 @@ Note: `ₛ` is typed using `\_s`. Sometimes it shows as a box if the font is mis
 ## Tags
 
 Bochner integral, simple function, function space, Lebesgue dominated convergence theorem
-
 -/
 
 @[expose] public section
-
 
 assert_not_exists Differentiable
 
 noncomputable section
 
-open Filter ENNReal Set
-open scoped NNReal ENNReal MeasureTheory
+open ENNReal Set
 
 namespace MeasureTheory
 
@@ -183,7 +180,6 @@ Define the Bochner integral of simple functions of the type `α →ₛ β` where
 and prove basic properties of this integral.
 -/
 
-
 open Finset
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -226,7 +222,6 @@ theorem integral_const {m : MeasurableSpace α} (μ : Measure α) (y : F) :
       integral_eq_sum_of_subset <| (filter_subset _ _).trans (range_const_subset _ _)
     _ = μ.real univ • y := by simp [Set.preimage]
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem integral_piecewise_zero {m : MeasurableSpace α} (f : α →ₛ F) (μ : Measure α) {s : Set α}
     (hs : MeasurableSet s) : (piecewise s hs f 0).integral μ = f.integral (μ.restrict s) := by
@@ -315,7 +310,7 @@ theorem integral_add_measure {ν} (f : α →ₛ E) (hf : Integrable f (μ + ν)
   simp_rw [integral_def]
   refine setToSimpleFunc_add_left'
     (weightedSMul μ) (weightedSMul ν) (weightedSMul (μ + ν)) (fun s _ hμνs => ?_) hf
-  rw [lt_top_iff_ne_top, Measure.coe_add, Pi.add_apply, ENNReal.add_ne_top] at hμνs
+  rw [lt_top_iff_ne_top, add_apply, ENNReal.add_ne_top] at hμνs
   rw [weightedSMul_add_measure _ _ hμνs.1 hμνs.2]
 
 section Order
@@ -450,11 +445,9 @@ def integralCLM' : (α →₁ₛ[μ] E) →L[𝕜] E :=
 def integralCLM : (α →₁ₛ[μ] E) →L[ℝ] E :=
   integralCLM' α E ℝ μ
 
-variable {α E μ 𝕜}
+variable {α E μ}
 
 local notation "Integral" => integralCLM α E μ
-
-open ContinuousLinearMap
 
 theorem norm_Integral_le_one : ‖Integral‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one fun f ↦ by
@@ -533,7 +526,7 @@ def integralCLM : (α →₁[μ] E) →L[ℝ] E :=
   integralCLM' ℝ
 
 /-- The Bochner integral in L1 space -/
-irreducible_def integral : (α →₁[μ] E) → E :=
+@[no_expose] def integral : (α →₁[μ] E) → E :=
   integralCLM
 
 theorem integral_eq (f : α →₁[μ] E) : integral f = integralCLM f := by
@@ -559,8 +552,7 @@ variable (𝕜) in
 theorem integral_eq' (f : α →₁[μ] E) : integral f = integralCLM' 𝕜 f := by
   apply isClosed_property (simpleFunc.denseRange one_ne_top)
     (isClosed_eq _ (integralCLM' 𝕜).continuous) _ f
-  · simp_rw [integral_def]
-    exact (integralCLM (E := E)).continuous
+  · exact (integralCLM (E := E)).continuous
   intro f
   norm_cast
 
@@ -595,18 +587,22 @@ theorem integral_smul (c : 𝕜) (f : α →₁[μ] E) : integral (c • f) = c 
 theorem norm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖ ≤ 1 :=
   norm_setToL1_le (dominatedFinMeasAdditive_weightedSMul μ) zero_le_one
 
-theorem nnnorm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖₊ ≤ 1 :=
+theorem nnNorm_Integral_le_one : ‖integralCLM (α := α) (E := E) (μ := μ)‖₊ ≤ 1 :=
   norm_Integral_le_one
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_Integral_le_one := nnNorm_Integral_le_one
 
 theorem norm_integral_le (f : α →₁[μ] E) : ‖integral f‖ ≤ ‖f‖ :=
   calc
     ‖integral f‖ = ‖integralCLM f‖ := by simp only [integral]
     _ ≤ ‖integralCLM (α := α) (μ := μ)‖ * ‖f‖ := le_opNorm _ _
-    _ ≤ 1 * ‖f‖ := mul_le_mul_of_nonneg_right norm_Integral_le_one <| norm_nonneg _
+    _ ≤ 1 * ‖f‖ := by grw [norm_Integral_le_one]
     _ = ‖f‖ := one_mul _
 
-theorem nnnorm_integral_le (f : α →₁[μ] E) : ‖integral f‖₊ ≤ ‖f‖₊ :=
+theorem nnNorm_integral_le (f : α →₁[μ] E) : ‖integral f‖₊ ≤ ‖f‖₊ :=
   norm_integral_le f
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_integral_le := nnNorm_integral_le
 
 @[continuity]
 theorem continuous_integral : Continuous fun f : α →₁[μ] E => integral f := by

@@ -16,14 +16,13 @@ import Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTriangulated
 This file provides lemmas in order to show that derived functors are triangulated
 when they are "derived" by a left or right derivability structure whose underlying
 functor is triangulated.
-
 -/
 
 public section
 
 namespace CategoryTheory
 
-open Limits Category Pretriangulated
+open Limits Pretriangulated
 
 variable {C₁ C₂ H D₂ : Type*}
   [Category* C₁] [Category* C₂] [Category* H] [Category* D₂]

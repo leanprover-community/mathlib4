@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 # Finiteness of divisors
 
 ## Main results
+
 * `UniqueFactorizationMonoid.fintypeSubtypeDvd`: elements of a UFM with finitely many units have
   finitely many divisors.
 -/
@@ -18,8 +19,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 @[expose] public section
 
 assert_not_exists Field
-
-variable {α : Type*}
 
 local infixl:50 " ~ᵤ " => Associated
 

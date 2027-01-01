@@ -23,7 +23,7 @@ supported.
 Uses a bilinear map `L : E →ₗ[S] E' →ₗ[S] F` to combine values, following
 `MeasureTheory.convolution`.
 
-The index monoid `M` can be non-commutative (group algebras R[G] with non-abelian G).
+The index monoid `M` can be non-commutative (group algebras `R[G]` with non-abelian G).
 
 `@[to_additive]` generates multiplicative and additive versions from a single definition.
 The `mul/add` distinction refers to the index monoid `M`: multiplicative sums over
@@ -68,13 +68,11 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 @[expose] public section
 
-open scoped BigOperators
-
 noncomputable section
 
 namespace DiscreteConvolution
 
-variable {M S E E' F F' R : Type*}
+variable {M S E E' F R : Type*}
 
 /-! ### Multiplication Fiber -/
 
@@ -108,7 +106,7 @@ sum of `L (f a) (g b)` over all pairs `(a, b)` with `a * b = x`. -/
   /-- Additive convolution: the value at `x` is the sum of `L (f a) (g b)` over all pairs
   `(a, b)` with `a + b = x`. -/]
 def convolution (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') : M → F :=
-  fun x => ∑' ab : mulFiber x, L (f ab.1.1) (g ab.1.2)
+  fun x => ∑' ab : mulFiber x, L (f ab.val.1) (g ab.val.2)
 
 /-- Notation for discrete convolution with explicit bilinear map:
 `(f ⋆[L] g) x = ∑' ab : mulFiber x, L (f ab.1.1) (g ab.1.2)`. -/
@@ -141,7 +139,7 @@ lemma single_convolution [DecidableEq M] (L : E →ₗ[S] F →ₗ[S] F) (e : E)
     (hL : ∀ y, L e y = y) :
     Pi.single 1 e ⋆[L] f = f := by
   ext x; simp only [convolution, Pi.single_apply]
-  rw [tsum_eq_single (⟨(1, x), by grind⟩ : mulFiber x) (by grind [LinearMap.zero_apply])]
+  rw [tsum_eq_single (⟨(1, x), by grind⟩ : mulFiber x) (by grind)]
   simp [hL]
 
 @[to_additive (dont_translate := S E F) (attr := simp) addConvolution_single]
@@ -149,7 +147,7 @@ lemma convolution_single [DecidableEq M] (L : F →ₗ[S] E →ₗ[S] F) (e : E)
     (hL : ∀ y, L y e = y) :
     f ⋆[L] Pi.single 1 e = f := by
   ext x; simp only [convolution, Pi.single_apply]
-  rw [tsum_eq_single (⟨(x, 1), by grind⟩ : mulFiber x) (by grind [LinearMap.zero_apply])]
+  rw [tsum_eq_single (⟨(x, 1), by grind⟩ : mulFiber x) (by grind)]
   simp [hL]
 
 end BasicProperties
@@ -166,7 +164,7 @@ variable [TopologicalSpace F]
   /-- The additive convolution of `f` and `g` with bilinear map `L` exists at `x`: the family
   `ab ↦ L (f ab.1.1) (g ab.1.2)` indexed by `addFiber x` is summable. -/]
 def ConvolutionExistsAt (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') (x : M) : Prop :=
-  Summable fun ab : mulFiber x => L (f ab.1.1) (g ab.1.2)
+  Summable fun ab : mulFiber x => L (f ab.val.1) (g ab.val.2)
 
 /-- The convolution of `f` and `g` with bilinear map `L` exists at every point, that is,
 `ConvolutionExistsAt L f g x` holds for every `x`.
@@ -235,7 +233,7 @@ variable [Monoid M] [Finset.HasMulAntidiagonal M]
 private lemma mulFiber_eq_mulAntidiagonal (x : M) :
     mulFiber x = ↑(Finset.mulAntidiagonal x) := by
   ext ab
-  simp only [Finset.mem_coe, Finset.mem_mulAntidiagonal, mem_mulFiber]
+  simp [mem_mulFiber]
 
 /-- Multiplication fibers are finite when the index monoid has `Finset.HasMulAntidiagonal`. -/
 @[to_additive
@@ -256,7 +254,7 @@ lemma convolution_eq_sum_mulAntidiagonal
     (f ⋆[L] g) x = ∑ ab ∈ Finset.mulAntidiagonal x, L (f ab.1) (g ab.2) := by
   rw [convolution, ← Finset.tsum_subtype]
   exact (Set.equivOfEq (mulFiber_eq_mulAntidiagonal x)).tsum_eq
-    (fun ab => L (f ab.1.1) (g ab.1.2))
+    (fun ab => L (f ab.val.1) (g ab.val.2))
 
 /-- Convolution exists whenever the index monoid has `Finset.HasMulAntidiagonal`, since every
 fiber is then finite. -/
@@ -315,7 +313,7 @@ scoped notation:67 f:68 " ⋆ᵣ₊ " g:67 => addRingConvolution f g
 
 @[to_additive (dont_translate := R) (attr := simp) addRingConvolution_apply]
 lemma ringConvolution_apply (f g : M → R) (x : M) :
-    (f ⋆ᵣ g) x = ∑' ab : mulFiber x, f ab.1.1 * g ab.1.2 := rfl
+    (f ⋆ᵣ g) x = ∑' ab : mulFiber x, f ab.val.1 * g ab.val.2 := rfl
 
 @[to_additive (dont_translate := R) (attr := simp) zero_addRingConvolution]
 lemma zero_ringConvolution (f : M → R) :

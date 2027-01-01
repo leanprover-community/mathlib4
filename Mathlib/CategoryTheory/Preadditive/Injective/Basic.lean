@@ -15,7 +15,6 @@ An object `J` is injective iff every morphism into `J` can be obtained by extend
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory Limits Opposite
@@ -85,7 +84,7 @@ theorem comp_factorThru {J X Y : C} [Injective J] (g : X ⟶ J) (f : X ⟶ Y) [M
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_injective [HasZeroObject C] : Injective (0 : C) :=
   (isZero_zero C).injective

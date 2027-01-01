@@ -20,7 +20,8 @@ the continuous linear map `L1.SimpleFunc.setToL1SCLM`.
 
 noncomputable section
 
-open Set ENNReal
+open Set
+open scoped ENNReal
 
 namespace MeasureTheory
 
@@ -36,7 +37,7 @@ namespace SimpleFunc
 
 theorem norm_eq_sum_mul (f : α →₁ₛ[μ] G) :
     ‖f‖ = ∑ x ∈ (toSimpleFunc f).range, μ.real (toSimpleFunc f ⁻¹' {x}) * ‖x‖ := by
-  rw [norm_toSimpleFunc, eLpNorm_one_eq_lintegral_enorm ((toSimpleFunc f)).aestronglyMeasurable]
+  rw [norm_toSimpleFunc, eLpNorm_one_eq_lintegral_eNorm ((toSimpleFunc f)).aestronglyMeasurable]
   have h_eq := SimpleFunc.map_apply (‖·‖ₑ) (toSimpleFunc f)
   simp_rw [← h_eq, measureReal_def]
   rw [SimpleFunc.lintegral_eq_lintegral, SimpleFunc.map_lintegral, ENNReal.toReal_sum]
@@ -216,7 +217,7 @@ theorem setToL1S_mono (h_zero : ∀ s, MeasurableSet s → μ s = 0 → T s = 0)
 
 end Order
 
-variable [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
+variable [Module 𝕜 F]
 variable (α E μ 𝕜)
 
 /-- Extend `Set α → E →L[ℝ] F` to `(α →₁ₛ[μ] E) →L[𝕜] F`. -/
@@ -235,7 +236,7 @@ def setToL1SCLM {T : Set α → E →L[ℝ] F} {C : ℝ} (hT : DominatedFinMeasA
       setToL1S_smul_real T (fun _ => hT.eq_zero_of_measure_zero) hT.1⟩
     C fun f => norm_setToL1S_le T hT.2 f
 
-variable {α E μ 𝕜}
+variable {α E μ}
 variable {T T' T'' : Set α → E →L[ℝ] F} {C C' C'' : ℝ}
 
 @[simp]

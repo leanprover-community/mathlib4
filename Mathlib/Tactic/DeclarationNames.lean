@@ -13,12 +13,14 @@ public meta import Lean.ResolveName
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 /-!
+# Helper functions for linters
+
 This file contains functions that are used by multiple linters.
 -/
 
 public meta section
 
-open Lean Parser Elab Command Meta
+open Lean
 namespace Mathlib.Linter
 
 /--

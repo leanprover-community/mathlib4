@@ -20,8 +20,6 @@ the inner product naturally. We also define `OrthonormalBasis.mulOpposite`.
 namespace MulOpposite
 variable {𝕜 H : Type*}
 
-open MulOpposite
-
 /-- The inner product of `Hᵐᵒᵖ` is given by `⟪x, y⟫ ↦ ⟪x.unop, y.unop⟫`. -/
 instance [Inner 𝕜 H] : Inner 𝕜 Hᵐᵒᵖ where inner x y := inner 𝕜 x.unop y.unop
 
