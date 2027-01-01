@@ -222,6 +222,10 @@ theorem map_mk (x : P₂ (P₁ α)) :
     map (comp P₂ P₁) f (comp.mk x) = comp.mk (map P₂ (map P₁ f) x) := rfl
 
 @[simp]
+theorem map_map_get (x : comp P₂ P₁ α) :
+    map P₂ (map P₁ f) (comp.get x) = comp.get (map (P₂.comp P₁) f x) := rfl
+
+@[simp]
 theorem get_mk (x : P₂ (P₁ α)) : comp.get (comp.mk x) = x := rfl
 
 @[simp]
