@@ -81,7 +81,7 @@ variable [NumberField K]
 
 /-- If the `v`-adic absolute value of `α` is at most one, then `α` can be written as a quotient of
 algebraic integers with denominator a `v`-adic unit. -/
-lemma exists_num_denom_of_adicAbvOfBase_eq_one {α : K} {v : HeightOneSpectrum (𝓞 K)}
+lemma exists_num_denom_of_adicAbvOfBase_le_one {α : K} {v : HeightOneSpectrum (𝓞 K)}
     {b : ℝ≥0} (hb : 1 < b) (h_abs : v.adicAbvOfBase hb α ≤ 1) :
     ∃ x y : 𝓞 K, α = x / y ∧ v.adicAbvOfBase hb (y : K) = 1 := by
   let S : Set (HeightOneSpectrum (𝓞 K)) := {v}ᶜ
@@ -92,7 +92,7 @@ lemma exists_num_denom_of_adicAbvOfBase_eq_one {α : K} {v : HeightOneSpectrum (
   exact Subtype.ext_iff.mp h
 
 @[deprecated (since := "2026-12-23")]
-alias exists_num_denom_of_adicAbv_eq_one := exists_num_denom_of_adicAbvOfBase_eq_one
+alias exists_num_denom_of_adicAbv_eq_one := exists_num_denom_of_adicAbvOfBase_le_one
 
 include hfna
 
@@ -136,7 +136,7 @@ lemma notMem_heightOneSpectrumOfAbsoluteValue {x : 𝓞 K} :
 value, where `v` is `NumberField.heightOneSpectrumOfAbsoluteValue`. -/
 lemma apply_eq_one_of_adicAbvOfBase_eq_one {b : ℝ≥0} (hb : 1 < b) {x : K}
     (hx : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbvOfBase hb x = 1) : f x = 1 := by
-  obtain ⟨y, z, rfl, hz⟩ := exists_num_denom_of_adicAbvOfBase_eq_one hb hx.le
+  obtain ⟨y, z, rfl, hz⟩ := exists_num_denom_of_adicAbvOfBase_le_one hb hx.le
   have hy : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbvOfBase hb (y : K) = 1 := by
     simpa [hz] using hx
   rw [adicAbvOfBase_coe_eq_one_iff, notMem_heightOneSpectrumOfAbsoluteValue] at hy hz

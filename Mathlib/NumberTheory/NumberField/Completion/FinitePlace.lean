@@ -129,7 +129,7 @@ variable (K)
 
 theorem adicAbv_def {x : K} :
     adicAbv K v x = toNNReal (absNorm_ne_zero_nnreal v) (v.valuation K x) :=
-  v.adicAbv_eq_adicAbvOfBase K (one_lt_absNorm_nnreal v)
+  congr($(v.adicAbv_eq_adicAbvOfBase K (one_lt_absNorm_nnreal v)) x)
 
 open Valuation.IsRankOneDiscrete
 

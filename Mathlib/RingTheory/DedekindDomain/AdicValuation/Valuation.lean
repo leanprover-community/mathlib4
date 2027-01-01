@@ -648,7 +648,7 @@ lemma isNonarchimedean_adicAbvDef : IsNonarchimedean (α := K) (v.adicAbvDef hb)
   exact h_mono ((v.valuation _).map_add x y)
 
 /-- The `v`-adic absolute value on `K` defined as `b` raised to negative `v`-adic
-valuation, for some `b` in `ℝ≥0`. See  `adicAbv` for the specialization to `b = ‖v‖`. -/
+valuation, for some `b` in `ℝ≥0`. See `adicAbv` for the specialization to `b = ‖v‖`. -/
 def adicAbvOfBase : AbsoluteValue K ℝ where
   toFun x := v.adicAbvDef hb x
   map_mul' _ _ := by simp [adicAbvDef]
