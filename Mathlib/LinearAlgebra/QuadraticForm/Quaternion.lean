@@ -30,9 +30,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (c₁ c₂ c₃ : R)
 
-/-- The reduced norm `a ↦ (a * star a).re` on a general quaternion algebra `ℍ[R, c₁, c₂, c₃]`
-bundled as a `QuadraticForm R ℍ[R, c₁, c₂, c₃]`. -/
-def normSqQuadraticForm : QuadraticForm R ℍ[R, c₁, c₂, c₃] where
+/-- The reduced norm `a ↦ (a * star a).re` on a general quaternion algebra `ℍ[R,c₁,c₂,c₃]`
+bundled as a `QuadraticForm R ℍ[R,c₁,c₂,c₃]`. -/
+def normSqQuadraticForm : QuadraticForm R ℍ[R,c₁,c₂,c₃] where
   toFun a := (a * star a).re
   toFun_smul r a := by
     simp only [re_mul, re_star, imI_star, imJ_star, imK_star, re_smul, imI_smul, imJ_smul,
@@ -48,12 +48,11 @@ def normSqQuadraticForm : QuadraticForm R ℍ[R, c₁, c₂, c₃] where
     simp only [LinearMap.mk₂_apply, star_add, mul_add, add_mul, re_add]
     ring
 
-@[simp]
-theorem normSqQuadraticForm_apply (a : ℍ[R, c₁, c₂, c₃]) :
+theorem normSqQuadraticForm_apply (a : ℍ[R,c₁,c₂,c₃]) :
     normSqQuadraticForm c₁ c₂ c₃ a = (a * star a).re :=
   rfl
 
-theorem normSqQuadraticForm_apply' (a : ℍ[R, c₁, c₂, c₃]) :
+theorem normSqQuadraticForm_apply' (a : ℍ[R,c₁,c₂,c₃]) :
     normSqQuadraticForm c₁ c₂ c₃ a =
       a.re ^ 2 + c₂ * a.re * a.imI - c₁ * a.imI ^ 2
         - c₃ * a.imJ ^ 2 - c₂ * c₃ * a.imJ * a.imK + c₁ * c₃ * a.imK ^ 2 := by
@@ -61,8 +60,8 @@ theorem normSqQuadraticForm_apply' (a : ℍ[R, c₁, c₂, c₃]) :
   ring
 
 /-- **Hurwitz composition-algebra identity**: the reduced norm quadratic form on any quaternion
-algebra `ℍ[R, c₁, c₂, c₃]` is multiplicative. -/
-theorem normSqQuadraticForm_mul (a b : ℍ[R, c₁, c₂, c₃]) :
+algebra `ℍ[R,c₁,c₂,c₃]` is multiplicative. -/
+theorem normSqQuadraticForm_mul (a b : ℍ[R,c₁,c₂,c₃]) :
     normSqQuadraticForm c₁ c₂ c₃ (a * b) =
       normSqQuadraticForm c₁ c₂ c₃ a * normSqQuadraticForm c₁ c₂ c₃ b :=
   coe_injective (c₁ := c₁) (c₂ := c₂) (c₃ := c₃) <| by
@@ -72,16 +71,16 @@ theorem normSqQuadraticForm_mul (a b : ℍ[R, c₁, c₂, c₃]) :
         coe_commutes, ← mul_assoc, a.mul_star_eq_coe, ← coe_mul]
 
 @[simp]
-theorem normSqQuadraticForm_star (a : ℍ[R, c₁, c₂, c₃]) :
+theorem normSqQuadraticForm_star (a : ℍ[R,c₁,c₂,c₃]) :
     normSqQuadraticForm c₁ c₂ c₃ (star a) = normSqQuadraticForm c₁ c₂ c₃ a := by
   simp only [normSqQuadraticForm_apply, star_star, star_comm_self']
 
 @[simp]
 theorem normSqQuadraticForm_coe (x : R) :
-    normSqQuadraticForm c₁ c₂ c₃ (x : ℍ[R, c₁, c₂, c₃]) = x ^ 2 := by
+    normSqQuadraticForm c₁ c₂ c₃ (x : ℍ[R,c₁,c₂,c₃]) = x ^ 2 := by
   rw [normSqQuadraticForm_apply, star_coe, ← coe_mul, re_coe, _root_.sq]
 
-theorem normSqQuadraticForm_polar (a b : ℍ[R, c₁, c₂, c₃]) :
+theorem normSqQuadraticForm_polar (a b : ℍ[R,c₁,c₂,c₃]) :
     polar (normSqQuadraticForm c₁ c₂ c₃) a b = (a * star b + b * star a).re := by
   simp only [polar, normSqQuadraticForm_apply, star_add, mul_add, add_mul, re_add]
   ring
