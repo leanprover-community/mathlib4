@@ -27,7 +27,7 @@ if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ variable (b : Basis ι R L) (bₘ : Basis ιₘ R M) (x : L)
 
 namespace LieModule
 
-open LieAlgebra LinearMap Module.Free
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L M)
@@ -69,13 +69,10 @@ lemma rank_eq_natTrailingDegree [Nontrivial R] [DecidableEq ι] :
     rank R L M = (polyCharpoly φ b).natTrailingDegree := by
   apply nilRank_eq_polyCharpoly_natTrailingDegree
 
-open Module
-
 include bₘ in
 lemma rank_le_card [Nontrivial R] : rank R L M ≤ Fintype.card ιₘ :=
   nilRank_le_card _ bₘ
 
-open Module
 lemma rank_le_finrank [Nontrivial R] : rank R L M ≤ finrank R M :=
   nilRank_le_finrank _
 
@@ -121,7 +118,7 @@ end LieModule
 
 namespace LieAlgebra
 
-open LieAlgebra LinearMap Module.Free
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L)
@@ -142,8 +139,6 @@ lemma polyCharpoly_coeff_rank_ne_zero [Nontrivial R] [DecidableEq ι] :
 lemma rank_eq_natTrailingDegree [Nontrivial R] [DecidableEq ι] :
     rank R L = (polyCharpoly (ad R L).toLinearMap b).natTrailingDegree := by
   apply nilRank_eq_polyCharpoly_natTrailingDegree
-
-open Module
 
 include b in
 lemma rank_le_card [Nontrivial R] : rank R L ≤ Fintype.card ι :=
@@ -196,7 +191,7 @@ namespace LieAlgebra
 
 variable (K : Type*) {L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [Module.Finite K L]
 
-open Module LieSubalgebra
+open LieSubalgebra
 
 lemma finrank_engel (x : L) :
     finrank K (engel K x) = (ad K L x).charpoly.natTrailingDegree :=

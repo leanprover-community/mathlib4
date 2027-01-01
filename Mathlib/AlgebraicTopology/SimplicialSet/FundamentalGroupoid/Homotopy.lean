@@ -28,7 +28,8 @@ for terms in `SSet.Homotopy f g` which involve a morphism `X ⊗ Δ[1] ⟶ Y`.
 
 universe u
 
-open CategoryTheory Simplicial
+open CategoryTheory
+open scoped Simplicial
 
 namespace SSet
 
@@ -39,7 +40,7 @@ namespace Edge
 open ConcreteCategory
 
 /-!
-Given ``h : SimplicialObject.Homotopy f g` where `f` and `g` are morphisms
+Given `h : SimplicialObject.Homotopy f g` where `f` and `g` are morphisms
 of simplicial sets `X ⟶ Y`, we define an edge `ofSimplicialObjectHomotopy h x`
 connecting `f.app _ x` and `g.app _ x` for any `x : X _⦋0⦌`.
 If `e` is an edge from `x` to `y`, we obtain a diagram involving edges which

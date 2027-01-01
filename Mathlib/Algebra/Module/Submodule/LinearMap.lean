@@ -6,11 +6,9 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Submodule.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Linear maps involving submodules of a module
@@ -77,7 +75,6 @@ variable [Semiring R] [AddCommMonoid M]
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
 variable {p : Submodule R M}
-variable {x y : M}
 variable (p)
 
 /-- Embedding of a submodule `p` to the ambient space `M`. -/
@@ -222,7 +219,6 @@ theorem restrict_apply {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {q :
     (hf : ∀ x ∈ p, f x ∈ q) (x : p) : f.restrict hf x = ⟨f x, hf x.val x.property⟩ :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 lemma restrict_sub {R R₂ M M₂ : Type*}
     [Ring R] [Ring R₂] {σ₁₂ : R →+* R₂} [AddCommGroup M] [AddCommGroup M₂]
     [Module R M] [Module R₂ M₂] {p : Submodule R M} {q : Submodule R₂ M₂} {f g : M →ₛₗ[σ₁₂] M₂}
@@ -256,7 +252,7 @@ theorem subtype_comp_restrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R 
 
 theorem restrict_eq_codRestrict_domRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
     {q : Submodule R₂ M₂} (hf : ∀ x ∈ p, f x ∈ q) :
-    f.restrict hf = (f.domRestrict p).codRestrict q fun x => hf x.val x.property :=
+    f.restrict hf = (f.domRestrict p).codRestrict q (SetLike.forall.mpr hf) :=
   rfl
 
 theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
@@ -264,11 +260,12 @@ theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p 
     (f.restrict fun x _ => hf x) = (f.codRestrict q hf).domRestrict p :=
   rfl
 
+@[deprecated sum_apply +typeChanged (since := "2026-12-19")]
 protected theorem sum_apply (t : Finset ι) (f : ι → M →ₛₗ[σ₁₂] M₂) (b : M) :
     (∑ d ∈ t, f d) b = ∑ d ∈ t, f d b :=
   _root_.map_sum ((AddMonoidHom.eval b).comp toAddMonoidHom') f _
 
-@[simp, norm_cast]
+@[deprecated FunLike.coe_sum +typeChanged (since := "2026-12-19")]
 theorem coe_sum {ι : Type*} (t : Finset ι) (f : ι → M →ₛₗ[σ₁₂] M₂) :
     ⇑(∑ i ∈ t, f i) = ∑ i ∈ t, (f i : M → M₂) :=
   _root_.map_sum
@@ -282,7 +279,7 @@ theorem _root_.Module.End.submodule_pow_eq_zero_of_pow_eq_zero {N : Submodule R 
     (hG : G ^ k = 0) : g ^ k = 0 := by
   ext m
   have hg : N.subtype.comp (g ^ k) m = 0 := by
-    rw [← Module.End.commute_pow_left_of_commute h, hG, zero_comp, LinearMap.zero_apply]
+    rw [← Module.End.commute_pow_left_of_commute h, hG, zero_comp, zero_apply]
   simpa using hg
 
 section
@@ -311,7 +308,6 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂]
 variable [Module R M] [Module R M₂]
-variable (f g : M →ₗ[R] M₂)
 
 /-- Alternative version of `domRestrict` as a linear map. -/
 def domRestrict' (p : Submodule R M) : (M →ₗ[R] M₂) →ₗ[R] p →ₗ[R] M₂ where
@@ -350,8 +346,6 @@ theorem inclusion_apply (h : p ≤ p') (x : p) : inclusion h x = ⟨x, h x.prope
 
 theorem inclusion_injective (h : p ≤ p') : Function.Injective (inclusion h) := fun _ _ h =>
   Subtype.val_injective (Subtype.mk.inj h)
-
-variable (p p')
 
 theorem subtype_comp_inclusion (p q : Submodule R M) (h : p ≤ q) :
     q.subtype.comp (inclusion h) = p.subtype := rfl

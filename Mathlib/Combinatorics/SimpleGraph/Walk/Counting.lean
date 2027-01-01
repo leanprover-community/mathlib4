@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting walks of a given length
 
@@ -28,7 +25,7 @@ TODO: should this be extended further?
 
 assert_not_exists Field
 
-open Finset Function
+open Finset
 
 universe u v w
 

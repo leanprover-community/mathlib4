@@ -29,7 +29,7 @@ function with finite support, module, linear algebra
 
 noncomputable section
 
-open LinearMap Submodule
+open LinearMap
 
 namespace Finsupp
 
@@ -42,7 +42,7 @@ theorem smul_sum [Zero β] [AddCommMonoid M] [DistribSMul R M] {v : α →₀ β
   Finset.smul_sum
 
 @[simp]
-theorem sum_smul_index_semilinearMap' [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M]
+theorem sum_smul_index_semilinearMap [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M]
     [AddCommMonoid M₂] [Module R₂ M₂] {σ : R →+* R₂} {v : α →₀ M} {c : R} {h : α → M →ₛₗ[σ] M₂} :
     ((c • v).sum fun a => h a) = σ c • v.sum fun a => h a := by
   rw [Finsupp.sum_smul_index', Finsupp.smul_sum]
@@ -50,10 +50,16 @@ theorem sum_smul_index_semilinearMap' [Semiring R] [Semiring R₂] [AddCommMonoi
   · intro i
     exact (h i).map_zero
 
-theorem sum_smul_index_linearMap' [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
+@[deprecated (since := "2026-11-23")]
+alias sum_smul_index_semilinearMap' := Finsupp.sum_smul_index_semilinearMap
+
+theorem sum_smul_index_linearMap [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
     [Module R M₂] {v : α →₀ M} {c : R} {h : α → M →ₗ[R] M₂} :
     ((c • v).sum fun a => h a) = c • v.sum fun a => h a :=
-  sum_smul_index_semilinearMap'
+  sum_smul_index_semilinearMap
+
+@[deprecated (since := "2026-11-23")]
+alias sum_smul_index_linearMap' := Finsupp.sum_smul_index_linearMap
 
 end SMul
 
@@ -91,7 +97,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Lift a family of linear maps `M →ₗ[R] N` indexed by `x : α` to a linear map from `α →₀ M` to
 `N` using `Finsupp.sum`. This is an upgraded version of `Finsupp.liftAddHom`.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used.
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used.
 -/
 def lsum : (α → M →ₛₗ[σ] N) ≃ₗ[S] (α →₀ M) →ₛₗ[σ] N where
   toFun F :=
@@ -160,8 +167,7 @@ noncomputable def llift : (X → M) ≃ₗ[S] (X →₀ R) →ₗ[R] M :=
       intros
       dsimp
       ext
-      simp only [coe_comp, Function.comp_apply, lsingle_apply, lift_apply, Pi.smul_apply,
-        sum_single_index, zero_smul, one_smul, LinearMap.smul_apply] }
+      simp }
 
 @[simp]
 theorem llift_apply (f : X → M) (x : X →₀ R) : llift M R S X f x = lift M R X f x :=
@@ -240,10 +246,8 @@ end Equiv
 
 end Finsupp
 
-variable {R : Type*} {M : Type*} {N : Type*}
-variable [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-
-open Finsupp
+variable {R : Type*} {M : Type*}
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section
 
@@ -296,13 +300,14 @@ variable {γ : Type*} [Zero γ]
 
 section Finsupp
 
+@[deprecated "Use `eta_expand`." (since := "2026-12-21")]
 theorem coe_finsupp_sum (t : ι →₀ γ) (g : ι → γ → M →ₛₗ[σ₁₂] M₂) :
     ⇑(t.sum g) = t.sum fun i d => g i d := rfl
 
-@[simp]
+@[deprecated Finsupp.sum_apply +typeChanged (since := "2026-12-21")]
 theorem finsupp_sum_apply (t : ι →₀ γ) (g : ι → γ → M →ₛₗ[σ₁₂] M₂) (b : M) :
     (t.sum g) b = t.sum fun i d => g i d b :=
-  LinearMap.sum_apply _ _ _
+  Finsupp.sum_apply _ _ _
 
 end Finsupp
 

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplicative inverse and iteration of real logarithm
 
@@ -36,13 +33,12 @@ open Filter Asymptotics Bornology Metric IsOrderBornology DifferentiableAt
 lemma not_differentiableAt_inv_log_zero : ¬ DifferentiableAt ℝ (fun x ↦ (log x)⁻¹) 0 := by
   simp only [← hasDerivAt_deriv_iff, hasDerivAt_iff_tendsto_slope_zero, zero_add, log_zero,
     inv_zero, sub_zero, smul_eq_mul, ← mul_inv, mul_comm _ (log _)]
-  refine fun H ↦ (tendsto_nhdsWithin_mono_left (by grind : Set.Iio (0 : ℝ) ⊆ _) H).not_tendsto
-    (by simp) (tendsto_inv_nhdsGT_zero.comp ?_)
+  refine (tendsto_inv₀_nhdsNE_zero.comp ?_).not_tendsto (.symm <| by simp)
   refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-    tendsto_log_mul_self_nhdsLT_zero ?_
-  simp only [← nhdsWithin_Ioo_eq_nhdsLT neg_one_lt_zero, Set.mem_Ioi]
-  refine eventually_nhdsWithin_of_forall fun x ⟨hx₁, hx₂⟩ ↦ mul_pos_of_neg_of_neg ?_ hx₂
-  apply log_neg_eq_log x ▸ log_neg <;> grind
+    (tendsto_log_mul_self_nhds_zero.mono_left nhdsWithin_le_nhds) ?_
+  rw [eventually_nhdsWithin_iff]
+  filter_upwards [Ioo_mem_nhds neg_one_lt_zero one_pos]
+  simp +contextual [ne_of_lt, ne_of_gt]
 
 lemma not_continuousAt_inv_log_one : ¬ ContinuousAt (fun x ↦ (log x)⁻¹) 1 := by
   suffices Tendsto (fun x ↦ (log x)⁻¹) (nhdsWithin 1 {1}ᶜ) (cobounded ℝ) from
@@ -83,7 +79,7 @@ theorem differentiableOn_inv_log : DifferentiableOn ℝ (fun x ↦ (log x)⁻¹)
 
 theorem inv_log_isLittleO_one : (fun x ↦ (log x)⁻¹) =o[atTop] fun _ ↦ (1 : ℝ) := by
   rw [isLittleO_one_iff]
-  convert tendsto_log_atTop.inv_tendsto_atTop
+  exact tendsto_log_atTop.inv_tendsto_atTop
 
 /- ## Derivative of the iterated logarithm -/
 

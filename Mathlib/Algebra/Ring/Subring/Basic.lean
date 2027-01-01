@@ -63,7 +63,6 @@ variable {R : Type u} {S : Type v} {T : Type w} [NonAssocRing R]
 variable [NonAssocRing S] [NonAssocRing T]
 
 namespace Subring
-variable {s : Subring R}
 
 @[gcongr, mono]
 theorem toSubsemiring_strictMono : StrictMono (toSubsemiring : Subring R → Subsemiring R) :=
@@ -225,7 +224,8 @@ variable (g : S →+* T) (f : R →+* S)
 
 /-! ## range -/
 
-/-- The range of a ring homomorphism, as a subring of the target. See Note [range copy pattern]. -/
+/-- The range of a ring homomorphism, as a subring of the target.
+See {library_note}`range copy pattern`. -/
 def range (f : R →+* S) : Subring S :=
   ((⊤ : Subring R).map f).copy (Set.range f) Set.image_univ.symm
 
@@ -243,6 +243,10 @@ theorem mem_range' {f : R →+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range �
 theorem range_eq_map (f : R →+* S) : f.range = Subring.map f ⊤ := by
   ext
   simp
+
+@[simp]
+theorem range_id : (RingHom.id R).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem mem_range_self (f : R →+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩
@@ -366,17 +370,17 @@ theorem mem_center_iff {R : Type*} [Ring R] {z : R} : z ∈ center R ↔ ∀ g, 
 instance decidableMemCenter {R} [Ring R] [DecidableEq R] [Fintype R] :
     DecidablePred (· ∈ center R) := fun _ => decidable_of_iff' _ mem_center_iff
 
-theorem map_center_le_center {F} [FunLike F R S] [RingHomClass F R S] {f : F}
-    (hf : Function.Surjective f) : map f (center R) ≤ center S :=
+theorem map_center_le_center {f : R →+* S} (hf : Function.Surjective f) :
+    map f (center R) ≤ center S :=
   Set.image_center_subset hf
 
-theorem comap_center_le_center {F} [FunLike F R S] [RingHomClass F R S] {f : F}
-    (hf : Function.Injective f) : comap f (center S) ≤ center R :=
+theorem comap_center_le_center {f : R →+* S} (hf : Function.Injective f) :
+    comap f (center S) ≤ center R :=
   Set.preimage_center_subset hf
 
 @[simp]
-theorem map_center_eq {F} [EquivLike F R S] [RingEquivClass F R S] (f : F) :
-    map f (center R) = center S :=
+theorem map_center_eq (f : R ≃+* S) :
+    map f.toRingHom (center R) = center S :=
   SetLike.coe_injective (Set.image_center_eq f)
 
 @[simp]
@@ -500,19 +504,19 @@ theorem closure_eq_of_le {s : Set R} {t : Subring R} (h₁ : s ⊆ t) (h₂ : t 
     closure s = t :=
   le_antisymm (closure_le.2 h₁) h₂
 
-/-- An induction principle for closure membership. If `p` holds for `0`, `1`, and all elements
-of `s`, and is preserved under addition, negation, and multiplication, then `p` holds for all
+/-- An induction principle for closure membership. If `motive` holds for `0`, `1`, and all elements
+of `s`, and is preserved under addition, negation, and multiplication, then `motive` holds for all
 elements of the closure of `s`. -/
 @[elab_as_elim]
-theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_closure hx))
-    (zero : p 0 (zero_mem _)) (one : p 1 (one_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (neg : ∀ x hx, p x hx → p (-x) (neg_mem hx))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    {x} (hx : x ∈ closure s) : p x hx :=
+theorem closure_induction {s : Set R} {motive : (x : R) → x ∈ closure s → Prop}
+    (mem : ∀ x hx, motive x (subset_closure hx))
+    (zero : motive 0 (zero_mem _)) (one : motive 1 (one_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (neg : ∀ x hx, motive x hx → motive (-x) (neg_mem hx))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    {x} (hx : x ∈ closure s) : motive x hx :=
   let K : Subring R :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, mul _ _ _ _ hpx hpy⟩
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       neg_mem' := fun ⟨_, hpx⟩ ↦ ⟨_, neg _ _ hpx⟩
@@ -522,21 +526,27 @@ theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
 
 /-- An induction principle for closure membership, for predicates with two arguments. -/
 @[elab_as_elim]
-theorem closure_induction₂ {s : Set R} {p : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_closure hx) (subset_closure hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (one_left : ∀ x hx, p 1 x (one_mem _) hx) (one_right : ∀ x hx, p x 1 hx (one_mem _))
-    (neg_left : ∀ x y hx hy, p x y hx hy → p (-x) y (neg_mem hx) hy)
-    (neg_right : ∀ x y hx hy, p x y hx hy → p x (-y) hx (neg_mem hy))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
+theorem closure_induction₂ {s : Set R} {motive : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (one_left : ∀ x hx, motive 1 x (one_mem _) hx)
+    (one_right : ∀ x hx, motive x 1 hx (one_mem _))
+    (neg_left : ∀ x y hx hy, motive x y hx hy → motive (-x) y (neg_mem hx) hy)
+    (neg_right : ∀ x y hx hy, motive x y hx hy → motive x (-y) hx (neg_mem hy))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
     {x y : R} (hx : x ∈ closure s) (hy : y ∈ closure s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using closure_induction with
   | mem z hz => induction hx using closure_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | one => exact one_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
@@ -785,22 +795,20 @@ instance instIsMulCommutative_iSup {ι : Type*} [Nonempty ι] [Preorder ι] [IsD
   Subring.isMulCommutative_iSup S.monotone.directed_le
 
 theorem mem_map_equiv {f : R ≃+* S} {K : Subring R} {x : S} :
-    x ∈ K.map (f : R →+* S) ↔ f.symm x ∈ K :=
+    x ∈ K.map f.toRingHom ↔ f.symm x ∈ K :=
   @Set.mem_image_equiv _ _ (K : Set R) f.toEquiv x
 
 theorem map_equiv_eq_comap_symm (f : R ≃+* S) (K : Subring R) :
-    K.map (f : R →+* S) = K.comap f.symm :=
+    K.map f.toRingHom = K.comap f.symm.toRingHom :=
   SetLike.coe_injective (f.toEquiv.image_eq_preimage_symm K)
 
 theorem comap_equiv_eq_map_symm (f : R ≃+* S) (K : Subring S) :
-    K.comap (f : R →+* S) = K.map f.symm :=
+    K.comap f.toRingHom = K.map f.symm.toRingHom :=
   (map_equiv_eq_comap_symm f.symm K).symm
 
 end Subring
 
 namespace RingHom
-
-variable {s : Subring R}
 
 open Subring
 
@@ -871,8 +879,17 @@ theorem eq_of_eqOn_set_dense {s : Set R} (hs : closure s = ⊤) {f g : R →+* S
 
 end eqLocus
 
+end RingHom
+
+namespace Subring
+
+open RingHom
+
 theorem closure_preimage_le (f : R →+* S) (s : Set S) : closure (f ⁻¹' s) ≤ (closure s).comap f :=
   closure_le.2 fun _ hx => SetLike.mem_coe.2 <| mem_comap.2 <| subset_closure hx
+
+@[deprecated (since := "2026-12-27")]
+alias _root_.RingHom.closure_preimage_le := closure_preimage_le
 
 /-- The image under a ring homomorphism of the subring generated by a set equals
 the subring generated by the image of the set. -/
@@ -880,15 +897,12 @@ theorem map_closure (f : R →+* S) (s : Set R) : (closure s).map f = closure (f
   Set.image_preimage.l_comm_of_u_comm (gc_map_comap f) (Subring.gi S).gc (Subring.gi R).gc
     fun _ ↦ rfl
 
-end RingHom
-
-namespace Subring
-
-open RingHom
+@[deprecated (since := "2026-12-27")]
+alias _root_.RingHom.map_closure := map_closure
 
 theorem mem_closure_image_of (f : R →+* S) {s : Set R} {x : R} (hx : x ∈ Subring.closure s) :
     f x ∈ Subring.closure (f '' s) := by
-  rw [← f.map_closure, Subring.mem_map]
+  rw [← map_closure, mem_map]
   exact ⟨x, hx, rfl⟩
 
 /-- The ring homomorphism associated to an inclusion of subrings. -/
@@ -977,8 +991,8 @@ def restrict {R : Type u} {S : Type v} [NonAssocSemiring R] [NonAssocSemiring S]
     {σR : Type*} {σS : Type*} [SetLike σR R] [SetLike σS S] [SubsemiringClass σR R]
     [SubsemiringClass σS S] (e : R ≃+* S) (s' : σR) (s : σS) (h : ∀ x, x ∈ s' ↔ e x ∈ s) :
     s' ≃+* s where
-  __ := RingHom.restrict e _ _ fun _ ↦ (h _).1
-  invFun := RingHom.restrict e.symm _ _ fun y hy ↦ by
+  __ := e.toRingHom.restrict _ _ fun _ ↦ (h _).1
+  invFun := e.symm.toRingHom.restrict _ _ fun y hy ↦ by
     obtain ⟨x, rfl⟩ := e.surjective y; simp [(h _).2 hy]
   left_inv y := by simp [← Subtype.val_inj]
   right_inv x := by simp [← Subtype.val_inj]
@@ -986,8 +1000,6 @@ def restrict {R : Type u} {S : Type v} [NonAssocSemiring R] [NonAssocSemiring S]
 end RingEquiv
 
 namespace Subring
-
-variable {s : Set R}
 
 @[elab_as_elim]
 protected theorem InClosure.recOn {R} [Ring R] {s : Set R}
@@ -1037,8 +1049,6 @@ protected theorem InClosure.recOn {R} [Ring R] {s : Set R}
       ⟨hd::L, List.forall_mem_cons.2 ⟨hhd, HL'⟩,
         Or.inr <| by rw [List.prod_cons, List.prod_cons, HP, neg_mul_eq_mul_neg]⟩
   · exact ⟨L, HL', Or.inl <| by rw [List.prod_cons, hhd, HP, neg_one_mul, neg_neg]⟩
-
-@[deprecated (since := "2026-09-10")] alias closure_preimage_le := RingHom.closure_preimage_le
 
 end Subring
 
@@ -1145,7 +1155,7 @@ theorem comap_map_eq (f : R →+* S) (s : Subring R) :
     replace hxy : x - y ∈ f ⁻¹' {0} := by simp [hxy]
     rw [← closure_eq s, ← closure_union, ← add_sub_cancel y x]
     exact Subring.add_mem _ (subset_closure <| Or.inl hy) (subset_closure <| Or.inr hxy)
-  · rw [← map_le_iff_le_comap, map_sup, f.map_closure]
+  · rw [← map_le_iff_le_comap, map_sup, map_closure]
     apply le_of_eq
     rw [sup_eq_left, closure_le]
     exact (Set.image_preimage_subset f {0}).trans (Set.singleton_subset_iff.2 (s.map f).zero_mem)

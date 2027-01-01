@@ -39,13 +39,14 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 * `isNoetherian_iff` is the theorem that an R-module M is Noetherian iff `>` is well-founded on
   `Submodule R M`.
 
-Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R[X],
+Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R\[X\],
 is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 
 ## Tags
 
@@ -56,15 +57,11 @@ public section
 
 assert_not_exists Matrix
 
-open Set
-
 section
 
 variable {R S M P : Type*}
 variable [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid P]
 variable [Module R M] [Module S P]
-
-open IsNoetherian
 
 theorem isNoetherian_of_surjective {σ : R →+* S} [RingHomSurjective σ] (f : M →ₛₗ[σ] P)
     (hf : LinearMap.range f = ⊤) [IsNoetherian R M] :
@@ -232,7 +229,7 @@ instance isNoetherian_linearMap : IsNoetherian R (N →ₗ[R] M) := by
 
 end CommRing
 
-open IsNoetherian Submodule Function
+open Function
 
 section
 
@@ -254,7 +251,7 @@ end
 
 section
 
-variable {R M N P : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [IsNoetherian R M]
+variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [IsNoetherian R M]
 
 lemma Submodule.finite_ne_bot_of_iSupIndep {ι : Type*} {N : ι → Submodule R M} (h : iSupIndep N) :
     Set.Finite {i | N i ≠ ⊥} :=
@@ -266,10 +263,8 @@ theorem LinearIndependent.finite_of_isNoetherian [Nontrivial R] {ι} {v : ι →
     (hv : LinearIndependent R v) : Finite ι :=
   WellFoundedGT.finite_of_iSupIndep hv.iSupIndep_span_singleton fun i _ ↦ hv.ne_zero i (by simp_all)
 
-variable [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P] [Nontrivial P]
-
 /-- If `P × N` embeds into `N` for some nontrivial module `P`, then `N` cannot be a Noetherian
-module. Lemma 1.36 of Chapter 1 in [lam_1999]. -/
+module. Lemma 1.36 of Chapter 1 in {cite "lam1999"}[Lam 1999]. -/
 theorem IsNoetherian.subsingleton_of_injective {P : Type*} [AddCommMonoid P] [Module R P]
     {f : P × M →ₗ[R] M} (inj : Injective f) : Subsingleton P :=
   subsingleton_of_forall_eq 0 fun p ↦ by_contra fun _ ↦
@@ -292,7 +287,7 @@ theorem IsNoetherian.disjoint_partialSups_eventually_bot
   suffices t : ∃ n : ℕ, ∀ m, n ≤ m → f (m + 1) = ⊥ by
     obtain ⟨n, w⟩ := t
     use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p

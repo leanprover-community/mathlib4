@@ -1,15 +1,12 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel, Bhavik Mehta
+Authors: Kim Morrison, Julia Himmel, Bhavik Mehta
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cospan & Span
@@ -27,8 +24,6 @@ and `span f g` construct functors from the walking (co)span, hitting the given m
 @[expose] public section
 
 noncomputable section
-
-open CategoryTheory
 
 universe w v₁ v₂ v u u₂
 
@@ -91,7 +86,7 @@ instance (X Y : WalkingCospan) : Subsingleton (X ⟶ Y) := by
 
 end WalkingCospan
 
-open WalkingSpan.Hom WalkingCospan.Hom WidePullbackShape.Hom WidePushoutShape.Hom
+open WalkingSpan.Hom WalkingCospan.Hom
 
 variable {C : Type u} [Category.{v} C]
 

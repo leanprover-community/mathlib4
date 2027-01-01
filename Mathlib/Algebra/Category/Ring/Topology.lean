@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on `Hom(R, S)`
 
@@ -146,8 +143,6 @@ instance [T2Space R] : T2Space (A ⟶ R) :=
 instance [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
     CompactSpace (A ⟶ R) :=
   (isClosedEmbedding_hom R A).compactSpace
-
-open Limits
 
 /-- `Hom(B ⊗[A] C, R)` has the subspace topology from `Hom(B, R) × Hom(C, R)`. -/
 lemma isEmbedding_pushout [IsTopologicalRing R] (φ : A ⟶ B) (ψ : A ⟶ C) :

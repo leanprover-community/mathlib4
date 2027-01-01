@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.LocalProperties.Exactness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flatness and localization
 
@@ -30,7 +27,7 @@ In this file we show that localizations are flat, and flatness is a local proper
 
 public section
 
-open IsLocalizedModule LocalizedModule LinearMap TensorProduct
+open LocalizedModule LinearMap TensorProduct
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (p : Submonoid R) [IsLocalization p S]

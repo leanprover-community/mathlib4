@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
   # Norm on the complex numbers
 -/
@@ -25,7 +22,6 @@ open Set
 open scoped ComplexConjugate
 
 namespace Complex
-variable {z : ℂ}
 
 @[no_expose]
 instance instNorm : Norm ℂ where

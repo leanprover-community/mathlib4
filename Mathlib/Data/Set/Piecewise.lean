@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Function
 
 import Batteries.Tactic.SeqFocus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Piecewise functions
 
@@ -20,9 +17,9 @@ This file contains basic results on piecewise defined functions.
 
 public section
 
-variable {α β γ δ : Type*} {ι : Sort*}
+variable {α β γ : Type*}
 
-open Equiv.Perm Function
+open Function
 
 namespace Set
 
@@ -104,7 +101,7 @@ theorem piecewise_range_comp {ι : Sort*} (f : ι → α) [∀ j, Decidable (j �
   (piecewise_eqOn ..).comp_eq
 
 lemma piecewise_comp (f g : α → γ) (h : β → α) :
-    letI : DecidablePred (· ∈ h ⁻¹' s) := @instDecidablePredComp _ (· ∈ s) _ h _;
+    letI : DecidablePred (· ∈ h ⁻¹' s) := @instDecidablePredComp _ (· ∈ s) _ h _
     (s.piecewise f g) ∘ h = (h ⁻¹' s).piecewise (f ∘ h) (g ∘ h) := rfl
 
 theorem MapsTo.piecewise_ite {s s₁ s₂ : Set α} {t t₁ t₂ : Set β} {f₁ f₂ : α → β}

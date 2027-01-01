@@ -9,9 +9,6 @@ public meta import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `norm_num` extension for `Nat.fib`
 
 This `norm_num` extension uses a strategy parallel to that of `Nat.fastFib`, but it instead
@@ -22,7 +19,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Elab.Tactic
+open Lean
+open scoped Qq
 open Nat
 
 /-- Auxiliary definition for `proveFib` extension. -/
@@ -50,10 +48,10 @@ theorem isFibAux_two_mul_add_one {n a b n' a' b' : ℕ} (H : IsFibAux n a b)
 partial def proveNatFibAux (en' : Q(ℕ)) : (ea' eb' : Q(ℕ)) × Q(IsFibAux $en' $ea' $eb') :=
   match en'.natLit! with
   | 0 =>
-    have : $en' =Q nat_lit 0 := ⟨⟩;
+    have : $en' =Q nat_lit 0 := ⟨⟩
     ⟨q(nat_lit 0), q(nat_lit 1), q(isFibAux_zero)⟩
   | 1 =>
-    have : $en' =Q nat_lit 1 := ⟨⟩;
+    have : $en' =Q nat_lit 1 := ⟨⟩
     ⟨q(nat_lit 1), q(nat_lit 1), q(isFibAux_one)⟩
   | n' =>
     have en : Q(ℕ) := mkRawNatLit <| n' / 2

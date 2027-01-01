@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Monoidal.CommGrp_
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Yoneda embedding of `CommGrp C`
 -/
@@ -20,7 +17,8 @@ set_option doc.verso.suggestions false
 
 assert_not_exists Field
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory Opposite
+open scoped MonObj
 
 namespace CategoryTheory
 universe w v u

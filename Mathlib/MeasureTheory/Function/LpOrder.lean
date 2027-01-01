@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order related properties of Lp spaces
 
@@ -25,7 +22,7 @@ set_option doc.verso.suggestions false
 
 public section
 
-open TopologicalSpace MeasureTheory
+open MeasureTheory
 open scoped ENNReal
 
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}

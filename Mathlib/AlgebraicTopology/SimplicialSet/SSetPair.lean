@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pairs of simplicial sets
 
@@ -20,7 +17,7 @@ sets, which consist of monomorphisms `i : X ⟶ Y` of simplicial sets.
 
 @[expose] public section
 
-open Simplicial CategoryTheory
+open CategoryTheory
 
 universe u
 

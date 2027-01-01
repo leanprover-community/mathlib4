@@ -9,9 +9,6 @@ public import Mathlib.Data.ENat.Pow
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.SetTheory.Cardinal.ToNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite Cardinality Functions
 
@@ -46,7 +43,6 @@ protected def card (α : Type*) : ℕ :=
 theorem _root_.Cardinal.toNat_mk (α : Type*) : (mk α).toNat = Nat.card α :=
   rfl
 
-@[simp]
 theorem card_eq_fintype_card [Fintype α] : Nat.card α = Fintype.card α :=
   mk_toNat_eq_card
 
@@ -142,6 +138,7 @@ theorem _root_.Function.Surjective.bijective_of_nat_card_le [Finite α] {f : α 
 theorem card_eq_of_equiv_fin {α : Type*} {n : ℕ} (f : α ≃ Fin n) : Nat.card α = n := by
   simpa only [card_eq_fintype_card, Fintype.card_fin] using card_congr f
 
+@[simp]
 lemma card_fin (n : ℕ) : Nat.card (Fin n) = n := by
   rw [Nat.card_eq_fintype_card, Fintype.card_fin]
 

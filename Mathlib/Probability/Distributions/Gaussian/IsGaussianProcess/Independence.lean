@@ -12,9 +12,6 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Independence.Process.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of Gaussian processes
 
@@ -50,7 +47,7 @@ Gaussian process, independence
 public section
 
 open MeasureTheory InnerProductSpace Finset
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped RealInnerProductSpace
 
 namespace ProbabilityTheory.IsGaussianProcess
 

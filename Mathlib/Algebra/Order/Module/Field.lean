@@ -9,9 +9,6 @@ public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Tactic.Positivity.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered vector spaces
 -/
@@ -72,7 +69,7 @@ lemma smul_inv_lt_iff_of_neg (h : a < 0) : b₁ < a⁻¹ • b₂ ↔ b₂ < a �
 end Field
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Function
+open Lean Meta Qq
 
 variable {α β : Type*}
 

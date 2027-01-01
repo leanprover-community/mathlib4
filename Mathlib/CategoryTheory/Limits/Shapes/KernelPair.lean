@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernel pairs
 
@@ -39,16 +36,18 @@ universe v u u₂
 
 namespace CategoryTheory
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]
 variable {R X Y Z : C} (f : X ⟶ Y) (a b : R ⟶ X)
 
 /-- `IsKernelPair f a b` expresses that `(a, b)` is a kernel pair for `f`, i.e. `a ≫ f = b ≫ f`
 and the square
-  R → X
-  ↓   ↓
-  X → Y
+```
+R → X
+↓   ↓
+X → Y
+```
 is a pullback square.
 This is just an abbreviation for `IsPullback a b f f`.
 -/
@@ -180,7 +179,7 @@ protected theorem pullback {X Y Z A : C} {g : Y ⟶ Z} {a₁ a₂ : A ⟶ Y} (h 
       (h.lift (s.fst ≫ pullback.snd _ _) (s.snd ≫ pullback.snd _ _) ?_ ) ?_) (fun s => ?_)
         (fun s => ?_) (fun s (m : _ ⟶ pullback f (a₁ ≫ g)) hm => ?_)⟩⟩
   · simp_rw [Category.assoc, ← pullback.condition, ← Category.assoc, s.condition]
-  · simp only [assoc, lift_fst_assoc, pullback.condition]
+  · simp [pullback.condition]
   · ext <;> simp
   · ext
     · simp [s.condition]

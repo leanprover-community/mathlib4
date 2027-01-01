@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of functions in vector bundles
 -/
@@ -26,7 +23,7 @@ variable {𝕜 B F M : Type*} {E : B → Type*}
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
-  (IB : ModelWithCorners 𝕜 EB HB) (E' : B → Type*) [∀ x, Zero (E' x)] {EM : Type*}
+  (IB : ModelWithCorners 𝕜 EB HB) {EM : Type*}
   [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*} [TopologicalSpace HM]
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
@@ -354,7 +351,7 @@ end
 
 section operations
 
-variable {𝕜 B F M : Type*} {E : B → Type*}
+variable {𝕜 B F : Type*} {E : B → Type*}
 
 variable
   -- Let `E` be a fiber bundle with base `B` and fiber `F` (a vector space over `𝕜`)

@@ -13,12 +13,12 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 /-!
 # Graded tensor products over graded algebras
 
-The graded tensor product $A \hat\otimes_R B$ is imbued with a multiplication defined on homogeneous
-tensors by:
+The graded tensor product $`A \hat\otimes_R B` is imbued with a multiplication defined on
+homogeneous tensors by:
 
-$$(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')$$
+$$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, as is the type
@@ -34,18 +34,18 @@ The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, 
 ## Implementation notes
 
 Rather than implementing the multiplication directly as above, we first implement the canonical
-non-trivial braiding sending $a \otimes b$ to $(-1)^{\deg a' \deg b} (b \otimes a)$, as the
+non-trivial braiding sending $`a \otimes b` to $`(-1)^{\deg a' \deg b} (b \otimes a)`, as the
 multiplication follows trivially from this after some point-free nonsense.
 
 ## References
 
-* https://math.stackexchange.com/q/202718/1896
-* [_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* {url}`https://math.stackexchange.com/q/202718/1896`
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
 -/
 
 @[expose] public section
 
-open scoped TensorProduct DirectSum
+open scoped DirectSum
 
 variable {R ι : Type*}
 
@@ -99,7 +99,7 @@ theorem gradedCommAux_comp_gradedCommAux :
 
 /-- The braiding operation for tensor products of externally `ι`-graded algebras.
 
-This sends $a ⊗ b$ to $(-1)^{\deg a' \deg b} (b ⊗ a)$. -/
+This sends `a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
 def gradedComm :
     (⨁ i, 𝒜 i) ⊗[R] (⨁ i, ℬ i) ≃ₗ[R] (⨁ i, ℬ i) ⊗[R] (⨁ i, 𝒜 i) := by
   refine TensorProduct.directSum R R 𝒜 ℬ ≪≫ₗ ?_ ≪≫ₗ (TensorProduct.directSum R R ℬ 𝒜).symm
@@ -252,6 +252,7 @@ theorem gradedMul_assoc (x y z : DirectSum _ 𝒜 ⊗[R] DirectSum _ ℬ) :
   congr 2
   abel
 
+
 set_option backward.defeqAttrib.useBackward true in
 theorem gradedComm_gradedMul (x y : DirectSum _ 𝒜 ⊗[R] DirectSum _ ℬ) :
     gradedComm R 𝒜 ℬ (gradedMul R 𝒜 ℬ x y)
@@ -264,9 +265,8 @@ theorem gradedComm_gradedMul (x y : DirectSum _ 𝒜 ⊗[R] DirectSum _ ℬ) :
   dsimp
   rw [gradedComm_of_tmul_of, gradedComm_of_tmul_of, tmul_of_gradedMul_of_tmul]
   -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 had to specialize `map_smul` to avoid timeouts.
-  simp_rw [Units.smul_def, ← Int.cast_smul_eq_zsmul R, LinearEquiv.map_smul, map_smul,
-    LinearMap.smul_apply]
-  simp_rw [Int.cast_smul_eq_zsmul R, ← Units.smul_def, DirectSum.lof_eq_of, DirectSum.of_mul_of,
+  simp_rw [Units.smul_def, ← Int.cast_smul_eq_zsmul R, LinearEquiv.map_smul, map_smul, smul_apply,
+    Int.cast_smul_eq_zsmul R, ← Units.smul_def, DirectSum.lof_eq_of, DirectSum.of_mul_of,
     ← DirectSum.lof_eq_of R, gradedComm_of_tmul_of, tmul_of_gradedMul_of_tmul, smul_smul,
     DirectSum.lof_eq_of, ← DirectSum.of_mul_of, ← DirectSum.lof_eq_of R]
   simp_rw [← uzpow_add, mul_add, add_mul, mul_comm i₁ j₂]

@@ -9,9 +9,6 @@ public meta import Mathlib.Data.String.Defs
 public meta import Std.Data.TreeMap.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Name generation APIs for `to_additive`-like attributes
 -/
@@ -63,7 +60,7 @@ def endCapitalNames : TreeMap String (List String) compare :=
 open String in
 /--
 This function takes a String and splits it into separate parts based on the following
-[naming conventions](https://leanprover-community.github.io/contribute/naming.html).
+[naming conventions](https://mathlib.org/contribute/naming.html).
 
 E.g. `#eval "InvHMulLEConjugate₂SMul_ne_top".splitCase` yields
 `["Inv", "HMul", "LE", "Conjugate₂", "SMul", "_", "ne", "_", "top"]`.
@@ -77,8 +74,8 @@ partial def String.splitCase (s : String) (i₀ : Pos.Raw := 0) (r : List String
     let r := s::r
     return r.reverse
   /- We split the string in three cases
-  * We split on both sides of `_` to keep them there when rejoining the string;
-  * We split after a name in `endCapitalNames`;
+  * We split on both sides of `_` to keep them there when rejoining the string
+  * We split after a name in `endCapitalNames`
   * We split after a lower-case letter that is followed by an upper-case letter
     (unless it is part of a name in `endCapitalNames`). -/
   if i₀.get s == '_' || i₁.get s == '_' then

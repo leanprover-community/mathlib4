@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convexity properties of inner product spaces
 
@@ -28,7 +25,6 @@ public section
 noncomputable section
 
 open Real
-open LinearMap (BilinForm)
 
 variable {F : Type*}
   [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]

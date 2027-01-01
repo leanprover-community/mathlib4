@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Limits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Limits in categories of sheaves of modules
 
 In this file, it is shown that under suitable assumptions,
@@ -25,7 +22,7 @@ public section
 
 universe v v₁ v₂ u₁ u₂ u
 
-open CategoryTheory Category Limits
+open CategoryTheory Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {D : Type u₂} [Category.{v₂} D]

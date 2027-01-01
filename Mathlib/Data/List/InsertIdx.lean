@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Tactic.Attr.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # insertIdx
 
@@ -22,10 +19,6 @@ public section
 
 assert_not_exists Set.range Preorder
 
-open Function
-
-open Nat hiding one_pos
-
 namespace List
 
 universe u v
@@ -33,8 +26,6 @@ universe u v
 variable {α : Type u} {β : Type v}
 
 section InsertIdx
-
-variable {a : α}
 
 @[simp]
 theorem sublist_insertIdx (l : List α) (n : ℕ) (a : α) : l <+ (l.insertIdx n a) := by

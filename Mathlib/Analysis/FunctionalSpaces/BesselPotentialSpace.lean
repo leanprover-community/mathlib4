@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Distribution.Sobolev
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Bessel potential spaces
 
 We define the Bessel potential space or Fourier-theoretic Sobolev space, with smoothness parameter
@@ -37,8 +34,8 @@ variable [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [CompleteSpace F]
 
-open FourierTransform TemperedDistribution ENNReal MeasureTheory
-open scoped SchwartzMap
+open TemperedDistribution MeasureTheory
+open scoped SchwartzMap FourierTransform ENNReal
 
 variable (E F) in
 /--

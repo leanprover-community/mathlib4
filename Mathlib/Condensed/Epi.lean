@@ -11,9 +11,6 @@ public import Mathlib.Condensed.Module
 
 import Mathlib.CategoryTheory.Sites.Coherent.LocallySurjective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Epimorphisms of condensed objects
 
@@ -26,7 +23,7 @@ public section
 
 universe v u w u' v'
 
-open CategoryTheory Sheaf Opposite Limits Condensed ConcreteCategory
+open CategoryTheory Sheaf Opposite Limits ConcreteCategory
 
 namespace Condensed
 

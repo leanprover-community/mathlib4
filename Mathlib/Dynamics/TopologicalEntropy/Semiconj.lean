@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological entropy of the image of a set under a semiconjugacy
 
@@ -70,7 +67,7 @@ variable {X Y : Type*} {s F : Set X} {V : SetRel Y Y} {S : X → X} {T : Y → Y
 
 lemma IsDynCoverOf.image (h : Semiconj φ S T) (h' : IsDynCoverOf S F (map φ φ ⁻¹' V) n s) :
     IsDynCoverOf T (φ '' F) V n (φ '' s) := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨y, hy, hxy⟩ := h' hx
   refine ⟨_, Set.mem_image_of_mem _ hy, show (x, y) ∈ map φ φ ⁻¹' dynEntourage T V n from ?_⟩
   rwa [h.preimage_dynEntourage V n]
@@ -116,7 +113,7 @@ lemma coverMincard_image_le (h : Semiconj φ S T) (F : Set X) (V : SetRel Y Y) (
   rw [← s.coe_image] at this
   exact this.coverMincard_le_card.trans (WithTop.coe_le_coe.2 s.card_image_le)
 
-open EReal ExpGrowth Filter
+open ExpGrowth Filter
 
 lemma le_coverEntropyEntourage_image (h : Semiconj φ S T) (F : Set X) [V.IsSymm] :
     coverEntropyEntourage S F ((map φ φ) ⁻¹' (V ○ V)) ≤ coverEntropyEntourage T (φ '' F) V :=

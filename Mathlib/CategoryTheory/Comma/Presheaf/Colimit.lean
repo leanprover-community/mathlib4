@@ -1,16 +1,13 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 public import Mathlib.CategoryTheory.Limits.Over
 public import Mathlib.CategoryTheory.Limits.Preserves.Yoneda
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Relative Yoneda preserves certain colimits
@@ -24,11 +21,11 @@ about families of presheaves over `A`, i.e., functors `F : J ⥤ Over A`.
 
 namespace CategoryTheory
 
-open Category Opposite Limits
+open Limits
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C] {A : Cᵒᵖ ⥤ Type v}
+variable {C : Type u} [Category.{v} C]
 variable {J : Type v} [SmallCategory J] {A : Cᵒᵖ ⥤ Type v} (F : J ⥤ Over A)
 
 -- We introduce some local notation to reduce visual noise in the following proof

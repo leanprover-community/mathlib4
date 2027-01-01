@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Data.Fintype.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite types with addition/multiplications
 
@@ -29,8 +26,6 @@ assert_not_exists MonoidWithZero MulAction
 open Function
 
 universe u v
-
-variable {α β : Type*}
 
 namespace Fintype
 

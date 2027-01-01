@@ -10,9 +10,6 @@ public import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 import Mathlib.Algebra.Order.Ring.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Expand multivariate polynomials
 
@@ -115,18 +112,21 @@ theorem expand_eq_C {p : ℕ} (hp : 0 < p) {f : MvPolynomial σ R} {r : R} :
     expand p f = C r ↔ f = C r := by
   rw [← expand_C, expand_inj hp, expand_C]
 
+theorem expand_aeval [Algebra R S] (f : σ → MvPolynomial τ S) (φ : MvPolynomial σ R) :
+    expand p (aeval f φ) = aeval (fun i ↦ expand p (f i)) φ := by
+  rw [← AlgHom.restrictScalars_apply R (expand p), ← AlgHom.comp_apply]
+  congr
+  ext1 i
+  simp
+
 theorem expand_comp_aeval (p : ℕ) (f : σ → MvPolynomial τ R) :
-    (expand p).comp (aeval f) = aeval fun i ↦ expand p (f i) := by
-  ext; simp
+    (expand p).comp (aeval f) = aeval fun i ↦ expand p (f i) :=
+  DFunLike.ext _ _ (expand_aeval p f)
 
 @[deprecated expand_comp_aeval +typeChanged (since := "2026-09-02")]
 theorem expand_comp_bind₁ (p : ℕ) (f : σ → MvPolynomial τ R) :
     (expand p).comp (bind₁ f) = bind₁ fun i ↦ expand p (f i) :=
   expand_comp_aeval p f
-
-theorem expand_aeval (f : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) :
-    expand p (aeval f φ) = aeval (fun i ↦ expand p (f i)) φ :=
-  AlgHom.congr_fun (expand_comp_aeval p f) φ
 
 @[deprecated expand_aeval +typeChanged (since := "2026-09-02")]
 theorem expand_bind₁ (f : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) :
@@ -151,8 +151,7 @@ theorem rename_expand (f : σ → τ) (φ : MvPolynomial σ R) :
   congr($(rename_comp_expand p f) φ)
 
 lemma eval₂Hom_comp_expand (f : R →+* S) (g : σ → S) :
-    (eval₂Hom f g).comp (expand p (σ := σ) (R := R) : MvPolynomial σ R →+* MvPolynomial σ R) =
-      eval₂Hom f (g ^ p) := by
+    (eval₂Hom f g).comp (expand p (σ := σ) (R := R)) = eval₂Hom f (g ^ p) := by
   ext <;> simp
 
 @[simp]

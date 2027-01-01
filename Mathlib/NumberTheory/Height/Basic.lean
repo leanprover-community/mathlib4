@@ -12,9 +12,6 @@ import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 import Mathlib.RingTheory.Nilpotent.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic theory of heights
 
@@ -91,7 +88,7 @@ class AdmissibleAbsValues (K : Type*) [Field K] where
   product_formula {x : K} (_ : x ≠ 0) :
       (archAbsVal.map (· x)).prod * ∏ᶠ v : nonarchAbsVal, v.val x = 1
 
-open AdmissibleAbsValues Real Function
+open AdmissibleAbsValues Real
 
 attribute [fun_prop] hasFiniteMulSupport
 
@@ -184,7 +181,8 @@ end Height
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq Height
+open Height
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Height.mulHeight₁` is always positive. -/
 @[positivity Height.mulHeight₁ _]
@@ -336,7 +334,6 @@ lemma mulHeight_smul_eq_mulHeight (x : ι → K) {c : K} (hc : c ≠ 0) :
     mulHeight (c • x) = mulHeight x := by
   rcases eq_or_ne x 0 with rfl | hx
   · rw [smul_zero]
-  have : Nonempty ι := (ne_iff.mp hx).nonempty
   have hcx : c • x ≠ 0 := by simp [hc, hx]
   simp only [mulHeight_eq hx, mulHeight_eq hcx, Pi.smul_apply, smul_eq_mul, map_mul,
     ← mul_iSup_of_nonneg <| AbsoluteValue.nonneg .., Multiset.prod_map_mul]
@@ -435,7 +432,6 @@ lemma mulHeight_eq_one_of_subsingleton {ι : Type*} [Subsingleton ι] (x : ι �
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
-  have : Nonempty ι := .intro i
   rw [← mulHeight_smul_eq_mulHeight x (inv_ne_zero hi)]
   convert mulHeight_one
   ext1 j
@@ -504,7 +500,7 @@ end Height
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq Height
+open Qq Height
 
 /-- Extension for the `positivity` tactic: `Height.mulHeight` is always positive. -/
 @[positivity Height.mulHeight _]
@@ -542,7 +538,7 @@ end Mathlib.Meta.Positivity
 
 namespace Height
 
-open AdmissibleAbsValues Real Function
+open Real Function
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} [Finite ι]
 
@@ -648,7 +644,7 @@ We also show the corresponding statements for product with arbitrarily many fact
 
 namespace Height
 
-open Height.AdmissibleAbsValues Function
+open Function
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K]
 

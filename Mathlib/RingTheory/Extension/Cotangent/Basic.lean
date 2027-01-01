@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.Extension.Presentation.Basic
 public import Mathlib.RingTheory.Kaehler.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Naive cotangent complex associated to a presentation.
 
@@ -154,14 +151,13 @@ protected def map (f : Hom P P') : P.CotangentSpace →ₗ[S] P'.CotangentSpace 
   haveI : IsScalarTower P.Ring P'.Ring S' :=
     IsScalarTower.of_algebraMap_eq (fun x ↦ (f.algebraMap_toRingHom x).symm)
   apply LinearMap.liftBaseChange
-  refine (TensorProduct.mk _ _ _ 1).restrictScalars _ ∘ₗ KaehlerDifferential.map R R' P.Ring P'.Ring
+  exact (TensorProduct.mk _ _ _ 1).restrictScalars _ ∘ₗ KaehlerDifferential.map R R' P.Ring P'.Ring
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma map_tmul (f : Hom P P') (x y) :
     CotangentSpace.map f (x ⊗ₜ .D _ _ y) = (algebraMap _ _ x) ⊗ₜ .D _ _ (f.toAlgHom y) := by
-  simp only [CotangentSpace.map, AlgHom.toRingHom_eq_coe, LinearMap.liftBaseChange_tmul,
-    LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply, map_D, mk_apply]
+  simp only [CotangentSpace.map, LinearMap.liftBaseChange_tmul, LinearMap.coe_comp,
+    LinearMap.coe_restrictScalars, Function.comp_apply, map_D, mk_apply]
   rw [smul_tmul', ← Algebra.algebraMap_eq_smul_one]
   rfl
 
@@ -239,9 +235,7 @@ def Hom.subToKer (f g : Hom P P') : P.Ring →ₗ[R] P'.ker := by
   refine ((f.toAlgHom.toLinearMap - g.toAlgHom.toLinearMap).codRestrict
     (P'.ker.restrictScalars R) ?_)
   intro x
-  simp only [LinearMap.sub_apply, AlgHom.toLinearMap_apply, ker,
-    Submodule.restrictScalars_mem, RingHom.mem_ker, map_sub, algebraMap_toRingHom,
-    sub_self, toAlgHom_apply]
+  simp
 
 variable [IsScalarTower R S S'] in
 /--
@@ -300,7 +294,7 @@ lemma CotangentSpace.map_sub_map (f g : Hom P P') :
     | add => simp only [map_add, tmul_add, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
       Function.comp_apply, *]
     | tmul =>
-      simp only [Derivation.tensorProductTo_tmul, tmul_smul, smul_tmul', LinearMap.sub_apply,
+      simp only [Derivation.tensorProductTo_tmul, tmul_smul, smul_tmul', sub_apply,
         map_tmul, Hom.toAlgHom_apply, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
         Function.comp_apply, Hom.sub_tmul, LinearMap.map_smul_of_tower, cotangentComplex_mk,
         Hom.subToKer_apply_coe, map_sub, ← algebraMap_eq_smul_one, tmul_sub, smul_sub]
@@ -309,8 +303,8 @@ lemma Cotangent.map_sub_map (f g : Hom P P') :
     map f - map g = (f.sub g) ∘ₗ P.cotangentComplex := by
   ext x
   obtain ⟨x, rfl⟩ := mk_surjective x
-  simp only [LinearMap.sub_apply, map_mk, LinearMap.coe_comp, Function.comp_apply,
-    cotangentComplex_mk, Hom.sub_tmul, one_smul, val_mk]
+  simp only [sub_apply, map_mk, LinearMap.coe_comp, Function.comp_apply, cotangentComplex_mk,
+    Hom.sub_tmul, one_smul, val_mk]
   apply (Ideal.cotangentEquivIdeal _).injective
   ext
   simp only [val_sub, val_mk, map_sub, AddSubgroupClass.coe_sub, Ideal.cotangentEquivIdeal_apply,
@@ -388,7 +382,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma H1Cotangent.map_eq (f g : Hom P P') : map f = map g := by
   ext x
   simp only [map_apply_coe]
-  rw [← sub_eq_zero, ← Cotangent.val_sub, ← LinearMap.sub_apply, Cotangent.map_sub_map]
+  rw [← sub_eq_zero, ← Cotangent.val_sub, ← sub_apply, Cotangent.map_sub_map]
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.map_coe_ker, map_zero,
     Cotangent.val_zero]
 
@@ -530,7 +524,7 @@ instance [Algebra.FinitePresentation R S] : Module.FinitePresentation S Ω[S⁄R
   rw [LinearMap.exact_iff.mp P.toExtension.exact_cotangentComplex_toKaehler, ← Submodule.map_top]
   exact (Extension.Cotangent.finite P.fg_ker).fg_top.map P.toExtension.cotangentComplex
 
-variable {ι : Type w} {ι' : Type*} {P : Generators R S ι}
+variable {ι : Type w} {ι' : Type*}
 
 open Extension.H1Cotangent in
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
@@ -576,7 +570,7 @@ def H1Cotangent.mapEquiv (e : S ≃ₐ[R] S') :
     map_add' := map_add (map R R S S')
     map_smul' := LinearMap.CompatibleSMul.map_smul (map R R S S') }
 
-variable {R S S' T}
+variable {R S}
 
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
 abbrev Generators.equivH1Cotangent (P : Generators R S ι) :

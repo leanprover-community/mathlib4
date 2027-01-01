@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.Graph.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simple graphs
 
@@ -30,8 +27,6 @@ defined.
 public section
 
 variable {α β : Type*} {G H : Graph α β} {u v : α} {e f : β}
-
-open Set SimpleGraph
 
 namespace Graph
 

@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 
-set_option doc.verso true
-
 /-! # The positive tangent cone and curves
 
 In this file we provide a characterization of the positive tangent cone in terms of the derivative
@@ -19,7 +17,8 @@ TODO: Hannah Scholz is working on the converse.
 
 @[expose] public section
 
-open Filter Set Topology NNReal
+open Filter Set
+open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {s : Set E} {x y : E} {γ : ℝ → E} {t₀ : ℝ}

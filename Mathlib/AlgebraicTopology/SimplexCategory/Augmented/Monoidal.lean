@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Augmented.Basic
 public import Mathlib.CategoryTheory.Monoidal.Category
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal structure on the augmented simplex category
 
@@ -35,8 +32,8 @@ namespace AugmentedSimplexCategory
 
 attribute [local aesop safe cases (rule_sets := [CategoryTheory])] CategoryTheory.WithInitial
 
-open CategoryTheory MonoidalCategory
-open scoped Simplicial
+open CategoryTheory
+open scoped Simplicial MonoidalCategory
 
 @[simp]
 lemma eqToHom_toOrderHom {x y : SimplexCategory} (h : WithInitial.of x = WithInitial.of y) :

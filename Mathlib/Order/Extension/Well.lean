@@ -7,9 +7,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Rank
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extend a well-founded order to a well-order
 
@@ -42,7 +39,7 @@ well-founded relation, well order, extension
 
 universe u
 
-variable {α : Type u} {r : α → α → Prop}
+variable {α : Type u}
 
 namespace WellFounded
 

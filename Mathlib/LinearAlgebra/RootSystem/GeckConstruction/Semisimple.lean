@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 import Mathlib.Algebra.Lie.Weights.Linear
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Geck's construction of a Lie algebra associated to a root system yields semisimple algebras
 
@@ -36,9 +33,9 @@ noncomputable section
 
 namespace RootPairing.GeckConstruction
 
-open Function Submodule
+open Submodule
+open scoped Function
 open Set hiding diagonal
-open scoped Matrix
 
 attribute [local simp] Ring.lie_def Matrix.mul_apply Matrix.one_apply Matrix.diagonal_apply
 

@@ -321,7 +321,7 @@ as well as the sublist of `L` of elements that were not matched, also in the ord
 appeared in `L`.
 
 Example:
-```lean
+```code lean
 #eval do
   let L := [mkNatLit 0, (← mkFreshExprMVar (some (mkConst ``Nat))), mkNatLit 0] -- i.e. [0, _, 0]
   let R := [mkNatLit 0, mkNatLit 0,                                 mkNatLit 1] -- i.e. [0, 1]

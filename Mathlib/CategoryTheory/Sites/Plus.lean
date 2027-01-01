@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The plus construction for presheaves.
 
@@ -22,8 +19,6 @@ See {url}`https://stacks.math.columbia.edu/tag/00W1` for details.
 @[expose] public section
 
 namespace CategoryTheory.GrothendieckTopology
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 

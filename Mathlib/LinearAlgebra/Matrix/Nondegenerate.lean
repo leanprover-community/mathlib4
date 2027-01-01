@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 import Mathlib.Algebra.Star.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices associated with non-degenerate bilinear forms
 
@@ -30,7 +27,7 @@ namespace Matrix
 
 section Finite
 
-variable {m n R A : Type*} [NonUnitalSemiring R] [Finite m] [Finite n] (M : Matrix m n R)
+variable {m n R : Type*} [NonUnitalSemiring R] [Finite m] [Finite n] (M : Matrix m n R)
 
 attribute [local instance] Fintype.ofFinite
 

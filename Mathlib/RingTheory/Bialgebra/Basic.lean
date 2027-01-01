@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bialgebras
 
@@ -158,8 +155,6 @@ end Bialgebra
 
 namespace CommSemiring
 variable (R : Type u) [CommSemiring R]
-
-open Bialgebra
 
 /-- Every commutative (semi)ring is a bialgebra over itself -/
 instance toBialgebra : Bialgebra R R where

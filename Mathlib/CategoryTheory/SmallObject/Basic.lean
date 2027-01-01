@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The small object argument
 
@@ -66,10 +63,10 @@ the file `Mathlib/CategoryTheory/SmallObject/TransfiniteCompositionLifting.lean`
 
 ## References
 
-- {cite "cartan-eilenberg-1956"}[Henri Cartan and Samuel Eilenberg, _Homological algebra_]
-- {cite "grothendieck-1957"}[Alexander Grothendieck, _Sur quelques points d'algèbre homologique_]
-- {cite "Quillen1967"}[Daniel G. Quillen, _Homotopical algebra_]
-- https://ncatlab.org/nlab/show/small+object+argument
+* {cite "cartan-eilenberg-1956"}[H. Cartan, S. Eilenberg, _Homological Algebra_]
+* {cite "grothendieck-1957"}[A. Grothendieck, _Sur quelques points d'algèbre homologique_]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section
@@ -78,7 +75,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Category Limits SmallObject
+open SmallObject
 
 namespace MorphismProperty
 

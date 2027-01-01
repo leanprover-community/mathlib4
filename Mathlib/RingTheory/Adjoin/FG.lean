@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 
 import Mathlib.RingTheory.PrincipalIdealDomain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining elements to form subalgebras
 
@@ -33,7 +30,7 @@ adjoin, algebra, finitely-generated algebra
 
 universe u v w
 
-open Ring Submodule
+open Submodule
 
 open scoped Pointwise
 

@@ -14,9 +14,6 @@ public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.UniformSpace.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological algebra properties of ℝ
 
@@ -36,7 +33,7 @@ noncomputable section
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
+variable {α : Type u}
 
 instance : NoncompactSpace ℝ := Int.isClosedEmbedding_coe_real.noncompactSpace
 
@@ -101,7 +98,8 @@ end NNReal
 
 namespace ENNReal
 
-open Filter NNReal Set Topology
+open Filter Set Topology
+open scoped NNReal
 
 theorem isEmbedding_coe : IsEmbedding ((↑) : ℝ≥0 → ℝ≥0∞) :=
   coe_strictMono.isEmbedding_of_ordConnected <| by rw [range_coe']; exact ordConnected_Iio

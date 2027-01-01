@@ -152,7 +152,7 @@ roots is a root, they cannot make an acute angle.
 
 To see that this lemma fails for `𝔤₂`, let `α` (short) and `β` (long) be a base. Then the roots
 `α + β` and `2α + β` make an angle `π / 3` even though `3α + 2β` is a root. We can even witness as:
-```lean
+```code lean
 example (P : RootPairing ι R M N) [P.EmbeddedG2] :
     P.pairingIn ℤ (EmbeddedG2.shortAddLong P) (EmbeddedG2.twoShortAddLong P) = 1 := by
   simp
@@ -560,7 +560,7 @@ lemma mem_allRoots (i : ι) :
   have key : B.form (P.root i) = 0 := by
     ext x
     have hx : x ∈ span R {longRoot P, shortRoot P} := by simp
-    simp only [LinearMap.zero_apply]
+    simp only [zero_apply]
     induction hx using Submodule.span_induction with
     | zero => simp
     | mem => grind

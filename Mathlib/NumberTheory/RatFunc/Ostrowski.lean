@@ -21,12 +21,12 @@ valuation at infinity `FunctionField.inftyValuation K`.
 
 ## TODO
 
-* Show that a nontrivial valuation `v`, trivial on `K`, is a rank one discrete valuation. (*)
+* Show that a nontrivial valuation `v`, trivial on `K`, is a rank one discrete valuation. (1)
 -/
 
 @[expose] public noncomputable section
 
-open Multiplicative WithZero
+open WithZero
 
 variable {K Γ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ] {v : Valuation (RatFunc K) Γ}
 
@@ -187,7 +187,7 @@ lemma exists_zpow_uniformizingPolynomial {f : RatFunc K} (hf : f ≠ 0) :
       valuation_eq_valuation_uniformizingPolynomial_pow_of_valuation_X_le_one hle
         (p := p) (by aesop)]
 
--- TODO: remove the hypothesis [hv : IsRankOneDiscrete v] once TODO (*) is in Mathlib.
+-- TODO: remove the hypothesis [hv : IsRankOneDiscrete v] once TODO (1) is in Mathlib.
 lemma uniformizingPolynomial_isUniformizer [hv : IsRankOneDiscrete v] :
     v.IsUniformizer πᵥ := by
   have h0 : v πᵥ ≠ 0 := by simpa using uniformizingPolynomial_ne_zero hle
@@ -206,7 +206,6 @@ lemma uniformizingPolynomial_isUniformizer [hv : IsRankOneDiscrete v] :
       obtain ⟨kb, hkb⟩ := exists_zpow_uniformizingPolynomial hle (f := b) (by aesop)
       rw [coe_toMonoidWithZeroHom, hka, hkb] at hab
       use kb - ka
-      have : v ↑πᵥ ^ ka ≠ 0 := zpow_ne_zero _ h0
       simp [zpow_sub, ← Units.val_inj, ← coePolynomial_eq_algebraMap, field, ← hab]
 
 lemma valuation_isEquiv_valuationIdeal_adic_of_valuation_X_le_one :
@@ -254,7 +253,7 @@ lemma valuation_isEquiv_adic_of_valuation_X_le_one (hle : v X ≤ 1) :
     ∃ (u : HeightOneSpectrum K[X]), v.IsEquiv (u.valuation _) :=
   ⟨_, valuation_isEquiv_valuationIdeal_adic_of_valuation_X_le_one hle⟩
 
-/-- **Ostrowski's Theorem** for `K(X)` with `K` any field:
+/-- *Ostrowski's Theorem* for `K(X)` with `K` any field:
 A valuation trivial on `K` is equivalent either to the valuation at infinity or to
 the `p`-adic valuation for a unique maximal ideal `p` of `K[X]`. -/
 theorem valuation_isEquiv_infty_or_adic [DecidableEq (RatFunc K)] :

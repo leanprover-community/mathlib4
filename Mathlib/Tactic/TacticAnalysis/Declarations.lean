@@ -13,6 +13,8 @@ public import Mathlib.Tactic.ExtractGoal
 public import Mathlib.Tactic.TacticAnalysis
 public import Mathlib.Util.ParseCommand
 
+import Mathlib.Util.VersoRoles
+
 /-!
 # Tactic linters
 
@@ -485,24 +487,24 @@ def Mathlib.TacticAnalysis.tryAtEachStepFromStrings
 
 Reads from environment variables:
 
-- `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
-- `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
+* `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
+* `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
 
 If `TRY_AT_EACH_STEP_TACTIC` is missing, this linter does nothing.
 
 To enable, add to the `mathlibOnlyLinters` array in `lakefile.lean`:
-```lean
+```code lean
 ⟨`linter.tacticAnalysis.tryAtEachStepFromEnv, true⟩,
 ```
 
 Then run with the environment variable:
-```bash
+```code bash
 TRY_AT_EACH_STEP_TACTIC="grind" lake build Mathlib
 ```
 
-This generic entry point is used by the hammer-bench benchmarking tool
-(https://github.com/leanprover-community/hammer-bench) to test arbitrary tactics
-without requiring Mathlib code changes for each new tactic variant.
+This generic entry point is used by the
+[hammer-bench](https://github.com/leanprover-community/hammer-bench) benchmarking tool to test
+arbitrary tactics without requiring Mathlib code changes for each new tactic variant.
 -/
 def Mathlib.TacticAnalysis.tryAtEachStepFromEnvImpl : TacticAnalysis.Config where
   run seq := do

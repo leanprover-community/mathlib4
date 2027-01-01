@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Restrictions of continuous linear maps to submodules
 
@@ -41,7 +38,7 @@ to subspaces of the domain/codomain.
 
 @[expose] public section
 
-open LinearMap (ker range)
+open LinearMap (ker)
 
 namespace Submodule
 

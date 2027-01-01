@@ -42,7 +42,7 @@ place when using concrete closure operators such as `ConvexHull`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets
+* {url}`https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets`
 -/
 
 @[expose] public section
@@ -180,7 +180,7 @@ end Preorder
 
 section PartialOrder
 
-variable {α} [PartialOrder α] {c : ClosureOperator α} {x y : α}
+variable {α} [PartialOrder α] {c : ClosureOperator α} {x : α}
 
 /-- Constructor for a closure operator using the weaker idempotency axiom: `f (f x) ≤ f x`. -/
 @[simps]
