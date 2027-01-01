@@ -73,47 +73,40 @@ lemma modByMonic_eq_zero_iff_quotient_eq_zero (p q : R[X]) (hq : q.Monic) :
     p %ₘ q = 0 ↔ (p : R[X] ⧸ Ideal.span {q}) = 0 := by
   rw [modByMonic_eq_zero_iff_dvd hq, Ideal.Quotient.eq_zero_iff_dvd]
 
-end Polynomial
-
-namespace Ideal
-
-open Polynomial
-
-variable {R : Type*} [CommRing R]
-
 theorem quotient_map_C_eq_zero {I : Ideal R} :
-    ∀ a ∈ I, ((Quotient.mk (map (C : R →+* R[X]) I : Ideal R[X])).comp C) a = 0 := by
+    ∀ a ∈ I, ((Ideal.Quotient.mk (I.map (C : R →+* R[X]) : Ideal R[X])).comp C) a = 0 := by
   intro a ha
-  rw [RingHom.comp_apply, Quotient.eq_zero_iff_mem]
-  exact mem_map_of_mem _ ha
+  rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
+  exact Ideal.mem_map_of_mem _ ha
 
 theorem eval₂_C_mk_eq_zero {I : Ideal R} :
-    ∀ f ∈ (map (C : R →+* R[X]) I : Ideal R[X]), eval₂RingHom (C.comp (Quotient.mk I)) X f = 0 := by
+    ∀ f ∈ I.map (C : R →+* R[X]), eval₂RingHom (C.comp (Ideal.Quotient.mk I)) X f = 0 := by
   intro a ha
   rw [← sum_monomial_eq a]
   dsimp
   rw [eval₂_sum]
   refine Finset.sum_eq_zero fun n _ => ?_
   dsimp
-  rw [eval₂_monomial (C.comp (Quotient.mk I)) X]
+  rw [eval₂_monomial (C.comp (Ideal.Quotient.mk I)) X]
   refine mul_eq_zero_of_left ?_ (X ^ n)
   ext m
   rw [RingHom.comp_apply, coeff_C]
   by_cases h : m = 0
-  · simpa [h] using Quotient.eq_zero_iff_mem.2 ((mem_map_C_iff.1 ha) n)
+  · simpa [h] using Ideal.Quotient.eq_zero_iff_mem.2 ((mem_map_C_iff.1 ha) n)
   · simp [h]
 
 /-- If `I` is an ideal of `R`, then the ring polynomials over the quotient ring `I.quotient` is
 isomorphic to the quotient of `R[X]` by the ideal `map C I`,
 where `map C I` contains exactly the polynomials whose coefficients all lie in `I`. -/
-def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
-    (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) where
+def quotientEquivQuotientPolynomial (I : Ideal R) :
+    (R ⧸ I)[X] ≃+* R[X] ⧸ (Ideal.map C I : Ideal R[X]) where
   toFun :=
     eval₂RingHom
-      (Quotient.lift I ((Quotient.mk (map C I : Ideal R[X])).comp C) quotient_map_C_eq_zero)
-      (Quotient.mk (map C I : Ideal R[X]) X)
+      (Ideal.Quotient.lift I ((Ideal.Quotient.mk (Ideal.map C I : Ideal R[X])).comp C)
+        quotient_map_C_eq_zero)
+      (Ideal.Quotient.mk (Ideal.map C I : Ideal R[X]) X)
   invFun :=
-    Quotient.lift (map C I : Ideal R[X]) (eval₂RingHom (C.comp (Quotient.mk I)) X)
+    Ideal.Quotient.lift (Ideal.map C I : Ideal R[X]) (eval₂RingHom (C.comp (Ideal.Quotient.mk I)) X)
       eval₂_C_mk_eq_zero
   map_mul' f g := by simp only [coe_eval₂RingHom, eval₂_mul]
   map_add' f g := by simp only [eval₂_add, coe_eval₂RingHom]
@@ -124,52 +117,50 @@ def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
       simp only [coe_eval₂RingHom] at hp hq
       simp only [coe_eval₂RingHom, hp, hq, map_add]
     · rintro n ⟨x⟩
-      simp only [← smul_X_eq_monomial, C_mul', Quotient.lift_mk, Submodule.Quotient.quot_mk_eq_mk,
-        Quotient.mk_eq_mk, eval₂_X_pow, eval₂_smul, coe_eval₂RingHom, map_pow, eval₂_C,
-        RingHom.coe_comp, map_mul, eval₂_X, Function.comp_apply]
+      simp only [← smul_X_eq_monomial, C_mul', Ideal.Quotient.lift_mk,
+        Submodule.Quotient.quot_mk_eq_mk, Ideal.Quotient.mk_eq_mk, eval₂_X_pow, eval₂_smul,
+        coe_eval₂RingHom, map_pow, eval₂_C, RingHom.coe_comp, map_mul, eval₂_X,
+        Function.comp_apply]
   right_inv := by
     rintro ⟨f⟩
     refine Polynomial.induction_on' f ?_ ?_
     · intro p q hp hq
-      simp only [Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk, map_add, Quotient.lift_mk,
-        coe_eval₂RingHom] at hp hq ⊢
+      simp only [Submodule.Quotient.quot_mk_eq_mk, Ideal.Quotient.mk_eq_mk, map_add,
+        Ideal.Quotient.lift_mk, coe_eval₂RingHom] at hp hq ⊢
       rw [hp, hq]
     · intro n a
-      simp only [← smul_X_eq_monomial, ← C_mul' a (X ^ n), Quotient.lift_mk,
-        Submodule.Quotient.quot_mk_eq_mk, Quotient.mk_eq_mk,
+      simp only [← smul_X_eq_monomial, ← C_mul' a (X ^ n), Ideal.Quotient.lift_mk,
+        Submodule.Quotient.quot_mk_eq_mk, Ideal.Quotient.mk_eq_mk,
         coe_eval₂RingHom, map_pow, eval₂_C, RingHom.coe_comp, map_mul, eval₂_X,
         Function.comp_apply]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial.symm (Quotient.mk _ f) = f.map (Quotient.mk I) := by
-  simp only [polynomialQuotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
-    RingEquiv.coe_mk, Equiv.coe_fn_symm_mk, Quotient.lift_mk]
+theorem quotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
+    (quotientEquivQuotientPolynomial I).symm (Ideal.Quotient.mk _ f) =
+      f.map (Ideal.Quotient.mk I) := by
+  simp only [quotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
+    RingEquiv.coe_mk, Equiv.coe_fn_symm_mk, Ideal.Quotient.lift_mk]
   rw [eval₂_eq_eval_map, ← Polynomial.map_map, ← eval₂_eq_eval_map, Polynomial.eval₂_C_X]
 
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial (f.map <| Quotient.mk I) =
-    Quotient.mk (map C I : Ideal R[X]) f := by
-  apply (polynomialQuotientEquivQuotientPolynomial I).symm.injective
-  rw [RingEquiv.symm_apply_apply, polynomialQuotientEquivQuotientPolynomial_symm_mk]
-
-/-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
-theorem isDomain_map_C_quotient {P : Ideal R} (_ : IsPrime P) :
-    IsDomain (R[X] ⧸ (map (C : R →+* R[X]) P : Ideal R[X])) :=
-  MulEquiv.isDomain (Polynomial (R ⧸ P)) (polynomialQuotientEquivQuotientPolynomial P).symm
+theorem quotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
+    quotientEquivQuotientPolynomial I (f.map <| Ideal.Quotient.mk I) =
+    Ideal.Quotient.mk (Ideal.map C I : Ideal R[X]) f := by
+  apply (quotientEquivQuotientPolynomial I).symm.injective
+  rw [RingEquiv.symm_apply_apply, quotientEquivQuotientPolynomial_symm_mk]
 
 /-- Given any ring `R` and an ideal `I` of `R[X]`, we get a map `R → R[x] → R[x]/I`.
   If we let `R` be the image of `R` in `R[x]/I` then we also have a map `R[x] → R'[x]`.
   In particular we can map `I` across this map, to get `I'` and a new map `R' → R'[x] → R'[x]/I`.
   This theorem shows `I'` will not contain any non-zero constant polynomials. -/
-theorem eq_zero_of_polynomial_mem_map_range (I : Ideal R[X]) (x : ((Quotient.mk I).comp C).range)
-    (hx : C x ∈ I.map (Polynomial.mapRingHom ((Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
-  let i := ((Quotient.mk I).comp C).rangeRestrict
+theorem eq_zero_of_C_mem_map_mapRingHom_rangeRestrict_mk_comp_C
+    (I : Ideal R[X]) (x : ((Ideal.Quotient.mk I).comp C).range)
+    (hx : C x ∈ I.map (mapRingHom ((Ideal.Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
+  let i := ((Ideal.Quotient.mk I).comp C).rangeRestrict
   have hi' : RingHom.ker (Polynomial.mapRingHom i) ≤ I := by
-    refine fun f hf => polynomial_mem_ideal_of_coeff_mem_ideal I f fun n => ?_
-    rw [mem_comap, ← Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
+    refine fun f hf => mem_ideal_of_coeff_mem_ideal I f fun n => ?_
+    rw [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
     rw [RingHom.mem_ker, coe_mapRingHom] at hf
     replace hf := congr($(hf).coeff n)
     simp only [coeff_map, coeff_zero] at hf
@@ -177,20 +168,58 @@ theorem eq_zero_of_polynomial_mem_map_range (I : Ideal R[X]) (x : ((Quotient.mk 
   obtain ⟨x, hx'⟩ := x
   obtain ⟨y, rfl⟩ := RingHom.mem_range.1 hx'
   refine Subtype.ext ?_
-  simp only [RingHom.comp_apply, Quotient.eq_zero_iff_mem, ZeroMemClass.coe_zero]
-  suffices C (i y) ∈ I.map (Polynomial.mapRingHom i) by
-    obtain ⟨f, hf⟩ := mem_image_of_mem_map_of_surjective (Polynomial.mapRingHom i)
-      (Polynomial.map_surjective _ (RingHom.rangeRestrict_surjective ((Quotient.mk I).comp C))) this
+  simp only [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem, ZeroMemClass.coe_zero]
+  suffices C (i y) ∈ I.map (mapRingHom i) by
+    obtain ⟨f, hf⟩ := Ideal.mem_image_of_mem_map_of_surjective (Polynomial.mapRingHom i)
+      (Polynomial.map_surjective _
+        (RingHom.rangeRestrict_surjective ((Ideal.Quotient.mk I).comp C))) this
     refine sub_add_cancel (C y) f ▸ I.add_mem (hi' ?_ : C y - f ∈ I) hf.1
     rw [RingHom.mem_ker, map_sub, hf.2, sub_eq_zero, coe_mapRingHom, map_C]
   exact hx
 
 /-- Given a domain `R`, if `R[X]` is a principal ideal ring, then `R` is a field. -/
-lemma IsField.of_isPrincipalIdealRing_polynomial [IsDomain R] [IsPrincipalIdealRing R[X]] :
+lemma isField_of_isPrincipalIdealRing [IsDomain R] [IsPrincipalIdealRing R[X]] :
     IsField R := by
   apply (quotientSpanXSubCAlgEquiv 0).symm.toMulEquiv.isField
-  rw [← Quotient.maximal_ideal_iff_isField_quotient]
+  rw [← Ideal.Quotient.maximal_ideal_iff_isField_quotient]
   exact PrincipalIdealRing.isMaximal_of_irreducible (irreducible_X_sub_C 0)
+
+end Polynomial
+
+namespace Ideal
+
+open Polynomial
+
+variable {R : Type*} [CommRing R]
+
+@[deprecated (since := "2026-12-17")]
+alias quotient_map_C_eq_zero := Polynomial.quotient_map_C_eq_zero
+
+@[deprecated (since := "2026-12-17")] alias eval₂_C_mk_eq_zero := Polynomial.eval₂_C_mk_eq_zero
+
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial := Polynomial.quotientEquivQuotientPolynomial
+
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_symm_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_symm_mk
+
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_map_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_map_mk
+
+/-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
+@[deprecated "This is now found by instance inference" (since := "2026-12-23")]
+theorem isDomain_map_C_quotient {P : Ideal R} (_ : P.IsPrime) :
+    IsDomain (R[X] ⧸ (P.map (C : R →+* R[X]) : Ideal R[X])) :=
+  MulEquiv.isDomain (Polynomial (R ⧸ P)) (quotientEquivQuotientPolynomial P).symm
+
+@[deprecated (since := "2026-12-23")]
+alias eq_zero_of_polynomial_mem_map_range :=
+  Polynomial.eq_zero_of_C_mem_map_mapRingHom_rangeRestrict_mk_comp_C
+
+@[deprecated (since := "2026-12-23")]
+alias IsField.of_isPrincipalIdealRing_polynomial := Polynomial.isField_of_isPrincipalIdealRing
 
 end Ideal
 
