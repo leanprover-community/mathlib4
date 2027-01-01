@@ -734,36 +734,49 @@ theorem fromBlocks₂₂ [DecidableEq n] (A : Matrix m m R')
     fromBlocks_submatrix_sum_swap_sum_swap]
   convert fromBlocks₁₁ Bᴴ A hD <;> simp
 
+omit [Fintype n] in
 /-- **Schur complement criterion for positive definiteness** (top-left block `A` positive
 definite and invertible): `fromBlocks A B Bᴴ D` is positive definite iff
 `D - Bᴴ * A⁻¹ * B` is positive definite. -/
 theorem fromBlocks_posDef_iff₁₁ [DecidableEq m] {A : Matrix m m R'}
     (B : Matrix m n R') (D : Matrix n n R') (hA : A.PosDef) [Invertible A] :
     (fromBlocks A B Bᴴ D).PosDef ↔ (D - Bᴴ * A⁻¹ * B).PosDef := by
-  rw [posDef_iff_dotProduct_mulVec, posDef_iff_dotProduct_mulVec,
-    IsHermitian.fromBlocks₁₁ _ _ hA.isHermitian]
-  refine ⟨fun ⟨hH, hpos⟩ ↦ ⟨hH, fun x hx ↦ ?_⟩, fun ⟨hH, hpos⟩ ↦ ⟨hH, fun x hx ↦ ?_⟩⟩
-  · have hv : (-((A⁻¹ * B) *ᵥ x) ⊕ᵥ x) ≠ 0 := fun h0 ↦
-      hx (by simpa using congr_arg (fun v : m ⊕ n → R' ↦ v ∘ Sum.inr) h0)
-    have h := hpos hv
-    rwa [dotProduct_mulVec, schur_complement_eq₁₁ B D _ _ hA.isHermitian, neg_add_cancel,
-      dotProduct_zero, zero_add, ← dotProduct_mulVec] at h
-  · rw [dotProduct_mulVec, ← Sum.elim_comp_inl_inr x,
-      schur_complement_eq₁₁ B D _ _ hA.isHermitian,
-      ← dotProduct_mulVec, ← dotProduct_mulVec (star (x ∘ Sum.inr))]
-    by_cases hxr : x ∘ Sum.inr = 0
-    · have hxl : x ∘ Sum.inl ≠ 0 := by
-        intro h0
-        apply hx
-        ext (i | j)
-        · exact congr_fun h0 i
-        · exact congr_fun hxr j
-      have h1 : x ∘ Sum.inl + (A⁻¹ * B) *ᵥ (x ∘ Sum.inr) = x ∘ Sum.inl := by
-        rw [hxr, mulVec_zero, add_zero]
-      rw [h1, hxr, mulVec_zero, dotProduct_zero, add_zero]
-      exact hA.dotProduct_mulVec_pos hxl
-    · exact add_pos_of_nonneg_of_pos (hA.posSemidef.dotProduct_mulVec_nonneg _) (hpos hxr)
+  have aux {n : Type _} [Fintype n] (B : Matrix m n R') (D : Matrix n n R') :
+      (fromBlocks A B Bᴴ D).PosDef ↔ (D - Bᴴ * A⁻¹ * B).PosDef := by
+    rw [posDef_iff_dotProduct_mulVec, posDef_iff_dotProduct_mulVec,
+      IsHermitian.fromBlocks₁₁ _ _ hA.isHermitian]
+    refine ⟨fun ⟨hH, hpos⟩ ↦ ⟨hH, fun x hx ↦ ?_⟩, fun ⟨hH, hpos⟩ ↦ ⟨hH, fun x hx ↦ ?_⟩⟩
+    · have hv : (-((A⁻¹ * B) *ᵥ x) ⊕ᵥ x) ≠ 0 := fun h0 ↦
+        hx (by simpa using congr_arg (fun v : m ⊕ n → R' ↦ v ∘ Sum.inr) h0)
+      have h := hpos hv
+      rwa [dotProduct_mulVec, schur_complement_eq₁₁ B D _ _ hA.isHermitian, neg_add_cancel,
+        dotProduct_zero, zero_add, ← dotProduct_mulVec] at h
+    · rw [dotProduct_mulVec, ← Sum.elim_comp_inl_inr x,
+        schur_complement_eq₁₁ B D _ _ hA.isHermitian,
+        ← dotProduct_mulVec, ← dotProduct_mulVec (star (x ∘ Sum.inr))]
+      by_cases hxr : x ∘ Sum.inr = 0
+      · have hxl : x ∘ Sum.inl ≠ 0 := by
+          intro h0
+          apply hx
+          ext (i | j)
+          · exact congr_fun h0 i
+          · exact congr_fun hxr j
+        have h1 : x ∘ Sum.inl + (A⁻¹ * B) *ᵥ (x ∘ Sum.inr) = x ∘ Sum.inl := by
+          rw [hxr, mulVec_zero, add_zero]
+        rw [h1, hxr, mulVec_zero, dotProduct_zero, add_zero]
+        exact hA.dotProduct_mulVec_pos hxl
+      · exact add_pos_of_nonneg_of_pos (hA.posSemidef.dotProduct_mulVec_nonneg _) (hpos hxr)
+  rw [posDef_iff_submatrix_of_forall_finset (fun s : Finset n ↦ Sum.map id ((↑) : s → n)),
+    posDef_iff_submatrix_finset]
+  · refine forall_congr' fun s ↦ ?_
+    simp only [fromBlocks_submatrix_sumMap, submatrix_id_id, ← conjTranspose_submatrix]
+    exact aux _ _
+  · intro s
+    exact Sum.map_injective.mpr ⟨Function.injective_id, Subtype.val_injective⟩
+  · intro t
+    exact ⟨t.toRight, by rintro (_ | _) h <;> simp_all⟩
 
+omit [Fintype m] in
 /-- **Schur complement criterion for positive definiteness** (bottom-right block `D` positive
 definite and invertible): `fromBlocks A B Bᴴ D` is positive definite iff
 `A - B * D⁻¹ * Bᴴ` is positive definite. -/
@@ -783,6 +796,7 @@ section Field
 
 variable {K : Type*} [Field K] [PartialOrder K] [StarRing K] [StarOrderedRing K]
 
+omit [Fintype n] in
 /-- Over a star-ordered field, `fromBlocks A B Bᴴ D` is positive definite iff `A` is positive
 definite and its Schur complement `D - Bᴴ * A⁻¹ * B` is positive definite. -/
 theorem _root_.Matrix.posDef_fromBlocks_iff₁₁ [DecidableEq m] (A : Matrix m m K)
@@ -799,6 +813,7 @@ theorem _root_.Matrix.posDef_fromBlocks_iff₁₁ [DecidableEq m] (A : Matrix m 
     cases hA.isUnit.nonempty_invertible
     exact (fromBlocks_posDef_iff₁₁ B D hA).mpr hS
 
+omit [Fintype m] in
 /-- Over a star-ordered field, `fromBlocks A B Bᴴ D` is positive definite iff `D` is positive
 definite and its Schur complement `A - B * D⁻¹ * Bᴴ` is positive definite. -/
 theorem _root_.Matrix.posDef_fromBlocks_iff₂₂ [DecidableEq n] (A : Matrix m m K)
