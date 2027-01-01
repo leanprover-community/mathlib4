@@ -459,15 +459,8 @@ theorem one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α) :
 theorem invOf_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
     [Invertible (1 - A * B)] [Invertible (1 - B * A)] :
     ⅟(1 - A * B) * A = A * ⅟(1 - B * A) := by
-  calc
-    ⅟(1 - A * B) * A = (⅟(1 - A * B) * A) * ((1 - B * A) * ⅟(1 - B * A)) := by
-      rw [mul_invOf_self, Matrix.mul_one]
-    _ = ⅟(1 - A * B) * (A * (1 - B * A)) * ⅟(1 - B * A) := by
-      simp only [Matrix.mul_assoc]
-    _ = ⅟(1 - A * B) * ((1 - A * B) * A) * ⅟(1 - B * A) := by
-      rw [one_sub_mul_mul]
-    _ = A * ⅟(1 - B * A) := by
-      rw [← Matrix.mul_assoc, invOf_mul_self, Matrix.one_mul]
+  rw [Matrix.invOf_mul_eq_iff_eq_mul_left, ← Matrix.mul_assoc, eq_comm,
+    Matrix.mul_invOf_eq_iff_eq_mul_right, one_sub_mul_mul]
 
 /-- Proof-indexed push-through identity using explicit `IsUnit` witnesses over any ring. -/
 theorem unit_inv_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
@@ -495,14 +488,18 @@ theorem isUnit_one_sub_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
     IsUnit (1 - A * B) ↔ IsUnit (1 - B * A) := by
   rw [isUnit_iff_isUnit_det, isUnit_iff_isUnit_det, det_one_sub_mul_comm]
 
-/-- Push-through identity for `(1 - A * B)⁻¹` under a unit hypothesis. -/
-theorem inv_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
-    (hAB : IsUnit (1 - A * B)) :
+/-- Push-through identity for `(1 - A * B)⁻¹` over any commutative ring. -/
+theorem inv_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α) :
     (1 - A * B)⁻¹ * A = A * (1 - B * A)⁻¹ := by
-  have hBA : IsUnit (1 - B * A) := (isUnit_one_sub_mul_comm A B).mp hAB
-  cases hAB.nonempty_invertible
-  cases hBA.nonempty_invertible
-  simpa [invOf_eq_nonsing_inv] using invOf_one_sub_mul_mul A B
+  by_cases hAB : IsUnit (1 - A * B)
+  · have hBA : IsUnit (1 - B * A) := (isUnit_one_sub_mul_comm A B).mp hAB
+    cases hAB.nonempty_invertible
+    cases hBA.nonempty_invertible
+    simpa [invOf_eq_nonsing_inv] using invOf_one_sub_mul_mul A B
+  · have hBA : ¬ IsUnit (1 - B * A) := mt (isUnit_one_sub_mul_comm A B).mpr hAB
+    rw [isUnit_iff_isUnit_det] at hAB hBA
+    rw [nonsing_inv_apply_not_isUnit _ hAB, nonsing_inv_apply_not_isUnit _ hBA,
+      Matrix.zero_mul, Matrix.mul_zero]
 
 end CommRing
 
