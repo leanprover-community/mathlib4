@@ -205,7 +205,7 @@ theorem strictBlockTriangular_reindex_iff {b : n → α} {e : m ≃ n} :
 
 protected theorem StrictBlockTriangular.transpose :
     M.StrictBlockTriangular b → Mᵀ.StrictBlockTriangular (toDual ∘ b) :=
-  swap
+  dflip
 
 @[simp]
 protected theorem strictBlockTriangular_transpose_iff {b : m → αᵒᵈ} :
