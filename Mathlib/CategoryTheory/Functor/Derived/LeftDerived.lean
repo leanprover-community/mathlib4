@@ -252,7 +252,7 @@ instance {C D D' H : Type*} [Category* C] [Category* D] [Category* D'] [Category
     {L' : C ⥤ D'} [L'.IsLocalization W]
     {G : D' ⥤ D} (f : L' ⋙ G ⟶ L) [IsIso f]
     [LF.IsLeftDerivedFunctor α W] :
-    (G ⋙ LF).IsLeftDerivedFunctor  ((associator _ _ _).inv ≫ whiskerRight f _ ≫ α) W := by
+    (G ⋙ LF).IsLeftDerivedFunctor ((associator _ _ _).inv ≫ whiskerRight f _ ≫ α) W := by
   rwa [← (LocalizerMorphism.id W).isLeftDerivedFunctor_iff_precomp
     L' L G (L.leftUnitor ≪≫ (asIso f).symm) _ α F.leftUnitor (Iso.refl _)]
 

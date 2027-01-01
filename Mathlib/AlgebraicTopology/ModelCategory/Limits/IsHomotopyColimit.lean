@@ -103,6 +103,11 @@ noncomputable abbrev homotopyColimitFunctorCounit :
     L₂ ⋙ homotopyColimitFunctor L₁ L₂ ⟶ colim ⋙ L₁ :=
   (colim ⋙ L₁).totalLeftDerivedCounit L₂ (weakEquivalences _)
 
+instance : (homotopyColimitFunctor L₁ L₂).IsLeftDerivedFunctor
+    (homotopyColimitFunctorCounit L₁ L₂) ((weakEquivalences C).functorCategory J) := by
+  simp only [← FunctorCategory.weakEquivalences_eq]
+  infer_instance
+
 section
 
 variable (J C) [HasHomotopyCategory C] [HasHomotopyCategory (J ⥤ C)]
@@ -137,13 +142,20 @@ noncomputable def whiskerCounit :
     whiskerLeft _ (homotopyColimitFunctorCounit L₁ L₂') ≫
     (associator _ _ _).inv ≫ whiskerRight (colim.pre G) _
 
-variable [G.IsEquivalence]
+variable [G.IsEquivalence] [(weakEquivalences C).RespectsIso]
 
 instance :
     (G' ⋙ homotopyColimitFunctor L₁ L₂').IsLeftDerivedFunctor
       (whiskerCounit L₁ iso) (weakEquivalences _) := by
-  have : G.IsEquivalence := inferInstance
-  sorry
+  let Φ := LocalizerMorphism.whiskeringLeft (weakEquivalences C) G
+  have : CatCommSq Φ.functor L₂ L₂' G' := ⟨iso.symm⟩
+  have := Φ.isEquivalence L₂ L₂' G'
+  simp only [FunctorCategory.weakEquivalences_eq,
+    ← Φ.isLeftDerivedFunctor_iff_precomp
+      L₂ L₂' _ iso.symm (whiskerCounit L₁ iso) (homotopyColimitFunctorCounit L₁ L₂')
+      ((associator _ _ _).symm ≪≫ isoWhiskerRight (asIso (colim.pre G)) _)
+      (Iso.refl _)]
+  infer_instance
 
 noncomputable def whiskerNatIso :
     G' ⋙ homotopyColimitFunctor L₁ L₂' ≅ homotopyColimitFunctor L₁ L₂ :=

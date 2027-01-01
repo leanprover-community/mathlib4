@@ -81,6 +81,11 @@ instance [(weakEquivalences C).RespectsIso]
   simp only [Functor.IsHomotopyCategory, weakEquivalences_eq] at h ⊢
   infer_instance
 
+instance {D : Type*} [Category* D] (L : (J ⥤ C) ⥤ D) [L.IsHomotopyCategory] :
+    L.IsLocalization ((weakEquivalences C).functorCategory _) := by
+  simp only [← weakEquivalences_eq]
+  infer_instance
+
 end FunctorCategory
 
 end HomotopicalAlgebra
