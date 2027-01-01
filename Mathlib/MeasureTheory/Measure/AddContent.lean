@@ -60,7 +60,7 @@ made of open-closed intervals, mapping `(a, b]` to `f b - f a`.
 
 @[expose] public section
 
-open Set Finset Function Filter
+open Set Finset Filter
 
 open scoped ENNReal Topology Function
 

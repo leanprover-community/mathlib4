@@ -30,7 +30,8 @@ of simplicial sets `P.left` and `P.right` via a long homology sequence
 
 @[expose] public section
 
-open Simplicial CategoryTheory Limits Opposite
+open CategoryTheory Limits Opposite
+open scoped Simplicial
 
 universe w
 

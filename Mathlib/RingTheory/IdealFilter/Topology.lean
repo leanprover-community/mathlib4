@@ -91,8 +91,6 @@ deriving Ring
 
 namespace WithIdealFilter
 
-open IdealFilter
-
 variable {A : Type*} [Ring A] {F : IdealFilter A}
 
 /-- View an ideal of `A` as a subset of `WithIdealFilter F`. -/

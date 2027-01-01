@@ -18,13 +18,13 @@ This file contains lemmas dealing with different flavours of induction on polyno
 
 noncomputable section
 
-open AddMonoidAlgebra Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {A : Type z} {a b : R} {n : ℕ}
+variable {R : Type u} {a : R} {n : ℕ}
 
 section Semiring
 

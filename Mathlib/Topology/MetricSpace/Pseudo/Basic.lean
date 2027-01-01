@@ -17,7 +17,7 @@ Further results about pseudo-metric spaces.
 public section
 
 open Set Filter TopologicalSpace
-open scoped ENNReal NNReal Uniformity Topology
+open scoped Topology
 
 universe u v
 

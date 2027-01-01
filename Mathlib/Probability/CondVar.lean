@@ -26,7 +26,6 @@ conditional expectation.
 @[expose] public section
 
 open MeasureTheory Filter
-open scoped ENNReal
 
 namespace ProbabilityTheory
 variable {Ω : Type*} {m₀ m : MeasurableSpace Ω} {hm : m ≤ m₀} {X Y : Ω → ℝ} {μ : Measure[m₀] Ω}

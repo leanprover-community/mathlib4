@@ -6,7 +6,7 @@ Authors: Tjeerd Jan Heeringa
 module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
-public import Mathlib.Analysis.InnerProductSpace.Reproducing
+public import Mathlib.Analysis.InnerProductSpace.Reproducing.Basic
 
 /-!
 # Operations on RKHS
@@ -23,7 +23,7 @@ to a set of kernels relate to the RKHSs of the constituant kernels.
 
 public noncomputable section
 
-open InnerProductSpace Submodule RKHS
+open Submodule
 
 namespace RKHS
 

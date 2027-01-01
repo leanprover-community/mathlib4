@@ -39,7 +39,7 @@ differentiability, norm
 
 public section
 
-open ContinuousLinearMap Filter NNReal Real Set
+open ContinuousLinearMap Filter Real Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {n : WithTop ℕ∞} {f : StrongDual ℝ E} {x : E} {t : ℝ}

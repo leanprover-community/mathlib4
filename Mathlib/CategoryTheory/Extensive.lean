@@ -41,7 +41,8 @@ import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 ## References
 
 * {url}`https://ncatlab.org/nlab/show/extensive+category`
-* {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
+* {cite "CARBONI1993145"}[A. Carboni, S. Lack, R. F. C. Walters, _Introduction to extensive and
+  distributive categories_]
 -/
 
 @[expose] public section
@@ -52,7 +53,7 @@ namespace CategoryTheory
 
 universe v' u' v u v'' u''
 
-variable {J : Type v'} [Category.{u'} J] {C : Type u} [Category.{v} C]
+variable {C : Type u} [Category.{v} C]
 variable {D : Type u''} [Category.{v''} D]
 
 section Extensive

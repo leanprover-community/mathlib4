@@ -18,7 +18,7 @@ import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 
 open Submodule
 
-open Polynomial
+open scoped Polynomial
 
 variable {R : Type*} [Ring R]
 variable {S : Type*} [Ring S]

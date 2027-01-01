@@ -93,7 +93,8 @@ end TopologicalSpace
 
 section Irreducible
 
-open TopologicalSpace Function
+open TopologicalSpace
+open scoped Function
 
 /-- (Pre)Irreducibility of an open set can be checked on a cover by opens
 with pairwise non-empty intersections. -/

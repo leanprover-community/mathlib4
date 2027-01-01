@@ -49,12 +49,6 @@ and `Matrix.invertibleOfFromBlocks₁₁Invertible` are all closely related.
 
 @[expose] public section
 
-open CategoryTheory
-
-open CategoryTheory.Preadditive
-
-open CategoryTheory.Limits
-
 open CategoryTheory.Functor
 
 open CategoryTheory.Preadditive
@@ -236,7 +230,7 @@ end HasBiproduct
 
 section HasFiniteBiproducts
 
-variable {J K : Type} [Finite J] {f : J → C} [HasFiniteBiproducts C]
+variable {J K : Type} [Finite J] [HasFiniteBiproducts C]
 
 @[reassoc]
 theorem biproduct.matrix_desc [Fintype K] {f : J → C} {g : K → C}

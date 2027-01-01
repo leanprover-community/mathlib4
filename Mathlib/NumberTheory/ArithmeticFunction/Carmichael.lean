@@ -54,8 +54,6 @@ def carmichael : ArithmeticFunction ℕ where
 @[inherit_doc]
 scoped[ArithmeticFunction.carmichael] notation "λ" => ArithmeticFunction.carmichael
 
-open scoped carmichael
-
 theorem carmichael_eq_exponent {n : ℕ} (hn : n ≠ 0) : carmichael n = exponent (ZMod n)ˣ := by
   cases n with | zero => contradiction | succ n =>
   change Nat.find _ = _

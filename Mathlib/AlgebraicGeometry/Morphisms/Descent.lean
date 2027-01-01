@@ -33,7 +33,7 @@ public section
 
 universe u v
 
-open TensorProduct CategoryTheory Limits
+open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
@@ -119,8 +119,6 @@ lemma IsStableUnderBaseChange.of_pullback_fst_of_isAffine [P'.RespectsIso]
   · rw [← pullbackRightPullbackFstIso_inv_fst f g (T.isoSpec.inv ≫ p),
         P.cancel_left_of_respectsIso]
     exact P.pullback_fst _ _ hf
-
-open Opposite
 
 variable [P'.IsStableUnderBaseChange] [P'.IsStableUnderComposition] [P.IsStableUnderBaseChange]
 variable

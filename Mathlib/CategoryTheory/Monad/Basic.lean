@@ -83,7 +83,6 @@ lemma Comonad.delta_naturality (T : Comonad C) ⦃X Y : C⦄ (f : X ⟶ Y) :
   T.δ.naturality _
 
 variable {C}
-variable (T : Monad C) (G : Comonad C)
 
 @[to_dual]
 instance coeMonad : Coe (Monad C) (C ⥤ C) :=

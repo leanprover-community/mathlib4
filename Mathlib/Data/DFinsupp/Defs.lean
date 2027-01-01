@@ -312,7 +312,7 @@ theorem filter_add [∀ i, AddZeroClass (β i)] (p : ι → Prop) [DecidablePred
   ext
   simp [ite_add_zero]
 
-variable (γ β)
+variable (β)
 
 /-- `DFinsupp.filter` as an `AddMonoidHom`. -/
 @[simps]
@@ -322,7 +322,7 @@ def filterAddMonoidHom [∀ i, AddZeroClass (β i)] (p : ι → Prop) [Decidable
   map_zero' := filter_zero p
   map_add' := filter_add p
 
-variable {γ β}
+variable {β}
 
 @[simp]
 theorem filter_neg [∀ i, AddGroup (β i)] (p : ι → Prop) [DecidablePred p] (f : Π₀ i, β i) :
@@ -361,7 +361,7 @@ theorem subtypeDomain_add [∀ i, AddZeroClass (β i)] {p : ι → Prop} [Decida
     (v v' : Π₀ i, β i) : (v + v').subtypeDomain p = v.subtypeDomain p + v'.subtypeDomain p :=
   DFunLike.coe_injective rfl
 
-variable (γ β)
+variable (β)
 
 /-- `subtypeDomain` but as an `AddMonoidHom`. -/
 @[simps]
@@ -371,7 +371,7 @@ def subtypeDomainAddMonoidHom [∀ i, AddZeroClass (β i)] (p : ι → Prop) [De
   map_zero' := subtypeDomain_zero
   map_add' := subtypeDomain_add
 
-variable {γ β}
+variable {β}
 
 @[simp]
 theorem subtypeDomain_neg [∀ i, AddGroup (β i)] {p : ι → Prop} [DecidablePred p] {v : Π₀ i, β i} :
@@ -625,8 +625,6 @@ def update : Π₀ i, β i :=
         · obtain hj | (hj : f j = 0) := s.prop j
           · exact Or.inl (Multiset.mem_cons_of_mem hj)
           · exact Or.inr ((Function.update_of_ne hi.symm b _).trans hj)⟩⟩
-
-variable (j : ι)
 
 @[simp, norm_cast] lemma coe_update : (f.update i b : ∀ i : ι, β i) = Function.update f i b := rfl
 
@@ -1033,8 +1031,6 @@ instance [∀ i, Zero (β i)] [∀ i, DecidableEq (β i)] : DecidableEq (Π₀ i
 end DecidableEq
 
 section Equiv
-
-open Finset
 
 variable {κ : Type*}
 

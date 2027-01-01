@@ -37,7 +37,7 @@ identities. The 2-morphism `η` is called the unit and `ε` is called the counit
 
 namespace CategoryTheory
 
-open Category Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

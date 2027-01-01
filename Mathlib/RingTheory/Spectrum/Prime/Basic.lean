@@ -38,7 +38,7 @@ and Chris Hughes (on an earlier repository).
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 -/
 
@@ -61,7 +61,7 @@ namespace PrimeSpectrum
 section CommSemiRing
 
 variable [CommSemiring R] [CommSemiring S]
-variable {R S}
+variable {R}
 
 lemma nonempty_iff_nontrivial : Nonempty (PrimeSpectrum R) ↔ Nontrivial R := by
   refine ⟨fun ⟨p⟩ ↦ ⟨0, 1, fun h ↦ p.isPrime.ne_top ?_⟩, fun h ↦ ?_⟩
@@ -82,7 +82,7 @@ instance [Subsingleton R] : IsEmpty (PrimeSpectrum R) :=
 lemma nontrivial (p : PrimeSpectrum R) : Nontrivial R :=
   nonempty_iff_nontrivial.mp ⟨p⟩
 
-variable (R S)
+variable (R)
 
 theorem range_asIdeal : Set.range PrimeSpectrum.asIdeal = {J : Ideal R | J.IsPrime} :=
   Set.ext fun J ↦

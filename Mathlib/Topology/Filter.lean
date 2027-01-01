@@ -32,9 +32,9 @@ filter, topological space
 
 public section
 
-open Set Filter TopologicalSpace
+open Set TopologicalSpace
 
-open Filter Topology
+open Topology
 
 variable {ι : Sort*} {α β X Y : Type*}
 

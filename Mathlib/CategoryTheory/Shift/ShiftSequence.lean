@@ -28,7 +28,7 @@ in degree `n`.
 
 @[expose] public section
 
-open CategoryTheory Category ZeroObject Limits
+open CategoryTheory Category Limits
 
 variable {C D A : Type*} [Category* C] [Category* D] [Category* A] (F : C ⥤ A)
   {π : C ⥤ D} {H : D ⥤ A} (e : π ⋙ H ≅ F)

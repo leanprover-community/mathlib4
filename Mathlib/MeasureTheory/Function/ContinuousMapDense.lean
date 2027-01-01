@@ -63,9 +63,9 @@ in the file `Mathlib/MeasureTheory/Integral/Bochner/VitaliCaratheodory.lean`.
 
 public section
 
-open scoped ENNReal NNReal Topology BoundedContinuousFunction
+open scoped ENNReal NNReal BoundedContinuousFunction
 
-open MeasureTheory TopologicalSpace ContinuousMap Set Bornology
+open MeasureTheory Set Bornology
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
 variable {E : Type*} [NormedAddCommGroup E] {μ : Measure X} {p : ℝ≥0∞}

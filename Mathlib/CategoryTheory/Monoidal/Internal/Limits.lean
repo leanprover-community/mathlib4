@@ -32,7 +32,7 @@ namespace Mon
 variable {J : Type w} [Category* J]
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C]
 
-open MonObj
+open scoped MonObj
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

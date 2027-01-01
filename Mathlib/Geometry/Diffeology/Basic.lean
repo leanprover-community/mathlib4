@@ -140,7 +140,7 @@ that haven't been formalised at all yet and only depend on the material here are
 
 ## References
 
-* {cite "zemmour2013diffeology"}[Patrick Iglesias-Zemmour, _Diffeology_]
+* {cite "zemmour2013diffeology"}[P. Iglesias-Zemmour, _Diffeology_]
 * {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
@@ -156,7 +156,7 @@ assert_not_exists ChartedSpace
 
 local macro:max "𝔼" noWs n:superscript(term) : term => `(EuclideanSpace ℝ (Fin $(⟨n.raw[0]⟩)))
 
-open ContDiff
+open scoped ContDiff
 
 open scoped Topology
 

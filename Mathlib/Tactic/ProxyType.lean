@@ -44,7 +44,7 @@ public meta section
 
 namespace Mathlib.ProxyType
 open Lean Elab Lean.Parser.Term
-open Meta Command
+open Meta
 
 initialize registerTraceClass `Elab.ProxyType
 

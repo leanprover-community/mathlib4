@@ -76,8 +76,6 @@ end Polynomial
 
 section
 
-open scoped nonZeroDivisors
-
 open Polynomial
 
 attribute [local instance] Polynomial.algebra

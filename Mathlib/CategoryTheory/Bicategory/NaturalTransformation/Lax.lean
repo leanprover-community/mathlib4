@@ -57,7 +57,7 @@ We also provide API for going between lax transformations and strong transformat
 
 namespace CategoryTheory.Lax
 
-open Category Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

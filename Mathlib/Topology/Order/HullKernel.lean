@@ -61,7 +61,7 @@ variable {α}
 open TopologicalSpace
 open Topology
 open Set
-open Set.Notation
+open scoped Set.Notation
 
 section SemilatticeInf
 

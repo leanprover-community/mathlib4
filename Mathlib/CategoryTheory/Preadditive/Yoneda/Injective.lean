@@ -21,8 +21,6 @@ public section
 
 universe v u
 
-open Opposite
-
 namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]

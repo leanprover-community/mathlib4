@@ -949,7 +949,8 @@ section transports the counterexample across that equivalence: the pointwise fou
 of the resulting group object is not the constant-unit endomorphism.
 -/
 
-open CategoryTheory MonObj Opposite
+open CategoryTheory Opposite
+open scoped MonObj
 
 /-- On the group object `op A` in `(CommAlgCat R)ᵒᵖ` — the affine group scheme corresponding
 to `A` — the pointwise `n`-th power map `𝟙 _ ^ n` (the `n`-th power of the identity in the

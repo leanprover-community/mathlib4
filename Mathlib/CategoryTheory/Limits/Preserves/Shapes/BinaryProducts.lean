@@ -24,7 +24,7 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
@@ -34,7 +34,7 @@ namespace CategoryTheory.Limits
 
 section
 
-variable {P X Y Z : C} (f : P ⟶ X) (g : P ⟶ Y)
+variable {P X Y : C} (f : P ⟶ X) (g : P ⟶ Y)
 
 /--
 The map of a binary fan is a limit iff the fork consisting of the mapped morphisms is a limit. This

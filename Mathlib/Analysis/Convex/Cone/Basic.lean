@@ -39,12 +39,12 @@ The next steps are:
 
 ## References
 
-* {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
+* {cite "gartnerMatousek"}[B. Gärtner, J. Matoušek, _Cone Programming_]
 -/
 
 @[expose] public section
 
-open ContinuousLinearMap Function Set
+open Function
 
 variable {𝕜 R E F G : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [TopologicalSpace E] [Module R E]

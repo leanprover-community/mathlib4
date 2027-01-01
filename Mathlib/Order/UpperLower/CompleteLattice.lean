@@ -329,7 +329,7 @@ section Map
 
 variable [Preorder α] [Preorder β] [Preorder γ]
 
-variable {f : α ≃o β} {s t : UpperSet α} {a : α} {b : β}
+variable {f : α ≃o β} {s : UpperSet α} {b : β}
 
 /-- An order isomorphism of Preorders induces an order isomorphism of their upper sets. -/
 @[to_dual
@@ -367,7 +367,7 @@ theorem map_map (g : β ≃o γ) (f : α ≃o β) : map g (map f s) = map (f.tra
   ext
   simp
 
-variable (f s t)
+variable (f s)
 
 @[to_dual (attr := norm_cast)]
 theorem coe_map : (map f s : Set β) = f '' s :=

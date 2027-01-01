@@ -38,7 +38,7 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 @[expose] public section
 
-variable {R A B : Type*}
+variable {R B : Type*}
 
 /-- The type of dual numbers, numbers of the form `a + bε` where $`ε^2 = 0`.
 `R[ε]` is notation for `DualNumber R`. -/
@@ -54,8 +54,6 @@ scoped[DualNumber] notation "ε" => DualNumber.eps
 
 @[inherit_doc]
 scoped[DualNumber] postfix:1024 "[ε]" => DualNumber
-
-open DualNumber
 
 namespace DualNumber
 

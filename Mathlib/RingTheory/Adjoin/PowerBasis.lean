@@ -17,7 +17,7 @@ where `x` is an integral element over `R`.
 
 @[expose] public section
 
-open Module Polynomial PowerBasis
+open Module Polynomial
 
 variable {K S : Type*} [Field K] [CommRing S] [Algebra K S]
 
@@ -75,13 +75,9 @@ theorem _root_.PowerBasis.ofAdjoinEqTop_dim {x : S} (hx : IsIntegral K x)
 
 end Algebra
 
-open Algebra
-
 section IsIntegral
 
 namespace PowerBasis
-
-open Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra R S] [Algebra R K] [IsScalarTower R K S]
 variable {A : Type*} [CommRing A] [Algebra R A] [Algebra S A]

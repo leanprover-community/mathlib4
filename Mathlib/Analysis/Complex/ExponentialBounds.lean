@@ -17,7 +17,7 @@ public section
 
 namespace Real
 
-open IsAbsoluteValue Finset CauSeq Complex
+open Finset
 
 theorem exp_one_near_10 : |exp 1 - 2244083 / 825552| ≤ 1 / 10 ^ 10 := by
   apply exp_approx_start

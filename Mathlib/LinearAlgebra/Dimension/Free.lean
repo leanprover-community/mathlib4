@@ -28,7 +28,7 @@ noncomputable section
 
 universe u v v' w
 
-open Cardinal Function Set Module
+open Cardinal Module
 
 section Tower
 
@@ -177,8 +177,6 @@ lemma rank_eq_mk_of_infinite_lt [Infinite R] (h_lt : lift.{v} #R < lift.{u} #M) 
 end Module.Free
 
 open Module.Free
-
-open Cardinal
 
 theorem lift_rank_le_iff_exists_linearMap :
     Cardinal.lift.{v'} (Module.rank R M) ≤ Cardinal.lift.{v} (Module.rank R M') ↔
@@ -406,7 +404,7 @@ theorem _root_.LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one
   ext x
   have (x : M) : x = (e.symm x) • (e 1) := by simp [← LinearEquiv.map_smul]
   rw [this x]
-  simp only [hc, map_smul, LinearMap.smul_apply, LinearMap.id_coe, id_eq]
+  simp only [hc, map_smul, smul_apply, LinearMap.id_coe, id_eq]
   rw [← this]
 
 /-- Endomorphisms of a free module of rank one are homotheties. -/

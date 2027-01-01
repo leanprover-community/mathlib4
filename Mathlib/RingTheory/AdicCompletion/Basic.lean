@@ -37,7 +37,7 @@ with respect to an ideal `I`:
 
 suppress_compilation
 
-open Submodule Ideal Quotient
+open Submodule
 
 variable {R S T : Type*} [CommRing R] (I : Ideal R)
 variable (M : Type*) [AddCommGroup M] [Module R M]
@@ -398,10 +398,6 @@ theorem eval_surjective (n : ℕ) : Function.Surjective (eval I M n) := fun x �
 @[simp]
 theorem range_eval (n : ℕ) : LinearMap.range (eval I M n) = ⊤ :=
   LinearMap.range_eq_top.2 (eval_surjective I M n)
-
-variable {I M}
-
-variable (I M)
 
 instance : IsHausdorff I (AdicCompletion I M) where
   haus' x h := ext fun n ↦ by

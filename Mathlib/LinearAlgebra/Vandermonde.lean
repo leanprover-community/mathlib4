@@ -67,9 +67,9 @@ Characterize when `rectVandermonde v w n` has linearly independent rows.
 
 variable {R K : Type*} [CommRing R] [Field K] {n : ℕ}
 
-open Equiv Finset
+open Finset
 
-open Matrix Fin
+open Fin
 
 namespace Matrix
 

@@ -36,9 +36,8 @@ is isometric, as expressed by the typeclass `[RingHomIsometric σ]`.
 
 suppress_compilation
 
-open Bornology Metric
-open Filter hiding map_smul
-open scoped NNReal Topology Uniformity ENNReal
+open Metric
+open scoped NNReal Topology Uniformity Filter
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
 variable {𝕜 𝕜₂ 𝕜₃ E F Fₗ G 𝓕 : Type*}
@@ -164,7 +163,7 @@ end
 
 section OpNorm
 
-open Set Real
+open Set
 
 /-- The operator norm of a continuous linear map is the inf of all its bounds. -/
 def opNorm (f : E →SL[σ₁₂] F) :=

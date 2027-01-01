@@ -31,8 +31,6 @@ assert_not_exists TopologicalSpace
 
 namespace Polynomial
 
-open scoped Polynomial
-
 open Finset
 
 section Semiring

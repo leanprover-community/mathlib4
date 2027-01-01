@@ -29,7 +29,8 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type*} [Category* C] {I : Type*} {D : I → Type*} [∀ i, Category* (D i)]
   {F : ∀ i, C ⥤ D i}

@@ -19,7 +19,7 @@ widgets.
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean Meta Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory
@@ -135,8 +135,6 @@ theorem StructuralOfExpr_bicategoricalComp {f g h i : a ⟶ b} [BicategoricalCoh
   simp [ih_η, ih_θ, bicategoricalIsoComp, bicategoricalComp]
 
 end
-
-open MonadMor₁
 
 instance : MonadMor₂Iso BicategoryM where
   associatorM f g h := do

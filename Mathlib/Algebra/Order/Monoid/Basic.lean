@@ -16,8 +16,6 @@ This file develops some additional material on ordered monoids.
 
 @[expose] public section
 
-open Function
-
 universe u
 
 variable {α : Type u} {β : Type*} [CommMonoid α] [Preorder α]

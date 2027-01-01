@@ -13,7 +13,8 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+open CategoryTheory Limits
+open scoped MonoidalCategory
 
 universe v u
 

@@ -18,11 +18,11 @@ while `arg 0` defaults to `0`
 
 @[expose] public section
 
-open Filter Metric Set
+open Filter Metric
 open scoped ComplexConjugate Real Topology
 
 namespace Complex
-variable {a x z : ℂ}
+variable {x z : ℂ}
 
 /-- `arg` returns values in the range `(-π, π]`, such that for `x ≠ 0`,
   `sin (arg x) = x.im / x.abs` and `cos (arg x) = x.re / x.abs`,

@@ -28,9 +28,7 @@ or mutually singular.
 
 public section
 
-open ProbabilityTheory Filter
-
-open scoped ENNReal
+open ProbabilityTheory
 
 namespace MeasureTheory.Measure
 

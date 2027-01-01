@@ -23,7 +23,7 @@ For a topological space `X`,
 
 @[expose] public section
 
-open Order OrderDual Set Topology
+open Order Set Topology
 
 variable {ι X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

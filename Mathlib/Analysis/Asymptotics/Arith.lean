@@ -324,7 +324,7 @@ theorem isBigO_refl_left : (fun x => f' x - f' x) =O[l] g' :=
 theorem isLittleO_refl_left : (fun x => f' x - f' x) =o[l] g' :=
   (isLittleO_zero g' l).congr_left fun _x => (sub_self _).symm
 
-variable {g g' l}
+variable {l}
 
 @[simp]
 theorem isBigOWith_zero_right_iff : (IsBigOWith c l f'' fun _x => (0 : F')) ↔ f'' =ᶠ[l] 0 := by

@@ -47,11 +47,7 @@ variable {ι : Type w}
 
 open Module
 
-open LinearMap
-
 open Matrix Polynomial
-
-open scoped Matrix
 
 namespace Algebra
 
@@ -167,8 +163,6 @@ theorem _root_.IntermediateField.AdjoinSimple.norm_gen_eq_prod_roots (x : L)
 end IntermediateField
 
 section EqProdEmbeddings
-
-open IntermediateField.AdjoinSimple Polynomial
 
 variable (F) (E : Type*) [Field E] [Algebra K E]
 

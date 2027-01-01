@@ -132,7 +132,7 @@ theorem isMultiplyPretransitive_iff {n : ℕ} :
   isPretransitive_iff _ _
 
 variable {H β : Type*} [Group H] [MulAction H β] {σ : G → H}
-  {f : α →ₑ[σ] β} (hf : Function.Injective f)
+  {f : α →ₑ[σ] β}
 
 /--
 If there exists a surjective equivariant map `α →ₑ[σ] β`

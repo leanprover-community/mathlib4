@@ -19,7 +19,7 @@ file that declares it; `Mathlib/Tactic/Basify.lean` documents the tactic itself.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 
 /-- The simp set `basify` runs, after each case split and once at the end: the lemmas that clear
 away the degenerate branches, where some atom is `⊤` or `⊥`, and those that translate a proposition

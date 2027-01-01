@@ -22,8 +22,8 @@ We use this in order to construct an equivalence of categories
 
 universe u
 
-open CategoryTheory MonoidalCategory Simplicial SimplicialObject.Truncated
-  CartesianMonoidalCategory Limits
+open CategoryTheory CartesianMonoidalCategory Limits
+open scoped MonoidalCategory SimplicialObject.Truncated
 
 namespace SSet
 

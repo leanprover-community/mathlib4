@@ -60,7 +60,7 @@ universe u u' v
 
 variable {l : Type*} {m : Type u} {n : Type u'} {α : Type v}
 
-open Matrix Equiv Equiv.Perm Finset
+open Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
@@ -151,7 +151,7 @@ end Invertible
 section Inv
 
 variable [Fintype n] [DecidableEq n] [CommRing α]
-variable (A : Matrix n n α) (B : Matrix n n α)
+variable (A : Matrix n n α)
 
 theorem isUnit_det_transpose (h : IsUnit A.det) : IsUnit Aᵀ.det := by
   rw [det_transpose]

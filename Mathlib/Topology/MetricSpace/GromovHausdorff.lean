@@ -47,7 +47,7 @@ noncomputable section
 
 open scoped Topology ENNReal Cardinal
 open Set Function TopologicalSpace Filter Metric Quotient Bornology
-open BoundedContinuousFunction Nat Int kuratowskiEmbedding
+open Nat Int
 
 open Sum (inl inr)
 

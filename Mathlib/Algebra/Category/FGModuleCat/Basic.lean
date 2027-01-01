@@ -162,7 +162,7 @@ instance : (ModuleCat.isFG R).IsMonoidal where
   prop_tensor X Y (_ : Module.Finite _ _) (_ : Module.Finite _ _) :=
     Module.Finite.tensorProduct R X Y
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 lemma tensorUnit_obj : (𝟙_ (FGModuleCat R)).obj = 𝟙_ (ModuleCat.{u} R) := rfl
 lemma tensorObj_obj (M N : FGModuleCat.{u} R) : (M ⊗ N).obj = (M.obj ⊗ N.obj) := rfl
@@ -210,7 +210,7 @@ def FGModuleCatDual : FGModuleCat K :=
   rfl
 @[simp] lemma FGModuleCatDual_coe : (FGModuleCatDual K V : Type u) = Module.Dual K V := rfl
 
-open CategoryTheory.MonoidalCategory
+open scoped CategoryTheory.MonoidalCategory
 
 /-- The coevaluation map is defined in `LinearAlgebra.coevaluation`. -/
 def FGModuleCatCoevaluation : 𝟙_ (FGModuleCat K) ⟶ V ⊗ FGModuleCatDual K V :=

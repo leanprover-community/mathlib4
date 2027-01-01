@@ -380,7 +380,7 @@ end lmarginalPartialTraj
 
 end ProbabilityTheory.Kernel
 
-open ProbabilityTheory Kernel
+open Kernel
 
 namespace DependsOn
 

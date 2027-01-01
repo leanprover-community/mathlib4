@@ -23,9 +23,8 @@ and `g` tends to positive infinity, then `f * g` tends to positive infinity.
 
 public section
 
-open Set Filter TopologicalSpace Function
+open Set Filter Function
 open scoped Pointwise Topology
-open OrderDual (toDual ofDual)
 
 section Semifield
 
