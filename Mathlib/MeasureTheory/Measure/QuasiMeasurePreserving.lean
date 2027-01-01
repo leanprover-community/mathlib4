@@ -33,7 +33,7 @@ open scoped ENNReal
 open Filter hiding map
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
-  {μ : Measure α} {s : Set α}
+  {μ ν : Measure α} {s : Set α}
 
 /-- A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
 `μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. Using

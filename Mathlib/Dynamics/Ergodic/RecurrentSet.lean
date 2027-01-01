@@ -97,11 +97,21 @@ protected theorem IsRecurrent.union {t : Set α} (hs : s.IsRecurrent f μ) (ht :
   filter_upwards [hs, ht] with x hsn htn hst
   grind
 
-protected theorem IsRecurrent.iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
-    (hs : ∀ i, (s i).IsRecurrent f μ) : (⋃ i, s i).IsRecurrent f μ := by
-  simp only [isRecurrent_iff_ae_iterate_mem_of_mem] at hs ⊢
-  apply (eventually_countable_forall.2 hs).mono
+protected theorem IsRecurrent.iUnion {ι : Sort*} [Countable ι] {s : ι → Set α}
+    (h : ∀ i, (s i).IsRecurrent f μ) : (⋃ i, s i).IsRecurrent f μ := by
+  simp only [isRecurrent_iff_ae_iterate_mem_of_mem] at h ⊢
+  apply (eventually_countable_forall.2 h).mono
   grind [mem_iUnion]
+
+protected theorem IsRecurrent.biUnion {ι : Type*} {s : ι → Set α} {t : Set ι} (hS : t.Countable)
+    (h : ∀ i ∈ t, (s i).IsRecurrent f μ) : (⋃ i ∈ t, s i).IsRecurrent f μ := by
+  simp only [← countable_coe_iff, biUnion_eq_iUnion] at *
+  exact IsRecurrent.iUnion fun i ↦ h i.val i.mem
+
+protected theorem IsRecurrent.sUnion {S : Set (Set α)} (hS : S.Countable)
+    (h : ∀ s ∈ S, s.IsRecurrent f μ) : (⋃₀ S).IsRecurrent f μ := by
+  simp only [← countable_coe_iff, sUnion_eq_iUnion] at *
+  exact IsRecurrent.iUnion fun s ↦ h s.val s.mem
 
 theorem IsRecurrent.exists_mem_iterate_mem (hs : s.IsRecurrent f μ) (h : μ s ≠ 0) :
     ∃ x ∈ s, ∃ m ≠ 0, f^[m] x ∈ s := by

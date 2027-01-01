@@ -615,11 +615,11 @@ theorem exists_forall_mem_of_hasBasis_mem_blimsup' {l : Filter β} {b : ι → S
   exact ⟨fun i => f ⟨i, trivial⟩, fun i => hf ⟨i, trivial⟩⟩
 
 theorem limsup_eq_iInter_iUnion_of_nat {s : ℕ → Set α} :
-    limsup (fun n ↦ s n) atTop = ⋂ n, ⋃ k ≥ n, s k := by
+    limsup s atTop = ⋂ n, ⋃ k ≥ n, s k := by
   simp only [limsup_eq_iInf_iSup_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
 
 theorem liminf_eq_iUnion_iInter_of_nat {s : ℕ → Set α} :
-    liminf (fun n ↦ s n) atTop = ⋃ n, ⋂ k ≥ n, s k := by
+    liminf s atTop = ⋃ n, ⋂ k ≥ n, s k := by
   simp only [liminf_eq_iSup_iInf_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
 
 theorem preimage_limsup_preimage {s : Set α} {f : α → α} {n : ℕ} :
