@@ -8,15 +8,13 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Int.Units
-public import Mathlib.Data.List.Dedup
-public import Mathlib.Data.List.Flatten
 public import Mathlib.Data.List.Pairwise
 public import Mathlib.Data.List.ProdSigma
 public import Mathlib.Data.List.Range
 public import Mathlib.Data.List.Rotate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Data.List.Dedup
+import Mathlib.Data.List.Flatten
 
 /-!
 # Sums and products from lists
@@ -29,13 +27,13 @@ and `List.alternatingProd`, `List.alternatingSum`, their alternating counterpart
 public section
 assert_not_imported Mathlib.Algebra.Order.Group.Nat
 
-variable {α β M N G : Type*}
+variable {α M N G : Type*}
 
 namespace List
 
 section Monoid
 
-variable [Monoid M] [Monoid N] {l₁ l₂ : List M} {a : M}
+variable [Monoid M] {l₁ l₂ : List M}
 
 @[to_additive]
 theorem prod_isUnit : ∀ {L : List M}, (∀ m ∈ L, IsUnit m) → IsUnit L.prod
@@ -151,7 +149,6 @@ lemma drop_take_succ_flatten_eq_getElem (L : List (List α)) (i : Nat) (h : i < 
     drop_take_succ_eq_cons_getElem, h, flatten_nil, flatten_cons, append_nil]
 
 end List
-
 
 namespace List
 

@@ -18,7 +18,7 @@ In particular, we give results about the polynomial given by
 
 ## References
 
-  * "The trace Cayley-Hamilton theorem" by Darij Grinberg, Section 5.3
+* {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_], Proposition 2.2
 
 ## Tags
 
@@ -27,12 +27,11 @@ matrix determinant, polynomial
 
 public section
 
-
-open AddMonoidAlgebra Matrix Polynomial
+open AddMonoidAlgebra
 
 variable {n α : Type*} [DecidableEq n] [Fintype n] [CommRing α]
 
-open Polynomial Matrix Equiv.Perm
+open Matrix Equiv.Perm
 
 namespace Polynomial
 

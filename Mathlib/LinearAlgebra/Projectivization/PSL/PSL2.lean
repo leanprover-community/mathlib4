@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
 
 import Mathlib.GroupTheory.IsPerfect
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 -/
 
@@ -98,8 +95,6 @@ noncomputable abbrev PSL2.Iwasawa : IwasawaStructure PSL(2, F) (ℙ F (Fin 2 →
   is_generator := PSL.iSup_iwasawaT_eq_top
 
 namespace SL2Simple
-
-open Matrix.SpecialLinearGroup
 
 /-- `commutator (PSL ι F) = ⊤`. -/
 lemma PSL_commutator_eq_top (hF : ∃ a : F, a ≠ 0 ∧ a ^ 2 ≠ 1) :

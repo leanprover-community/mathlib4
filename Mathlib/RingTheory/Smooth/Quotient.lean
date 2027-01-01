@@ -11,8 +11,9 @@ public import Mathlib.RingTheory.RingHom.Smooth
 /-!
 # Some lemmas about formally smooth under quotient
 
-In this file, we formalize the result [Stacks 031L] : For flat ring homomorphism `f : R →+* S`,
-`I` an ideal of `R` which is square zero, if `R ⧸ I →+* S ⧸ IS` is formally smooth, so is `f`.
+In this file, we formalize the result [Stacks 031L](https://stacks.math.columbia.edu/tag/031L) : For
+flat ring homomorphism `f : R →+* S`, `I` an ideal of `R` which is square zero, if
+`R ⧸ I →+* S ⧸ IS` is formally smooth, so is `f`.
 -/
 
 public section
@@ -196,7 +197,7 @@ lemma Algebra.FormallySmooth.of_surjective_of_ker_eq_map_of_flat [Module.Flat R 
   have rΔle : Δ.range ≤ (Submodule.comap J.subtype (IP * J)).map J.toCotangent := by
     rintro x ⟨y, hy⟩
     simp only [← cotker, ← hy, LinearMap.mem_ker, Δ]
-    rw [LinearMap.sub_apply, map_sub, LinearMap.id_apply, ← LinearMap.comp_apply, σ'_spec, sub_self]
+    rw [sub_apply, map_sub, LinearMap.id_apply, ← LinearMap.comp_apply, σ'_spec, sub_self]
   have leΔk := mul_le_ker_of_range_le_mul_of_sq_zero (by simp [IP, ← Ideal.map_pow, I, sq0]) Δ rΔle
   let δ := (Submodule.liftQ _ Δ (le_of_eq_of_le cotker leΔk)).comp
     (mapcot.quotKerEquivOfSurjective cotsurj).symm.toLinearMap

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.NumberTheory.Height.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Heights of points in projective space
 
@@ -26,7 +23,7 @@ public section
 
 namespace Projectivization
 
-open Height AdmissibleAbsValues Real
+open Height Real
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} [Finite ι]
 
@@ -82,7 +79,8 @@ end Projectivization
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq Projectivization
+open Projectivization
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `Projectivization.mulHeight` is always positive. -/
 @[positivity Projectivization.mulHeight _]

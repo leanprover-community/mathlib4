@@ -16,21 +16,23 @@ Given a presentation `0 → I → R[x₁,...,xₙ] → S → 0` (or equivalently
 defined by `I`), we may define the (naive) cotangent complex `I/I² → ⨁ᵢ S dxᵢ → Ω[S/R] → 0`.
 
 ## Main results
-- `Algebra.Extension.Cotangent`: The conormal space `I/I²`. (Defined in `Generators/Basic`)
-- `Algebra.Extension.CotangentSpace`: The cotangent space `⨁ᵢ S dxᵢ`.
-- `Algebra.Generators.cotangentSpaceBasis`: The canonical basis on `⨁ᵢ S dxᵢ`.
-- `Algebra.Extension.CotangentComplex`: The map `I/I² → ⨁ᵢ S dxᵢ`.
-- `Algebra.Extension.toKaehler`: The projection `⨁ᵢ S dxᵢ → Ω[S/R]`.
-- `Algebra.Extension.toKaehler_surjective`: The map `⨁ᵢ S dxᵢ → Ω[S/R]` is surjective.
-- `Algebra.Extension.exact_cotangentComplex_toKaehler`: `I/I² → ⨁ᵢ S dxᵢ → Ω[S/R]` is exact.
-- `Algebra.Extension.Hom.Sub`: If `f` and `g` are two maps between presentations, `f - g` induces
+
+* `Algebra.Extension.Cotangent`: The conormal space `I/I²`. (Defined in `Generators/Basic`)
+* `Algebra.Extension.CotangentSpace`: The cotangent space `⨁ᵢ S dxᵢ`.
+* `Algebra.Generators.cotangentSpaceBasis`: The canonical basis on `⨁ᵢ S dxᵢ`.
+* `Algebra.Extension.CotangentComplex`: The map `I/I² → ⨁ᵢ S dxᵢ`.
+* `Algebra.Extension.toKaehler`: The projection `⨁ᵢ S dxᵢ → Ω[S/R]`.
+* `Algebra.Extension.toKaehler_surjective`: The map `⨁ᵢ S dxᵢ → Ω[S/R]` is surjective.
+* `Algebra.Extension.exact_cotangentComplex_toKaehler`: `I/I² → ⨁ᵢ S dxᵢ → Ω[S/R]` is exact.
+* `Algebra.Extension.Hom.Sub`: If `f` and `g` are two maps between presentations, `f - g` induces
   a map `⨁ᵢ S dxᵢ → I/I²` that makes `f` and `g` homotopic.
-- `Algebra.Extension.H1Cotangent`: The first homology of the (naive) cotangent complex
+* `Algebra.Extension.H1Cotangent`: The first homology of the (naive) cotangent complex
   of `S` over `R`, induced by a given presentation.
-- `Algebra.H1Cotangent`: `H¹(L_{S/R})`,
+* `Algebra.H1Cotangent`: `H¹(L_{S/R})`,
   the first homology of the (naive) cotangent complex of `S` over `R`.
 
-## Implementation detail
+## Implementation notes
+
 We actually develop these material for general extensions (i.e. surjection `P → S`) so that we can
 apply them to infinitesimal smooth (or versal) extensions later.
 -/
@@ -149,14 +151,13 @@ protected def map (f : Hom P P') : P.CotangentSpace →ₗ[S] P'.CotangentSpace 
   haveI : IsScalarTower P.Ring P'.Ring S' :=
     IsScalarTower.of_algebraMap_eq (fun x ↦ (f.algebraMap_toRingHom x).symm)
   apply LinearMap.liftBaseChange
-  refine (TensorProduct.mk _ _ _ 1).restrictScalars _ ∘ₗ KaehlerDifferential.map R R' P.Ring P'.Ring
+  exact (TensorProduct.mk _ _ _ 1).restrictScalars _ ∘ₗ KaehlerDifferential.map R R' P.Ring P'.Ring
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma map_tmul (f : Hom P P') (x y) :
     CotangentSpace.map f (x ⊗ₜ .D _ _ y) = (algebraMap _ _ x) ⊗ₜ .D _ _ (f.toAlgHom y) := by
-  simp only [CotangentSpace.map, AlgHom.toRingHom_eq_coe, LinearMap.liftBaseChange_tmul,
-    LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply, map_D, mk_apply]
+  simp only [CotangentSpace.map, LinearMap.liftBaseChange_tmul, LinearMap.coe_comp,
+    LinearMap.coe_restrictScalars, Function.comp_apply, map_D, mk_apply]
   rw [smul_tmul', ← Algebra.algebraMap_eq_smul_one]
   rfl
 
@@ -234,9 +235,7 @@ def Hom.subToKer (f g : Hom P P') : P.Ring →ₗ[R] P'.ker := by
   refine ((f.toAlgHom.toLinearMap - g.toAlgHom.toLinearMap).codRestrict
     (P'.ker.restrictScalars R) ?_)
   intro x
-  simp only [LinearMap.sub_apply, AlgHom.toLinearMap_apply, ker,
-    Submodule.restrictScalars_mem, RingHom.mem_ker, map_sub, algebraMap_toRingHom,
-    sub_self, toAlgHom_apply]
+  simp
 
 variable [IsScalarTower R S S'] in
 /--
@@ -295,7 +294,7 @@ lemma CotangentSpace.map_sub_map (f g : Hom P P') :
     | add => simp only [map_add, tmul_add, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
       Function.comp_apply, *]
     | tmul =>
-      simp only [Derivation.tensorProductTo_tmul, tmul_smul, smul_tmul', LinearMap.sub_apply,
+      simp only [Derivation.tensorProductTo_tmul, tmul_smul, smul_tmul', sub_apply,
         map_tmul, Hom.toAlgHom_apply, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
         Function.comp_apply, Hom.sub_tmul, LinearMap.map_smul_of_tower, cotangentComplex_mk,
         Hom.subToKer_apply_coe, map_sub, ← algebraMap_eq_smul_one, tmul_sub, smul_sub]
@@ -304,8 +303,8 @@ lemma Cotangent.map_sub_map (f g : Hom P P') :
     map f - map g = (f.sub g) ∘ₗ P.cotangentComplex := by
   ext x
   obtain ⟨x, rfl⟩ := mk_surjective x
-  simp only [LinearMap.sub_apply, map_mk, LinearMap.coe_comp, Function.comp_apply,
-    cotangentComplex_mk, Hom.sub_tmul, one_smul, val_mk]
+  simp only [sub_apply, map_mk, LinearMap.coe_comp, Function.comp_apply, cotangentComplex_mk,
+    Hom.sub_tmul, one_smul, val_mk]
   apply (Ideal.cotangentEquivIdeal _).injective
   ext
   simp only [val_sub, val_mk, map_sub, AddSubgroupClass.coe_sub, Ideal.cotangentEquivIdeal_apply,
@@ -383,7 +382,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma H1Cotangent.map_eq (f g : Hom P P') : map f = map g := by
   ext x
   simp only [map_apply_coe]
-  rw [← sub_eq_zero, ← Cotangent.val_sub, ← LinearMap.sub_apply, Cotangent.map_sub_map]
+  rw [← sub_eq_zero, ← Cotangent.val_sub, ← sub_apply, Cotangent.map_sub_map]
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.map_coe_ker, map_zero,
     Cotangent.val_zero]
 
@@ -469,8 +468,9 @@ lemma cotangentRestrict_mk {σ : Type*} {u : σ → ι} (hu : Function.Injective
     cotangentRestrict P hu (Extension.Cotangent.mk x) =
       fun j ↦ (aeval P.val) <| pderiv (u j) x.val := by
   ext j
-  simp only [cotangentRestrict, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-    Finsupp.lcomapDomain_apply, Finsupp.comapDomain_apply, Extension.cotangentComplex_mk]
+  simp only [cotangentRestrict, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply, Finsupp.lcomapDomain_apply, Finsupp.comapDomain_apply,
+    Extension.cotangentComplex_mk]
   simp only [toExtension_Ring, P.cotangentSpaceBasis_repr_tmul, one_mul]
 
 universe w' u' v'
@@ -524,7 +524,7 @@ instance [Algebra.FinitePresentation R S] : Module.FinitePresentation S Ω[S⁄R
   rw [LinearMap.exact_iff.mp P.toExtension.exact_cotangentComplex_toKaehler, ← Submodule.map_top]
   exact (Extension.Cotangent.finite P.fg_ker).fg_top.map P.toExtension.cotangentComplex
 
-variable {ι : Type w} {ι' : Type*} {P : Generators R S ι}
+variable {ι : Type w} {ι' : Type*}
 
 open Extension.H1Cotangent in
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
@@ -570,7 +570,7 @@ def H1Cotangent.mapEquiv (e : S ≃ₐ[R] S') :
     map_add' := map_add (map R R S S')
     map_smul' := LinearMap.CompatibleSMul.map_smul (map R R S S') }
 
-variable {R S S' T}
+variable {R S}
 
 /-- `H¹(L_{S/R})` is independent of the presentation chosen. -/
 abbrev Generators.equivH1Cotangent (P : Generators R S ι) :

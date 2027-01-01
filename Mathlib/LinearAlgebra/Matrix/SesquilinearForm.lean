@@ -35,9 +35,8 @@ Sesquilinear form, Sesquilinear map, matrix, basis
 @[expose] public section
 
 open Finset LinearMap Matrix Module
-open scoped RightActions
 
-variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' ι : Type*}
+variable {R R₁ S₁ R₂ S₂ M₁ M₂ M₁' M₂' N₂ n m n' m' : Type*}
 
 section AuxToLinearMap
 
@@ -46,9 +45,11 @@ variable [Semiring R₁] [Semiring S₁] [Semiring R₂] [Semiring S₂] [AddCom
 variable [Fintype n] [Fintype m]
 variable (σ₁ : R₁ →+* S₁) (σ₂ : R₂ →+* S₂)
 
-/-- The map from `Matrix n n R` to bilinear maps on `n → R`.
+/--
+The map from `Matrix n n R` to bilinear maps on `n → R`.
 
-This is an auxiliary definition for the equivalence `Matrix.toLinearMap₂'`. -/
+This is an auxiliary definition for the equivalence `Matrix.toLinearMap₂'`.
+-/
 def Matrix.toLinearMap₂'Aux (f : Matrix n m N₂) : (n → R₁) →ₛₗ[σ₁] (m → R₂) →ₛₗ[σ₂] N₂ :=
   -- porting note: we don't seem to have `∑ i j` as valid notation yet
   mk₂'ₛₗ σ₁ σ₂ (fun (v : n → R₁) (w : m → R₂) => ∑ i, ∑ j, σ₂ (w j) • σ₁ (v i) • f i j)
@@ -84,10 +85,12 @@ variable [AddCommMonoid M₁] [Module R₁ M₁] [AddCommMonoid M₂] [Module R�
 variable {σ₁ : R₁ →+* S₁} {σ₂ : R₂ →+* S₂}
 variable (R)
 
-/-- The linear map from sesquilinear maps to `Matrix n m N₂` given an `n`-indexed basis for `M₁`
+/--
+The linear map from sesquilinear maps to `Matrix n m N₂` given an `n`-indexed basis for `M₁`
 and an `m`-indexed basis for `M₂`.
 
-This is an auxiliary definition for the equivalence `Matrix.toLinearMapₛₗ₂'`. -/
+This is an auxiliary definition for the equivalence `Matrix.toLinearMapₛₗ₂'`.
+-/
 def LinearMap.toMatrix₂Aux (b₁ : n → M₁) (b₂ : m → M₂) :
     (M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] N₂) →ₗ[R] Matrix n m N₂ where
   toFun f := of fun i j => f (b₁ i) (b₂ j)
@@ -281,21 +284,21 @@ theorem LinearMap.toMatrix₂'_compl₂ (B : (n → R) →ₗ[R] (m → R) →�
 
 theorem LinearMap.mul_toMatrix₂'_mul (B : (n → R) →ₗ[R] (m → R) →ₗ[R] R) (M : Matrix n' n R)
     (N : Matrix m m' R) :
-    M * toMatrix₂' R B * N = toMatrix₂' R (B.compl₁₂ (toLin' Mᵀ) (toLin' N)) := by
+    M * toMatrix₂' R B * N = toMatrix₂' R (B.compl₁₂ Mᵀ.mulVecLin N.mulVecLin) := by
   simp
 
 theorem LinearMap.mul_toMatrix' (B : (n → R) →ₗ[R] (m → R) →ₗ[R] R) (M : Matrix n' n R) :
-    M * toMatrix₂' R B = toMatrix₂' R (B.comp <| toLin' Mᵀ) := by
-  simp only [B.toMatrix₂'_comp, transpose_transpose, toMatrix'_toLin']
+    M * toMatrix₂' R B = toMatrix₂' R (B ∘ₗ Mᵀ.mulVecLin) := by
+  simp only [B.toMatrix₂'_comp, transpose_transpose, Matrix.toMatrix'_mulVecLin]
 
 theorem LinearMap.toMatrix₂'_mul (B : (n → R) →ₗ[R] (m → R) →ₗ[R] R) (M : Matrix m m' R) :
-    toMatrix₂' R B * M = toMatrix₂' R (B.compl₂ <| toLin' M) := by
-  simp only [B.toMatrix₂'_compl₂, toMatrix'_toLin']
+    toMatrix₂' R B * M = toMatrix₂' R (B.compl₂ M.mulVecLin) := by
+  simp only [B.toMatrix₂'_compl₂, M.toMatrix'_mulVecLin]
 
 theorem Matrix.toLinearMap₂'_comp (M : Matrix n m R) (P : Matrix n n' R) (Q : Matrix m m' R) :
-    LinearMap.compl₁₂ (Matrix.toLinearMap₂' R M) (toLin' P) (toLin' Q) =
+    LinearMap.compl₁₂ (Matrix.toLinearMap₂' R M) P.mulVecLin Q.mulVecLin =
       toLinearMap₂' R (Pᵀ * M * Q) :=
-  (LinearMap.toMatrix₂' R).injective (by simp)
+  (LinearMap.toMatrix₂' R).injective <| by simp
 
 end CommToMatrix'
 
@@ -306,7 +309,6 @@ section ToMatrix
 This section deals with the conversion between matrices and bilinear maps on
 a module with a fixed basis.
 -/
-
 
 variable [CommSemiring R]
 variable [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid N₂]
@@ -378,7 +380,7 @@ theorem dotProduct_toMatrix₂_mulVec (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[
       B (b₁.equivFun.symm x) (b₂.equivFun.symm y) := by
   simp only [dotProduct, Function.comp_apply, Function.comp_def, mulVec_eq_sum, op_smul_eq_smul,
     Finset.sum_apply, Pi.smul_apply, transpose_apply, toMatrix₂_apply, smul_eq_mul, mul_sum,
-    Basis.equivFun_symm_apply, map_sum, map_smulₛₗ, coe_sum, LinearMap.smul_apply]
+    Basis.equivFun_symm_apply, map_sum, map_smulₛₗ, FunLike.coe_sum, smul_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_)
   ring
@@ -388,7 +390,8 @@ lemma apply_eq_dotProduct_toMatrix₂_mulVec (B : M₁ →ₛₗ[σ₁] M₂ →
   nth_rw 1 [← b₁.sum_repr x, ← b₂.sum_repr y]
   suffices ∑ j, ∑ i, σ₂ (b₂.repr y j) * σ₁ (b₁.repr x i) * B (b₁ i) (b₂ j) =
            ∑ i, ∑ j, σ₁ (b₁.repr x i) * σ₂ (b₂.repr y j) * B (b₁ i) (b₂ j) by
-    simpa [dotProduct, Matrix.mulVec_eq_sum, Finset.mul_sum, -Basis.sum_repr, ← mul_assoc]
+    simpa [dotProduct, Matrix.mulVec_eq_sum, Finset.mul_sum, -Basis.sum_repr, ← mul_assoc,
+      -sum_apply, FunLike.coe_sum]
   simp_rw [mul_comm (σ₂ _)]
   exact Finset.sum_comm
 
@@ -527,10 +530,7 @@ end ToMatrix
 
 /-! ### Adjoint pairs -/
 
-
 section MatrixAdjoints
-
-open Matrix
 
 variable [CommRing R]
 variable [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
@@ -560,7 +560,7 @@ variable [DecidableEq n] [DecidableEq n']
 @[simp]
 theorem isAdjointPair_toLinearMap₂' :
     LinearMap.IsAdjointPair (Matrix.toLinearMap₂' R J) (Matrix.toLinearMap₂' R J')
-        (Matrix.toLin' A) (Matrix.toLin' A') ↔
+        A.mulVecLin A'.mulVecLin ↔
       Matrix.IsAdjointPair J J' A A' := by
   rw [isAdjointPair_iff_comp_eq_compl₂]
   have h :
@@ -571,8 +571,7 @@ theorem isAdjointPair_toLinearMap₂' :
     · rw [h]
     · exact (LinearMap.toMatrix₂' R).injective h
   simp_rw [h, LinearMap.toMatrix₂'_comp, LinearMap.toMatrix₂'_compl₂,
-    LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_toLinearMap₂']
-  rfl
+    Matrix.toMatrix'_mulVecLin, LinearMap.toMatrix'_toLinearMap₂', Matrix.IsAdjointPair]
 
 @[simp]
 theorem isAdjointPair_toLinearMap₂ :
@@ -653,8 +652,6 @@ end MatrixAdjoints
 namespace LinearMap
 
 /-! ### Nondegenerate bilinear forms -/
-
-open Matrix
 
 variable [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
   {M : Matrix m n R}
@@ -818,11 +815,9 @@ Some shorthands for combining the above with `Matrix.Nondegenerate.of_det_ne_zer
 case of a domain
 -/
 
-
 variable [IsDomain R] {M : Matrix n n R}
 
 section DecidableEq
-variable [DecidableEq m]
 
 theorem nondegenerate_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
@@ -836,17 +831,29 @@ theorem separatingRight_toLinearMap₂'_iff_det_ne_zero :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) ↔ M.det ≠ 0 := by
   simpa using separatingRight_iff_det_ne_zero
 
-theorem separatingLeft_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+theorem separatingLeft_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingLeft (S₁ := R) (S₂ := R) :=
   separatingLeft_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem separatingRight_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingLeft_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingLeft_toLinearMap₂'_of_det_ne_zero
+
+theorem separatingRight_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).SeparatingRight (S₁ := R) (S₂ := R) :=
   separatingRight_toLinearMap₂'_iff_det_ne_zero.mpr h
 
-theorem nondegenerate_toLinearMap₂'_of_det_ne_zero' (h : M.det ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+alias separatingRight_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.separatingRight_toLinearMap₂'_of_det_ne_zero
+
+theorem nondegenerate_toLinearMap₂'_of_det_ne_zero (h : M.det ≠ 0) :
     (Matrix.toLinearMap₂' R M).Nondegenerate (S₁ := R) (S₂ := R) :=
   nondegenerate_toLinearMap₂'_iff_det_ne_zero.mpr h
+
+@[deprecated (since := "2026-11-23")]
+alias nondegenerate_toLinearMap₂'_of_det_ne_zero' :=
+  LinearMap.nondegenerate_toLinearMap₂'_of_det_ne_zero
 
 end DecidableEq
 

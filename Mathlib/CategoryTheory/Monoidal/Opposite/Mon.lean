@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid objects internal to monoidal opposites
 
@@ -20,7 +17,7 @@ In this file, we record the equivalence between `Mon C` and `Mon Cᴹᵒᵖ`.
 
 namespace MonObj
 
-open CategoryTheory MonoidalCategory MonoidalOpposite
+open CategoryTheory MonoidalOpposite
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 

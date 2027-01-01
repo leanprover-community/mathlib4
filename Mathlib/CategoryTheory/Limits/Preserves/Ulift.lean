@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Limits
 /-!
 # `ULift` creates small (co)limits
 
-
 This file shows that `uliftFunctor.{v, u}` preserves all limits and colimits, including those
 potentially too big to exist in `Type u`.
 
@@ -55,9 +54,6 @@ The functor `uliftFunctor : Type u ⥤ Type (max u v)` creates `u`-small limits.
 -/
 noncomputable instance : CreatesLimitsOfSize.{w, u} uliftFunctor.{v, u} where
   CreatesLimitsOfShape := { CreatesLimit := fun {_} ↦ createsLimitOfFullyFaithfulOfPreserves }
-
-variable {J : Type*} [Category* J] {K : J ⥤ Type u} {c : Cocone K} (hc : IsColimit c)
-variable {lc : Cocone (K ⋙ uliftFunctor.{v, u})}
 
 /--
 The functor `uliftFunctor : Type u ⥤ Type (max u v)` preserves colimits of arbitrary size.

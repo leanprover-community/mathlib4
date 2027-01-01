@@ -22,7 +22,7 @@ When `W` has a left calculus of fractions, we generalize the lemmas
 `Localization.exists_leftFraction₃`, and
 `LeftFraction.map_eq_iff` as `LeftFraction₂.map_eq_iff`.
 
-## Implementation note
+## Implementation notes
 
 The lemmas in this file are phrased with data that is bundled into structures like
 `LeftFraction₂` or `LeftFraction₃`. It could have been possible to phrase them
@@ -186,11 +186,11 @@ namespace LeftFraction₂Rel
 variable {X Y : C} {z₁ z₂ : W.LeftFraction₂ X Y}
 
 lemma fst (h : LeftFraction₂Rel z₁ z₂) : LeftFractionRel z₁.fst z₂.fst := by
-  obtain ⟨Z, t₁, t₂, hst, hft, _, ht⟩ := h
+  obtain ⟨Z, t₁, t₂, hst, hft, -, ht⟩ := h
   exact ⟨Z, t₁, t₂, hst, hft, ht⟩
 
 lemma snd (h : LeftFraction₂Rel z₁ z₂) : LeftFractionRel z₁.snd z₂.snd := by
-  obtain ⟨Z, t₁, t₂, hst, _, hft', ht⟩ := h
+  obtain ⟨Z, t₁, t₂, hst, -, hft', ht⟩ := h
   exact ⟨Z, t₁, t₂, hst, hft', ht⟩
 
 end LeftFraction₂Rel

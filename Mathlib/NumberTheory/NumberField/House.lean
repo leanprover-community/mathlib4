@@ -15,10 +15,12 @@ This file defines the house of an algebraic number `α`, which is
 the largest of the modulus of its conjugates.
 
 ## References
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [Hua, L.-K., *Introduction to number theory*][hua1982house]
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "hua1982house"}[L.-K. Hua, _Introduction to number theory_]
 
 ## Tags
+
 number field, algebraic number, house
 -/
 
@@ -30,7 +32,7 @@ namespace NumberField
 
 noncomputable section
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open canonicalEmbedding Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 
@@ -122,7 +124,7 @@ noncomputable section
 
 variable (K)
 
-open Module.Free Module canonicalEmbedding Matrix Finset
+open Module Matrix Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 

@@ -25,6 +25,7 @@ The homomorphism `GaussianInt.toComplex` into the complex numbers is also define
 ## See also
 
 See `NumberTheory.Zsqrtd.QuadraticReciprocity` for:
+
 * `prime_iff_mod_four_eq_three_of_nat_prime`:
   A prime natural number is prime in `ℤ[i]` if and only if it is `3` mod `4`
 
@@ -40,7 +41,6 @@ and definitions about `Zsqrtd` can easily be used.
 -/
 
 @[expose] public section
-
 
 open Zsqrtd Complex
 
@@ -237,8 +237,6 @@ instance : EuclideanDomain ℤ[i] :=
     r_wellFounded := (measure (Int.natAbs ∘ norm)).wf
     remainder_lt := natAbs_norm_mod_lt
     mul_left_not_lt := fun a _ hb0 => not_lt_of_ge <| norm_le_norm_mul_left a hb0 }
-
-open PrincipalIdealRing
 
 theorem sq_add_sq_of_nat_prime_of_not_irreducible (p : ℕ) [hp : Fact p.Prime]
     (hpi : ¬Irreducible (p : ℤ[i])) : ∃ a b, a ^ 2 + b ^ 2 = p :=

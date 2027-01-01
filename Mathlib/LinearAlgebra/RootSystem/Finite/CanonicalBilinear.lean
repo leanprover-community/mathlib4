@@ -21,12 +21,14 @@ restricted to a small finite set of possibilities.
 Another application is to the faithfulness of the Weyl group action on roots, and finiteness of the
 Weyl group.
 
-## Main definitions:
+## Main definitions
+
 * `RootPairing.Polarization`: A distinguished linear map from the weight space to the coweight
   space.
 * `RootPairing.RootForm` : The bilinear form on weight space corresponding to `Polarization`.
 
-## Main results:
+## Main results
+
 * `RootPairing.rootForm_self_sum_of_squares` : The inner product of any
   weight vector is a sum of squares.
 * `RootPairing.rootForm_reflection_reflection_apply` : `RootForm` is invariant with respect
@@ -35,9 +37,10 @@ Weyl group.
   times the corresponding coroot is equal to two times Polarization applied to the root.
 * `RootPairing.exists_ge_zero_eq_rootForm`: `RootForm` is positive semidefinite.
 
-## References:
-* [N. Bourbaki, *Lie groups and Lie algebras. Chapters 4--6*][bourbaki1968]
-* [M. Demazure, *SGA III, Exposé XXI, Données Radicielles*][demazure1970]
+## References
+
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_]
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 @[expose] public section
@@ -179,7 +182,7 @@ end Fintype
 section IsValuedIn
 
 variable (S : Type*) [CommRing S] [Algebra S R] [FaithfulSMul S R] [Module S M]
-  [IsScalarTower S R M] [Module S N] [IsScalarTower S R N] [P.IsValuedIn S] [Fintype ι] {i j : ι}
+  [IsScalarTower S R M] [Module S N] [IsScalarTower S R N] [P.IsValuedIn S] [Fintype ι]
 
 /-- Polarization restricted to `S`-span of roots. -/
 def PolarizationIn : P.rootSpan S →ₗ[S] N :=
@@ -192,7 +195,7 @@ lemma PolarizationIn_apply (x : P.rootSpan S) :
 
 lemma PolarizationIn_eq (x : P.rootSpan S) :
     P.PolarizationIn S x = P.Polarization x := by
-  simp only [PolarizationIn, LinearMap.coe_sum, LinearMap.coe_comp, Finset.sum_apply, comp_apply,
+  simp only [PolarizationIn, LinearMap.coe_comp, sum_apply, comp_apply,
     LinearMap.toSpanSingleton_apply, Polarization_apply]
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   rw [algebra_compatible_smul R (P.coroot'In S i x) (P.coroot i), algebraMap_coroot'In_apply]
@@ -263,9 +266,9 @@ lemma rootFormIn_self_smul_coroot (i : ι) :
     pairingIn_reflectionPerm_self_left, ← reflectionPerm_coroot, neg_smul,
     smul_sub, sub_neg_eq_add]
   rw [Finset.sum_add_distrib, ← add_assoc, ← sub_eq_iff_eq_add, RootFormIn]
-  simp only [LinearMap.coe_sum, LinearMap.coe_smulRight, Finset.sum_apply,
-    coroot'In_rootSpanMem_eq_pairingIn, LinearMap.smul_apply, smul_eq_mul, Finset.sum_smul,
-    root_coroot_eq_pairing, Finset.sum_neg_distrib, add_neg_cancel, sub_eq_zero]
+  simp only [sum_apply, LinearMap.coe_smulRight, coroot'In_rootSpanMem_eq_pairingIn, smul_apply,
+    smul_eq_mul, Finset.sum_smul, root_coroot_eq_pairing, Finset.sum_neg_distrib, add_neg_cancel,
+    sub_eq_zero]
   refine Finset.sum_congr rfl ?_
   intro j hj
   rw [← P.algebraMap_pairingIn S, IsScalarTower.algebraMap_smul, ← mul_smul]
@@ -302,7 +305,7 @@ lemma corootForm_self_smul_root (i : ι) :
 lemma four_nsmul_coPolarization_compl_polarization_apply_root (i : ι) :
     (4 • P.CoPolarization ∘ₗ P.Polarization) (P.root i) =
     (P.RootForm (P.root i) (P.root i) * P.CorootForm (P.coroot i) (P.coroot i)) • P.root i := by
-  rw [LinearMap.smul_apply, LinearMap.comp_apply, show 4 = 2 * 2 from rfl, mul_smul, ← map_nsmul,
+  rw [smul_apply, LinearMap.comp_apply, show 4 = 2 * 2 from rfl, mul_smul, ← map_nsmul,
     ← rootForm_self_smul_coroot, map_smul, smul_comm, ← corootForm_self_smul_root, smul_smul]
 
 lemma four_smul_rootForm_sq_eq_coxeterWeight_smul (i j : ι) :

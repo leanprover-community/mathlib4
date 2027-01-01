@@ -24,8 +24,9 @@ constructor `IsStack.of_isStackFor` which assumes that these functors are
 equivalences of categories.
 
 ## References
-* [Jean Giraud, *Cohomologie non abélienne*][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, *Champs algébriques*][laumon-morel-bailly-2000]
+
+* {cite "giraud1971"}[J. Giraud, _Cohomologie non abélienne_]
+* {cite "laumon-morel-bailly-2000"}[G. Laumon, L. Moret-Bailly, _Champs algébriques_]
 -/
 
 public section
@@ -34,7 +35,7 @@ universe t t' v' v u' u
 
 namespace CategoryTheory
 
-open Bicategory
+open scoped Bicategory
 
 namespace Pseudofunctor
 

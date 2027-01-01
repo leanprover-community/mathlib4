@@ -18,10 +18,9 @@ categories of sheaves. We also show that `G` preserves sheafification.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
-open GrothendieckTopology Limits Opposite CategoryTheory.Functor
+open GrothendieckTopology CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -100,7 +99,7 @@ instance [G.IsLeftAdjoint] : J.PreservesSheafification G :=
 section ForgetToType
 
 variable [HasWeakSheafify J D] {FD : D → D → Type*} {CD : D → Type (max u₁ v₁)}
-    [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)] [ConcreteCategory D FD] [HasSheafCompose J (forget D)]
+    [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)] [ConcreteCategory D FD]
 
 example [(forget D).IsRightAdjoint] :
     (sheafForget.{_, _, _, _, _, max u₁ v₁} (D := D) J).IsRightAdjoint := by infer_instance

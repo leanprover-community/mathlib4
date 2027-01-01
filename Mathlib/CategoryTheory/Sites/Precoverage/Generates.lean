@@ -11,9 +11,6 @@ import Mathlib.CategoryTheory.Sites.Closed
 import Mathlib.CategoryTheory.Sites.Precoverage.Subsheaf
 import Mathlib.Logic.Small.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generators of a Grothendieck topology
 
@@ -24,7 +21,7 @@ if it is a sheaf for every covering in `K`.
 If `K` generates `J`, then `J` is the smallest Grothendieck topology containing `K`. The converse
 only holds if `K` is a coverage or a pretopology.
 
-## Implementation details
+## Implementation notes
 
 For `C : Type u` and `Category.{v} C`, the definition of `Precoverage.Generates` quantifies over
 presheafs `Cᵒᵖ ⥤ Type max u v`. We then show that this implies that the condition holds
@@ -111,7 +108,7 @@ lemma Generates.isSheaf_of_forall (h : K.Generates J) (F : Cᵒᵖ ⥤ Type w)
       h.isSheaf_of_forall_aux _ fun X R hR ↦ isSheafFor_subsheafify _ hR (H _ hR)
     /- By assumption, `Q` is a `J`-sheaf, so the family of sections `x` glues and gives rise
     to an amalgamation of `x` in `F`. -/
-    obtain ⟨t, ht, _⟩ := hQ _ hS (fun Z g hg ↦ ⟨x g hg, .base ⟨⟨g, hg⟩, rfl⟩⟩) (.of_mono Q.ι hx)
+    obtain ⟨t, ht, -⟩ := hQ _ hS (fun Z g hg ↦ ⟨x g hg, .base ⟨⟨g, hg⟩, rfl⟩⟩) (.of_mono Q.ι hx)
     exact ⟨t.val, ht.map Q.ι⟩
 
 /-- If `K` generates `J`, then any presheaf is a sheaf if and only if it is a sheaf

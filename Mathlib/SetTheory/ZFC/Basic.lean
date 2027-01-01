@@ -39,7 +39,6 @@ respectively as "`Set`" and "ZFC set".
 
 @[expose] public section
 
-
 universe u
 
 /-- The ZFC universe of sets consists of the type of pre-sets,
@@ -144,7 +143,7 @@ end ZFSet
 
 namespace Classical
 
-open PSet ZFSet
+open ZFSet
 
 /-- All functions are classically definable. -/
 @[instance_reducible]

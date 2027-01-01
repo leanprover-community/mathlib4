@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Process.Filtration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factorization of a map from measurability
 
@@ -27,8 +24,6 @@ public section
 namespace MeasureTheory
 
 open Filter Filtration Set TopologicalSpace
-
-open scoped Topology
 
 variable {X Y Z : Type*} [mY : MeasurableSpace Y] {f : X → Y} {g : X → Z}
 

@@ -31,6 +31,7 @@ Historical note: mathlib used to define real numbers in an intermediate way, usi
 of uniform spaces but extending multiplication in an ad-hoc way.
 
 TODO:
+
 * Upgrade this isomorphism to a topological ring isomorphism.
 * Do the same comparison for p-adic numbers
 
@@ -44,7 +45,7 @@ does use ℝ).
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 
@@ -53,8 +54,7 @@ real numbers, completion, uniform spaces
 
 @[expose] public section
 
-
-open Set Function Filter CauSeq UniformSpace
+open UniformSpace
 
 /-- The metric space uniform structure on ℚ (which presupposes the existence
 of real numbers) agrees with the one coming directly from (abs : ℚ → ℚ). -/

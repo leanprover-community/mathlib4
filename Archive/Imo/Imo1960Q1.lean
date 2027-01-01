@@ -10,8 +10,8 @@ public import Mathlib.Data.Nat.Digits.Lemmas
 /-!
 # IMO 1960 Q1
 
-Determine all three-digit numbers $N$ having the property that $N$ is divisible by 11, and
-$\dfrac{N}{11}$ is equal to the sum of the squares of the digits of $N$.
+Determine all three-digit numbers `N` having the property that `N` is divisible by 11, and
+$`\dfrac{N}{11}` is equal to the sum of the squares of the digits of `N`.
 
 Since Lean doesn't have a way to directly express problem statements of the form
 "Determine all X satisfying Y", we express two predicates where proving that one implies the
@@ -75,7 +75,8 @@ theorem searchUpTo_step {c n} (H : SearchUpTo c n) {c' n'} (ec : c + 1 = c') (en
   by_cases h : 11 * m < c * 11; · exact H _ h p
   obtain rfl : m = c := by lia
   rw [Nat.mul_div_cancel_left _ (by decide), mul_comm] at h₂
-  refine (H' h₂).imp ?_ ?_ <;> · rintro rfl; norm_num
+  refine (H' h₂).imp ?_ ?_
+  all_goals rintro rfl; norm_num
 
 theorem searchUpTo_end {c} (H : SearchUpTo c 1001) {n : ℕ} (ppn : ProblemPredicate n) :
     SolutionPredicate n :=

@@ -5,11 +5,7 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.EReal.Inv
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Big operators on extended real numbers
@@ -18,8 +14,6 @@ This file contains elementary lemmas about finite sums in `EReal`.
 -/
 
 @[expose] public section
-
-open scoped BigOperators
 
 open Finset
 

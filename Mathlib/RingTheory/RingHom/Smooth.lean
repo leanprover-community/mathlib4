@@ -5,8 +5,9 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import Mathlib.RingTheory.Smooth.Locus
+
+import Mathlib.RingTheory.RingHom.FinitePresentation
 
 /-!
 # Smooth ring homomorphisms
@@ -19,8 +20,6 @@ In this file we define smooth ring homomorphisms and show their meta properties.
 universe u
 
 variable {R S : Type*} [CommRing R] [CommRing S]
-
-open TensorProduct
 
 namespace RingHom
 

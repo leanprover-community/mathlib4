@@ -43,15 +43,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-open scoped NNReal
-
 open Module.End Metric RCLike InnerProductSpace
 
 namespace ContinuousLinearMap
 
 variable (T : E →L[𝕜] E)
 
-/-- The *Rayleigh quotient* of a continuous linear map `T` (over `ℝ` or `ℂ`) at a vector `x` is
+/-- The _Rayleigh quotient_ of a continuous linear map `T` (over `ℝ` or `ℂ`) at a vector `x` is
 the quantity `re ⟪T x, x⟫ / ‖x‖ ^ 2`. -/
 noncomputable abbrev rayleighQuotient (x : E) := T.reApplyInnerSelf x / ‖(x : E)‖ ^ 2
 

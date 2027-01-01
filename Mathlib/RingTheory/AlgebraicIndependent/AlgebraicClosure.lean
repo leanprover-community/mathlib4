@@ -16,14 +16,13 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 * `AlgebraicIndependent.extendScalars`: if A/S/R is a tower of algebras with S/R algebraic,
   then a family of elements in A that are algebraically independent over R remains algebraically
   independent over S, provided that S has no zero divisors.
-
 * `AlgebraicIndependent.algebraicClosure`: an algebraically independent family remains
   algebraically independent over the algebraic closure.
 -/
 
 public section
 
-open Function Algebra
+open Algebra
 
 section
 

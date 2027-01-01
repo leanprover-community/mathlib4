@@ -6,10 +6,6 @@ Authors: Kyle Miller
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Fintype.Sigma
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Darts in graphs
@@ -127,7 +123,7 @@ theorem dart_edge_eq_iff : ∀ d₁ d₂ : G.Dart, d₁.edge = d₂.edge ↔ d�
 
 theorem dart_edge_eq_mk'_iff :
     ∀ {d : G.Dart} {u v : V}, d.edge = s(u, v) ↔ d.toProd = (u, v) ∨ d.toProd = (v, u) := by
-  rintro ⟨p, h⟩ _ _
+  rintro ⟨p, h⟩ - -
   simp
 
 theorem dart_edge_eq_mk'_iff' :
@@ -155,7 +151,7 @@ theorem dartOfNeighborSet_injective (v : V) : Function.Injective (G.dartOfNeighb
   fun e₁ e₂ h =>
   Subtype.ext <| by
     injection h with h'
-    convert! congr($(h').snd)
+    exact congr($(h').snd)
 
 instance nonempty_dart_top [Nontrivial V] : Nonempty (⊤ : SimpleGraph V).Dart := by
   obtain ⟨v, w, h⟩ := exists_pair_ne V
