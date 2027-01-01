@@ -80,9 +80,7 @@ lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f‖ - f x = ‖
       ((‖f‖ - ‖f x‖) : ℂ) (IsSelfAdjoint.sub (by simp [IsSelfAdjoint]) (by simp [IsSelfAdjoint]))
       (by simp [f.unitBallBoundedByOpNorm x (unitInterval.inUnitBall x)])
     simp only [PositiveLinearMap.id_apply] at this
-    rw [f.ofSelfAdjointNonneg_eq_norm x (unitInterval.star_eq x),
-      norm_sub_rev, ← this]
-    simp [CStarAlgebra.unitInterval.nonneg x]
+    rw [f.ofSelfAdjointNonneg_eq_norm, norm_sub_rev, ← this] <;> grind
 
 theorem PositiveLinearMap.GNSvec_exists :
     ∃ x, Tendsto (fun x ↦ ((f.toPreGNS x) : f.GNS)) (approximateUnit A) (𝓝 x) := by
@@ -102,10 +100,10 @@ theorem PositiveLinearMap.GNSvec_exists :
     A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by bound [f.opNorm_nonneg]))
   -- We construct the set to use as t. It inherits all the desirable properties from the prior sets
   let mainSet := unitInterval A ∩ set1 ∩ set2
-  have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet]
+  have mainSet_mem_approximateUnit : mainSet ∈ approximateUnit A := by simp_all [mainSet]
   use mainSet.image (f.toPreGNS ·)
-  simp only [mem_of_superset mainSetInFilter (subset_preimage_image _ _), mem_image, true_and,
-  forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
+  simp only [mem_of_superset mainSet_mem_approximateUnit (subset_preimage_image _ _), mem_image,
+    true_and, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
   intro x hx y hy
   -- We simplify the goal using the triangle inequality with element `α`
   suffices ∀ b ∈ mainSet, dist (f.toPreGNS b) (f.toPreGNS α) < ε / 2 by
