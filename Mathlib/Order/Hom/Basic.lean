@@ -69,6 +69,8 @@ We also define two functions to convert other bundled maps to `α →o β`:
 monotone map, bundled morphism
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 -- Developments relating order homs and sets belong in `Order.Hom.Set` or later.

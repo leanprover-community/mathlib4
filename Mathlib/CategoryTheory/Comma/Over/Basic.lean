@@ -861,7 +861,7 @@ alias ofDiagEquivalence.inverse_obj_left_as := ofDiagonalEquivalence.inverse_obj
 alias ofDiagEquivalence.inverse_obj_right := ofDiagonalEquivalence.inverse_obj_right
 
 /-- Characterization of the structured arrow category on the diagonal functor `T ⥤ T × T`. -/
-@[to_dual (attr := simps, implicit_reducible) ofDiagonalEquivalence
+@[to_dual (attr := simps, implicit_reducible)
 /-- Characterization of the costructured arrow category on the diagonal functor `T ⥤ T × T`. -/]
 def ofDiagonalEquivalence (X : T × T) :
     StructuredArrow X (Functor.diagonal _) ≌ StructuredArrow X.2 (Under.forget X.1) where
@@ -874,7 +874,7 @@ def ofDiagonalEquivalence (X : T × T) :
 
 /-- A version of `StructuredArrow.ofDiagonalEquivalence` with the roles of the first and second
 projection swapped. -/
-@[to_dual (attr := simps!, implicit_reducible) ofDiagonalEquivalence'
+@[to_dual (attr := simps!, implicit_reducible)
 /-- A version of `CostructuredArrow.ofDiagonalEquivalence` with the roles of the first and second
 projection swapped. -/]
 def ofDiagonalEquivalence' (X : T × T) :
