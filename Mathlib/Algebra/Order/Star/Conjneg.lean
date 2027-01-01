@@ -16,8 +16,6 @@ import Mathlib.Algebra.Order.Pi
 
 public section
 
-open scoped ComplexConjugate
-
 variable {G R : Type*} [AddGroup G]
 
 section OrderedCommSemiring

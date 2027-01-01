@@ -27,7 +27,8 @@ provided.
 
 public section
 
-open MeasureTheory ProbabilityTheory MeasurableSpace
+open MeasureTheory MeasurableSpace
+open scoped ProbabilityTheory
 
 open scoped ENNReal
 
@@ -213,8 +214,6 @@ namespace MeasureTheory
 /-! ### Integrability
 
 We place these lemmas in the `MeasureTheory` namespace to enable dot notation. -/
-
-open ProbabilityTheory
 
 variable {α Ω E F : Type*} {mα : MeasurableSpace α} [MeasurableSpace Ω]
   [StandardBorelSpace Ω] [Nonempty Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -21,18 +21,16 @@ public import Mathlib.Topology.Order.LiminfLimsup
 
 noncomputable section
 
-open Filter Function Metric Set Topology
-open scoped Finset ENNReal NNReal
+open Filter Metric Set
+open scoped ENNReal NNReal Topology
 
-variable {α : Type*} {X : Type*} {γ : Type*}
+variable {α : Type*} {X : Type*}
 
 namespace ENNReal
 
 variable {a b : ℝ≥0∞} {r : ℝ≥0} {x : ℝ≥0∞} {ε : ℝ≥0∞}
 
 section TopologicalSpace
-
-open TopologicalSpace
 
 theorem isOpen_ne_top : IsOpen { a : ℝ≥0∞ | a ≠ ∞ } := isOpen_ne
 
@@ -431,7 +429,7 @@ theorem continuous_nnreal_sub {a : ℝ≥0} : Continuous fun x : ℝ≥0∞ => (
 theorem continuousOn_sub_left (a : ℝ≥0∞) : ContinuousOn (a - ·) { x : ℝ≥0∞ | x ≠ ∞ } := by
   rw [show (fun x => a - x) = (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) ∘ fun x => ⟨a, x⟩ by rfl]
   apply continuousOn_sub.comp (by fun_prop)
-  rintro _ h (_ | _)
+  rintro - h (- | -)
   exact h none_eq_top
 
 theorem continuous_sub_right (a : ℝ≥0∞) : Continuous fun x : ℝ≥0∞ => x - a := by
@@ -554,8 +552,6 @@ section
 
 variable [EMetricSpace X]
 
-open ENNReal Filter
-
 /-- In an emetric ball, the distance between points is everywhere finite -/
 theorem edist_ne_top_of_mem_ball {a : X} {r : ℝ≥0∞} (x y : eball a r) : edist x.val y.val ≠ ∞ :=
   ne_of_lt <|
@@ -581,8 +577,6 @@ section
 
 variable [PseudoEMetricSpace α]
 
-open EMetric
-
 theorem tendsto_iff_edist_tendsto_0 {l : Filter X} {f : X → α} {y : α} :
     Tendsto f l (𝓝 y) ↔ Tendsto (fun x => edist (f x) y) l (𝓝 0) := by
   simp only [Metric.nhds_basis_eball.tendsto_right_iff, Metric.mem_eball,
@@ -603,7 +597,7 @@ theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty X] [SemilatticeSup X] {s : 
     · refine ENNReal.tendsto_nhds_zero.2 fun ε ε0 => ?_
       rcases hs ε ε0 with ⟨N, hN⟩
       refine (eventually_ge_atTop N).mono fun n hn => Metric.ediam_le ?_
-      rintro _ ⟨k, hk, rfl⟩ _ ⟨l, hl, rfl⟩
+      rintro - ⟨k, hk, rfl⟩ - ⟨l, hl, rfl⟩
       exact (hN _ (hn.trans hk) _ (hn.trans hl)).le
   · rintro ⟨b, ⟨b_bound, b_lim⟩⟩ ε εpos
     have : ∀ᶠ n in atTop, b n < ε := b_lim.eventually (gt_mem_nhds εpos)

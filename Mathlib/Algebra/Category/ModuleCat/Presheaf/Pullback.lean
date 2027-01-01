@@ -27,7 +27,7 @@ similar pseudofunctor-like properties of the `pullback` functors.
 
 universe v v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
-open CategoryTheory Limits Opposite Functor
+open CategoryTheory Opposite Functor
 
 namespace PresheafOfModules
 
@@ -90,7 +90,7 @@ lemma pullbackObjIsDefined_eq_top :
   simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
   apply leftAdjointObjIsDefined_of_isColimit
     M.isColimitFreeYonedaCoproductsCokernelCofork
-  rintro (_ | _)
+  rintro (- | -)
   all_goals
     apply leftAdjointObjIsDefined_colimit _
       (fun _ ↦ pullbackObjIsDefined_free_yoneda _ _)

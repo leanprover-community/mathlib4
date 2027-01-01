@@ -41,7 +41,8 @@ Formalize the large inductive dimension as well.
 
 public section
 
-open Set Topology TopologicalSpace
+open Set TopologicalSpace
+open scoped Topology
 
 /--
 For a topological space, the property of having small inductive dimension less than `n : ℕ`  is
@@ -56,7 +57,7 @@ class inductive HasSmallInductiveDimensionLT.{u} :
       (h : ∀ U ∈ s, HasSmallInductiveDimensionLT (frontier U) n) :
       HasSmallInductiveDimensionLT X (n + 1)
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type*} [TopologicalSpace X]
 
 variable (X) in
 /-- A topological space has dimension `≤ n` if it has dimension `< n + 1`. -/
@@ -253,7 +254,7 @@ theorem exists_clopen_partition_of_clopen_cover
     -- and verify the needed properties
     let C : Option I → Set X := fun i ↦ Option.casesOn i C0 C'
     refine ⟨C, ?_, ?_, ?_, ?_, ?_⟩
-    all_goals try rintro (_ | i); all_goals grind
+    all_goals try rintro (- | i); all_goals grind
     · intro x hx
       rw [mem_iUnion] at hx ⊢
       by_cases hx0 : x ∈ C0; { exact ⟨none, hx0⟩ }
@@ -266,7 +267,7 @@ theorem exists_clopen_partition_of_clopen_cover
         obtain ⟨k, hk⟩ := mem_iUnion.mp <| C'_cover_D' hxD'
         exact ⟨some k, hk⟩
     · rw [Set.pairwiseDisjoint_iff]
-      rintro (_ | i) _ (_ | j) _
+      rintro (- | i) - (- | j) -
       · simp
       · simpa [C, C0, Set.not_nonempty_iff_eq_empty, ← Set.disjoint_iff_inter_eq_empty] using
           Disjoint.mono_right (subset_iUnion C' j) disjoint_sdiff_left

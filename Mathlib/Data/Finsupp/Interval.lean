@@ -29,7 +29,8 @@ supported.
 
 noncomputable section
 
-open Finset Finsupp Function Pointwise
+open Finset
+open scoped Pointwise
 
 variable {ι α : Type*}
 

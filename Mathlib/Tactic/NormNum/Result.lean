@@ -30,7 +30,7 @@ universe u
 variable {α : Type u}
 
 open Lean
-open Lean.Meta Qq Lean.Elab
+open Lean.Meta Qq
 
 namespace Mathlib
 namespace Meta.NormNum

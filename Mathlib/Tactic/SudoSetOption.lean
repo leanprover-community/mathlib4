@@ -15,7 +15,7 @@ Allows setting undeclared options.
 
 public meta section
 
-open Lean Elab
+open Lean
 
 private def setOption {m : Type → Type} [Monad m] [MonadError m]
     (name val : Syntax) (opts : Options) : m Options := do

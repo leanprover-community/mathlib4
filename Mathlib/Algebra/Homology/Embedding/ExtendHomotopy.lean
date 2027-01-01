@@ -18,7 +18,7 @@ category `C`, we define a fully faithful functor
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

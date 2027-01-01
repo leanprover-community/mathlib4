@@ -46,7 +46,7 @@ Given two oplax functors `F` and `G`, we define:
 
 namespace CategoryTheory.Oplax
 
-open Category Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -54,8 +54,6 @@ variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory
   {F G : B ⥤ᵒᵖᴸ C}
 
 namespace LaxTrans
-
-open scoped Oplax.LaxTrans
 
 variable (η θ : F ⟶ G)
 
@@ -82,7 +80,7 @@ namespace Modification
 
 section
 
-variable (Γ : Modification η θ) {a b c : B} {a' : C}
+variable (Γ : Modification η θ) {a b : B} {a' : C}
 
 @[reassoc (attr := simp)]
 theorem whiskerLeft_naturality (f : a' ⟶ F.obj a) (g : a ⟶ b) :

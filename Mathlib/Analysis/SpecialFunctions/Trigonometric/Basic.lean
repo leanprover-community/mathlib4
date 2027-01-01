@@ -175,7 +175,7 @@ theorem two_pi_pos : 0 < 2 * π := by linarith [pi_pos]
 end Real
 
 namespace Mathlib.Meta.Positivity
-open Lean.Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `π` is always positive. -/
 @[positivity Real.pi]
@@ -191,9 +191,7 @@ end Mathlib.Meta.Positivity
 
 namespace NNReal
 
-open Real
-
-open Real NNReal
+open scoped Real
 
 /-- `π` considered as a nonnegative real. -/
 noncomputable def pi : ℝ≥0 :=
@@ -1002,7 +1000,7 @@ theorem tendsto_tan_pi_div_two : Tendsto tan (𝓝[<] (π / 2)) atTop := by
   convert
     tendsto_cos_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_pos zero_lt_one
       tendsto_sin_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 theorem tendsto_sin_neg_pi_div_two : Tendsto sin (𝓝[>] (-(π / 2))) (𝓝 (-1)) := by
   convert continuous_sin.continuousWithinAt.tendsto using 2
@@ -1019,13 +1017,13 @@ theorem tendsto_tan_neg_pi_div_two : Tendsto tan (𝓝[>] (-(π / 2))) atBot := 
   convert
     tendsto_cos_neg_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_neg (by simp)
       tendsto_sin_neg_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 end Real
 
 namespace Complex
 
-open Real
+open scoped Real
 
 theorem sin_eq_zero_iff_cos_eq {z : ℂ} : sin z = 0 ↔ cos z = 1 ∨ cos z = -1 := by
   rw [← mul_self_eq_one_iff, ← sin_sq_add_cos_sq, sq, sq, right_eq_add, mul_eq_zero, or_self]

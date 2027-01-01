@@ -16,7 +16,7 @@ typeclass searches. See {library_note}`IsApply classes`.
 
 public section
 
-variable {R M M' F α : Type*} {β : α → Type*} [i : DFunLike F α β]
+variable {R M F α : Type*} {β : α → Type*} [i : DFunLike F α β]
 
 namespace FunLike
 

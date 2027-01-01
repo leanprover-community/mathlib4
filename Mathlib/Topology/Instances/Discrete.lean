@@ -37,7 +37,7 @@ instance (priority := 100) DiscreteTopology.secondCountableTopology_of_countable
     [hd : DiscreteTopology X] [Countable X] : SecondCountableTopology X :=
   haveI : ∀ i : X, SecondCountableTopology (↥({i} : Set X)) := fun i =>
     { is_open_generated_countable :=
-        ⟨{univ}, countable_singleton _, by simp only [eq_iff_true_of_subsingleton]⟩ }
+        ⟨{univ}, countable_singleton _, by simp [eq_iff_true_of_subsingleton]⟩ }
   secondCountableTopology_of_countable_cover (fun _ ↦ isOpen_discrete _)
     (iUnion_of_singleton X)
 

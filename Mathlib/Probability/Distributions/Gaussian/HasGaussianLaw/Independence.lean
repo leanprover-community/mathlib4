@@ -39,7 +39,7 @@ Gaussian random variable
 -/
 
 open MeasureTheory WithLp Complex Finset ContinuousLinearMap InnerProductSpace
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped RealInnerProductSpace
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 

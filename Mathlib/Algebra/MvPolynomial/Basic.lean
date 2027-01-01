@@ -67,7 +67,7 @@ polynomial, multivariate polynomial, multivariable polynomial
 
 noncomputable section
 
-open Set Function Finsupp AddMonoidAlgebra
+open Set Finsupp AddMonoidAlgebra
 open scoped Pointwise
 
 universe u v w x
@@ -81,7 +81,7 @@ abbrev MvPolynomial (σ : Type*) (R : Type*) [CommSemiring R] :=
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {a a' : R} {e : ℕ} {n : σ} {s : σ →₀ ℕ}
 
 section CommSemiring
 variable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}
@@ -524,8 +524,10 @@ theorem support_mul [DecidableEq σ] (p q : MvPolynomial σ R) :
   AddMonoidAlgebra.support_coeff_mul_subset p q
 
 lemma disjoint_support_monomial {a : σ →₀ ℕ} {p : MvPolynomial σ R} {s : R}
-    (ha : a ∉ p.support) (hs : s ≠ 0) : Disjoint (monomial a s).support p.support := by
+    (ha : a ∉ p.support) : Disjoint (monomial a s).support p.support := by
   classical
+  rcases eq_or_ne s 0 with rfl | hs
+  · simp
   simpa [support_monomial, hs] using notMem_support_iff.mp ha
 
 @[ext]
@@ -966,7 +968,7 @@ section coeffsIn
 variable {R S σ : Type*} [CommSemiring R] [CommSemiring S]
 
 section Module
-variable [Module R S] {M N : Submodule R S} {p : MvPolynomial σ S} {s : σ} {i : σ →₀ ℕ} {x : S}
+variable [Module R S] {M : Submodule R S} {p : MvPolynomial σ S} {s : σ} {i : σ →₀ ℕ} {x : S}
   {n : ℕ}
 
 variable (σ M) in
@@ -1019,7 +1021,7 @@ lemma coeffsIn_eq_span_monomial : coeffsIn σ M = .span R {monomial i m | (m ∈
   · rintro p hp
     rw [p.as_sum]
     exact sum_mem fun i hi ↦ Submodule.subset_span ⟨_, hp i, _, rfl⟩
-  · rintro _ ⟨m, hm, s, n, rfl⟩ i
+  · rintro - ⟨m, hm, s, n, rfl⟩ i
     simp
     split <;> simp [hm]
 

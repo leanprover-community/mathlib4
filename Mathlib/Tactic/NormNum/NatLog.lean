@@ -19,7 +19,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Qq Lean Elab.Tactic
+open Lean
+open scoped Qq
 
 lemma nat_log_zero (n : Nat) : Nat.log 0 n = 0 := Nat.log_zero_left n
 lemma nat_log_one (n : Nat) : Nat.log 1 n = 0 := Nat.log_one_left n

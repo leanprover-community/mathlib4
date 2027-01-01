@@ -63,7 +63,7 @@ noncomputable section
 
 open Finset Ideal MvPolynomial
 
-variable (α R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
+variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 namespace DividedPowerAlgebra
 
@@ -92,8 +92,6 @@ end DividedPowerAlgebra
 abbrev DividedPowerAlgebra := DividedPowerAlgebra.ringCon R M |>.Quotient
 
 namespace DividedPowerAlgebra
-
-open MvPolynomial
 
 variable {R M}
 
@@ -263,11 +261,11 @@ theorem submodule_span_prod_dp_eq_top (hv : span R (Set.range v) = ⊤) :
       | mem x hx =>
         obtain ⟨n, rfl⟩ := hx
         simp only
-        rw [← n.mul_prod_erase' i _ (fun i ↦ dp_zero (m := v i)), mul_comm,
+        rw [← n.mul_prod_erase' i _ dp_zero, mul_comm,
           ← mul_assoc, dp_mul, nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul]
         refine smul_of_tower_mem _ _ (mem_span_of_mem ⟨Finsupp.single i k + n, ?_⟩)
         simp only
-        rw [← (Finsupp.single i k + n).mul_prod_erase' i _ (fun i ↦ dp_zero (m := v i))]
+        rw [← (Finsupp.single i k + n).mul_prod_erase' i _ dp_zero]
         simp
       | add x y hxmem hymem hx hy =>
         rw [add_mul]
@@ -451,12 +449,11 @@ end IsScalarTower
 
 end Map
 
-variable (S : Type*) [CommSemiring S] {N : Type*} [AddCommMonoid N] [Module R N] [Module S N]
-  (f : M →ₗ[R] N)
+variable {N : Type*} [AddCommMonoid N] [Module R N]
 
 section IsScalarTower
 
-variable [Algebra R S] [IsScalarTower R S N] {P : Type*} [AddCommMonoid P] [Module R P]
+variable {P : Type*} [AddCommMonoid P] [Module R P]
 
 lemma map_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) :
     map R (g.comp f) = (map R g).comp (map R f) := by

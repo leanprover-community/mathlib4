@@ -18,7 +18,7 @@ public section
 
 universe u
 
-open CategoryTheory
+open scoped CategoryTheory
 
 /--
 Associate to a `u`-small topological space the corresponding light condensed set, given by

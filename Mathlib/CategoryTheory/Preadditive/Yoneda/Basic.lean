@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -27,7 +27,7 @@ embedding in the expected way and deduce that the preadditive Yoneda embedding i
 
 universe v u u₁
 
-open CategoryTheory.Preadditive Opposite CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Preadditive Opposite CategoryTheory.Functor
 
 noncomputable section
 

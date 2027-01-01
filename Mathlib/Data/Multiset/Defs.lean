@@ -58,7 +58,7 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat
+open List
 
 variable {α : Type*} {β : Type v}
 
@@ -130,7 +130,6 @@ end Mem
 /-! ### `Multiset.Subset` -/
 
 section Subset
-variable {s : Multiset α} {a : α}
 
 /-- `s ⊆ t` is the lift of the list subset relation. It means that any
   element with nonzero multiplicity in `s` has nonzero multiplicity in `t`,

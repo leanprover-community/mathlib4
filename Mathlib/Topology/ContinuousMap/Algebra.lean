@@ -15,7 +15,7 @@ public import Mathlib.Topology.UniformSpace.CompactConvergence
 # Algebraic structures over continuous functions
 
 In this file we define instances of algebraic structures over the type `ContinuousMap X β`
-(denoted `C(X, β)`) of **bundled** continuous maps from `X` to `β`. For example, `C(X, β)`
+(denoted `C(X, β)`) of *bundled* continuous maps from `X` to `β`. For example, `C(X, β)`
 is a group when `β` is a group, a ring when `β` is a ring, etc.
 
 For each type of algebraic structure, we also define an appropriate subobject of `X → β`
@@ -36,7 +36,6 @@ assert_not_exists StoneCech
 namespace ContinuousFunctions
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-variable {f : { f : X → Y | Continuous f }}
 
 instance : CoeFun { f : X → Y | Continuous f } fun _ => X → Y :=
   ⟨Subtype.val⟩
@@ -689,7 +688,6 @@ protected theorem ContinuousMap.algebraMap_apply (k : R) (a : X) :
   rfl
 
 variable {𝕜 : Type*} [TopologicalSpace 𝕜]
-variable (s : Set C(X, 𝕜)) (f : s) (x : X)
 
 /--
 A set of continuous maps "separates points strongly"
@@ -721,7 +719,7 @@ theorem Subalgebra.SeparatesPoints.strongly {s : Subalgebra 𝕜 C(X, 𝕜)} (h 
   by_cases n : x = y
   · subst n
     exact ⟨_, (v x • (1 : s) : s).prop, mul_one _, mul_one _⟩
-  obtain ⟨_, ⟨f, hf, rfl⟩, hxy⟩ := h n
+  obtain ⟨-, ⟨f, hf, rfl⟩, hxy⟩ := h n
   replace hxy : f x - f y ≠ 0 := sub_ne_zero_of_ne hxy
   let a := v x
   let b := v y
@@ -748,7 +746,7 @@ instance ContinuousMap.subsingleton_subalgebra (X : Type*) [TopologicalSpace X] 
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
-      simp only [Subalgebra.algebraMap_mem]⟩
+      simp⟩
 
 end AlgebraStructure
 

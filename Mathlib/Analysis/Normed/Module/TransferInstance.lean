@@ -23,8 +23,6 @@ variable {α β : Type*}
 
 namespace Equiv
 
-variable (e : α ≃ β)
-
 /-- Transfer a `SeminormedCommGroup` across an `Equiv` -/
 @[to_additive /-- Transfer a `SeminormedAddCommGroup` across an `Equiv` -/]
 protected abbrev seminormedCommGroup [SeminormedCommGroup β] (e : α ≃ β) :

@@ -33,8 +33,6 @@ submodule, multiplicative action
 
 @[expose] public section
 
-open Function
-
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
@@ -138,7 +136,7 @@ open scoped Pointwise in
 @[to_additive]
 theorem smul_subset_self {S R M : Type*} [SetLike S M] [SMul R M] [SMulMemClass S R M]
     (r : R) (s : S) : (r • s : Set M) ⊆ s := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   simpa using SMulMemClass.smul_mem (r : R) hx
 
 open scoped Pointwise in
@@ -294,7 +292,7 @@ section SMul
 
 variable [SMul R M]
 variable (p : SubMulAction R M)
-variable {r : R} {x : M}
+variable {x : M}
 
 @[to_additive]
 theorem smul_mem (r : R) (h : x ∈ p) : r • x ∈ p :=

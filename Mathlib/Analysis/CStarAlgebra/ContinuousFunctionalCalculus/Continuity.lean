@@ -61,8 +61,8 @@ results in the variable `a` come in two flavors: those for `RCLike 𝕜` and tho
 
 public section
 
-open scoped UniformConvergence NNReal
-open Filter Topology
+open scoped UniformConvergence NNReal Topology
+open Filter
 
 section Unital
 

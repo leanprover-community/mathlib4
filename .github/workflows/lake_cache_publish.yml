@@ -44,6 +44,7 @@ env:
   BUILT_SHA: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+  MATHLIB_CACHE_SNAPSHOT: ${{ vars.MATHLIB_CACHE_SNAPSHOT }}
 
 jobs:
   stage:

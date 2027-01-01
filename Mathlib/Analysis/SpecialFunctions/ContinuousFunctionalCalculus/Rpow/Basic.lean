@@ -243,6 +243,9 @@ lemma sqrt_of_not_nonneg {a : A} (ha : ¬0 ≤ a) : sqrt a = 0 :=
 @[simp]
 lemma sqrt_zero : sqrt (0 : A) = 0 := by simp [sqrt]
 
+@[simp] lemma sqrt_star (a : A) : CFC.sqrt (star a) = CFC.sqrt a := by
+  if ha : 0 ≤ a then rw [ha.star_eq] else rw [sqrt_of_not_nonneg ha, sqrt_of_not_nonneg (by simpa)]
+
 variable [IsSemitopologicalRing A] [T2Space A]
 
 @[simp]
@@ -296,6 +299,21 @@ lemma sqrt_eq_real_sqrt (a : A) (ha : 0 ≤ a := by cfc_tac) :
     rwa [cfcₙ_mul .., cfcₙ_id' ..,
       ← sqrt_eq_iff _ (hb := cfcₙ_nonneg (fun x _ ↦ Real.sqrt_nonneg x))] at this
   exact cfcₙ_congr fun x hx ↦ Real.mul_self_sqrt <| quasispectrum_nonneg_of_nonneg a ha x hx
+
+section map
+
+variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+  [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
+  [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
+  [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
+  [MulHomClass F A B] [OrderHomClass F A B] [ZeroHomClass F A B]
+
+lemma map_sqrt (f : F) (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    f (sqrt a) = sqrt (f a) := by
+  refine (sqrt_unique ?_ (by grind [map_nonneg])).symm
+  rw [← map_mul, sqrt_mul_sqrt_self a]
+
+end map
 
 section prod
 
@@ -423,7 +441,7 @@ lemma cfc_rpow [IsSemitopologicalRing A] [T2Space A] {a : A} {y : ℝ} {f : ℝ 
   rfl
 
 lemma rpow_one (a : A) (ha : 0 ≤ a := by cfc_tac) : a ^ (1 : ℝ) = a := by
-  simp only [rpow_def, NNReal.rpow_one, cfc_id' ℝ≥0 a]
+  simp [rpow_def, cfc_id' ℝ≥0 a]
 
 @[simp]
 lemma one_rpow {x : ℝ} : (1 : A) ^ x = (1 : A) := by simp [rpow_def]
@@ -504,7 +522,7 @@ lemma rpow_neg_one_eq_cfc_inv {A : Type*} [PartialOrder A] [NormedRing A] [StarR
 lemma inverse_eq_rpow_neg_one {a : A} (ha : IsStrictlyPositive a := by cfc_tac) :
     Ring.inverse a = a ^ (-1 : ℝ) := by
   obtain ⟨ax, hax⟩ := ha.isUnit
-  simp only [← hax, Ring.inverse_invertible, invOf_units, CFC.rpow_neg_one_eq_inv ax]
+  simp [← hax, CFC.rpow_neg_one_eq_inv ax]
 
 lemma rpow_neg [IsSemitopologicalRing A] [T2Space A] (a : Aˣ) (x : ℝ)
     (ha' : (0 : A) ≤ a := by cfc_tac) : (a : A) ^ (-x) = (↑a⁻¹ : A) ^ x := by
@@ -585,7 +603,6 @@ end prod
 
 section pi
 
-variable [IsSemitopologicalRing A] [T2Space A]
 variable {ι : Type*} {C : ι → Type*} [∀ i, PartialOrder (C i)] [∀ i, Ring (C i)]
   [∀ i, StarRing (C i)] [∀ i, TopologicalSpace (C i)] [∀ i, StarOrderedRing (C i)]
   [StarOrderedRing (∀ i, C i)]
@@ -612,7 +629,7 @@ end pi
 
 section unital_vs_nonunital
 
-open Ring
+open scoped Ring
 variable [IsSemitopologicalRing A] [T2Space A]
 
 -- provides instance `ContinuousFunctionalCalculus.compactSpace_spectrum`

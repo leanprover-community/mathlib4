@@ -32,7 +32,9 @@ namespace MeasureTheory.Measure
 def count : Measure α :=
   sum dirac
 
-@[simp] lemma count_ne_zero'' [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
+@[simp] lemma count_ne_zero' [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
+
+@[deprecated (since := "2026-11-23")] alias count_ne_zero'' := MeasureTheory.Measure.count_ne_zero'
 
 theorem le_count_apply : ∑' _ : s, (1 : ℝ≥0∞) ≤ count s :=
   calc
@@ -170,7 +172,7 @@ instance neZero_count [Nonempty α] : NeZero (count : Measure α) where
   out := by rintro h; simpa using congr($h .univ)
 
 lemma _root_.Subsingleton.count_eq_dirac [Subsingleton α] (i : α) :
-    count = dirac i := by
+    count = dirac i :=
   calc count
       = count.restrict univ := by simp
     _ = count.restrict {i} := by congr; ext j; simp [Subsingleton.elim j i]

@@ -18,7 +18,8 @@ cross-product of two real vectors with their individual norms.
 
 public section
 
-open Matrix Real WithLp
+open Real WithLp
+open scoped Matrix
 
 namespace InnerProductGeometry
 

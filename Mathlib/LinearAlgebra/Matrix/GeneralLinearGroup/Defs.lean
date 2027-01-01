@@ -35,8 +35,6 @@ universe u v
 
 open Matrix
 
-open LinearMap
-
 /-- `GL n R` is the group of `n` by `n` `R`-matrices with unit determinant.
 Defined as a subtype of matrices -/
 abbrev GeneralLinearGroup (n : Type u) (R : Type v) [DecidableEq n] [Fintype n] [Semiring R] :
@@ -190,7 +188,6 @@ theorem coe_one : ↑(1 : GL n R) = (1 : Matrix n n R) :=
   rfl
 
 theorem coe_inv : ↑A⁻¹ = (↑A : Matrix n n R)⁻¹ :=
-  letI := A.invertible
   invOf_eq_nonsing_inv (↑A : Matrix n n R)
 
 @[simp]
@@ -246,7 +243,7 @@ def mapEquiv : GL n R ≃* GL n S :=
     .trans (mapEquiv n f) (mapEquiv n g) = mapEquiv n (f.trans g) := rfl
 
 @[simp] lemma toMonoidHom_mapEquiv :
-    (mapEquiv n f : GL n R →* GL n S) = map (f : R →+* S) := rfl
+    (mapEquiv n f : GL n R →* GL n S) = map f.toRingHom := rfl
 
 end Equiv
 
