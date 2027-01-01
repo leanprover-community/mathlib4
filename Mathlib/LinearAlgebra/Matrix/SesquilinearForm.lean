@@ -492,13 +492,23 @@ theorem LinearMap.toMatrix₂_compl₂ (B : M₁ →ₗ[R] M₂ →ₗ[R] R) (f 
   rw [← LinearMap.comp_id B, ← LinearMap.compl₁₂, LinearMap.toMatrix₂_compl₁₂ b₁ b₂]
   simp
 
+/-- Change of basis for the matrix of a sesquilinear map. See
+`LinearMap.toMatrix₂_mul_basis_toMatrix` for the bilinear version. -/
+theorem LinearMap.transpose_map_basisToMatrix_mul_toMatrix₂_mul_map_basisToMatrix
+    (c₁ : Basis n' R M₁) (c₂ : Basis m' R M₂)
+    (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] R) :
+    ((b₁.toMatrix c₁).map σ₁)ᵀ * toMatrix₂ b₁ b₂ B * (b₂.toMatrix c₂).map σ₂ =
+      toMatrix₂ c₁ c₂ B := by
+  ext
+  rw [toMatrix₂_apply, apply_eq_dotProduct_toMatrix₂_mulVec b₁ b₂, Matrix.mul_assoc]
+  simp [Matrix.mul_apply, Basis.toMatrix, Finset.mul_sum, Matrix.mulVec, dotProduct]
+
 @[simp]
 theorem LinearMap.toMatrix₂_mul_basis_toMatrix (c₁ : Basis n' R M₁) (c₂ : Basis m' R M₂)
     (B : M₁ →ₗ[R] M₂ →ₗ[R] R) :
     (b₁.toMatrix c₁)ᵀ * LinearMap.toMatrix₂ b₁ b₂ B * b₂.toMatrix c₂ =
-      LinearMap.toMatrix₂ c₁ c₂ B := by
-  simp_rw [← LinearMap.toMatrix_id_eq_basis_toMatrix]
-  rw [← LinearMap.toMatrix₂_compl₁₂, LinearMap.compl₁₂_id_id]
+      LinearMap.toMatrix₂ c₁ c₂ B :=
+  transpose_map_basisToMatrix_mul_toMatrix₂_mul_map_basisToMatrix b₁ b₂ c₁ c₂ B
 
 theorem LinearMap.mul_toMatrix₂_mul (B : M₁ →ₗ[R] M₂ →ₗ[R] R) (M : Matrix n' n R)
     (N : Matrix m m' R) :

@@ -228,7 +228,7 @@ Bilinear and Quadratic Forms Over a Vector Space:
     normal endomorphism: 'IsStarNormal'
     diagonalization of a self-adjoint endomorphism: 'LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply'
     diagonalization of normal endomorphisms: 'https://en.wikipedia.org/wiki/Spectral_theorem#Normal_matrices'
-    simultaneous diagonalization of two real quadratic forms, with one positive-definite: 'https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_spectral#Formalisation_alg%C3%A9brique'
+    simultaneous diagonalization of two real quadratic forms, with one positive-definite: 'LinearMap.exists_basis_simultaneous_diagonalization'
     decomposition of an orthogonal transformation as a product of reflections: 'LinearIsometryEquiv.reflections_generate'
     polar decompositions in $\mathrm{GL}(n, \R)$: 'https://en.wikipedia.org/wiki/Polar_decomposition'
     polar decompositions in $\mathrm{GL}(n, \C)$: 'https://en.wikipedia.org/wiki/Polar_decomposition'
