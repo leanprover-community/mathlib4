@@ -123,6 +123,10 @@ instance option : Denumerable (Option α) :=
       · rw [decode_option_succ, decode_eq_ofNat, Option.map_some, Option.mem_def]
       rw [encode_some, encode_ofNat]⟩
 
+instance withTop : Denumerable (WithTop α) := option
+instance withBot : Denumerable (WithBot α) := option
+instance enat : Denumerable ℕ∞ := option
+
 /-- If `α` and `β` are denumerable, then so is their sum. -/
 instance sum : Denumerable (α ⊕ β) :=
   ⟨fun n => by

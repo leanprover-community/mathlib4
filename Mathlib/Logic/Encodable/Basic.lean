@@ -6,6 +6,7 @@ Authors: Leonardo de Moura, Mario Carneiro
 module
 
 public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.ENat.Defs
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
@@ -163,6 +164,10 @@ theorem decode_option_zero [Encodable α] : (decode 0 : Option (Option α)) = so
 theorem decode_option_succ [Encodable α] (n) :
     (decode (succ n) : Option (Option α)) = (decode n).map some :=
   rfl
+
+instance _root_.WithTop.encodable [Encodable α] : Encodable (WithTop α) := Option.encodable
+instance _root_.WithBot.encodable [Encodable α] : Encodable (WithBot α) := Option.encodable
+instance _root_.ENat.encodable : Encodable ℕ∞ := Option.encodable
 
 /-- Failsafe variant of `decode`. `decode₂ α n` returns the preimage of `n` under `encode` if it
 exists, and returns `none` if it doesn't. This requirement could be imposed directly on `decode` but
