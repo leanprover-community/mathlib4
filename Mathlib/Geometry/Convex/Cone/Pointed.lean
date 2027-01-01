@@ -277,6 +277,10 @@ theorem map_map (g : F →ₗ[R] G) (f : E →ₗ[R] F) (C : PointedCone R E) :
 theorem map_id (C : PointedCone R E) : C.map LinearMap.id = C :=
   SetLike.coe_injective <| Set.image_id _
 
+/-- The image of the conic hull of a set under a linear map is the conic hull of the image. -/
+theorem map_hull (f : E →ₗ[R] F) (s : Set E) : (hull R s).map f = hull R (f '' s) :=
+  Submodule.map_span (f : E →ₗ[R≥0] F) s
+
 /-- The preimage of a pointed cone under an `R`-linear map is a pointed cone. -/
 def comap (f : E →ₗ[R] F) (C : PointedCone R F) : PointedCone R E :=
   Submodule.comap (f : E →ₗ[R≥0] F) C

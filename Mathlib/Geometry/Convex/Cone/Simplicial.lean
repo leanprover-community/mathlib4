@@ -56,8 +56,8 @@ variable {C} in
 protected theorem map {N : Type*} [AddCommMonoid N] [Module R N] (hC : C.IsSimplicial)
     {f : M →ₗ[R] N} (hf : Function.Injective f) : (C.map f).IsSimplicial := by
   obtain ⟨s, hs, hli, rfl⟩ := hC
-  exact ⟨f '' s, hs.image f, hli.id_imageₛ hf.injOn,
-    (Submodule.map_span (f.restrictScalars (Nonneg R)) s).symm⟩
+  rw [map_hull]
+  exact .hull (hs.image f) (hli.id_imageₛ hf.injOn)
 
 end IsSimplicial
 
