@@ -431,6 +431,12 @@ theorem pullbackLeftPullbackSndIso_inv_fst_snd :
   rw [pullback.condition]
   exact pullbackLeftPullbackSndIso_inv_snd_snd_assoc f g g' g'
 
+@[reassoc]
+theorem pullbackLeftPullbackSndIso_inv_fst_eq_map :
+    (pullbackLeftPullbackSndIso f g g').inv ≫ pullback.fst _ _ =
+      pullback.map f (g' ≫ g) f g (𝟙 _) g' (𝟙 _) (by simp) (by simp) := by
+  ext <;> simp [pullback.condition]
+
 end
 
 section
