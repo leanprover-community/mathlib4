@@ -122,8 +122,8 @@ theorem Subgroup.commProb_subgroup_le : commProb H ≤ commProb G * (H.index : �
 theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commProb G * Nat.card H := by
   /- After rewriting with `commProb_def'`, we reduce to showing that `G` has at least as many
       conjugacy classes as `G ⧸ H`. -/
-  rw [commProb_def', commProb_def', div_le_iff₀, mul_assoc, ← Nat.cast_mul, ← Subgroup.index,
-    H.card_mul_index, div_mul_cancel₀, Nat.cast_le]
+  rw [commProb_def', commProb_def', div_le_iff₀, mul_assoc, ← Nat.cast_mul,
+    ← Subgroup.index_eq_card, H.card_mul_index, div_mul_cancel₀, Nat.cast_le]
   · apply Nat.card_le_card_of_surjective (f := ConjClasses.map (QuotientGroup.mk' H))
     exact ConjClasses.map_surjective Quotient.mk''_surjective
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'

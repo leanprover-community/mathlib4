@@ -47,7 +47,8 @@ def quotientZMultiplesEquivZMod (a : ℤ) : ℤ ⧸ AddSubgroup.zmultiples a ≃
 
 @[simp]
 lemma index_zmultiples (a : ℤ) : (AddSubgroup.zmultiples a).index = a.natAbs := by
-  rw [AddSubgroup.index, Nat.card_congr (quotientZMultiplesEquivZMod a).toEquiv, Nat.card_zmod]
+  rw [AddSubgroup.index_eq_card, Nat.card_congr (quotientZMultiplesEquivZMod a).toEquiv,
+    Nat.card_zmod]
 
 open AddSubgroup in
 /-- The relative index of `zmultiples a` in `zmultiples b` (as subgroups of `ℤ`, `a b : ℕ`),

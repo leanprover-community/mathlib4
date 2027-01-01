@@ -1211,7 +1211,7 @@ theorem pow_card_eq_one : x ^ Fintype.card G = 1 := by
 
 @[to_additive]
 theorem Subgroup.pow_index_mem {G : Type*} [Group G] (H : Subgroup G) [Normal H] (g : G) :
-    g ^ index H ∈ H := by rw [← eq_one_iff, QuotientGroup.mk_pow H, index, pow_card_eq_one']
+    g ^ index H ∈ H := by rw [← eq_one_iff, QuotientGroup.mk_pow H, index_eq_card, pow_card_eq_one']
 
 @[to_additive]
 lemma Subgroup.pow_relIndex_mem {G : Type*} [Group G] (H : Subgroup G) [H.Normal] {K : Subgroup G}
