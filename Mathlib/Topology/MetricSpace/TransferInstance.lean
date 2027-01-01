@@ -19,8 +19,6 @@ variable {α X : Type*}
 
 namespace Equiv
 
-variable (e : α ≃ X)
-
 -- See note [instance transfer via equivalence]
 /-- Transfer a `Dist` across an `Equiv` -/
 protected abbrev dist (e : α ≃ X) [Dist X] : Dist α := ⟨fun x y ↦ dist (e.toFun x) (e.toFun y)⟩

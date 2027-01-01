@@ -40,7 +40,8 @@ sign of a Sturm sequence changes across a root.
   derivative of `p`.
 -/
 
-open Polynomial Set Filter SignType Topology
+open Filter SignType
+open scoped Topology
 
 public noncomputable section
 

@@ -24,15 +24,15 @@ pullback under `Subtype.val`) and the restriction to a set as above.
 
 @[expose] public section
 
-open scoped ENNReal NNReal Topology
-open Set MeasureTheory Measure Filter MeasurableSpace ENNReal Function CompleteLattice
+open Set MeasureTheory Measure Filter MeasurableSpace CompleteLattice
+open scoped ENNReal Function
 
-variable {R α β δ ι : Type*}
+variable {α β δ ι : Type*}
 
 namespace MeasureTheory
 
 variable {m0 : MeasurableSpace α} [MeasurableSpace β]
-variable {μ ν : Measure α} {s s' t : Set α}
+variable {μ ν : Measure α} {s t : Set α}
 
 namespace Measure
 
@@ -875,8 +875,6 @@ end Subtype
 end Measure
 
 end MeasureTheory
-
-open MeasureTheory Measure
 
 namespace MeasurableEmbedding
 

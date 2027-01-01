@@ -16,7 +16,7 @@ This defines `BoolAlg`, the category of Boolean algebras.
 
 @[expose] public section
 
-open OrderDual Opposite Set
+open Opposite
 
 universe u
 

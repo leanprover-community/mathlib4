@@ -388,8 +388,6 @@ section disjointOfUnion
 
 variable {j : Set α} {J : Finset (Set α)}
 
-open MeasureTheory Order
-
 private theorem exists_partition_disjointed (hC : IsSetSemiring C) (hJ : ↑J ⊆ C) (j : J) :
     ∃ P : Finpartition (disjointed (fun i ↦ (J.equivFin.symm i : Set α)) (J.equivFin j)),
       ↑P.parts ⊆ C :=

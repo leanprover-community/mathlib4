@@ -829,8 +829,6 @@ namespace SequentiallyComplete
 
 variable {f : Filter α} (hf : Cauchy f) {U : ℕ → SetRel α α} (U_mem : ∀ n, U n ∈ 𝓤 α)
 
-open Set
-
 noncomputable section
 
 /-- An auxiliary sequence of sets approximating a Cauchy filter. -/

@@ -34,7 +34,7 @@ assert_not_exists Field
 
 namespace FinVec
 
-variable {m : ℕ} {α β : Type*}
+variable {α β : Type*}
 
 /-- Evaluate `FinVec.seq f v = ![(f 0) (v 0), (f 1) (v 1), ...]` -/
 def seq : ∀ {m}, (Fin m → α → β) → (Fin m → α) → Fin m → β
@@ -168,7 +168,8 @@ example [AddCommMonoid α] (a : Fin 3 → α) : ∑ i, a i = a 0 + a 1 + a 2 :=
   (sum_eq _).symm
 
 section Meta
-open Lean Qq
+open Lean
+open scoped Qq
 
 /-- Produce a term of the form `f 0 * f 1 * ... * f (n - 1)` and an application of `FinVec.prod_eq`
 that shows it is equal to `∏ i, f i`. -/
@@ -221,7 +222,7 @@ end Meta
 end FinVec
 
 namespace Fin
-open Qq Lean FinVec
+open Qq FinVec
 
 /-- Rewrites `∏ i : Fin n, f i` as `f 0 * f 1 * ... * f (n - 1)` when `n` is a numeral. -/
 simproc_decl prod_univ_ofNat (∏ _ : Fin _, _) := .ofQ fun u _ e => do

@@ -21,7 +21,7 @@ This file contains lemmas about group actions that require more imports than
 
 assert_not_exists MonoidWithZero Equiv.Perm.permGroup
 
-variable {G M A B α β : Type*}
+variable {M A B α β : Type*}
 
 section MulAction
 

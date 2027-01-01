@@ -23,8 +23,6 @@ noncomputable section
 
 universe v v' u u'
 
-open CategoryTheory CategoryTheory.Category
-
 namespace CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]

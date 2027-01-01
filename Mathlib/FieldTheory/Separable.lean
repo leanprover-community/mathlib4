@@ -30,7 +30,7 @@ properties about separable polynomials here.
 
 universe u v w
 
-open Polynomial Finset
+open Finset
 
 namespace Polynomial
 
@@ -144,8 +144,6 @@ theorem Separable.aeval_derivative_ne_zero [Nontrivial S] [Algebra R S] {p : R[X
     (h : p.Separable) {x : S} (hx : aeval x p = 0) :
     aeval x (derivative p) ≠ 0 :=
   h.eval₂_derivative_ne_zero (algebraMap R S) hx
-
-variable (p q : ℕ)
 
 theorem isUnit_of_self_mul_dvd_separable {p q : R[X]} (hp : p.Separable) (hq : q * q ∣ p) :
     IsUnit q := by
@@ -764,8 +762,6 @@ end IntermediateField
 end Field
 
 section AlgEquiv
-
-open RingHom RingEquiv
 
 variable {A₁ B₁ A₂ B₂ : Type*} [Field A₁] [Ring B₁] [Field A₂] [Ring B₂]
     [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)

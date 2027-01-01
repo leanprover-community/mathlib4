@@ -61,7 +61,7 @@ instance (f : X → X) (x : X) (n : ℕ) : IsProbabilityMeasure (empiricalMeasur
 
 section NormedAddCommGroup
 
-variable (f : X → X) (x : X) (n : ℕ)
+variable (f : X → X) (x : X)
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (g : X → E)
   [MeasurableSingletonClass X]
 

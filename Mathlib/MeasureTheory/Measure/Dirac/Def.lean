@@ -16,8 +16,8 @@ and prove some basic facts about it.
 
 @[expose] public section
 
-open Function Set
-open scoped ENNReal NNReal
+open Set
+open scoped ENNReal
 
 noncomputable section
 

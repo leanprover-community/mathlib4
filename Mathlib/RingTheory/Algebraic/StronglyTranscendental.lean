@@ -22,7 +22,7 @@ This is a relatively niche notion, but is useful for proving Zariski's main theo
 
 @[expose] public section
 
-open scoped TensorProduct nonZeroDivisors
+open scoped nonZeroDivisors
 
 open Polynomial
 

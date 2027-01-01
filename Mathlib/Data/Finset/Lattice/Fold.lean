@@ -24,7 +24,7 @@ lattice or set operations behave when indexed by a finset.
 
 @[expose] public section
 
-open Function Multiset OrderDual
+open Multiset OrderDual
 
 variable {F α β γ ι : Type*}
 
@@ -693,7 +693,6 @@ theorem ofDual_sup' [SemilatticeInf α] {s : Finset ι} (hs : s.Nonempty) (f : �
 
 section DistribLattice
 variable [DistribLattice α] {s : Finset ι} (hs : s.Nonempty)
-  {f : ι → α} {a : α}
 
 @[to_dual]
 theorem sup'_inf_distrib_left (f : ι → α) (a : α) :

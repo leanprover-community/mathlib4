@@ -23,8 +23,6 @@ open scoped TensorProduct
 
 namespace Bialgebra.TensorProduct
 
-open Coalgebra.TensorProduct
-
 variable {R S A B C D : Type*} [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
 
 section Heterogeneous
@@ -178,7 +176,7 @@ theorem rid_symm_apply (a : A) : (Bialgebra.TensorProduct.rid R S A).symm a = a 
 end Heterogeneous
 
 section Homogeneous
-variable (R S A B) [Bialgebra R A] [Bialgebra R B]
+variable (R A B) [Bialgebra R A] [Bialgebra R B]
 
 set_option backward.defeqAttrib.useBackward true in
 /-- The tensor product of `R`-bialgebras is commutative, up to bialgebra isomorphism. -/

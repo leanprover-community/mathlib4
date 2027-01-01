@@ -24,11 +24,11 @@ transcendence
 
 public section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Function Set MvPolynomial Algebra
 
 universe u v
 
-variable {ι ι' R : Type*} {S : Type u} {A : Type v} {x : ι → A}
+variable {ι R : Type*} {S : Type u} {A : Type v} {x : ι → A}
 variable [CommRing R] [CommRing S] [CommRing A]
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
 

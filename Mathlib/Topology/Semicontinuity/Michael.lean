@@ -29,8 +29,8 @@ convex closed nonempty values admits a continuous selection.
 
 public section
 
-open Set Metric
-open scoped Pointwise Topology
+open Set
+open scoped Pointwise
 
 variable {X β : Type*} {f : X → Set β} [TopologicalSpace X]
 
@@ -55,7 +55,7 @@ lemma LowerHemicontinuous.hasOpenCGraph_of_add_hasOpenCGraph [TopologicalSpace �
 
 end tvs
 
-variable {g : X → β} [NormalSpace X] [ParacompactSpace X] [AddCommGroup β] [Module ℝ β]
+variable [NormalSpace X] [ParacompactSpace X] [AddCommGroup β] [Module ℝ β]
 
 section approximate
 

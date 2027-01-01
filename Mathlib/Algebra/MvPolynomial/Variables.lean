@@ -51,7 +51,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ τ : Type*} {r : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ τ : Type*} {r : R} {n : σ} {s : σ →₀ ℕ}
 
 section CommSemiring
 

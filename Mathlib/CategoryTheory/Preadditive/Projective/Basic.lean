@@ -94,7 +94,7 @@ theorem factorThru_comp {P X E : C} [Projective P] (f : P ⟶ X) (e : E ⟶ X) [
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_projective [HasZeroObject C] : Projective (0 : C) :=
   (isZero_zero C).projective

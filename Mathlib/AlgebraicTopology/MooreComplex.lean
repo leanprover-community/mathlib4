@@ -118,7 +118,7 @@ def obj (X : SimplicialObject C) : ChainComplex C ℕ :=
     (-- the coercion here picks a representative of the subobject
       objD X) (d_squared X)
 
-variable {X} {Y : SimplicialObject C} (f : X ⟶ Y)
+variable {X} {Y : SimplicialObject C}
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

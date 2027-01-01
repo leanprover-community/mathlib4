@@ -40,7 +40,7 @@ public section
 
 noncomputable section
 
-open intervalIntegral MeasureTheory.MeasureSpace Set Polynomial Real
+open intervalIntegral Set Polynomial Real
 open scoped Nat
 
 /-- The sequence of integrals used for Cartwright's proof of irrationality of `π`. -/

@@ -39,7 +39,7 @@ Sesquilinear form, Sesquilinear map
 
 open Module
 
-variable {R R₁ R₂ R₃ M M₁ M₂ M₃ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ K₂ V V₁ V₂ n : Type*}
+variable {R R₁ R₂ M M₁ M₂ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K K₁ V V₁ n : Type*}
 
 namespace LinearMap
 
@@ -48,9 +48,9 @@ namespace LinearMap
 section CommRing
 
 -- the `ₗ` subscript variables are for special cases about linear (as opposed to semilinear) maps
-variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁] [CommSemiring R₂]
-  [AddCommMonoid M₂] [Module R₂ M₂] [AddCommMonoid M] [Module R M]
-  {I₁ : R₁ →+* R} {I₂ : R₂ →+* R} {I₁' : R₁ →+* R}
+variable [CommSemiring R] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁]
+  [AddCommMonoid M] [Module R M]
+  {I₁ : R₁ →+* R} {I₁' : R₁ →+* R}
 
 open scoped Function in -- required for scoped `on` notation
 /-- A set of vectors `v` is orthogonal with respect to some bilinear map `B` if and only
@@ -72,8 +72,7 @@ end CommRing
 section Field
 
 variable [Field K] [AddCommGroup V] [Module K V] [Field K₁] [AddCommGroup V₁] [Module K₁ V₁]
-  [Field K₂] [AddCommGroup V₂] [Module K₂ V₂]
-  {I₁ : K₁ →+* K} {I₂ : K₂ →+* K} {I₁' : K₁ →+* K}
+  {I₁ : K₁ →+* K} {I₁' : K₁ →+* K}
 
 /-- A set of orthogonal vectors `v` with respect to some sesquilinear map `B` is linearly
   independent if for all `i`, `B (v i) (v i) ≠ 0`. -/
@@ -81,7 +80,7 @@ theorem linearIndependent_of_isOrthoᵢ {B : V₁ →ₛₗ[I₁] V₁ →ₛₗ
     (hv₁ : B.IsOrthoᵢ v) (hv₂ : ∀ i, B (v i) (v i) ≠ 0) : LinearIndependent K₁ v := by
   rw [linearIndependent_iff']
   intro s w hs i hi
-  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, LinearMap.zero_apply]
+  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, zero_apply]
   have hsum : (s.sum fun j : n ↦ I₁ (w j) • B (v j) (v i)) = I₁ (w i) • B (v i) (v i) := by
     apply Finset.sum_eq_single_of_mem i hi
     intro j _hj hij
@@ -249,7 +248,7 @@ theorem IsAlt.self_eq_zero (x : M₁) : B x x = 0 :=
 theorem IsAlt.eq_of_add_add_eq_zero [IsCancelAdd M] {a b c : M₁} (hAdd : a + b + c = 0) :
     B a b = B b c := by
   have : B a a + B a b + B a c = B a c + B b c + B c c := by
-    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, LinearMap.zero_apply]
+    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, zero_apply]
   rw [H, H, zero_add, add_zero, add_comm] at this
   exact add_left_cancel this
 
@@ -280,18 +279,18 @@ end CommSemiring
 
 section Semiring
 
-variable [CommRing R] [AddCommGroup M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁]
+variable [CommRing R] [CommSemiring R₁] [AddCommMonoid M₁]
   [Module R₁ M₁] {I : R₁ →+* R}
 
 theorem isAlt_iff_eq_neg_flip [NoZeroDivisors R] [CharZero R] {B : M₁ →ₛₗ[I] M₁ →ₛₗ[I] R} :
     B.IsAlt ↔ B = -B.flip := by
   constructor <;> intro h
   · ext
-    simp_rw [LinearMap.neg_apply, flip_apply]
+    simp_rw [neg_apply, flip_apply]
     exact (h.neg _ _).symm
   intro x
   let h' := congr($h x x)
-  simp only [LinearMap.neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
+  simp only [neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
   exact add_self_eq_zero.mp h'
 
 end Semiring
@@ -337,8 +336,13 @@ theorem isAdjointPair_iff_comp_eq_compl₂
     IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
   ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
-theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
-  simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
+attribute [local instance] SMulCommClass.symm in
+@[simp]
+theorem isAdjointPair_flip_iff {f : M → M'} {g : N' → N} :
+    IsAdjointPair B'.flip B.flip g f ↔ IsAdjointPair B B' f g :=
+  ⟨fun h x y ↦ (h y x).symm, fun h y x ↦ (h x y).symm⟩
+
+theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by simp
 
 theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : N → N) :=
   fun _ _ ↦ rfl
@@ -389,8 +393,8 @@ variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁]
 theorem IsAdjointPair.smulₛₗ (κ : R₂ →+* S₁) [RingHomCompTriple κ σ₂ ρ₁]
     {f : M → M'} {g : N' → N} (c : R₂) (h : IsAdjointPair B B' f g) :
     IsAdjointPair B B' (c • f) (κ c • g) := fun x y ↦ by
-  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
-    map_smulₛₗ (B x), h x y, RingHomCompTriple.comp_apply]
+  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', smul_apply, map_smulₛₗ (B x), h x y,
+    RingHomCompTriple.comp_apply]
 
 end RingHom
 
@@ -418,7 +422,7 @@ bi-invariant with respect to `f`. -/
 def IsOrthogonal : Prop :=
   ∀ x y, B (f x) (f y) = B x y
 
-variable {B f}
+variable {B}
 
 @[simp]
 lemma _root_.LinearEquiv.isAdjointPair_symm_iff {f : M ≃ M} :
@@ -431,7 +435,7 @@ lemma isOrthogonal_of_forall_apply_same {F : Type*} [FunLike F M M] [LinearMapCl
   intro x y
   suffices 2 * B (f x) (f y) = 2 * B x y from h this
   have := hf (x + y)
-  simp only [map_add, LinearMap.add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
+  simp only [map_add, add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
   rw [show B (f y) (f x) = B (f x) (f y) from hB.eq (f y) (f x)] at this
   simp only [add_assoc, add_right_inj] at this
   simp only [← add_assoc, add_left_inj] at this
@@ -643,10 +647,10 @@ theorem flip_nondegenerate : B.flip.Nondegenerate ↔ B.Nondegenerate :=
 
 theorem separatingLeft_iff_linear_nontrivial : B.SeparatingLeft ↔ ∀ x : M₁, B x = 0 → x = 0 := by
   constructor <;> intro h x hB
-  · simpa only [hB, LinearMap.zero_apply, eq_self_iff_true, forall_const] using h x
+  · simpa [hB] using h x
   have h' : B x = 0 := by
     ext
-    rw [LinearMap.zero_apply]
+    rw [zero_apply]
     exact hB _
   exact h x h'
 
@@ -933,7 +937,7 @@ lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x 
     by_cases hs : s = 0; · simp_all
     suffices
         (B (r • x) (r • x)) * (B (s • y) (s • y)) = (B (r • x) (s • y)) * (B (s • y) (r • x)) by
-      simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at this
+      simp only [map_smul, smul_apply, smul_eq_mul] at this
       rw [show r * (r * (B x) x) * (s * (s * (B y) y)) = (r * r * s * s) * ((B x) x * (B y) y) by
         ring, show s * (r * (B x) y) * (r * (s * (B y) x)) = (r * r * s * s) * ((B x) y * (B y) x)
         by ring] at this

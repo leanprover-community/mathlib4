@@ -34,8 +34,7 @@ section
 
 variable {I : Type u₁} [Category.{v₁} I] [HasColimitsOfShape I (Type v)]
   [HasLimitsOfShape Iᵒᵖ (Type v)]
-variable {J : Type u₂} [Category.{v₂} J]
-  [HasLimitsOfShape Iᵒᵖ (Type (max u v))]
+variable [HasLimitsOfShape Iᵒᵖ (Type (max u v))]
 variable (F : I ⥤ C) (G : Cᵒᵖ ⥤ Type v)
 
 /-- Variant of `colimitYonedaHomIsoLimitOp`: natural transformations with domain

@@ -28,8 +28,6 @@ universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 
 namespace CategoryTheory
 
-open Category Bicategory
-
 open Bicategory
 
 /-- Free bicategory over a quiver. Its objects are the same as those in the underlying quiver. -/

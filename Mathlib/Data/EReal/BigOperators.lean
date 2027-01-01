@@ -15,8 +15,6 @@ This file contains elementary lemmas about finite sums in `EReal`.
 
 @[expose] public section
 
-open scoped BigOperators
-
 open Finset
 
 namespace EReal

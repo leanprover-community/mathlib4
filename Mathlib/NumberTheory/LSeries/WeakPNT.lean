@@ -54,7 +54,7 @@ prime number theorem with stronger error terms.
 public section
 
 open Nat hiding log
-open ArithmeticFunction.vonMangoldt Filter LSeries Chebyshev Real Finset ZMod Asymptotics
+open ArithmeticFunction.vonMangoldt Filter Chebyshev Real Finset ZMod Asymptotics
 open scoped Topology
 
 /-- *The prime number theorem in arithmetic progressions*, von Mangoldt form, stated for a unit

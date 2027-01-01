@@ -24,7 +24,7 @@ We also define `Ring.inverse`, a globally defined function on any ring
 
 assert_not_exists DenselyOrdered Equiv Subtype.restrict Multiplicative Ring
 
-variable {α M₀ G₀ : Type*}
+variable {M₀ G₀ : Type*}
 variable [MonoidWithZero M₀]
 
 namespace Units
