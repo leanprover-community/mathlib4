@@ -268,6 +268,20 @@ protected abbrev IsEmpty.toLocallyFiniteOrderTop [Preorder α] [IsEmpty α] :
   finset_mem_Ici := isEmptyElim
   finset_mem_Ioi := isEmptyElim
 
+instance : LocallyFiniteOrder Empty :=
+  IsEmpty.toLocallyFiniteOrder
+
+@[to_dual]
+instance : LocallyFiniteOrderTop Empty :=
+  IsEmpty.toLocallyFiniteOrderTop
+
+instance : LocallyFiniteOrder PEmpty :=
+  IsEmpty.toLocallyFiniteOrder
+
+@[to_dual]
+instance : LocallyFiniteOrderTop PEmpty :=
+  IsEmpty.toLocallyFiniteOrderTop
+
 /-! ## Intervals as finsets -/
 
 namespace Finset
@@ -1124,6 +1138,24 @@ lemma toFinset_Ioi (a : α) [Fintype (Ioi a)] : (Ioi a).toFinset = Finset.Ioi a 
 
 end LocallyFiniteOrderTop
 end Set
+
+/-- A type with a unique term is locally finite. -/
+abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
+  finsetIcc _ _ := {default}
+  finsetIco _ _ := ∅
+  finsetIoc _ _ := ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by simp [Unique.eq_default]
+  finset_mem_Ico a b x := by simp [Unique.eq_default]
+  finset_mem_Ioc a b x := by simp [Unique.eq_default]
+  finset_mem_Ioo a b x := by simp [Unique.eq_default]
+
+instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
+  .ofUnique
+
+@[to_dual]
+instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
+  LocallyFiniteOrder.toLocallyFiniteOrderTop
 
 /-- A `LocallyFiniteOrder` can be transferred across an order isomorphism. -/
 -- See note [reducible non-instances]
