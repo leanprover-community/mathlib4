@@ -53,7 +53,7 @@ private lemma star_eq_star' (hr : ∀ a b, r a b → r (star a) (star b)) (a : R
     star a = star' r hr a := rfl
 
 /-- Transfer a `StarRing` instance through a quotient, if the quotient is invariant to `star` -/
-lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
+protected lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
     (hr : ∀ a b, r a b → r (star a) (star b)) :
     letI := RingQuot.star r hr
     StarRing (RingQuot r) :=
