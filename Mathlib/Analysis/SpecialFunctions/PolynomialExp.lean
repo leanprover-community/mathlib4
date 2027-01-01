@@ -57,7 +57,7 @@ theorem tendsto_div_exp_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
   simpa [div_eq_mul_inv, exp_neg] using tendsto_mul_exp_neg_mul_atTop p hb
 
 theorem tendsto_div_exp_neg_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
-    Tendsto (fun x ↦ p.eval x / exp ((-b * x))) atBot (𝓝 0) := by
+    Tendsto (fun x ↦ p.eval x / exp (-(b * x))) atBot (𝓝 0) := by
   simpa [div_eq_mul_inv, exp_neg] using tendsto_mul_exp_mul_atBot p hb
 
 theorem tendsto_mul_exp_atBot (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x * exp x) atBot (𝓝 0) := by
