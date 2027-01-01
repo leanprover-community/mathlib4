@@ -133,7 +133,7 @@ protected theorem comp_right_iff {g : α → β} {e : γ ≃ᵐ α} (h : Measure
 
 protected theorem sigmaFinite {f : α → β} (hf : MeasurePreserving f μa μb) [SigmaFinite μb] :
     SigmaFinite μa :=
-  SigmaFinite.of_map μa hf.aemeasurable (by rwa [hf.map_eq])
+  SigmaFinite.of_map μa (by rwa [hf.map_eq])
 
 protected theorem sfinite {f : α → β} (hf : MeasurePreserving f μa μb) [SFinite μa] :
     SFinite μb := by

@@ -261,6 +261,13 @@ theorem MeasurableEmbedding.aemeasurable_comp_iff {g : β → γ} (hg : Measurab
     rwa [(rightInverse_rangeSplitting hg.injective).comp_eq_id] at this
   exact hg.measurable_rangeSplitting.comp_aemeasurable H.subtype_mk
 
+theorem MeasurableEmbedding.map_map (hf : MeasurableEmbedding f) {g : β → γ} :
+    (μ.map f).map g = μ.map (g ∘ f) := by
+  by_cases hg : AEMeasurable g (μ.map f)
+  · exact hg.map_map_of_aemeasurable hf.measurable.aemeasurable
+  · have hg' : ¬AEMeasurable (g ∘ f) μ := by rwa [← hf.aemeasurable_map_iff]
+    rw [Measure.map_of_not_aemeasurable hg, Measure.map_of_not_aemeasurable hg', Measure.map_univ]
+
 theorem aemeasurable_restrict_iff_comap_subtype {s : Set α} (hs : MeasurableSet s) {μ : Measure α}
     {f : α → β} : AEMeasurable f (μ.restrict s) ↔ AEMeasurable (f ∘ (↑) : s → β) (comap (↑) μ) := by
   rw [← map_comap_subtypeVal hs, (MeasurableEmbedding.subtypeVal hs).aemeasurable_map_iff]
@@ -596,17 +603,14 @@ instance (μ : Measure α) (f : α → β) [SFinite μ] : SFinite (μ.map f) := 
     rw [map_sum H]
     infer_instance
   · rw [map_of_not_aemeasurable H]
-    have : Nonempty β := by
-      contrapose! H
-      exact (measurable_of_empty_codomain f).aemeasurable
-    rcases eq_top_or_lt_top (μ univ) with h | h
+    have := nonempty_of_not_aemeasurable H
+    have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
+    rcases eq_or_ne (μ univ) ∞ with h | h
     · have : μ univ • (dirac Classical.ofNonempty : Measure β) =
-        Measure.sum (fun (n : ℕ) ↦ dirac Classical.ofNonempty) := by ext s hs; simp [hs, h]
+          Measure.sum (fun (n : ℕ) ↦ dirac Classical.ofNonempty) := by ext s hs; simp [hs, h]
       rw [this]
-      have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
       infer_instance
-    · have : IsFiniteMeasure (μ univ • (dirac Classical.ofNonempty : Measure β)) := by
-        simp [isFiniteMeasure_iff, h]
+    · have := (dirac Classical.ofNonempty : Measure β).smul_finite h
       infer_instance
 
 end Measure

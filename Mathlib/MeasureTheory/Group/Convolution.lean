@@ -124,12 +124,12 @@ theorem add_mconv [MeasurableMul₂ M] (μ : Measure M) (ν : Measure M) (ρ : M
 
 /-- To get commutativity, we need the underlying multiplication to be commutative. -/
 @[to_additive /-- To get commutativity, we need the underlying addition to be commutative. -/]
-theorem mconv_comm {M : Type*} [CommMonoid M] [MeasurableSpace M] [MeasurableMul₂ M] (μ : Measure M)
+theorem mconv_comm {M : Type*} [CommMonoid M] [MeasurableSpace M] (μ : Measure M)
     (ν : Measure M) [SFinite μ] [SFinite ν] : μ ∗ₘ ν = ν ∗ₘ μ := by
-  unfold mconv
-  rw [← prod_swap, map_map (by fun_prop)]
-  · simp [Function.comp_def, mul_comm]
-  fun_prop
+  rw [mconv, mconv, ← prod_swap]
+  refine MeasurableEquiv.prodComm.measurableEmbedding.map_map.trans ?_
+  congr with x
+  exact mul_comm _ _
 
 /-- The convolution of s-finite measures is s-finite. -/
 @[to_additive /-- The convolution of s-finite measures is s-finite. -/]

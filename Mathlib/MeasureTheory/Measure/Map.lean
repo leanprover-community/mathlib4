@@ -88,8 +88,10 @@ lemma nonempty_of_not_aemeasurable {f : α → β} (hf : ¬AEMeasurable f μ) :
   exact (measurable_of_empty_codomain f).aemeasurable
 
 open scoped Classical in
-/-- The pushforward of a measure. If `f` is not an almost everywhere measurable function,
-we define it to be `μ univ` times an arbitrary Dirac mass. That way we always have `map f 0 = 0`,
+/-- The pushforward of a measure, giving mass `μ (f⁻¹' s)` to a measurable set `s` if `f` is almost
+everywhere measurable with respect to `μ`.
+If `f` is not an almost everywhere measurable function, we define the pushforward to be `μ univ`
+times an arbitrary Dirac mass. That way we always have `map f 0 = 0`,
 and the push-forward of a probability measure is always a probability measure. -/
 @[no_expose]
 noncomputable

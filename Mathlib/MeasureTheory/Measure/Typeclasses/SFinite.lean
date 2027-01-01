@@ -669,6 +669,18 @@ instance SMul.sigmaFinite {μ : Measure α} [SigmaFinite μ] (c : ℝ≥0) :
         finiteness [measure_spanningSets_lt_top μ i]
       spanning := iUnion_spanningSets μ }⟩
 
+@[simp] theorem sigmaFinite_top_smul_iff {μ : Measure α} :
+    SigmaFinite ((∞ : ℝ≥0∞) • μ) ↔ μ = 0 := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · rw [← measure_univ_eq_zero, ← iUnion_spanningSets ((∞ : ℝ≥0∞) • μ), measure_iUnion_null]
+    intro n
+    by_contra hn
+    have := measure_spanningSets_lt_top ((∞ : ℝ≥0∞) • μ) n
+    have : ((∞ : ℝ≥0∞) • μ) (spanningSets ((∞ : ℝ≥0∞) • μ) n) = ∞ := by simp [smul_apply, hn]
+    order
+  · simp only [h, smul_zero]
+    infer_instance
+
 instance [SigmaFinite (μ.restrict s)] [SigmaFinite (μ.restrict t)] :
     SigmaFinite (μ.restrict (s ∪ t)) := sigmaFinite_of_le _ (restrict_union_le _ _)
 
@@ -678,12 +690,17 @@ instance [SigmaFinite (μ.restrict s)] : SigmaFinite (μ.restrict (s ∩ t)) :=
 instance [SigmaFinite (μ.restrict t)] : SigmaFinite (μ.restrict (s ∩ t)) :=
   sigmaFinite_of_le (μ.restrict t) (restrict_mono_ae (ae_of_all _ Set.inter_subset_right))
 
-theorem SigmaFinite.of_map (μ : Measure α) {f : α → β} (hf : AEMeasurable f μ)
-    (h : SigmaFinite (μ.map f)) : SigmaFinite μ :=
-  ⟨⟨⟨fun n => f ⁻¹' spanningSets (μ.map f) n, fun _ => trivial, fun n => by
+theorem SigmaFinite.of_map (μ : Measure α) {f : α → β} (h : SigmaFinite (μ.map f)) :
+    SigmaFinite μ := by
+  by_cases hf : AEMeasurable f μ
+  · exact ⟨⟨⟨fun n => f ⁻¹' spanningSets (μ.map f) n, fun _ => trivial, fun n => by
         simp only [← map_apply_of_aemeasurable hf, measurableSet_spanningSets,
           measure_spanningSets_lt_top],
         by rw [← preimage_iUnion, iUnion_spanningSets, preimage_univ]⟩⟩⟩
+  rcases eq_or_ne (μ univ) ∞ with hu | hu
+  · simp [hf, hu] at h
+  · suffices IsFiniteMeasure μ from inferInstance
+    simp [isFiniteMeasure_iff, hu.lt_top]
 
 /-- The pullback of a σ-finite measure along a null measurable function is a σ-finite measure.
 

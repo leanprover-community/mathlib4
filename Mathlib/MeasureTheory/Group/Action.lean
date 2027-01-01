@@ -177,7 +177,7 @@ protected theorem map_smul {m : MeasurableSpace α} [SMul M α] (c : M) (μ : Me
 /-- If `μ` is invariant under an action and one of the maps `(c • ·)` is not a.e. measurable,
 then `μ` is a multiple of a Dirac measure, because of the junk value
 of `MeasureTheory.Measure.map`. -/
-@[to_additive
+@[to_additive exists_eq_smul_dirac_of_not_aemeasurable_vadd
 /-- If `μ` is invariant under an additive action and one of the maps `(c +ᵥ ·)`
 is not a.e. measurable, then `μ` is a multiple of a Dirac measure,
 because of the junk value of `MeasureTheory.Measure.map`. -/]
@@ -188,6 +188,9 @@ theorem exists_eq_smul_dirac_of_not_aemeasurable_smul {m : MeasurableSpace α} [
 
 @[deprecated (since := "2027-01-01")]
 alias exists_eq_dirac_of_not_aemeasurable_smul := exists_eq_smul_dirac_of_not_aemeasurable_smul
+
+@[deprecated (since := "2027-01-01")]
+alias exists_eq_dirac_of_not_aemeasurable_vadd := exists_eq_smul_dirac_of_not_aemeasurable_vadd
 
 @[to_additive (attr := simp)]
 theorem measurePreserving_smul {m : MeasurableSpace α} [SMul M α] [MeasurableConstSMul M α] (c : M)

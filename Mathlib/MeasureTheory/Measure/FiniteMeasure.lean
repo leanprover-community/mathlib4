@@ -1181,12 +1181,12 @@ noncomputable def mapHom {f : Ω → Ω'} (f_mble : Measurable f) :
   map_add' := map_add f_mble
   map_smul' m _ := map_smul m
 
-lemma mass_map_le {f : Ω → Ω'} {μ : FiniteMeasure Ω} (hf : AEMeasurable f μ) :
-    (μ.map f).mass ≤ μ.mass := by
-  simp only [mass, coeFn_def, toMeasure_map, ne_eq, measure_ne_top, not_false_eq_true,
-    ENNReal.toNNReal_le_toNNReal]
-  rw [Measure.map_apply_of_aemeasurable hf MeasurableSet.univ]
-  exact measure_mono (subset_univ _)
+@[simp] lemma mass_map {f : Ω → Ω'} {μ : FiniteMeasure Ω} :
+    (μ.map f).mass = μ.mass := by
+  simp only [mass, map, mk_apply, Measure.map_univ]
+  rfl
+
+@[deprecated (since := "2027-01-01")] alias mass_map_le := mass_map
 
 variable [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 variable [TopologicalSpace Ω'] [BorelSpace Ω']
