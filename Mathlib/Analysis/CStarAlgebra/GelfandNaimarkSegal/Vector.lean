@@ -102,6 +102,7 @@ theorem PositiveLinearMap.GNSvec_exists :
   dist (y * α) α < ε ^ 2 / (64 * (‖f‖ + 1)) for any y in our new set -/
   obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp
     ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (64 * (‖f‖ + 1))) (by positivity))
+  simp_rw [dist_eq_norm] at set2Prop -- this is necessary for lower_bound_aux
   /- We define the set in our filter whose elements have all the desirable properties. So, our
   goal is now essentially to prove that this set's diameter is less than ε -/
   let mainSet := almostSet ∩ set2
@@ -112,16 +113,15 @@ theorem PositiveLinearMap.GNSvec_exists :
   intro x hx y hy
   -- Simplify goal via triangle inequality
   suffices ∀ b ∈ mainSet, dist (f.toPreGNS b : f.GNS) (f.toPreGNS α) < ε / 4 by
-    have h := dist_triangle (f.toPreGNS x : f.GNS) (f.toPreGNS α) (f.toPreGNS y)
-    nth_rw 3 [dist_comm] at h
+    grw [dist_triangle]
+    nth_rw 2 [dist_comm]
     linarith [this x (by grind), this y (by grind)]
   intro b hb
   -- Change the goal to use normSq instead of norm
-  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by nlinarith [this]
-  -- Establish a useful lemma for the final calculation
+  suffices (dist (f.toPreGNS b : f.GNS) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 16 by nlinarith
+  -- Do some tedious calculations and use them to prove the goal
   have lower_bound_aux : - ε ^ 2 / 64 ≤ (f (b * α - α)).re := by
     have h2 : -ε ^ 2 / 64 = -(ε ^ 2 / 64) := by field_simp
-    simp_rw [dist_eq_norm] at set2Prop
     grw [h2, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
       set2Prop b (by grind)]
     field_simp; simp
