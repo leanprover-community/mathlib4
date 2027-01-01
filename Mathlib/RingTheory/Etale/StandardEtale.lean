@@ -109,7 +109,7 @@ variable {P} in
 lemma hasMap_X : P.HasMap P.X :=
   have : aeval (R := R) P.X = (Ideal.Quotient.mkₐ _ _).comp Polynomial.CAlgHom := by
     ext; simp [StandardEtalePair.Ring, StandardEtalePair.X]
-  ⟨this ▸ Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert _ _)),
+  ⟨this ▸ Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert_self _ _)),
     IsUnit.of_mul_eq_one _ P.aeval_X_g_mul_mk_X⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -150,7 +150,7 @@ lemma existsUnique_hasMap_of_hasMap_quotient_of_sq_eq_bot
     ∃! ε, ε ∈ I ∧ P.HasMap (x + ε) := by
   have hf := Ideal.Quotient.eq_zero_iff_mem.mp
     ((aeval_algHom_apply (Ideal.Quotient.mkₐ R I) _ _).symm.trans hx.1)
-  obtain ⟨⟨_, a, ha, -⟩, rfl⟩ := hx.2
+  obtain ⟨⟨-, a, ha, -⟩, rfl⟩ := hx.2
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
   simp_rw [← Ideal.Quotient.mkₐ_eq_mk R, aeval_algHom_apply, ← map_mul, ← map_one
     (Ideal.Quotient.mkₐ R I), Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.mk_eq_mk_iff_sub_mem] at ha
@@ -208,7 +208,6 @@ def equivAwayAdjoinRoot :
   · ext; simp [Algebra.algHom]
   · ext; simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `R[X][Y]/⟨f, Yg-1⟩ ≃ R[X][1/g]/f` -/
 def equivAwayQuotient :
     P.Ring ≃ₐ[R] Localization.Away P.g ⧸ Ideal.span {algebraMap _ (Localization.Away P.g) P.f} := by
@@ -325,7 +324,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma StandardEtalePresentation.exists_mul_aeval_x_g_pow_eq_aeval_x (x : S) :
     ∃ p : R[X], ∃ n, x * P.g.aeval P.x ^ n = p.aeval P.x := by
   obtain ⟨x, rfl⟩ := (P.equivRing.trans P.P.equivAwayAdjoinRoot).symm.surjective x
-  obtain ⟨⟨p, ⟨_, n, rfl⟩⟩, e⟩ := IsLocalization.surj (.powers (AdjoinRoot.mk P.f P.g)) x
+  obtain ⟨⟨p, ⟨-, n, rfl⟩⟩, e⟩ := IsLocalization.surj (.powers (AdjoinRoot.mk P.f P.g)) x
   obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective p
   refine ⟨p, n, P.equivRing.injective ?_⟩
   simpa [← aeval_algHom_apply, StandardEtalePair.equivAwayAdjoinRoot, ← aeval_def] using
@@ -391,7 +390,8 @@ lemma IsStandardEtale.of_equiv (e : S ≃ₐ[R] T) [IsStandardEtale R S] : IsSta
 instance : IsStandardEtale R R :=
   ⟨⟨⟨⟨.X, by simp, 1, 1, 0, 0, by simp⟩, 0, ⟨by simp, by simp⟩, by
     set P : StandardEtalePair R := ⟨.X, by simp, 1, 1, 0, 0, by simp⟩
-    have : P.X = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert _ _))
+    have : P.X = 0 :=
+      Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert_self _ _))
     let e := AlgEquiv.ofAlgHom (P.lift (0 : R) ⟨by simp [P], by simp [P]⟩) (Algebra.ofId _ _)
       (by ext) (by ext; simp [this])
     exact e.bijective⟩⟩⟩
@@ -403,7 +403,7 @@ lemma IsStandardEtale.of_isLocalizationAway [IsStandardEtale R S]
     IsStandardEtale R Sₛ := by
   have P : StandardEtalePresentation R S := IsStandardEtale.nonempty_standardEtalePresentation.some
   obtain ⟨p, n, hp⟩ := P.exists_mul_aeval_x_g_pow_eq_aeval_x s
-  let P' : StandardEtalePair R := ⟨P.f, P.monic_f, p * P.g, have ⟨p₁, p₂, m, e⟩ := P.cond;
+  let P' : StandardEtalePair R := ⟨P.f, P.monic_f, p * P.g, have ⟨p₁, p₂, m, e⟩ := P.cond
     ⟨p₁ * p ^ m, p₂ * p ^ m, m, by linear_combination e * p ^ m⟩⟩
   let S' := Localization.Away (AdjoinRoot.mk P.f P.g)
   let e : S ≃ₐ[R] S' := P.equivRing.trans P.P.equivAwayAdjoinRoot
@@ -435,7 +435,6 @@ lemma IsStandardEtale.of_surjective
     [IsStandardEtale R S] [Algebra.Etale R T] (f : S →ₐ[R] T) (hf : Function.Surjective f) :
     IsStandardEtale R T := by
   let := f.toAlgebra
-  have : IsScalarTower R S T := .of_algebraMap_eq' f.comp_algebraMap.symm
   obtain ⟨e, he, hfe⟩ :=
     (Ideal.isIdempotentElem_iff_of_fg _ (Algebra.FinitePresentation.ker_fG_of_surjective f hf)).mp
       ((Algebra.FormallyEtale.iff_of_surjective hf).mp (.of_restrictScalars (R := R)))

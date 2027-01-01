@@ -45,7 +45,7 @@ noncomputable section
 
 open scoped NNReal ENNReal
 
-variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {f : α → E}
+variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ}
   [NormedAddCommGroup E] [ENorm ε]
 
 namespace MeasureTheory
@@ -344,8 +344,7 @@ theorem memLp_iff_lintegral_rpow_eNorm_lt_top
 lemma memLp_iff_eLpNorm_of_isFiniteMeasure [IsFiniteMeasure μ] {f : α → ε} :
     MemLp f p μ ↔ eLpNorm f p μ < ∞ := by
   rcases eq_or_ne p 0 with rfl | hp
-  · have : μ (Function.support fun x ↦ ‖f x‖ₑ) < ∞ := by finiteness
-    simp only [memLp_iff, inhmgELpNorm, eLpNorm]
+  · simp only [memLp_iff, inhmgELpNorm, eLpNorm]
     split_ifs <;> simp
   · simp [memLp_iff_eLpNorm_of_ne_zero hp]
 

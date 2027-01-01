@@ -25,9 +25,9 @@ and related notions.
 
 @[expose] public section
 
-open Set Function Filter ChartedSpace IsManifold Bundle
+open Set Function Filter Bundle
 
-open scoped Topology Manifold Bundle
+open scoped Topology Manifold
 
 /-! ### Definition of `C^n` functions between manifolds -/
 
@@ -352,8 +352,6 @@ end tangentMap
 
 section
 
-open scoped ContDiff
-
 variable {f : M → F} {s : Set M} {x : M} {X : Π x : M, TangentSpace% x} [IsManifold I 1 M]
 
 protected lemma ContMDiffWithinAt.mvfderivWithin
@@ -389,8 +387,6 @@ end
 
 namespace TangentBundle
 
-open Bundle
-
 set_option backward.isDefEq.respectTransparency false in
 /--
 The derivative of the zero section of the tangent bundle maps `⟨x, v⟩` to `⟨⟨x, 0⟩, ⟨v, 0⟩⟩`.
@@ -415,7 +411,7 @@ theorem tangentMap_tangentBundle_pure [Is : IsManifold I 1 M]
   have N : I.symm ⁻¹' (chartAt H x).target ∈ 𝓝 (I ((chartAt H x) x)) := by
     apply IsOpen.mem_nhds
     · apply (OpenPartialHomeomorph.open_target _).preimage I.continuous_invFun
-    · simp only [mfld_simps]
+    · simp [mfld_simps]
   have A : MDiffAt (fun x ↦ TotalSpace.mk' E (x : M) (0 : TangentSpace I x)) x :=
     haveI : CMDiff 1 (zeroSection E (TangentSpace I : M → Type _)) :=
       Bundle.contMDiff_zeroSection 𝕜 (TangentSpace I : M → Type _)
@@ -436,8 +432,8 @@ theorem tangentMap_tangentBundle_pure [Is : IsManifold I 1 M]
   congr 1
   refine fderivWithin_congr (fun y hy ↦ ?_) ?_
   · simp only [mfld_simps] at hy
-    simp only [hy, mfld_simps]
-  · simp only [mfld_simps]
+    simp [hy, mfld_simps]
+  · simp [mfld_simps]
 
 end TangentBundle
 
@@ -447,7 +443,7 @@ namespace ContMDiffMap
 -- `Mathlib/Geometry/Manifold/ContMDiffMap.lean` to avoid needing to import this file there.
 -- (However as a consequence we import `Mathlib/Geometry/Manifold/ContMDiffMap.lean` here now.)
 -- They could be moved to another file (perhaps a new file) if desired.
-open scoped Manifold ContDiff
+open scoped ContDiff
 
 protected theorem mdifferentiable' (f : C^n⟮I, M; I', M'⟯) (hn : n ≠ 0) : MDiff f :=
   f.contMDiff.mdifferentiable hn

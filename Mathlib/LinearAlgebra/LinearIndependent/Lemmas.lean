@@ -59,7 +59,7 @@ open Function Module Set Submodule
 
 universe u' u
 
-variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*} {s : Set ι}
+variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*}
 variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
@@ -67,9 +67,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` is injective. -/
@@ -108,7 +105,7 @@ theorem linearIndepOn_iUnion_of_directed {η : Type*} {s : η → Set ι} (hs : 
     rcases hs.finset_le fi.toFinset with ⟨i, hi⟩
     exact (h i).mono (Subset.trans hI <| iUnion₂_subset fun j hj => hi j (fi.mem_toFinset.2 hj))
   · refine (linearIndepOn_empty R v).mono (t := iUnion (s ·)) ?_
-    rintro _ ⟨_, ⟨i, _⟩, _⟩
+    rintro - ⟨-, ⟨i, -⟩, -⟩
     exact hη ⟨i⟩
 
 theorem linearIndepOn_sUnion_of_directed {s : Set (Set ι)} (hs : DirectedOn (· ⊆ ·) s)
@@ -134,19 +131,17 @@ theorem iSupIndep_range_lsingle :
   suffices ⨆ j ≠ i, LinearMap.range (Finsupp.lsingle j) ≤ Finsupp.supported M R {i}ᶜ by
     have := (Finsupp.mem_supported ..).mp (this hm); simp_all
   refine iSup₂_le fun j ne ↦ ?_
-  rintro _ ⟨m, rfl⟩
+  rintro - ⟨m, rfl⟩
   simp [Finsupp.mem_supported, ne]
 
 theorem LinearMap.iSupIndep_map (f : M →ₗ[R] M') (inj : Injective f) {m : ι → Submodule R M}
     (ind : iSupIndep m) : iSupIndep fun i ↦ (m i).map f := by
   simp_rw [iSupIndep, disjoint_iff_inf_le] at ind ⊢
-  rintro i _ ⟨⟨x, hxi, rfl⟩, hx⟩
+  rintro i - ⟨⟨x, hxi, rfl⟩, hx⟩
   rw [ind i ⟨hxi, _⟩]; · simp
   simp_rw [← Submodule.map_iSup] at hx
   have ⟨y, hy, eq⟩ := hx
   simpa [← inj eq]
-
-variable (hv : LinearIndependent R v)
 
 /-- See also `iSupIndep_iff_linearIndependent_of_ne_zero`. -/
 theorem LinearIndependent.iSupIndep_span_singleton (hv : LinearIndependent R v) :
@@ -160,7 +155,7 @@ section union
 
 open LinearMap Finsupp
 
-theorem linearIndependent_inl_union_inr' {v : ι → M} {v' : ι' → M'}
+theorem linearIndependent_inl_union_inr {v : ι → M} {v' : ι' → M'}
     (hv : LinearIndependent R v) (hv' : LinearIndependent R v') :
     LinearIndependent R (Sum.elim (inl R M M' ∘ v) (inr R M M' ∘ v')) := by
   have : linearCombination R (Sum.elim (inl R M M' ∘ v) (inr R M M' ∘ v')) =
@@ -168,6 +163,9 @@ theorem linearIndependent_inl_union_inr' {v : ι → M} {v' : ι' → M'}
       (sumFinsuppLEquivProdFinsupp R).toLinearMap := by ext (_ | _) <;> simp
   rw [LinearIndependent, this]
   simpa [LinearMap.coe_prodMap] using ⟨hv, hv'⟩
+
+@[deprecated (since := "2026-11-23")]
+alias linearIndependent_inl_union_inr' := linearIndependent_inl_union_inr
 
 theorem LinearIndependent.inl_union_inr {s : Set M} {t : Set M'}
     (hs : LinearIndependent R (fun x => x : s → M))
@@ -178,8 +176,8 @@ theorem LinearIndependent.inl_union_inr {s : Set M} {t : Set M'}
     .ofBijective
       (Sum.elim (fun i ↦ ⟨_, .inl ⟨_, i.property, rfl⟩⟩) fun i ↦ ⟨_, .inr ⟨_, i.property, rfl⟩⟩)
       ⟨by rintro (_ | _) (_ | _) eq <;> simp [hs.ne_zero, ht.ne_zero] at eq <;> aesop,
-        by rintro ⟨_, ⟨_, _, rfl⟩ | ⟨_, _, rfl⟩⟩ <;> aesop⟩
-  refine (linearIndependent_equiv' e ?_).mp (linearIndependent_inl_union_inr' hs ht)
+        by rintro ⟨-, ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩⟩ <;> aesop⟩
+  refine (linearIndependent_equiv' e ?_).mp (linearIndependent_inl_union_inr hs ht)
   ext (_ | _) <;> rfl
 
 end union
@@ -222,8 +220,8 @@ end Semiring
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` has the trivial kernel. -/
@@ -381,8 +379,8 @@ end Module
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 theorem linearIndepOn_id_iUnion_finite {f : ι → Set M} (hl : ∀ i, LinearIndepOn R id (f i))
     (hd : ∀ i, ∀ t : Set ι, t.Finite → i ∉ t → Disjoint (span R (f i)) (⨆ i ∈ t, span R (f i))) :
@@ -425,13 +423,11 @@ theorem linearIndependent_iUnion_finite {η : Type*} {ιs : η → Type*} {f : �
   rw [range_sigma_eq_iUnion_range]
   apply linearIndepOn_id_iUnion_finite (fun j => (hindep j).linearIndepOn_id) hd
 
-open LinearMap
-
 @[stacks 0CKM]
 lemma linearIndependent_algHom_toLinearMap
     (K M L) [CommSemiring K] [Semiring M] [Algebra K M] [CommRing L] [IsDomain L] [Algebra K L] :
     LinearIndependent L (AlgHom.toLinearMap : (M →ₐ[K] L) → M →ₗ[K] L) := by
-  apply LinearIndependent.of_comp (LinearMap.ltoFun K M L L)
+  apply LinearIndependent.of_comp (FunLike.coeLinearMap L (M →ₗ[K] L))
   exact (linearIndependent_monoidHom M L).comp
     (RingHom.toMonoidHom ∘ AlgHom.toRingHom)
     (fun _ _ e ↦ AlgHom.ext (DFunLike.congr_fun e :))
@@ -523,7 +519,7 @@ theorem exists_linearIndepOn_extension_smul_mem_span [CommRing R] [IsDomain R] [
   suffices span R (v '' t) ≤
       (span R (v '' b)).comap (LinearMap.lsmul R M (∏ i ∈ hfin.toFinset, a i)) from this hm
   rw [span_le]
-  rintro _ ⟨i, hit, rfl⟩
+  rintro - ⟨i, hit, rfl⟩
   rw [comap_coe, mem_preimage, LinearMap.lsmul_apply, SetLike.mem_coe]
   by_cases hib : i ∈ b
   · exact smul_mem _ _ (subset_span (mem_image_of_mem v hib))
@@ -553,9 +549,9 @@ lemma LinearIndependent.update [DecidableEq ι] [CommRing R] [AddCommGroup M] [M
   intros l' hl'
   apply_fun (r • ·) at hl'
   simp_rw [Pi.update_eq_sub_add_single, ← bilinearCombination_apply _ (S := R), map_add, map_sub,
-    bilinearCombination_apply, LinearMap.add_apply, LinearMap.sub_apply,
-    linearCombination_single_index, smul_add, smul_sub, smul_zero, smul_comm r (l' i) m,
-    hg, ← LinearMap.map_smul, smul_smul, ← linearCombination_single, ← map_sub, ← map_add] at hl'
+    bilinearCombination_apply, add_apply, sub_apply, linearCombination_single_index, smul_add,
+    smul_sub, smul_zero, smul_comm r (l' i) m, hg, ← LinearMap.map_smul, smul_smul,
+    ← linearCombination_single, ← map_sub, ← map_add] at hl'
   replace hl' : ∀ j, (r * l' j - (single i (r * l' i)) j) + l' i * l j = 0 :=
     fun j ↦ congr($(hf _ hl') j)
   grind [mem_nonZeroDivisors_iff]
@@ -570,8 +566,6 @@ section Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable {v : ι → V} {s t : Set V} {x y : V}
-
-open Submodule
 
 /- TODO: some of the following proofs can generalized with a zero_ne_one predicate type class
 (instead of a data containing type class) -/
@@ -766,7 +760,7 @@ theorem exists_linearIndepOn_extension {s t : Set ι} (hs : LinearIndepOn K v s)
     ∃ b ⊆ t, s ⊆ b ∧ v '' t ⊆ span K (v '' b) ∧ LinearIndepOn K v b := by
   obtain ⟨b, hbt, hsb, hb, h⟩ := exists_maximal_linearIndepOn_extension hs hst
   refine ⟨b, hbt, hsb, ?_, hb⟩
-  rintro _ ⟨i, hit, rfl⟩
+  rintro - ⟨i, hit, rfl⟩
   by_cases hib : i ∈ b
   · exact subset_span (mem_image_of_mem v hib)
   obtain ⟨a, ha, hai⟩ := h i ⟨hit, hib⟩
@@ -921,9 +915,9 @@ lemma LinearMap.BilinForm.exists_pos_and_pos_apply_sum_smul {R M ι : Type*} [Fi
   have hx : x = X + ∑ k, min (c k) 0 • v k := by
     simp only [x, X, ← Finset.sum_add_distrib, ← add_smul, max_add_min, add_zero]
   have : 0 < B x X := by
-    rw [hx, map_add, LinearMap.add_apply]
+    rw [hx, map_add, add_apply]
     refine add_pos_of_pos_of_nonneg (hB X hX) ?_
-    simp only [X, map_sum, map_smul, LinearMap.sum_apply, smul_eq_mul, Finset.mul_sum]
+    simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, Finset.mul_sum, X]
     refine Finset.sum_nonneg fun k _ ↦ Finset.sum_nonneg fun l _ ↦ ?_
     rcases eq_or_ne l k with rfl | hkl
     · simp [← mul_assoc]

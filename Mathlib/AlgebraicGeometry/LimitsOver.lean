@@ -24,8 +24,6 @@ open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
-variable (X : Scheme.{u})
-
 variable (P : MorphismProperty Scheme.{u})
 
 section Over
@@ -126,8 +124,6 @@ instance IsZariskiLocalAtSource.isClosedUnderColimitsOfShape_discrete {ι : Type
     (P.costructuredArrowObj L (X := X)).IsClosedUnderColimitsOfShape (Discrete ι) :=
   CostructuredArrow.isClosedUnderColimitsOfShape _ (fun _ ↦ coproductIsCoproduct' _)
     (fun _ _ _ _ h ↦ IsZariskiLocalAtSource.sigmaDesc (h ⟨·⟩)) _
-
-variable [P.IsStableUnderBaseChange] [P.HasOfPostcompProperty P] [P.IsMultiplicative]
 
 instance : HasFiniteCoproducts (P.CostructuredArrow ⊤ Scheme.Spec S) where
   out n := by

@@ -95,7 +95,7 @@ given `[DecidableEq α]`.
 -/
 def truncFinBijection (α) [Fintype α] : Trunc { f : Fin (card α) → α // Bijective f } := by
   unfold card Finset.card
-  refine
+  exact
     Quot.recOnSubsingleton
       (motive := fun s : Multiset α =>
         (∀ x : α, x ∈ s) → s.Nodup → Trunc {f : Fin (Multiset.card s) → α // Bijective f})
@@ -213,7 +213,7 @@ instance Quotient.finite {α : Sort*} [Finite α] (s : Setoid α) : Finite (Quot
 
 namespace Fintype
 
-variable [Fintype α] [Fintype β]
+variable [Fintype α]
 
 theorem card_eq_one_iff : card α = 1 ↔ ∃ x : α, ∀ y, y = x := by
   rw [← card_unit, card_eq]
@@ -511,6 +511,15 @@ instance [Infinite α] : Infinite (Finset α) :=
 instance [Infinite α] : Infinite (Option α) :=
   Infinite.of_injective some (Option.some_injective α)
 
+/-- A nonempty preorder with no maximal element is infinite. -/
+instance NoMaxOrder.infinite [Preorder α] [Nonempty α] [NoMaxOrder α] : Infinite α :=
+  let ⟨f, hf⟩ := Nat.exists_strictMono α
+  Infinite.of_injective f hf.injective
+
+/-- A nonempty preorder with no minimal element is infinite. -/
+instance NoMinOrder.infinite [Preorder α] [Nonempty α] [NoMinOrder α] : Infinite α :=
+  @NoMaxOrder.infinite αᵒᵈ _ _ _
+
 instance Sum.infinite_of_left [Infinite α] : Infinite (α ⊕ β) :=
   Infinite.of_injective Sum.inl Sum.inl_injective
 
@@ -575,7 +584,7 @@ theorem exists_superset_card_eq [Infinite α] (s : Finset α) (n : ℕ) (hn : #s
     refine ⟨Finset.cons x t hx, hs.trans (Finset.subset_cons _), ?_⟩
     simp [ht]
 
-/-- An infinite type is **Dedekind-infinite**: it admits an injective self-map that is not
+/-- An infinite type is *Dedekind-infinite*: it admits an injective self-map that is not
 surjective.
 
 On a finite type every injective self-map is instead surjective, by

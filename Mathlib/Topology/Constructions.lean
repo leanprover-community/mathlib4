@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Finset.Piecewise
 public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Order.Filter.Curry
@@ -61,6 +62,7 @@ instance instTopologicalSpaceSigma {ι : Type*} {X : ι → Type v} [t₂ : ∀ 
     TopologicalSpace (Sigma X) :=
   ⨆ i, coinduced (Sigma.mk i) (t₂ i)
 
+@[wikidata Q1070472]
 instance Pi.topologicalSpace {ι : Type*} {Y : ι → Type v} [t₂ : (i : ι) → TopologicalSpace (Y i)] :
     TopologicalSpace ((i : ι) → Y i) :=
   ⨅ i, induced (fun f => f i) (t₂ i)
@@ -266,7 +268,7 @@ section IsDiscrete
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X}
 
-/-- A subset `s` is **discrete** if the corresponding subtype (with the subspace topology) is a
+/-- A subset `s` is *discrete* if the corresponding subtype (with the subspace topology) is a
 discrete space. -/
 structure IsDiscrete (s : Set X) : Prop where
   to_subtype : DiscreteTopology ↥s
@@ -696,8 +698,6 @@ theorem frontier_inter_open_inter {s t : Set X} (ht : IsOpen t) :
     Subtype.preimage_coe_self_inter]
 
 section SetNotation
-
-open scoped Set.Notation
 
 lemma IsOpen.preimage_val {s t : Set X} (ht : IsOpen t) : IsOpen (s ↓∩ t) :=
   ht.preimage continuous_subtypeVal
@@ -1191,7 +1191,7 @@ theorem pi_generateFrom_eq {A : ι → Type*} {g : ∀ a, Set (Set (A a))} :
         { t | ∃ (s : ∀ a, Set (A a)) (i : Finset ι), (∀ a ∈ i, s a ∈ g a) ∧ t = pi (↑i) s } := by
   refine le_antisymm ?_ ?_
   · apply le_generateFrom
-    rintro _ ⟨s, i, hi, rfl⟩
+    rintro - ⟨s, i, hi, rfl⟩
     let := fun a => generateFrom (g a)
     exact isOpen_set_pi i.finite_toSet (fun a ha => GenerateOpen.basic _ (hi a ha))
   · classical

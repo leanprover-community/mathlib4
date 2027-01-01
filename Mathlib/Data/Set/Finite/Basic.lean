@@ -49,7 +49,7 @@ open scoped symmDiff
 
 universe u v w x
 
-variable {α : Type u} {β : Type v} {γ : Type x}
+variable {α : Type u} {β : Type v}
 
 namespace Set
 
@@ -148,11 +148,11 @@ theorem ssubset_toFinset {s : Finset α} : s ⊂ ht.toFinset ↔ ↑s ⊂ t := b
 
 @[gcongr, mono]
 protected theorem toFinset_subset_toFinset : hs.toFinset ⊆ ht.toFinset ↔ s ⊆ t := by
-  simp only [← Finset.coe_subset, Finite.coe_toFinset]
+  simp [← Finset.coe_subset]
 
 @[gcongr, mono]
 protected theorem toFinset_ssubset_toFinset : hs.toFinset ⊂ ht.toFinset ↔ s ⊂ t := by
-  simp only [← Finset.coe_ssubset, Finite.coe_toFinset]
+  simp [← Finset.coe_ssubset]
 
 protected alias ⟨_, toFinset_mono⟩ := Finite.toFinset_subset_toFinset
 

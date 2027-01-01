@@ -104,7 +104,6 @@ variable (k K)
 
 lemma card_mono [NumberField k] [NumberField K] :
     card (InfinitePlace k) ≤ card (InfinitePlace K) :=
-  have := Module.Finite.of_restrictScalars_finite ℚ k K
   Fintype.card_le_of_surjective _ comap_surjective
 
 variable {k K}
@@ -381,7 +380,7 @@ lemma nat_card_stabilizer_eq_one_or_two :
   by_cases! h : ∃ σ, ComplexEmbedding.IsConj (k := k) (embedding w) σ
   · obtain ⟨σ, hσ⟩ := h
     rw [hσ.coe_stabilizer_mk]
-    simp
+    simp [Nat.card_eq_fintype_card]
   · left
     trans Nat.card ({1} : Set Gal(K/k))
     · congr with x
@@ -532,8 +531,6 @@ lemma card_eq_card_isUnramifiedIn [NumberField k] [IsGalois k K] :
 
 end NumberField.InfinitePlace
 
-open NumberField
-
 variable (k : Type*) [Field k] (K : Type*) [Field K] (F : Type*) [Field F]
 
 variable [Algebra k K] [Algebra k F] [Algebra K F] [IsScalarTower k K F]
@@ -598,7 +595,7 @@ lemma IsUnramifiedAtInfinitePlaces.card_infinitePlace [NumberField k] [NumberFie
 
 namespace NumberField.InfinitePlace
 
-open ComplexEmbedding AbsoluteValue
+open AbsoluteValue
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 

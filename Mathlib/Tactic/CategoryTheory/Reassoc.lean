@@ -28,7 +28,7 @@ to support creating isomorphism reassociation lemmas.
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Meta Elab
 open CategoryTheory
 
 namespace Mathlib.Tactic.Reassoc

@@ -22,8 +22,6 @@ namespace Ideal
 
 variable (R : Type*) [CommSemiring R] {A : Type*}
 
-open Submodule Subalgebra
-
 /-- An ideal `I` of an `R`-algebra `A` is an augmentation ideal
 if its underlying module is a complement to `1 : Submodule R A`. -/
 def IsAugmentation [Semiring A] [Algebra R A] (I : Ideal A) : Prop :=

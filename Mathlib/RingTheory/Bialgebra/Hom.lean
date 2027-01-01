@@ -27,7 +27,7 @@ This file defines bundled homomorphisms of `R`-bialgebras. We simply mimic
 
 @[expose] public section
 
-open TensorProduct Bialgebra Coalgebra Function
+open Bialgebra
 
 universe u v w
 
@@ -72,7 +72,7 @@ instance (priority := 100) toAlgHomClass : AlgHomClass F R A B where
   map_add := map_add
   map_zero := map_zero
   commutes := fun c r => by
-    simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one]
+    simp [Algebra.algebraMap_eq_smul_one]
 
 /-- Turn an element of a type `F` satisfying `BialgHomClass F R A B` into an actual `BialgHom`. -/
 protected def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=

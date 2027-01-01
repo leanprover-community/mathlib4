@@ -38,8 +38,6 @@ so that it takes values in `[0, 1]`.
 
 @[expose] public section
 
-open MeasureTheory
-
 open scoped ENNReal
 
 namespace MeasureTheory

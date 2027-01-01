@@ -29,10 +29,6 @@ universe u v w
 
 variable {α : Type u}
 
-open Set
-
-open scoped Pointwise
-
 /-- A (left) ideal in a semiring `R` is an additive submonoid `s` such that
 `a * b ∈ s` whenever `b ∈ s`. If `R` is a ring, then `s` is an additive subgroup. -/
 abbrev Ideal (R : Type u) [Semiring R] :=

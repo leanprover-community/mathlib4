@@ -47,8 +47,6 @@ public section
 
 open MulAction SubMulAction Subgroup
 
-open scoped Pointwise
-
 section Jordan
 
 variable {G α : Type*} [Group G] [MulAction G α]
@@ -89,8 +87,6 @@ theorem normalClosure_of_stabilizer_eq_top (hsn' : 2 < ENat.card α)
     rw [← hgbc, SetLike.val_smul, ← hinvab, inv_smul_eq_iff, eq_comm]
     simp only [subgroup_smul_def, smul_smul, ← mul_assoc, ← mem_stabilizer_iff]
     exact hyp (normalClosure_normal.conj_mem g (le_normalClosure hg) h)
-
-open MulAction.IsPreprimitive
 
 open scoped Pointwise
 
@@ -242,10 +238,10 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
   | succ n hrec =>
     suffices ∃ (a : α) (t : Set (SubMulAction.ofStabilizer G a)),
       a ∈ s ∧ s = insert a (Subtype.val '' t) by
-      obtain ⟨a, t, _, hst⟩ := this
+      obtain ⟨a, t, -, hst⟩ := this
       have ha' : a ∉ Subtype.val '' t := by
         intro h; rw [Set.mem_image] at h; obtain ⟨x, hx⟩ := h
-        apply x.prop; rw [hx.right]; exact Set.mem_singleton a
+        apply x.prop; rw [hx.right]; exact Set.mem_singleton_self a
       have ht_prim : IsPreprimitive (stabilizer G a) (SubMulAction.ofStabilizer G a) := by
         rw [← is_one_preprimitive_iff]
         rw [← isMultiplyPreprimitive_succ_iff_ofStabilizer]
@@ -282,8 +278,6 @@ section Subgroups
 
 namespace Equiv.Perm
 
-open Equiv
-
 variable {α : Type*}
 
 variable {G : Subgroup (Perm α)}
@@ -304,7 +298,7 @@ theorem isMultiplyPretransitive_of_nontrivial {K : Type*} [Group K] [MulAction K
   suffices h2 : IsMultiplyPretransitive K α 2 by
     by_cases hn : n ≤ 2
     · apply MulAction.isMultiplyPretransitive_of_le' hn
-      simp [← hα]
+      simp [← hα, Nat.card_eq_fintype_card]
     · suffices (IsEmpty (Fin n ↪ α)) by infer_instance
       rwa [← not_nonempty_iff, Function.Embedding.nonempty_iff_card_le, Fintype.card_fin,
         ← Nat.card_eq_fintype_card, hα]
@@ -338,7 +332,7 @@ theorem isPretransitive_of_isCycle_mem {g : Perm α}
     (hgc : g.IsCycle) (hg : g ∈ G) :
     IsPretransitive (fixingSubgroup G (g.supportFinset : Set α)ᶜ)
       (SubMulAction.ofFixingSubgroup G (g.supportFinset : Set α)ᶜ) := by
-  obtain ⟨a, _, hgc⟩ := hgc
+  obtain ⟨a, -, hgc⟩ := hgc
   have hs : ∀ x : α, g • x ≠ x ↔
     x ∈ SubMulAction.ofFixingSubgroup G ((↑g.supportFinset : Set α)ᶜ) := by
     intro x
@@ -380,7 +374,6 @@ theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
     rw [← Nat.card_eq_fintype_card, Nat.card_perm]
     refine le_trans (Nat.factorial_le hα3) ?_
     rw [Nat.factorial_two]
-    have : Nonempty G := One.instNonempty
     apply Nat.le_of_dvd Fintype.card_pos
     rw [← h2g.orderOf, orderOf_submonoid ⟨g, hg⟩]
     exact orderOf_dvd_card

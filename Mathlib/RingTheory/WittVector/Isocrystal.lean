@@ -67,11 +67,11 @@ variable (k : Type*) [CommRing k]
 /-- The fraction ring of the space of `p`-Witt vectors on `k` -/
 scoped[Isocrystal] notation "K(" p ", " k ")" => FractionRing (WittVector p k)
 
-open Isocrystal
+open scoped Isocrystal
 
 section PerfectRing
 
-variable [IsDomain k] [CharP k p] [PerfectRing k p]
+variable [CharP k p] [PerfectRing k p]
 
 /-! ### Frobenius-linear maps -/
 
@@ -147,8 +147,6 @@ notation:50 M " ≃ᶠⁱ[" p ", " k "] " M₂ => WittVector.IsocrystalEquiv p k
 
 end PerfectRing
 
-open scoped Isocrystal
-
 /-! ### Classification of isocrystals in dimension 1 -/
 
 /-- Type synonym for `K(p, k)` to carry the standard 1-dimensional isocrystal structure
@@ -190,9 +188,9 @@ theorem isocrystal_classification (k : Type*) [Field k] [IsAlgClosed k] [CharP k
     refine ⟨a, ?_, ha.symm⟩
     intro ha'
     apply this
-    simp only [← ha, ha', zero_smul]
+    simp [← ha, ha']
   obtain ⟨b, hb, m, hmb⟩ := WittVector.exists_frobenius_solution_fractionRing p ha
-  replace hmb : φ(p, k) b * a = (p : K(p, k)) ^ m * b := by convert! hmb
+  replace hmb : φ(p, k) b * a = (p : K(p, k)) ^ m * b := hmb
   use m
   let F₀ : StandardOneDimIsocrystal p k m →ₗ[K(p, k)] V := LinearMap.toSpanSingleton K(p, k) V x
   let F : StandardOneDimIsocrystal p k m ≃ₗ[K(p, k)] V := by

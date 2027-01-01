@@ -21,7 +21,7 @@ public section
 
 namespace FunLike
 
-variable {M M' F α : Type*} {β : α → Type*} [i : DFunLike F α β]
+variable {M F α : Type*} {β : α → Type*} [i : DFunLike F α β]
 
 /-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x` and
 `0 x = 0`, `(f + g) x = f x + g x` is a `DistribSMul` if `β` is a `DistribSMul`. -/

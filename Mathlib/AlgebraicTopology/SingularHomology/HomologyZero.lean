@@ -21,7 +21,7 @@ for any `X : TopCat`.
 
 universe w v u
 
-open CategoryTheory Limits AlgebraicTopology Simplicial
+open CategoryTheory Limits AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   [CategoryWithHomology C]

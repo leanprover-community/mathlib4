@@ -13,8 +13,6 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 @[expose] public section
 
-open Polynomial
-
 namespace Matrix
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]

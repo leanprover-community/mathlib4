@@ -272,20 +272,18 @@ lemma exact_subtype_ker_map (g : N →ₗ[R] P) :
   exact_iff.mpr (Submodule.range_subtype _).symm
 
 @[simp]
-lemma exact_zero_iff_injective {M N : Type*} (P : Type*)
-    [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
-    [Module R P] (f : M →ₗ[R] N) :
-    Function.Exact (0 : P →ₗ[R] M) f ↔ Function.Injective f := by
-  simp [← ker_eq_bot, exact_iff]
+lemma exact_zero_iff_injective {M N : Type*} (P : Type*) [AddCommGroup M] [AddCommGroup N]
+    [Zero P] [Module R N] [Module R M] (f : M →ₗ[R] N) :
+    Function.Exact (0 : P → M) f ↔ Function.Injective f := by
+  simp [Function.Exact, ← ker_eq_bot, Submodule.ext_iff]
 
 end Ring
 
 @[simp]
-lemma exact_zero_iff_surjective {M N : Type*} (P : Type*)
-    [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
-    [Module R P] (f : M →ₗ[R] N) :
-    Function.Exact f (0 : N →ₗ[R] P) ↔ Function.Surjective f := by
-  simp [range_eq_top, exact_iff, eqComm]
+lemma exact_zero_iff_surjective {M N : Type*} (P : Type*) [AddCommGroup M] [AddCommGroup N]
+    [Zero P] [Module R N] [Module R M] (f : M →ₗ[R] N) :
+    Function.Exact f (0 : N → P) ↔ Function.Surjective f := by
+  simp [Function.Exact, ← range_eq_top, Submodule.ext_iff]
 
 end LinearMap
 
@@ -386,7 +384,7 @@ def Exact.splitSurjectiveEquiv (h : Function.Exact f g) (hf : Function.Injective
     have h₂ : ∀ x, g (f x) = 0 := congr_fun h.comp_eq_zero
     constructor
     · intro x y e
-      simp only [LinearMap.add_apply, coe_comp, comp_apply, fst_apply, snd_apply] at e
+      simp only [add_apply, coe_comp, comp_apply, fst_apply, snd_apply] at e
       suffices x.2 = y.2 from Prod.ext (hf (by rwa [this, add_left_inj] at e)) this
       simpa [h₁, h₂] using congr(g $e)
     · intro x
@@ -431,7 +429,7 @@ def Exact.splitInjectiveEquiv
       rw [← sub_eq_zero, ← hz, ← h₁ z, hz, map_sub, e.1, sub_self, map_zero]
     · rintro ⟨x, y⟩
       obtain ⟨y, rfl⟩ := hg y
-      refine ⟨f x + y - f (l.val y), by ext <;> simp [h₁, h₂]⟩
+      exact ⟨f x + y - f (l.val y), by ext <;> simp [h₁, h₂]⟩
   · have h₁ : ∀ x, l.val (f x) = x := LinearMap.congr_fun l.property
     have h₂ : ∀ x, g (f x) = 0 := congr_fun h.comp_eq_zero
     constructor
@@ -462,7 +460,7 @@ theorem Exact.split_tfae' (h : Function.Exact f g) :
     exact ⟨this, ⟨_, ((h.splitInjectiveEquiv this).symm ⟨e, e₁, e₂⟩).property⟩⟩
   tfae_finish
 
-/-- Equivalent characterizations of split exact sequences. Also known as the **Splitting lemma**. -/
+/-- Equivalent characterizations of split exact sequences. Also known as the *Splitting lemma*. -/
 theorem Exact.split_tfae
     {R M N P} [Semiring R] [AddCommGroup M] [AddCommGroup N]
     [AddCommGroup P] [Module R M] [Module R N] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}

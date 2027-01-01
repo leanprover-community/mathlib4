@@ -24,7 +24,7 @@ is similarly defined using `Module.finrank`.
 
 public section
 
-open Cardinal
+open scoped Cardinal
 
 namespace AffineSubspace
 

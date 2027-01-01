@@ -272,7 +272,7 @@ theorem ascFactorial_eq_factorial_mul_choose' (n k : ℕ) :
     · simp only [zero_ascFactorial, Nat.zero_add, succ_sub_succ_eq_sub,
         Nat.sub_zero, choose_succ_self, Nat.mul_zero]
   rw [ascFactorial_eq_factorial_mul_choose]
-  simp only [succ_add_sub_one]
+  simp
 
 theorem factorial_dvd_ascFactorial (n k : ℕ) : k ! ∣ n.ascFactorial k :=
   ⟨(n + k - 1).choose k, ascFactorial_eq_factorial_mul_choose' _ _⟩
@@ -378,7 +378,7 @@ i.e. ways to select `k` items (up to permutation) from `n` items without replace
 i.e. ways to select `k` items (up to permutation) from `n` items with replacement.
 
 Note that `multichoose` is _not_ the multinomial coefficient, although it can be computed
-in terms of multinomial coefficients. For details see https://mathworld.wolfram.com/Multichoose.html
+in terms of multinomial coefficients. For details see {url}`https://mathworld.wolfram.com/Multichoose.html`
 -/
 
 /--

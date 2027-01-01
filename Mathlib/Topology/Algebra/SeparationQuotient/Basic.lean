@@ -25,8 +25,6 @@ which is a continuous linear map `SeparationQuotient E →L[K] E`.
 
 assert_not_exists LinearIndependent
 
-open scoped Topology
-
 namespace SeparationQuotient
 
 section SMul

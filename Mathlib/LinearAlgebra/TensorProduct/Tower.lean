@@ -129,7 +129,7 @@ theorem lift_apply (f : M →ₗ[A] N →ₗ[R] P) (a : M ⊗[R] N) :
 theorem lift_tmul (f : M →ₗ[A] N →ₗ[R] P) (x : M) (y : N) : lift f (x ⊗ₜ y) = f x y :=
   rfl
 
-variable (R A B M N P Q)
+variable (R A B M N P)
 
 section
 variable [Module B P] [IsScalarTower R B P] [SMulCommClass A B P]
@@ -182,7 +182,7 @@ nonrec def mk (A M N : Type*) [Semiring A]
     [AddCommMonoid N] [Module R N] : M →ₗ[A] N →ₗ[R] M ⊗[R] N :=
   { mk R M N with map_smul' := fun _ _ => rfl }
 
-variable {R A B M N P Q}
+variable {R A B M N P}
 
 /-- The heterobasic version of `mk` coincides with the regular version. -/
 lemma mk_eq : mk R R M N = TensorProduct.mk R M N := rfl
@@ -215,24 +215,24 @@ protected theorem map_mul (f₁ f₂ : M →ₗ[A] M) (g₁ g₂ : N →ₗ[R] N
 theorem map_add_left (f₁ f₂ : M →ₗ[A] P) (g : N →ₗ[R] Q) :
     map (f₁ + f₂) g = map f₁ g + map f₂ g := by
   ext
-  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, LinearMap.add_apply,
-    map_tmul, LinearMap.add_apply, add_tmul]
+  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, add_apply, map_tmul,
+    add_apply, add_tmul]
 
 theorem map_add_right (f : M →ₗ[A] P) (g₁ g₂ : N →ₗ[R] Q) :
     map f (g₁ + g₂) = map f g₁ + map f g₂ := by
   ext
-  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, LinearMap.add_apply,
-    map_tmul, LinearMap.add_apply, tmul_add]
+  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, add_apply, map_tmul,
+    add_apply, tmul_add]
 
 theorem map_smul_right (r : R) (f : M →ₗ[A] P) (g : N →ₗ[R] Q) : map f (r • g) = r • map f g := by
   ext
-  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, LinearMap.smul_apply,
-    map_tmul, LinearMap.smul_apply, tmul_smul]
+  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, smul_apply, map_tmul,
+    smul_apply, tmul_smul]
 
 theorem map_smul_left (b : B) (f : M →ₗ[A] P) (g : N →ₗ[R] Q) : map (b • f) g = b • map f g := by
   ext
-  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply,LinearMap.smul_apply,
-    map_tmul, LinearMap.smul_apply, smul_tmul']
+  simp_rw [curry_apply, TensorProduct.curry_apply, restrictScalars_apply, smul_apply, map_tmul,
+    smul_apply, smul_tmul']
 
 /-- The heterobasic version of `map` coincides with the regular version. -/
 theorem map_eq (f : M →ₗ[R] P) (g : N →ₗ[R] Q) : map f g = TensorProduct.map f g := rfl
@@ -451,7 +451,7 @@ def cancelBaseChange : M ⊗[A] (A ⊗[R] N) ≃ₗ[B] M ⊗[R] N :=
 def distribBaseChange : A ⊗[R] (N ⊗[R] Q) ≃ₗ[A] (A ⊗[R] N) ⊗[A] (A ⊗[R] Q) :=
   (cancelBaseChange .. ≪≫ₗ assoc ..).symm
 
-variable {M P N Q}
+variable {M N Q}
 
 @[simp]
 theorem cancelBaseChange_tmul (m : M) (n : N) (a : A) :
@@ -488,9 +488,9 @@ lemma cancelBaseChange_self_eq_lid :
   | tmul b y =>
     induction y using TensorProduct.inductionOn with
     | tmul a m =>
-      simp only [cancelBaseChange_tmul, lid_tmul, smul_tmul', smul_eq_mul, mul_comm]
+      simp [smul_tmul', mul_comm]
     | add x y hx hy =>
-      simp only [tmul_add, map_add, lid_tmul, hx, hy]
+      simp [tmul_add, hx, hy]
   | add x y hx hy => simp [hx, hy]
 
 end cancelBaseChange
@@ -505,7 +505,7 @@ def leftComm : M ⊗[A] (P ⊗[R] Q) ≃ₗ[A] P ⊗[A] (M ⊗[R] Q) :=
   let e₃ := assoc R A A P M Q
   e₁ ≪≫ₗ e₂ ≪≫ₗ e₃
 
-variable {M N P Q}
+variable {M P Q}
 
 @[simp]
 theorem leftComm_tmul (m : M) (p : P) (q : Q) :
@@ -546,7 +546,7 @@ def rightComm : (M ⊗[S] P) ⊗[R] Q ≃ₗ[B] (M ⊗[R] Q) ⊗[S] P :=
       (AlgebraTensorModule.mk _ _ _ _).compr₂ (AlgebraTensorModule.mk _ _ _ _))))
     (by ext; simp) (by ext; simp)
 
-variable {M N P Q}
+variable {M P Q}
 
 @[simp]
 theorem rightComm_tmul (m : M) (p : P) (q : Q) :
@@ -858,7 +858,7 @@ lemma baseChange_eq_span : p.baseChange A = span A (p.map (TensorProduct.mk R A 
     rw [← h, SetLike.mem_coe, mem_comap, LinearMap.baseChange_tmul, ← mul_one a, ← smul_eq_mul,
       ← smul_tmul']
     exact smul_mem _ a (subset_span ⟨m, m.property, rfl⟩)
-  · refine span_le.2 fun _ ⟨m, hm, h⟩ ↦ h ▸ ⟨1 ⊗ₜ[R] ⟨m, hm⟩, rfl⟩
+  · exact span_le.2 fun _ ⟨m, hm, h⟩ ↦ h ▸ ⟨1 ⊗ₜ[R] ⟨m, hm⟩, rfl⟩
 
 variable {A p} in
 theorem baseChange_le_iff_le_comap {q : Submodule A (A ⊗[R] M)} :

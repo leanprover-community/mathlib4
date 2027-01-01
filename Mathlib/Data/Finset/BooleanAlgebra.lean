@@ -107,7 +107,7 @@ instance booleanAlgebra [DecidableEq α] : BooleanAlgebra (Finset α) :=
 section BooleanAlgebra
 variable [DecidableEq α] {a : α}
 
-open symmDiff
+open scoped symmDiff
 
 theorem sdiff_eq_inter_compl (s t : Finset α) : s \ t = s ∩ tᶜ :=
   sdiff_eq
@@ -177,12 +177,12 @@ theorem compl_inter (s t : Finset α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ :=
 @[simp]
 theorem compl_erase : (s.erase a)ᶜ = insert a sᶜ := by
   ext
-  simp only [or_iff_not_imp_left, mem_insert, not_and, mem_compl, mem_erase]
+  simp [or_iff_not_imp_left]
 
 @[simp]
 theorem compl_insert : (insert a s)ᶜ = sᶜ.erase a := by
   ext
-  simp only [not_or, mem_insert, mem_compl, mem_erase]
+  simp
 
 theorem insert_compl_insert (ha : a ∉ s) : insert a (insert a s)ᶜ = sᶜ := by
   simp_rw [compl_insert, insert_erase (mem_compl.2 ha)]

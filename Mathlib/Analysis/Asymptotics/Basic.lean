@@ -25,11 +25,11 @@ open scoped Topology NNReal
 
 namespace Asymptotics
 
-variable {α β E F G E' F' G' E'' E''' : Type*}
+variable {α β E F G E' F' G' E'' : Type*}
 
 variable [Norm E] [Norm F] [Norm G]
 variable [SeminormedAddCommGroup E'] [SeminormedAddCommGroup F'] [SeminormedAddCommGroup G']
-  [NormedAddCommGroup E''] [SeminormedAddGroup E''']
+  [NormedAddCommGroup E'']
 variable {c c' c₁ c₂ : ℝ} {f : α → E} {g : α → F} {k : α → G}
 variable {f' : α → E'} {g' : α → F'} {f'' : α → E''} {l l' : Filter α}
 
@@ -116,7 +116,7 @@ theorem isBigOWith_inv (hc : 0 < c) : IsBigOWith c⁻¹ l f g ↔ ∀ᶠ x in l,
 theorem isLittleO_iff_nat_mul_le_aux (h₀ : (∀ x, 0 ≤ ‖f x‖) ∨ ∀ x, 0 ≤ ‖g x‖) :
     f =o[l] g ↔ ∀ n : ℕ, ∀ᶠ x in l, ↑n * ‖f x‖ ≤ ‖g x‖ := by
   constructor
-  · rintro H (_ | n)
+  · rintro H (- | n)
     · refine (H.def one_pos).mono fun x h₀' => ?_
       rw [Nat.cast_zero, zero_mul]
       refine h₀.elim (fun hf => (hf x).trans ?_) fun hg => hg x
