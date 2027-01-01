@@ -601,6 +601,32 @@ abbrev Fintype.toLocallyFiniteOrder [Fintype α] [DecidableLT α] [DecidableLE �
   finset_mem_Ioo a b x := by simp only [Set.mem_toFinset, Set.mem_Ioo]
 
 /--
+A type with at most one element is locally finite.
+
+This is not an instance as it would not be defeq to more specific instances.
+-/
+abbrev LocallyFiniteOrder.ofSubsingleton [Subsingleton α] : LocallyFiniteOrder α where
+  finsetIcc a _ := {a}
+  finsetIco _ _ := ∅
+  finsetIoc _ _ := ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by
+    obtain rfl := Subsingleton.elim a x
+    simp
+  finset_mem_Ico a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+  finset_mem_Ioc a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+  finset_mem_Ioo a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+
+/--
 A type with a unique term is locally finite.
 
 This is not an instance as it would not be defeq to more specific instances.
