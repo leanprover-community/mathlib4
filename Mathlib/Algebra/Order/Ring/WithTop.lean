@@ -6,6 +6,7 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Order.AddGroupWithTop
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Units
 public import Mathlib.Algebra.Order.Ring.Canonical
 
 /-! # Structures involving `*` and `0` on `WithTop` and `WithBot`
@@ -127,6 +128,58 @@ protected lemma mul_left_strictMono [MulPosStrictMono α] (h₀ : 0 < a) (hinf :
   gcongr
 
 end MulZeroClass
+
+section PosMulMono
+
+variable [MulZeroClass α] [PartialOrder α] [IsBotZeroClass α]
+
+instance [MulLeftMono α] : PosMulMono (WithTop α) where
+  mul_le_mul_of_nonneg_left := by
+    intro a
+    cases a with
+    | top =>
+      intro _ b c h
+      by_cases! hc : c = 0
+      · simp [hc, nonpos_iff_eq_zero.mp (hc ▸ h)]
+      · simp [top_mul hc]
+    | coe a =>
+      intro _ b c h
+      cases b with
+      | top =>
+        rw [top_le_iff] at h
+        rw [h]
+      | coe b =>
+        cases c with
+        | top => by_cases! ha : a = 0 <;> simp [ha]
+        | coe c =>
+          rw [← coe_mul, ← coe_mul, coe_le_coe]
+          rw [coe_le_coe] at h
+          exact mul_le_mul_right h _
+
+instance [MulRightMono α] : MulPosMono (WithTop α) where
+  mul_le_mul_of_nonneg_right := by
+    intro a
+    cases a with
+    | top =>
+      intro _ b c h
+      by_cases! hc : c = 0
+      · simp [hc, nonpos_iff_eq_zero.mp (hc ▸ h)]
+      · simp [mul_top hc]
+    | coe a =>
+      intro _ b c h
+      cases b with
+      | top =>
+        rw [top_le_iff] at h
+        rw [h]
+      | coe b =>
+        cases c with
+        | top => by_cases! ha : a = 0 <;> simp [ha]
+        | coe c =>
+          rw [← coe_mul, ← coe_mul, coe_le_coe]
+          rw [coe_le_coe] at h
+          exact mul_le_mul_left h _
+
+end PosMulMono
 
 /-- `Nontrivial α` is needed here as otherwise we have `1 * ⊤ = ⊤` but also `0 * ⊤ = 0`. -/
 @[to_dual
@@ -282,9 +335,9 @@ instance instSemiring [Semiring α] [Subsingleton (AddUnits α)]
 instance instCommSemiring [CommSemiring α] [Subsingleton (AddUnits α)]
     [NoZeroDivisors α] [Nontrivial α] : CommSemiring (WithTop α) where
 
-instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α]
-    [NoZeroDivisors α] [Nontrivial α] : IsOrderedRing (WithTop α) :=
-  CanonicallyOrderedAdd.toIsOrderedRing
+instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [IsOrderedAddMonoid α]
+    [IsOrderedMonoid α] [IsBotZeroClass α] [NoZeroDivisors α] [Nontrivial α] :
+    IsOrderedRing (WithTop α) where
 
 instance [NonUnitalNonAssocRing α] : HasDistribNeg (WithTop α) where
   neg_mul
@@ -300,15 +353,15 @@ instance [NonUnitalNonAssocRing α] : HasDistribNeg (WithTop α) where
 @[to_dual (attr := simps -fullyApplied)
 /-- A version of `WithBot.map` for `RingHom`s. -/]
 protected def _root_.RingHom.withTopMap {R S : Type*}
-    [NonAssocSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
+    [NonAssocSemiring R] [PartialOrder R] [Subsingleton (AddUnits R)]
     [DecidableEq R] [Nontrivial R]
-    [NonAssocSemiring S] [PartialOrder S] [CanonicallyOrderedAdd S]
+    [NonAssocSemiring S] [PartialOrder S] [Subsingleton (AddUnits S)]
     [DecidableEq S] [Nontrivial S]
     (f : R →+* S) (hf : Function.Injective f) : WithTop R →+* WithTop S :=
   { MonoidWithZeroHom.withTopMap f.toMonoidWithZeroHom hf, f.toAddMonoidHom.withTopMap with }
 
 variable [CommSemiring α] [PartialOrder α] [OrderBot α]
-  [CanonicallyOrderedAdd α] [PosMulStrictMono α]
+  [IsBotZeroClass α] [PosMulStrictMono α]
   {a₁ a₂ b₁ b₂ : WithTop α}
 
 @[gcongr]
@@ -324,7 +377,8 @@ protected lemma mul_lt_mul (ha : a₁ < a₂) (hb : b₁ < b₂) : a₁ * b₁ <
   lift a₂ to α using ha₂
   lift b₂ to α using hb₂
   norm_cast at *
-  exact CanonicallyOrderedAdd.mul_lt_mul_of_lt_of_lt ha hb
+  have := PosMulStrictMono.toMulPosStrictMono (α := α)
+  exact IsBotZeroClass.mul_lt_mul_of_lt_of_lt ha hb
 
 variable [NoZeroDivisors α] [Nontrivial α] {a b : WithTop α}
 

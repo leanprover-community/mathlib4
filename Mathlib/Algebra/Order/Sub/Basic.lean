@@ -17,17 +17,9 @@ public section
 
 variable {α : Type*}
 
-section CanonicallyOrderedAddCommMonoid
+section IsBotZeroClass
 
-variable [AddCommMonoid α] [PartialOrder α] [CanonicallyOrderedAdd α]
-  [Sub α] [OrderedSub α] {a b c : α}
-
-theorem add_tsub_cancel_iff_le : a + (b - a) = b ↔ a ≤ b :=
-  ⟨fun h => le_iff_exists_add.mpr ⟨b - a, h.symm⟩, add_tsub_cancel_of_le⟩
-
-theorem tsub_add_cancel_iff_le : b - a + a = b ↔ a ≤ b := by
-  rw [add_comm]
-  exact add_tsub_cancel_iff_le
+variable [AddCommMonoid α] [PartialOrder α] [IsBotZeroClass α] [Sub α] [OrderedSub α] {a b c : α}
 
 -- This was previously a `@[simp]` lemma, but it is not necessarily a good idea, e.g. in
 -- `example (h : n - m = 0) : a + (n - m) = a := by simp_all`
@@ -40,21 +32,35 @@ alias ⟨_, tsub_eq_zero_of_le⟩ := tsub_eq_zero_iff_le
 theorem tsub_self (a : α) : a - a = 0 :=
   tsub_eq_zero_of_le le_rfl
 
-theorem tsub_le_self : a - b ≤ a :=
-  tsub_le_iff_left.mpr <| le_add_left le_rfl
-
 @[simp]
 theorem zero_tsub (a : α) : 0 - a = 0 :=
   tsub_eq_zero_of_le zero_le
-
-theorem tsub_self_add (a b : α) : a - (a + b) = 0 :=
-  tsub_eq_zero_of_le <| self_le_add_right _ _
 
 theorem tsub_pos_iff_not_le : 0 < a - b ↔ ¬a ≤ b := by
   rw [pos_iff_ne_zero, Ne, tsub_eq_zero_iff_le]
 
 theorem tsub_pos_of_lt (h : a < b) : 0 < b - a :=
   tsub_pos_iff_not_le.mpr h.not_ge
+
+end IsBotZeroClass
+
+section CanonicallyOrderedAddCommMonoid
+
+variable [AddCommMonoid α] [PartialOrder α] [CanonicallyOrderedAdd α]
+  [Sub α] [OrderedSub α] {a b c : α}
+
+theorem add_tsub_cancel_iff_le : a + (b - a) = b ↔ a ≤ b :=
+  ⟨fun h => le_iff_exists_add.mpr ⟨b - a, h.symm⟩, add_tsub_cancel_of_le⟩
+
+theorem tsub_add_cancel_iff_le : b - a + a = b ↔ a ≤ b := by
+  rw [add_comm]
+  exact add_tsub_cancel_iff_le
+
+theorem tsub_le_self : a - b ≤ a :=
+  tsub_le_iff_left.mpr <| le_add_left le_rfl
+
+theorem tsub_self_add (a b : α) : a - (a + b) = 0 :=
+  tsub_eq_zero_of_le <| self_le_add_right _ _
 
 theorem tsub_lt_of_lt (h : a < b) : a - c < b :=
   lt_of_le_of_lt tsub_le_self h
@@ -103,30 +109,32 @@ end Contra
 
 end CanonicallyOrderedAddCommMonoid
 
-/-! ## Lemmas in a linearly canonically ordered monoid. -/
+/-! ## Lemmas in a linearly ordered monoid. -/
 
-section CanonicallyLinearOrderedAddCommMonoid
+section LinearOrder
 
-variable [AddCommMonoid α] [LinearOrder α] [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α]
-  {a b c : α}
+variable [AddCommMonoid α] [LinearOrder α] [Sub α] [OrderedSub α] {a b c : α}
 
 @[simp]
-theorem tsub_pos_iff_lt : 0 < a - b ↔ b < a := by rw [tsub_pos_iff_not_le, not_le]
+theorem tsub_pos_iff_lt [IsBotZeroClass α] : 0 < a - b ↔ b < a := by
+  rw [tsub_pos_iff_not_le, not_le]
 
-theorem tsub_eq_tsub_min (a b : α) : a - b = a - min a b := by
+theorem tsub_eq_tsub_min [IsBotZeroClass α] (a b : α) : a - b = a - min a b := by
   rcases le_total a b with h | h
   · rw [min_eq_left h, tsub_self, tsub_eq_zero_of_le h]
   · rw [min_eq_right h]
 
+theorem tsub_min [IsBotZeroClass α] : a - min a b = a - b := (tsub_eq_tsub_min a b).symm
+
 namespace AddLECancellable
 
-omit [CanonicallyOrderedAdd α] in
 protected theorem lt_tsub_iff_right (hc : AddLECancellable c) : a < b - c ↔ a + c < b :=
   ⟨lt_imp_lt_of_le_imp_le tsub_le_iff_right.mpr, hc.lt_tsub_of_add_lt_right⟩
 
-omit [CanonicallyOrderedAdd α] in
 protected theorem lt_tsub_iff_left (hc : AddLECancellable c) : a < b - c ↔ c + a < b :=
   ⟨lt_imp_lt_of_le_imp_le tsub_le_iff_left.mpr, hc.lt_tsub_of_add_lt_left⟩
+
+variable [CanonicallyOrderedAdd α]
 
 protected theorem tsub_lt_tsub_iff_right (hc : AddLECancellable c) (h : c ≤ a) :
     a - c < b - c ↔ a < b := by rw [hc.lt_tsub_iff_left, add_tsub_cancel_of_le h]
@@ -151,11 +159,14 @@ end AddLECancellable
 
 section Contra
 
-variable [AddLeftReflectLE α]
+variable [AddLeftReflectLE α] [CanonicallyOrderedAdd α]
 
 /-- This lemma also holds for `ENNReal`, but we need a different proof for that. -/
 theorem tsub_lt_tsub_iff_right (h : c ≤ a) : a - c < b - c ↔ a < b :=
   Contravariant.AddLECancellable.tsub_lt_tsub_iff_right h
+
+lemma tsub_tsub_eq_min (a b : α) : a - (a - b) = min a b := by
+  rw [tsub_eq_tsub_min _ b, tsub_tsub_cancel_of_le (min_le_left a _)]
 
 theorem tsub_lt_self : 0 < a → 0 < b → a - b < a :=
   Contravariant.AddLECancellable.tsub_lt_self
@@ -167,12 +178,11 @@ theorem tsub_lt_self : 0 < a → 0 < b → a - b < a :=
 theorem tsub_lt_tsub_iff_left_of_le (h : b ≤ a) : a - b < a - c ↔ c < b :=
   Contravariant.AddLECancellable.tsub_lt_tsub_iff_left_of_le Contravariant.AddLECancellable h
 
-lemma tsub_tsub_eq_min (a b : α) : a - (a - b) = min a b := by
-  rw [tsub_eq_tsub_min _ b, tsub_tsub_cancel_of_le (min_le_left a _)]
-
 end Contra
 
 /-! ## Lemmas about `max` and `min`. -/
+
+variable [CanonicallyOrderedAdd α]
 
 theorem tsub_add_eq_max : a - b + b = max a b := by
   rcases le_total a b with h | h
@@ -180,8 +190,6 @@ theorem tsub_add_eq_max : a - b + b = max a b := by
   · rw [max_eq_left h, tsub_add_cancel_of_le h]
 
 theorem add_tsub_eq_max : a + (b - a) = max a b := by rw [add_comm, max_comm, tsub_add_eq_max]
-
-theorem tsub_min : a - min a b = a - b := (tsub_eq_tsub_min a b).symm
 
 theorem tsub_add_min : a - b + min a b = a := by
   rw [← tsub_min, @tsub_add_cancel_of_le]
@@ -197,7 +205,7 @@ lemma Even.tsub [AddLeftReflectLE α] {m n : α} (hm : Even m) (hn : Even n) :
   · rw [tsub_eq_zero_of_le h, tsub_eq_zero_of_le (add_le_add h h), add_zero]
   · exact (tsub_add_tsub_comm h h).symm
 
-end CanonicallyLinearOrderedAddCommMonoid
+end LinearOrder
 
 /-! ## `Sub` structure in linearly canonically ordered monoid using choice. -/
 

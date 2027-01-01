@@ -267,10 +267,10 @@ theorem Multipliable.prod_le_tprod_of_nonneg [L.NeBot] [L.LeAtTop] {f : ι → �
 
 end WithZero
 
-section CanonicallyOrderedMul
+section IsBotOneClass
 
 variable [CommMonoid α] [PartialOrder α] [IsOrderedMonoid α]
-  [CanonicallyOrderedMul α] [TopologicalSpace α]
+  [IsBotOneClass α] [TopologicalSpace α]
   [OrderClosedTopology α] {f : ι → α} {a : α}
 
 @[to_additive]
@@ -295,17 +295,16 @@ protected theorem Multipliable.tprod_ne_one_iff (hf : Multipliable f) :
     ∏' i, f i ≠ 1 ↔ ∃ x, f x ≠ 1 := by
   rw [Ne, hf.tprod_eq_one_iff, not_forall]
 
-omit [IsOrderedMonoid α] in
 @[to_additive]
 theorem isLUB_hasProd' (hf : HasProd f a) : IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) a := by
   exact isLUB_of_tendsto_atTop (Finset.prod_mono_set f) hf
 
-end CanonicallyOrderedMul
+end IsBotOneClass
 
 section CompleteLattice
 
-variable [AddCommMonoid α] [CompleteLattice α] [CanonicallyOrderedAdd α] [TopologicalSpace α]
-  [SupConvergenceClass α] {ι' : Type*} {f g : ι → α} {s t : Set ι} {i : ι}
+variable [AddCommMonoid α] [CompleteLattice α] [IsBotZeroClass α] [IsOrderedAddMonoid α]
+  [TopologicalSpace α] [SupConvergenceClass α] {ι' : Type*} {f g : ι → α} {s t : Set ι} {i : ι}
 
 theorem CompleteLattice.hasSum : HasSum f (⨆ s : Finset ι, ∑ a ∈ s, f a) :=
   tendsto_atTop_iSup fun _ _ ↦ Finset.sum_le_sum_of_subset
@@ -337,7 +336,7 @@ theorem tsum_union_of_disjoint (hd : Disjoint s t) :
 
 theorem tsum_le_of_subset (h : s ⊆ t) : ∑' (x : s), f x ≤ ∑' (x : t), f x := by
   rw [← sdiff_union_of_subset h, tsum_union_of_disjoint disjoint_sdiff_left]
-  exact le_add_self
+  exact le_add_of_nonneg_left zero_le
 
 theorem tsum_union_le (f : ι → α) (s t : Set ι) :
     ∑' (x : ↑(s ∪ t)), f x ≤ (∑' (x : s), f x) + ∑' (x : t), f x := by
@@ -399,7 +398,7 @@ theorem tsum_iUnion {t : ι' → Set ι} (h : Set.univ.PairwiseDisjoint t) :
   rw [← tsum_biUnion h, Set.biUnion_univ]
 
 omit [ContinuousAdd α] [T3Space α]
-variable [IsOrderedAddMonoid α] [OrderClosedTopology α]
+variable [OrderClosedTopology α]
 
 /-- See also `Summable.tsum_le_tsum` for more general result without `CompleteLattice`
 assumption. -/
@@ -493,7 +492,7 @@ theorem tsum_iUnion_eq_tsum (f : ι → α) (t : ι' → Set ι) (ht : Pairwise 
     (tsum_comp_eq_tsum_of_bijective (sigmaToiUnion_bijective t (fun _ _ hij ↦ ht hij)) _).symm
     _ = _ := tsum_sigma' _
 
-omit [IsOrderedAddMonoid α] [T3Space α] in
+omit [T3Space α] in
 lemma sum_add_tsum_compl (s : Finset ι') (f : ι' → α) :
     (∑ i ∈ s, f i) + ∑' i : ↥(s : Set ι')ᶜ, f i = ∑' i, f i := by
   rw [_root_.tsum_subtype, sum_eq_tsum_indicator]
@@ -517,7 +516,7 @@ end CompleteLattice
 section CompleteLatticeRing
 
 variable {R : Type*} [Semiring R] [CompleteLattice R] [IsQuantale R] [TopologicalSpace R]
-    [CanonicallyOrderedAdd R] [SupConvergenceClass R] [T2Space R]
+    [IsBotZeroClass R] [IsOrderedAddMonoid R] [SupConvergenceClass R] [T2Space R]
 
 theorem mul_tsum (c : R) (f : α → R) : c * (∑' a, f a) = ∑' a, (c * f a) := by
   rw [tsum_eq_iSup_sum, tsum_eq_iSup_sum, Quantale.mul_iSup_distrib,
@@ -556,7 +555,7 @@ theorem hasProd_of_isGLB_of_le_one [CommMonoid α] [LinearOrder α] [IsOrderedMo
 
 @[to_additive]
 theorem hasProd_of_isLUB [CommMonoid α] [LinearOrder α]
-    [CanonicallyOrderedMul α] [TopologicalSpace α]
+    [IsBotOneClass α] [IsOrderedMonoid α] [TopologicalSpace α]
     [OrderTopology α] {f : ι → α} (b : α) (hf : IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) b) :
     HasProd f b :=
   tendsto_atTop_isLUB (Finset.prod_mono_set f) hf

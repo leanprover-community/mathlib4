@@ -245,7 +245,7 @@ section CanonicalOrder
 open DirectSum
 
 variable [Semiring A] [DecidableEq ι]
-variable [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]
+variable [AddCommMonoid ι] [PartialOrder ι] [IsBotZeroClass ι] [IsOrderedAddMonoid ι]
 variable [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ) [GradedRing 𝒜]
 
 /-- If `A` is graded by a canonically ordered additive monoid, then the projection map `x ↦ x₀`
@@ -268,10 +268,13 @@ def GradedRing.projZeroRingHom : A →+* A where
         by_cases h : i + j = 0
         · rw [decompose_of_mem_same 𝒜
               (show c * c' ∈ 𝒜 0 from h ▸ SetLike.GradedMul.mul_mem hc hc'),
-            decompose_of_mem_same 𝒜 (show c ∈ 𝒜 0 from (add_eq_zero.mp h).1 ▸ hc),
-            decompose_of_mem_same 𝒜 (show c' ∈ 𝒜 0 from (add_eq_zero.mp h).2 ▸ hc')]
+            decompose_of_mem_same 𝒜 (show c ∈ 𝒜 0 from
+              ((add_eq_zero_iff_of_nonneg_left zero_le zero_le).mp h).1 ▸ hc),
+            decompose_of_mem_same 𝒜 (show c' ∈ 𝒜 0 from
+              ((add_eq_zero_iff_of_nonneg_left zero_le zero_le).mp h).2 ▸ hc')]
         · rw [decompose_of_mem_ne 𝒜 (SetLike.GradedMul.mul_mem hc hc') h]
-          rcases show i ≠ 0 ∨ j ≠ 0 by rwa [add_eq_zero, not_and_or] at h with h' | h'
+          rcases show i ≠ 0 ∨ j ≠ 0 by rwa [add_eq_zero_iff_of_nonneg_left zero_le zero_le,
+              not_and_or] at h with h' | h'
           · simp only [decompose_of_mem_ne 𝒜 hc h', zero_mul]
           · simp only [decompose_of_mem_ne 𝒜 hc' h', mul_zero]
       · intro _ _ hd he
@@ -314,13 +317,15 @@ theorem coe_decompose_mul_of_right_mem_of_not_le (b_mem : b ∈ 𝒜 i) (h : ¬i
   lift b to 𝒜 i using b_mem
   rwa [decompose_mul, decompose_coe, coe_mul_of_apply_of_not_le]
 
-variable [Sub ι] [OrderedSub ι] [AddLeftReflectLE ι]
+variable [Sub ι] [OrderedSub ι] [AddLeftReflectLE ι] [ExistsAddOfLE ι]
 
+omit [IsBotZeroClass ι] in
 theorem coe_decompose_mul_of_left_mem_of_le (a_mem : a ∈ 𝒜 i) (h : i ≤ n) :
     (decompose 𝒜 (a * b) n : A) = a * decompose 𝒜 b (n - i) := by
   lift a to 𝒜 i using a_mem
   rwa [decompose_mul, decompose_coe, coe_of_mul_apply_of_le]
 
+omit [IsBotZeroClass ι] in
 theorem coe_decompose_mul_of_right_mem_of_le (b_mem : b ∈ 𝒜 i) (h : i ≤ n) :
     (decompose 𝒜 (a * b) n : A) = decompose 𝒜 a (n - i) * b := by
   lift b to 𝒜 i using b_mem

@@ -15,7 +15,7 @@ public import Mathlib.Algebra.Order.Ring.Canonical
 
 public section
 
-variable {α : Type*} [Semifield α] [LinearOrder α] [CanonicallyOrderedAdd α]
+variable {α : Type*} [Semifield α] [LinearOrder α] [IsBotZeroClass α] [MulLeftMono α]
 
 -- See note [reducible non-instances]
 /-- Construct a `LinearOrderedCommGroupWithZero` from a canonically linear ordered semifield. -/
@@ -28,6 +28,7 @@ abbrev CanonicallyOrderedAdd.toLinearOrderedCommGroupWithZero :
     have : PosMulStrictMono α := PosMulReflectLT.toPosMulStrictMono _
     mul_lt_mul_of_pos_left hbc ha
 
-variable [IsStrictOrderedRing α] [Sub α] [OrderedSub α]
+variable {α : Type*} [Semifield α] [LinearOrder α] [CanonicallyOrderedAdd α] [IsStrictOrderedRing α]
+  [Sub α] [OrderedSub α]
 
 theorem tsub_div (a b c : α) : (a - b) / c = a / c - b / c := by simp_rw [div_eq_mul_inv, tsub_mul]

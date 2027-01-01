@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import Mathlib.Data.Finset.Sym
 
+import Mathlib.Algebra.Order.Monoid.Unbundled.Units
+
 /-!
 # Antidiagonal of functions as finsets
 
@@ -187,14 +189,14 @@ lemma piAntidiag_insert [DecidableEq (ι → μ)] (hi : i ∉ s) (n : μ) :
 
 end AddCancelCommMonoid
 
-section CanonicallyOrderedAddCommMonoid
+section IsOrderedAddMonoid
 variable [DecidableEq ι] [AddCommMonoid μ] [PartialOrder μ]
-  [CanonicallyOrderedAdd μ] [HasAntidiagonal μ] [DecidableEq μ]
+  [IsBotZeroClass μ] [IsOrderedAddMonoid μ] [HasAntidiagonal μ] [DecidableEq μ]
 
 @[simp] lemma piAntidiag_zero (s : Finset ι) : piAntidiag s (0 : μ) = {0} := by
   ext; simp [funext_iff, not_imp_comm, ← forall_and]
 
-end CanonicallyOrderedAddCommMonoid
+end IsOrderedAddMonoid
 
 section Nat
 variable [DecidableEq ι]

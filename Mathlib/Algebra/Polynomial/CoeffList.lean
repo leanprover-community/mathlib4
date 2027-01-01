@@ -334,10 +334,10 @@ theorem digits_eval {b : ℕ} {P : ℕ[X]} (hP : ∀ i, P.coeff i < b) :
   conv_lhs => rw [← ofCoeffList_reverse_coeffList P, eval_ofCoeffList_eq_ofDigits]
   exact Nat.digits_ofDigits b hb _ (by simp [coeffList, hP]) (by simp)
 
-theorem coeff_le_eval_one [Semiring R] [Preorder R] [CanonicallyOrderedAdd R] (P : R[X]) (i : ℕ) :
-    P.coeff i ≤ P.eval 1 := by
+theorem coeff_le_eval_one [Semiring R] [Preorder R] [IsBotZeroClass R] [IsOrderedAddMonoid R]
+    (P : R[X]) (i : ℕ) : P.coeff i ≤ P.eval 1 := by
   by_cases hi : i ∈ P.support
-  · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
+  · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_isOrdered hi
   · simp [notMem_support_iff.mp hi]
 
 theorem eq_of_eval_eq_of_eval_one_lt {b : ℕ} {P Q : ℕ[X]} (h : P.eval b = Q.eval b)

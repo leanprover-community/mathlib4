@@ -137,20 +137,20 @@ lemma prod_lt_prod_of_nonempty (hs : s ≠ ∅) (hfg : ∀ i ∈ s, f i < g i) :
 
 end OrderedCancelCommMonoid
 
-section CanonicallyOrderedMul
+section IsOrderedMonoid
 variable [CommMonoid α] {m : Multiset α} {a : α}
 
-@[to_additive] lemma prod_eq_one_iff [PartialOrder α] [CanonicallyOrderedMul α]
+@[to_additive] lemma prod_eq_one_iff [PartialOrder α] [IsBotOneClass α]
     [IsOrderedMonoid α] : m.prod = 1 ↔ ∀ x ∈ m, x = (1 : α) :=
   Quotient.inductionOn m fun l ↦ by simpa using List.prod_eq_one_iff
 
-@[to_additive] lemma le_prod_of_mem (ha : a ∈ m) [Preorder α] [CanonicallyOrderedMul α] :
-    a ≤ m.prod := by
+@[to_additive] lemma le_prod_of_mem (ha : a ∈ m) [Preorder α] [IsBotOneClass α]
+    [IsOrderedMonoid α] : a ≤ m.prod := by
   obtain ⟨t, rfl⟩ := exists_cons_of_mem ha
   rw [prod_cons]
-  exact _root_.le_mul_right (le_refl a)
+  exact le_mul_of_one_le_right' one_le
 
-end CanonicallyOrderedMul
+end IsOrderedMonoid
 
 lemma max_le_of_forall_le {α : Type*} [LinearOrder α] [OrderBot α] (l : Multiset α)
     (n : α) (h : ∀ x ∈ l, x ≤ n) : l.fold max ⊥ ≤ n := by

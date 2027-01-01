@@ -21,16 +21,34 @@ universe u
 
 variable {R : Type u}
 
--- see Note [lower instance priority]
-instance (priority := 10) CanonicallyOrderedAdd.toZeroLEOneClass
-    [AddZeroClass R] [One R] [LE R] [CanonicallyOrderedAdd R] : ZeroLEOneClass R where
-  zero_le_one := zero_le
-
 -- this holds more generally if we refactor `Odd` to use
 -- either `2 • t` or `t + t` instead of `2 * t`.
-lemma Odd.pos [Semiring R] [PartialOrder R] [CanonicallyOrderedAdd R] [Nontrivial R] {a : R} :
-    Odd a → 0 < a := by
-  rintro ⟨k, rfl⟩; simp
+lemma Odd.pos [Semiring R] [PartialOrder R] [IsBotZeroClass R] [IsOrderedAddMonoid R] [Nontrivial R]
+   {a : R} : Odd a → 0 < a := by
+  rintro ⟨k, rfl⟩; simp [add_pos_of_right]
+
+section IsBotZeroClass
+
+lemma IsReduced.pow_pos [MonoidWithZero R] [PartialOrder R] [IsBotZeroClass R] [IsReduced R] {a : R}
+    (ha : 0 < a) (n : ℕ) : 0 < a ^ n :=
+  pos_iff_ne_zero.2 <| pow_ne_zero _ ha.ne'
+
+variable [MulZeroClass R] [PartialOrder R] [IsBotZeroClass R]
+
+@[simp]
+protected theorem NoZeroDivisors.mul_pos [NoZeroDivisors R] {a b : R} :
+    0 < a * b ↔ 0 < a ∧ 0 < b := by
+  simp only [pos_iff_ne_zero, ne_eq, mul_eq_zero, not_or]
+
+protected lemma IsBotZeroClass.mul_lt_mul_of_lt_of_lt
+    [PosMulStrictMono R] [MulPosStrictMono R] {a b c d : R} (hab : a < b) (hcd : c < d) :
+    a * c < b * d := by
+  obtain rfl | hc := eq_zero_or_pos c
+  · rw [mul_zero]
+    exact mul_pos hab.pos hcd
+  · exact mul_lt_mul_of_pos' hab hcd hc hab.pos
+
+end IsBotZeroClass
 
 namespace CanonicallyOrderedAdd
 
@@ -60,24 +78,6 @@ lemma toIsOrderedMonoid : IsOrderedMonoid R where
 -- TODO: make it an instance
 lemma toIsOrderedRing : IsOrderedRing R where
   add_le_add_left _ _ := add_le_add_left
-
-@[simp]
-protected theorem mul_pos [NoZeroDivisors R] {a b : R} :
-    0 < a * b ↔ 0 < a ∧ 0 < b := by
-  simp only [pos_iff_ne_zero, ne_eq, mul_eq_zero, not_or]
-
-lemma pow_pos [IsReduced R] {a : R} (ha : 0 < a) (n : ℕ) : 0 < a ^ n :=
-  pos_iff_ne_zero.2 <| pow_ne_zero _ ha.ne'
-
-protected lemma mul_lt_mul_of_lt_of_lt
-    [PosMulStrictMono R] {a b c d : R} (hab : a < b) (hcd : c < d) :
-    a * c < b * d := by
-  -- TODO: This should be an instance but it currently times out
-  have := posMulStrictMono_iff_mulPosStrictMono.1 ‹_›
-  obtain rfl | hc := eq_zero_or_pos c
-  · rw [mul_zero]
-    exact mul_pos hab.pos hcd
-  · exact mul_lt_mul_of_pos' hab hcd hc hab.pos
 
 end CanonicallyOrderedAdd
 

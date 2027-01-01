@@ -13,6 +13,8 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.Preorder.Finsupp
 
+import Mathlib.Algebra.Order.Monoid.Unbundled.Units
+
 /-!
 # Pointwise order on finitely supported functions
 
@@ -210,20 +212,53 @@ instance instSMulPosReflectLT [SMulPosReflectLT α β] : SMulPosReflectLT α (ι
 
 end SMulWithZero
 
+section AddMono
+variable [AddZeroClass α]
+
+section LE
+variable [LE α]
+
+instance [AddLeftMono α] : AddLeftMono (ι →₀ α) where
+  elim _ _ _ h i := add_le_add_right (h i) _
+
+instance [AddRightMono α] : AddRightMono (ι →₀ α) where
+  elim _ _ _ h i := add_le_add_left (h i) _
+
+end LE
+
+section PartialOrder
+variable [PartialOrder α]
+
+instance [AddLeftStrictMono α] : AddLeftStrictMono (ι →₀ α) where
+  elim _ _ _ h := by
+    have := addLeftMono_of_addLeftStrictMono α
+    simp only [gt_iff_lt, lt_def, add_apply] at h ⊢
+    obtain ⟨h, i, hi⟩ := h
+    exact ⟨add_le_add_right (h ·) _, ⟨i, add_lt_add_right hi _⟩⟩
+
+instance [AddRightStrictMono α] : AddRightStrictMono (ι →₀ α) where
+  elim _ _ _ h := by
+    have := addRightMono_of_addRightStrictMono α
+    simp only [gt_iff_lt, lt_def, add_apply] at h ⊢
+    obtain ⟨h, i, hi⟩ := h
+    exact ⟨add_le_add_left (h ·) _, ⟨i, add_lt_add_left hi _⟩⟩
+
+end PartialOrder
+
+end AddMono
+
 section PartialOrder
 
-variable [AddCommMonoid α] [PartialOrder α] {f g : ι →₀ α}
+variable [AddMonoid α] [PartialOrder α] [IsBotZeroClass α] {f g : ι →₀ α}
 
-instance orderBot [IsBotZeroClass α] : OrderBot (ι →₀ α) where
+instance orderBot : OrderBot (ι →₀ α) where
   bot := 0
   bot_le := by simp [le_def]
 
-instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
+instance : IsBotZeroClass (ι →₀ α) where
   isBot_zero := isBot_bot
 
-variable [CanonicallyOrderedAdd α]
-
-theorem add_eq_zero_iff (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
+theorem add_eq_zero_iff [AddLeftMono α] (f g : ι →₀ α) : f + g = 0 ↔ f = 0 ∧ g = 0 := by
   simp [DFunLike.ext_iff, forall_and]
 
 theorem le_iff' (f g : ι →₀ α) {s : Finset ι} (hf : f.support ⊆ s) :
@@ -251,7 +286,49 @@ instance decidableLT [DecidableLE α] : DecidableLT (ι →₀ α) :=
 theorem single_le_iff {i : ι} {x : α} {f : ι →₀ α} : single i x ≤ f ↔ x ≤ f i :=
   (le_iff' _ _ support_single_subset).trans <| by simp
 
-variable [Sub α] [OrderedSub α] {f g : ι →₀ α} {i : ι} {a b : α}
+end PartialOrder
+
+section CanonicallyOrderedAdd
+
+variable [AddMonoid α] [PartialOrder α]
+
+instance [IsBotZeroClass α] [ExistsAddOfLE α] [AddLeftMono α] : ExistsAddOfLE (ι →₀ α) where
+  exists_add_of_le {a b} h := by
+    classical
+    use ⟨{i ∈ b.support | (Classical.choose (exists_add_of_le (h i))) ≠ 0},
+      fun i ↦ Classical.choose (exists_add_of_le (h i)),
+        by
+        intro i
+        have hi := Classical.choose_spec (exists_add_of_le (h i))
+        simp only [ne_eq, Finset.mem_filter, Finsupp.mem_support_iff, and_iff_right_iff_imp]
+        exact (fun h ↦ (add_eq_zero_iff_of_nonneg_left zero_le zero_le).mp (hi.symm.trans h)|>.2).mt
+      ⟩
+    ext i
+    simp only [FunLike.coe_add, Finsupp.coe_mk, Pi.add_apply]
+    exact Classical.choose_spec (exists_add_of_le (h i))
+
+instance [CanonicallyOrderedAdd α] : CanonicallyOrderedAdd (ι →₀ α) where
+  le_add_self _ _ _ := le_add_self
+  le_self_add := fun _f _g _x => le_self_add
+
+/--
+The support of a sum is the union of the supports, when the coefficients satisfy
+`CanonicallyOrderedAdd`.
+
+In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
+which holds in any `AddZeroClass`.
+-/
+lemma support_add_eq_union [CanonicallyOrderedAdd α] {f1 f2 : ι →₀ α} [DecidableEq ι] :
+    (f1 + f2).support = f1.support ∪ f2.support :=
+  le_antisymm support_add <| Finset.union_subset
+    (support_mono le_self_add) (support_mono le_add_self)
+
+end CanonicallyOrderedAdd
+
+section OrderedSub
+
+variable [AddCommMonoid α] [PartialOrder α] [IsBotZeroClass α] [Sub α] [OrderedSub α]
+  {f g : ι →₀ α} {i : ι} {a b : α}
 
 /-- This is called `tsub` for truncated subtraction, to distinguish it with subtraction in an
 additive group. -/
@@ -260,11 +337,6 @@ instance tsub : Sub (ι →₀ α) :=
 
 instance orderedSub : OrderedSub (ι →₀ α) :=
   ⟨fun _n _m _k => forall_congr' fun _x => tsub_le_iff_right⟩
-
-instance [AddLeftMono α] : CanonicallyOrderedAdd (ι →₀ α) where
-  exists_add_of_le := fun {f g} h => ⟨g - f, ext fun x => (add_tsub_cancel_of_le <| h x).symm⟩
-  le_add_self _ _ _ := le_add_self
-  le_self_add := fun _f _g _x => le_self_add
 
 @[simp, norm_cast] lemma coe_tsub (f g : ι →₀ α) : ⇑(f - g) = f - g := rfl
 
@@ -298,19 +370,7 @@ lemma embDomain_tsub (f : ι ↪ κ) (f1 f2 : ι →₀ α) :
     (f1 - f2).embDomain f = f1.embDomain f - f2.embDomain f := by
   simp_rw [embDomain_eq_mapDomain, mapDomain_tsub f.injective]
 
-/--
-The support of a sum is the union of the supports, when the coefficients satisfy
-`CanonicallyOrderedAdd`.
-
-In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
-which holds in any `AddZeroClass`.
--/
-lemma support_add_eq_union {f1 f2 : ι →₀ α} [DecidableEq ι] :
-    (f1 + f2).support = f1.support ∪ f2.support :=
-  le_antisymm support_add <| Finset.union_subset
-    (support_mono le_self_add) (support_mono le_add_self)
-
-end PartialOrder
+end OrderedSub
 
 section LinearOrder
 

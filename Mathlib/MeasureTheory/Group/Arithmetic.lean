@@ -305,7 +305,7 @@ instance {E} [MeasurableSpace E] [AddGroup E] [MeasurableSingletonClass E] [Meas
   measurability
 
 instance {β : Type*} [AddCommMonoid β] [PartialOrder β]
-    [CanonicallyOrderedAdd β] [Sub β] [OrderedSub β]
+    [IsBotZeroClass β] [Sub β] [OrderedSub β]
     {_ : MeasurableSpace β} [MeasurableSub₂ β] [MeasurableSingletonClass β] :
     MeasurableEq β := by
   constructor

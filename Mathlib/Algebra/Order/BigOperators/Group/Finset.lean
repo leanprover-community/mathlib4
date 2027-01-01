@@ -476,17 +476,18 @@ theorem card_le_card_biUnion_add_one {s : Finset ι} {f : ι → Finset α} (hf 
 
 end DoubleCounting
 
-section CanonicallyOrderedMul
+section IsOrderedMonoid
 
-variable [CommMonoid M] [Preorder M] [CanonicallyOrderedMul M] {f : ι → M} {s t : Finset ι}
+variable [CommMonoid M] [Preorder M] [IsBotOneClass M] [IsOrderedMonoid M] {f : ι → M}
+  {s t : Finset ι}
 
-/-- In a canonically-ordered monoid, a product bounds each of its terms.
+/-- In an ordered monoid, a product bounds each of its terms.
 
 See also `Finset.single_le_prod'`. -/
-@[to_additive /-- In a canonically-ordered additive monoid, a sum bounds each of its terms.
+@[to_additive /-- In an ordered additive monoid, a sum bounds each of its terms.
 
 See also `Finset.single_le_sum`. -/]
-lemma single_le_prod_of_canonicallyOrdered {i : ι} (hi : i ∈ s) :
+lemma single_le_prod_of_isOrdered {i : ι} (hi : i ∈ s) :
     f i ≤ ∏ j ∈ s, f j :=
   single_le_prod (fun _ _ ↦ one_le) hi
 
@@ -517,8 +518,8 @@ theorem prod_le_prod_of_ne_one (h : ∀ x ∈ s, f x ≠ 1 → x ∈ t) :
 @[deprecated (since := "2026-09-01")] alias prod_le_prod_of_ne_one' := prod_le_prod_of_ne_one
 
 @[to_additive sum_pos_iff]
-lemma one_lt_prod_iff {ι M : Type*} [CommMonoid M] [PartialOrder M] [CanonicallyOrderedMul M]
-    {f : ι → M} {s : Finset ι} : 1 < ∏ x ∈ s, f x ↔ ∃ x ∈ s, 1 < f x :=
+lemma one_lt_prod_iff {ι M : Type*} [CommMonoid M] [PartialOrder M] [IsOrderedMonoid M]
+    [IsBotOneClass M] {f : ι → M} {s : Finset ι} : 1 < ∏ x ∈ s, f x ↔ ∃ x ∈ s, 1 < f x :=
   Finset.one_lt_prod_iff_of_one_le <| fun _ _ => one_le
 
 /-- In a canonically-ordered monoid, if `S'` is contained in `(S.erase d) ∪ {d'}` and
@@ -527,8 +528,8 @@ lemma one_lt_prod_iff {ι M : Type*} [CommMonoid M] [PartialOrder M] [Canonicall
 `(S.erase d) ∪ {d'}` and `f d' < f d` for some `d ∈ S`, then the sum of `f` over `S'` is
 strictly less than over `S`. -/]
 lemma prod_lt_prod_of_subset_erase_union_singleton {ι M : Type*} [DecidableEq ι] [CommMonoid M]
-    [PartialOrder M] [CanonicallyOrderedMul M] [MulLeftStrictMono M] {S S' : Finset ι} {f : ι → M}
-    {d d' : ι} (hd_mem : d ∈ S) (hS' : S' ⊆ S.erase d ∪ {d'}) (hlt : f d' < f d) :
+    [PartialOrder M] [IsBotOneClass M] [IsOrderedMonoid M] [MulLeftStrictMono M] {S S' : Finset ι}
+    {f : ι → M} {d d' : ι} (hd_mem : d ∈ S) (hS' : S' ⊆ S.erase d ∪ {d'}) (hlt : f d' < f d) :
     ∏ x ∈ S', f x < ∏ x ∈ S, f x := by
   have hd_not : d ∉ S' := fun hd ↦ (Finset.mem_union.mp (hS' hd)).elim
     (fun h ↦ (Finset.mem_erase.mp h).1 rfl)
@@ -551,7 +552,7 @@ lemma prod_lt_prod_of_subset_erase_union_singleton {ι M : Type*} [DecidableEq �
       _ < (∏ x ∈ S.erase d, f x) * f d := mul_lt_mul_right hlt _
       _ = ∏ x ∈ S, f x := Finset.prod_erase_mul S f hd_mem
 
-end CanonicallyOrderedMul
+end IsOrderedMonoid
 
 section OrderedCancelCommMonoid
 

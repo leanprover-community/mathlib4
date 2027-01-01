@@ -585,13 +585,12 @@ end AddCommMonoid
 
 section OrderedAddCommMonoid
 
-variable [AddCommMonoid M] [PartialOrder M]
-  {w : σ → M} (φ : MvPolynomial σ R)
+variable [AddCommMonoid M] {w : σ → M} (φ : MvPolynomial σ R)
 
-/-- If `M` is canonically ordered, then the `weightedHomogeneousComponent` of weighted degree `0`
+/-- If `M` is ordered, then the `weightedHomogeneousComponent` of weighted degree `0`
 of a polynomial is its constant coefficient. -/
 @[simp]
-theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDiv M]
+theorem weightedHomogeneousComponent_zero [Subsingleton (AddUnits M)] [HasUniqueDiv M]
     (hw : ∀ i : σ, w i ≠ 0) :
     weightedHomogeneousComponent w 0 φ = C (φ.coeff 0) := by
   classical
@@ -610,14 +609,13 @@ theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDi
 def NonTorsionWeight (w : σ → M) :=
   ∀ n x, n • w x = (0 : M) → n = 0
 
-omit [PartialOrder M] in
 theorem nonTorsionWeight_of [HasUniqueDiv M] (hw : ∀ i : σ, w i ≠ 0) :
     NonTorsionWeight w :=
   fun _ x hnx => (smul_eq_zero_iff_left (hw x)).mp hnx
 
 /-- If `w` is a nontorsion weight function, then the finitely supported function `m : σ →₀ ℕ`
   has weighted degree zero if and only if `∀ x : σ, m x = 0`. -/
-theorem weightedDegree_eq_zero_iff [CanonicallyOrderedAdd M]
+theorem weightedDegree_eq_zero_iff [Subsingleton (AddUnits M)]
     (hw : NonTorsionWeight w) {m : σ →₀ ℕ} :
     weight w m = 0 ↔ ∀ x : σ, m x = 0 := by
   simp_rw [weight, LinearMap.toAddMonoidHom_coe, linearCombination_apply]
@@ -635,7 +633,7 @@ end OrderedAddCommMonoid
 
 section LinearOrderedAddCommMonoid
 
-variable [AddCommMonoid M] [LinearOrder M] [OrderBot M] [CanonicallyOrderedAdd M]
+variable [AddCommMonoid M] [LinearOrder M] [OrderBot M] [IsBotZeroClass M]
   {w : σ → M}
 
 /-- A multivariate polynomial is weighted homogeneous of weighted degree zero if and only if
@@ -649,7 +647,8 @@ theorem isWeightedHomogeneous_zero_iff_weightedTotalDegree_eq_zero {p : MvPolyno
 
 /-- If `w` is a nontorsion weight function, then a multivariate polynomial has weighted total
   degree zero if and only if for every `m ∈ p.support` and `x : σ`, `m x = 0`. -/
-theorem weightedTotalDegree_eq_zero_iff (hw : NonTorsionWeight w) (p : MvPolynomial σ R) :
+theorem weightedTotalDegree_eq_zero_iff [IsOrderedAddMonoid M]
+    (hw : NonTorsionWeight w) (p : MvPolynomial σ R) :
     p.weightedTotalDegree w = 0 ↔ ∀ (m : σ →₀ ℕ) (_ : m ∈ p.support) (x : σ), m x = 0 := by
   rw [← isWeightedHomogeneous_zero_iff_weightedTotalDegree_eq_zero, IsWeightedHomogeneous]
   apply forall_congr'
