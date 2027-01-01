@@ -94,7 +94,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
       | add _ _ hx hy => rw [map_add, map_add, map_add, add_add_add_comm, hx, hy]
       | ι_mul _ _ hx =>
         rw [foldr'_ι_mul, foldr'_ι_mul, foldr'_ι_mul, hx]
-        simp [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
+        simp [sub_add_sub_comm, mul_add, add_smul]
   map_smul' c d :=
     LinearMap.ext fun x => by
       rw [smul_apply, RingHom.id_apply]
