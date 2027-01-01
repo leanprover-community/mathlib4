@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Positivity
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hasse derivative of polynomials
 
@@ -41,7 +38,7 @@ in `Mathlib/Algebra/Polynomial/Taylor.lean`.
 
 ## References
 
-https://math.fontein.de/2009/08/12/the-hasse-derivative/
+{url}`https://math.fontein.de/2009/08/12/the-hasse-derivative/`
 -/
 
 @[expose] public section
@@ -50,7 +47,7 @@ noncomputable section
 
 namespace Polynomial
 
-open Nat Polynomial
+open Nat
 
 open Function
 
@@ -62,14 +59,14 @@ def hasseDeriv (k : ℕ) : R[X] →ₗ[R] R[X] :=
   lsum fun i => monomial (i - k) ∘ₗ DistribSMul.toLinearMap R R (i.choose k)
 
 theorem hasseDeriv_apply :
-    hasseDeriv k f = f.sum fun i r => monomial (i - k) (↑(i.choose k) * r) := by
+    hasseDeriv k f = f.coeff.sum fun i r => monomial (i - k) (↑(i.choose k) * r) := by
   dsimp [hasseDeriv]
   simp
 
 theorem hasseDeriv_coeff (n : ℕ) :
     (hasseDeriv k f).coeff n = (n + k).choose k * f.coeff (n + k) := by
-  rw [hasseDeriv_apply, coeff_sum, sum_def, Finset.sum_eq_single (n + k), coeff_monomial,
-    Finsupp.single_apply]
+  rw [hasseDeriv_apply, AddMonoidAlgebra.coeff_finsuppSum, Finsupp.sum_apply, Finsupp.sum,
+    Finset.sum_eq_single (n + k), coeff_monomial, Finsupp.single_apply]
   · simp
   · #adaptation_note
     /-- Prior to nightly-2025-08-14, this was working as
@@ -83,7 +80,7 @@ theorem hasseDeriv_coeff (n : ℕ) :
     simp only [notMem_support_iff.mp h, monomial_zero_right, mul_zero, coeff_zero]
 
 theorem hasseDeriv_zero' : hasseDeriv 0 f = f := by
-  simp only [hasseDeriv_apply, Nat.sub_zero, choose_zero_right, cast_one, one_mul, sum_monomial_eq]
+  simp [hasseDeriv_apply]
 
 @[simp]
 theorem hasseDeriv_zero : @hasseDeriv R _ 0 = LinearMap.id :=
@@ -91,7 +88,7 @@ theorem hasseDeriv_zero : @hasseDeriv R _ 0 = LinearMap.id :=
 
 theorem hasseDeriv_eq_zero_of_lt_natDegree (p : R[X]) (n : ℕ) (h : p.natDegree < n) :
     hasseDeriv n p = 0 := by
-  rw [hasseDeriv_apply, sum_def]
+  rw [hasseDeriv_apply, Finsupp.sum]
   refine Finset.sum_eq_zero fun x hx => ?_
   simp [Nat.choose_eq_zero_of_lt ((le_natDegree_of_mem_supp _ hx).trans_lt h)]
 
@@ -108,12 +105,11 @@ theorem hasseDeriv_monomial (n : ℕ) (r : R) :
     hasseDeriv k (monomial n r) = monomial (n - k) (↑(n.choose k) * r) := by
   ext i
   simp only [hasseDeriv_coeff, coeff_monomial, Finsupp.single_apply]
-  by_cases hnik : n = i + k
+  by_cases! hnik : n = i + k
   · grind
-  · rw [ite_eq_right hnik, mul_zero]
+  · rw [ite_eq_right hnik.symm, mul_zero]
     by_cases! hkn : k ≤ n
-    · rw [← tsub_eq_iff_eq_add_of_le hkn] at hnik
-      rw [ite_eq_right hnik]
+    · rw [ite_eq_right (by lia)]
     · rw [Nat.choose_eq_zero_of_lt hkn, Nat.cast_zero, zero_mul, ite_self]
 
 theorem hasseDeriv_C (r : R) (hk : 0 < k) : hasseDeriv k (C r) = 0 := by
@@ -139,7 +135,7 @@ theorem factorial_smul_hasseDeriv : ⇑(k ! • @hasseDeriv R _ k) = (@derivativ
   | succ k ih => ?_
   ext f n : 3
   rw [iterate_succ_apply', ← ih]
-  simp only [LinearMap.smul_apply, AddMonoidAlgebra.coeff_smul_apply, LinearMap.map_smul_of_tower,
+  simp only [smul_apply, AddMonoidAlgebra.coeff_smul_apply, LinearMap.map_smul_of_tower,
     coeff_derivative, hasseDeriv_coeff, ← @choose_symm_add _ k]
   simp only [nsmul_eq_mul, factorial_succ, mul_assoc, succ_eq_add_one, ← add_assoc,
     add_right_comm n 1 k, ← cast_succ]
@@ -157,9 +153,9 @@ theorem factorial_smul_hasseDeriv : ⇑(k ! • @hasseDeriv R _ k) = (@derivativ
 theorem hasseDeriv_comp (k l : ℕ) :
     (@hasseDeriv R _ k).comp (hasseDeriv l) = (k + l).choose k • hasseDeriv (k + l) := by
   ext i : 2
-  simp only [LinearMap.smul_apply, comp_apply, LinearMap.coe_comp, smul_monomial, hasseDeriv_apply,
-    mul_one, monomial_eq_zero_iff, sum_monomial_index, mul_zero, ←
-    tsub_add_eq_tsub_tsub, add_comm l k]
+  simp only [smul_apply, comp_apply, LinearMap.coe_comp, smul_monomial, hasseDeriv_apply, mul_one,
+    monomial_eq_zero_iff, coeff_monomial, Finsupp.sum_single_index, mul_zero,
+    ← tsub_add_eq_tsub_tsub, add_comm l k]
   rw_mod_cast [nsmul_eq_mul]
   rw [← Nat.cast_mul]
   congr 2
@@ -182,14 +178,14 @@ theorem hasseDeriv_comp (k l : ℕ) :
 theorem natDegree_hasseDeriv_le (p : R[X]) (n : ℕ) :
     natDegree (hasseDeriv n p) ≤ natDegree p - n := by
   classical
-    rw [hasseDeriv_apply, sum_def]
+    rw [hasseDeriv_apply, Finsupp.sum]
     refine (natDegree_sum_le _ _).trans ?_
     simp_rw [Function.comp, natDegree_monomial]
     rw [Finset.fold_ite, Finset.fold_const]
     · simp only [ite_self, max_eq_right, zero_le, Finset.fold_max_le, true_and, and_imp,
-        tsub_le_iff_right, mem_support_iff, Ne, Finset.mem_filter]
+        tsub_le_iff_right, Finset.mem_filter]
       intro x hx hx'
-      have hxp : x ≤ p.natDegree := le_natDegree_of_ne_zero hx
+      have hxp : x ≤ p.natDegree := le_natDegree_of_mem_supp x hx
       grind
     · simp
 
@@ -207,7 +203,7 @@ theorem natDegree_hasseDeriv [HasUniqueDiv R] (p : R[X]) (n : ℕ) :
 
 section
 
-open AddMonoidHom Finset.Nat
+open AddMonoidHom
 
 open Finset (antidiagonal mem_antidiagonal)
 
@@ -218,11 +214,11 @@ theorem hasseDeriv_mul (f g : R[X]) :
   change
     (compHom (D k)).comp Φ f g =
       ∑ ij ∈ antidiagonal k, ((compHom.comp ((compHom Φ) (D ij.1))).flip (D ij.2) f) g
-  simp only [← finsetSum_apply]
+  simp only [← sum_apply]
   congr 2
   clear f g
   ext m r n s : 4
-  simp only [Φ, D, finsetSum_apply, coe_mulLeft, coe_comp, flip_apply, Function.comp_apply,
+  simp only [Φ, D, sum_apply, coe_mulLeft, coe_comp, flip_apply, Function.comp_apply,
              hasseDeriv_monomial, LinearMap.toAddMonoidHom_coe, compHom_apply_apply,
              coe_mul, monomial_mul_monomial]
   have aux :

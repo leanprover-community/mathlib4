@@ -85,7 +85,8 @@ theorem FractionalIdeal.isPrincipal_of_unit_of_comap_mul_span_singleton_eq_top {
 /--
 An invertible fractional ideal of a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857 -/
+{url}`https://math.stackexchange.com/a/95857`
+-/
 theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommRing A]
     [Algebra R A] {S : Submonoid R} [IsLocalization S A] (hS : S ≤ R⁰)
     (hf : {I : Ideal R | I.IsMaximal}.Finite) (I I' : FractionalIdeal S A) (hinv : I * I' = 1) :
@@ -93,7 +94,6 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
   have hinv' := hinv
   rw [coeToSubmodule_ext_iff, coeToSubmodule_mul] at hinv
   let s := hf.toFinset
-  have := Classical.decEq (Ideal R)
   have coprime : ∀ M ∈ s, ∀ M' ∈ s.erase M, M ⊔ M' = ⊤ := by
     simp_rw [s, Finset.mem_erase, hf.mem_toFinset]
     rintro M hM M' ⟨hne, hM'⟩
@@ -144,9 +144,11 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
     simp_rw [Ideal.mem_iInf, Finset.mem_erase] at hu
     exact Submodule.mem_map_of_mem <| M.mul_mem_right _ <| hu M ⟨hM'.1.symm, hM⟩
 
-/-- An invertible ideal in a commutative ring with finitely many maximal ideals is principal.
+/--
+An invertible ideal in a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857 -/
+{url}`https://math.stackexchange.com/a/95857`
+-/
 theorem Ideal.IsPrincipal.of_finite_maximals_of_isUnit (hf : {I : Ideal R | I.IsMaximal}.Finite)
     {I : Ideal R} (hI : IsUnit (I : FractionalIdeal R⁰ (FractionRing R))) : I.IsPrincipal :=
   (IsLocalization.coeSubmodule_isPrincipal _ le_rfl).mp
@@ -213,7 +215,7 @@ theorem IsLocalization.OverPrime.mem_normalizedFactors_of_isPrime [IsDomain S]
     hpu (IsLocalRing.maximalIdeal _) ⟨this, _⟩, hpu (comap _ _) ⟨_, _⟩]
   · have : Algebra.IsIntegral (Localization.AtPrime p) Sₚ := ⟨isIntegral_localization⟩
     exact mt (Ideal.eq_bot_of_under_eq_bot) hP0
-  · exact Ideal.comap_isPrime (algebraMap (Localization.AtPrime p) Sₚ) P
+  · exact Ideal.comap_isPrime P (algebraMap (Localization.AtPrime p) Sₚ)
   · exact (IsLocalRing.maximalIdeal.isMaximal _).isPrime
   · rw [Ne, zero_eq_bot, Ideal.map_eq_bot_iff_of_injective]
     · assumption
@@ -225,8 +227,7 @@ theorem IsLocalization.OverPrime.mem_normalizedFactors_of_isPrime [IsDomain S]
 then the localization `Sₚ` of `S` at `p` is a PID. -/
 theorem IsDedekindDomain.isPrincipalIdealRing_localization_over_prime [IsDomain S] :
     IsPrincipalIdealRing Sₚ := by
-  let := Classical.decEq (Ideal Sₚ)
-  let := Classical.decPred fun P : Ideal Sₚ => P.IsPrime
+  classical
   refine
     IsPrincipalIdealRing.of_finite_primes
       (Set.Finite.ofFinset

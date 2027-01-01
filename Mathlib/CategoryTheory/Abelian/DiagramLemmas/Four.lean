@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Joël Riou
+Authors: Julia Himmel, Joël Riou
 -/
 module
 
@@ -24,11 +24,12 @@ A' --f'-> B' --g'-> C' --h'-> D' --i'-> E'
 ```
 
 We show:
-- the "mono" version of the four lemma: if `α` is an epimorphism and `β` and `δ` are monomorphisms,
+
+* the "mono" version of the four lemma: if `α` is an epimorphism and `β` and `δ` are monomorphisms,
   then `γ` is a monomorphism,
-- the "epi" version of the four lemma: if `β` and `δ` are epimorphisms and `ε` is a monomorphism,
+* the "epi" version of the four lemma: if `β` and `δ` are epimorphisms and `ε` is a monomorphism,
   then `γ` is an epimorphism,
-- the five lemma: if `α`, `β`, `δ` and `ε` are isomorphisms, then `γ` is an isomorphism.
+* the five lemma: if `α`, `β`, `δ` and `ε` are isomorphisms, then `γ` is an isomorphism.
 
 ## Implementation notes
 
@@ -277,7 +278,7 @@ theorem epi_of_epi_of_epi_of_epi (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1
   rw [ShortComplex.exact_iff_epi _ (by simp)]
   exact hR₁'
 
-open ZeroObject
+open scoped ZeroObject
 
 lemma isIso_of_epi_of_isIso (hR₁ : R₁.Exact) (hR₂ : R₂.Exact) (hR₁' : Epi (R₁.map' 1 2))
     (hR₂' : Epi (R₂.map' 1 2)) (h₀ : Epi (app' φ 0)) (h₁ : IsIso (app' φ 1)) :

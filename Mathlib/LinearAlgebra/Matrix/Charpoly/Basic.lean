@@ -24,7 +24,7 @@ See the file `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean` for corollaries 
 
 ## Implementation notes
 
-We follow a nice proof from http://drorbn.net/AcademicPensieve/2015-12/CayleyHamilton.pdf
+We follow a nice proof from {url}`http://drorbn.net/AcademicPensieve/2015-12/CayleyHamilton.pdf`
 -/
 
 @[expose] public section
@@ -35,14 +35,14 @@ universe u v w
 
 namespace Matrix
 
-open Finset Matrix Polynomial
+open Finset Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]
 variable (M₁₁ : Matrix m m R) (M₁₂ : Matrix m n R) (M₂₁ : Matrix n m R) (M₂₂ M : Matrix n n R)
 variable (i j : n)
 
-/-- The "characteristic matrix" of `M : Matrix n n R` is the matrix of polynomials $t I - M$.
+/-- The "characteristic matrix" of `M : Matrix n n R` is the matrix of polynomials `t I - M`.
 The determinant of this matrix is the characteristic polynomial.
 -/
 def charmatrix (M : Matrix n n R) : Matrix n n R[X] :=
@@ -95,9 +95,9 @@ theorem matPolyEquiv_charmatrix : matPolyEquiv (charmatrix M) = X - C M := by
   by_cases h : i = j
   · subst h
     rw [charmatrix_apply_eq, coeff_sub]
-    simp only [coeff_X, coeff_C]
+    simp only [coeff_X_apply, coeff_C_apply]
     split_ifs <;> simp
-  · rw [charmatrix_apply_ne _ _ _ h, coeff_X, coeff_neg, coeff_C, coeff_C]
+  · rw [charmatrix_apply_ne _ _ _ h, coeff_X_apply, coeff_neg, coeff_C_apply, coeff_C_apply]
     split_ifs <;> simp [h]
 
 lemma charmatrix_submatrix {b : m → n} (hf : b.Injective) :
@@ -140,7 +140,7 @@ lemma charmatrix_blockTriangular_iff {α : Type*} [Preorder α] {M : Matrix n n 
 
 alias ⟨BlockTriangular.of_charmatrix, BlockTriangular.charmatrix⟩ := charmatrix_blockTriangular_iff
 
-/-- The characteristic polynomial of a matrix `M` is given by $\det (t I - M)$. -/
+/-- The characteristic polynomial of a matrix `M` is given by $`\det (t I - M)`. -/
 @[wikidata Q849705]
 def charpoly (M : Matrix n n R) : R[X] :=
   (charmatrix M).det
@@ -222,7 +222,7 @@ lemma charpoly_of_isUpperTriangular [LinearOrder n] (M : Matrix n n R) (h : M.Is
 alias charpoly_of_upperTriangular := charpoly_of_isUpperTriangular
 
 -- This proof follows http://drorbn.net/AcademicPensieve/2015-12/CayleyHamilton.pdf
-/-- The **Cayley-Hamilton Theorem**, that the characteristic polynomial of a matrix,
+/-- The *Cayley-Hamilton Theorem*, that the characteristic polynomial of a matrix,
 applied to the matrix itself, is zero.
 
 This holds over any commutative ring.

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.PiTensorProduct.DFinsupp
 public import Mathlib.RingTheory.PiTensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on finitely supported functions.
 
@@ -22,7 +19,7 @@ set_option doc.verso.suggestions false
 
 namespace PiTensorProduct
 
-open PiTensorProduct TensorProduct
+open scoped TensorProduct
 
 attribute [local ext] TensorProduct.ext
 

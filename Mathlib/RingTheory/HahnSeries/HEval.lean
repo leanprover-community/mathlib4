@@ -34,7 +34,7 @@ open Finset Function
 
 noncomputable section
 
-variable {Γ R V α β : Type*}
+variable {Γ R V : Type*}
 
 namespace HahnSeries
 
@@ -46,9 +46,11 @@ variable [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [Comm
 
 variable [CommRing V] [Algebra R V]
 
-/-- A summable family given by scalar multiples of powers of a positive order Hahn series.
+/--
+A summable family given by scalar multiples of powers of a positive order Hahn series.
 
-The scalar multiples are given by the coefficients of a power series. -/
+The scalar multiples are given by the coefficients of a power series.
+-/
 abbrev powerSeriesFamily (x : V⟦Γ⟧) (f : PowerSeries R) : SummableFamily Γ V ℕ :=
   smulFamily (fun n => f.coeff n) (powers x)
 
@@ -118,7 +120,7 @@ theorem support_powerSeriesFamily_subset {x : V⟦Γ⟧} (a b : PowerSeries R) (
 theorem hsum_powerSeriesFamily_mul {x : V⟦Γ⟧} (a b : PowerSeries R) :
     (powerSeriesFamily x (a * b)).hsum =
     ((powerSeriesFamily x a).mul (powerSeriesFamily x b)).hsum := by
-  by_cases h : 0 < x.orderTop;
+  by_cases h : 0 < x.orderTop
   · ext g
     simp only [coeff_hsum_eq_sum, smulFamily_toFun, h, powers_of_orderTop_pos,
       HahnSeries.coeff_smul, mul_toFun, Algebra.mul_smul_comm, Algebra.smul_mul_assoc]

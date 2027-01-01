@@ -40,7 +40,7 @@ noncomputable section
 
 universe u
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace AddCommGrpCat
 
@@ -86,7 +86,8 @@ instance : free.{u}.IsLeftAdjoint :=
 instance : (forget AddCommGrpCat.{u}).IsRightAdjoint :=
   ⟨_, ⟨adj⟩⟩
 
-/-- As an example, we now give a high-powered proof that
+/--
+As an example, we now give a high-powered proof that
 the monomorphisms in `AddCommGroup` are just the injective functions.
 
 (This proof works in all universes.)

@@ -17,7 +17,8 @@ permutation disjoint from every factor is disjoint from the product.
 
 public section
 
-open Equiv Finset Function
+open Finset
+open scoped Function
 
 namespace Equiv.Perm
 

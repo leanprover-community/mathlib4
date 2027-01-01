@@ -9,18 +9,16 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `L^p`-seminorms on `count` and `dirac`
 -/
 
 public section
 
-open MeasureTheory Measure ENNReal Set Filter
+open MeasureTheory Measure Filter
+open scoped ENNReal
 variable {α ε : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
-  [TopologicalSpace ε] [ContinuousENorm ε] {f : α → ε} {p : ℝ≥0∞} {x : α}
+  [TopologicalSpace ε] [ContinuousENorm ε] {f : α → ε} {p : ℝ≥0∞}
 
 namespace MeasureTheory
 

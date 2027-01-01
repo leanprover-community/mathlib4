@@ -29,8 +29,6 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 variable {l m n o p q : Type*} {m' n' p' : o → Type*}
 variable {R : Type*} {α : Type*} {β : Type*}
 
-open Matrix
-
 namespace Matrix
 
 theorem dotProduct_block [Fintype m] [Fintype n] [Mul α] [AddCommMonoid α] (v w : m ⊕ n → α) :
@@ -335,7 +333,8 @@ section Zero
 
 variable [Zero α] [Zero β]
 
-/-- `Matrix.blockDiagonal M` turns a homogeneously-indexed collection of matrices
+/--
+`Matrix.blockDiagonal M` turns a homogeneously-indexed collection of matrices
 `M : o → Matrix m n α'` into an `m × o`-by-`n × o` block matrix which has the entries of `M` along
 the diagonal and zero elsewhere.
 
@@ -472,9 +471,11 @@ end BlockDiagonal
 
 section BlockDiag
 
-/-- Extract a block from the diagonal of a block diagonal matrix.
+/--
+Extract a block from the diagonal of a block diagonal matrix.
 
-This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal`. -/
+This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal`.
+-/
 def blockDiag (M : Matrix (m × o) (n × o) α) (k : o) : Matrix m n α :=
   of fun i j => M (i, k) (j, k)
 
@@ -499,7 +500,7 @@ theorem blockDiag_conjTranspose {α : Type*} [Star α]
 
 section Zero
 
-variable [Zero α] [Zero β]
+variable [Zero α]
 
 @[simp]
 theorem blockDiag_zero : blockDiag (0 : Matrix (m × o) (n × o) α) = 0 :=
@@ -577,11 +578,13 @@ section Zero
 
 variable [Zero α] [Zero β]
 
-/-- `Matrix.blockDiagonal' M` turns `M : Π i, Matrix (m i) (n i) α` into a
+/--
+`Matrix.blockDiagonal' M` turns `M : Π i, Matrix (m i) (n i) α` into a
 `Σ i, m i`-by-`Σ i, n i` block matrix which has the entries of `M` along the diagonal
 and zero elsewhere.
 
-This is the dependently-typed version of `Matrix.blockDiagonal`. -/
+This is the dependently-typed version of `Matrix.blockDiagonal`.
+-/
 def blockDiagonal' (M : ∀ i, Matrix (m' i) (n' i) α) : Matrix (Σ i, m' i) (Σ i, n' i) α :=
   of
     (fun ⟨k, i⟩ ⟨k', j⟩ => if h : k = k' then M k i (cast congr(n' $h.symm) j) else 0 :
@@ -730,9 +733,11 @@ end BlockDiagonal'
 
 section BlockDiag'
 
-/-- Extract a block from the diagonal of a block diagonal matrix.
+/--
+Extract a block from the diagonal of a block diagonal matrix.
 
-This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal'`. -/
+This is the block form of `Matrix.diag`, and the left-inverse of `Matrix.blockDiagonal'`.
+-/
 def blockDiag' (M : Matrix (Σ i, m' i) (Σ i, n' i) α) (k : o) : Matrix (m' k) (n' k) α :=
   of fun i j => M ⟨k, i⟩ ⟨k, j⟩
 
@@ -757,7 +762,7 @@ theorem blockDiag'_conjTranspose {α : Type*} [Star α]
 
 section Zero
 
-variable [Zero α] [Zero β]
+variable [Zero α]
 
 @[simp]
 theorem blockDiag'_zero : blockDiag' (0 : Matrix (Σ i, m' i) (Σ i, n' i) α) = 0 :=
@@ -853,7 +858,7 @@ end Matrix
 
 section Maps
 
-variable {R α β ι : Type*}
+variable {R α β : Type*}
 
 lemma Matrix.map_toSquareBlock
     (f : α → β) {M : Matrix m m α} {ι} {b : m → ι} {i : ι} :

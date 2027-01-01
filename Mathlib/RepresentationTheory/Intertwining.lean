@@ -129,9 +129,12 @@ def range (f : IntertwiningMap ρ σ) : Subrepresentation σ where
   apply_mem_toSubmodule g {w} := fun ⟨v, hv⟩ ↦ ⟨(ρ g) v, by
     simp [f.isIntertwining, (f.toLinearMap_apply _ _ _).symm.trans hv]⟩
 
-@[simp]
 lemma mem_range (f : IntertwiningMap ρ σ) (w : W) :
     w ∈ f.range ↔ ∃ v, f v = w := Iff.rfl
+
+@[simp]
+lemma mem_range' (f : IntertwiningMap ρ σ) (w : W) :
+    w ∈ f.range ↔ w ∈ Set.range ⇑f := Iff.rfl
 
 /-- The kernel of an intertwining map from `V` to `W` as a subrepresentation of `V`. -/
 @[simps]
@@ -151,7 +154,7 @@ lemma toLinearMap_sum {ι : Type*} (s : Finset ι) (f : ι → IntertwiningMap �
 
 lemma sum_apply {ι : Type*} (s : Finset ι) (f : ι → IntertwiningMap ρ σ) (v : V) :
     (∑ i ∈ s, f i) v = ∑ i ∈ s, f i v := by
-  simp [← toLinearMap_apply _ _ (∑ _ ∈ s, _), toLinearMap_sum, LinearMap.sum_apply]
+  simp [← toLinearMap_apply _ _ (∑ _ ∈ s, _), toLinearMap_sum]
 
 section group
 
@@ -204,13 +207,17 @@ def id : IntertwiningMap ρ ρ where
 @[simp]
 lemma toLinearMap_id : (id ρ).toLinearMap = LinearMap.id := rfl
 
+@[simp] lemma mk_id (h) : (⟨LinearMap.id, h⟩ : IntertwiningMap ρ ρ) = id ρ := rfl
+
 @[simp] lemma coe_id : ⇑(id ρ) = _root_.id := rfl
 @[simp high] lemma id_apply (v : V) : id ρ v = v := rfl
 
 variable {ρ σ τ} in
-/-- Composition of intertwining maps.
+/--
+Composition of intertwining maps.
 
-A convenience variant of `IntertwiningMap.llcomp` for use in dot notation. -/
+A convenience variant of `IntertwiningMap.llcomp` for use in dot notation.
+-/
 def comp (f : IntertwiningMap σ τ) (g : IntertwiningMap ρ σ) : IntertwiningMap ρ τ where
   __ := f.toLinearMap ∘ₗ g.toLinearMap
   isIntertwining' := by simp [LinearMap.comp_assoc, g.isIntertwining', f.isIntertwining_assoc]
@@ -474,7 +481,7 @@ end non_comm
 
 variable {A G V W U : Type*} [CommSemiring A] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
   [AddCommMonoid U] [Module A V] [Module A W] [Module A U] (ρ : Representation A G V)
-  (σ : Representation A G W) (τ : Representation A G U) (f : V →ₗ[A] W)
+  (σ : Representation A G W) (τ : Representation A G U)
 
 variable {ρ σ} in
 theorem Equiv.conj_apply_self (g : G) (φ : Equiv ρ σ) : φ.conj (ρ g) = σ g := by
@@ -508,7 +515,7 @@ instance : Module A (IntertwiningMap ρ σ) :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -530,7 +537,7 @@ instance-implicit arguments would otherwise receive.
 
 With no `CompatibleSMul` instance found, the rewrite does not fire and `simp` makes no progress.
 
-Potential fix: mark `asModule` implicit-reducible *at its definition site*. Then
+Potential fix: mark `asModule` implicit-reducible _at its definition site_. Then
 `respectTransparency false` becomes obsolete, and once it is removed, `instanceSearchTypes false`
 can go as well: `asModule` being implicit-reducible, the `instModuleAsModule._aux_1` constant
 becomes implicit-reducible as well. The reason for this is that `instModuleAsModule`'s definition
@@ -601,7 +608,7 @@ instance : Monoid (IntertwiningMap ρ ρ) :=
     (fun f n => by
       induction n with
       | zero => rfl
-      | succ n ih => simp only [pow_succ, coe_mul, show f ^ (n + 1) = f ^ n * f from rfl, ih])
+      | succ n ih => simp [pow_succ, show f ^ (n + 1) = f ^ n * f from rfl, ih])
 
 instance : NatCast (IntertwiningMap ρ ρ) where
   natCast n := n • (1 : IntertwiningMap ρ ρ)
@@ -856,19 +863,14 @@ end Monoid
 
 namespace Equiv
 
-section Group
-
-variable {G k V W : Type*} [Group G] [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
-    (ρ : Representation k G V) (σ : Representation k G W)
-
 /-- dualTensorHom as an equivalence of representations. -/
-@[simps!] noncomputable def dualTensorHom : Equiv (tprod ρ.dual σ) (linHom ρ σ) where
+@[simps!] noncomputable def dualTensorHom {G k V W : Type*} [Group G] [CommRing k] [AddCommGroup V]
+    [Module k V] [AddCommGroup W] [Module k W] [Module.Projective k V] [Module.Finite k V]
+    (ρ : Representation k G V) (σ : Representation k G W) :
+    Equiv (tprod ρ.dual σ) (linHom ρ σ) where
   toLinearEquiv := dualTensorHomEquiv (R := k) (M := V) (N := W)
   isIntertwining' g := by
     ext v' w v; simp [Module.Dual.transpose_apply]
-
-end Group
 
 end Equiv
 

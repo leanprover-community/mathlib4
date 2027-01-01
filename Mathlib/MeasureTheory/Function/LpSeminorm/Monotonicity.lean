@@ -7,20 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotonicity and ℒp seminorms
 -/
 
 public section
 
-open TopologicalSpace MeasureTheory Filter
+open MeasureTheory Filter
 
 open scoped NNReal ENNReal ComplexConjugate
 
-variable {α E F G : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ : Measure α}
+variable {α E F G : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
 
 namespace MeasureTheory
@@ -72,7 +69,7 @@ theorem eLpNorm'_le_mul_eLpNorm'_of_ae_le_mul {f : α → ε} {c : ℝ≥0∞} {
   · by_cases hg' : eLpNorm' g p μ = 0
     · have : ∀ᵐ (x : α) ∂μ, ‖g x‖ₑ = 0 := by
         simp only [eLpNorm'_eq_lintegral_eNorm, one_div, ENNReal.rpow_eq_zero_iff, inv_pos, hp,
-          and_true, inv_neg'', hp', and_false, or_false] at hg'
+          and_true, inv_neg_iff, hp', and_false, or_false] at hg'
         rw [MeasureTheory.lintegral_eq_zero_iff' (by fun_prop)] at hg'
         exact hg'.mono fun x hx ↦ by simpa [hp, hp'] using hx
       have : ∀ᵐ (x : α) ∂μ, ‖f x‖ₑ = 0 := (this.and h).mono fun x ⟨h, h'⟩ ↦ by simp_all

@@ -13,9 +13,6 @@ public import Mathlib.Basic.Logic.Basic  -- shake: keep (dependency of tactic ou
 public import Mathlib.Tactic.CasesM
 public import Mathlib.Tactic.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `tauto` tactic
 -/
@@ -24,7 +21,7 @@ public meta section
 
 namespace Mathlib.Tactic.Tauto
 
-open Lean Elab.Tactic Parser.Tactic Lean.Meta MVarId Batteries.Tactic
+open Lean Elab.Tactic Parser.Tactic Lean.Meta MVarId
 open Qq
 
 initialize registerTraceClass `tauto

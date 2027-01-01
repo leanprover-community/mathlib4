@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # AB axioms in functor categories
 
@@ -24,7 +21,7 @@ public section
 
 namespace CategoryTheory
 
-open CategoryTheory Limits Opposite
+open Limits
 
 variable {A C J : Type*} [Category* A] [Category* C] [Category* J]
 

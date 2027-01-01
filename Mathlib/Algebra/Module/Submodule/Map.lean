@@ -273,6 +273,10 @@ section submoduleOf
 def submoduleOf (p q : Submodule R M) : Submodule R q :=
   Submodule.comap q.subtype p
 
+@[simp] lemma mem_submoduleOf {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
+    {p q : Submodule R M} {x : q} : x ∈ p.submoduleOf q ↔ (x : M) ∈ p :=
+  Iff.rfl
+
 theorem map_subtype_submoduleOf (p q : Submodule R M) :
     map q.subtype (p.submoduleOf q) = p ⊓ q := by
   ext; simp [submoduleOf]
@@ -523,7 +527,7 @@ variable [AddCommMonoid V₂] [Module K V₂]
 
 theorem comap_smul (f : V →ₗ[K] V₂) (p : Submodule K V₂) (a : K) (h : a ≠ 0) :
     p.comap (a • f) = p.comap f := by
-  ext b; simp only [Submodule.mem_comap, p.smul_mem_iff h, LinearMap.smul_apply]
+  ext b; simp [p.smul_mem_iff h]
 
 protected theorem map_smul (f : V →ₗ[K] V₂) (p : Submodule K V) (a : K) (h : a ≠ 0) :
     p.map (a • f) = p.map f :=
@@ -605,7 +609,7 @@ theorem orderIsoMapComap_symm_apply' (e : M ≃ₛₗ[τ₁₂] M₂) (p : Submo
 
 theorem inf_comap_le_comap_add (f₁ f₂ : M →ₛₗ[τ₁₂] M₂) :
     comap f₁ q ⊓ comap f₂ q ≤ comap (f₁ + f₂) q := by
-  simp only [le_iff_mem_imp_mem, mem_comap, mem_inf, LinearMap.add_apply]
+  simp only [le_iff_mem_imp_mem, mem_comap, mem_inf, add_apply]
   exact fun _ h ↦ add_mem h.1 h.2
 
 lemma surjOn_iff_le_map [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {p : Submodule R M}
@@ -626,7 +630,7 @@ variable (p : Submodule R M) (q : Submodule R₂ M₂)
 variable (pₗ : Submodule S N) (qₗ : Submodule S N₂)
 
 theorem comap_le_comap_smul (f : M →ₛₗ[τ₁₂] M₂) (c : R₂) : comap f q ≤ comap (c • f) q := by
-  simp only [le_iff_mem_imp_mem, mem_comap, LinearMap.smul_apply]
+  simp only [le_iff_mem_imp_mem, mem_comap, smul_apply]
   exact fun _ h ↦ smul_mem _ _ h
 
 theorem map_smul_le_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) (c : R₂) :
@@ -634,7 +638,7 @@ theorem map_smul_le_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] 
   grw [map_le_iff_le_comap, ← comap_le_comap_smul (map f p) f c, ← map_le_iff_le_comap]
 
 /-- Given modules `N`, `N₂` over a commutative semiring, together with submodules `p ⊆ N`, `q ⊆ N₂`,
-the set of maps $\{f ∈ Hom(N, N₂) | f(p) ⊆ q \}$ is a submodule of `Hom(N, N₂)`. -/
+the set of maps $`\{f ∈ Hom(N, N₂) | f(p) ⊆ q \}` is a submodule of `Hom(N, N₂)`. -/
 def compatibleMaps : Submodule S (N →ₗ[S] N₂) where
   carrier := { fₗ | pₗ ≤ comap fₗ qₗ }
   zero_mem' := by simp
@@ -666,10 +670,12 @@ variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂]
 variable {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R}
 
-/-- The `LinearMap` from the preimage of a submodule to itself.
+/--
+The `LinearMap` from the preimage of a submodule to itself.
 
 This is the linear version of `AddMonoidHom.addSubmonoidComap`
-and `AddMonoidHom.addSubgroupComap`. -/
+and `AddMonoidHom.addSubgroupComap`.
+-/
 @[simps!]
 def submoduleComap (f : M →ₛₗ[σ₁₂] M₂) (q : Submodule R₂ M₂) : q.comap f →ₛₗ[σ₁₂] q :=
   f.restrict fun _ ↦ Submodule.mem_comap.1
@@ -681,13 +687,15 @@ theorem submoduleComap_surjective_of_surjective (f : M →ₛₗ[σ₁₂] M₂)
   apply Subtype.val_injective
   simp [hx]
 
-/-- A linear map between two modules restricts to a linear map from any submodule p of the
+/--
+A linear map between two modules restricts to a linear map from any submodule p of the
 domain onto the image of that submodule.
 
 This is the linear version of `AddMonoidHom.addSubmonoidMap` and `AddMonoidHom.addSubgroupMap`.
 
 TODO: Consider making this an `abbrev`, dropping its API, and renaming to something like
-`restrictSubmodule`. -/
+`restrictSubmodule`.
+-/
 def submoduleMap [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) :
     p →ₛₗ[σ₁₂] p.map f :=
   f.restrict fun x hx ↦ Submodule.mem_map.mpr ⟨x, hx, rfl⟩
@@ -719,7 +727,7 @@ theorem map_codRestrict [RingHomSurjective σ₂₁] (p : Submodule R M) (f : M�
 
 theorem comap_codRestrict (p : Submodule R M) (f : M₂ →ₛₗ[σ₂₁] M) (hf p') :
     comap (codRestrict p f hf) p' = comap f (map p.subtype p') :=
-  Submodule.ext fun x => ⟨fun h => ⟨⟨_, hf x⟩, h, rfl⟩, by rintro ⟨⟨_, _⟩, h, ⟨⟩⟩; exact h⟩
+  Submodule.ext fun x => ⟨fun h => ⟨⟨_, hf x⟩, h, rfl⟩, by rintro ⟨⟨-, _⟩, h, ⟨⟩⟩; exact h⟩
 
 theorem map_domRestrict [RingHomSurjective σ₂₁] (p : Submodule R₂ M₂) (f : M₂ →ₛₗ[σ₂₁] M) (p') :
     map (domRestrict f p) p' = map f (map p.subtype p') :=
@@ -729,13 +737,11 @@ theorem comap_domRestrict (p : Submodule R₂ M₂) (f : M₂ →ₛₗ[σ₂₁
     comap (domRestrict f p) p' = comap p.subtype (comap f p') :=
   comap_comp p.subtype f p'
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem map_restrict [RingHomSurjective σ₂₁] {p : Submodule R₂ M₂} {q : Submodule R M}
     {f : M₂ →ₛₗ[σ₂₁] M} (h : ∀ x ∈ p, f x ∈ q) (p') :
     map (f.restrict h) p' = comap q.subtype (map f (map p.subtype p')) := by
   rw [restrict_eq_codRestrict_domRestrict, map_codRestrict, map_domRestrict]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem comap_restrict {p : Submodule R₂ M₂} {q : Submodule R M} {f : M₂ →ₛₗ[σ₂₁] M}
     (h : ∀ x ∈ p, f x ∈ q) (p') :
     comap (f.restrict h) p' = comap p.subtype (comap f (map q.subtype p')) := by
@@ -759,12 +765,14 @@ variable {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPai
 variable (e : M ≃ₛₗ[σ₁₂] M₂)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A linear equivalence of two modules restricts to a linear equivalence from any submodule
+/--
+A linear equivalence of two modules restricts to a linear equivalence from any submodule
 `p` of the domain onto the image of that submodule.
 
 This is the linear version of `AddEquiv.submonoidMap` and `AddEquiv.subgroupMap`.
 
-This is `LinearEquiv.ofSubmodule'` but with `map` on the right instead of `comap` on the left. -/
+This is `LinearEquiv.ofSubmodule'` but with `map` on the right instead of `comap` on the left.
+-/
 def submoduleMap (p : Submodule R M) : p ≃ₛₗ[σ₁₂] ↥(p.map (e : M →ₛₗ[σ₁₂] M₂) : Submodule R₂ M₂) :=
   { ((e : M →ₛₗ[σ₁₂] M₂).domRestrict p).codRestrict (p.map (e : M →ₛₗ[σ₁₂] M₂)) fun x =>
       ⟨x, by

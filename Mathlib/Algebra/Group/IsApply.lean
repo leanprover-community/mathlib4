@@ -11,6 +11,8 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
+set_option doc.verso.libraryNote.warnOnMissing false
+
 /-! # Typeclasses for `FunLike` and algebraic operations
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.
@@ -20,9 +22,10 @@ negation are given by the pointwise operations, and moreover we provide classes 
 the identity and multiplication acting as composition.
 
 The algebraic `FunLike` typeclasses provide a `simp` lemma of the form `add_apply` and a `norm_cast`
-lemma `coe_add`. See note [IsApply classes] for how these classes are intended to be used.
+lemma `coe_add`. See {library_note}`IsApply classes` for how these classes are intended to be used.
 
 The following pointwise `Is*Apply` typeclasses are available:
+
 * `IsZeroApply`, `IsOneApply`: `0 x = 0` and `1 x = 1`, respectively
 * `IsAddApply`, `IsMulApply`: `(f + g) x = f x + g x` and `(f * g) x = f x * g x`, respectively
 * `IsSubApply`, `IsDivApply`: `(f - g) x = f x - g x` and `(f / g) x = f x / g x`, respectively
@@ -34,6 +37,7 @@ The following pointwise `Is*Apply` typeclasses are available:
 We allow the above even for dependent function-like types `DFunLike F α β`.
 
 But for endomorphism-like objects, we allow only `FunLike F α α`, and we have the addition classes:
+
 * `IsOneApplyEqSelf`: `1 x = x`
 * `IsMulApplyEqComp`: `(f * g) x = f (g x)`
 * `IsNatCastApplyEqSMul`, `IsIntCastApplyEqSMul`: `(n : F) x = n • x` for `n : ℕ` and `n : ℤ`,
@@ -43,7 +47,7 @@ For every type that declares a `FunLike` instance and an `Add` instance, there s
 an `IsAddApply` instance with the proof usually being solved automatically using `rfl`.
 So for instance for the continuous linear maps equipped with the uniform convergence topology,
 we have the instance
-```
+```code lean
 instance instIsAddApply [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
     IsAddApply (E →SLᵤ[σ, 𝔖] F) where
 ```
@@ -51,7 +55,7 @@ instance instIsAddApply [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : S
 There are a few lemmas that apply to any function space as long as they have an `IsAddApply`
 instance. Then it is now possible to define generic lemmas as follows:
 
-```
+```code lean
 section FunLike
 
 variable {F α β : Type*} [CommMonoid β] [CommMonoid F]
@@ -68,6 +72,8 @@ theorem prod_apply {ι : Type*} (s : Finset ι) (f : ι → F) (x : α) :
 end FunLike
 ```
 -/
+
+set_option doc.verso.libraryNote.warnOnMissing true
 
 public section
 

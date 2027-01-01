@@ -17,9 +17,9 @@ We define continuous cohomology as the homology of the homogeneous cochain compl
 
 ## Main definitions
 
-- `TopRep.homogeneousCochains`:
+* `TopRep.homogeneousCochains`:
   The functor taking an `R`-linear `G`-representation to the complex of homogeneous cochains.
-- `continuousCohomology`:
+* `continuousCohomology`:
   The functor taking an `R`-linear `G`-representation to its `n`-th continuous cohomology.
 
 ## Implementation notes
@@ -37,9 +37,9 @@ See `TopRep.d`.
 
 ## TODO
 
-- Show that it coincides with `groupCohomology` for discrete groups.
-- Give the usual description of cochains in terms of `n`-ary functions for locally compact groups.
-- Show that short exact sequences induce long exact sequences in certain scenarios.
+* Show that it coincides with `groupCohomology` for discrete groups.
+* Give the usual description of cochains in terms of `n`-ary functions for locally compact groups.
+* Show that short exact sequences induce long exact sequences in certain scenarios.
 -/
 
 @[expose] public section
@@ -47,7 +47,7 @@ See `TopRep.d`.
 variable {k G : Type*} [Ring k] [Group G] [TopologicalSpace k]
   [TopologicalSpace G] [IsTopologicalGroup G]
 
-open CategoryTheory ContRepresentation
+open CategoryTheory
 
 namespace TopRep
 

@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.SetTheory.Cardinal.NatCard
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Index of a Subgroup
@@ -22,20 +22,20 @@ Several theorems proved in this file are known as Lagrange's theorem.
 
 ## Main definitions
 
-- `H.index` : the index of `H : Subgroup G` as a natural number,
+* `H.index` : the index of `H : Subgroup G` as a natural number,
   and returns 0 if the index is infinite.
-- `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
+* `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
   and returns 0 if the relative index is infinite.
 
 ## Main results
 
-- `card_mul_index` : `Nat.card H * H.index = Nat.card G`
-- `index_mul_card` : `H.index * Nat.card H = Nat.card G`
-- `index_dvd_card` : `H.index ∣ Nat.card G`
-- `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
-- `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
-- `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
-- `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
+* `card_mul_index` : `Nat.card H * H.index = Nat.card G`
+* `index_mul_card` : `H.index * Nat.card H = Nat.card G`
+* `index_dvd_card` : `H.index ∣ Nat.card G`
+* `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
+* `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
+* `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
+* `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
 -/
 
 @[expose] public section
@@ -884,7 +884,7 @@ lemma index_strictAnti (h : H < K) [H.FiniteIndex] : K.index < H.index := by
   rw [← relIndex_mul_index h.le, Ne, eq_comm, mul_eq_right₀ h0, relIndex_eq_one]
   exact h.not_ge
 
-variable (H K)
+variable (H)
 
 @[to_additive]
 instance finiteIndex_ker {G' : Type*} [Group G'] (f : G →* G') [Finite f.range] :
@@ -913,8 +913,6 @@ end FiniteIndex
 end Subgroup
 
 section Pointwise
-
-open scoped Pointwise
 
 variable {G H : Type*} [Group H] (h : H)
 

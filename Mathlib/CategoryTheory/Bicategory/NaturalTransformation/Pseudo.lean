@@ -31,14 +31,14 @@ See `Pseudofunctor.StrongTrans.categoryStruct`.
 
 ## References
 
-* [Niles Johnson, Donald Yau, *2-Dimensional Categories*](https://arxiv.org/abs/2002.06055)
+* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055)
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory Oplax
+open Category Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -47,6 +47,7 @@ variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory
 /-- A strong transformation between pseudofunctors `F` and `G` is a natural transformation
 that is "natural up to 2-isomorphisms".
 More precisely, it consists of the following:
+
 * a 1-morphism `η.app a : F.obj a ⟶ G.obj a` for each object `a : B`.
 * a 2-isomorphism `η.naturality f : F.map f ≫ app b ≅ app a ≫ G.map f` for each 1-morphism
   `f : a ⟶ b`.

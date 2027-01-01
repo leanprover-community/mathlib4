@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Modification.Lax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bicategories of lax functors
 
@@ -24,9 +21,7 @@ Given bicategories `B` and `C`, we give bicategory structures on `LaxFunctor B C
 
 namespace CategoryTheory.Lax
 
-open Category Bicategory
-
-open scoped Bicategory
+open Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

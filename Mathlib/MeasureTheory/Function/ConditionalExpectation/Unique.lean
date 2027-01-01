@@ -28,7 +28,7 @@ defined in this file but is introduced in
 
 public section
 
-open scoped ENNReal MeasureTheory
+open scoped ENNReal
 
 namespace MeasureTheory
 
@@ -77,7 +77,7 @@ theorem Lp.ae_eq_zero_of_forall_setIntegral_eq_zero' (hm : m ≤ m0) (f : Lp E' 
     hm f_meas hp_ne_top hf_int_finite hf_zero
 
 include 𝕜 in
-/-- **Uniqueness of the conditional expectation** -/
+/-- *Uniqueness of the conditional expectation* -/
 theorem Lp.ae_eq_of_forall_setIntegral_eq' (hm : m ≤ m0) (f g : Lp E' p μ)
     (hp_ne_top : p ≠ ∞) (hf_int_finite : ∀ s, MeasurableSet[m] s → μ s < ∞ → IntegrableOn f s μ)
     (hg_int_finite : ∀ s, MeasurableSet[m] s → μ s < ∞ → IntegrableOn g s μ)
@@ -97,8 +97,6 @@ theorem Lp.ae_eq_of_forall_setIntegral_eq' (hm : m ≤ m0) (f g : Lp E' p μ)
     exact (hf_int_finite s hs hμs).sub (hg_int_finite s hs hμs)
   exact Lp.ae_eq_zero_of_forall_setIntegral_eq_zero' 𝕜 hm (f - g) hp_ne_top hfg_int hfg'
     <| (hf_meas.sub hg_meas).congr (Lp.coeFn_sub f g).symm
-
-variable {𝕜}
 
 theorem ae_eq_of_forall_setIntegral_eq_of_sigmaFinite' (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {f g : α → F'} (hf_int_finite : ∀ s, MeasurableSet[m] s → μ s < ∞ → IntegrableOn f s μ)

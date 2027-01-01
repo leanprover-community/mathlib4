@@ -533,7 +533,7 @@ theorem add_compLinearMap (f₁ f₂ : M [⋀^ι]→ₗ[R] N) (g : M₂ →ₗ[R
 theorem compLinearMap_zero [Nonempty ι] (f : M [⋀^ι]→ₗ[R] N) :
     f.compLinearMap (0 : M₂ →ₗ[R] M) = 0 := by
   ext
-  simp_rw [compLinearMap_apply, LinearMap.zero_apply, ← Pi.zero_def, map_zero, zero_apply]
+  simp_rw [compLinearMap_apply, zero_apply, ← Pi.zero_def, map_zero]
 
 /-- Composing an alternating map with the identity linear map in each argument. -/
 @[simp]
@@ -550,9 +550,11 @@ theorem compLinearMap_inj (f : M₂ →ₗ[R] M) (hf : Function.Surjective f)
     (g₁ g₂ : M [⋀^ι]→ₗ[R] N) : g₁.compLinearMap f = g₂.compLinearMap f ↔ g₁ = g₂ :=
   (compLinearMap_injective _ hf).eq_iff
 
-/-- If two `R`-alternating maps from `R` are equal on 1, then they are equal.
+/--
+If two `R`-alternating maps from `R` are equal on 1, then they are equal.
 
-This is the alternating version of `LinearMap.ext_ring`. -/
+This is the alternating version of `LinearMap.ext_ring`.
+-/
 @[ext]
 theorem ext_ring {R} [CommSemiring R] [Module R N] [Finite ι] ⦃f g : R [⋀^ι]→ₗ[R] N⦄
     (h : f (fun _ ↦ 1) = g (fun _ ↦ 1)) : f = g :=
@@ -568,11 +570,13 @@ section DomLcongr
 variable (ι R N)
 variable (S : Type*) [Semiring S] [Module S N] [SMulCommClass R S N]
 
-/-- Construct a linear equivalence between maps from a linear equivalence between domains.
+/--
+Construct a linear equivalence between maps from a linear equivalence between domains.
 
 This is `AlternatingMap.compLinearMap` as an isomorphism,
 and the alternating version of `LinearEquiv.multilinearMapCongrLeft`.
-It could also have been called `LinearEquiv.alternatingMapCongrLeft`. -/
+It could also have been called `LinearEquiv.alternatingMapCongrLeft`.
+-/
 @[simps apply]
 def domLCongr (e : M ≃ₗ[R] M₂) : M [⋀^ι]→ₗ[R] N ≃ₗ[S] (M₂ [⋀^ι]→ₗ[R] N) where
   toFun f := f.compLinearMap e.symm
@@ -603,10 +607,9 @@ theorem compLinearEquiv_eq_zero_iff (f : M [⋀^ι]→ₗ[R] N) (g : M₂ ≃ₗ
     f.compLinearMap (g : M₂ →ₗ[R] M) = 0 ↔ f = 0 :=
   (domLCongr R N ι ℕ g.symm).map_eq_zero_iff
 
-variable (f f' : M [⋀^ι]→ₗ[R] N)
-variable (g g₂ : M [⋀^ι]→ₗ[R] N')
-variable (g' : M' [⋀^ι]→ₗ[R] N')
-variable (v : ι → M) (v' : ι → M')
+variable (f : M [⋀^ι]→ₗ[R] N)
+variable (g : M [⋀^ι]→ₗ[R] N')
+variable (v : ι → M)
 
 open Function
 
@@ -676,9 +679,11 @@ theorem map_congr_perm [DecidableEq ι] [Fintype ι] (σ : Equiv.Perm ι) :
 
 section DomDomCongr
 
-/-- Transfer the arguments to a map along an equivalence between argument indices.
+/--
+Transfer the arguments to a map along an equivalence between argument indices.
 
-This is the alternating version of `MultilinearMap.domDomCongr`. -/
+This is the alternating version of `MultilinearMap.domDomCongr`.
+-/
 @[simps]
 def domDomCongr (σ : ι ≃ ι') (f : M [⋀^ι]→ₗ[R] N) : M [⋀^ι']→ₗ[R] N :=
   { f.toMultilinearMap.domDomCongr σ with
@@ -709,9 +714,11 @@ theorem domDomCongr_smul {S : Type*} [Monoid S] [DistribMulAction S N] [SMulComm
     (c • f).domDomCongr σ = c • f.domDomCongr σ :=
   rfl
 
-/-- `AlternatingMap.domDomCongr` as an equivalence.
+/--
+`AlternatingMap.domDomCongr` as an equivalence.
 
-This is declared separately because it does not work with dot notation. -/
+This is declared separately because it does not work with dot notation.
+-/
 @[simps apply symm_apply]
 def domDomCongrEquiv (σ : ι ≃ ι') : M [⋀^ι]→ₗ[R] N ≃+ M [⋀^ι']→ₗ[R] N where
   toFun := domDomCongr σ
@@ -786,12 +793,10 @@ theorem map_linearDependent {K M N : Type*} [Ring K] [IsDomain K] [AddCommGroup 
   rw [h, f.map_update_neg, f.map_update_sum, neg_eq_zero]
   apply Finset.sum_eq_zero
   intro j hj
-  obtain ⟨hij, _⟩ := Finset.mem_erase.mp hj
+  obtain ⟨hij, -⟩ := Finset.mem_erase.mp hj
   rw [f.map_update_smul, f.map_update_self _ hij.symm, smul_zero]
 
 section Fin
-
-open Fin
 
 /-- A version of `MultilinearMap.cons_add` for `AlternatingMap`. -/
 theorem map_vecCons_add {n : ℕ} (f : M [⋀^Fin n.succ]→ₗ[R] N) (m : Fin n → M) (x y : M) :
@@ -906,14 +911,16 @@ theorem Module.Basis.ext_alternating {f g : N₁ [⋀^ι]→ₗ[R'] N₂} (e : B
 
 end Basis
 
-variable {R' : Type*} {M'' M₂'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
-  [AddCommMonoid M₂''] [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M''] [Module R' M₂'']
+variable {R' : Type*} {M'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
+  [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M'']
   [Module R' N''] [Module R' N₂'']
 
-/-- An isomorphism of multilinear maps given an isomorphism between their codomains.
+/--
+An isomorphism of multilinear maps given an isomorphism between their codomains.
 
 This is `Linear.compAlternatingMap` as an isomorphism,
-and the alternating version of `LinearEquiv.multilinearMapCongrRight`. -/
+and the alternating version of `LinearEquiv.multilinearMapCongrRight`.
+-/
 @[simps!]
 def LinearEquiv.alternatingMapCongrRight (e : N'' ≃ₗ[R'] N₂'') :
     M'' [⋀^ι]→ₗ[R'] N'' ≃ₗ[R'] (M'' [⋀^ι]→ₗ[R'] N₂'') where

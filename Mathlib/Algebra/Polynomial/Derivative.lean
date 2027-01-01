@@ -11,10 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Polynomial.Degree.Domain
-import Mathlib.Algebra.Polynomial.Degree.Support
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The derivative map on polynomials
@@ -31,15 +27,13 @@ noncomputable section
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 open scoped Nat
 
 namespace Polynomial
 
 universe u v w y z
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {ι : Type y} {a : R} {n : ℕ}
 
 section Derivative
 
@@ -49,29 +43,25 @@ variable [Semiring R] {p : R[X]}
 
 /-- `derivative p` is the formal derivative of the polynomial `p` -/
 def derivative : R[X] →ₗ[R] R[X] where
-  toFun p := p.sum fun n a => C (a * n) * X ^ (n - 1)
+  toFun p := p.coeff.sum fun n a => C (a * n) * X ^ (n - 1)
   map_add' p q := by
-    rw [sum_add_index] <;>
-      simp only [add_mul, forall_const, map_add, zero_mul, map_zero]
+    rw [AddMonoidAlgebra.coeff_add, Finsupp.sum_add_index'] <;>
+      simp [add_mul]
   map_smul' a p := by
-    dsimp; rw [sum_smul_index] <;>
-      simp only [mul_sum, ← C_mul', mul_assoc, map_mul, forall_const, zero_mul, map_zero, sum]
+    dsimp; rw [Finsupp.sum_smul_index] <;>
+      simp [mul_sum, ← C_mul', mul_assoc, Finsupp.sum]
 
-theorem derivative_apply (p : R[X]) : derivative p = p.sum fun n a => C (a * n) * X ^ (n - 1) :=
+theorem derivative_apply (p : R[X]) :
+    derivative p = p.coeff.sum fun n a => C (a * n) * X ^ (n - 1) :=
   rfl
 
 theorem coeff_derivative (p : R[X]) (n : ℕ) :
     coeff (derivative p) n = coeff p (n + 1) * (n + 1) := by
-  rw [derivative_apply]
-  simp only [coeff_X_pow, coeff_sum, coeff_C_mul]
-  rw [sum, Finset.sum_eq_single (n + 1)]
-  · simp only [Nat.add_succ_sub_one, add_zero, mul_one, ite_true]; norm_cast
-  · intro b
-    cases b
-    · intros
-      rw [Nat.cast_zero, mul_zero, zero_mul]
-    · intro _ H
-      rw [Nat.add_one_sub_one, ite_eq_right (mt (congr_arg Nat.succ) H.symm), mul_zero]
+  simp only [derivative_apply, Finsupp.sum, AddMonoidAlgebra.coeff_sum, FunLike.coe_sum,
+    Finset.sum_apply, coeff_C_mul]
+  rw [Finset.sum_eq_single (n + 1)]
+  · simp
+  · rintro (_ | b) <;> simp +contextual [eq_comm]
   · simp_all
 
 @[simp]
@@ -83,7 +73,7 @@ theorem iterate_derivative_zero {k : ℕ} : derivative^[k] (0 : R[X]) = 0 :=
 
 theorem derivative_monomial (a : R) (n : ℕ) :
     derivative (monomial n a) = monomial (n - 1) (a * n) := by
-  rw [derivative_apply, sum_monomial_index, C_mul_X_pow_eq_monomial]
+  rw [derivative_apply, coeff_monomial, Finsupp.sum_single_index, C_mul_X_pow_eq_monomial]
   simp
 
 @[simp]
@@ -207,7 +197,7 @@ theorem derivative_ofNat (n : ℕ) [n.AtLeastTwo] :
 
 theorem iterate_derivative_eq_zero {p : R[X]} {x : ℕ} (hx : p.natDegree < x) :
     Polynomial.derivative^[x] p = 0 := by
-  induction h : p.natDegree using Nat.strong_induction_on generalizing p x with | _ _ ih
+  induction h : p.natDegree using Nat.strong_induction_on generalizing p x with | ind _ ih
   subst h
   obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (pos_of_gt hx).ne'
   rw [Function.iterate_succ_apply]
@@ -246,16 +236,18 @@ theorem derivative_mul {f g : R[X]} : derivative (f * g) = derivative f * g + f 
   | succ n => grind
 
 theorem derivative_eval (p : R[X]) (x : R) :
-    p.derivative.eval x = p.sum fun n a => a * n * x ^ (n - 1) := by
-  simp_rw [derivative_apply, eval_sum, eval_mul_X_pow, eval_C]
+    p.derivative.eval x = p.coeff.sum fun n a => a * n * x ^ (n - 1) := by
+  simp_rw [derivative_apply, eval_finsuppSum, eval_mul_X_pow, eval_C]
 
 @[simp]
 theorem derivative_map [Semiring S] (p : R[X]) (f : R →+* S) :
     derivative (p.map f) = p.derivative.map f := by
   let n := max p.natDegree (map f p).natDegree
   rw [derivative_apply, derivative_apply]
-  rw [sum_over_range' _ _ (n + 1) ((le_max_left _ _).trans_lt (lt_add_one _))]
-  on_goal 1 => rw [sum_over_range' _ _ (n + 1) ((le_max_right _ _).trans_lt (lt_add_one _))]
+  rw [sum_coeff_eq_sum_range p _ (n + 1)
+    (degree_le_natDegree.trans_lt (mod_cast (le_max_left _ _).trans_lt (lt_add_one _)))]
+  on_goal 1 => rw [sum_coeff_eq_sum_range (map f p) _ (n + 1)
+    (degree_le_natDegree.trans_lt (mod_cast (le_max_right _ _).trans_lt (lt_add_one _)))]
   · simp only [Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C, map_mul, coeff_map,
       map_natCast, Polynomial.map_natCast, Polynomial.map_pow, map_X]
   all_goals intro n; rw [zero_mul, C_0, zero_mul]
@@ -409,12 +401,11 @@ theorem mem_support_derivative_of_isSMulRegular (h : IsSMulRegular R (n + 1)) :
 theorem degree_derivative_of_isSMulRegular [Nontrivial R] (hp : IsSMulRegular R p.natDegree) :
     degree (derivative p) = ↑(natDegree p - 1) := by
   apply le_antisymm
-  · grw [derivative_apply, sum, degree_sum_le, Finset.sup_le]
+  · grw [derivative_apply, Finsupp.sum, degree_sum_le, Finset.sup_le]
     grw [degree_C_mul_X_pow_le]
     simp_rw [← WithBot.coe_natCast, WithBot.coe_le_coe, Nat.cast_id]
     exact fun _ hn ↦ tsub_le_tsub_right (le_natDegree_of_mem_supp _ hn) _
-  · have : 1 ≤ p.natDegree := by grind [Order.one_le_iff_ne_zero, IsSMulRegular.not_zero]
-    apply le_sup
+  · apply le_sup
     grind [mem_support_derivative_of_isSMulRegular, coeff_natDegree, leadingCoeff_ne_zero,
       IsSMulRegular.not_zero]
 
@@ -640,7 +631,7 @@ theorem derivative_eval₂_C (p q : R[X]) :
 theorem derivative_prod [DecidableEq ι] {s : Multiset ι} {f : ι → R[X]} :
     derivative (Multiset.map f s).prod =
       (Multiset.map (fun i => (Multiset.map f (s.erase i)).prod * derivative (f i)) s).sum := by
-  refine Multiset.induction_on s (by simp) fun i s h => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons i s h
   rw [Multiset.map_cons, Multiset.prod_cons, derivative_mul, Multiset.map_cons _ i s,
     Multiset.sum_cons, Multiset.erase_cons_head, mul_comm (derivative (f i))]
   congr

@@ -24,10 +24,8 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 * `DividedPowerAlgebra.Rel`: the type coding the basic relations that will give rise to the
   divided power algebra.
-
 * `DividedPowerAlgebra R M`: the universal divided power algebra of the `R`-module `M`,
   defined as `RingCon.Quotient` of `DividedPowerAlgebra.ringCon R M`.
-
 * `DividedPowerAlgebra.dp R n m`: for `n : ℕ` and `m : M`, this is the equivalence class of
   `MvPolynomial.X (⟨n, m⟩)` in `DividedPowerAlgebra R M`.
 
@@ -36,9 +34,7 @@ divided powers (`DividedPowerAlgebra.lift`).
   the `n`th divided power of the image of `m`.
 
   The API will be setup so that it is never (never say never…) necessary to lift to `MvPolynomial`.
-
 * `DividedPowerAlgebra.lift`: the weak universal property of `DividedPowerAlgebra R M`.
-
 * `DividedPowerAlgebra.map`: the functoriality map between divided power algebras
   associated with a linear map of the underlying modules.
   Given an `R`-algebra `S`, an `S`-module `N` and an `R`-linear map `f : M →ₗ[R] N`,
@@ -47,16 +43,14 @@ divided powers (`DividedPowerAlgebra.lift`).
 
 ## References
 
-* [P. Berthelot (1974), *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
+* {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+  caractéristique `p` > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_]
 
-* [P. Berthelot and A. Ogus (1978), *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
-
-* [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
-
-* [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
+* {cite "Roby-1963"}[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby (1965), _Les algèbres à puissances dividées_]
 
 ## TODO
 
@@ -69,7 +63,7 @@ noncomputable section
 
 open Finset Ideal MvPolynomial
 
-variable (α R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
+variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 namespace DividedPowerAlgebra
 
@@ -98,8 +92,6 @@ end DividedPowerAlgebra
 abbrev DividedPowerAlgebra := DividedPowerAlgebra.ringCon R M |>.Quotient
 
 namespace DividedPowerAlgebra
-
-open MvPolynomial
 
 variable {R M}
 
@@ -269,11 +261,11 @@ theorem submodule_span_prod_dp_eq_top (hv : span R (Set.range v) = ⊤) :
       | mem x hx =>
         obtain ⟨n, rfl⟩ := hx
         simp only
-        rw [← n.mul_prod_erase' i _ (fun i ↦ dp_zero (m := v i)), mul_comm,
+        rw [← n.mul_prod_erase' i _ dp_zero, mul_comm,
           ← mul_assoc, dp_mul, nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul]
         refine smul_of_tower_mem _ _ (mem_span_of_mem ⟨Finsupp.single i k + n, ?_⟩)
         simp only
-        rw [← (Finsupp.single i k + n).mul_prod_erase' i _ (fun i ↦ dp_zero (m := v i))]
+        rw [← (Finsupp.single i k + n).mul_prod_erase' i _ dp_zero]
         simp
       | add x y hxmem hymem hx hy =>
         rw [add_mul]
@@ -457,12 +449,11 @@ end IsScalarTower
 
 end Map
 
-variable (S : Type*) [CommSemiring S] {N : Type*} [AddCommMonoid N] [Module R N] [Module S N]
-  (f : M →ₗ[R] N)
+variable {N : Type*} [AddCommMonoid N] [Module R N]
 
 section IsScalarTower
 
-variable [Algebra R S] [IsScalarTower R S N] {P : Type*} [AddCommMonoid P] [Module R P]
+variable {P : Type*} [AddCommMonoid P] [Module R P]
 
 lemma map_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) :
     map R (g.comp f) = (map R g).comp (map R f) := by

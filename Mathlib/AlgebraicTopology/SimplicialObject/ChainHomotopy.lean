@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplicial homotopies induce chain homotopies
 
@@ -27,8 +24,7 @@ of the chain homotopy as the opposite of alternating sum `∑ i, (-1)^i • H.h 
 
 universe v u
 
-open CategoryTheory CategoryTheory.SimplicialObject
-open SimplexCategory Opposite AlgebraicTopology
+open Opposite AlgebraicTopology
 
 open scoped Simplicial
 

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Polynomial.HasseDeriv
 
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Taylor expansions of polynomials
 
@@ -39,7 +36,7 @@ variable {R : Type*} [Semiring R] (r : R) (f : R[X])
 def taylor (r : R) : R[X] →ₗ[R] R[X] where
   toFun f := f.comp (X + C r)
   map_add' _ _ := add_comp
-  map_smul' c f := by simp only [smul_eq_C_mul, C_mul_comp, RingHom.id_apply]
+  map_smul' c f := by simp [smul_eq_C_mul]
 
 theorem taylor_apply : taylor r f = f.comp (X + C r) :=
   rfl
@@ -72,7 +69,7 @@ theorem taylor_coeff (n : ℕ) : (taylor r f).coeff n = (hasseDeriv n f).eval r 
     simp only [leval_apply, mul_one, one_mul, eval_monomial, LinearMap.comp_apply, map_sum,
       hasseDeriv_monomial, taylor_apply, monomial_comp, C_1, (commute_X (C r)).add_pow i]
     simp only [lcoeff_apply, ← C_eq_natCast, mul_assoc, ← C_pow, ← C_mul, coeff_mul_C,
-      (Nat.cast_commute _ _).eq, coeff_X_pow, boole_mul, Finset.sum_ite_eq, Finset.mem_range]
+      (Nat.cast_commute _ _).eq, coeff_X_pow_apply, boole_mul, Finset.sum_ite_eq, Finset.mem_range]
     split_ifs with h; · rfl
     push Not at h; rw [Nat.choose_eq_zero_of_lt h, Nat.cast_zero, mul_zero]
 
@@ -118,6 +115,15 @@ theorem eq_zero_of_hasseDeriv_eq_zero (f : R[X]) (r : R)
   ext k
   rw [taylor_coeff, h, coeff_zero]
 
+theorem coeff_taylor_eq_of_natDegree_le {n : ℕ} (h : f.natDegree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  grind [coeff_taylor_natDegree, leadingCoeff, coeff_eq_zero_of_natDegree_lt, natDegree_taylor]
+
+theorem coeff_taylor_eq_of_degree_le {n : ℕ} (h : f.degree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  rw [← natDegree_le_iff_degree_le] at h
+  exact coeff_taylor_eq_of_natDegree_le r f h
+
 @[simp] lemma map_taylor {R S : Type*} [Semiring R] [Semiring S] (p : R[X]) (r : R) (f : R →+* S) :
     (p.taylor r).map f = (p.map f).taylor (f r) := by
   simp [taylor_apply, Polynomial.map_comp]
@@ -160,10 +166,10 @@ theorem taylor_pow (n : ℕ) : taylor r (f ^ n) = taylor r f ^ n :=
   rfl
 
 theorem taylor_taylor (f : R[X]) (r s : R) : taylor r (taylor s f) = taylor (r + s) f := by
-  simp only [taylor_apply, comp_assoc, map_add, add_comp, X_comp, C_comp, add_assoc]
+  simp [taylor_apply, comp_assoc, add_assoc]
 
 theorem taylor_eval (r : R) (f : R[X]) (s : R) : (taylor r f).eval s = f.eval (s + r) := by
-  simp only [taylor_apply, eval_comp, eval_C, eval_X, eval_add]
+  simp [taylor_apply]
 
 /-- Taylor expansion commutes with differentiation. -/
 theorem taylor_derivative (r : R) (p : R[X]) :
@@ -176,7 +182,8 @@ theorem exists_mul_sq_add_linear_part_eq_eval_add (p : R[X]) (x y : R) :
   have this t :
       (taylor x p).eval t =
       ∑ i ∈ Finset.range ((taylor x p).natDegree + 2), (taylor x p).coeff i * t ^ i :=
-    (taylor x p).eval_eq_sum_range' (n := (taylor x p).natDegree + 2) (by lia) t
+    (taylor x p).eval_eq_sum_range' (n := (taylor x p).natDegree + 2)
+      (degree_le_natDegree.trans_lt <| mod_cast by lia) t
   rw [add_comm, ← p.taylor_eval x y, this, Finset.sum_range_succ', Finset.sum_range_succ']
   use ∑ i ∈ Finset.range p.natDegree, (taylor x p).coeff (i + 2) * y ^ i
   simp [pow_succ, mul_assoc, Finset.sum_mul]
@@ -189,7 +196,7 @@ theorem eval_add_of_sq_eq_zero (p : R[X]) (x y : R) (hy : y ^ 2 = 0) :
 theorem aeval_add_of_sq_eq_zero {S : Type*} [CommRing S] [Algebra R S]
     (p : R[X]) (x y : S) (hy : y ^ 2 = 0) :
     p.aeval (x + y) = p.aeval x + p.derivative.aeval x * y := by
-  simp only [← eval_map_algebraMap, Polynomial.eval_add_of_sq_eq_zero _ _ _ hy, derivative_map]
+  simp [← eval_map_algebraMap, Polynomial.eval_add_of_sq_eq_zero _ _ _ hy]
 
 end CommSemiring
 
@@ -216,10 +223,12 @@ theorem taylor_eval_sub (s : R) :
     (taylor r f).eval (s - r) = f.eval s := by rw [taylor_eval, sub_add_cancel]
 
 /-- Taylor's formula. -/
-theorem sum_taylor_eq (f : R[X]) (r : R) :
-    ((taylor r f).sum fun i a => C a * (X - C r) ^ i) = f := by
-  rw [← comp_eq_sum_left, sub_eq_add_neg, ← C_neg, ← taylor_apply, taylor_taylor, neg_add_cancel,
-    taylor_zero]
+theorem sum_coeff_taylor_eq (f : R[X]) (r : R) :
+    (taylor r f).coeff.sum (fun i a ↦ C a * (X - C r) ^ i) = f := by
+  rw [← comp_eq_sum_coeff_left, sub_eq_add_neg, ← C_neg, ← taylor_apply, taylor_taylor,
+    neg_add_cancel, taylor_zero]
+
+@[deprecated (since := "2026-11-02")] alias sum_taylor_eq := sum_coeff_taylor_eq
 
 end CommRing
 

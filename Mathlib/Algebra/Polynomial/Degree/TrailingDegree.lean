@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Data.ENat.Monoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trailing degree of univariate polynomials
 
@@ -28,19 +25,17 @@ end of a polynomial
 
 noncomputable section
 
-open AddMonoidAlgebra Function Polynomial Finset
-
-open scoped Polynomial
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
 universe u v
 
-variable {R : Type u} {S : Type v} {a b : R} {n m : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 /-- `trailingDegree p` is the multiplicity of `x` in the polynomial `p`, i.e. the smallest
 `X`-exponent in `p`.
@@ -354,7 +349,7 @@ end Semiring
 
 section NonzeroSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]}
+variable [Semiring R] [Nontrivial R]
 
 @[simp]
 theorem trailingDegree_one : trailingDegree (1 : R[X]) = (0 : ℕ∞) :=
@@ -455,7 +450,7 @@ lemma eq_X_pow_iff_natDegree_le_natTrailingDegree (h₁ : p.Monic) :
   · nontriviality R
     rw [h, natTrailingDegree_X_pow, ← h]
   · ext n
-    rw [coeff_X_pow]
+    rw [coeff_X_pow_apply]
     obtain hn | rfl | hn := lt_trichotomy n p.natDegree
     · rw [ite_eq_right hn.ne, coeff_eq_zero_of_lt_natTrailingDegree (hn.trans_le h)]
     · simpa only [ite_eq_left rfl] using! h₁.leadingCoeff

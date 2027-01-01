@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 public import Mathlib.Topology.Homotopy.TopCat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The singular simplicial set functor preserves homotopies
 
@@ -31,7 +28,8 @@ by adjunction.
 
 universe u
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal
+open CategoryTheory Functor.LaxMonoidal
+open scoped MonoidalCategory
 
 /-- If two morphisms `f : X ⟶ Y` and `g : X ⟶ Y` in `TopCat` are homotopic, then so
 are their images by the functor `TopCat.toSSet : TopCat ⥤ SSet`. -/

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounding of integrals by asymptotics
 
@@ -31,7 +28,7 @@ We establish integrability of `f` from `f = O(g)`.
 
 public section
 
-open Asymptotics MeasureTheory Set Filter
+open MeasureTheory Set Filter
 
 variable {α E F : Type*} [NormedAddCommGroup E] {f : α → E} {g : α → F} {a : α} {l : Filter α}
 

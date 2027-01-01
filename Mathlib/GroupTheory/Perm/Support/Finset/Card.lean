@@ -22,7 +22,7 @@ In the following, `f g : Equiv.Perm α`, where `α` is a `Fintype` with decidabl
 
 public section
 
-open Equiv Finset Function
+open Finset
 
 namespace Equiv.Perm
 

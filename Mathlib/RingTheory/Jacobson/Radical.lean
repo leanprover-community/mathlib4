@@ -25,7 +25,8 @@ it is in fact a two-sided ideal, and equals the intersection of all maximal righ
 
 ## References
 
-* [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 -/
 
 @[expose] public section
@@ -157,7 +158,7 @@ theorem coe_jacobson_quotient (I : Ideal R) [I.IsTwoSided] :
   let f : R ⧸ I →ₛₗ[Ideal.Quotient.mk I] R ⧸ I := ⟨AddHom.id _, fun _ _ ↦ rfl⟩
   rw [jacobson, ← Module.map_jacobson_of_ker_le (f := f) Function.surjective_id]
   · apply Set.image_id
-  · rintro _ rfl; exact zero_mem _
+  · rintro - rfl; exact zero_mem _
 
 theorem jacobson_quotient_of_le {I : Ideal R} [I.IsTwoSided] (le : I ≤ jacobson R) :
     jacobson (R ⧸ I) = Submodule.map (Ideal.Quotient.mk I).toSemilinearMap (jacobson R) :=
