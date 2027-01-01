@@ -84,7 +84,7 @@ lemma leadingCoeff_sum_nonneg [Semiring R] [PartialOrder R] [AddLeftMono R]
     0 ≤ (∑ i ∈ s, f i).leadingCoeff :=
   leadingCoeff_sum_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf
 
-lemma le_leadingCoeff_sum_of_forall_nonneg [Semiring R] [SemilatticeInf R] [AddLeftMono R]
+lemma inf'_leadingCoeff_le_leadingCoeff_sum [Semiring R] [SemilatticeInf R] [AddLeftMono R]
     {f : ι → R[X]} {s : Finset ι} (hs : s.Nonempty) (hf : ∀ i ∈ s, 0 ≤ (f i).leadingCoeff) :
     s.inf' hs (fun i ↦ (f i).leadingCoeff) ≤ (∑ i ∈ s, f i).leadingCoeff := by
   classical
@@ -94,7 +94,7 @@ lemma le_leadingCoeff_sum_of_forall_nonneg [Semiring R] [SemilatticeInf R] [AddL
     obtain ⟨hi, ht⟩ := (Finset.forall_mem_cons _ _).mp hf
     rw [Finset.inf'_cons htne, Finset.sum_cons hit]
     exact le_trans (inf_le_inf_left _ (hd ht))
-      (le_leadingCoeff_add_of_nonneg hi (leadingCoeff_sum_nonneg ht))
+      (inf_leadingCoeff_le_leadingCoeff_add hi (leadingCoeff_sum_nonneg ht))
 
 omit [Semiring S] in
 lemma degree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R]

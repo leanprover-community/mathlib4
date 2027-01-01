@@ -363,7 +363,7 @@ lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
     0 ≤ (f + g).leadingCoeff := leadingCoeff_add_mem_addSubmonoid (M := AddSubmonoid.nonneg R) hf hg
 
-lemma le_leadingCoeff_add_of_nonneg [SemilatticeInf R] [AddLeftMono R]
+lemma inf_leadingCoeff_le_leadingCoeff_add [SemilatticeInf R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
     f.leadingCoeff ⊓ g.leadingCoeff ≤ (f + g).leadingCoeff := by
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
