@@ -140,7 +140,7 @@ theorem cons_val_succ (x : α) (u : Fin m → α) (i : Fin m) : vecCons x u i.su
 @[simp]
 theorem cons_val_succ' {i : ℕ} (h : i.succ < m.succ) (x : α) (u : Fin m → α) :
     vecCons x u ⟨i.succ, h⟩ = u ⟨i, Nat.lt_of_succ_lt_succ h⟩ := by
-  simp only [vecCons, Fin.cons, Fin.cases_succ']
+  simp [vecCons, Fin.cons]
 
 /-- We don't want to always simplify `Fin.cons` to `vecCons`.
 But in cases that we are already mixing the declarations for dependent tuples and non-dependent
@@ -171,7 +171,8 @@ lemma Fin.snoc_vecCons {α : Type*} (x y : α) (p : Fin n → α) :
   Fin.cons_snoc_eq_snoc_cons .. |>.symm
 
 section simprocs
-open Lean Qq
+open Lean
+open scoped Qq
 
 /--
 Parses a chain of `Matrix.vecCons` calls into elements, leaving everything else in the tail.

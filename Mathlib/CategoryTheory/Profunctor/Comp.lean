@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.End
 public import Mathlib.CategoryTheory.Profunctor.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Composition of Profunctors
 
@@ -95,7 +92,7 @@ end Definition
 
 section Whisker
 
-open TypeCat Limits Types
+open Limits Types
 
 variable {C D E : Type u} [Category* C] [Category* D] [Category* E]
 
@@ -178,7 +175,7 @@ section LeftUnitor
 
 variable {C : Type u} [Category.{u} C] {D : Type u} [Category* D]
 
-open Limits TypeCat
+open Limits
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -218,7 +215,7 @@ end LeftUnitor
 
 section RightUnitor
 
-open Limits TypeCat
+open Limits
 
 variable {C : Type u} [Category* C] {D : Type u} [Category.{u} D]
 
@@ -263,7 +260,7 @@ section Associator
 variable {C D E F : Type u} [Category* C] [Category* D] [Category* E] [Category* F]
   (P : Profunctor.{max w u} C D) (Q : Profunctor.{max w u} D E) (R : Profunctor.{max w u} E F)
 
-open TypeCat Limits Types
+open Limits Types
 
 /-- The map on representatives underlying `associatorHom`. -/
 def associatorHomFun (X : C) (Y : Fᵒᵖ) (e : E) (r : (R.obj e).obj (op (unop Y))) :

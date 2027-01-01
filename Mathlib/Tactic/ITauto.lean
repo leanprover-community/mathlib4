@@ -17,7 +17,7 @@ public import Mathlib.Util.AtomM
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-[Dyckhoff, *Contraction-free sequent calculi for intuitionistic logic*][dyckhoff_1992].
+{cite "dyckhoff_1992"}[Dyckhoff 1992].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
@@ -75,6 +75,10 @@ a different `IProp` representation because we have to remember to apply differen
 replay. For definitions like `Not` and `Xor`, we just eagerly unfold them. (This could potentially
 cause a blowup issue for `Xor`, but it isn't used very often anyway. We could add it to the `IProp`
 grammar if it matters.)
+
+## References
+
+* {cite "dyckhoff_1992"}[R. Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_]
 
 ## Tags
 
@@ -711,11 +715,11 @@ propositional logic: it will solve any goal that is provable in this logic.
 * `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
 * `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
   situation.
-* `itauto! *` will case on all propositional atoms. *Warning:* This can blow up the proof search, so
+* `itauto! *` will case on all propositional atoms. _Warning:_ This can blow up the proof search, so
   it should be used sparingly.
 
 Example:
-```lean
+```code lean
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 -/

@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.DilationEquiv
 
 import Mathlib.Analysis.Normed.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed fields
 
@@ -31,10 +28,10 @@ Some useful results that relate the topology of the normed field to the discrete
 -- Guard against import creep.
 assert_not_exists RestrictScalars
 
-variable {α β ι : Type*}
+variable {α : Type*}
 
 open Filter Bornology Metric
-open scoped Topology NNReal Pointwise Uniformity
+open scoped Topology NNReal Pointwise
 
 section NormedDivisionRing
 
@@ -277,7 +274,7 @@ end NormedField
 instance Rat.instNormedField : NormedField ℚ where
   __ := instField
   __ := instNormedAddCommGroup
-  norm_mul a b := by simp only [norm, Rat.cast_mul, abs_mul]
+  norm_mul a b := by simp [norm]
 
 instance Rat.instDenselyNormedField : DenselyNormedField ℚ where
   lt_norm_lt r₁ r₂ h₀ hr :=

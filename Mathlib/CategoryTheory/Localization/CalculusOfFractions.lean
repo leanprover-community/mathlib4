@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Localization.Opposite
 /-!
 # Calculus of fractions
 
-Following the definitions by [Gabriel and Zisman][gabriel-zisman-1967],
+Following the definitions by {cite "gabriel-zisman-1967"}[Gabriel and Zisman],
 given a morphism property `W : MorphismProperty C` on a category `C`,
 we introduce the class `W.HasLeftCalculusOfFractions`. The main
 result `Localization.exists_leftFraction` is that if `L : C ⥤ D`
@@ -24,7 +24,7 @@ Similar results are obtained when `W` has a right calculus of fractions.
 
 ## References
 
-* [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*][gabriel-zisman-1967]
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_]
 -/
 
 @[expose] public section
@@ -79,7 +79,6 @@ noncomputable def map (φ : W.LeftFraction X Y) (L : C ⥤ D) (hL : W.IsInverted
 @[reassoc (attr := simp)]
 lemma map_comp_map_s (φ : W.LeftFraction X Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     φ.map L hL ≫ L.map φ.s = L.map φ.f := by
-  let := hL _ φ.hs
   simp [map]
 
 variable (W)
@@ -91,13 +90,11 @@ lemma map_ofHom (f : X ⟶ Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) [W.ContainsI
 @[reassoc (attr := simp)]
 lemma map_ofInv_hom_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     (ofInv s hs).map L hL ≫ L.map s = 𝟙 _ := by
-  let := hL _ hs
   simp [map]
 
 @[reassoc (attr := simp)]
 lemma map_hom_ofInv_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map s ≫ (ofInv s hs).map L hL = 𝟙 _ := by
-  let := hL _ hs
   simp [map]
 
 variable {W}
@@ -151,7 +148,6 @@ noncomputable def map (φ : W.RightFraction X Y) (L : C ⥤ D) (hL : W.IsInverte
 @[reassoc (attr := simp)]
 lemma map_s_comp_map (φ : W.RightFraction X Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map φ.s ≫ φ.map L hL = L.map φ.f := by
-  let := hL _ φ.hs
   simp [map]
 
 variable (W)
@@ -164,13 +160,11 @@ lemma map_ofHom (f : X ⟶ Y) (L : C ⥤ D) (hL : W.IsInvertedBy L) [W.ContainsI
 @[reassoc (attr := simp)]
 lemma map_ofInv_hom_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     (ofInv s hs).map L hL ≫ L.map s = 𝟙 _ := by
-  let := hL _ hs
   simp [map]
 
 @[reassoc (attr := simp)]
 lemma map_hom_ofInv_id (s : Y ⟶ X) (hs : W s) (L : C ⥤ D) (hL : W.IsInvertedBy L) :
     L.map s ≫ (ofInv s hs).map L hL = 𝟙 _ := by
-  let := hL _ hs
   simp [map]
 
 variable {W}
@@ -308,8 +302,8 @@ lemma comp₀_rel [W.HasLeftCalculusOfFractions]
   obtain ⟨Y, t, ht, fac'⟩ := HasLeftCalculusOfFractions.ext _ _ _ z₁.hs eq
   simp only [assoc] at fac'
   refine ⟨Y, z₄.f ≫ t, z₄.s ≫ t, ?_, ?_, ?_⟩
-  · simp only [comp₀, assoc, reassoc_of% fac]
-  · simp only [comp₀, assoc, fac']
+  · simp [reassoc_of% fac]
+  · simp [fac']
   · simp only [comp₀, assoc, ← reassoc_of% fac]
     exact W.comp_mem _ _ z₂.hs (W.comp_mem _ _ z₃'.hs (W.comp_mem _ _ z₄.hs ht))
 
@@ -370,7 +364,7 @@ noncomputable def Hom.comp {X Y Z : C} (z₁ : Hom W X Y) (z₂ : Hom W Y Z) : H
       simp only [assoc, ← reassoc_of% fac₁', ← reassoc_of% fac₂',
         reassoc_of% hst, reassoc_of% fac₃]
     · dsimp
-      simp only [assoc, fac₄]
+      simp [fac₄]
     · dsimp
       simp only [assoc]
       rw [← reassoc_of% fac₁', ← reassoc_of% fac₃, ← assoc]
@@ -395,9 +389,9 @@ noncomputable def Hom.comp {X Y Z : C} (z₁ : Hom W X Y) (z₂ : Hom W Y Z) : H
       simp only [assoc] at fac₃
       refine ⟨Z, w₁.s ≫ u, u, ?_, ?_, ?_⟩
       · dsimp [p₁]
-        simp only [assoc]
+        simp
       · dsimp [p₁]
-        simp only [assoc, fac₃]
+        simp [fac₃]
       · dsimp
         simp only [assoc]
         exact W.comp_mem _ _ b.hs (W.comp_mem _ _ z₁.hs (W.comp_mem _ _ w₁.hs hu))
@@ -410,7 +404,7 @@ noncomputable def Hom.comp {X Y Z : C} (z₁ : Hom W X Y) (z₂ : Hom W Y Z) : H
       obtain ⟨Z, u, hu, fac₄⟩ := HasLeftCalculusOfFractions.ext _ _ _ a₁.hs eq
       simp only [assoc] at fac₄
       refine ⟨Z, q.f ≫ u, q.s ≫ u, ?_, ?_, ?_⟩
-      · simp only [p₁, p₂, assoc, reassoc_of% fac₃]
+      · simp [p₁, p₂, reassoc_of% fac₃]
       · rw [assoc, assoc, assoc, assoc, fac₄, reassoc_of% hft]
       · simp only [p₁, assoc, ← reassoc_of% fac₃]
         exact W.comp_mem _ _ b.hs (W.comp_mem _ _ z₂.hs
@@ -421,9 +415,9 @@ noncomputable def Hom.comp {X Y Z : C} (z₁ : Hom W X Y) (z₂ : Hom W Y Z) : H
       simp only [assoc] at fac₄
       refine ⟨Z, u, w₂.s ≫ u, ?_, ?_, ?_⟩
       · dsimp [p₁, p₂]
-        simp only [assoc]
+        simp
       · dsimp [p₁, p₂]
-        simp only [assoc, fac₄]
+        simp [fac₄]
       · dsimp [p₁, p₂]
         simp only [assoc]
         exact W.comp_mem _ _ b.hs (W.comp_mem _ _ z₂.hs (W.comp_mem _ _ w₂.hs hu))
@@ -449,13 +443,13 @@ noncomputable instance : Category (Localization W) where
     obtain ⟨z, rfl⟩ := Hom.mk_surjective f
     rw [Hom.comp_eq, comp_eq z (ofHom W (𝟙 Y)) (ofInv z.s z.hs) (by simp)]
     dsimp [comp₀]
-    simp only [comp_id, id_comp]
+    simp
   id_comp := by
     rintro (X Y : C) f
     obtain ⟨z, rfl⟩ := Hom.mk_surjective f
     rw [Hom.comp_eq, comp_eq (ofHom W (𝟙 X)) z (ofHom W z.f) (by simp)]
     dsimp
-    simp only [id_comp, comp_id]
+    simp
   assoc := by
     rintro (X₁ X₂ X₃ X₄ : C) f₁ f₂ f₃
     obtain ⟨z₁, rfl⟩ := Hom.mk_surjective f₁
@@ -485,7 +479,7 @@ noncomputable def Q : C ⥤ Localization W where
   map_comp {X Y Z} f g := by
     change _ = Hom.comp _ _
     rw [Hom.comp_eq, comp_eq (ofHom W f) (ofHom W g) (ofHom W g) (by simp)]
-    simp only [ofHom, comp₀, comp_id]
+    simp [ofHom]
 
 /-- The morphism on `Localization W` that is induced by a left fraction. -/
 noncomputable abbrev homMk {X Y : C} (f : W.LeftFraction X Y) : (Q W).obj X ⟶ (Q W).obj Y :=

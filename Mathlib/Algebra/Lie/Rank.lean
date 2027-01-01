@@ -15,9 +15,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Zero
 Let `L` be a Lie algebra over a nontrivial commutative ring `R`,
 and assume that `L` is finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `ad R L x` are polynomial in `x`.
-The *rank* of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 
-Continuing to write `n` for the rank of `L`, an element `x` of `L` is *regular*
+Continuing to write `n` for the rank of `L`, an element `x` of `L` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero.
 
 ## Main declarations
@@ -27,7 +27,7 @@ if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ variable (b : Basis ι R L) (bₘ : Basis ιₘ R M) (x : L)
 
 namespace LieModule
 
-open LieAlgebra LinearMap Module.Free
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L M)
@@ -69,13 +69,10 @@ lemma rank_eq_natTrailingDegree [Nontrivial R] [DecidableEq ι] :
     rank R L M = (polyCharpoly φ b).natTrailingDegree := by
   apply nilRank_eq_polyCharpoly_natTrailingDegree
 
-open Module
-
 include bₘ in
 lemma rank_le_card [Nontrivial R] : rank R L M ≤ Fintype.card ιₘ :=
   nilRank_le_card _ bₘ
 
-open Module
 lemma rank_le_finrank [Nontrivial R] : rank R L M ≤ finrank R M :=
   nilRank_le_finrank _
 
@@ -86,7 +83,7 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 def IsRegular (x : L) : Prop := LinearMap.IsNilRegular φ x
 
@@ -121,7 +118,7 @@ end LieModule
 
 namespace LieAlgebra
 
-open LieAlgebra LinearMap Module.Free
+open LinearMap
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L)
@@ -143,8 +140,6 @@ lemma rank_eq_natTrailingDegree [Nontrivial R] [DecidableEq ι] :
     rank R L = (polyCharpoly (ad R L).toLinearMap b).natTrailingDegree := by
   apply nilRank_eq_polyCharpoly_natTrailingDegree
 
-open Module
-
 include b in
 lemma rank_le_card [Nontrivial R] : rank R L ≤ Fintype.card ι :=
   nilRank_le_card _ b
@@ -159,7 +154,7 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 abbrev IsRegular (x : L) : Prop := LieModule.IsRegular R L x
 
@@ -196,7 +191,7 @@ namespace LieAlgebra
 
 variable (K : Type*) {L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [Module.Finite K L]
 
-open Module LieSubalgebra
+open LieSubalgebra
 
 lemma finrank_engel (x : L) :
     finrank K (engel K x) = (ad K L x).charpoly.natTrailingDegree :=

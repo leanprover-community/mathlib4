@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Finiteness
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of addition, multiplication and subtraction on extended non-negative real numbers
 
@@ -29,11 +26,12 @@ public section
 
 assert_not_exists Finset
 
-open Set NNReal ENNReal
+open Set
+open scoped NNReal
 
 namespace ENNReal
 
-variable {a b c d : ℝ≥0∞} {r p q : ℝ≥0}
+variable {a b c d : ℝ≥0∞} {r p : ℝ≥0}
 
 section Mul
 
@@ -150,7 +148,7 @@ end OperationsAndOrder
 
 section OperationsAndInfty
 
-variable {α : Type*} {n : ℕ}
+variable {n : ℕ}
 
 @[simp] theorem add_eq_top : a + b = ∞ ↔ a = ∞ ∨ b = ∞ := WithTop.add_eq_top
 
@@ -189,12 +187,12 @@ protected lemma Finiteness.add_ne_top {a b : ℝ≥0∞} (ha : a ≠ ∞) (hb : 
   ENNReal.add_ne_top.2 ⟨ha, hb⟩
 
 @[basify_simp]
-theorem mul_top' : a * ∞ = if a = 0 then 0 else ∞ := by convert! WithTop.mul_top' a
+theorem mul_top' : a * ∞ = if a = 0 then 0 else ∞ := WithTop.mul_top' a
 
 @[simp, basify_simp] theorem mul_top (h : a ≠ 0) : a * ∞ = ∞ := WithTop.mul_top h
 
 @[basify_simp]
-theorem top_mul' : ∞ * a = if a = 0 then 0 else ∞ := by convert! WithTop.top_mul' a
+theorem top_mul' : ∞ * a = if a = 0 then 0 else ∞ := WithTop.top_mul' a
 
 @[simp, basify_simp] theorem top_mul (h : a ≠ 0) : ∞ * a = ∞ := WithTop.top_mul h
 
@@ -529,12 +527,12 @@ theorem toNNReal_sInf (s : Set ℝ≥0∞) (hs : ∀ r ∈ s, r ≠ ∞) :
   simpa only [← sInf_range, ← image_eq_range, Subtype.range_coe_subtype] using! (toNNReal_iInf hf)
 
 theorem toReal_iInf (hf : ∀ i, f i ≠ ∞) : (iInf f).toReal = ⨅ i, (f i).toReal := by
-  simp only [ENNReal.toReal, toNNReal_iInf hf, NNReal.coe_iInf]
+  simp [ENNReal.toReal, toNNReal_iInf hf, NNReal.coe_iInf]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem toReal_sInf (s : Set ℝ≥0∞) (hf : ∀ r ∈ s, r ≠ ∞) :
     (sInf s).toReal = sInf (ENNReal.toReal '' s) := by
-  simp only [ENNReal.toReal, toNNReal_sInf s hf, NNReal.coe_sInf, Set.image_image]
+  simp [ENNReal.toReal, toNNReal_sInf s hf, NNReal.coe_sInf, Set.image_image]
 
 @[simp] lemma ofReal_iInf [Nonempty ι] (f : ι → ℝ) :
     ENNReal.ofReal (⨅ i, f i) = ⨅ i, ENNReal.ofReal (f i) := by
@@ -581,7 +579,7 @@ lemma add_iInf₂ {κ : ι → Sort*} (f : (i : ι) → κ i → ℝ≥0∞) :
 
 lemma iInf₂_add {κ : ι → Sort*} (f : (i : ι) → κ i → ℝ≥0∞) :
     (⨅ (i) (j), f i j) + a = ⨅ (i) (j), f i j + a := by
-  simp only [add_comm, add_iInf₂]
+  simp [add_comm, add_iInf₂]
 
 lemma add_sInf {s : Set ℝ≥0∞} : a + sInf s = ⨅ b ∈ s, a + b := by
   rw [sInf_eq_iInf, add_iInf₂]
@@ -629,12 +627,12 @@ theorem toNNReal_sSup (s : Set ℝ≥0∞) (hs : ∀ r ∈ s, r ≠ ∞) :
   simpa only [← sSup_range, ← image_eq_range, Subtype.range_coe_subtype] using! (toNNReal_iSup hf)
 
 theorem toReal_iSup (hf : ∀ i, f i ≠ ∞) : (iSup f).toReal = ⨆ i, (f i).toReal := by
-  simp only [ENNReal.toReal, toNNReal_iSup hf, NNReal.coe_iSup]
+  simp [ENNReal.toReal, toNNReal_iSup hf]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem toReal_sSup (s : Set ℝ≥0∞) (hf : ∀ r ∈ s, r ≠ ∞) :
     (sSup s).toReal = sSup (ENNReal.toReal '' s) := by
-  simp only [ENNReal.toReal, toNNReal_sSup s hf, NNReal.coe_sSup, Set.image_image]
+  simp [ENNReal.toReal, toNNReal_sSup s hf, NNReal.coe_sSup, Set.image_image]
 
 theorem iSup_sub : (⨆ i, f i) - a = ⨆ i, f i - a :=
   le_antisymm (tsub_le_iff_right.2 <| iSup_le fun i => tsub_le_iff_right.1 <| le_iSup (f · - a) i)
@@ -660,10 +658,10 @@ lemma iSup_add [Nonempty ι] (f : ι → ℝ≥0∞) : (⨆ i, f i) + a = ⨆ i,
 lemma add_biSup' {p : ι → Prop} (h : ∃ i, p i) (f : ι → ℝ≥0∞) :
     a + ⨆ i, ⨆ _ : p i, f i = ⨆ i, ⨆ _ : p i, a + f i := by
   have : Nonempty {i // p i} := nonempty_subtype.2 h
-  simp only [iSup_subtype', add_iSup]
+  simp [iSup_subtype', add_iSup]
 
 lemma biSup_add' {p : ι → Prop} (h : ∃ i, p i) (f : ι → ℝ≥0∞) :
-    (⨆ i, ⨆ _ : p i, f i) + a = ⨆ i, ⨆ _ : p i, f i + a := by simp only [add_comm, add_biSup' h]
+    (⨆ i, ⨆ _ : p i, f i) + a = ⨆ i, ⨆ _ : p i, f i + a := by simp [add_comm, add_biSup' h]
 
 lemma add_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty) (f : ι → ℝ≥0∞) :
     a + ⨆ i ∈ s, f i = ⨆ i ∈ s, a + f i := add_biSup' hs _

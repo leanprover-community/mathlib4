@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits in functor categories.
 
@@ -27,7 +24,7 @@ We also show that `F : D ⥤ K ⥤ C` preserves (co)limits if it does so for eac
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Functor
+open CategoryTheory.Category CategoryTheory.Functor
 
 -- morphism levels before object levels. See note [category theory universes].
 universe w' w v₁ v₂ u₁ u₂ v v' u u'
@@ -76,7 +73,7 @@ them together to give a cone for the diagram `F`.
 `combinedIsLimit` shows that the new cone is limiting, and `evalCombined` shows it is
 (essentially) made up of the original cones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def combineCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) : Cone F where
   pt :=
     { obj := fun k => (c k).cone.pt
@@ -88,7 +85,6 @@ def combineCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) :
     { app := fun j => { app := fun k => (c k).cone.π.app j }
       naturality := fun j₁ j₂ g => by ext k; exact (c k).cone.π.naturality g }
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The stitched together cones each project down to the original given cones (up to iso). -/
 def evaluateCombinedCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) (k : K) :
     ((evaluation K C).obj k).mapCone (combineCones F c) ≅ (c k).cone :=
@@ -106,7 +102,7 @@ them together to give a cocone for the diagram `F`.
 `combinedIsColimit` shows that the new cocone is colimiting, and `evalCombined` shows it is
 (essentially) made up of the original cocones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def combineCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj k)) : Cocone F where
   pt :=
     { obj := fun k => (c k).cocone.pt
@@ -118,7 +114,6 @@ def combineCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj
     { app := fun j => { app := fun k => (c k).cocone.ι.app j }
       naturality := fun j₁ j₂ g => by ext k; exact (c k).cocone.ι.naturality g }
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The stitched together cocones each project down to the original given cocones (up to iso). -/
 def evaluateCombinedCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj k)) (k : K) :
     ((evaluation K C).obj k).mapCocone (combineCocones F c) ≅ (c k).cocone :=
@@ -134,7 +129,7 @@ def combinedIsColimit (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.
 An alternative colimit cocone in the functor category `K ⥤ C` in the case where `C` has
 `J`-shaped colimits, with cocone point `F.flip ⋙ colim`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def pointwiseCocone [HasColimitsOfShape J C] (F : J ⥤ K ⥤ C) : Cocone F where
   pt := F.flip ⋙ colim
   ι := {
@@ -364,7 +359,6 @@ lemma preservesLimit_of_evaluation (F : D ⥤ K ⥤ C) (G : J ⥤ D)
   ⟨fun {c} hc => ⟨by
     apply evaluationJointlyReflectsLimits
     intro X
-    haveI := H X
     change IsLimit ((F ⋙ (evaluation K C).obj X).mapCone c)
     exact isLimitOfPreserves _ hc⟩⟩
 
@@ -396,7 +390,6 @@ lemma preservesColimit_of_evaluation (F : D ⥤ K ⥤ C) (G : J ⥤ D)
   ⟨fun {c} hc => ⟨by
     apply evaluationJointlyReflectsColimits
     intro X
-    haveI := H X
     change IsColimit ((F ⋙ (evaluation K C).obj X).mapCocone c)
     exact isColimitOfPreserves _ hc⟩⟩
 
@@ -418,8 +411,6 @@ lemma preservesColimits_of_evaluation (F : D ⥤ K ⥤ C)
 instance preservesColimits_const : PreservesColimitsOfSize.{w', w} (const D : C ⥤ _) :=
   preservesColimits_of_evaluation _ fun _ =>
     preservesColimits_of_natIso <| Iso.symm <| constCompEvaluationObj _ _
-
-open CategoryTheory.prod
 
 /-- The limit of a diagram `F : J ⥤ K ⥤ C` is isomorphic to the functor given by
 the individual limits on objects. -/

@@ -9,9 +9,6 @@ public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Meta.Tactic.Replace
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infer an optional parameter
 
@@ -23,7 +20,7 @@ public meta section
 
 namespace Mathlib.Tactic
 
-open Lean Elab Tactic Meta
+open Lean Elab Tactic
 
 /-- Close a goal of the form `optParam α a` or `autoParam α stx` by using `a`. -/
 elab (name := inferOptParam) "infer_param" : tactic => do

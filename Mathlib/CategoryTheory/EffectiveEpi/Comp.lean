@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Composition of effective epimorphisms
 
@@ -20,7 +17,7 @@ This file provides `EffectiveEpi` instances for certain compositions.
 
 namespace CategoryTheory
 
-open Limits Category
+open Category
 
 variable {C : Type*} [Category* C]
 
@@ -98,7 +95,6 @@ lemma effectiveEpiFamily_of_effectiveEpi_epi_comp {α : Type*} {B : C} {X Y : α
 
 lemma effectiveEpi_of_effectiveEpi_epi_comp {B X Y : C} (f : X ⟶ B) (g : Y ⟶ X)
     [Epi g] [EffectiveEpi (g ≫ f)] : EffectiveEpi f :=
-  have := (effectiveEpi_iff_effectiveEpiFamily (g ≫ f)).mp inferInstance
   have := effectiveEpiFamily_of_effectiveEpi_epi_comp
     (X := fun () ↦ X) (Y := fun () ↦ Y) (fun () ↦ f) (fun () ↦ g)
   inferInstance

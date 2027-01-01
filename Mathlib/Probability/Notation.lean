@@ -35,10 +35,6 @@ or `open ProbabilityTheory`.
 
 public section
 
-open MeasureTheory
-
-open scoped MeasureTheory
-
 /-- `𝔼[f | m]` is the conditional expectation of `f` with respect to `m`. -/
 scoped[ProbabilityTheory] notation "𝔼[" X " | " m "]" =>
   MeasureTheory.condExp m MeasureTheory.MeasureSpace.volume X

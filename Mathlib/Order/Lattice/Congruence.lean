@@ -23,7 +23,7 @@ public import Mathlib.Order.Setoid.Basic
 
 ## References
 
-* [Grätzer et al, *General lattice theory*][Graetzer2003]
+* {cite "Graetzer2003"}[G. Grätzer, _General lattice theory_]
 
 ## Tags
 

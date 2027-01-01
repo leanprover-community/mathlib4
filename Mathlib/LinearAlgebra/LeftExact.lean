@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Left Exactness of Hom
 

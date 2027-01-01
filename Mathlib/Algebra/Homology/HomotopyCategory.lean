@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 public import Mathlib.CategoryTheory.Quotient.Linear
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category
 
@@ -81,7 +78,7 @@ instance [Linear R V] : Linear R (HomotopyCategory V c) :=
 instance [Linear R V] : Functor.Linear R (quotient V c) :=
   Quotient.linear_functor _ (homotopic V c) _
 
-open ZeroObject
+open scoped ZeroObject
 
 instance [HasZeroObject V] : Inhabited (HomotopyCategory V c) :=
   ⟨(quotient V c).obj 0⟩
@@ -167,7 +164,7 @@ def homotopyEquivOfIso {C D : HomologicalComplex V c}
 variable (V c) in
 lemma quotient_inverts_homotopyEquivalences :
     (HomologicalComplex.homotopyEquivalences V c).IsInvertedBy (quotient V c) := by
-  rintro K L _ ⟨e, rfl⟩
+  rintro K L - ⟨e, rfl⟩
   change IsIso (isoOfHomotopyEquiv e).hom
   infer_instance
 
@@ -309,7 +306,7 @@ def Functor.preimageHomotopy
     (H : Homotopy ((F.mapHomologicalComplex c).map f₁) ((F.mapHomologicalComplex c).map f₂)) :
     Homotopy f₁ f₂ where
   hom i j := F.preimage (H.hom i j)
-  zero i j hij := F.map_injective (by simp only [map_preimage, Functor.map_zero, H.zero i j hij])
+  zero i j hij := F.map_injective (by simp [H.zero i j hij])
   comm i := F.map_injective (by simp [dsimp% H.comm i, dNext, prevD])
 
 instance (F : V ⥤ W) [F.Full] [F.Faithful] [F.Additive] :

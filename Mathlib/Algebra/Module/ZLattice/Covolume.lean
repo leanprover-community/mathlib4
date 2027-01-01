@@ -55,7 +55,7 @@ noncomputable section
 
 namespace ZLattice
 
-open Submodule MeasureTheory Module MeasureTheory Module ZSpan
+open Submodule MeasureTheory Module ZSpan
 
 section General
 
@@ -73,12 +73,15 @@ section Basic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [MeasurableSpace E] [BorelSpace E]
 variable (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (μ : Measure E := by volume_tac) [Measure.IsAddHaarMeasure μ]
 
 set_option backward.privateInPublic true in
 theorem covolume_eq_measure_fundamentalDomain {F : Set E} (h : IsAddFundamentalDomain L F μ) :
     covolume L μ = μ.real F := by
-  have : MeasurableVAdd L E := (inferInstance : MeasurableVAdd L.toAddSubgroup E)
   have : VAddInvariantMeasure L E μ := (inferInstance : VAddInvariantMeasure L.toAddSubgroup E μ)
   congrm $(h.covolume_eq_volume μ).toReal
 
@@ -211,7 +214,8 @@ namespace covolume
 
 section General
 
-open Filter Fintype Pointwise BoxIntegral Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -235,7 +239,7 @@ theorem tendsto_card_div_pow'' [FiniteDimensional ℝ E] [MeasurableSpace E] [Bo
     simp_rw [Set.mem_inter_iff, ← b.ofZLatticeBasis_span ℝ, LinearEquiv.coe_toEquiv,
       Basis.equivFun_apply, Set.mem_image, DFunLike.coe_fn_eq, EmbeddingLike.apply_eq_iff_eq,
       exists_eq_right, and_congr_right_iff, Set.mem_inv_smul_set_iff₀
-      (mod_cast hn.ne' : (n : ℝ) ≠ 0), ← Finsupp.coe_smul, ← map_smul, SetLike.mem_coe,
+      (mod_cast hn.ne' : (n : ℝ) ≠ 0), ← FunLike.coe_smul, ← map_smul, SetLike.mem_coe,
       Basis.mem_span_iff_repr_mem, Pi.basisFun_repr, implies_true]
   · rw [← NormedSpace.isVonNBounded_iff ℝ] at hs₁ ⊢
     exact Bornology.IsVonNBounded.image hs₁ ((b.ofZLatticeBasis ℝ).equivFunL : E →L[ℝ] ι → ℝ)
@@ -295,7 +299,8 @@ end General
 
 section Pi
 
-open Filter Fintype Pointwise Bornology
+open Filter Fintype Bornology
+open scoped Pointwise
 
 open scoped Topology
 
@@ -340,7 +345,8 @@ end Pi
 
 section InnerProductSpace
 
-open Filter Pointwise Bornology
+open Filter Bornology
+open scoped Pointwise
 
 open scoped Topology
 

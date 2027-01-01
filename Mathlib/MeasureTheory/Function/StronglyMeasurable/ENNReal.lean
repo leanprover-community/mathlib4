@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely strongly measurable functions with value in ENNReal
 

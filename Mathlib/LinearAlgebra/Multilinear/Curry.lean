@@ -24,18 +24,19 @@ in linear functions), called respectively `multilinearCurryLeftEquiv` and
 
 @[expose] public section
 
-open Fin Function Finset
+open Fin
+open scoped Finset
 
 universe uR uS uι uι' v v' v₁ v₂ v₃
 
 variable {R : Type uR} {S : Type uS} [Semiring R] [CommSemiring S] {σ : R →+* S}
   {ι : Type uι} {ι' : Type uι'} {n : ℕ}
-  {M : Fin n.succ → Type v} {M₁ : ι → Type v₁} {M₂ : Type v₂} {M' : Type v'}
+  {M : Fin n.succ → Type v} {M₂ : Type v₂} {M' : Type v'}
   [∀ i, AddCommMonoid (M i)] [AddCommMonoid M'] [AddCommMonoid M₂]
   [∀ i, Module R (M i)] [Module R M'] [Module S M₂]
 
 /-!
-### Currying
+## Currying
 
 We associate to a multilinear map in `n+1` variables (i.e., based on `Fin n.succ`) two
 curried functions, named `f.curryLeft` (which is a linear map on `E 0` taking values
@@ -48,9 +49,7 @@ We also register linear equiv versions of these correspondences, in
 `multilinearCurryLeftEquiv` and `multilinearCurryRightEquiv`.
 -/
 
-open MultilinearMap
-
-/-! #### Left currying -/
+/-! ### Left currying -/
 
 /-- Given a linear map `f` from `M 0` to multilinear maps on `n` variables,
 construct the corresponding multilinear map on `n+1` variables obtained by concatenating
@@ -117,7 +116,7 @@ def multilinearCurryLeftEquiv :
 
 variable {σ M M₂}
 
-/-! #### Right currying -/
+/-! ### Right currying -/
 
 /-- Given a multilinear map `f` in `n` variables to the space of linear maps from `M (last n)` to
 `M₂`, construct the corresponding multilinear map on `n+1` variables obtained by concatenating
@@ -142,7 +141,7 @@ def MultilinearMap.curryRight (f : (Π i, M i) →ₘₛₗ[σ] M₂) :
   MultilinearMap.mk' fun m ↦
     { toFun := fun x => f (snoc m x)
       map_add' := fun x y => by simp_rw [f.snoc_add]
-      map_smul' := fun c x => by simp only [f.snoc_smul] }
+      map_smul' := fun c x => by simp [f.snoc_smul] }
 
 @[simp]
 theorem MultilinearMap.curryRight_apply (f : (Π i, M i) →ₘₛₗ[σ] M₂)
@@ -238,7 +237,7 @@ linear maps on `(fun (i : ι') ↦ N (.inr i))`. -/
 def currySum (f : (Π i, N i) →ₘₛₗ[σ] M₂) :
     (Π i : ι, N (.inl i)) →ₘₛₗ[σ] (Π i : ι', N (.inr i)) →ₘₛₗ[σ] M₂ where
   toFun u :=
-    { toFun v := f (Sum.rec u v)
+    { toFun v := f fun i ↦ Sum.casesOn i u v
       map_update_add' := by let := Classical.decEq ι; simp
       map_update_smul' := by let := Classical.decEq ι; simp }
   map_update_add' u i x y :=

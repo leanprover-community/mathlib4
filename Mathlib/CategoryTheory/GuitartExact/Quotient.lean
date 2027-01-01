@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Guitart exact squares and quotient categories
 
@@ -43,7 +40,7 @@ public section
 
 namespace CategoryTheory.TwoSquare.GuitartExact
 
-open HomotopicalAlgebra Opposite
+open HomotopicalAlgebra
 
 variable {C₀ C H₀ H : Type*} [Category* C₀] [Category* C] [Category* H₀] [Category* H]
   {T : C₀ ⥤ H₀} {L : C₀ ⥤ C} {R : H₀ ⥤ H} {B : C ⥤ H}

@@ -49,7 +49,7 @@ open scoped zeta
 
 section ProdPrimeFactors
 
-/-- The map $n \mapsto \prod_{p \mid n} f(p)$ as an arithmetic function -/
+/-- The map $`n \mapsto \prod_{p \mid n} f(p)` as an arithmetic function -/
 def prodPrimeFactors [CommMonoidWithZero R] (f : ℕ → R) : ArithmeticFunction R where
   toFun d := if d = 0 then 0 else ∏ p ∈ d.primeFactors, f p
   map_zero' := ite_eq_left rfl
@@ -227,6 +227,17 @@ theorem _root_.Nat.card_divisors {n : ℕ} (hn : n ≠ 0) :
   exact prod_congr n.support_factorization fun _ h =>
     sigma_zero_apply_prime_pow <| prime_of_mem_primeFactors h
 
+/-- A nonzero natural number has an odd number of divisors if and only if it is a square. -/
+theorem _root_.Nat.odd_card_divisors_iff_isSquare {n : ℕ} (hn : n ≠ 0) :
+    Odd #n.divisors ↔ IsSquare n := by
+  grind [card_divisors, odd_prod_iff, isSquare_iff_even_factorization,
+    factorization_eq_zero_of_not_dvd]
+
+/-- A nonzero natural number has an even number of divisors if and only if it is not a square. -/
+theorem _root_.Nat.even_card_divisors_iff_not_isSquare {n : ℕ} (hn : n ≠ 0) :
+    Even #n.divisors ↔ ¬IsSquare n := by
+  rw [← Nat.not_odd_iff_even, Nat.odd_card_divisors_iff_isSquare hn]
+
 @[simp]
 theorem _root_.Nat.divisors_card_eq_one_iff (n : ℕ) : #n.divisors = 1 ↔ n = 1 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -298,7 +309,7 @@ theorem cardFactors_mul {m n : ℕ} (m0 : m ≠ 0) (n0 : n ≠ 0) : Ω (m * n) =
 theorem cardFactors_multiset_prod {s : Multiset ℕ} (h0 : s.prod ≠ 0) :
     Ω s.prod = (Multiset.map Ω s).sum := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons ih => simp_all [cardFactors_mul, not_or]
 
 @[simp]
@@ -460,7 +471,7 @@ theorem sum_divisors_mul {m n : ℕ} (hmn : m.Coprime n) :
 end Nat.Coprime
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open scoped Qq
 
 /-- Extension for `ArithmeticFunction.sigma`. -/
 @[positivity ArithmeticFunction.sigma _ _]

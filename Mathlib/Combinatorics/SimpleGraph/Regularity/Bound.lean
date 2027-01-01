@@ -27,7 +27,7 @@ This entire file is internal to the proof of Szemerédi Regularity Lemma.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
@@ -159,7 +159,7 @@ theorem pow_mul_m_le_card_part (hP : P.IsEquipartition) (hu : u ∈ P.parts) :
   rw [stepBound, ← Nat.div_div_eq_div_mul]
   exact (Nat.mul_div_le _ _).trans (hP.average_le_card_part hu)
 
-variable (P ε) (l : ℕ)
+variable (ε) (l : ℕ)
 
 /-- Auxiliary function for Szemerédi's regularity lemma. The size of the partition by which we start
 blowing. -/
@@ -234,7 +234,7 @@ end SzemerediRegularity
 
 namespace Mathlib.Meta.Positivity
 
-open Lean.Meta Qq
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: `SzemerediRegularity.initialBound` is always positive. -/
 @[positivity SzemerediRegularity.initialBound _ _]

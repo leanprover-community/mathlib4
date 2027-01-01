@@ -387,7 +387,7 @@ theorem sup_h_of_disjoint (f g : E →ₛₗ.[σ] F) (h : Disjoint f.domain g.do
   have hx : x = 0 := Subtype.ext (hxy.trans <| congr_arg _ hy)
   simp [*]
 
-/-! ### Algebraic operations -/
+/-! ## Algebraic operations -/
 
 section Zero
 
@@ -397,7 +397,7 @@ instance instZero : Zero (E →ₛₗ.[σ] F) := ⟨⊤, 0⟩
 theorem zero_domain : (0 : E →ₛₗ.[σ] F).domain = ⊤ := rfl
 
 @[simp, grind .]
-theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
+protected theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
 
 @[simp, grind .]
 theorem ker_zero : (0 : E →ₛₗ.[σ] F).ker = ⊤ := by
@@ -430,7 +430,7 @@ instance instSMul : SMul M (E →ₛₗ.[σ] F) :=
 theorem smul_domain (a : M) (f : E →ₛₗ.[σ] F) : (a • f).domain = f.domain :=
   rfl
 
-theorem smul_apply (a : M) (f : E →ₛₗ.[σ] F) (x : (a • f).domain) : (a • f) x = a • f x :=
+protected theorem smul_apply (a : M) (f : E →ₛₗ.[σ] F) (x : (a • f).domain) : (a • f) x = a • f x :=
   rfl
 
 @[simp]
@@ -456,7 +456,7 @@ instance instNeg : Neg (E →ₛₗ.[σ] F) :=
 theorem neg_domain (f : E →ₛₗ.[σ] F) : (-f).domain = f.domain := rfl
 
 @[simp]
-theorem neg_apply (f : E →ₛₗ.[σ] F) (x) : (-f) x = -f x :=
+protected theorem neg_apply (f : E →ₛₗ.[σ] F) (x) : (-f) x = -f x :=
   rfl
 
 @[simp]
@@ -468,7 +468,7 @@ instance instInvolutiveNeg : InvolutiveNeg (E →ₛₗ.[σ] F) :=
   ⟨fun f => by
     ext x y hxy
     · rfl
-    · simp only [neg_apply, neg_neg]⟩
+    · simp⟩
 
 section Add
 
@@ -480,24 +480,24 @@ instance instAdd : Add (E →ₛₗ.[σ] F) :=
 
 theorem add_domain (f g : E →ₛₗ.[σ] F) : (f + g).domain = f.domain ⊓ g.domain := rfl
 
-theorem add_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
+protected theorem add_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
     (f + g) x = f ⟨x, x.prop.1⟩ + g ⟨x, x.prop.2⟩ := rfl
 
 instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
     ext x y hxy
     · simp only [add_domain, inf_assoc]
-    · simp only [add_apply, add_assoc]⟩
+    · simp [LinearPMap.add_apply, add_assoc]⟩
 
 instance instAddZeroClass : AddZeroClass (E →ₛₗ.[σ] F) where
   zero_add := fun f => by
     ext x y hxy
     · simp [add_domain]
-    · simp [add_apply]
+    · simp [LinearPMap.add_apply]
   add_zero := fun f => by
     ext x y hxy
     · simp [add_domain]
-    · simp [add_apply]
+    · simp [LinearPMap.add_apply]
 
 instance instAddMonoid : AddMonoid (E →ₛₗ.[σ] F) where
   zero_add f := by
@@ -510,7 +510,7 @@ instance instAddCommMonoid : AddCommMonoid (E →ₛₗ.[σ] F) :=
   ⟨fun f g => by
     ext x y hxy
     · simp only [add_domain, inf_comm]
-    · simp only [add_apply, add_comm]⟩
+    · simp [LinearPMap.add_apply, add_comm]⟩
 
 end Add
 
@@ -525,7 +525,7 @@ instance instVAdd : VAdd (E →ₛₗ[σ] F) (E →ₛₗ.[σ] F) :=
 theorem vadd_domain (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) : (f +ᵥ g).domain = g.domain :=
   rfl
 
-theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
+protected theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
     (f +ᵥ g) x = f x + g x :=
   rfl
 
@@ -550,7 +550,7 @@ instance instSub : Sub (E →ₛₗ.[σ] F) :=
 
 theorem sub_domain (f g : E →ₛₗ.[σ] F) : (f - g).domain = f.domain ⊓ g.domain := rfl
 
-theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
+protected theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
     (f - g) x = f ⟨x, x.prop.1⟩ - g ⟨x, x.prop.2⟩ := rfl
 
 instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) where
@@ -558,22 +558,22 @@ instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) 
   sub_eq_add_neg f g := by
     ext x _ h
     · rfl
-    simp [sub_apply, add_apply, neg_apply, ← sub_eq_add_neg]
+    simp [LinearPMap.sub_apply, LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
   neg_neg := neg_neg
   neg_add_rev f g := by
     ext x _ h
     · simp [add_domain, neg_domain, And.comm]
-    simp [add_apply, neg_apply, ← sub_eq_add_neg]
+    simp [LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
   neg_eq_of_add f g h' := by
     ext x hf hg
     · have : (0 : E →ₛₗ.[σ] F).domain = ⊤ := zero_domain
       simp only [← h', add_domain, inf_eq_top_iff] at this
       rw [neg_domain, this.1, this.2]
-    simp only [neg_domain, neg_apply, neg_eq_iff_add_eq_zero]
+    simp only [neg_domain, LinearPMap.neg_apply, neg_eq_iff_add_eq_zero]
     rw [ext_iff] at h'
     rcases h' with ⟨hdom, h'⟩
     rw [zero_domain] at hdom
-    simp only [hdom, zero_domain, mem_top, zero_apply, forall_true_left] at h'
+    simp only [hdom, zero_domain, mem_top, forall_true_left] at h'
     apply h'
   zsmul := zsmulRec
 
@@ -813,7 +813,7 @@ theorem domRestrict_apply {f : E →ₛₗ.[σ] F} {S : Submodule R E} ⦃x : �
 theorem domRestrict_le {f : E →ₛₗ.[σ] F} {S : Submodule R E} : f.domRestrict S ≤ f :=
   ⟨by simp, fun _ _ hxy => domRestrict_apply hxy⟩
 
-/-! ### Graph -/
+/-! ## Graph -/
 
 section Graph
 
@@ -839,7 +839,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
   simp only [Submodule.mem_map, mem_graph_iff, Subtype.exists, exists_and_left, exists_eq_left,
     LinearMap.fst_apply, Prod.exists, exists_and_right, exists_eq_right]
   constructor <;> intro h
-  · rcases h with ⟨x, hx, _⟩
+  · rcases h with ⟨x, hx, -⟩
     exact hx
   · use f ⟨x, h⟩
     simp only [h, exists_const]
@@ -847,7 +847,7 @@ theorem graph_map_fst_eq_domain [Module R F] (f : E →ₗ.[R] F) :
 theorem graph_map_snd_eq_range [Module R F] (f : E →ₗ.[R] F) :
     f.graph.map (LinearMap.snd R E F) = LinearMap.range f.toFun := by ext; simp
 
-variable {M : Type*} [Monoid M] [DistribMulAction M F] [Module R F] [SMulCommClass R M F] (y : M)
+variable {M : Type*} [Monoid M] [DistribMulAction M F] [Module R F] [SMulCommClass R M F]
 
 /-- The graph of `z • f` as a pushforward. -/
 theorem smul_graph (f : E →ₗ.[R] F) (z : M) :
@@ -859,14 +859,13 @@ theorem smul_graph (f : E →ₗ.[R] F) (z : M) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.smul_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.smul_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply,
+      Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.smul_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -883,14 +882,13 @@ theorem neg_graph (f : E →ₗ.[R] F) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.neg_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.neg_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj,
+      Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.neg_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -1207,8 +1205,9 @@ theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective
     f.inverseLM hf.2 - g.inverseLM hg.2 =
       f.inverseLM hf.2 ∘ₗ ((g - f).compLinearMap (g.inverseLM hg.2)) := by
   ext x
-  simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply]
-  rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg), sub_apply]
+  simp only [sub_apply, LinearMap.coe_comp, Function.comp_apply]
+  rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg),
+    LinearPMap.sub_apply]
   grind
 
 end bijective

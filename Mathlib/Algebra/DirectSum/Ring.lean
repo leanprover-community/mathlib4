@@ -85,8 +85,6 @@ variable {ι : Type*} [DecidableEq ι]
 
 namespace DirectSum
 
-open DirectSum
-
 /-! ### Typeclasses -/
 
 section Defs
@@ -167,8 +165,6 @@ section Mul
 
 variable [Add ι] [∀ i, AddCommMonoid (A i)] [GNonUnitalNonAssocSemiring A]
 
-open AddMonoidHom (flip_apply coe_comp compHom)
-
 /-- The piecewise multiplication from the `Mul` instance, as a bundled homomorphism. -/
 @[simps]
 def gMulHom {i j} : A i →+ A j →+ A (i + j) where
@@ -192,11 +188,10 @@ instance instMul : Mul (⨁ i, A i) where
   mul := fun a b => mulHom A a b
 
 instance : NonUnitalNonAssocSemiring (⨁ i, A i) where
-  zero_mul := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero, AddMonoidHom.zero_apply]
-  mul_zero := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero]
-  left_distrib := fun _ _ _ => by simp only [Mul.mul, HMul.hMul, map_add]
-  right_distrib := fun _ _ _ => by
-    simp only [Mul.mul, HMul.hMul, map_add, AddMonoidHom.add_apply]
+  zero_mul := fun _ => by simp [Mul.mul, HMul.hMul]
+  mul_zero := fun _ => by simp [Mul.mul, HMul.hMul]
+  left_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
+  right_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
 
 variable {A}
 
@@ -216,7 +211,7 @@ section Semiring
 
 variable [∀ i, AddCommMonoid (A i)] [AddMonoid ι] [GSemiring A]
 
-open AddMonoidHom (flipHom coe_comp compHom flip_apply)
+open AddMonoidHom (coe_comp flip_apply)
 
 private nonrec theorem one_mul (x : ⨁ i, A i) : 1 * x = x := by
   suffices mulHom A One.one = AddMonoidHom.id (⨁ i, A i) from congr($this x)
@@ -513,7 +508,7 @@ variable {A}
 /-- If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
     (h : ∀ i, (↑F : _ →+ R).comp (of A i) = (↑G : _ →+ R).comp (of A i)) : F = G :=
@@ -624,7 +619,7 @@ instance Ring.directSumGRing {R : Type*} [AddMonoid ι] [Ring R] :
   intCast_ofNat := Int.cast_natCast
   intCast_negSucc_ofNat := Int.cast_negSucc
 
-open DirectSum
+open scoped DirectSum
 
 -- To check `Mul.gmul_mul` matches
 example {R : Type*} [AddMonoid ι] [Semiring R] (i j : ι) (a b : R) :

@@ -145,7 +145,7 @@ end
 
 section Nilpotent
 
-variable {R S : Type*} {x : R}
+variable {R : Type*} {x : R}
 
 /--
 An element is said to be nilpotent if some natural-number-power of it equals zero.

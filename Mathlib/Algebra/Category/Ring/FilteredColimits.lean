@@ -8,11 +8,7 @@ module
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.Colimits
 
-import Mathlib.Algebra.Category.Ring.Basic
 import Mathlib.Algebra.Ring.ULift
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The forgetful functor from (commutative) (semi-) rings preserves filtered colimits.
@@ -40,7 +36,7 @@ open IsFiltered renaming max → max' -- avoid name collision with `_root_.max`.
 
 open AddMonCat.FilteredColimits (colimit_zero_eq colimit_add_mk_eq)
 
-open MonCat.FilteredColimits (colimit_one_eq colimit_mul_mk_eq)
+open MonCat.FilteredColimits (colimit_mul_mk_eq)
 
 namespace SemiRingCat.FilteredColimits
 

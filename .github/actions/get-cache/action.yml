@@ -1,5 +1,5 @@
 # Get this commit's oleans, in two phases:
-#   1. Warm the cache from the `cache-snapshot` GitHub artifact (canonical repo only).
+#   1. Optionally warm the cache from the `cache-snapshot` GitHub artifact (canonical repo only).
 #   2. Fetch this commit's oleans from the remote cache with the trusted master-built binary.
 # The fetch is HEAD-scoped (reads only this commit's own cache scope). The warm is fail-safe
 # (any failure → just the remote fetch) and its source is hardcoded, so nothing can redirect
@@ -22,7 +22,7 @@ runs:
     #    merge-base older than retention, or any failure, lands here). Canonical repo only.
     - name: Resolve cache snapshot
       id: resolve
-      if: ${{ github.repository == 'leanprover-community/mathlib4' }}
+      if: ${{ github.repository == 'leanprover-community/mathlib4' && env.MATHLIB_CACHE_SNAPSHOT == 'true' }}
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
@@ -130,7 +130,7 @@ runs:
           -- bash -euo pipefail -c \
           'rm -rf .lake/build/lib/lean/Mathlib; exec "${CACHE_BIN}" --repo="${CACHE_REPO}" get' \
           2>&1 | tee "${log}"
-        # Warmth = how much the snapshot covered HEAD: files already cached locally
+        # Warmth = files for HEAD already cached locally
         # (just decompressed) vs downloaded. Parsed best-effort from the log.
         warm=$(grep -oE 'Decompressing [0-9]+ already-cached' "${log}" | grep -oE '[0-9]+' | head -1 || true)
         cold=$(grep -oE 'Attempting to download [0-9]+' "${log}" | grep -oE '[0-9]+' | head -1 || true)

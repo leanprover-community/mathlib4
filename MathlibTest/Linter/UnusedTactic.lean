@@ -4,6 +4,9 @@ import Batteries.Tactic.SeqFocus
 import Mathlib.Tactic.Linter.UnusedTactic
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 example (h : 0 + 1 = 0) : False := by
   change 1 = 0 at h
   simp at h
@@ -31,7 +34,7 @@ example : True := by
 
 -- `;` is unseen by the linter
 example : True ∧ True := by
-  constructor; all_goals trivial;
+  constructor; all_goals trivial
 
 set_option linter.unusedTactic true
 /--

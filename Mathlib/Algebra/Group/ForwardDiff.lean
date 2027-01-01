@@ -5,6 +5,7 @@ Authors: Giulio Caflisch, David Loeffler, Yu Shao, Weijie Jiang, BeiBei Xiong
 -/
 module
 
+public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 import Mathlib.Tactic.Abel
@@ -18,7 +19,7 @@ defined for this operator, scoped in namespace `fwdDiff`.
 
 We prove two key formulae about this operator:
 
-* `shift_eq_sum_fwdDiff_iter`: the **Gregory-Newton formula**, expressing `f (y + n • h)` as a
+* `shift_eq_sum_fwdDiff_iter`: the *Gregory-Newton formula*, expressing `f (y + n • h)` as a
   linear combination of forward differences of `f` at `y`, for `n ∈ ℕ`;
 * `fwdDiff_iter_eq_sum_shift`: formula expressing the `n`-th forward difference of `f` at `y` as
   a linear combination of `f (y + k • h)` for `0 ≤ k ≤ n`.
@@ -29,7 +30,8 @@ We also prove some auxiliary results about iterated forward differences of the f
 
 @[expose] public section
 
-open Finset Nat Function Polynomial
+open Finset Nat Function
+open scoped Polynomial
 
 variable {M G : Type*} [AddCommMonoid M] [AddCommGroup G] (h : M)
 
@@ -41,7 +43,7 @@ def fwdDiff (h : M) (f : M → G) : M → G := fun n ↦ f (n + h) - f n
 
 @[inherit_doc] scoped[fwdDiff] notation "Δ_[" h "]" => fwdDiff h
 
-open fwdDiff
+open scoped fwdDiff
 
 @[simp] lemma fwdDiff_add (h : M) (f g : M → G) :
     Δ_[h] (f + g) = Δ_[h] f + Δ_[h] g :=
@@ -143,10 +145,10 @@ theorem fwdDiff_iter_eq_sum_shift (f : M → G) (n : ℕ) (y : M) :
   have : Commute (shiftₗ M G h) (-1) := (Commute.one_right _).neg_right
   convert congr($(this.add_pow n) f y)
   · simp only [sub_eq_add_neg]
-  · rw [LinearMap.sum_apply, Finset.sum_apply]
+  · rw [sum_apply, Finset.sum_apply]
     congr 1 with k
     have : ((-1) ^ (n - k) * n.choose k : Module.End ℤ (M → G))
-              = ↑((-1) ^ (n - k) * n.choose k : ℤ) := by norm_cast
+              = ↑((-1) ^ (n - k) * n.choose k : ℤ) := by simp
     rw [mul_assoc, mul_apply_eq_comp, this, intCast_apply_eq_smul, map_smul, Pi.smul_apply,
       shiftₗ_pow_apply]
 
@@ -159,7 +161,7 @@ lemma fwdDiff_comp_add (f : M → G) (m : M) (y : M) :
   fwdDiff_iter_comp_add h f m 1 y
 
 /--
-**Gregory-Newton formula** expressing `f (y + n • h)` in terms of the iterated forward differences
+*Gregory-Newton formula* expressing `f (y + n • h)` in terms of the iterated forward differences
 of `f` at `y`.
 -/
 theorem shift_eq_sum_fwdDiff_iter (f : M → G) (n : ℕ) (y : M) :

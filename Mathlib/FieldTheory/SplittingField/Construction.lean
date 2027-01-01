@@ -42,8 +42,6 @@ namespace Polynomial
 
 variable [Field K] [Field L]
 
-open Polynomial
-
 section SplittingField
 
 open scoped Classical in
@@ -57,7 +55,7 @@ theorem irreducible_factor (f : K[X]) : Irreducible (factor f) := by
   · exact (Classical.choose_spec H).1
   · exact irreducible_X
 
-/-- See note [fact non-instances]. -/
+/-- See {library_note}`fact non-instances`. -/
 theorem fact_irreducible_factor (f : K[X]) : Fact (Irreducible (factor f)) :=
   ⟨irreducible_factor f⟩
 
@@ -213,7 +211,7 @@ end SplittingFieldAux
 @[stacks 09HV "The construction of the splitting field."]
 def SplittingField (f : K[X]) :=
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
-    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.aeval (R := K) id)
+    (MvPolynomial.aeval (R := K) id).ker
 deriving Inhabited
 
 namespace SplittingField
@@ -289,9 +287,8 @@ end SplittingField
 
 namespace IsSplittingField
 
-variable (K L)
+variable (L)
 variable [Algebra K L]
-variable {K}
 
 instance (f : K[X]) : FiniteDimensional K f.SplittingField :=
   finiteDimensional f.SplittingField f

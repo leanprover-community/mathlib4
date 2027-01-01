@@ -157,7 +157,7 @@ protected theorem map_pow (i : M₁ →ₗ[R] M₁) (j : M₂ →ₗ[R] M₂) (n
     hf.map hf i j ^ n = hf.map hf (i ^ n) (j ^ n) := by
   induction n with
   | zero => simp
-  | succ n ih => simp only [pow_succ, ih, hf.map_mul]
+  | succ n ih => simp [pow_succ, ih, hf.map_mul]
 
 end map
 
@@ -379,7 +379,7 @@ theorem IsBaseChange.algHom_ext' [Module R Q] [IsScalarTower R S Q] (g₁ g₂ :
 
 end
 
-variable (R M N S)
+variable (R M S)
 
 theorem TensorProduct.isBaseChange : IsBaseChange S (TensorProduct.mk R S M 1) := by
   delta IsBaseChange
@@ -390,7 +390,7 @@ theorem TensorProduct.isBaseChange : IsBaseChange S (TensorProduct.mk R S M 1) :
   congr 1
   exact mul_one _
 
-variable {R M N S}
+variable {R M S}
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The base change of `M` along `R → S` is linearly equivalent to `S ⊗[R] M`. -/
@@ -805,7 +805,7 @@ def IsPushout.cancelBaseChange : B ⊗[A] M ≃ₗ[S] S ⊗[R] M :=
   AddEquiv.toLinearEquiv (IsPushout.cancelBaseChangeAux R S A B M).symm <| by
     intro s x
     induction x with
-    | add x y hx hy => simp only [smul_add, map_add, hx, hy]
+    | add x y hx hy => simp [map_add, hx, hy]
     | tmul s' m => simp [Algebra.smul_def, TensorProduct.smul_tmul']
 
 @[simp]
@@ -844,8 +844,7 @@ lemma IsPushout.cancelBaseChangeAlg_symm_tmul (s : S) (c : C) :
     (IsPushout.cancelBaseChangeAlg R S A B C).symm (s ⊗ₜ c) = algebraMap S B s ⊗ₜ c := by
   simp [cancelBaseChangeAlg]
 
-variable (S : Type*) [CommRing S] [Algebra R S] [Algebra S B] [IsScalarTower R S B]
-  [Algebra.IsPushout R S A B]
+variable (S : Type*) [CommRing S] [Algebra R S]
 
 attribute [local instance] TensorProduct.rightAlgebra in
 lemma IsPushout.cancelBaseChange_symm_comp_lTensor :

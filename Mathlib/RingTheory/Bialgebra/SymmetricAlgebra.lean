@@ -22,8 +22,6 @@ namespace SymmetricAlgebra
 
 variable (R : Type*) [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
 
-open scoped TensorProduct
-
 instance instBialgebra : Bialgebra R (SymmetricAlgebra R M) :=
   .ofAlgHom
     (lift <| (TensorProduct.mk R _ _).flip 1 ∘ₗ ι R M + TensorProduct.mk R _ _ 1 ∘ₗ ι R M)

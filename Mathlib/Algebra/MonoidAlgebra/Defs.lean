@@ -45,8 +45,8 @@ depends on which of the two namespaces is open.
 ## TODO
 
 Use `coeff`/`ofCoeff` more widely. See
-https://github.com/leanprover-community/mathlib4/pull/36746
-https://github.com/leanprover-community/mathlib4/pull/25273
+{url}`https://github.com/leanprover-community/mathlib4/pull/36746`
+{url}`https://github.com/leanprover-community/mathlib4/pull/25273`
 -/
 
 assert_not_exists NonUnitalAlgHom AlgEquiv
@@ -327,7 +327,7 @@ lemma ofCoeff_smul (a : A) (x : M →₀ R) : ofCoeff (a • x) = a • ofCoeff 
 @[to_additive (dont_translate := A) coeff_smul_apply]
 lemma coeff_smul_apply (a : A) (x : R[M]) (m : M) : coeff (a • x) m = a • coeff x m := rfl
 
-@[deprecated (since := "2026-06-18")] alias smul_apply := coeff_smul_apply
+@[deprecated (since := "2026-06-18")] protected alias smul_apply := coeff_smul_apply
 
 @[to_additive (attr := simp) (dont_translate := A) smul_single]
 lemma smul_single (a : A) (m : M) (r : R) : a • single m r = single m (a • r) := by ext; simp
@@ -427,8 +427,8 @@ alias sum_single := sum_coeff_single
 
 @[to_additive (attr := deprecated Finsupp.single_apply +typeChanged (since := "2026-06-18"))]
 theorem coeff_single_apply {a a' : M} {b : R} [Decidable (a = a')] :
-    (single a b).coeff a' = if a = a' then b else 0 :=
-  Finsupp.single_apply
+    (single a b).coeff a' = if a = a' then b else 0 := by
+  classical exact Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
 
 set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-06-18")] protected alias single_apply := coeff_single_apply
@@ -516,7 +516,7 @@ instance nonUnitalNonAssocSemiring : NonUnitalNonAssocSemiring R[M] where
 lemma coeff_mul [DecidableEq M] (x y : R[M]) (m : M) :
     (x * y).coeff m =
       x.coeff.sum fun m₁ r₁ ↦ y.coeff.sum fun m₂ r₂ ↦ if m₁ * m₂ = m then r₁ * r₂ else 0 := by
-  simp [mul_def, Finsupp.single_apply]
+  simp [mul_def, Finsupp.single_apply, eq_comm]
 
 @[to_additive (attr := deprecated coeff_mul (since := "2026-06-18")) (dont_translate := R)
   mul_apply]
@@ -722,7 +722,7 @@ lemma ringHom_ext [Semiring S] {f g : R[M] →+* S}
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 1 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 lemma ringHom_ext' [Semiring S] {f g : R[M] →+* S}
     (h₁ : f.comp singleOneRingHom = g.comp singleOneRingHom)
@@ -1028,7 +1028,7 @@ theorem induction_on [AddMonoid M] {motive : R[M] → Prop} (x : R[M])
 /-- If two ring homomorphisms from `R[M]` are equal on all `single m 1`
 and `single 0 r`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ringHom_ext' [Semiring S] [AddMonoid M] {f g : R[M] →+* S}
     (h₁ : f.comp singleZeroRingHom = g.comp singleZeroRingHom)

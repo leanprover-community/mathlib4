@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pullback of an isomorphism
 
@@ -19,8 +16,6 @@ This file provides some basic results about the pullback (and pushout) of an iso
 @[expose] public section
 
 noncomputable section
-
-open CategoryTheory
 
 universe w v₁ v₂ v u u₂
 

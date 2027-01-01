@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne
 public import Mathlib.AlgebraicTopology.SimplicialSet.RelativeMorphism
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplicial homotopies
 
@@ -27,7 +24,8 @@ a family of maps `X _⦋n⦌ → Y _⦋n + 1⦌` for all `n : ℕ` and `i : Fin 
 
 @[expose] public section
 
-open CategoryTheory SimplicialObject MonoidalCategory Opposite
+open CategoryTheory SimplicialObject
+open scoped MonoidalCategory
 
 open scoped Simplicial
 

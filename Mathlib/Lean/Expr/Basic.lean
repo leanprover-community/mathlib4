@@ -8,7 +8,6 @@ module
 
 public import Lean.Meta.AppBuilder
 public import Lean.Meta.Match.MatcherInfo
-public import Lean.ProjFns
 public import Lean.Structure
 
 import Lean.Meta.Transform
@@ -30,7 +29,7 @@ namespace Lean
 
 namespace BinderInfo
 
-/-! ### Declarations about `BinderInfo` -/
+/-! ## Declarations about `BinderInfo` -/
 
 /-- The brackets corresponding to a given `BinderInfo`. -/
 def brackets : BinderInfo → String × String
@@ -118,7 +117,7 @@ def mkConst' (constName : Name) : MetaM Expr := do
 
 namespace Expr
 
-/-! ### Declarations about `Expr` -/
+/-! ## Declarations about `Expr` -/
 
 def bvarIdx? : Expr → Option Nat
   | bvar idx => some idx
@@ -232,8 +231,6 @@ partial def hasInstanceBinderOf (p : Expr → Bool) (e : Expr) : Bool :=
 def letDepth : Expr → Nat
   | .letE _ _ _ b _ => b.letDepth + 1
   | _ => 0
-
-open Meta
 
 /-- Check that an expression contains no metavariables (after instantiation). -/
 -- There is a `TacticM` level version of this, but it's useful to have in `MetaM`.

@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.ZMultiples
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
 /-!
 # The action of the modular group SL(2, ℤ) on the upper half-plane
@@ -61,12 +60,17 @@ instead using abstract theory on the properness of certain maps (phrased in term
 existence of `g` maximizing `(g•z).im` (see `ModularGroup.exists_max_im`), and then among
 those, to minimize `|(g•z).re|` (see `ModularGroup.exists_row_one_eq_and_min_re`).
 
-The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows Theorem VII.1 [serre1973].
+The characterization of cases with `z ∈ 𝒟` and `g • z ∈ 𝒟` follows Theorem VII.1 of
+{cite "serre1973"}[Serre 1973].
+
+## References
+
+* {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_]
 -/
 
 @[expose] public section
 
-open Complex Matrix.SpecialLinearGroup UpperHalfPlane ModularGroup Topology
+open Complex Matrix.SpecialLinearGroup UpperHalfPlane Topology
 
 open Matrix hiding mul_smul zpow_neg_one
 
@@ -111,16 +115,12 @@ attribute [local simp] FunLike.coe_smul
 -/
 theorem tendsto_normSq_coprime_pair :
     Filter.Tendsto (fun p : Fin 2 → ℤ => normSq ((p 0 : ℂ) * z + p 1)) cofinite atTop := by
-  -- using this instance rather than the automatic `Function.module` makes unification issues in
-  -- `LinearEquiv.isClosedEmbedding_of_injective` less bad later in the proof.
-  let : Module ℝ (Fin 2 → ℝ) := NormedSpace.toModule
   let π₀ : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 0
   let π₁ : (Fin 2 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 1
   let f : (Fin 2 → ℝ) →ₗ[ℝ] ℂ := π₀.smulRight (z : ℂ) + π₁.smulRight 1
   have f_def : ⇑f = fun p : Fin 2 → ℝ => (p 0 : ℂ) * ↑z + p 1 := by
     ext1
-    dsimp only [π₀, π₁, f, LinearMap.coe_proj, real_smul, LinearMap.coe_smulRight,
-      LinearMap.add_apply]
+    simp only [π₀, π₁, f, LinearMap.coe_proj, real_smul, LinearMap.coe_smulRight, add_apply]
     rw [mul_one]
   have :
     (fun p : Fin 2 → ℤ => normSq ((p 0 : ℂ) * ↑z + ↑(p 1))) =
@@ -137,7 +137,7 @@ theorem tendsto_normSq_coprime_pair :
     apply LinearMap.ext
     intro c
     have hz : (z : ℂ).im ≠ 0 := z.coe_im_pos.ne'
-    rw [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply]
+    rw [LinearMap.comp_apply, smul_apply, LinearMap.id_apply]
     ext i
     dsimp only [Pi.smul_apply, LinearMap.pi_apply, smul_eq_mul]
     fin_cases i
@@ -168,7 +168,7 @@ theorem lcRow0_apply (p : Fin 2 → ℤ) (g : Matrix (Fin 2) (Fin 2) ℝ) :
     lcRow0 p g = p 0 * g 0 0 + p 1 * g 0 1 :=
   rfl
 
-/-- Linear map sending the matrix [a, b; c, d] to the matrix [ac₀ + bd₀, - ad₀ + bc₀; c, d], for
+/-- Linear map sending the matrix \[a, b; c, d\] to the matrix \[ac₀ + bd₀, - ad₀ + bc₀; c, d\], for
 some fixed `(c₀, d₀)`. -/
 @[simps!]
 def lcRow0Extend {cd : Fin 2 → ℤ} (hcd : IsCoprime (cd 0) (cd 1)) :
@@ -867,7 +867,7 @@ private lemma mem_closure_of_arc {x : ℍ} (hxnorm : ‖(x : ℂ)‖ = 1) (hxre 
   -- Consider a vertical line going upwards from `x` (parametrized by `ℝ≥0`)
   apply mem_closure_of_frequently_of_tendsto (b := 𝓝[>] 0)
     (f := fun t : ℝ≥0 ↦ ⟨x + t * I, by
-      simpa using! add_pos_of_pos_of_nonneg x.coe_im_pos t.property⟩)
+      simpa using! add_pos_of_pos_of_nonneg x.coe_im_pos t.val_nonneg⟩)
   · apply Filter.Eventually.frequently
     filter_upwards [self_mem_nhdsWithin] with a (ha : 0 < a)
     refine mem_closure_of_one_lt_norm ?_ (by simpa using! hxre)

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Subobject.ArtinianObject
 public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Artinian and Noetherian categories
 
@@ -25,14 +22,12 @@ it is shown that any nonzero Artinian object has a simple subobject.
 
 ## TODO
 
-The Jordan-Hölder theorem, following https://stacks.math.columbia.edu/tag/0FCK.
+The Jordan-Hölder theorem, following {url}`https://stacks.math.columbia.edu/tag/0FCK`.
 -/
 
 public section
 
 namespace CategoryTheory
-
-open CategoryTheory.Limits
 
 variable (C : Type*) [Category* C]
 
