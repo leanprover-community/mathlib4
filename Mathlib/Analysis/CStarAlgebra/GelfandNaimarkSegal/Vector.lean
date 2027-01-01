@@ -120,9 +120,9 @@ theorem PositiveLinearMap.GNSvec_exists :
   -- Change the goal to use normSq instead of norm
   suffices (dist (f.toPreGNS b) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
   -- Do some tedious calculations and use them to prove the goal
-  have that : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
+  have : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
   have lower_bound_aux : - ε ^ 2 / 16 ≤ (f (b * α - α)).re := by
-    grw [that, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
+    grw [this, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
       set2Prop b (by grind)]
     field_simp; simp
   have : ‖f‖ - f α < ε ^ 2 / 16 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
