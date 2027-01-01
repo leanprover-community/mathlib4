@@ -825,7 +825,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : MvPolynomial σ R) : C r ∣ φ ↔ �
   IsRegular.prod fun _ _ ↦ isRegular_X
 
 @[simp]
-theorem X_ne_zero [Nontrivial R] (s : σ) : X (R := R) s ≠ 0 := isRegular_X.ne_zero
+lemma X_ne_zero [Nontrivial R] (s : σ) : X (R := R) s ≠ 0 := isRegular_X.ne_zero
 
 @[simp]
 lemma X_pow_ne_zero [Nontrivial R] (s : σ) (n : ℕ) : X (R := R) s ^ n ≠ 0 :=
