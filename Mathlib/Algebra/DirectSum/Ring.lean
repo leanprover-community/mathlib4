@@ -85,8 +85,6 @@ variable {ι : Type*} [DecidableEq ι]
 
 namespace DirectSum
 
-open DirectSum
-
 /-! ### Typeclasses -/
 
 section Defs
@@ -167,8 +165,6 @@ section Mul
 
 variable [Add ι] [∀ i, AddCommMonoid (A i)] [GNonUnitalNonAssocSemiring A]
 
-open AddMonoidHom (flip_apply coe_comp compHom)
-
 /-- The piecewise multiplication from the `Mul` instance, as a bundled homomorphism. -/
 @[simps]
 def gMulHom {i j} : A i →+ A j →+ A (i + j) where
@@ -215,7 +211,7 @@ section Semiring
 
 variable [∀ i, AddCommMonoid (A i)] [AddMonoid ι] [GSemiring A]
 
-open AddMonoidHom (flipHom coe_comp compHom flip_apply)
+open AddMonoidHom (coe_comp flip_apply)
 
 private nonrec theorem one_mul (x : ⨁ i, A i) : 1 * x = x := by
   suffices mulHom A One.one = AddMonoidHom.id (⨁ i, A i) from congr($this x)
@@ -623,7 +619,7 @@ instance Ring.directSumGRing {R : Type*} [AddMonoid ι] [Ring R] :
   intCast_ofNat := Int.cast_natCast
   intCast_negSucc_ofNat := Int.cast_negSucc
 
-open DirectSum
+open scoped DirectSum
 
 -- To check `Mul.gmul_mul` matches
 example {R : Type*} [AddMonoid ι] [Semiring R] (i j : ι) (a b : R) :

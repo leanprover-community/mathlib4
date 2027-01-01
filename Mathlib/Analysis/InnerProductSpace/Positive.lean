@@ -46,7 +46,7 @@ Positive operator
 
 open InnerProductSpace RCLike LinearMap ContinuousLinearMap
 
-open scoped InnerProduct ComplexConjugate ComplexOrder
+open scoped InnerProduct ComplexOrder
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
@@ -56,7 +56,7 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 namespace LinearMap
 
-/-- A linear operator `T` on a Hilbert space is **positive** if it is symmetric and
+/-- A linear operator `T` on a Hilbert space is *positive* if it is symmetric and
   `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 def IsPositive (T : E →ₗ[𝕜] E) : Prop :=
   IsSymmetric T ∧ ∀ x, 0 ≤ re ⟪T x, x⟫
@@ -126,7 +126,7 @@ theorem isPositive_ofNat {n : ℕ} [n.AtLeastTwo] : IsPositive (ofNat(n) : E →
 theorem IsPositive.add {T S : E →ₗ[𝕜] E} (hT : T.IsPositive) (hS : S.IsPositive) :
     (T + S).IsPositive := by
   refine ⟨hT.isSymmetric.add hS.isSymmetric, fun x => ?_⟩
-  rw [LinearMap.add_apply, inner_add_left, map_add]
+  rw [add_apply, inner_add_left, map_add]
   exact add_nonneg (hT.re_inner_nonneg_left x) (hS.re_inner_nonneg_left x)
 
 theorem isPositive_sum {ι : Type*} {T : ι → (E →ₗ[𝕜] E)} (s : Finset ι)
@@ -144,7 +144,7 @@ theorem IsPositive.smul_of_nonneg {T : E →ₗ[𝕜] E} (hT : T.IsPositive) {c 
   have hc' : starRingEnd 𝕜 c = c := by
     simp [conj_eq_iff_im, ← (le_iff_re_im.mp hc).right]
   refine ⟨hT.left.smul hc', fun x => ?_⟩
-  rw [LinearMap.smul_apply, inner_smul_left, hc', mul_re, conj_eq_iff_im.mp hc', zero_mul, sub_zero]
+  rw [smul_apply, inner_smul_left, hc', mul_re, conj_eq_iff_im.mp hc', zero_mul, sub_zero]
   exact mul_nonneg ((re_nonneg_of_nonneg hc').mpr hc) (re_inner_nonneg_left hT x)
 
 theorem IsPositive.isPositive_smul_iff {T : E →ₗ[𝕜] E} (hT : T.IsPositive) (hT' : T ≠ 0) {α : 𝕜} :
@@ -173,8 +173,7 @@ instance instLoewnerPartialOrder : PartialOrder (E →ₗ[𝕜] E) where
     rw [← sub_eq_zero, ← h₂.isSymmetric.inner_map_self_eq_zero]
     intro x
     have hba2 := h₁.2 x
-    rw [← neg_le_neg_iff, ← map_neg, ← inner_neg_left, ← LinearMap.neg_apply, neg_sub,
-      neg_zero] at hba2
+    rw [← neg_le_neg_iff, ← map_neg, ← inner_neg_left, ← neg_apply, neg_sub, neg_zero] at hba2
     rw [← h₂.isSymmetric.coe_re_inner_apply_self, RCLike.ofReal_eq_zero]
     exact le_antisymm hba2 (h₂.2 _)
 
@@ -241,7 +240,7 @@ theorem IsSymmetricProjection.le_iff_range_le_range {p q : E →ₗ[𝕜] E}
     conv_lhs => rw [← hT.isIdempotentElem]
     rw [mul_apply_eq_comp, hT.isSymmetric]
     exact inner_self_eq_norm_sq _
-  simp_rw [LinearMap.sub_apply, inner_sub_left, map_sub, hh hq, hh hp,
+  simp_rw [sub_apply, inner_sub_left, map_sub, hh hq, hh hp,
     hp.isIdempotentElem.mem_range_iff.mp ha, sub_nonneg, sq_le_sq, abs_norm] at h2
   obtain ⟨U, _, rfl⟩ := isSymmetricProjection_iff_eq_coe_starProjection.mp hq
   simpa [Submodule.toLinearMap_starProjection_eq_isComplProjection] using
@@ -269,7 +268,7 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
-/-- A continuous linear endomorphism `T` of a Hilbert space is **positive** if it is symmetric
+/-- A continuous linear endomorphism `T` of a Hilbert space is *positive* if it is symmetric
   and `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 def IsPositive (T : E →L[𝕜] E) : Prop :=
   T.IsSymmetric ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x
@@ -277,7 +276,7 @@ def IsPositive (T : E →L[𝕜] E) : Prop :=
 theorem isPositive_def {T : E →L[𝕜] E} :
     T.IsPositive ↔ T.IsSymmetric ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x := Iff.rfl
 
-/-- In a complete space, a continuous linear endomorphism `T` is **positive** if it is
+/-- In a complete space, a continuous linear endomorphism `T` is *positive* if it is
 symmetric and `∀ x, 0 ≤ re ⟪T x, x⟫`. -/
 theorem isPositive_def' [CompleteSpace E] {T : E →L[𝕜] E} :
     T.IsPositive ↔ IsSelfAdjoint T ∧ ∀ x, 0 ≤ T.reApplyInnerSelf x := by
@@ -566,7 +565,7 @@ theorem Submodule.starProjection_le_starProjection_iff {U V : Submodule 𝕜 E}
 theorem Submodule.starProjection_inj {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] :
     U.starProjection = V.starProjection ↔ U = V := by
-  simp only [le_antisymm_iff, ← starProjection_le_starProjection_iff]
+  simp [le_antisymm_iff, ← starProjection_le_starProjection_iff]
 
 theorem LinearMap.IsPositive.toLinearMap_symm {T : E ≃ₗ[𝕜] E} (hT : T.IsPositive) :
     T.symm.IsPositive := by

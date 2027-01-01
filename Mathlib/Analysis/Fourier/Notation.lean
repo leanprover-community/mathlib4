@@ -212,7 +212,7 @@ end Module
 
 section Pair
 
-open FourierTransform
+open scoped FourierTransform
 
 /-- A `FourierPair` is a pair of spaces `E` and `F` such that `𝓕⁻ ∘ 𝓕 = id` on `E`. -/
 class FourierPair (E F : Type*) [FourierTransform E F] [FourierTransformInv F E] where

@@ -73,11 +73,11 @@ assert_not_exists InnerProductSpace
 
 noncomputable section
 
-open Set Filter TopologicalSpace ENNReal MeasureTheory Function
+open Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology
 
-variable {α β γ X : Type*} [MeasurableSpace α] {μ ν : Measure α}
+variable {α β γ X : Type*} [MeasurableSpace α] {μ : Measure α}
 
 namespace MeasureTheory
 
@@ -100,8 +100,6 @@ strongly measurable functions are equivalent if they agree almost everywhere, i.
 they differ on a set of measure `0`. -/
 def AEEqFun (μ : Measure α) : Type _ :=
   Quotient (μ.aeEqSetoid β)
-
-variable {α β}
 
 @[inherit_doc MeasureTheory.AEEqFun]
 notation:25 α " →ₘ[" μ "] " β => AEEqFun α β μ
@@ -401,7 +399,7 @@ theorem pair_mk_mk (f : α → β) (hf) (g : α → γ) (hg) :
 theorem pair_eq_mk (f : α →ₘ[μ] β) (g : α →ₘ[μ] γ) :
     f.pair g =
       mk (fun x => (f x, g x)) (f.aestronglyMeasurable.prodMk g.aestronglyMeasurable) := by
-  simp only [← pair_mk_mk, mk_coeFn, f.aestronglyMeasurable, g.aestronglyMeasurable]
+  simp [← pair_mk_mk, f.aestronglyMeasurable, g.aestronglyMeasurable]
 
 theorem coeFn_pair (f : α →ₘ[μ] β) (g : α →ₘ[μ] γ) : f.pair g =ᵐ[μ] fun x => (f x, g x) := by
   rw [pair_eq_mk]
@@ -908,7 +906,7 @@ instance instModule [Semiring 𝕜] [AddCommMonoid γ] [ContinuousAdd γ] [Modul
 
 end Module
 
-open ENNReal
+open scoped ENNReal
 
 /-- For `f : α → ℝ≥0∞`, define `∫ [f]` to be `∫ f` -/
 def lintegral (f : α →ₘ[μ] ℝ≥0∞) : ℝ≥0∞ :=
@@ -997,8 +995,6 @@ end AEEqFun
 end MeasureTheory
 
 namespace ContinuousMap
-
-open MeasureTheory
 
 variable [TopologicalSpace α] [BorelSpace α] (μ)
 variable [TopologicalSpace β] [SecondCountableTopologyEither α β] [PseudoMetrizableSpace β]

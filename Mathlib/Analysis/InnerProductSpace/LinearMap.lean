@@ -29,11 +29,9 @@ inner product space, Hilbert space, norm
 
 noncomputable section
 
-open RCLike Real
+open RCLike
 
 open scoped ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 
@@ -85,11 +83,11 @@ theorem inner_map_self_eq_zero (T : V →ₗ[ℂ] V) : (∀ x : V, ⟪T x, x⟫_
   constructor
   · intro hT
     ext x
-    rw [LinearMap.zero_apply, ← @inner_self_eq_zero ℂ V, inner_map_polarization]
+    rw [zero_apply, ← @inner_self_eq_zero ℂ V, inner_map_polarization]
     simp only [hT]
     simp
   · rintro rfl x
-    simp only [LinearMap.zero_apply, inner_zero_left]
+    simp
 
 /--
 Two linear maps `S` and `T` are equal, if and only if the identity `⟪S x, x⟫_ℂ = ⟪T x, x⟫_ℂ` holds
@@ -98,7 +96,7 @@ for all `x`.
 theorem ext_inner_map (S T : V →ₗ[ℂ] V) : (∀ x : V, ⟪S x, x⟫_ℂ = ⟪T x, x⟫_ℂ) ↔ S = T := by
   rw [← sub_eq_zero, ← inner_map_self_eq_zero]
   refine forall_congr' fun x => ?_
-  rw [LinearMap.sub_apply, inner_sub_left, sub_eq_zero]
+  rw [sub_apply, inner_sub_left, sub_eq_zero]
 
 end Complex
 
@@ -162,7 +160,7 @@ in `InnerProductSpace.Dual` is a version of this given as a linear isometry (res
 isometric equivalence). -/
 def innerSL : E →L⋆[𝕜] E →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂ (innerₛₗ 𝕜) 1 fun x y => by
-    simp only [norm_inner_le_norm, one_mul, innerₛₗ_apply_apply]
+    simp [norm_inner_le_norm]
 
 @[simp]
 theorem coe_innerSL_apply (v : E) : ⇑(innerSL 𝕜 v) = fun w => ⟪v, w⟫ :=
@@ -406,7 +404,7 @@ end InnerProductSpace
 
 namespace ContinuousLinearMap
 
-open InnerProductSpace
+open scoped InnerProductSpace
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]

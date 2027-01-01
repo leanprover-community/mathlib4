@@ -16,18 +16,16 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
 public section
 
-open Set Filter Bornology Topology
-open scoped NNReal Uniformity
+open Set Topology
+open scoped NNReal
 
 universe u v w
 
-variable {X : Type u} {Y : Type v} {W : Type*}
+variable {X : Type u} {Y : Type v}
 variable [PseudoMetricSpace X]
 variable {Z : Type w} [MetricSpace Z]
 
 namespace Metric
-
-variable {x : Z} {s : Set Z}
 
 -- see Note [lower instance priority]
 instance (priority := 100) _root_.MetricSpace.instT0Space : T0Space Z where
@@ -129,6 +127,14 @@ instance : MetricSpace (Nonneg M) where
   eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.1 h
 
 end Nonneg
+
+namespace Pos
+variable {M : Type*} [Zero M] [LT M] [MetricSpace M]
+
+instance : MetricSpace (Pos M) where
+  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.mp h
+
+end Pos
 
 section NNReal
 
@@ -242,7 +248,7 @@ end EqRel
 
 namespace PseudoEMetricSpace
 
-open ENNReal
+open scoped ENNReal
 
 variable {X : Type*} (m : PseudoEMetricSpace X) (d : X → X → ℝ≥0∞) (hd : d = edist)
 
@@ -299,7 +305,7 @@ end PseudoMetricSpace
 
 namespace EMetricSpace
 
-open ENNReal
+open scoped ENNReal
 
 variable {X : Type*} (m : EMetricSpace X) (d : X → X → ℝ≥0∞) (hd : d = edist)
 

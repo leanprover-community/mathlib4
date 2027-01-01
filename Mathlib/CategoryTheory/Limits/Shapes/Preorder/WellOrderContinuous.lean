@@ -30,7 +30,7 @@ universe w w' v u
 
 namespace CategoryTheory.Functor
 
-open Category Limits
+open Limits
 
 variable {C : Type u} [Category.{v} C] {J : Type w} [PartialOrder J]
 

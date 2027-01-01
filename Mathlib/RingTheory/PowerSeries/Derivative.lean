@@ -38,7 +38,7 @@ See also `MvPowerSeries.pderiv` for the multivariate setting.
 
 namespace PowerSeries
 
-open Polynomial Derivation Nat
+open Polynomial Nat
 
 variable {R : Type*}
 
@@ -134,7 +134,7 @@ theorem iterate_derivative_sum {ι : Type*} (k : ℕ) (s : Finset ι) (f : ι �
     d⁄dX^[k] (∑ b ∈ s, f b) = ∑ b ∈ s, d⁄dX^[k] (f b) := by
   induction k with
   | zero => simp
-  | succ k ih => simp only [Function.iterate_succ_apply', ih, map_sum]
+  | succ k ih => simp [Function.iterate_succ_apply', ih]
 
 @[simp]
 theorem iterate_derivative_smul {S : Type*} [SMul S R⟦X⟧]
@@ -193,7 +193,7 @@ there is currently no instance of `Inv R⟦X⟧` for more general base rings `R`
 /-- Chain rule for polynomials viewed as power series.  Use `derivative_subst` instead. -/
 private theorem derivative_subst_coe [CommRing R] (p : Polynomial R) {g : R⟦X⟧} (hg : HasSubst g) :
     d⁄dX ((p : R⟦X⟧).subst g) = (d⁄dX (p : R⟦X⟧)).subst g * d⁄dX g := by
-  simp [subst_coe hg, derivative_coe, Derivation.comp_aeval_eq (a := g) derivative p,
+  simp [subst_coe hg, derivative_coe, Derivation.map_aeval derivative p g,
     smul_eq_mul]
 
 theorem derivative_subst [CommRing R] {f g : R⟦X⟧} (hg : HasSubst g) :

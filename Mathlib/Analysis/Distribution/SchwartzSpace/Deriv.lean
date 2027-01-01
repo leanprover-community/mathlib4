@@ -37,7 +37,7 @@ In this file we define the various notions of derivatives of Schwartz functions.
 
 @[expose] public noncomputable section
 
-variable {ι 𝕜 D E F V F F₁ F₂ F₃ : Type*}
+variable {ι 𝕜 D E V F F₁ F₂ F₃ : Type*}
 
 namespace SchwartzMap
 
@@ -77,7 +77,7 @@ theorem derivCLM_apply (f : 𝓢(ℝ, F)) (x : ℝ) : derivCLM 𝕜 F f x = deri
 theorem hasDerivAt (f : 𝓢(ℝ, F)) (x : ℝ) : HasDerivAt f (deriv f x) x :=
   f.differentiableAt.hasDerivAt
 
-open LineDeriv
+open scoped LineDeriv
 
 section fderiv
 
@@ -147,7 +147,7 @@ theorem iteratedLineDerivOp_eq_iteratedFDeriv {n : ℕ} {m : Fin n → E} {f : �
   | succ n ih =>
     rw [iteratedLineDerivOp_succ_left, iteratedFDeriv_succ_apply_left,
       ← fderiv_continuousMultilinear_apply_const_apply]
-    · simp only [lineDerivOp_apply_eq_fderiv, ← ih]
+    · simp [lineDerivOp_apply_eq_fderiv, ← ih]
     · exact (f.smooth ⊤).differentiable_iteratedFDeriv (mod_cast ENat.natCast_lt_top n) x
 
 end fderiv
@@ -199,7 +199,8 @@ section Laplacian
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-open Laplacian LineDeriv
+open LineDeriv
+open scoped Laplacian
 
 instance : Laplacian 𝓢(E, F) 𝓢(E, F) where
   laplacian := laplacianCLM ℝ E 𝓢(E, F)
@@ -333,7 +334,8 @@ end integration_by_parts
 
 section laplacian_integration_by_parts
 
-open MeasureTheory Laplacian LineDeriv
+open MeasureTheory
+open scoped Laplacian LineDeriv
 
 /-! ### Integration by parts -/
 

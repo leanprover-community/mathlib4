@@ -35,18 +35,15 @@ noncomputable section
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {A' B : Type*} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {A' B : Type*}
 
 section CommSemiring
 
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
-variable {p r : R[X]}
 
 @[simp]
 theorem algebraMap_apply (r : R) : algebraMap R A[X] r = C (algebraMap R A r) :=
@@ -152,7 +149,7 @@ This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
 -/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
-  toRingHom := eval₂RingHom' f.toRingHom b hf
+  toRingHom := eval₂RingHom' f b hf
   commutes' _ := (eval₂_C _ _).trans (f.commutes _)
 
 section Map
@@ -161,11 +158,11 @@ section Map
 
   This is the algebra version of `Polynomial.mapRingHom`. -/
 def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
-  toRingHom := mapRingHom f.toRingHom
+  toRingHom := mapRingHom f
   commutes' := by simp
 
 @[simp]
-theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f.toRingHom :=
+theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f :=
   rfl
 
 @[simp]
@@ -565,7 +562,7 @@ section CommSemiring
 
 section aevalTower
 
-variable [CommSemiring S] [Algebra S R] [Algebra S A'] [Algebra S B]
+variable [CommSemiring S] [Algebra S R] [Algebra S A']
 
 /-- Version of `aeval` for defining algebra homs out of `R[X]` over a smaller base ring
   than `R`. -/
@@ -583,14 +580,14 @@ theorem aevalTower_C (x : R) : aevalTower g y (C x) = g x :=
   eval₂_C _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R R[X] x) = g x :=
   eval₂_C _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g.toRingHom :=
+    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) : aevalTower g y (IsScalarTower.toAlgHom S R R[X] x) = g x :=
@@ -627,7 +624,7 @@ end CommSemiring
 
 section CommRing
 
-variable [CommRing S] {f : R →+* S}
+variable [CommRing S]
 
 theorem dvd_term_of_dvd_eval_of_dvd_terms {z p : S} {f : S[X]} (i : ℕ) (dvd_eval : p ∣ f.eval z)
     (dvd_terms : ∀ j ≠ i, p ∣ f.coeff j * z ^ j) : p ∣ f.coeff i * z ^ i := by
@@ -741,7 +738,7 @@ end StableSubmodule
 
 section CommSemiring
 
-variable [CommSemiring R] {a p : R[X]}
+variable [CommSemiring R] {a : R[X]}
 
 theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 → r = 0) (Q : R[X])
     (hQ : P * Q = 0) : Q = 0 := by
@@ -755,7 +752,7 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
     intro i hi
     rw [coeff_eq_zero_of_natDegree_lt hi, zero_smul]
   intro l IH
-  obtain _ | hl := (natDegree_smul_le (P.coeff l) Q).lt_or_eq
+  obtain - | hl := (natDegree_smul_le (P.coeff l) Q).lt_or_eq
   · apply eq_zero_of_mul_eq_zero_of_smul _ h (P.coeff l • Q)
     rw [smul_eq_C_mul, mul_left_comm, hQ, mul_zero]
   suffices P.coeff l * Q.leadingCoeff = 0 by
@@ -774,7 +771,7 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
   · rw [← coeff_C_mul, ← smul_eq_C_mul, IH _ hi, coeff_zero]
 termination_by Q.natDegree
 
-open nonZeroDivisors
+open scoped nonZeroDivisors
 
 /-- _McCoy theorem_: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
 such that `a ≠ 0` and `a • P = 0`. -/

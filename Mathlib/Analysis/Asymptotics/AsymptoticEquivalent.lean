@@ -179,8 +179,6 @@ theorem IsEquivalent.neg (huv : u ~[l] v) : (fun x ↦ -u x) ~[l] fun x ↦ -v x
 
 end NormedAddCommGroup
 
-open Asymptotics
-
 section NormedField
 
 variable {α β : Type*} [NormedField β] {u v : α → β} {l : Filter α}
@@ -382,7 +380,7 @@ end Real
 
 end Asymptotics
 
-open Filter Asymptotics
+open Filter
 
 open Asymptotics
 

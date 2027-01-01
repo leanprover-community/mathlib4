@@ -64,11 +64,11 @@ lemma injective_nat (f : ℕ →+* R) [CharZero R] : Injective f :=
 
 end RingHom
 
-variable [NoZeroDivisors R] [CharZero R] {a : R}
+variable [NoZeroDivisors R] [CharZero R]
 
 @[simp]
 theorem add_self_eq_zero {a : R} : a + a = 0 ↔ a = 0 := by
-  simp only [(two_mul a).symm, mul_eq_zero, two_ne_zero, false_or]
+  simp [(two_mul a).symm]
 
 end NonAssocSemiring
 

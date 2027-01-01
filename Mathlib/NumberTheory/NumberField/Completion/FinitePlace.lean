@@ -49,16 +49,16 @@ number field, places, finite places
 
 open Ideal IsDedekindDomain HeightOneSpectrum WithZeroMulInt WithZero
 
-open scoped WithZero NNReal
+open scoped NNReal
 
 section DVR
 
 variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-    (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
+    (v : HeightOneSpectrum A)
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
-  rw [(Valuation.integer.integers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using (v.valuation K).toMonoidWithZeroHom.range_nontrivial
 
@@ -67,7 +67,7 @@ instance : IsDiscreteValuationRing (v.valuation K).integer :=
 
 instance : IsPrincipalIdealRing (v.adicCompletionIntegers K) := by
   unfold HeightOneSpectrum.adicCompletionIntegers
-  rw [(Valuation.valuationSubring.integers (Valued.v)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.valuationSubring.isIntegers Valued.v).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using Valued.v.range_nontrivial
 

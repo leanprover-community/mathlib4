@@ -17,8 +17,6 @@ mathlib4. Please feel free to reorganize these two files.
 
 public section
 
-open Function Nat
-
 namespace Int
 
 /-! ## nat abs -/

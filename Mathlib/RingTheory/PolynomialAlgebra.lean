@@ -117,11 +117,11 @@ The bare function `A[X] → A ⊗[R] R[X]`.
 (We don't need to show that it's an algebra map, thankfully --- just that it's an inverse.)
 -/
 def invFun (p : A[X]) : A ⊗[R] R[X] :=
-  p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]).toRingHom ((1 : A) ⊗ₜ[R] (X : R[X]))
+  p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]) ((1 : A) ⊗ₜ[R] (X : R[X]))
 
 @[simp]
 theorem invFun_add {p q} : invFun R A (p + q) = invFun R A p + invFun R A q := by
-  simp only [invFun, eval₂_add]
+  simp [invFun]
 
 theorem invFun_monomial (n : ℕ) (a : A) :
     invFun R A (monomial n a) = (a ⊗ₜ[R] 1) * 1 ⊗ₜ[R] X ^ n :=
@@ -139,12 +139,12 @@ theorem left_inv (x : A ⊗ R[X]) : invFun R A ((toFunAlgHom R A) x) = x := by
     simp only [Algebra.smul_def]
     rfl
   · intro p q hp hq
-    simp only [map_add, invFun_add, hp, hq]
+    simp [hp, hq]
 
 theorem right_inv (x : A[X]) : (toFunAlgHom R A) (invFun R A x) = x := by
   refine Polynomial.induction_on' x ?_ ?_
   · intro p q hp hq
-    simp only [invFun_add, map_add, hp, hq]
+    simp [hp, hq]
   · intro n a
     rw [invFun_monomial, Algebra.TensorProduct.tmul_pow,
         one_pow, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, toFunAlgHom_apply_tmul,
@@ -173,7 +173,7 @@ def polyEquivTensor : A[X] ≃ₐ[R] A ⊗[R] R[X] :=
 @[simp]
 theorem polyEquivTensor_apply (p : A[X]) :
     polyEquivTensor R A p =
-      p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]).toRingHom ((1 : A) ⊗ₜ[R] (X : R[X])) :=
+      p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]) ((1 : A) ⊗ₜ[R] (X : R[X])) :=
   rfl
 
 @[simp]

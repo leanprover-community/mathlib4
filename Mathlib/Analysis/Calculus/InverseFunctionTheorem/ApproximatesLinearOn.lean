@@ -47,7 +47,7 @@ We introduce some `local notation` to make formulas shorter:
 
 @[expose] public section
 
-open Function Set Filter Metric
+open Function
 
 open scoped Topology NNReal
 
@@ -59,8 +59,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 variable {ε : ℝ}
 
 open Filter Metric Set
-
-open ContinuousLinearMap (id)
 
 /--
 We say that `f` approximates a continuous linear map `f'` on `s` with constant `c`,

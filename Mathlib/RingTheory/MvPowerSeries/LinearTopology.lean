@@ -44,7 +44,7 @@ namespace LinearTopology
 
 open scoped Topology
 
-open Set SetLike Filter
+open Set Filter
 
 /-- The underlying family for the basis of ideals in a multivariate power series ring. -/
 noncomputable def basis (σ : Type*) (R : Type*) [Ring R] (Jd : TwoSidedIdeal R × (σ →₀ ℕ)) :
@@ -52,7 +52,7 @@ noncomputable def basis (σ : Type*) (R : Type*) [Ring R] (Jd : TwoSidedIdeal R 
   TwoSidedIdeal.mk' {f | ∀ e ≤ Jd.2, coeff e f ∈ Jd.1}
     (by simp [coeff_zero])
     (fun hf hg e he ↦ by rw [map_add]; exact add_mem (hf e he) (hg e he))
-    (fun {f} hf e he ↦ by simp only [map_neg, neg_mem, hf e he])
+    (fun {f} hf e he ↦ by simp [hf e he])
     (fun {f g} hg e he ↦ by
       classical
       rw [coeff_mul]

@@ -24,7 +24,7 @@ noncomputable section
 
 universe w v₁ v₂ u₁ u₂
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Category
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

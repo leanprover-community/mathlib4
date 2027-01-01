@@ -36,7 +36,7 @@ fraction fields of discrete valuation rings.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -62,8 +62,6 @@ class IsIntegral (W : WeierstrassCurve K) : Prop where
 noncomputable def integralModel (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     WeierstrassCurve R :=
   hW.integral.choose
-
-variable (W : WeierstrassCurve K) [hW : IsIntegral R W]
 
 lemma baseChange_integralModel_eq (W : WeierstrassCurve K) [hW : IsIntegral R W] :
     (integralModel R W)⁄K = W :=
@@ -249,7 +247,7 @@ section Minimal
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-open WithZero Multiplicative
+open scoped WithZero
 open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 
 open scoped Classical in
@@ -295,7 +293,7 @@ theorem exists_isMinimal (W : WeierstrassCurve K) :
     (fun (C : VariableChange K) ↦ IsIntegral R (C • W))
     (fun (C : VariableChange K) ↦ valuationΔAux R (C • W))
     (exists_isIntegral R W)
-  refine ⟨C, ⟨⟨by simp only [one_smul, hC.1], ?_⟩⟩⟩
+  refine ⟨C, ⟨⟨by simp [hC.1], ?_⟩⟩⟩
   intro j hj; rw [← smul_assoc] at hj
   let h := hC.2 hj
   simp only [one_smul]

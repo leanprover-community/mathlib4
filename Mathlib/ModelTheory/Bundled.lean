@@ -33,7 +33,7 @@ protected instance CategoryTheory.Bundled.structure {L : FirstOrder.Language.{u,
     (M : CategoryTheory.Bundled.{w} L.Structure) : L.Structure M :=
   M.str
 
-open FirstOrder
+open scoped FirstOrder
 
 namespace Equiv
 

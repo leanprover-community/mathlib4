@@ -21,7 +21,7 @@ public section
 
 namespace CategoryTheory
 
-open CategoryTheory Limits Opposite
+open Limits
 
 variable {A C J : Type*} [Category* A] [Category* C] [Category* J]
 

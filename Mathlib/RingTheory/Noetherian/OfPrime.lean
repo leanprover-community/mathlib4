@@ -19,7 +19,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 ## References
 
-- {cite "cohen1950"}[I. S. Cohen, _Commutative rings with restricted minimum condition_],
+* {cite "cohen1950"}[I. S. Cohen, _Commutative rings with restricted minimum condition_],
   Theorem 2
 -/
 

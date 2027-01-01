@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 /-!
 # Weak dual topology
 
-We continue in the setting of `Mathlib/Topology/Algebra/Module/WeakBilin.lean`,
+We continue in the setting of `Mathlib/Topology/Algebra/Module/Spaces/WeakBilin.lean`,
 which defines the weak topology given two vector spaces `E` and `F` over a commutative semiring
 `𝕜` and a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`. The weak topology on `E` is the coarsest topology
 such that for all `y : F` every map `fun x => B x y` is continuous.
@@ -46,7 +46,8 @@ weak-star, weak dual, duality
 
 noncomputable section
 
-open Filter Topology LinearMap
+open Filter
+open scoped Topology
 
 variable {X 𝕜 𝕝 E F : Type*}
 
@@ -214,7 +215,7 @@ end Semiring
 section Ring
 
 variable [CommRing 𝕜] [TopologicalSpace 𝕜] [IsTopologicalAddGroup 𝕜] [ContinuousConstSMul 𝕜 𝕜]
-variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
 instance instAddCommGroup : AddCommGroup (WeakDual 𝕜 E) :=
   inferInstanceAs <| AddCommGroup (WeakBilin (topDualPairing 𝕜 E))
@@ -352,7 +353,7 @@ section Ring
 namespace WeakSpace
 
 variable [CommRing 𝕜] [TopologicalSpace 𝕜] [IsTopologicalAddGroup 𝕜] [ContinuousConstSMul 𝕜 𝕜]
-variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 
 instance instAddCommGroup : AddCommGroup (WeakSpace 𝕜 E) :=
   inferInstanceAs <| AddCommGroup (WeakBilin (topDualPairing 𝕜 E).flip)

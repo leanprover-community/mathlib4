@@ -19,14 +19,15 @@ We prove results about big operators over intervals.
 
 public section
 
-open Nat Finset
+open Finset
+open scoped Nat
 
-variable {α G M : Type*}
+variable {α M : Type*}
 
 namespace Finset
 
 section Generic
-variable [CommMonoid M] {s : Finset α} {a : α} {f : α → M}
+variable [CommMonoid M] {f : α → M}
 
 @[to_additive]
 theorem prod_Ico_add' [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
@@ -143,7 +144,7 @@ theorem prod_Ico_reflect (f : ℕ → M) (k : ℕ) {m n : ℕ} (h : m ≤ n + 1)
   · rw [← Nat.Ico_image_const_sub_eq_Ico (this _ hkm)]
     refine (prod_image ?_).symm
     simp only [mem_Ico, Set.InjOn, mem_coe]
-    rintro i ⟨_, im⟩ j ⟨_, jm⟩ Hij
+    rintro i ⟨-, im⟩ j ⟨-, jm⟩ Hij
     rw [← tsub_tsub_cancel_of_le (this _ im), Hij, tsub_tsub_cancel_of_le (this _ jm)]
   · have : n + 1 - k ≤ n + 1 - m := by
       rw [tsub_le_tsub_iff_left h]

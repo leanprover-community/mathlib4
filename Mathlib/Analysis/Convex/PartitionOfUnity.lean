@@ -28,7 +28,7 @@ partition of unity
 
 public section
 
-open Set Function
+open Set
 
 open scoped Topology
 

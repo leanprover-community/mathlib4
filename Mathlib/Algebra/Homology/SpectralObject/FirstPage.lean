@@ -24,7 +24,7 @@ see `spectralSequence_first_page_d_eq`.
 
 namespace CategoryTheory
 
-open Category ComposableArrows
+open ComposableArrows
 
 namespace Abelian
 

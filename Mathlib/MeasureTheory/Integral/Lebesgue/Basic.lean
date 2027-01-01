@@ -32,7 +32,8 @@ assert_not_exists Module.Basis Norm MeasureTheory.MeasurePreserving
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal Topology NNReal
+open Filter ENNReal
+open scoped Topology NNReal
 
 namespace MeasureTheory
 
@@ -44,7 +45,7 @@ open SimpleFunc
 
 variable {m : MeasurableSpace α} {μ ν : Measure α} {s : Set α}
 
-/-- The **lower Lebesgue integral** of a function `f` with respect to a measure `μ`. -/
+/-- The *lower Lebesgue integral* of a function `f` with respect to a measure `μ`. -/
 @[no_expose] noncomputable def lintegral (μ : Measure α) (f : α → ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (g : α →ₛ ℝ≥0∞) (_ : ⇑g ≤ f), g.lintegral μ
 
@@ -125,12 +126,12 @@ theorem setLIntegral_const (s : Set α) (c : ℝ≥0∞) : ∫⁻ _ in s, c ∂�
 
 theorem setLIntegral_one (s) : ∫⁻ _ in s, 1 ∂μ = μ s := by rw [setLIntegral_const, one_mul]
 
-lemma iInf_mul_le_lintegral (f : α → ℝ≥0∞) : (⨅ x, f x) * μ .univ ≤ ∫⁻ x, f x ∂μ := by
+lemma iInf_mul_le_lintegral (f : α → ℝ≥0∞) : (⨅ x, f x) * μ .univ ≤ ∫⁻ x, f x ∂μ :=
   calc (⨅ x, f x) * μ .univ
   _ = ∫⁻ y, ⨅ x, f x ∂μ := by simp
   _ ≤ ∫⁻ x, f x ∂μ := by gcongr; exact iInf_le _ _
 
-lemma lintegral_le_iSup_mul (f : α → ℝ≥0∞) : ∫⁻ x, f x ∂μ ≤ (⨆ x, f x) * μ .univ := by
+lemma lintegral_le_iSup_mul (f : α → ℝ≥0∞) : ∫⁻ x, f x ∂μ ≤ (⨆ x, f x) * μ .univ :=
   calc ∫⁻ x, f x ∂μ
   _ ≤ ∫⁻ y, ⨆ x, f x ∂μ := by gcongr; exact le_iSup _ _
   _ = (⨆ x, f x) * μ .univ := by simp
@@ -142,7 +143,7 @@ theorem exists_measurable_le_lintegral_eq (f : α → ℝ≥0∞) :
     ∃ g : α → ℝ≥0∞, Measurable g ∧ g ≤ f ∧ ∫⁻ a, f a ∂μ = ∫⁻ a, g a ∂μ := by
   rcases eq_or_ne (∫⁻ a, f a ∂μ) 0 with h₀ | h₀
   · exact ⟨0, measurable_zero, zero_le, h₀.trans lintegral_zero.symm⟩
-  rcases exists_seq_strictMono_tendsto' h₀.bot_lt with ⟨L, _, hLf, hL_tendsto⟩
+  rcases exists_seq_strictMono_tendsto' h₀.bot_lt with ⟨L, -, hLf, hL_tendsto⟩
   have : ∀ n, ∃ g : α → ℝ≥0∞, Measurable g ∧ g ≤ f ∧ L n < ∫⁻ a, g a ∂μ := by
     intro n
     simpa only [← iSup_lintegral_measurable_le_eq_lintegral f, lt_iSup_iff, exists_prop] using
@@ -264,7 +265,7 @@ theorem setLIntegral_le_lintegral (s : Set α) (f : α → ℝ≥0∞) :
   lintegral_mono' Measure.restrict_le_self le_rfl
 
 lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ := by
+    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ :=
   calc (⨅ x ∈ s, f x) * μ s
   _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
   _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
@@ -388,7 +389,7 @@ theorem exists_pos_setLIntegral_lt_of_measure_lt {f : α → ℝ≥0∞} (h : �
     (hε : ε ≠ 0) : ∃ δ > 0, ∀ s, μ s < δ → ∫⁻ x in s, f x ∂μ < ε := by
   rcases exists_between (pos_iff_ne_zero.mpr hε) with ⟨ε₂, hε₂0, hε₂ε⟩
   rcases exists_between hε₂0 with ⟨ε₁, hε₁0, hε₁₂⟩
-  rcases exists_simpleFunc_forall_lintegral_sub_lt_of_pos h hε₁0.ne' with ⟨φ, _, hφ⟩
+  rcases exists_simpleFunc_forall_lintegral_sub_lt_of_pos h hε₁0.ne' with ⟨φ, -, hφ⟩
   rcases φ.exists_forall_le with ⟨C, hC⟩
   use (ε₂ - ε₁) / C, ENNReal.div_pos_iff.2 ⟨(tsub_pos_iff_lt.2 hε₁₂).ne', ENNReal.coe_ne_top⟩
   refine fun s hs => lt_of_le_of_lt ?_ hε₂ε

@@ -32,7 +32,7 @@ Implementation Note: Like `circleMap`, `circleAverage`s are defined for negative
 
 @[expose] public section
 
-open Complex Filter Metric Real Set
+open Complex Filter Metric Set
 
 open scoped Topology
 
@@ -98,7 +98,7 @@ Expression of the `circleAverage` in terms of a `circleIntegral`.
 -/
 theorem circleAverage_eq_circleIntegral {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {f : ℂ → F} (h : R ≠ 0) :
-    circleAverage f c R = (2 * π * I)⁻¹ • (∮ z in C(c, R), (z - c)⁻¹ • f z) := by
+    circleAverage f c R = (2 * π * I)⁻¹ • (∮ z in C(c, R), (z - c)⁻¹ • f z) :=
   calc circleAverage f c R
   _ = (↑(2 * π) : ℂ)⁻¹ • ∫ θ in 0..2 * π, f (circleMap c R θ) := by
     simp [circleAverage, ← coe_smul]
@@ -149,7 +149,7 @@ theorem circleAverage_congr_codiscreteWithin
   congr 1
   apply intervalIntegral.integral_congr_ae_restrict
   apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
-  apply codiscreteWithin_mono (by tauto) (circleMap_preimage_codiscrete hR hf)
+  apply codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
 
 /-- If two functions agree on the circle, then their circle averages agree. -/
 theorem circleAverage_congr_sphere {f₁ f₂ : ℂ → E} (hf : Set.EqOn f₁ f₂ (sphere c |R|)) :

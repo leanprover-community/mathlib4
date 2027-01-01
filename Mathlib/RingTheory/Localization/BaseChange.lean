@@ -93,8 +93,6 @@ instance {T : Type*} [CommSemiring T] [Algebra R T] :
 
 namespace IsLocalization
 
-open TensorProduct Algebra.TensorProduct
-
 instance tensorProduct_isLocalizedModule : IsLocalizedModule S (TensorProduct.mk R A M 1) :=
   (isLocalizedModule_iff_isBaseChange _ A _).mpr (TensorProduct.isBaseChange _ _ _)
 
@@ -234,7 +232,7 @@ instance {α} [IsLocalizedModule S f] :
     simpa [e', Finsupp.single_apply, -EmbeddingLike.apply_eq_iff_eq, apply_ite]
   split_ifs with h
   · simp [e]
-  · simp only [tmul_zero, map_zero]
+  · simp
 
 open Finsupp in
 theorem IsLocalizedModule.map_linearCombination {α : Type*} {v : α → M} [IsLocalizedModule S f] :
@@ -247,8 +245,6 @@ section
 
 variable (S : Submonoid A) {N : Type*} [AddCommMonoid N] [Module R N]
 variable [Module A M] [IsScalarTower R A M]
-
-open TensorProduct
 
 /-- `S⁻¹M ⊗[R] N = S⁻¹(M ⊗[R] N)`. -/
 instance IsLocalizedModule.rTensor (g : M →ₗ[A] M') [h : IsLocalizedModule S g] :
@@ -311,7 +307,7 @@ lemma IsLocalization.mk'_tmul (M : Submonoid R) [IsLocalization M A] (s : S) (x 
 
 namespace Localization
 
-variable {R : Type*} [CommRing R] (M : Submonoid R) (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ]
+variable {R : Type*} [CommRing R] (M : Submonoid R)
   (S : Type*) [CommRing S] [Algebra R S]
 
 /-- The isomorphism `S ⊗[R] Rₘ ≃ₐ[S] Sₘ`. This is a specialization of `IsLocalization.algEquiv`,
@@ -416,7 +412,6 @@ def IsLocalization.tensorProductEquivOfMapIncludeRight (M : Submonoid A)
     (by ext; simp [RingHom.algebraMap_toAlgebra])
   (IsLocalization.algEquiv M' _ _).restrictScalars S
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma IsLocalization.tensorProductEquivOfMapIncludeRight_tmul (M : Submonoid A)
     (B : Type*) [CommSemiring B] [Algebra R B] [Algebra A B]

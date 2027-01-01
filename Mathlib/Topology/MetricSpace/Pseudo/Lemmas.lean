@@ -16,9 +16,9 @@ public import Mathlib.Topology.UniformSpace.Compact
 public section
 
 open Filter Metric Set
-open scoped NNReal Topology
+open scoped Topology
 
-variable {ι X : Type*} [PseudoMetricSpace X]
+variable {X : Type*} [PseudoMetricSpace X]
 
 instance : OrderTopology ℝ :=
   orderTopology_of_nhds_abs fun x => by
@@ -56,7 +56,7 @@ lemma eventually_ball_subset {x : X} {u : Set X} (hu : u ∈ 𝓝 x) : ∀ᶠ r 
   (eventually_closedBall_subset hu).mono fun _r hr ↦ ball_subset_closedBall.trans hr
 
 namespace Metric
-variable {x : X} {ε : ℝ} {s : Set X}
+variable {x : X} {ε : ℝ}
 
 lemma isClosed_closedBall : IsClosed (closedBall x ε) := isClosed_le (by fun_prop) continuous_const
 
@@ -82,7 +82,7 @@ lemma frontier_closedBall_subset_sphere : frontier (closedBall x ε) ⊆ sphere 
 lemma closedBall_zero' (x : X) : closedBall x 0 = closure {x} :=
   Subset.antisymm
     (fun _y hy =>
-      mem_closure_iff.2 fun _ε ε0 => ⟨x, mem_singleton x, (mem_closedBall.1 hy).trans_lt ε0⟩)
+      mem_closure_iff.2 fun _ε ε0 => ⟨x, mem_singleton_self x, (mem_closedBall.1 hy).trans_lt ε0⟩)
     (closure_minimal (singleton_subset_iff.2 (dist_self x).le) isClosed_closedBall)
 
 lemma eventually_isCompact_closedBall [WeaklyLocallyCompactSpace X] (x : X) :

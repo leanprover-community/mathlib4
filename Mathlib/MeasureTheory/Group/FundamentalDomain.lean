@@ -43,9 +43,9 @@ We also generate additive versions of all theorems in this file using the `to_ad
 
 @[expose] public section
 
-open scoped ENNReal Pointwise Topology NNReal ENNReal MeasureTheory
+open scoped Pointwise ENNReal
 
-open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
+open MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
@@ -132,7 +132,7 @@ theorem iUnion_smul_ae_eq (h : IsFundamentalDomain G s μ) : ⋃ g : G, g • s 
     mem_iUnion.2 ⟨g⁻¹, _, hg, inv_smul_smul _ _⟩
 
 @[to_additive]
-theorem measure_ne_zero [Countable G] [SMulInvariantMeasure G α μ]
+theorem measure_ne_zero [Countable G] [MeasurableConstSMul G α] [SMulInvariantMeasure G α μ]
     (hμ : μ ≠ 0) (h : IsFundamentalDomain G s μ) : μ s ≠ 0 := by
   have hc := measure_univ_pos.mpr hμ
   contrapose! hc
@@ -439,7 +439,7 @@ theorem exists_ne_one_smul_eq (hs : IsFundamentalDomain G s μ) (htm : NullMeasu
   dsimp [Function.onFun]
   refine (Disjoint.inf_left _ ?_).inf_right _
   rw [Set.disjoint_left]
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
   refine ht x hx y hy (g₂⁻¹ * g₁) (mt inv_mul_eq_one.1 hne.symm) ?_
   rw [mul_smul, ← hxy, inv_smul_smul]
 
@@ -542,7 +542,7 @@ theorem fundamentalInterior_smul [Group H] [MulAction H α] [SMulCommClass H G �
 theorem pairwise_disjoint_fundamentalInterior :
     Pairwise (Disjoint on fun g : G => g • fundamentalInterior G s) := by
   refine fun a b hab => disjoint_left.2 ?_
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   rw [mem_fundamentalInterior] at hx hy
   refine hx.2 (a⁻¹ * b) ?_ ?_
   · rwa [Ne, inv_mul_eq_iff_eq_mul, mul_one, eq_comm]
@@ -604,14 +604,12 @@ end IsFundamentalDomain
 
 section FundamentalDomainMeasure
 
-variable (G) [Group G] [MulAction G α] [MeasurableSpace α]
+variable [Group G] [MulAction G α] [MeasurableSpace α]
   (μ : Measure α)
 
 local notation "α_mod_G" => MulAction.orbitRel G α
 
 local notation "π" => @Quotient.mk _ α_mod_G
-
-variable {G}
 
 @[to_additive addMeasure_map_restrict_apply]
 lemma measure_map_restrict_apply (s : Set α) {U : Set (Quotient α_mod_G)}
@@ -643,7 +641,7 @@ end FundamentalDomainMeasure
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
-delicate question which was recently addressed by Misha Kapovich: https://arxiv.org/abs/2301.05325
+delicate question which was recently addressed by Misha Kapovich: {url}`https://arxiv.org/abs/2301.05325`
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
 -/
@@ -779,7 +777,6 @@ theorem IsFundamentalDomain.measurePreserving_quotient_mk
     MeasurePreserving π (ν.restrict 𝓕) μ where
   measurable := measurable_quotient_mk' (s := α_mod_G)
   map_eq := by
-    have : HasFundamentalDomain G α ν := ⟨𝓕, h𝓕⟩
     rw [h𝓕.projection_respects_measure (μ := μ)]
 
 variable [SMulInvariantMeasure G α ν] [Countable G] [MeasurableConstSMul G α]
@@ -840,7 +837,7 @@ lemma QuotientMeasureEqMeasurePreimage.sigmaFiniteQuotient
     rw [fund_dom_s.measure_eq_tsum (A n)]
     exact measure_iUnion_le _
   · rw [← image_iUnion, hA']
-    refine image_univ_of_surjective (by convert! Quotient.mk'_surjective)
+    exact image_univ_of_surjective (by convert! Quotient.mk'_surjective)
 
 /-- A measure `μ` on `α ⧸ G` satisfying `QuotientMeasureEqMeasurePreimage` and having finite
 covolume is a finite measure. -/
