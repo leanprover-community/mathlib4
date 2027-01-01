@@ -74,7 +74,6 @@ theorem X_pow_sub_X_sub_one_irreducible_rat (hn1 : n ≠ 1) : Irreducible (X ^ n
       Polynomial.map_X] at h
   · exact hp ▸ (trinomial_monic zero_lt_one hn).isPrimitive
 
-attribute [local instance] Gal.splits_ℚ_ℂ in
 theorem X_pow_sub_X_sub_one_gal :
     Function.Bijective (Gal.galActionHom (X ^ n - X - 1 : ℚ[X]) ℂ) := by
   rcases le_or_gt n 1 with hn | hn
@@ -87,8 +86,8 @@ theorem X_pow_sub_X_sub_one_gal :
     apply Unique.bijective
   have hp : (X ^ n - X - 1 : ℤ[X]) = trinomial 0 1 n (-1) (-1) 1 := by
     simp only [trinomial, C_neg, C_1]; ring
-  have h := bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits (X ^ n - X - 1)
-    (X_pow_sub_X_sub_one_irreducible hn.ne') (hp ▸ trinomial_monic zero_lt_one hn) ?_
+  have h := Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits (X ^ n - X - 1)
+    (X_pow_sub_X_sub_one_irreducible hn.ne') (hp ▸ trinomial_monic zero_lt_one hn) ?_ ℂ
   · rwa [Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_one,
       Polynomial.map_X] at h
   · classical
