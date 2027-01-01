@@ -189,19 +189,23 @@ end CompleteLinearOrder
 
 namespace WithTop
 
-variable [ConditionallyCompleteLinearOrderBot α]
+variable [ConditionallyCompleteLinearOrder α] [OrderBot α]
 
+@[to_dual]
 theorem sSup_eq_top_iff_lt {s : Set (WithTop α)} : sSup s = ⊤ ↔ ∀ a : α, ∃ b ∈ s, a < b := by
   rw [sSup_eq_top, forall_lt_top]
 
+@[to_dual]
 theorem iSup_eq_top_iff_lt {f : ι → WithTop α} : iSup f = ⊤ ↔ ∀ a : α, ∃ i, a < f i :=
   sSup_eq_top_iff_lt.trans <| forall_congr' fun _ ↦ exists_range_iff
 
+@[to_dual]
 theorem sSup_eq_top_iff_le [NoMaxOrder α] {s : Set (WithTop α)} :
     sSup s = ⊤ ↔ ∀ a : α, ∃ b ∈ s, a ≤ b := by
   rw [eq_top_iff, isSuccPrelimit_top.le_sSup_iff]
   exact forall_lt_top
 
+@[to_dual]
 theorem iSup_eq_top_iff_le [NoMaxOrder α] {f : ι → WithTop α} :
     iSup f = ⊤ ↔ ∀ a : α, ∃ i, a ≤ f i :=
   sSup_eq_top_iff_le.trans <| forall_congr' fun _ ↦ exists_range_iff
