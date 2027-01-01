@@ -30,7 +30,7 @@ open CategoryTheory MorphismProperty Limits
 
 namespace AlgebraicGeometry
 
-variable {X Y Z S : Scheme} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y Z S : Scheme} (f : X ⟶ S)
 
 /-- A morphism is scheme-theoretically dominant if its kernel is trivial. -/
 @[mk_iff]

@@ -32,7 +32,8 @@ contracting map, fixed point, Banach fixed point theorem
 
 @[expose] public section
 
-open NNReal ENNReal Filter Function
+open Filter Function
+open scoped NNReal ENNReal
 
 open scoped Topology
 

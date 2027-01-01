@@ -17,9 +17,7 @@ public import Mathlib.Algebra.GroupWithZero.Action.Units
 
 assert_not_exists RelIso Equiv.Perm.equivUnitsEnd Prod.fst_mul Ring
 
-open Function
-
-variable {M N A α β : Type*}
+variable {M N A α : Type*}
 
 /--
 Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.

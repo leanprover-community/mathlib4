@@ -35,11 +35,11 @@ namespace CategoryTheory
 -- declare the `v`'s first; see note [category theory universes].
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-open NatTrans Category CategoryTheory.Functor
+open NatTrans
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 variable {E : Type u₃} [Category.{v₃} E] {E' : Type u₄} [Category.{v₄} E']
-variable {F G H I : C ⥤ D}
+variable {F G H : C ⥤ D}
 
 attribute [local grind =] NatTrans.id_app' in
 /-- `Functor.category C D` gives the category structure on functors and natural transformations

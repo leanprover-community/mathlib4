@@ -152,7 +152,7 @@ lemma liftBaseChange_injective_of_isLocalizationAway :
   apply sq_ker_comp_le_ker_compLocalizationAwayAlgHom
   simpa only [LinearEquiv.coe_toLinearMap, LinearMap.ringLmapEquivSelf_symm_apply,
     mk_apply, lift.tmul, LinearMap.coe_restrictScalars, LinearMap.coe_smulRight,
-    one_apply_eq_self, LinearMap.smul_apply, one_smul, Algebra.Extension.Cotangent.map_mk,
+    one_apply_eq_self, smul_apply, one_smul, Algebra.Extension.Cotangent.map_mk,
     Extension.Cotangent.mk_eq_zero_iff] using! hx
 
 /--

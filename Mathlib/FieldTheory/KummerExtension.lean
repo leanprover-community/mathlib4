@@ -67,7 +67,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-open Polynomial IntermediateField AdjoinRoot
+open Polynomial AdjoinRoot
+open scoped IntermediateField
 
 section Splits
 
@@ -119,7 +120,7 @@ theorem norm_root_X_pow_sub_C {n : ℕ} {a : K} (hn : n ≠ 0) :
   rw [← AdjoinRoot.powerBasis_gen (X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hn) a),
     Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly,
     minpoly_powerBasis_gen_of_monic (monic_X_pow_sub_C a hn),
-    coeff_sub, coeff_X_pow, ite_eq_right hn.symm]
+    coeff_sub, coeff_X_pow_apply, ite_eq_right hn.symm]
   simp
 
 -- TODO: generalize to even `n`
@@ -214,7 +215,6 @@ include hζ H in
 /-- Also see `Polynomial.separable_X_pow_sub_C_unit` -/
 theorem Polynomial.separable_X_pow_sub_C_of_irreducible : (X ^ n - C a).Separable := by
   let := Fact.mk H
-  let : Algebra K K[n√a] := inferInstance
   have hn := Nat.pos_iff_ne_zero.mpr (ne_zero_of_irreducible_X_pow_sub_C H)
   by_cases hn' : n = 1
   · rw [hn', pow_one]; exact separable_X_sub_C
@@ -346,7 +346,6 @@ lemma isSplittingField_AdjoinRoot_X_pow_sub_C :
     letI : Algebra K K[n√a] := inferInstance
     IsSplittingField K K[n√a] (X ^ n - C a) := by
   have := Fact.mk H
-  let : Algebra K K[n√a] := inferInstance
   constructor
   · rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_C,
       Polynomial.map_X]
@@ -390,7 +389,7 @@ lemma Algebra.adjoin_root_eq_top_of_isSplittingField :
   apply Subalgebra.map_injective (B := K[n√a]) (f := (adjoinRootXPowSubCEquiv hζ H hα).symm)
     (adjoinRootXPowSubCEquiv hζ H hα).symm.injective
   rw [Algebra.map_top, (AlgHom.range_eq_top _).mpr
-    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, AlgHom.map_adjoin,
+    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, map_adjoin,
     Set.image_singleton, AlgEquiv.coe_toAlgHom, adjoinRootXPowSubCEquiv_symm_eq_root,
       adjoinRoot_eq_top]
 

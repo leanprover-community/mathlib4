@@ -21,7 +21,7 @@ namespace CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂ v₃ v₄ u₃ u₄
 
-open Category Opposite
+open Category
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

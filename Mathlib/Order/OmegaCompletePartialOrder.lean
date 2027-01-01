@@ -61,7 +61,7 @@ supremum helps define the meaning of recursive procedures.
 assert_not_exists IsOrderedMonoid
 
 universe u v
-variable {ι : Sort*} {α β γ δ : Type*}
+variable {α β γ δ : Type*}
 
 namespace OmegaCompletePartialOrder
 

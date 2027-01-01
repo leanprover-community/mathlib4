@@ -17,7 +17,7 @@ is measure-preserving.
 
 public section
 
-open MeasureTheory Measure
+open MeasureTheory
 
 variable {α β R : Type*} [MeasurableSpace α] [AddCommMonoid β] {f : α → α} {g : α → β} {n : ℕ}
   {μ : Measure α} [DivisionSemiring R] [Module R β]

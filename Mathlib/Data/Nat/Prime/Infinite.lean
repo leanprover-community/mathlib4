@@ -22,10 +22,6 @@ import Mathlib.Data.Nat.Factorial.Basic
 
 public section
 
-open Bool Subtype
-
-open Nat
-
 namespace Nat
 
 section Infinite

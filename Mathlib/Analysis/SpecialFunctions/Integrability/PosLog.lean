@@ -19,7 +19,8 @@ setting, the functions are circle integrable over every circle in the complex pl
 
 public section
 
-open Filter Interval MeasureTheory MeromorphicOn Metric Real
+open MeasureTheory Metric Real
+open scoped Interval
 
 /-!
 ### Interval Integrability for `log⁺` of Real Meromorphic Functions

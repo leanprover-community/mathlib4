@@ -31,7 +31,7 @@ noncomputable section
 
 universe w w' v v₁ v₂ u u₁ u₂
 
-open CategoryTheory Opposite
+open Opposite
 
 namespace CategoryTheory.Limits
 
@@ -148,7 +148,7 @@ variable (C)
 
 section Univ
 
-variable (X : C) {F₁ : Discrete.{w} PEmpty ⥤ C} {F₂ : Discrete.{w'} PEmpty ⥤ C}
+variable {F₁ : Discrete.{w} PEmpty ⥤ C} {F₂ : Discrete.{w'} PEmpty ⥤ C}
 
 /-- Being terminal is independent of the empty diagram, its universe, and the cone over it,
 as long as the cone points are isomorphic. -/

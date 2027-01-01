@@ -30,7 +30,7 @@ open scoped Finset
 
 @[expose] public section
 
-variable {α β : Type*}
+variable {α : Type*}
 
 open Function
 

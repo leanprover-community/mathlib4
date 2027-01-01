@@ -23,7 +23,7 @@ public section
 
 open MeasureTheory ProbabilityTheory Function Set
 
-open scoped MeasureTheory ENNReal Topology
+open scoped ENNReal
 
 variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
   {κ : Kernel α β} {η : Kernel (α × β) γ} {a : α}

@@ -87,8 +87,6 @@ lemma Ideal.map_mk_comap_factor [J.IsTwoSided] [K.IsTwoSided] (hIJ : J ≤ I) (h
 
 namespace Submodule
 
-open Submodule
-
 section
 
 @[simp]

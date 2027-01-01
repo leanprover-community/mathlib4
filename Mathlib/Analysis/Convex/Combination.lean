@@ -31,7 +31,8 @@ lemmas unconditional on the sum of the weights being `1`.
 
 assert_not_exists Cardinal
 
-open Set Function Pointwise
+open Set Function
+open scoped Pointwise
 
 universe u u'
 
@@ -179,7 +180,7 @@ lemma Finset.centerMass_of_sum_add_sum_eq_zero {s t : Finset ι}
     s.centerMass w z = t.centerMass w z := by
   simp [centerMass, eq_neg_of_add_eq_zero_right hw, eq_neg_of_add_eq_zero_left hz]
 
-variable [LinearOrder R] [IsStrictOrderedRing R] [IsOrderedAddMonoid α] [PosSMulMono R α]
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The center of mass of a finite subset of a convex set belongs to the set
 provided that all weights are non-negative, and the total weight is positive. -/

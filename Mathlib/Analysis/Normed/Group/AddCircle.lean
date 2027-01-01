@@ -28,7 +28,7 @@ public section
 
 noncomputable section
 
-open Metric QuotientAddGroup Set
+open QuotientAddGroup Set
 
 open Int hiding mem_zmultiples_iff
 

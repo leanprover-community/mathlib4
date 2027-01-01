@@ -65,7 +65,7 @@ We follow {url}`https://stacks.math.columbia.edu/tag/00PI` and proceed in the fo
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing T] [Algebra R T]
 
-open scoped TensorProduct nonZeroDivisors
+open scoped nonZeroDivisors
 
 open Polynomial
 
@@ -241,7 +241,7 @@ lemma exists_leadingCoeff_pow_smul_mem_conductor
   algebraize [φ.toRingHom]
   have : IsScalarTower R R[X] S := .of_algebraMap_eq' φ.comp_algebraMap.symm
   have (x : _) : ∃ n, p.leadingCoeff ^ n • (t * x) ∈ φ.range := by
-    have : φ p * t * x ∈ φ.range := by simpa [← AlgHom.map_adjoin_singleton] using hp x
+    have : φ p * t * x ∈ φ.range := by simpa [← Algebra.map_adjoin_singleton] using hp x
     obtain ⟨q, n, hn⟩ :=
       exists_isIntegral_leadingCoeff_pow_smul_sub_of_isIntegralElem_of_mul_mem_range φ _ p
         (hφ.to_isIntegral (t * x)) (by convert this using 1; ring)
@@ -253,7 +253,7 @@ lemma exists_leadingCoeff_pow_smul_mem_conductor
   choose n hn using this
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R[X]) (M := S)
   refine ⟨s.sup n, fun x ↦ ?_⟩
-  rw [← AlgHom.map_adjoin_singleton, adjoin_X, Algebra.map_top, Algebra.smul_mul_assoc]
+  rw [← Algebra.map_adjoin_singleton, adjoin_X, Algebra.map_top, Algebra.smul_mul_assoc]
   induction hs.ge (Set.mem_univ x) using Submodule.span_induction with
   | mem x h =>
     rw [← Nat.sub_add_cancel (s.le_sup h), pow_add, mul_smul]
@@ -342,7 +342,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
   refine hQ.ne (Algebra.WeaklyQuasiFiniteAt.eq_of_le_of_under_eq (R := R) hQ.le ?_)
   rw [← Ideal.under_under (B := R[X]), ← e]
   ext
-  simp [Ideal.mem_map_C_iff, coeff_C, apply_ite]
+  simp [Ideal.mem_map_C_iff, Finsupp.single_apply, apply_ite]
 
 /--
 This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
@@ -498,7 +498,8 @@ private lemma ZariskisMainProperty.of_adjoin_eq_top
     · simp [← self_sub_monomial_natDegree_leadingCoeff, hf, hm, pow_succ', ← Algebra.smul_def,
         ← Algebra.smul_mul_assoc, ← ha]
     · suffices algebraMap R S (f.coeff n) + algebraMap R S (if n = m then a else 0) ∉ p by
-        simpa [eraseLead_coeff, show n ≠ f.natDegree by rintro rfl; exact hfn (by simpa)]
+        simpa [eraseLead_coeff, Finsupp.single_apply,
+          show n ≠ f.natDegree by rintro rfl; exact hfn (by simpa)]
       rwa [Ideal.add_mem_iff_left]
       split_ifs
       · convert p.mul_mem_right x Hfp
@@ -541,18 +542,18 @@ private lemma ZariskisMainProperty.of_algHom_polynomial
       using 1
     ext <;> simp [show ∀ x, f (C x) = algebraMap _ _ x from f.commutes, J]
   obtain ⟨x, hx, hxp⟩ := not_le_iff_exists_mem_notMem.mp hf
-  replace hx (a : _) : x * a ∈ f.range := by simpa [← AlgHom.map_adjoin_singleton f] using hx a
+  replace hx (a : _) : x * a ∈ f.range := by simpa [← map_adjoin_singleton f] using hx a
   refine ZariskisMainProperty.trans (S := f.range) _ ?_ ?_
   · have : Algebra.WeaklyQuasiFiniteAt R (p.under f.range) := by
       let := Localization.AtPrime.algebraOfLiesOver (p.under f.range) p
       let e : Localization.AtPrime (p.under f.range) ≃ₐ[R] Localization.AtPrime p :=
         .ofBijective (IsScalarTower.toAlgHom _ _ _)
           (Localization.localRingHom_bijective_of_not_conductor_le hf
-            (by simp [← AlgHom.map_adjoin_singleton f]) _)
+            (by simp [← map_adjoin_singleton f]) _)
       exact .of_algHom_localization _ _ e.symm.toAlgHom e.symm.surjective
     refine .of_adjoin_eq_top _ ⟨f X, X, rfl⟩ ?_
     simp [← (Subalgebra.map_injective (f := Subalgebra.val _) Subtype.val_injective).eq_iff,
-      ← AlgHom.map_adjoin_singleton f, Subalgebra.range_val]
+      ← map_adjoin_singleton f, Subalgebra.range_val]
   · refine ⟨⟨x, by simpa using hx 1⟩, hxp, top_le_iff.mp fun s _ ↦ ⟨_, ⟨1, rfl⟩, ?_⟩⟩
     simpa [Algebra.mem_bot] using hx s
 

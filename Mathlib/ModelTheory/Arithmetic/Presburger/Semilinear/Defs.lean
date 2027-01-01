@@ -54,9 +54,10 @@ open scoped Finset
 @[expose] public section
 
 variable {M N ι κ F : Type*} [AddCommMonoid M] [AddCommMonoid N]
-  [FunLike F M N] [AddMonoidHomClass F M N] {a : M} {s s₁ s₂ : Set M}
+  [FunLike F M N] [AddMonoidHomClass F M N] {s s₁ s₂ : Set M}
 
-open Set Pointwise AddSubmonoid
+open Set AddSubmonoid
+open scoped Pointwise
 
 /-- A set is linear if it is a coset of a finitely generated additive submonoid. -/
 def IsLinearSet (s : Set M) : Prop :=
@@ -102,7 +103,7 @@ theorem IsLinearSet.add (hs₁ : IsLinearSet s₁) (hs₂ : IsLinearSet s₂) : 
 theorem IsLinearSet.image (hs : IsLinearSet s) (f : F) : IsLinearSet (f '' s) := by
   rcases hs with ⟨a, t, ht, rfl⟩
   refine ⟨f a, f '' t, ht.image f, ?_⟩
-  simp [image_vadd_distrib, ← AddMonoidHom.map_mclosure]
+  simp [image_vadd_distrib, ← map_closure]
 
 /-- A set is semilinear if it is a finite union of linear sets. -/
 def IsSemilinearSet (s : Set M) : Prop :=

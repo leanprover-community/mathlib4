@@ -30,7 +30,7 @@ Generalize all this file to affine spaces.
 
 variable {𝕜 E F β : Type*}
 
-open LinearMap Set
+open Set
 
 open scoped Convex Pointwise
 
@@ -165,9 +165,7 @@ theorem convex_zero : Convex 𝕜 (0 : Set E) :=
 
 theorem convex_segment [IsOrderedRing 𝕜] (x y : E) : Convex 𝕜 [x -[𝕜] y] := by
   rintro p ⟨ap, bp, hap, hbp, habp, rfl⟩ q ⟨aq, bq, haq, hbq, habq, rfl⟩ a b ha hb hab
-  refine
-    ⟨a * ap + b * aq, a * bp + b * bq, add_nonneg (mul_nonneg ha hap) (mul_nonneg hb haq),
-      add_nonneg (mul_nonneg ha hbp) (mul_nonneg hb hbq), ?_, ?_⟩
+  refine ⟨a * ap + b * aq, a * bp + b * bq, by positivity, by positivity, ?_, ?_⟩
   · rw [add_add_add_comm, ← mul_add, ← mul_add, habp, habq, mul_one, mul_one, hab]
   · match_scalars <;> noncomm_ring
 
@@ -380,7 +378,7 @@ variable [CommSemiring 𝕜] [PartialOrder 𝕜]
 
 section AddCommMonoid
 
-variable [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E}
+variable [AddCommMonoid E] [Module 𝕜 E] {s : Set E}
 
 theorem Convex.smul (hs : Convex 𝕜 s) (c : 𝕜) : Convex 𝕜 (c • s) :=
   hs.linear_image (LinearMap.lsmul _ _ c)
@@ -518,7 +516,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 section AddCommGroup
 
-variable [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E}
+variable [AddCommGroup E] [Module 𝕜 E] {s : Set E}
 
 /-- Alternative definition of set convexity, using division. -/
 theorem convex_iff_div :

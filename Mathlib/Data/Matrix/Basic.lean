@@ -36,7 +36,7 @@ assert_not_exists TrivialStar
 
 universe u u' v w
 
-variable {l m n : Type*}
+variable {m n : Type*}
 variable {R S T A α β γ : Type*}
 
 namespace Matrix
@@ -113,7 +113,7 @@ def diagonalLinearMap [Semiring R] [AddCommMonoid α] [Module R α] : (n → α)
 theorem diagonalLinearMap_apply [Semiring R] [AddCommMonoid α] [Module R α] (x : n → α) :
   diagonalLinearMap n R α x = diagonal x := rfl
 
-variable {n α R}
+variable {n α}
 
 section One
 
@@ -172,8 +172,6 @@ theorem diag_sum {ι} [AddCommMonoid α] (s : Finset ι) (f : ι → Matrix n n 
   map_sum (diagAddMonoidHom n α) f s
 
 end Diag
-
-open Matrix
 
 section NonAssocSemiring
 
@@ -901,8 +899,6 @@ def matrix (S : Submodule R M) : Submodule R (Matrix m n M) where
 
 end Submodule
 
-open Matrix
-
 namespace Matrix
 
 section Prod
@@ -1040,8 +1036,6 @@ end Pi
 
 section Transpose
 
-open Matrix
-
 variable (m n α)
 
 /-- `Matrix.transpose` as an `AddEquiv`. -/
@@ -1090,9 +1084,6 @@ theorem transposeLinearEquiv_symm [Semiring R] [AddCommMonoid α] [Module R α] 
     (transposeLinearEquiv m n R α).symm = transposeLinearEquiv n m R α :=
   rfl
 
-variable {m n R α}
-variable (m α)
-
 /--
 `Matrix.transpose` as a `RingEquiv` to the opposite ring.
 
@@ -1116,7 +1107,7 @@ theorem transpose_list_prod [CommSemiring α] [Fintype m] [DecidableEq m] (l : L
     l.prodᵀ = (l.map transpose).reverse.prod :=
   (transposeRingEquiv m α).unop_map_list_prod l
 
-variable (R m α)
+variable (m α)
 
 /--
 `Matrix.transpose` as an `AlgEquiv` to the opposite ring.

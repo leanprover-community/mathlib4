@@ -39,13 +39,13 @@ manifolds are studied in mathlib.
 public section
 
 open Set MeasureTheory
-open scoped Manifold ENNReal ContDiff Topology
+open scoped ENNReal ContDiff Topology
 
 noncomputable section
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞ω}
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 namespace Manifold
@@ -130,8 +130,6 @@ lemma lintegral_norm_mfderiv_Icc_eq_pathELength_projIcc {a b : ℝ}
   ext t
   have : t = projIcc a b h.out.le (t : ℝ) := by simp
   congr
-
-open MeasureTheory
 
 variable [∀ (x : M), ENormSMulClass ℝ (TangentSpace% x)]
 

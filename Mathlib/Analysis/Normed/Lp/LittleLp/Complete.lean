@@ -22,7 +22,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped ENNReal
 
 variable {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
@@ -32,7 +32,7 @@ section Topology
 
 open Filter
 
-open scoped Topology uniformity
+open scoped Topology
 
 /-- The coercion from `lp E p` to `Π i, E i` is uniformly continuous. -/
 theorem uniformContinuous_coe [_i : Fact (1 ≤ p)] :

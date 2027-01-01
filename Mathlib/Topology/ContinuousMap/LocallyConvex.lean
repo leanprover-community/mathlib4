@@ -17,8 +17,6 @@ to a locally convex topological vector space is a locally convex topological vec
 
 public section
 
-open scoped Topology
-
 instance ContinuousMap.instLocallyConvexSpace {X 𝕜 E : Type*}
     [TopologicalSpace X]
     [Semiring 𝕜] [PartialOrder 𝕜]

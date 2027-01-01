@@ -74,7 +74,8 @@ lemma RingOfIntegers.absoluteValue_le_one (x : 𝓞 K) : f x ≤ 1 :=
 
 namespace NumberField
 
-open IsDedekindDomain HeightOneSpectrum WithZeroMulInt NNReal
+open IsDedekindDomain HeightOneSpectrum WithZeroMulInt
+open scoped NNReal
 
 variable [NumberField K]
 

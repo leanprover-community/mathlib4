@@ -31,7 +31,6 @@ This file contains basic results for root systems and root data.
 open Set Function
 open Module hiding reflection
 open Submodule (span)
-open AddSubgroup (zmultiples)
 
 noncomputable section
 
@@ -164,9 +163,9 @@ private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R]
   obtain ⟨l, hl⟩ := hc i (mem_range_self j)
   rw [← hl]
   have hkl : (p.flip (coroot l)) (root k) = 2 := by
-    simp only [hl, preReflection_apply, map_sub, map_smul, hk, LinearMap.flip_apply,
-      LinearMap.sub_apply, hp j, LinearMap.smul_apply, smul_eq_mul, hp i, mul_two,
-      sub_add_cancel_right, mul_neg, sub_neg_eq_add, sα, α, α', β]
+    simp only [hl, preReflection_apply, map_sub, map_smul, hk, LinearMap.flip_apply, sub_apply,
+      hp j, smul_apply, smul_eq_mul, hp i, mul_two, sub_add_cancel_right, mul_neg, sub_neg_eq_add,
+      sα, α, α', β]
     rw [mul_comm (p (root i) (coroot j))]
     abel
   suffices p.flip (coroot k) = p.flip (coroot l) from p.flip.toPerfPair.injective this
@@ -201,8 +200,6 @@ def mk' [CharZero R] [IsDomain R]
     have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
     rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
-
-variable [P.IsRootSystem]
 
 /-- In characteristic zero over an integral domain, a finite root system is determined entirely by
 its roots. -/

@@ -31,7 +31,7 @@ therefore be favored to construct a theory of Lie groups in suitable generality.
 
 noncomputable section
 
-open scoped LieGroup Manifold Derivation ContDiff
+open scoped LieGroup Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (G : Type*)

@@ -191,7 +191,8 @@ end Padic
 
 namespace PadicInt
 
-open Padic Valued
+open Padic
+open scoped Valued
 
 variable {p : ℕ} [Fact p.Prime]
 

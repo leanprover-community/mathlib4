@@ -58,9 +58,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /--
 A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
@@ -503,8 +500,6 @@ theorem disjoint_span_of_linearIndepOn_id_union {s t : Set M} (hdj : Disjoint s 
     (hli : LinearIndepOn R id (s ∪ t)) : Disjoint (span R s) (span R t) :=
   ((linearIndepOn_id_union_iff hdj).mp hli).2.2
 
-open LinearMap
-
 theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
     (hs : LinearIndepOn R id s) (hf_inj : Disjoint (span R s) (LinearMap.ker f)) :
     LinearIndepOn R id (f '' s) :=
@@ -517,7 +512,6 @@ theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
 theorem linearIndependent_monoidHom (G : Type*) [MulOneClass G] (L : Type*) [CommRing L]
     [IsDomain L] : LinearIndependent L (M := G → L) (fun f => f : (G →* L) → G → L) := by
   let := Classical.decEq (G →* L)
-  let : MulAction L L := DistribMulAction.toMulAction
   -- We prove linear independence by showing that only the trivial linear combination vanishes.
   apply linearIndependent_iff'.2
   intro s

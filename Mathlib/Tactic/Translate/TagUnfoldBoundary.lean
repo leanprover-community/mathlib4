@@ -20,7 +20,7 @@ meta section
 
 namespace Mathlib.Tactic.Translate
 
-open Lean Meta Elab Command Term UnfoldBoundary
+open Lean Meta Elab Command Term
 
 /-- There are 3 kinds of casting functions for a definition `foo := body`:
 1. Equality: `foo = body`
