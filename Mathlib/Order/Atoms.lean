@@ -183,14 +183,10 @@ variable [Frame α] {f : ι → α} {s : Set α} {a : α}
 
 @[to_dual iInf_le]
 protected lemma IsAtom.le_iSup (ha : IsAtom a) : a ≤ iSup f ↔ ∃ i, a ≤ f i := by
-  refine ⟨?_, fun ⟨i, hi⟩ => le_trans hi (le_iSup _ _)⟩
-  change (a ≤ ⨆ i, f i) → _
-  refine fun h => of_not_not fun ha' => ?_
-  push Not at ha'
-  refine ha.disjoint_iff.mp ?_ h
-  exact disjoint_iSup_iff.2 fun i => fun x hxa hxf => le_bot_iff.2 <| of_not_not fun hx =>
-    have hxa : x < a := (le_iff_eq_or_lt.1 hxa).resolve_left (by rintro rfl; exact ha' _ hxf)
-    hx (ha.2 _ hxa)
+  refine ⟨fun h ↦ ?_, fun ⟨i, hi⟩ ↦ le_iSup_of_le i hi⟩
+  by_contra! ha'
+  refine ha.disjoint_iff.mp (disjoint_iSup_iff.2 fun i x hxa hxf ↦ ?_) h
+  exact Eq.le <| ha.2 x <| hxa.lt_of_ne (ha' i <| hxf.trans_eq' ·)
 
 @[to_dual sInf_le]
 protected lemma IsAtom.le_sSup (ha : IsAtom a) : a ≤ sSup s ↔ ∃ b ∈ s, a ≤ b := by
