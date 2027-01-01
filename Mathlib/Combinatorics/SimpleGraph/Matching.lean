@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2020 Alena Gusakov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Alena Gusakov, Arthur Paulino, Kyle Miller, Pim Otte
+Authors: Alena Gusakov, Arthur Paulino, Kyle Miller, Pim Otte, Snir Broshi
 -/
 module
 
