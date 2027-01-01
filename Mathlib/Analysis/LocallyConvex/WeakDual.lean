@@ -35,8 +35,8 @@ convex and we explicitly give a neighborhood basis in terms of the family of sem
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
-* {cite "rudin1991"}[Rudin, _Functional Analysis_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
+* {cite "rudin1991"}[W. Rudin, _Functional Analysis_]
 
 ## Tags
 
@@ -69,12 +69,12 @@ theorem toSeminorm_apply {f : E →ₗ[𝕜] 𝕜} {x : E} : f.toSeminorm x = �
 
 theorem toSeminorm_ball_zero {f : E →ₗ[𝕜] 𝕜} {r : ℝ} :
     Seminorm.ball f.toSeminorm 0 r = { x : E | ‖f x‖ < r } := by
-  simp only [Seminorm.ball_zero_eq, toSeminorm_apply]
+  simp [Seminorm.ball_zero_eq]
 
 theorem toSeminorm_comp (f : F →ₗ[𝕜] 𝕜) (g : E →ₗ[𝕜] F) :
     f.toSeminorm.comp g = (f.comp g).toSeminorm := by
   ext
-  simp only [Seminorm.comp_apply, toSeminorm_apply, coe_comp, Function.comp_apply]
+  simp
 
 /-- Construct a family of seminorms from a bilinear form. -/
 def toSeminormFamily (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜) : SeminormFamily 𝕜 E F := fun y =>
@@ -93,7 +93,7 @@ variable {ι 𝕜 E F : Type*}
 
 open TopologicalSpace
 
-open scoped Topology NNReal
+open scoped NNReal
 
 section
 
@@ -204,7 +204,7 @@ theorem LinearMap.IsWeak.withSeminorms [TopologicalSpace E] (B : E →ₗ[𝕜] 
     [hB : B.IsWeak] : WithSeminorms (B.toSeminormFamily : F → Seminorm 𝕜 E) :=
   let e : F ≃ (Σ _ : F, Unit) := .symm <| .sigmaUnique _ _
   hB.eq_induced ▸ withSeminorms_induced (withSeminorms_pi (fun _ ↦ norm_withSeminorms 𝕜 𝕜))
-    (LinearMap.ltoFun 𝕜 F 𝕜 𝕜 ∘ₗ B : E →ₗ[𝕜] (F → 𝕜)) |>.congr_equiv e
+    (FunLike.coeLinearMap 𝕜 (F →ₗ[𝕜] 𝕜) ∘ₗ B : E →ₗ[𝕜] (F → 𝕜)) |>.congr_equiv e
 
 theorem LinearMap.IsWeak.hasBasis_nhds_zero [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
     [B.IsWeak] : (𝓝 (0 : E)).HasBasis (· ∈ B.toSeminormFamily.basisSets) _root_.id :=

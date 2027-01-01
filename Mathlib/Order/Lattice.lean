@@ -270,8 +270,6 @@ end Lattice
 
 section DistribLattice
 
-variable [DistribLattice α] {x y z : α}
-
 instance OrderDual.instDistribLattice (α : Type*) [DistribLattice α] : DistribLattice αᵒᵈ where
   le_sup_inf _ _ _ := inf_sup_le
 
@@ -468,8 +466,8 @@ variable [LinearOrder α]
 @[to_dual]
 theorem map_sup [SemilatticeSup β] {f : α → β} (hf : Monotone f) (x y : α) :
     f (x ⊔ y) = f x ⊔ f y :=
-  (Std.Total.total x y).elim (fun h : x ≤ y => by simp only [h, hf h, sup_of_le_right]) fun h => by
-    simp only [h, hf h, sup_of_le_left]
+  (Std.Total.total x y).elim (fun h : x ≤ y => by simp [h, hf h]) fun h => by
+    simp [h, hf h]
 
 end Monotone
 

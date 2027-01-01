@@ -263,8 +263,6 @@ structure Eval.Result where
   proof : Expr
   deriving Inhabited
 
-variable {m : Type → Type}
-
 /-- Evaluate the expression `α ≫ β`. -/
 class MkEvalComp (m : Type → Type) where
   /-- Evaluate `α ≫ β` -/

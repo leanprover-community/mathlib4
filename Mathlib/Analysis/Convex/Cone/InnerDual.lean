@@ -38,15 +38,13 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < ⟪x, y⟫}` is a candida
 
 @[expose] public section
 
-open Set LinearMap Pointwise
-open scoped RealInnerProductSpace
+open Set
+open scoped RealInnerProductSpace Pointwise
 
-variable {R E F : Type*}
+variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-  {s t : Set E} {x x₀ y : E}
-
-open Function
+  {s t : Set E} {x₀ y : E}
 
 namespace ProperCone
 
@@ -92,8 +90,8 @@ lemma innerDual_sUnion (S : Set (Set E)) : innerDual (⋃₀ S) = sInf (innerDua
 
 /-! ### Farkas' lemma and double dual of a cone in a Hilbert space -/
 
-/-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem hyperplane_separation' (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
     ∃ y, (∀ x ∈ C, 0 ≤ ⟪x, y⟫) ∧ ⟪x₀, y⟫ < 0 := by
   obtain ⟨f, hf, hf₀⟩ := C.hyperplane_separation_point hx₀
@@ -107,8 +105,8 @@ theorem hyperplane_separation' (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
 
 open scoped InnerProductSpace
 
-/-- Relative geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Relative geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem relative_hyperplane_separation {C : ProperCone ℝ E} {f : E →L[ℝ] F} {b : F} :
     b ∈ C.map f ↔ ∀ y : F, f.adjoint y ∈ innerDual C → 0 ≤ ⟪b, y⟫_ℝ where
   mp := by

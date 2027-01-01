@@ -5,9 +5,12 @@ Authors: Mario Carneiro, Ralf Stephan, Neil Strickland, Ruben Van de Velde
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Ring
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
+public import Mathlib.Algebra.Order.Nonneg.Lattice
+public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Basic
+public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Data.PNat.Equiv
 
 import Mathlib.Tactic.Basify.Attr
@@ -15,16 +18,16 @@ import Mathlib.Tactic.Basify.Attr
 /-!
 # The positive natural numbers
 
-This file develops the type `ℕ+` or `PNat`, the subtype of natural numbers that are positive.
-It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
+This file develops the type `ℕ+` or `PNat`, the type of positive natural numbers, defined as
+`Pos ℕ`. It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
 that `Data.PNat.Defs` can have very few imports.
 -/
 
 @[expose] public section
 
-deriving instance Add, Mul, Distrib, AddLeftCancelSemigroup, AddRightCancelSemigroup,
-  AddCommSemigroup, CommMonoid, IsOrderedCancelMonoid, WellFoundedLT, AddLeftMono,
-  AddLeftStrictMono, AddLeftReflectLE, AddLeftReflectLT for PNat
+example : instAddPNat = Pos.add := by with_reducible_and_instances rfl
+example : instMulPNat = Pos.mul := by with_reducible_and_instances rfl
+example : instOnePNat = Pos.one := by with_reducible_and_instances rfl
 
 namespace PNat
 
@@ -32,14 +35,14 @@ instance instCancelCommMonoid : CancelCommMonoid ℕ+ where
 
 @[simp]
 theorem one_add_natPred (n : ℕ+) : 1 + n.natPred = n := by
-  rw [natPred, add_tsub_cancel_iff_le.mpr <| show 1 ≤ (n : ℕ) from n.property]
+  rw [natPred, add_tsub_cancel_iff_le.mpr <| show 1 ≤ (n : ℕ) from n.pos]
 
 @[simp]
 theorem natPred_add_one (n : ℕ+) : n.natPred + 1 = n :=
   (add_comm _ _).trans n.one_add_natPred
 
 @[gcongr, mono]
-theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.property.ne' h
+theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.pos.ne' h
 
 @[gcongr, mono]
 theorem natPred_monotone : Monotone natPred :=
@@ -59,16 +62,6 @@ theorem natPred_le_natPred {m n : ℕ+} : m.natPred ≤ n.natPred ↔ m ≤ n :=
 @[simp]
 theorem natPred_inj {m n : ℕ+} : m.natPred = n.natPred ↔ m = n :=
   natPred_injective.eq_iff
-
-@[simp, norm_cast, basify_op]
-lemma val_ofNat (n : ℕ) [NeZero n] :
-    ((ofNat(n) : ℕ+) : ℕ) = OfNat.ofNat n :=
-  rfl
-
-@[simp]
-lemma mk_ofNat (n : ℕ) (h : 0 < n) :
-    @Eq ℕ+ (⟨ofNat(n), h⟩ : ℕ+) (haveI : NeZero n := ⟨h.ne'⟩; OfNat.ofNat n) :=
-  rfl
 
 end PNat
 
@@ -102,24 +95,14 @@ namespace PNat
 
 open Nat
 
-/-- We now define a long list of structures on `ℕ+` induced by
-similar structures on `ℕ`. Most of these behave in a completely
-obvious way, but there are a few things to be said about
-subtraction, division and powers.
--/
-@[simp, norm_cast, basify_simp ←]
-theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Subtype.ext_iff.symm
-
-@[simp, norm_cast, basify_op]
-theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
-  rfl
-
-/-- `coe` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
+/-- `Pos.val` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
 @[simps]
-def coeAddHom : AddHom ℕ+ ℕ where
-  toFun := (↑)
-  map_add' := add_coe
+def valAddHom : AddHom ℕ+ ℕ where
+  toFun := Pos.val
+  map_add' := val_add
+
+@[deprecated (since := "2026-12-27")] alias coeAddHom := valAddHom
+@[deprecated (since := "2026-12-27")] alias coeAddHom_apply := valAddHom_apply
 
 /-- The order isomorphism between ℕ and ℕ+ given by `succ`. -/
 @[simps! -fullyApplied apply]
@@ -131,96 +114,38 @@ def _root_.OrderIso.pnatIsoNat : ℕ+ ≃o ℕ where
 theorem _root_.OrderIso.pnatIsoNat_symm_apply : OrderIso.pnatIsoNat.symm = Nat.succPNat :=
   rfl
 
-theorem lt_add_one_iff : ∀ {a b : ℕ+}, a < b + 1 ↔ a ≤ b := Nat.lt_add_one_iff
-
-theorem add_one_le_iff : ∀ {a b : ℕ+}, a + 1 ≤ b ↔ a < b := Nat.add_one_le_iff
-
 instance instOrderBot : OrderBot ℕ+ where
   bot := 1
-  bot_le a := a.property
+  bot_le a := a.pos
 
 instance : IsBotOneClass ℕ+ where
-  isBot_one a := a.property
+  isBot_one a := a.pos
 
 @[simp]
 theorem bot_eq_one : (⊥ : ℕ+) = 1 :=
   rfl
 
-/-- Strong induction on `ℕ+`, with `n = 1` treated separately. -/
-def caseStrongInductionOn {p : ℕ+ → Sort*} (a : ℕ+) (hz : p 1)
-    (hi : ∀ n, (∀ m, m ≤ n → p m) → p (n + 1)) : p a := by
-  apply strongInductionOn a
-  rintro ⟨k, kprop⟩ hk
-  rcases k with - | k
-  · exact (lt_irrefl 0 kprop).elim
-  rcases k with - | k
-  · exact hz
-  exact hi ⟨k.succ, Nat.succ_pos _⟩ fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
+/-- `Pos.val` promoted to a `MonoidHom`. -/
+def valMonoidHom : ℕ+ →* ℕ where
+  toFun := Pos.val
+  map_one' := val_one
+  map_mul' := val_mul
 
-/-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
-not only to `Prop`. -/
-@[elab_as_elim, induction_eliminator]
-def recOn (n : ℕ+) {p : ℕ+ → Sort*} (one : p 1) (succ : ∀ n, p n → p (n + 1)) : p n := by
-  rcases n with ⟨n, h⟩
-  induction n with
-  | zero => exact absurd h (by decide)
-  | succ n IH =>
-    rcases n with - | n
-    · exact one
-    · exact succ _ (IH n.succ_pos)
+@[deprecated (since := "2026-12-27")] alias coeMonoidHom := valMonoidHom
 
 @[simp]
-theorem recOn_one {p} (one succ) : @PNat.recOn 1 p one succ = one :=
+theorem coe_valMonoidHom : (valMonoidHom : ℕ+ → ℕ) = Pos.val :=
   rfl
 
-@[simp]
-theorem recOn_succ (n : ℕ+) {p : ℕ+ → Sort*} (one succ) :
-    @PNat.recOn (n + 1) p one succ = succ n (@PNat.recOn n p one succ) := by
-  obtain ⟨n, h⟩ := n
-  cases n <;> [exact absurd h (by decide); rfl]
-
-@[simp]
-theorem ofNat_le_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
-    (ofNat(m) : ℕ+) ≤ ofNat(n) ↔ OfNat.ofNat m ≤ OfNat.ofNat n :=
-  .rfl
-
-@[simp]
-theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
-    (ofNat(m) : ℕ+) < ofNat(n) ↔ OfNat.ofNat m < OfNat.ofNat n :=
-  .rfl
-
-@[simp]
-theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
-    (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
-  Subtype.mk_eq_mk
-
-@[simp, norm_cast, basify_op]
-theorem mul_coe (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
-  rfl
-
-/-- `PNat.coe` promoted to a `MonoidHom`. -/
-def coeMonoidHom : ℕ+ →* ℕ where
-  toFun := Coe.coe
-  map_one' := one_coe
-  map_mul' := mul_coe
-
-@[simp]
-theorem coe_coeMonoidHom : (coeMonoidHom : ℕ+ → ℕ) = (↑) :=
-  rfl
+@[deprecated (since := "2026-12-27")] alias coe_coeMonoidHom := coe_valMonoidHom
 
 theorem lt_add_left (n m : ℕ+) : n < m + n :=
-  lt_add_of_pos_left _ m.property
+  lt_add_of_pos_left _ m.pos
 
 theorem lt_add_right (n m : ℕ+) : n < n + m :=
   (lt_add_left n m).trans_eq (add_comm _ _)
 
-@[simp, norm_cast]
-theorem pow_coe (m : ℕ+) (n : ℕ) : ↑(m ^ n) = (m : ℕ) ^ n :=
-  rfl
-
-theorem add_one (a : ℕ+) : a + 1 = succPNat a := rfl
-
-theorem lt_succ_self (a : ℕ+) : a < succPNat a := Nat.lt_add_one a
+@[deprecated (since := "2026-12-26")] alias pow_coe := Pos.val_pow
 
 /-- Subtraction a - b is defined in the obvious way when
   a > b, and by a - b = 1 if a ≤ b.
@@ -229,29 +154,31 @@ instance instSub : Sub ℕ+ :=
   ⟨fun a b => toPNat' (a - b : ℕ)⟩
 
 @[basify_op]
-theorem sub_coe (a b : ℕ+) : ((a - b : ℕ+) : ℕ) = ite (b < a) (a - b : ℕ) 1 := by
+theorem val_sub (a b : ℕ+) : ((a - b : ℕ+) : ℕ) = ite (b < a) (a - b : ℕ) 1 := by
   change (toPNat' _ : ℕ) = ite _ _ _
   split_ifs with h
-  · exact toPNat'_coe (tsub_pos_of_lt h)
+  · exact val_toPNat' (tsub_pos_of_lt h)
   · rw [tsub_eq_zero_iff_le.mpr (le_of_not_gt h : (a : ℕ) ≤ b)]
     rfl
 
+@[deprecated (since := "2026-12-27")] alias sub_coe := val_sub
+
 theorem sub_le (a b : ℕ+) : a - b ≤ a := by
-  rw [← coe_le_coe, sub_coe]
+  rw [← val_le_val, val_sub]
   split_ifs with h
   · exact Nat.sub_le a b
-  · exact a.property
+  · exact a.pos
 
 theorem le_sub_one_of_lt {a b : ℕ+} (hab : a < b) : a ≤ b - (1 : ℕ+) := by
-  rw [← coe_le_coe, sub_coe]
+  rw [← val_le_val, val_sub]
   split_ifs with h
   · exact Nat.le_pred_of_lt hab
   · exact hab.le.trans (le_of_not_gt h)
 
 theorem add_sub_of_lt {a b : ℕ+} : a < b → a + (b - a) = b :=
   fun h =>
-    PNat.eq <| by
-      rw [add_coe, sub_coe, ite_eq_left h]
+    Pos.ext <| by
+      rw [val_add, val_sub, ite_eq_left h]
       exact add_tsub_cancel_of_le h.le
 
 theorem sub_add_of_lt {a b : ℕ+} (h : b < a) : a - b + b = a := by
@@ -260,11 +187,6 @@ theorem sub_add_of_lt {a b : ℕ+} (h : b < a) : a - b + b = a := by
 @[simp]
 theorem add_sub {a b : ℕ+} : a + b - b = a :=
   add_right_cancel (sub_add_of_lt (lt_add_left _ _))
-
-/-- If `n : ℕ+` is different from `1`, then it is the successor of some `k : ℕ+`. -/
-theorem exists_eq_succ_of_ne_one : ∀ {n : ℕ+} (_ : n ≠ 1), ∃ k : ℕ+, n = k + 1
-  | ⟨1, _⟩, h₁ => False.elim <| h₁ rfl
-  | ⟨n + 2, _⟩, _ => ⟨⟨n + 1, by simp⟩, rfl⟩
 
 /-- Lemmas with div, dvd and mod operations -/
 theorem modDivAux_spec :
@@ -298,7 +220,7 @@ theorem div_add_mod' (m k : ℕ+) : (div m k * k + mod m k : ℕ) = m := by
 
 theorem mod_le (m k : ℕ+) : mod m k ≤ m ∧ mod m k ≤ k := by
   change (mod m k : ℕ) ≤ (m : ℕ) ∧ (mod m k : ℕ) ≤ (k : ℕ)
-  rw [mod_coe]
+  rw [val_mod]
   split_ifs with h
   · have hm : (m : ℕ) > 0 := m.pos
     rw [← Nat.mod_add_div (m : ℕ) (k : ℕ), h, zero_add] at hm ⊢
@@ -306,29 +228,28 @@ theorem mod_le (m k : ℕ+) : mod m k ≤ m ∧ mod m k ≤ k := by
     lia
   · exact ⟨Nat.mod_le (m : ℕ) (k : ℕ), (Nat.mod_lt (m : ℕ) k.pos).le⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem dvd_iff {k m : ℕ+} : k ∣ m ↔ (k : ℕ) ∣ (m : ℕ) := by
   constructor <;> intro h
-  · rcases h with ⟨_, rfl⟩
+  · rcases h with ⟨-, rfl⟩
     apply dvd_mul_right
   · rcases h with ⟨a, h⟩
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (n := a) <| by
       rintro rfl
-      simp only [mul_zero, ne_zero] at h
+      simp at h
     use ⟨n.succ, n.succ_pos⟩
-    rw [← coe_inj, h, mul_coe, mk_coe]
+    rw [← val_inj, h, val_mul, Pos.val_mk]
 
 theorem dvd_iff' {k m : ℕ+} : k ∣ m ↔ mod m k = k := by
   rw [dvd_iff]
   rw [Nat.dvd_iff_mod_eq_zero]; constructor
   · intro h
-    apply PNat.eq
-    rw [mod_coe, ite_eq_left h]
+    apply Pos.ext
+    rw [val_mod, ite_eq_left h]
   · intro h
     by_cases h' : (m : ℕ) % (k : ℕ) = 0
     · exact h'
     · replace h : (mod m k : ℕ) = (k : ℕ) := congr_arg _ h
-      rw [mod_coe, ite_eq_right h'] at h
+      rw [val_mod, ite_eq_right h'] at h
       exact ((Nat.mod_lt (m : ℕ) k.pos).ne h).elim
 
 theorem le_of_dvd {m n : ℕ+} : m ∣ n → m ≤ n := by
@@ -338,7 +259,7 @@ theorem le_of_dvd {m n : ℕ+} : m ∣ n → m ≤ n := by
   apply (mod_le n m).left
 
 theorem mul_div_exact {m k : ℕ+} (h : k ∣ m) : k * divExact m k = m := by
-  apply PNat.eq; rw [mul_coe]
+  apply Pos.ext; rw [val_mul]
   change (k : ℕ) * (div m k).succ = m
   rw [← div_add_mod m k, dvd_iff'.mp h, Nat.mul_succ]
 

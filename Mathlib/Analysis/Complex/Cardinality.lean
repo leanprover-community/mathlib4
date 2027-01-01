@@ -16,8 +16,6 @@ This file shows that the complex numbers have cardinality continuum, i.e. `#ℂ 
 
 public section
 
-open Cardinal Set
-
 open Cardinal
 
 /-- The cardinality of the complex numbers, as a type. -/

@@ -41,7 +41,7 @@ This file expands on the development in the core library.
 
 assert_not_exists Monoid
 
-open Function Nat Set
+open Function Nat
 
 namespace Fin
 variable {m n : ℕ}

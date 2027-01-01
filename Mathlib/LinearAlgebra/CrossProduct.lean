@@ -137,7 +137,7 @@ attribute [local instance] Cross.lieRing
 theorem cross_cross (u v w : Fin 3 → R) : u ⨯₃ v ⨯₃ w = u ⨯₃ (v ⨯₃ w) - v ⨯₃ (u ⨯₃ w) :=
   lie_lie u v w
 
-/-- **Jacobi identity**: For a cross product of three vectors,
+/-- *Jacobi identity*: For a cross product of three vectors,
 their sum over the three even permutations is equal to the zero vector. -/
 theorem jacobi_cross (u v w : Fin 3 → R) : u ⨯₃ (v ⨯₃ w) + v ⨯₃ (w ⨯₃ u) + w ⨯₃ (u ⨯₃ v) = 0 :=
   lie_jacobi u v w
@@ -150,7 +150,7 @@ lemma crossProduct_ne_zero_iff_linearIndependent {F : Type*} [Field F] {v w : Fi
     crossProduct v w ≠ 0 ↔ LinearIndependent F ![v, w] := by
   rw [not_iff_comm]
   by_cases hv : v = 0
-  · rw [hv, map_zero, LinearMap.zero_apply, eq_self, iff_true]
+  · rw [hv, map_zero, zero_apply, eq_self, iff_true]
     exact fun h ↦ h.ne_zero 0 rfl
   constructor
   · rw [LinearIndependent.pair_iff' hv, not_forall_not]

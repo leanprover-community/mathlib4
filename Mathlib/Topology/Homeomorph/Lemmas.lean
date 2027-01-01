@@ -23,11 +23,11 @@ assert_not_exists Module MonoidWithZero
 
 open Filter Function Set Topology
 
-variable {X Y W Z : Type*}
+variable {X Y Z : Type*}
 
 section
 
-variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace W] [TopologicalSpace Z]
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 namespace Homeomorph
 
@@ -111,9 +111,12 @@ protected lemma totallyDisconnectedSpace (h : X ≃ₜ Y) [tdc : TotallyDisconne
     (h.range_coe ▸ ((IsEmbedding.isTotallyDisconnected_range h.isEmbedding).mpr tdc))
 
 @[simp]
-theorem map_punctured_nhds_eq (h : X ≃ₜ Y) (x : X) : map h (𝓝[≠] x) = 𝓝[≠] (h x) := by
+theorem map_nhdsNE_eq (h : X ≃ₜ Y) (x : X) : map h (𝓝[≠] x) = 𝓝[≠] (h x) := by
   convert h.isEmbedding.map_nhdsWithin_eq ({ x }ᶜ) x
   rw [h.image_compl, Set.image_singleton]
+
+@[deprecated (since := "2026-12-19")]
+alias map_punctured_nhds_eq := map_nhdsNE_eq
 
 @[simp]
 theorem comap_coclosedCompact (h : X ≃ₜ Y) : comap h (coclosedCompact Y) = coclosedCompact X :=
@@ -176,7 +179,7 @@ def setCongr {s t : Set X} (h : s = t) : s ≃ₜ t where
 
 section prod
 
-variable (X Y W Z)
+variable (X Y)
 
 /-- `X × {*}` is homeomorphic to `X`. -/
 @[simps! symm_apply_snd]

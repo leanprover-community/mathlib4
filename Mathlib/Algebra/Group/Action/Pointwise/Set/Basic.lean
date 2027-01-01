@@ -59,7 +59,7 @@ lemma smul_set_pi_of_isUnit {M ι : Type*} {α : ι → Type*} [Monoid M] [∀ i
   exact smul_set_pi c I s
 
 section Mul
-variable {ι : Sort*} [Mul α] {s t u : Set α} {a b : α}
+variable [Mul α] {s t u : Set α} {a : α}
 
 @[to_additive] lemma smul_set_subset_mul : a ∈ s → a • t ⊆ s * t := image_subset_image2_right
 
@@ -274,7 +274,7 @@ theorem smul_set_subset_iff_subset_inv_smul_set : a • A ⊆ B ↔ A ⊆ a⁻¹
 
 @[to_additive]
 theorem subset_smul_set_iff : A ⊆ a • B ↔ a⁻¹ • A ⊆ B := by
-  refine (image_subset_iff.trans ?_).symm; congr! 1;
+  refine (image_subset_iff.trans ?_).symm; congr! 1
   exact ((MulAction.toPerm _).image_eq_preimage_symm _).symm
 
 @[to_additive]

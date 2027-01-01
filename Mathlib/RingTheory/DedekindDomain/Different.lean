@@ -52,7 +52,8 @@ variable (A K : Type*) {L : Type u} {B} [CommRing A] [Field K] [CommRing B] [Fie
 variable [Algebra A K] [Algebra B L] [Algebra A B] [Algebra K L] [Algebra A L]
 variable [IsScalarTower A K L] [IsScalarTower A B L]
 
-open nonZeroDivisors IsLocalization Matrix Algebra Pointwise Polynomial Submodule
+open IsLocalization Matrix Algebra Polynomial Submodule
+open scoped nonZeroDivisors Pointwise
 section BIsDomain
 
 /-- Under the AKLB setting, `Iᵛ := traceDual A K (I : Submodule B L)` is the
@@ -142,8 +143,6 @@ lemma traceDual_top [Decidable (IsField A)] :
 
 end Submodule
 
-open Submodule
-
 variable [IsFractionRing A K]
 
 variable (A K) in
@@ -180,7 +179,7 @@ variable [FiniteDimensional K L] [IsIntegralClosure B A L]
 lemma Submodule.one_le_traceDual_one :
     (1 : Submodule B L) ≤ 1ᵛ := by
   rw [le_traceDual_iff_map_le_one, mul_one, one_eq_range]
-  rintro _ ⟨x, ⟨x, rfl⟩, rfl⟩
+  rintro - ⟨x, ⟨x, rfl⟩, rfl⟩
   rw [mem_one]
   apply IsIntegrallyClosed.isIntegral_iff.mp
   apply isIntegral_trace
@@ -258,8 +257,6 @@ variable [IsDomain A] [IsFractionRing A K]
 namespace FractionalIdeal
 
 variable [IsFractionRing B L] [IsIntegrallyClosed A]
-
-open Submodule
 
 local notation:max I:max "ᵛ" => Submodule.traceDual A K I
 
@@ -464,16 +461,16 @@ theorem dual_eq_dual_mul_dual :
       (by simp [-extendedHom'_apply])), ← map_inv₀, ← coeToSubmodule_le_coeToSubmodule,
         extendedHom'_apply, coeToSubmodule_mul, coeToSubmodule_spanSingleton,
         coeToSubmodule_extended_eq_span, coeToSubmodule_dual_one, span_mul_span, span_le]
-    rintro _ ⟨x, rfl, _, ⟨a, ha, rfl⟩, rfl⟩ _ ⟨m, rfl⟩
+    rintro - ⟨x, rfl, -, ⟨a, ha, rfl⟩, rfl⟩ - ⟨m, rfl⟩
     simp only [← h_alg, mul_comm _ (algebraMap _ _ _), ← Algebra.smul_def a, map_smul,
-      LinearMap.toSpanSingleton_apply, Algebra.smul_def m, mul_one,
-      LinearMap.smul_apply, traceForm_apply, smul_eq_mul]
+      LinearMap.toSpanSingleton_apply, Algebra.smul_def m, mul_one, smul_apply, traceForm_apply,
+      smul_eq_mul]
     rw [← coeToSubmodule_one (S := B⁰)]
     refine (mem_inv_iff (by simp)).mp ha _ (trace_mem_dual_one A K L B C M _ ?_)
     exact Algebra.smul_def m x ▸ smul_mem _ _ hx
   · rw [← coeToSubmodule_le_coeToSubmodule, coeToSubmodule_mul, extendedHom'_apply,
       coeToSubmodule_extended_eq_span, ← span_eq (coeToSubmodule _), span_mul_span, span_le]
-    rintro _ ⟨a, ha, _, ⟨b, hb, rfl⟩, rfl⟩
+    rintro - ⟨a, ha, -, ⟨b, hb, rfl⟩, rfl⟩
     simp only [SetLike.mem_coe, mem_coeToSubmodule, ← h_alg, mul_comm a,
       ← Algebra.smul_def] at ha hb ⊢
     exact smul_mem_dual_one A K L B C M hb ha
@@ -572,7 +569,7 @@ lemma differentialIdeal_le_iff {I : Ideal B} (hI : I ≠ ⊥) :
   (FractionalIdeal.coeIdeal_le_coeIdeal _).symm.trans
     (differentialIdeal_le_fractionalIdeal_iff (I := (I : FractionalIdeal B⁰ L)) (by simpa))
 
-variable (A K B L)
+variable (A K B)
 
 set_option linter.overlappingInstances false
 
@@ -588,16 +585,11 @@ theorem differentIdeal_eq_differentIdeal_mul_differentIdeal (C : Type*) [IsDomai
     isSeparable_tower_top_of_isSeparable (FractionRing A) _ _
   have : Algebra.IsSeparable (FractionRing A) (FractionRing B) :=
     isSeparable_tower_bot_of_isSeparable _ _ (FractionRing C)
-  have : FiniteDimensional (FractionRing A) (FractionRing B) := .of_isLocalization A B A⁰
-  have : FiniteDimensional (FractionRing A) (FractionRing C) := .of_isLocalization A C A⁰
-  have : FiniteDimensional (FractionRing B) (FractionRing C) := .of_isLocalization B C B⁰
   rw [← coeIdeal_inj (K := FractionRing C), coeIdeal_mul, coeIdeal_differentIdeal A
     (FractionRing A), coeIdeal_differentIdeal B (FractionRing B)]
   rw [← extendedHom_coeIdeal_eq_map (K := FractionRing B), coeIdeal_differentIdeal A
     (FractionRing A), map_inv₀, ← mul_inv, ← inv_eq_iff_eq_inv, inv_inv]
   exact dual_eq_dual_mul_dual A (FractionRing A) (FractionRing B) B C (FractionRing C)
-
-variable {B L}
 
 lemma traceForm_dualSubmodule_adjoin
     {x : L} (hx : Algebra.adjoin K {x} = ⊤) (hAx : IsIntegral A x) :
@@ -629,8 +621,8 @@ lemma traceForm_dualSubmodule_adjoin
   simp only [← Set.range_comp, smul_eq_mul, div_eq_inv_mul, pbgen,
     minpolyDiv_eq_of_isIntegrallyClosed K hAx]
   apply le_antisymm <;> rw [Submodule.span_le]
-  · rintro _ ⟨i, rfl⟩; exact Submodule.subset_span ⟨i, rfl⟩
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩; exact Submodule.subset_span ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     by_cases! hi : i < pb.dim
     · exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
     · rw [Function.comp_apply, coeff_eq_zero_of_natDegree_lt, mul_zero]
@@ -677,7 +669,7 @@ lemma conductor_mul_differentIdeal
     minpoly.isIntegrallyClosed_eq_field_fractions K L hAx,
     derivative_map, aeval_map_algebraMap, aeval_algebraMap_apply, mul_assoc,
     FractionalIdeal.mem_one_iff, forall_exists_index, forall_apply_eq_imp_iff]
-  simp_rw [← IsScalarTower.toAlgHom_apply A B L x, ← AlgHom.map_adjoin_singleton]
+  simp_rw [← IsScalarTower.toAlgHom_apply A B L x, ← map_adjoin_singleton]
   simp only [Subalgebra.mem_map, IsScalarTower.coe_toAlgHom', Submodule.one_eq_range,
     forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, ← map_mul]
   exact ⟨fun H b ↦ (mul_one b) ▸ H b 1 (one_mem _), fun H _ _ _ ↦ H _⟩
@@ -755,9 +747,6 @@ lemma pow_sub_one_dvd_differentIdeal_aux
 lemma pow_sub_one_dvd_differentIdeal [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     {p : Ideal A} [p.IsMaximal] (P : Ideal B) (e : ℕ) (hp : p ≠ ⊥)
     (hP : P ^ e ∣ p.map (algebraMap A B)) : P ^ (e - 1) ∣ differentIdeal A B := by
-  have : IsLocalization (algebraMapSubmonoid B A⁰) (FractionRing B) :=
-    IsIntegralClosure.isLocalization _ (FractionRing A) _ _
-  have : FiniteDimensional (FractionRing A) (FractionRing B) := .of_isLocalization A B A⁰
   exact pow_sub_one_dvd_differentIdeal_aux A (FractionRing A) (FractionRing B) _ hp hP
 
 theorem not_dvd_differentIdeal_of_intTrace_notMem
@@ -773,13 +762,8 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
       exact differentIdeal_ne_bot
     · obtain rfl := hxQ
       simp at hx
-  let : Algebra (A ⧸ p) (B ⧸ Q) := Ideal.Quotient.algebraQuotientOfLEComap (by
-      rw [← Ideal.map_le_iff_le_comap, ← hP]
-      exact Ideal.mul_le_right)
   let K := FractionRing A
   let L := FractionRing B
-  have : IsLocalization (Algebra.algebraMapSubmonoid B A⁰) L :=
-    IsIntegralClosure.isLocalization _ K _ _
   have : FiniteDimensional K L := .of_isLocalization A B A⁰
   rw [Ideal.dvd_iff_le]
   intro H
@@ -796,7 +780,7 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
       (IsLocalization.injective _ le_rfl).eq_iff] at e
     exact e ▸ hy
   refine FractionalIdeal.mul_induction_on (H ⟨_, hxQ, rfl⟩) ?_ ?_
-  · rintro x hx _ ⟨y, hy, rfl⟩
+  · rintro x hx - ⟨y, hy, rfl⟩
     induction hy using Submodule.span_induction generalizing x with
     | mem y h =>
       obtain ⟨y, hy, rfl⟩ := h
@@ -820,8 +804,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
 
 @[deprecated (since := "2026-09-28")]
 alias not_dvd_differentIdeal_of_intTrace_not_mem := not_dvd_differentIdeal_of_intTrace_notMem
-
-open nonZeroDivisors
 
 theorem not_dvd_differentIdeal_of_isCoprime_of_isSeparable
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
@@ -919,7 +901,7 @@ lemma dvd_differentIdeal_of_not_isSeparable
   have hx' : (e (Ideal.Quotient.mk _ x)).2 = 0 := by
     simpa [e, Ideal.Quotient.eq_zero_iff_mem]
   rw [← Algebra.trace_eq_of_algEquiv e, Algebra.trace_prod_apply,
-    Algebra.trace_eq_zero_of_not_isSeparable H, LinearMap.zero_apply, zero_add, hx', map_zero]
+    Algebra.trace_eq_zero_of_not_isSeparable H, zero_apply, zero_add, hx', map_zero]
 
 variable {A}
 
@@ -941,13 +923,12 @@ theorem not_dvd_differentIdeal_iff
       ((IsLocalization.algEquiv B⁰ _ _).restrictScalars A)).mp ?_
     have : Algebra.FormallyUnramified K L := by
       rwa [Algebra.FormallyUnramified.iff_isSeparable]
-    refine .comp A K L
+    exact .comp A K L
   have hp : P.under A ≠ ⊥ := mt Ideal.eq_bot_of_under_eq_bot hPbot
   have hp' := (Ideal.map_eq_bot_iff_of_injective
     (FaithfulSMul.algebraMap_injective A B)).not.mpr hp
   have := Ideal.IsPrime.isMaximal inferInstance hPbot
   let := Localization.AtPrime.algebraOfLiesOver (P.under A) P
-  have := AtPrime.isDiscreteValuationRing_of_dedekind_domain B hPbot (Localization.AtPrime P)
   constructor
   · intro H
     have : Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P) := by

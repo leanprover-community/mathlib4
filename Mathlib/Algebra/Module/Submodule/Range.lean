@@ -101,7 +101,7 @@ theorem range_eq_top_of_surjective [RingHomSurjective τ₁₂] (f : M →ₛₗ
 
 theorem range_add_le [RingHomSurjective τ₁₂] (f g : M →ₛₗ[τ₁₂] M₂) :
     range (f + g) ≤ range f ⊔ range g := by
-  rintro - ⟨_, rfl⟩
+  rintro - ⟨-, rfl⟩
   apply add_mem_sup
   all_goals simp only [mem_range, exists_apply_eq_apply]
 
@@ -177,7 +177,7 @@ theorem _root_.Submodule.map_comap_eq [RingHomSurjective τ₁₂] (f : M →ₛ
     (q : Submodule R₂ M₂) :
     map f (comap f q) = range f ⊓ q :=
   le_antisymm (le_inf map_le_range (map_comap_le _ _)) <| by
-    rintro _ ⟨⟨x, _, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
+    rintro - ⟨⟨x, -, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
 
 theorem _root_.Submodule.map_comap_eq_self [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂}
     {q : Submodule R₂ M₂} (h : q ≤ range f) :
@@ -201,7 +201,7 @@ theorem range_eq_bot {f : M →ₛₗ[τ₁₂] M₂} : range f = ⊥ ↔ f = 0 
 theorem range_le_ker_iff {f : M →ₛₗ[τ₁₂] M₂} {g : M₂ →ₛₗ[τ₂₃] M₃} :
     range f ≤ ker g ↔ (g.comp f : M →ₛₗ[τ₁₃] M₃) = 0 :=
   ⟨fun h => ker_eq_top.1 <| eq_top_iff'.2 fun _ => h ⟨_, rfl⟩, fun h x hx =>
-    mem_ker.2 <| Exists.elim hx fun y hy => by rw [← hy, ← comp_apply, h, LinearMap.zero_apply]⟩
+    mem_ker.2 <| Exists.elim hx fun y hy => by rw [← hy, ← comp_apply, h, zero_apply]⟩
 
 theorem comap_le_comap_iff {f : M →ₛₗ[τ₁₂] M₂} (hf : range f = ⊤) {p p'} :
     comap f p ≤ comap f p' ↔ p ≤ p' :=
@@ -241,8 +241,6 @@ variable [AddCommGroup M] [AddCommGroup M₂]
 variable [Module R M] [Module R₂ M₂]
 variable {τ₁₂ : R →+* R₂}
 variable {f : M →ₛₗ[τ₁₂] M₂}
-
-open Submodule
 
 theorem range_toAddSubgroup [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) :
     (range f).toAddSubgroup = f.toAddMonoidHom.range :=

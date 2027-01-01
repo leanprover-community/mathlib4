@@ -36,9 +36,9 @@ charts, differentiable, bijective
 
 noncomputable section
 
-open Bundle Set
+open Set
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
@@ -104,7 +104,7 @@ lemma mdifferentiableAt_symm_of_mem_maximalAtlas
     MDiffAt e.symm x :=
   contMDiffAt_symm_of_mem_maximalAtlas h hx |>.mdifferentiableAt one_ne_zero
 
-variable [IsManifold I 1 M] [IsManifold I' 1 M'] [IsManifold I'' 1 M'']
+variable [IsManifold I 1 M]
 
 theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x :=
   contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx

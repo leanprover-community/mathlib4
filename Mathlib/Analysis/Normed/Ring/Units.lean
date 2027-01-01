@@ -34,7 +34,6 @@ properties of `Ring.inverse (x + t)` as `t → 0`.
 noncomputable section
 
 open Topology
-open scoped Ring
 
 variable {R : Type*} [NormedRing R] [HasSummableGeomSeries R]
 
@@ -67,7 +66,7 @@ of the ring. -/
 protected theorem isOpen : IsOpen { x : R | IsUnit x } := by
   nontriviality R
   rw [Metric.isOpen_iff]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   refine ⟨‖(↑x⁻¹ : R)‖⁻¹, _root_.inv_pos.mpr (Units.norm_pos x⁻¹), fun y hy ↦ ?_⟩
   rw [mem_ball_iff_norm] at hy
   exact (x.ofNearby y hy).isUnit
@@ -92,7 +91,7 @@ end nonunits
 
 namespace NormedRing
 
-open Asymptotics Filter Metric Finset Ring
+open Asymptotics Filter Finset Ring
 
 theorem inverse_one_sub (t : R) (h : ‖t‖ < 1) : inverse (1 - t) = ↑(Units.oneSub t h)⁻¹ := by
   rw [← inverse_unit (Units.oneSub t h), Units.val_oneSub]
@@ -197,7 +196,7 @@ open NormedRing
 /-- In a normed ring with summable geometric series, the coercion from `Rˣ` (equipped with the
 induced topology from the embedding in `R × R`) to `R` is an open embedding. -/
 theorem isOpenEmbedding_val : IsOpenEmbedding (val : Rˣ → R) where
-  toIsEmbedding := isEmbedding_val_mk'
+  toIsEmbedding := isEmbedding_val_mk
     (fun _ ⟨u, hu⟩ ↦ hu ▸ (inverse_continuousAt u).continuousWithinAt) Ring.inverse_unit
   isOpen_range := Units.isOpen
 

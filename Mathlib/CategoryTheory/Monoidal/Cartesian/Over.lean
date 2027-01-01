@@ -43,7 +43,7 @@ abbrev braidedCategory (X : C) : BraidedCategory (Over X) :=
 
 attribute [local instance] braidedCategory
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable {X : C}
 
@@ -279,12 +279,16 @@ lemma prodComparisonIso_pullback_inv_left_fst_snd' (f : X ⟶ Y) (gA : A ⟶ Y) 
   simp [CartesianMonoidalCategory.prodComparison, snd]
 
 @[simp]
-lemma prodComparisonIso_pullback_inv_left_snd' (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
+lemma prodComparisonIso_pullback_inv_left_snd (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
     (prodComparisonIso (Over.pullback f) (.mk gA) (.mk gB)).inv.left ≫
       pullback.snd (pullback.fst gA gB ≫ gA) f = pullback.snd _ _ ≫ pullback.snd _ _ := by
   rw [← cancel_epi (prodComparisonIso (Over.pullback f) _ _).hom.left,
     Over.hom_left_inv_left_assoc]
   simp [CartesianMonoidalCategory.prodComparison]
+
+@[deprecated (since := "2026-11-23")]
+alias prodComparisonIso_pullback_inv_left_snd' :=
+  CategoryTheory.Over.prodComparisonIso_pullback_inv_left_snd
 
 /-- The pullback of a monoid object is a monoid object. -/
 @[simps! -isSimp mul one]

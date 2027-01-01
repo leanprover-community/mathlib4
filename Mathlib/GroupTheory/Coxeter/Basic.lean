@@ -61,8 +61,8 @@ reflections unless necessary; instead, we state our results in terms of `B` wher
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] chapter IV
-  pages 4--5, 13--15
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_], Chapter IV,
+  pages 4–5, 13–15
 * [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 
 ## TODO
@@ -86,7 +86,7 @@ coxeter system, coxeter group
 
 open Function Set List
 
-/-! ### Coxeter groups -/
+/-! ### The Coxeter group of a Coxeter matrix -/
 
 namespace CoxeterMatrix
 
@@ -138,8 +138,43 @@ theorem reindexGroupEquiv_apply_simple (i : B') :
 theorem reindexGroupEquiv_symm_apply_simple (i : B) :
     (M.reindexGroupEquiv e).symm (M.simple i) = (M.reindex e).simple (e i) := rfl
 
+@[simp]
+theorem simple_mul_simple_self (i : B) : M.simple i * M.simple i = 1 := by
+  apply (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure _)
+  exact ⟨(i, i), by simp [relation]⟩
+
+@[simp]
+theorem simple_mul_simple_cancel_right {w} (i : B) : w * M.simple i * M.simple i = w := by
+  simp [mul_assoc]
+
+@[simp]
+theorem simple_mul_simple_cancel_left {w} (i : B) : M.simple i * (M.simple i * w) = w := by
+  simp [← mul_assoc]
+
+@[simp]
+theorem simple_sq (i : B) : M.simple i ^ 2 = 1 :=
+  pow_two (M.simple i) ▸ M.simple_mul_simple_self i
+
+@[simp]
+theorem inv_simple (i : B) : (M.simple i)⁻¹ = M.simple i :=
+  inv_eq_of_mul_eq_one_right (M.simple_mul_simple_self i)
+
+@[simp]
+theorem simple_mul_simple_pow (i i' : B) : (M.simple i * M.simple i') ^ M i i' = 1 :=
+  (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure ⟨(i, i'), rfl⟩)
+
+@[simp]
+theorem simple_mul_simple_pow' (i i' : B) : (M.simple i' * M.simple i) ^ M i i' = 1 :=
+  M.symmetric i' i ▸ M.simple_mul_simple_pow i' i
+
 theorem subgroupClosure_range_simple : Subgroup.closure (range M.simple) = ⊤ :=
   PresentedGroup.closure_range_of _
+
+open Pointwise in
+theorem submonoidClosure_range_simple : Submonoid.closure (range M.simple) = ⊤ := by
+  have : range M.simple = range M.simple ∪ (range M.simple)⁻¹ := by
+    simp_rw [inv_range, inv_simple, union_self]
+  rw [this, ← Subgroup.closure_toSubmonoid, subgroupClosure_range_simple, Subgroup.top_toSubmonoid]
 
 end CoxeterMatrix
 
@@ -182,7 +217,7 @@ protected def reindex (e : B ≃ B') : CoxeterSystem (M.reindex e) W :=
 @[simps]
 protected def map (e : W ≃* H) : CoxeterSystem M H := ⟨e.symm.trans cs.mulEquiv⟩
 
-/-! ### Simple reflections -/
+/-! #### Simple reflections -/
 
 /-- The simple reflection of `W` at the index `i`. -/
 def simple (i : B) : W := cs.mulEquiv.symm (M.simple i)
@@ -203,11 +238,8 @@ theorem _root_.CoxeterMatrix.toCoxeterSystem_simple (M : CoxeterMatrix B) :
 local prefix:100 "s" => cs.simple
 
 @[simp]
-theorem simple_mul_simple_self (i : B) : s i * s i = 1 := by
-  have : .of i * .of i ∈ M.relationsSet := ⟨(i, i), by simp [relation]⟩
-  have : PresentedGroup.mk _ (.of i * .of i) = 1 :=
-    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure this)
-  exact map_mul_eq_one cs.mulEquiv.symm this
+theorem simple_mul_simple_self (i : B) : s i * s i = 1 :=
+  map_mul_eq_one cs.mulEquiv.symm (M.simple_mul_simple_self _)
 
 @[simp]
 theorem simple_mul_simple_cancel_right {w : W} (i : B) : w * s i * s i = w := by
@@ -217,7 +249,9 @@ theorem simple_mul_simple_cancel_right {w : W} (i : B) : w * s i * s i = w := by
 theorem simple_mul_simple_cancel_left {w : W} (i : B) : s i * (s i * w) = w := by
   simp [← mul_assoc]
 
-@[simp] theorem simple_sq (i : B) : s i ^ 2 = 1 := pow_two (s i) ▸ cs.simple_mul_simple_self i
+@[simp]
+theorem simple_sq (i : B) : s i ^ 2 = 1 :=
+  pow_two (s i) ▸ cs.simple_mul_simple_self i
 
 @[simp]
 theorem inv_simple (i : B) : (s i)⁻¹ = s i :=
@@ -225,19 +259,17 @@ theorem inv_simple (i : B) : (s i)⁻¹ = s i :=
 
 @[simp]
 theorem simple_mul_simple_pow (i i' : B) : (s i * s i') ^ M i i' = 1 := by
-  have : (FreeGroup.of i * FreeGroup.of i') ^ M i i' ∈ M.relationsSet := ⟨(i, i'), rfl⟩
-  have : (PresentedGroup.mk _ ((FreeGroup.of i * FreeGroup.of i') ^ M i i') : M.Group) = 1 :=
-    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure this)
   simp_rw [← mulEquiv_symm_simple, ← map_mul, ← map_pow]
-  exact (MulEquiv.map_eq_one_iff cs.mulEquiv.symm).mpr this
+  exact cs.mulEquiv.symm.map_eq_one_iff.mpr (M.simple_mul_simple_pow i i')
 
-@[simp] theorem simple_mul_simple_pow' (i i' : B) : (s i' * s i) ^ M i i' = 1 :=
+@[simp]
+theorem simple_mul_simple_pow' (i i' : B) : (s i' * s i) ^ M i i' = 1 :=
   M.symmetric i' i ▸ cs.simple_mul_simple_pow i' i
 
 /-- The simple reflections of `W` generate `W` as a group. -/
 theorem subgroupClosure_range_simple : Subgroup.closure (range cs.simple) = ⊤ := by
   unfold simple
-  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← MonoidHom.map_closure,
+  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← Subgroup.map_closure,
     CoxeterMatrix.subgroupClosure_range_simple, Subgroup.map_top]
   exact MonoidHom.range_eq_top.2 (MulEquiv.surjective _)
 
@@ -254,7 +286,7 @@ theorem submonoidClosure_range_simple : Submonoid.closure (range cs.simple) = �
 @[deprecated (since := "2026-11-08")]
 alias submonoid_closure_range_simple := submonoidClosure_range_simple
 
-/-! ### Induction principles for Coxeter systems -/
+/-! #### Induction principles for Coxeter systems -/
 
 /-- If `p : W → Prop` holds for all simple reflections, it holds for the identity, and it is
 preserved under multiplication, then it holds for all elements of `W`. -/
@@ -378,7 +410,7 @@ theorem wordProd_surjective : Surjective cs.wordProd := by
   apply cs.simple_induction_left w
   · use []
     rw [wordProd_nil]
-  · rintro _ i ⟨ω, rfl⟩
+  · rintro - i ⟨ω, rfl⟩
     use i :: ω
     rw [wordProd_cons]
 
@@ -435,7 +467,7 @@ lemma listTake_alternatingWord (i j : B) (p k : ℕ) (h : k < 2 * p) :
     if Even k then alternatingWord i j k else alternatingWord j i k := by
   induction k with
     | zero =>
-      simp only [take_zero, Even.zero, ↓reduceIte, alternatingWord]
+      simp [Even.zero, ↓reduceIte, alternatingWord]
     | succ k h' =>
       have hk : k < 2 * p := by lia
       apply h' at hk

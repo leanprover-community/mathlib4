@@ -25,20 +25,20 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## Main definitions
 
-  * `LieModule.genWeightSpaceOf`
-  * `LieModule.genWeightSpace`
-  * `LieModule.Weight`
-  * `LieModule.posFittingCompOf`
-  * `LieModule.posFittingComp`
-  * `LieModule.iSup_ucs_eq_genWeightSpace_zero`
-  * `LieModule.iInf_lowerCentralSeries_eq_posFittingComp`
-  * `LieModule.isCompl_genWeightSpace_zero_posFittingComp`
-  * `LieModule.iSupIndep_genWeightSpace`
-  * `LieModule.iSup_genWeightSpace_eq_top`
+* `LieModule.genWeightSpaceOf`
+* `LieModule.genWeightSpace`
+* `LieModule.Weight`
+* `LieModule.posFittingCompOf`
+* `LieModule.posFittingComp`
+* `LieModule.iSup_ucs_eq_genWeightSpace_zero`
+* `LieModule.iInf_lowerCentralSeries_eq_posFittingComp`
+* `LieModule.isCompl_genWeightSpace_zero_posFittingComp`
+* `LieModule.iSupIndep_genWeightSpace`
+* `LieModule.iSup_genWeightSpace_eq_top`
 
 ## References
 
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_]
 
 ## Tags
 
@@ -100,8 +100,8 @@ protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
     ext m₁ m₂
     simp only [f₁, f₂, F, ← g.map_lie x (m₁ ⊗ₜ m₂), add_smul, sub_tmul, tmul_sub, smul_tmul,
       lie_tmul_right, tmul_smul, toEnd_apply_apply, map_smul, one_apply_eq_self,
-      LieModuleHom.coe_toLinearMap, LinearMap.smul_apply, Function.comp_apply, LinearMap.coe_comp,
-      LinearMap.rTensor_tmul, map_add, LinearMap.add_apply, map_sub, LinearMap.sub_apply,
+      LieModuleHom.coe_toLinearMap, smul_apply, Function.comp_apply, LinearMap.coe_comp,
+      LinearMap.rTensor_tmul, map_add, add_apply, map_sub, sub_apply,
       LinearMap.lTensor_tmul, AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
       LinearMap.coe_restrictScalars]
     abel
@@ -125,7 +125,7 @@ protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
       AlgebraTensorModule.curry_apply, LinearMap.lTensor_tmul, TensorProduct.curry_apply,
       LinearMap.coe_restrictScalars]
   rw [hf_comm.add_pow']
-  simp only [Finset.sum_apply, LinearMap.coe_sum, LinearMap.smul_apply]
+  simp only [sum_apply, smul_apply]
   -- The required sum is zero because each individual term is zero.
   apply Finset.sum_eq_zero
   rintro ⟨i, j⟩ hij
@@ -144,7 +144,7 @@ lemma lie_mem_maxGenEigenspace_toEnd
   simp only [LieModuleHom.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp,
     TensorProduct.mapIncl, LinearMap.mem_range]
   use ⟨y, hy⟩ ⊗ₜ ⟨m, hm⟩
-  simp only [Submodule.subtype_apply, toModuleHom_apply, TensorProduct.map_tmul]
+  simp
 
 variable (M)
 
@@ -343,7 +343,7 @@ lemma isNilpotent_toEnd_sub_algebraMap [IsNoetherian R M] (χ : L → R) (x : L)
   obtain ⟨k, hk⟩ := exists_genWeightSpace_le_ker_of_isNoetherian M χ x
   use k
   ext ⟨m, hm⟩
-  simp only [this, Module.End.pow_restrict _, LinearMap.zero_apply, ZeroMemClass.coe_zero,
+  simp only [this, Module.End.pow_restrict _, zero_apply, ZeroMemClass.coe_zero,
     ZeroMemClass.coe_eq_zero]
   exact ZeroMemClass.coe_eq_zero.mp (hk hm)
 
@@ -668,7 +668,7 @@ lemma disjoint_genWeightSpace {χ₁ χ₂ : L → R} (h : χ₁ ≠ χ₂) :
 
 lemma injOn_genWeightSpace :
     InjOn (fun (χ : L → R) ↦ genWeightSpace M χ) {χ | genWeightSpace M χ ≠ ⊥} := by
-  rintro χ₁ _ χ₂ hχ₂ (hχ₁₂ : genWeightSpace M χ₁ = genWeightSpace M χ₂)
+  rintro χ₁ - χ₂ hχ₂ (hχ₁₂ : genWeightSpace M χ₁ = genWeightSpace M χ₂)
   contrapose! hχ₂
   simpa [hχ₁₂] using disjoint_genWeightSpace R L M hχ₂
 
@@ -757,8 +757,6 @@ lemma trace_toEnd_genWeightSpace [IsDomain R] [IsPrincipalIdealRing R]
   exact isNilpotent_toEnd_sub_algebraMap M χ x
 
 section field
-
-open Module
 
 variable (K)
 variable [Field K] [LieAlgebra K L] [Module K M] [LieModule K L M] [FiniteDimensional K M]

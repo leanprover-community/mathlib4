@@ -15,11 +15,11 @@ use it to define various important operations, notably the Lie span of a subset 
 
 ## Main definitions
 
-  * `LieSubmodule`
-  * `LieSubmodule.wellFounded_of_noetherian`
-  * `LieSubmodule.lieSpan`
-  * `LieSubmodule.map`
-  * `LieSubmodule.comap`
+* `LieSubmodule`
+* `LieSubmodule.wellFounded_of_noetherian`
+* `LieSubmodule.lieSpan`
+* `LieSubmodule.map`
+* `LieSubmodule.comap`
 
 ## Tags
 
@@ -214,7 +214,7 @@ variable {R M}
 theorem Submodule.exists_lieSubmodule_coe_eq_iff (p : Submodule R M) :
     (∃ N : LieSubmodule R L M, ↑N = p) ↔ ∀ (x : L) (m : M), m ∈ p → ⁅x, m⁆ ∈ p := by
   constructor
-  · rintro ⟨N, rfl⟩ _ _; exact N.lie_mem
+  · rintro ⟨N, rfl⟩ - -; exact N.lie_mem
   · intro h; use { p with lie_mem := @h }
 
 namespace LieSubalgebra
@@ -1007,7 +1007,7 @@ lemma LieModuleEquiv.ofTop_apply (x : (⊤ : LieSubmodule R L M)) :
   rw [LieModuleHom.range_eq_top]
   exact e.surjective
 
-variable [LieAlgebra R L] [LieModule R L M]
+variable [LieAlgebra R L]
 
 /--
 The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.

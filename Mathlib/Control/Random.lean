@@ -26,7 +26,7 @@ defining objects that can be created randomly.
 
 ## References
 
-* Similar library in Haskell: https://hackage.haskell.org/package/MonadRandom
+* Similar library in Haskell: {url}`https://hackage.haskell.org/package/MonadRandom`
 -/
 
 @[expose] public section
@@ -147,7 +147,7 @@ end Random
 
 namespace IO
 
-variable {m : Type* → Type*} {m₀ : Type → Type}
+variable {m₀ : Type → Type}
 variable [Monad m] [MonadLiftT (ST RealWorld) m₀] [ULiftable m₀ m]
 
 /--
