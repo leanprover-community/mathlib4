@@ -412,7 +412,7 @@ namespace Submonoid
 
 namespace LocalizationMap
 
-variable (f : S.LocalizationMap N) {g : M →* P} (hg : ∀ y : S, IsUnit (g y)) {T : Submonoid P}
+variable (f : S.LocalizationMap N) {T : Submonoid P}
   {Q : Type*} [CommMonoid Q]
 
 /-- If `f : M →* N` and `k : M →* P` are Localization maps for a Submonoid `S`, we get an

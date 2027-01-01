@@ -69,7 +69,7 @@ Note that this duplicates `MvPolynomial`.
 
 section Polynomials
 
-variable {α β : Type*}
+variable {α : Type*}
 
 /-- A predicate asserting that a function is a multivariate integer polynomial.
   (We are being a bit lazy here by allowing many representations for multiplication,

@@ -106,7 +106,7 @@ namespace IsFiltered
 
 attribute [local instance] IsFiltered.nonempty
 
-variable {C} [Preorder J] [IsFiltered J]
+variable [Preorder J] [IsFiltered J]
 
 /-- The object part of the initial functor `ℕᵒᵖ ⥤ J` -/
 noncomputable def sequentialFunctorObj : ℕ → J := fun
@@ -157,7 +157,7 @@ namespace IsCofiltered
 
 attribute [local instance] IsCofiltered.nonempty
 
-variable {C} [Preorder J] [IsCofiltered J]
+variable [Preorder J] [IsCofiltered J]
 
 /-- The object part of the initial functor `ℕᵒᵖ ⥤ J` -/
 noncomputable def sequentialFunctorObj : ℕ → J := fun

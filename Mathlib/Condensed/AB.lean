@@ -55,8 +55,6 @@ variable (R : Type (u + 1)) [Ring R]
 local instance : HasLimitsOfSize.{u, u + 1} (ModuleCat.{u + 1} R) :=
   hasLimitsOfSizeShrink.{u, u + 1, u + 1, u} _
 
-variable (X Y : CondensedMod.{u} R)
-
 instance : AB5 (CondensedMod.{u} R) where
   ofShape J _ _ := hasExactColimitsOfShape (ModuleCat R) J
 

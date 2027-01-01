@@ -35,12 +35,12 @@ basis, bases
 
 open Function Module Set
 
-variable {ι : Type*} {ι' : Type*} {K : Type*} {V : Type*} {V' : Type*}
+variable {ι : Type*} {K : Type*} {V : Type*} {V' : Type*}
 
 section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V']
-variable {v : ι → V} {s t : Set V} {x y z : V}
+variable {v : ι → V} {s t : Set V}
 
 open Submodule
 

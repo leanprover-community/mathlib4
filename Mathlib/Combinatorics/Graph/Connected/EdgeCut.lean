@@ -21,7 +21,7 @@ This file defines the edge cuts and bridges of a graph.
 
 public section
 
-variable {α β : Type*} {G H K : Graph α β} {S S' : Set α} {F F' B : Set β} {e : β} {u v : α}
+variable {α β : Type*} {G H : Graph α β} {S S' : Set α} {F F' B : Set β} {e : β} {u v : α}
 
 open Set
 open scoped symmDiff

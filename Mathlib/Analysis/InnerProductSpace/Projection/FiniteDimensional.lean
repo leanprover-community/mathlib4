@@ -75,8 +75,6 @@ theorem linearEquiv_det_reflection : K.reflection.det = (-1) ^ finrank 𝕜 Kᗮ
 
 end FiniteDimensional
 
-variable {K}
-
 open Module
 
 /-- Given a finite-dimensional subspace `K₂`, and a subspace `K₁`
@@ -155,8 +153,7 @@ theorem LinearIsometryEquiv.reflections_generate_dim_aux [FiniteDimensional ℝ 
     symm
     ext x
     have := congr($(LinearMap.ker_eq_top.mp this) x)
-    simpa only [sub_eq_zero, ContinuousLinearMap.toLinearMap_sub, LinearMap.sub_apply,
-      LinearMap.zero_apply] using! this
+    simpa [sub_eq_zero] using! this
   | succ n IH =>
     -- Inductive step.  Let `W` be the fixed subspace of `φ`.  We suppose its complement to have
     -- dimension at most n + 1.

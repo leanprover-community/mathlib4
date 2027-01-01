@@ -42,7 +42,7 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 universe u v w x y z u' v' w' y'
 
 variable {R : Type u} {M : Type v} {M₂ : Type w}
-variable {M₃ : Type y} {M₄ : Type z} {ι : Type x}
+variable {M₃ : Type y} {M₄ : Type z}
 variable {M₅ M₆ : Type*}
 
 section Prod
@@ -54,7 +54,6 @@ variable [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMon
 variable [AddCommMonoid M₅] [AddCommMonoid M₆]
 variable [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
 variable [Module R M₅] [Module R M₆]
-variable (f : M →ₗ[R] M₂)
 
 section
 
@@ -281,7 +280,7 @@ def coprodEquiv [Module S M₃] [SMulCommClass R S M₃] :
   right_inv f := by simp only [← comp_coprod, comp_id, coprod_inl_inr]
   map_add' a b := by
     ext
-    simp only [Prod.snd_add, LinearMap.add_apply, coprod_apply, Prod.fst_add, add_add_add_comm]
+    simp [add_add_add_comm]
   map_smul' r a := by
     dsimp
     ext
@@ -413,7 +412,7 @@ def prodMapRingHom : (M →ₗ[R] M) × (M₂ →ₗ[R] M₂) →+* M × M₂ �
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
 
-variable {R M M₂ M₃ M₄}
+variable {R}
 
 section map_mul
 
@@ -452,8 +451,8 @@ namespace LinearMap
 
 open Submodule
 
-variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄]
-  [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
+variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [Module R M] [Module R M₂] [Module R M₃]
 
 theorem range_coprod (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) : range (f.coprod g) = range f ⊔ range g :=
   Submodule.ext fun x => by simp [mem_sup]

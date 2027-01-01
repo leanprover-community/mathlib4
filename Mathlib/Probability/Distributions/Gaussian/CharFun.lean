@@ -47,7 +47,7 @@ open scoped Real RealInnerProductSpace
 namespace ProbabilityTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [SecondCountableTopology E]
-  [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] {μ ν : Measure E}
+  [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
 
 section NormedSpace
 

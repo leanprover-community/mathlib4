@@ -58,7 +58,7 @@ export EDist (edist)
 
 namespace Metric
 
-variable {x y : X} {ε ε₁ ε₂ : ℝ≥0∞} [EDist X]
+variable {x : X} {ε₁ ε₂ : ℝ≥0∞} [EDist X]
 
 /-- `Metric.eball x ε` is the set of all points `y` with `edist y x < ε` -/
 def eball (x : X) (ε : ℝ≥0∞) : Set X :=
@@ -530,7 +530,7 @@ theorem Prod.edist_eq [PseudoEMetricSpace Y] (x y : X × Y) :
 
 namespace Metric
 
-variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] {x y z : X} {ε ε₁ ε₂ : ℝ≥0∞}
+variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X] {x y : X} {ε ε₁ ε₂ : ℝ≥0∞}
   {s : Set X}
 
 theorem mem_eball' : y ∈ eball x ε ↔ edist x y < ε := by rw [edist_comm, mem_eball]
@@ -638,7 +638,7 @@ theorem nhdsWithin_basis_closedEBall {X : Type*} [PseudoEMetricSpace X] {s : Set
 end Metric
 
 namespace EMetric
-variable {x : X} {ε : ℝ≥0∞} {s t : Set X}
+variable {x : X} {s t : Set X}
 
 open Metric
 

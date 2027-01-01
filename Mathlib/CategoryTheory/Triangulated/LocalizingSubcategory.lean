@@ -35,7 +35,7 @@ open scoped Opposite
 
 namespace ObjectProperty
 
-variable {C D D₁ D₂ : Type*} [Category* C] [Category* D] [Category* D₁] [Category* D₂]
+variable {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
 
 /-- If `A` and `B` are triangulated subcategories of a (pre)triangulated
 category `C` (with `B` closed under isomorphisms), we say that `A` is

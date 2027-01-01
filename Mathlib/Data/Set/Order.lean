@@ -17,7 +17,7 @@ universe u v
 
 namespace Set
 
-variable {α : Type u} {β : Type v} {a b : α} {s : Set α}
+variable {α : Type u} {β : Type v} {s : Set α}
 
 section Preorder
 

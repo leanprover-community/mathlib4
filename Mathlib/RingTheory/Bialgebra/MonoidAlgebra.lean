@@ -72,7 +72,7 @@ instance instBialgebra : Bialgebra R A[M] where
       LinearMap.mul_apply', single_mul_single, comul_single, Bialgebra.comul_mul,
       ← (Coalgebra.Repr.arbitrary R b).eq, ← (Coalgebra.Repr.arbitrary R d).eq, Finset.sum_mul_sum,
       Algebra.TensorProduct.tmul_mul_tmul, map_sum, TensorProduct.map_tmul, lsingle_apply,
-      LinearMap.compl₁₂_apply, LinearMap.coe_sum, Finset.sum_apply,
+      LinearMap.compl₁₂_apply, sum_apply,
       Finset.sum_comm (s := (Coalgebra.Repr.arbitrary R b).index)]
 
 -- TODO: Generalise to `A[M] →ₐc[R] A[N]` under `Bialgebra R A`
@@ -370,7 +370,7 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring S]
 
 section Semiring
-variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M] [AddMonoid N]
+variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M]
 
 /-- See {library_note}`partially-applied ext lemmas`. -/
 lemma bialgHom_ext' ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
@@ -412,7 +412,7 @@ def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) wh
 end CommSemiring
 
 section AddCommMonoid
-variable [AddCommMonoid M] [AddCommMonoid N]
+variable [AddCommMonoid M]
 
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =

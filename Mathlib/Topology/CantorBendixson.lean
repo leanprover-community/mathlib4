@@ -73,7 +73,7 @@ scoped[CantorBendixson] notation:max s "ᵈ[" a "]" => iteratedDerivedSet s a
 
 open scoped CantorBendixson
 
-variable {s t : Set X} {a b : Ordinal}
+variable {s t : Set X} {a : Ordinal}
 
 @[simp]
 theorem iteratedDerivedSet_zero : sᵈ[0] = s := by

@@ -243,18 +243,17 @@ theorem simple_mul_simple_self (i : B) : s i * s i = 1 :=
   map_mul_eq_one cs.mulEquiv.symm (M.simple_mul_simple_self _)
 
 @[simp]
-theorem _root_.CoxeterMatric.simple_mul_simple_self (M : CoxeterMatrix B) (i : B) :
-    M.simple i * M.simple i = 1 :=
-  M.toCoxeterSystem.simple_mul_simple_self i
-
-@[simp]
 theorem simple_mul_simple_cancel_right {w : W} (i : B) : w * s i * s i = w := by
   simp [mul_assoc]
 
 @[simp]
-theorem _root_.CoxeterMatric.simple_mul_simple_cancel_right (M : CoxeterMatrix B) (i : B) :
+theorem _root_.CoxeterMatrix.simple_mul_simple_cancel_right (M : CoxeterMatrix B) (i : B) :
     M.simple i * M.simple i = 1 :=
   M.toCoxeterSystem.simple_mul_simple_self i
+
+@[deprecated (since := "2027-01-01")]
+alias _root_.CoxeterMatric.simple_mul_simple_cancel_right :=
+  CoxeterMatrix.simple_mul_simple_cancel_right
 
 @[simp]
 theorem simple_mul_simple_cancel_left {w : W} (i : B) : s i * (s i * w) = w := by
@@ -525,7 +524,7 @@ instance [IsCoxeterGroup W] [IsCoxeterGroup H] : IsCoxeterGroup (W × H) where
     obtain ⟨B, M, ⟨cs⟩⟩ := IsCoxeterGroup.nonempty_system W
     obtain ⟨B', N, ⟨cs'⟩⟩ := IsCoxeterGroup.nonempty_system H
     exact ⟨_, _, ⟨cs.prod cs'⟩⟩
-    
+
 /-! ### Words -/
 
 /-- The product of the simple reflections of `W` corresponding to the indices in `ω`. -/

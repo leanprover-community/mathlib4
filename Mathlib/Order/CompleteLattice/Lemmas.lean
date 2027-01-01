@@ -43,7 +43,7 @@ variable {α β : Type*} {ι : Sort*}
 
 section
 
-variable [CompleteLattice α] {f : ι → α} {a b : α}
+variable [CompleteLattice α]
 
 /-!
 ### `iSup` and `iInf` under `Bool`

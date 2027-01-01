@@ -44,11 +44,9 @@ open scoped Topology
 
 namespace BoundedVariationOn
 
-variable {X E F G M : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+variable {X E F G : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
   [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
   [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
-  [PseudoEMetricSpace M]
-  {μ : Measure X} {f : X → E}
 
 /-- Two vector measures which agree on closed intervals are equal. -/
 theorem _root_.MeasureTheory.VectorMeasure.ext_of_Icc

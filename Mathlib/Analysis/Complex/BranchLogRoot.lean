@@ -129,7 +129,7 @@ theorem exists_contDiffOn_eqOn_exp_comp
   filter_upwards [hUo.mem_nhds hz] with z' hz' using hf_eq hz'
 
 /-- A nowhere zero continuously differentiable function on an open, simply connected set has a
-  continuously differentiable `n`-th root.-/
+  continuously differentiable `n`-th root. -/
 theorem exists_contDiffOn_pow_eq
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
     {g : E → ℂ} {m : WithTop ℕ∞} (hm : m ≠ 0) (hga : ContDiffOn ℂ m g U) (hU₀ : 0 ∉ g '' U)

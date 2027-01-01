@@ -40,11 +40,7 @@ class Algebra.FiniteType [CommSemiring R] [Semiring A] [Algebra R A] : Prop wher
 
 namespace Module
 
-variable [Semiring R]
-
 namespace Finite
-
-variable {R S M N}
 
 section Algebra
 
