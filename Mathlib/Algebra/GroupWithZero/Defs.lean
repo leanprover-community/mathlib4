@@ -34,7 +34,7 @@ universe u
 variable {G₀ : Type u} {M₀ : Type*}
 
 /-- A mixin stating that zero is a left and right absorbing element for multiplication. -/
-class LawfulMulZero (M₀ : Type u) [Mul M₀] [Zero M₀] : Prop where
+class IsLawfulMulZero (M₀ : Type u) [Mul M₀] [Zero M₀] : Prop where
   /-- Zero is a left absorbing element for multiplication -/
   protected zero_mul : ∀ a : M₀, 0 * a = 0
   /-- Zero is a right absorbing element for multiplication -/
@@ -42,18 +42,18 @@ class LawfulMulZero (M₀ : Type u) [Mul M₀] [Zero M₀] : Prop where
 
 /-- Typeclass for expressing that a type `M₀` with multiplication and a zero satisfies
 `0 * a = 0` and `a * 0 = 0` for all `a : M₀`. -/
-class MulZeroClass (M₀ : Type u) extends Mul M₀, Zero M₀, LawfulMulZero M₀ where
+class MulZeroClass (M₀ : Type u) extends Mul M₀, Zero M₀, IsLawfulMulZero M₀ where
 
 -- see Note [lower instance priority]
-attribute [instance 100] MulZeroClass.toLawfulMulZero
+attribute [instance 100] MulZeroClass.toIsLawfulMulZero
 
 /-- Zero is a left absorbing element for multiplication -/
 theorem zero_mul {M₀ : Type u} [MulZeroClass M₀] (a : M₀) : 0 * a = 0 :=
-  LawfulMulZero.zero_mul a
+  IsLawfulMulZero.zero_mul a
 
 /-- Zero is a right absorbing element for multiplication -/
 theorem mul_zero {M₀ : Type u} [MulZeroClass M₀] (a : M₀) : a * 0 = 0 :=
-  LawfulMulZero.mul_zero a
+  IsLawfulMulZero.mul_zero a
 
 attribute [simp] zero_mul mul_zero
 
