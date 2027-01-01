@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Data.ENat.BigOperators
 
 /-!
 # Vanishing Order of Analytic Functions
@@ -221,6 +222,9 @@ lemma analyticOrderAt_congr (hfg : f =ᶠ[𝓝 z₀] g) :
   classical
   simp
 
+@[simp] theorem analyticOrderAt_one' (z₀ : 𝕜) : analyticOrderAt (1 : 𝕜 → 𝕜) z₀ = 0 :=
+  analyticOrderAt_one z₀
+
 @[simp] theorem analyticOrderNatAt_const (z₀ : 𝕜) (e : E) :
     analyticOrderNatAt (fun _ ↦ e) z₀ = 0 := by
   classical
@@ -229,7 +233,8 @@ lemma analyticOrderAt_congr (hfg : f =ᶠ[𝓝 z₀] g) :
 @[simp] lemma analyticOrderAt_id : analyticOrderAt (𝕜 := 𝕜) id 0 = 1 :=
   analyticAt_id.analyticOrderAt_eq_natCast.mpr ⟨fun _ ↦ 1, by fun_prop, by simp, by simp⟩
 
-@[simp] lemma analyticOrderAt_neg : analyticOrderAt (-f) z₀ = analyticOrderAt f z₀ := by
+@[to_fun (attr := simp) analyticOrderAt_fun_neg]
+lemma analyticOrderAt_neg : analyticOrderAt (-f) z₀ = analyticOrderAt f z₀ := by
   by_cases hf : AnalyticAt 𝕜 f z₀
   · refine ENat.eq_of_forall_natCast_le_iff fun n ↦ ?_
     simp only [natCast_le_analyticOrderAt, hf, hf.neg]
@@ -546,9 +551,21 @@ lemma analyticOrderAt_centeredMonomial {z₀ : 𝕜} {n : ℕ} :
   have := analyticOrderAt_centeredMonomial (n := 1) (z₀ := c)
   simp_all [pow_one]
 
+/-- The analytic order of the function `(c - ·)` at `x` is one if `x = c`. -/
+@[simp] theorem analyticOrderAt_const_sub_id_self {c : 𝕜} :
+    analyticOrderAt (c - ·) c = 1 := by
+  rw [← analyticOrderAt_fun_neg]
+  simp
+
 /-- The analytic order of the function `(· - c)` at `x` is zero if `x ≠ c`. -/
 @[simp] theorem analyticOrderAt_id_sub_const_of_ne {c x : 𝕜} (h : x ≠ c) :
     analyticOrderAt (· - c) x = 0 := by
+  apply analyticOrderAt_eq_zero.2
+  grind
+
+/-- The analytic order of the function `(c - ·)` at `x` is zero if `x ≠ c`. -/
+@[simp] theorem analyticOrderAt_const_sub_id_of_ne {c x : 𝕜} (h : x ≠ c) :
+    analyticOrderAt (c - ·) x = 0 := by
   apply analyticOrderAt_eq_zero.2
   grind
 
@@ -600,13 +617,29 @@ theorem analyticOrderNatAt_const_mul (hf : AnalyticAt 𝕜 f z₀) {e : 𝕜} (h
 /-- The order multiplies by `n` when taking an analytic function to its `n`th power. -/
 theorem analyticOrderAt_pow (hf : AnalyticAt 𝕜 f z₀) :
     ∀ n, analyticOrderAt (f ^ n) z₀ = n • analyticOrderAt f z₀
-  | 0 => by simp [analyticOrderAt_eq_zero]
+  | 0 => by simp
   | n + 1 => by simp [add_mul, pow_add, analyticOrderAt_mul (hf.pow n), analyticOrderAt_pow, hf]
 
 /-- The order multiplies by `n` when taking an analytic function to its `n`th power. -/
 theorem analyticOrderNatAt_pow (hf : AnalyticAt 𝕜 f z₀) (n : ℕ) :
     analyticOrderNatAt (f ^ n) z₀ = n • analyticOrderNatAt f z₀ := by
   simp [analyticOrderNatAt, analyticOrderAt_pow, hf]
+
+@[to_fun Finset.analyticOrderAt_fun_prod]
+theorem Finset.analyticOrderAt_prod {ι : Type*} {f : ι → (𝕜 → 𝕜)} {s : Finset ι}
+    (hf : ∀ i ∈ s, AnalyticAt 𝕜 (f i) z₀) :
+    analyticOrderAt (∏ i ∈ s, f i) z₀ = ∑ i ∈ s, analyticOrderAt (f i) z₀ := by
+  induction s using cons_induction with
+  | empty => simp
+  | cons i s h ih =>
+    rw [forall_mem_cons] at hf
+    simp [analyticOrderAt_mul hf.1 (s.analyticAt_prod hf.2), ih hf.2]
+
+@[to_fun Finset.analyticOrderNatAt_fun_prod]
+theorem Finset.analyticOrderNatAt_prod {ι : Type*} {f : ι → (𝕜 → 𝕜)} {s : Finset ι}
+    (hf : ∀ i ∈ s, AnalyticAt 𝕜 (f i) z₀) (hf' : ∀ i ∈ s, analyticOrderAt (f i) z₀ ≠ ⊤) :
+    analyticOrderNatAt (∏ i ∈ s, f i) z₀ = ∑ i ∈ s, analyticOrderNatAt (f i) z₀ := by
+  simp [analyticOrderNatAt, analyticOrderAt_prod hf, ENat.toNat_sum hf']
 
 end NontriviallyNormedField
 
