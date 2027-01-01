@@ -6,8 +6,10 @@ Authors: Brian Nugent
 
 module
 
+public import Mathlib.CategoryTheory.Generator.Sheaf
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 
+import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Topology.Sheaves.LocallySurjective
 
 /-!
@@ -25,6 +27,8 @@ We define and prove basic properties about flasque sheaves on topological spaces
   `0 ⟶ 𝓕 ⟶ 𝓖 ⟶ 𝓗 ⟶ 0`, if `𝓕` is flasque then `𝓖(U) ⟶ 𝓗(U)` is surjective, for any open `U`.
 * `TopCat.Sheaf.IsFlasque.of_shortExact_of_isFlasque₁₂ `: Given a short exact sequence of
   sheaves, `0 ⟶ 𝓕 ⟶ 𝓖 ⟶ 𝓗 ⟶ 0`, if `𝓕` and `𝓖` are flasque, then `𝓗` is flasque.
+* `TopCat.Sheaf.IsFlasque.of_injective`: Injective sheaves are flasque.
+* `TopCat.Sheaf.IsFlasque.subsingleton_H`: Flasque sheaves have no higher cohomology.
 -/
 
 public section
@@ -180,6 +184,51 @@ theorem of_shortExact_of_isFlasque₁₂ {S : ShortComplex (Sheaf AddCommGrpCat.
       rw [← S.g.hom.naturality i]
       exact CategoryTheory.epi_comp' inferInstance (epi_of_shortExact hS)
     exact CategoryTheory.epi_of_epi (S.g.hom.app U) (S.X₃.obj.map i)
+
+/-- Injective sheaves are flasque. -/
+instance of_injective {X : TopCat.{u}}
+    (I : TopCat.Sheaf AddCommGrpCat.{u} X) [Injective I] : IsFlasque I where
+  epi {U V} i := by
+    obtain ⟨h, hh⟩ := Injective.factors
+      ((Sheaf.freeYonedaHomEquiv (F := I)).symm (𝟙 (I.obj.obj V)))
+      (Sheaf.freeYonedaMap (Opens.grothendieckTopology X) i.unop (I.obj.obj V))
+    apply epi_of_epi_fac (f := Sheaf.freeYonedaHomEquiv h) (h := 𝟙 _)
+    rw [← Quiver.Hom.op_unop i, ← Sheaf.freeYonedaHomEquiv_naturality, hh,
+      Equiv.apply_symm_apply]
+
+/-- Flasque sheaves have no higher cohomology. -/
+instance subsingleton_H {F : Sheaf AddCommGrpCat X} [IsFlasque F] (n : ℕ) [NeZero n] :
+    Subsingleton (H F n) := by
+  suffices h : ∀(F : Sheaf AddCommGrpCat X) [F.IsFlasque] (n : ℕ),
+      IsZero <| AddCommGrpCat.of (F.H (n + 1)) by
+    have := NeZero.ne n
+    rw [show n = n - 1 + 1 by lia]
+    exact AddCommGrpCat.subsingleton_of_isZero (h F _)
+  intro F _ n
+  induction n generalizing F with
+  | zero =>
+    obtain ⟨I, _, f, hf⟩ := EnoughInjectives.presentation F
+    let S := ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
+    have hS : S.ShortExact := ShortComplex.ShortExact.mk (ShortComplex.exact_cokernel f)
+    have hg : Epi (AddCommGrpCat.ofHom (H.map S.g 0)) := by
+      rw [AddCommGrpCat.epi_iff_surjective]
+      intro x
+      obtain ⟨s, hs⟩ := (AddCommGrpCat.epi_iff_surjective _).mp
+        (epi_of_shortExact (U := ⊤) hS) ((H.equiv₀ S.X₃) x)
+      refine ⟨(H.equiv₀ I).symm s, ?_⟩
+      dsimp
+      rw [Sheaf.H.equiv₀_symm_naturality Limits.isTerminalTop S.g, hs,
+        (H.equiv₀ S.X₃).symm_apply_apply x]
+    exact ShortComplex.Exact.isZero_of_both_zeros (Sheaf.H.longSequence_exact₁' hS 0 1 rfl)
+      ((Sheaf.H.longSequence_exact₃' hS 0 1 rfl).epi_f_iff.mp hg)
+      ((AddCommGrpCat.isZero_of_subsingleton (AddCommGrpCat.of (H I 1))).eq_zero_of_tgt _)
+  | succ n hn =>
+    obtain ⟨I, _, f, hf⟩ := EnoughInjectives.presentation F
+    have hS := ShortComplex.ShortExact.mk (ShortComplex.exact_cokernel f)
+    have := of_shortExact_of_isFlasque₁₂ hS
+    exact ShortComplex.Exact.isZero_of_both_isZero
+      (Sheaf.H.longSequence_exact₁' hS (n+1) (n+2) rfl) (hn _)
+      (AddCommGrpCat.isZero_of_subsingleton (AddCommGrpCat.of (H I (n + 2))))
 
 end TopCat.Sheaf.IsFlasque
 
