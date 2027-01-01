@@ -23,13 +23,12 @@ coefficients.
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section
 
-
-open Finset Function
+open Finset
 
 noncomputable section
 

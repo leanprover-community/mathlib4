@@ -15,9 +15,11 @@ import Mathlib.Topology.Algebra.Order.Floor
 
 The main result of this file is `irrational_pi`.
 
-The proof is adapted from https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational#Cartwright's_proof.
+The proof is adapted from
+{url}`https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational#Cartwright's_proof`.
 
 The proof idea is as follows.
+
 * Define a sequence of integrals `I n θ = ∫ x in (-1)..1, (1 - x ^ 2) ^ n * cos (x * θ)`.
 * Give a recursion formula for `I (n + 2) θ * θ ^ 2` in terms of `I n θ` and `I (n + 1) θ`.
   Note we do not find it helpful to define `J` as in the above proof, and instead work directly
@@ -38,7 +40,7 @@ public section
 
 noncomputable section
 
-open intervalIntegral MeasureTheory.MeasureSpace Set Polynomial Real
+open intervalIntegral Set Polynomial Real
 open scoped Nat
 
 /-- The sequence of integrals used for Cartwright's proof of irrationality of `π`. -/
@@ -112,7 +114,6 @@ private lemma recursion' (n : ℕ) :
     | zero => simp [u₂']
     | succ n => ring!
   simp_rw [this, sub_mul, mul_assoc _ _ (v₂ _)]
-  have : Continuous v₂ := by fun_prop
   rw [mul_mul_mul_comm, integral_sub, mul_sub, add_sub_assoc]
   · congr 1
     simp_rw [integral_const_mul]
@@ -219,8 +220,8 @@ private lemma is_integer {p : ℤ[X]} (a b : ℤ) {k : ℕ} (hp : p.natDegree �
     · exact ⟨p.coeff 0, by simp⟩
     exact ⟨0, by simp [hk.ne']⟩
   refine ⟨∑ i ∈ p.support, p.coeff i * a ^ i * b ^ (k - i), ?_⟩
-  conv => lhs; rw [← sum_monomial_eq p]
-  rw [eval₂_sum, sum, Finset.sum_mul, Int.cast_sum]
+  conv => lhs; rw [← p.sum_coeff_monomial]
+  rw [eval₂_finsuppSum, Finsupp.sum, Finset.sum_mul, Int.cast_sum]
   simp only [eval₂_monomial, eq_intCast, div_pow, Int.cast_mul, Int.cast_pow]
   refine Finset.sum_congr rfl (fun i hi => ?_)
   have ik := (le_natDegree_of_mem_supp i hi).trans hp
@@ -263,7 +264,8 @@ private lemma I_le (n : ℕ) : I n (π / 2) ≤ 2 := by
 /--
 Auxiliary for the proof that `π` is irrational.
 For any real `a`, we have that `a ^ (2n+1) / n!` tends to `0` as `n → ∞`.  This is just a
-reformulation of tendsto_pow_div_factorial_atTop, which asserts the same for `a ^ n / n!`
+reformulation of {name}`FloorSemiring.tendsto_pow_div_factorial_atTop`,
+which asserts the same for `a ^ n / n!`
 -/
 private lemma tendsto_pow_div_factorial_at_top_aux (a : ℝ) :
     Tendsto (fun n => (a : ℝ) ^ (2 * n + 1) / n !) atTop (nhds 0) := by

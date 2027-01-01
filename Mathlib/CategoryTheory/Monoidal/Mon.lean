@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
-
 /-!
 # The category of monoids in a monoidal category.
 
@@ -30,8 +29,7 @@ Please read the documentation in `Mathlib/Tactic/Attr/Register.lean` for full de
 ## TODO
 
 * Check that `Mon MonCat ≌ CommMonCat`, via the Eckmann-Hilton argument.
-  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first,
-  available in https://github.com/leanprover-community/mathlib3/pull/3463)
+  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first.)
 * More generally, check that `Mon (Mon C) ≌ CommMon C` when `C` is braided.
 * Check that `Mon TopCat ≌ [bundled topological monoids]`.
 * Check that `Mon AddCommGrpCat ≌ RingCat`.
@@ -64,7 +62,8 @@ class AddMonObj (X : C) where
   -- The heuristic is that unitors and associators "don't have much weight".
   add_assoc (X) : (add ▷ X) ≫ add = (α_ X X X).hom ≫ (X ◁ add) ≫ add := by cat_disch
 
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -84,8 +83,6 @@ class MonObj (X : C) where
 
 namespace AddMonObj
 
-variable {M : C} [MonObj M]
-
 @[inherit_doc] scoped notation "σ" => AddMonObj.add
 @[inherit_doc] scoped notation "σ[" M "]" => AddMonObj.add (X := M)
 @[inherit_doc] scoped notation "ζ" => AddMonObj.zero
@@ -94,7 +91,7 @@ variable {M : C} [MonObj M]
 end AddMonObj
 
 namespace MonObj
-variable {M X Y : C} [MonObj M]
+variable {M X : C} [MonObj M]
 
 @[inherit_doc] scoped notation "μ" => MonObj.mul
 @[inherit_doc] scoped notation "μ[" M "]" => MonObj.mul (X := M)
@@ -145,7 +142,7 @@ open scoped MonObj
 
 namespace Mathlib.Tactic.MonTauto
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
-  {M W X X₁ X₂ Y Y₁ Y₂ Z Z₁ Z₂ : C} [MonObj M]
+  {M W X X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} [MonObj M]
 
 attribute [mon_tauto] Category.id_comp Category.comp_id Category.assoc
   id_tensorHom_id tensorμ tensorδ
@@ -243,7 +240,8 @@ structure AddMon where
   [addMon : AddMonObj X]
 
 variable (C) in
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -409,7 +407,7 @@ lemma mul_associator {M N P : C} [MonObj M] [MonObj N] [MonObj P] :
   slice_rhs 3 4 => rw [← Category.id_comp μ, ← tensorHom_comp_tensorHom]
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 1 3 => rw [associator_monoidal]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 lemma mul_leftUnitor {M : C} [MonObj M] :
@@ -419,7 +417,7 @@ lemma mul_leftUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [leftUnitor_naturality]
   slice_lhs 1 3 => rw [← leftUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 @[to_additive]
 lemma mul_rightUnitor {M : C} [MonObj M] :
@@ -429,7 +427,7 @@ lemma mul_rightUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [rightUnitor_naturality]
   slice_lhs 1 3 => rw [← rightUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 namespace tensorObj
 
@@ -458,7 +456,7 @@ instance {f : X ⟶ Y} {g : Z ⟶ W} [IsMonHom f] [IsMonHom g] : IsMonHom (f ⊗
     dsimp [tensorObj.mul_def]
     slice_rhs 1 2 => rw [tensorμ_natural]
     slice_lhs 2 3 => rw [tensorHom_comp_tensorHom, mul_hom, mul_hom, ← tensorHom_comp_tensorHom]
-    simp only [Category.assoc]
+    simp
 
 @[to_additive]
 instance : IsMonHom (𝟙 X) where
@@ -664,10 +662,10 @@ instance monMonoidalStruct : MonoidalCategoryStruct (Mon C) where
 @[to_additive (attr := simp)]
 lemma tensorUnit_X : (𝟙_ (Mon C)).X = 𝟙_ C := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_one : η[(𝟙_ (Mon C)).X] = 𝟙 (𝟙_ C) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_mul : μ[(𝟙_ (Mon C)).X] = (λ_ (𝟙_ C)).hom := rfl
 
 @[to_additive (attr := simp)]
@@ -701,10 +699,10 @@ lemma associator_hom_hom (X Y Z : Mon C) : (α_ X Y Z).hom.hom = (α_ X.X Y.X Z.
 @[to_additive (attr := simp)]
 lemma associator_inv_hom (X Y Z : Mon C) : (α_ X Y Z).inv.hom = (α_ X.X Y.X Z.X).inv := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_one (M N : Mon C) : η[(M ⊗ N).X] = (λ_ (𝟙_ C)).inv ≫ (η[M.X] ⊗ₘ η[N.X]) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_mul (M N : Mon C) : μ[(M ⊗ N).X] = tensorμ M.X N.X M.X N.X ≫ (μ[M.X] ⊗ₘ μ[N.X]) := rfl
 
 @[to_additive]
@@ -745,7 +743,7 @@ end Mon
 /-!
 We next show that if `C` is symmetric, then `Mon C` is braided, and indeed symmetric.
 
-Note that `Mon C` is *not* braided in general when `C` is only braided.
+Note that `Mon C` is _not_ braided in general when `C` is only braided.
 
 The more interesting construction is the 2-category of monoids in `C`,
 bimodules between the monoids, and intertwiners between the bimodules.
@@ -780,7 +778,7 @@ lemma mul_braiding (X Y : C) [MonObj X] [MonObj Y] :
     rw [← associator_naturality_right]
   slice_lhs 1 2 =>
     rw [← tensorHom_def]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 instance {X Y : C} [MonObj X] [MonObj Y] : IsMonHom (β_ X Y).hom :=
@@ -845,16 +843,16 @@ instance map.instIsMonHom : IsMonHom (F.map f) where
   one_hom := by simp [← map_comp]
   mul_hom := by simp [← map_comp]
 
-open MonObj
-
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
-/-- A lax monoidal functor takes monoid objects to monoid objects.
+/--
+A lax monoidal functor takes monoid objects to monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `Mon C ⥤ Mon D`.
 -/
 @[to_additive (attr := simps)
-/-- A lax monoidal functor takes additive monoid objects to additive monoid objects.
+/--
+A lax monoidal functor takes additive monoid objects to additive monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `AddMon C ⥤ AddMon D`.
 -/]
@@ -1219,8 +1217,6 @@ class IsCommAddMonObj (X : C) [AddMonObj X] where
 class IsCommMonObj (X : C) [MonObj X] where
   mul_comm (X) : (β_ X X).hom ≫ μ = μ := by cat_disch
 
-open scoped MonObj
-
 namespace IsCommMonObj
 
 attribute [reassoc (attr := simp, mon_tauto)] mul_comm
@@ -1248,7 +1244,7 @@ lemma MonObj.mul_mul_mul_comm' [IsCommMonObj M] :
 end
 
 section SymmetricCategory
-variable [SymmetricCategory C] {M N W X Y Z : C} [MonObj M] [MonObj N]
+variable [SymmetricCategory C] {M N X : C} [MonObj M] [MonObj N]
 
 @[to_additive]
 instance [IsCommMonObj M] [IsCommMonObj N] : IsCommMonObj (M ⊗ N) where

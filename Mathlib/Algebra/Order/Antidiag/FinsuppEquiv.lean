@@ -30,7 +30,7 @@ This file collects further results about equivalence and cardinality related to
 
 @[expose] public section
 
-open Finsupp Function
+open Finsupp
 
 variable {ι μ : Type*}
 

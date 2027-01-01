@@ -20,13 +20,13 @@ import Mathlib.Tactic.Abel
 
 ## Main results
 
-- `LocallyFiniteOrder.orderAddMonoidEquiv`:
+* `LocallyFiniteOrder.orderAddMonoidEquiv`:
   Any nontrivial linearly ordered additive abelian group that is locally finite is
   isomorphic to `ℤ`.
-- `LocallyFiniteOrder.orderMonoidEquiv`:
+* `LocallyFiniteOrder.orderMonoidEquiv`:
   Any nontrivial linearly ordered abelian group that is locally finite is isomorphic to
   `Multiplicative ℤ`.
-- `LocallyFiniteOrder.orderMonoidWithZeroEquiv`:
+* `LocallyFiniteOrder.orderMonoidWithZeroEquiv`:
   Any nontrivial linearly ordered abelian group with zero that is locally finite
   is isomorphic to `ℤᵐ⁰`.
 -/
@@ -64,8 +64,8 @@ lemma card_Ico_one_mul [ExistsMulOfLE M] (a b : M)
 
 end Multiplicative
 
-variable {M G : Type*} [AddCancelCommMonoid M] [LinearOrder M] [IsOrderedAddMonoid M]
-    [LocallyFiniteOrder M] [AddCommGroup G] [LinearOrder G]
+variable {G : Type*}
+    [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] [LocallyFiniteOrder G]
 
 variable (G) in

@@ -62,21 +62,22 @@ require that it is compatible with reflections and coreflections.
 
 open Set Function
 open Module hiding reflection
-open Submodule (span span_image)
-open AddSubgroup (zmultiples)
+open Submodule (span)
 
 noncomputable section
 
 variable (ι R M N : Type*)
   [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- Given two perfectly-paired `R`-modules `M` and `N`, a root pairing with indexing set `ι`
+/--
+Given two perfectly-paired `R`-modules `M` and `N`, a root pairing with indexing set `ι`
 is the data of an `ι`-indexed subset of `M` ("the roots"), an `ι`-indexed subset of `N`
 ("the coroots"), and an `ι`-indexed set of permutations of `ι`, such that each root-coroot pair
 evaluates to `2`, and the permutation attached to each element of `ι` is compatible with the
 reflections on the corresponding roots and coroots.
 
-It exists to allow for a convenient unification of the theories of root systems and root data. -/
+It exists to allow for a convenient unification of the theories of root systems and root data.
+-/
 structure RootPairing extends M →ₗ[R] N →ₗ[R] R where
   [isPerfPair_toLinearMap : toLinearMap.IsPerfPair]
   /-- A parametrized family of vectors, called roots. -/
@@ -97,7 +98,8 @@ structure RootPairing extends M →ₗ[R] N →ₗ[R] R where
 
 attribute [instance] RootPairing.isPerfPair_toLinearMap
 
-/-- Informally a root datum is a root pairing with coefficients in the integers, for which the root
+/--
+Informally a root datum is a root pairing with coefficients in the integers, for which the root
 and coroot spaces are finitely-generated free Abelian groups.
 
 Formally `RootDatum` does not demand the finite generation hypotheses. Thus to capture the informal
@@ -106,7 +108,8 @@ concept one must supply the two assumptions `[Module.Finite ℤ X₁] [Module.Fi
 Finally note that if `[Module.Finite ℤ X₁] [Module.Finite ℤ X₂]` are supplied, one does not need to
 assume freeness since it follows automatically. Moreover Mathlib knows this via
 `Module.IsReflexive.of_isPerfPair`, `Module.IsReflexive.to_isTorsionFree`,
-`Module.free_of_finite_type_torsion_free'`. -/
+`Module.free_of_finite_type_torsion_free'`.
+-/
 abbrev RootDatum (X₁ X₂ : Type*) [AddCommGroup X₁] [AddCommGroup X₂] := RootPairing ι ℤ X₁ X₂
 
 namespace RootPairing
@@ -199,11 +202,9 @@ def pairing : R := P.root' i (P.coroot j)
 lemma root_coroot_eq_pairing : P.toLinearMap (P.root i) (P.coroot j) = P.pairing i j :=
   rfl
 
-@[simp]
 lemma root'_coroot_eq_pairing : P.root' i (P.coroot j) = P.pairing i j :=
   rfl
 
-@[simp]
 lemma root_coroot'_eq_pairing : P.coroot' i (P.root j) = P.pairing j i :=
   rfl
 
@@ -216,14 +217,13 @@ lemma pairing_same : P.pairing i i = 2 := P.root_coroot_two i
 variable {P} in
 lemma pairing_eq_add_of_root_eq_add {i j k l : ι} (h : P.root k = P.root i + P.root j) :
     P.pairing k l = P.pairing i l + P.pairing j l := by
-  simp only [← root_coroot_eq_pairing, h, map_add, LinearMap.add_apply]
+  simp [← root_coroot_eq_pairing, h]
 
 variable {P} in
 lemma pairing_eq_add_of_root_eq_smul_add_smul
     {i j k l : ι} {x y : R} (h : P.root k = x • P.root i + y • P.root l) :
     P.pairing k j = x • P.pairing i j + y • P.pairing l j := by
-  simp only [← root_coroot_eq_pairing, h, map_add, map_smul, LinearMap.add_apply,
-    LinearMap.smul_apply, smul_eq_mul]
+  simp [← root_coroot_eq_pairing, h]
 
 lemma coroot_root_two :
     P.toLinearMap.flip (P.coroot i) (P.root i) = 2 := by

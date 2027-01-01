@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Data.Set.Lattice.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subfunctor of types
 
@@ -23,10 +20,9 @@ We define subfunctors of a type-valued functors.
 
 @[expose] public section
 
-
 universe w v u
 
-open Opposite CategoryTheory ConcreteCategory
+open CategoryTheory ConcreteCategory
 
 namespace CategoryTheory
 
@@ -43,7 +39,7 @@ structure Subfunctor (F : C ⥤ Type w) where
   `F i x` is in `F(V)`. -/
   map : ∀ {U V : C} (i : U ⟶ V), obj U ⊆ F.map i ⁻¹' obj V
 
-variable {F F' : C ⥤ Type w} (G G' : Subfunctor F)
+variable {F F' : C ⥤ Type w} (G : Subfunctor F)
 
 instance : PartialOrder (Subfunctor F) :=
   PartialOrder.lift Subfunctor.obj (fun _ _ => Subfunctor.ext)

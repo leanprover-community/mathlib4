@@ -36,7 +36,7 @@ Partition
 
 ## References
 
-<https://en.wikipedia.org/wiki/Partition_(number_theory)>
+{url}`https://en.wikipedia.org/wiki/Partition_(number_theory)`
 -/
 
 @[expose] public section
@@ -126,6 +126,7 @@ def ofSymShapeEquiv (μ : Partition n) (e : σ ≃ τ) :
 /-- Convert a `Partition n` to a member of `(Finset.Icc 1 n).finsuppAntidiagonal n`
 (see `Nat.Partition.toFinsuppAntidiagonal_mem_finsuppAntidiagonal` for the proof).
 `p.toFinsuppAntidiagonal i` is defined as `i` times the number of occurrence of `i` in `p`. -/
+@[simps]
 def toFinsuppAntidiagonal {n : ℕ} (p : Partition n) : ℕ →₀ ℕ where
   toFun m := p.parts.count m * m
   support := p.parts.toFinset

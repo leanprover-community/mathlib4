@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Diameters of sets in extended metric spaces
 
@@ -21,7 +18,7 @@ as an extended nonnegative real number.
 
 open Set
 
-open scoped Uniformity Topology Filter NNReal ENNReal Pointwise
+open scoped ENNReal Pointwise
 
 variable {α X : Type*} {s t : Set X} {x y z : X}
 

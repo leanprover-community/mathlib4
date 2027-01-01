@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import Mathlib.Data.Finset.SMulAntidiagonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar multiplication by (additive) monoid rings on formal functions.
 
@@ -73,5 +70,14 @@ theorem smul_apply_mulAction [Group G] [MulAction G P] [Semiring R] [AddCommMono
       aesop
   rw [smul_eq, Finset.sum_of_injOn Prod.fst h₁ h₂ h₃]
   aesop
+
+@[to_additive (dont_translate := R) smul_coeff_eq_coeff_mul]
+theorem smul_coeff_eq_coeff_mul [Semiring R] [Mul G] [IsLeftCancelMul G] (a b : MonoidAlgebra R G) :
+    a • (b.coeff : G → R) = (a * b).coeff := by
+  classical
+  ext
+  rw [smul_eq]
+  simp_rw [coeff_mul, Finsupp.sum, ← Finset.sum_product', ← Finset.sum_filter]
+  exact Finset.sum_congr (Finset.ext (by simp [and_assoc])) fun _ _ ↦ rfl
 
 end MonoidAlgebra

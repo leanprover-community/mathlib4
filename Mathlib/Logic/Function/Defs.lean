@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # General operations on functions
 -/
@@ -119,7 +116,7 @@ end Function
 
 namespace Prod
 
-variable {α β γ : Type*} (f : α → β) (g : α → γ) (a b : α)
+variable {α β γ : Type*} (f : α → β) (g : α → γ) (a : α)
 
 /-- The diagonal map into `Prod`. -/
 @[inline] protected def diagonal {α} : α → α × α := fun a : α ↦ (a, a)
@@ -196,8 +193,6 @@ theorem Bijective.comp {g : β → φ} {f : α → β} : Bijective g → Bijecti
 
 theorem bijective_id : Bijective (@id α) :=
   ⟨injective_id, surjective_id⟩
-
-variable {f : α → β}
 
 theorem Injective.beq_eq {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (I : Injective f) {a b : α} : (f a == f b) = (a == b) := by

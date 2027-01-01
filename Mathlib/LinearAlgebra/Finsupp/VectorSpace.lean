@@ -21,10 +21,9 @@ This file contains results on the `R`-module structure on functions of finite su
 
 @[expose] public section
 
-
 noncomputable section
 
-open Set LinearMap Module Submodule
+open Module
 
 universe u v w
 
@@ -33,9 +32,11 @@ namespace DFinsupp
 variable {ι : Type*} {R : Type*} {M : ι → Type*}
 variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The direct sum of free modules is free.
+/--
+The direct sum of free modules is free.
 
-Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq. -/
+Note that while this is stated for `DFinsupp` not `DirectSum`, the types are defeq.
+-/
 noncomputable def basis {η : ι → Type*} (b : ∀ i, Basis (η i) R (M i)) :
     Basis (Σ i, η i) R (Π₀ i, M i) :=
   .ofRepr
@@ -85,8 +86,6 @@ lemma linearIndependent_single_iff {φ : ι → Type*} {f : ∀ i, φ i → M} :
       ∀ i, LinearIndependent R (f i) :=
   ⟨fun h i ↦ (h.comp _ sigma_mk_injective).of_comp (lsingle i), linearIndependent_single _⟩
 
-open LinearMap Submodule
-
 open scoped Classical in
 /-- The basis on `ι →₀ M` with basis vectors `fun ⟨i, x⟩ ↦ single i (b i x)`. -/
 protected def basis {φ : ι → Type*} (b : ∀ i, Basis (φ i) R M) : Basis (Σ i, φ i) R (ι →₀ M) :=
@@ -121,6 +120,11 @@ protected def basisSingleOne : Basis ι R (ι →₀ R) :=
 @[simp]
 theorem coe_basisSingleOne : (Finsupp.basisSingleOne : ι → ι →₀ R) = fun i => Finsupp.single i 1 :=
   funext fun _ => Basis.apply_eq_iff.mpr rfl
+
+@[simp]
+theorem _root_.Module.Basis.equiv_finsuppBasisSingleOne (b : Basis ι R M) {ι' : Type*}
+    (e : ι ≃ ι') : b.equiv Finsupp.basisSingleOne e = (b.reindex e).repr :=
+  b.ext' fun i ↦ by simp
 
 variable (ι R) in
 lemma linearIndependent_single_one : LinearIndependent R fun i : ι ↦ single i (1 : R) :=
@@ -160,9 +164,9 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
   · rw [LinearMap.linearProjOfIsCompl_apply_right']
     · ext j
       simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_apply, single_apply,
-        coe_zero, Pi.zero_apply, ite_eq_right_iff]
+        zero_apply, ite_eq_right_iff]
       intro hij
-      exact (Set.disjoint_range_iff.mp h.disjoint j i hij.symm).elim
+      exact (Set.disjoint_range_iff.mp h.disjoint j i hij).elim
     · exact Submodule.subset_span ⟨i, rfl⟩
 
 end Ring
@@ -179,7 +183,6 @@ lemma Module.Free.trans {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R
   .of_equiv e.symm
 
 /-! TODO: move this section to an earlier file. -/
-
 
 namespace Basis
 
@@ -208,7 +211,7 @@ variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] {ι : Type*} (B : Bas
   `B.repr ((algebra_map R S r) * s) i = r * (B.repr s i) `. -/
 theorem Module.Basis.repr_smul' (i : ι) (r : R) (s : S) :
     B.repr (algebraMap R S r * s) i = r * B.repr s i := by
-  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, Finsupp.smul_apply]
+  rw [← smul_eq_mul, ← smul_eq_mul, algebraMap_smul, map_smul, smul_apply]
 
 end Algebra
 

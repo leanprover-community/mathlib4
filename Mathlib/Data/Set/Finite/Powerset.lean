@@ -26,8 +26,6 @@ public section
 
 assert_not_exists IsOrderedRing MonoidWithZero
 
-open Set Function
-
 universe u v w x
 
 variable {α : Type u}
@@ -41,7 +39,6 @@ Every constructor here should have a corresponding `Fintype` instance in the `Fi
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 

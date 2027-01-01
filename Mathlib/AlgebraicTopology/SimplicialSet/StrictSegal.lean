@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Path
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict Segal simplicial sets
 
@@ -37,7 +34,8 @@ open scoped Simplicial
 namespace SSet
 namespace Truncated
 
-open Opposite SimplexCategory.Truncated Truncated.Hom SimplicialObject.Truncated
+open Opposite Truncated.Hom
+open scoped SimplexCategory.Truncated SimplicialObject.Truncated
 
 variable {n : ℕ} (X : SSet.Truncated.{u} (n + 1))
 
@@ -83,7 +81,7 @@ lemma IsStrictSegal.hom_ext {Y : SSet.Truncated.{u} (n + 1)} [Y.IsStrictSegal]
     {f g : X ⟶ Y} (h : ∀ (x : X _⦋1⦌ₙ₊₁), f.app _ x = g.app _ x) : f = g := by
   ext ⟨⟨m, hm⟩⟩ x
   induction m using SimplexCategory.rec with | _ m
-  obtain _ | m := m
+  obtain - | m := m
   · have fac := δ_comp_σ_self (i := (0 : Fin 1))
     dsimp at fac
     simpa [← NatTrans.naturality_apply,
@@ -121,6 +119,10 @@ lemma spineToSimplex_spine_apply (m : ℕ) (h : m ≤ n + 1) (Δ : X _⦋m⦌ₙ
 
 section autoParam
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (m : ℕ) (h : m ≤ n + 1 := by lia)
 
 set_option backward.privateInPublic true in

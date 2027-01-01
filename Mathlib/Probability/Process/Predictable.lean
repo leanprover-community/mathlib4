@@ -33,9 +33,7 @@ predictable, previsible
 
 @[expose] public section
 
-open Filter Order TopologicalSpace
-
-open scoped MeasureTheory NNReal ENNReal Topology
+open Filter Order
 
 namespace MeasureTheory
 
@@ -132,7 +130,7 @@ lemma measurableSpace_le_predictable_of_measurableSet [Preorder ι] [OrderBot ι
   · exact hm'bot A hA
   · exact hm' i A hA
 
-/-- The inclusion map from [0,i] × Ω with the subtype × 𝓕 i σ-algebra) to ι × Ω with the
+/-- The inclusion map from `[0,i] × Ω` with the subtype × 𝓕 i σ-algebra) to ι × Ω with the
 predictable σ-algebra is measurable -/
 lemma measurable_inclusion_predictable [LinearOrder ι] [OrderBot ι] [MeasurableSpace ι]
     [TopologicalSpace ι] [OpensMeasurableSpace ι] [OrderClosedTopology ι] {𝓕 : Filtration ι m} {i} :

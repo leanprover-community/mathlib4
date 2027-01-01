@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Composition of edges in quasicategories
 
@@ -24,7 +21,7 @@ The results are deduced from similar results for `2`-truncated quasicategories.
 
 universe u
 
-open HomotopicalAlgebra CategoryTheory Simplicial
+open scoped Simplicial
 
 namespace SSet
 

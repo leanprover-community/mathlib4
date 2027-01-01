@@ -758,9 +758,11 @@ def set (s : Seq α) (n : ℕ) (a : α) : Seq α :=
 /--
 `Pairwise R s` means that all the elements with earlier indices are
 `R`-related to all the elements with later indices.
+
 ```
 Pairwise R [1, 2, 3] ↔ R 1 2 ∧ R 1 3 ∧ R 2 3
 ```
+
 For example if `R = (· ≠ ·)` then it asserts `s` has no duplicates,
 and if `R = (· < ·)` then it asserts that `s` is (strictly) sorted.
 -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.RingTheory.Ideal.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime ideals
 
@@ -23,20 +20,15 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 
 @[expose] public section
 
-
 universe u v w
 
 variable {α : Type u}
-
-open Set
-
-open scoped Pointwise
 
 section Semiring
 
 namespace Ideal
 
-variable [Semiring α] (I : Ideal α) {a b : α}
+variable [Semiring α]
 
 /-- An ideal `P` of a ring `R` is prime if `P ≠ R` and `xy ∈ P → x ∈ P ∨ y ∈ P` -/
 @[wikidata Q863912]

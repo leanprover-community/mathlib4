@@ -17,9 +17,9 @@ objects and morphisms).
 
 ## Main definitions
 
-- `SemiNormedGrp.Completion : SemiNormedGrp ⥤ SemiNormedGrp` : the completion of a
+* `SemiNormedGrp.Completion : SemiNormedGrp ⥤ SemiNormedGrp` : the completion of a
   seminormed group (defined as a functor on `SemiNormedGrp` to itself).
-- `SemiNormedGrp.Completion.lift (f : V ⟶ W) : (Completion.obj V ⟶ W)` : a normed group hom
+* `SemiNormedGrp.Completion.lift (f : V ⟶ W) : (Completion.obj V ⟶ W)` : a normed group hom
   from `V` to complete `W` extends ("lifts") to a seminormed group hom from the completion of
   `V` to `W`.
 
@@ -38,7 +38,6 @@ noncomputable section
 universe u
 
 open UniformSpace CategoryTheory NormedAddGroupHom
-
 
 namespace SemiNormedGrp
 
@@ -68,8 +67,6 @@ theorem completion.map_normNoninc {V W : SemiNormedGrp} {f : V ⟶ W} (hf : f.ho
   NormedAddGroupHom.NormNoninc.normNoninc_iff_norm_le_one.2 <|
     (NormedAddGroupHom.norm_completion f.hom).le.trans <|
       NormedAddGroupHom.NormNoninc.normNoninc_iff_norm_le_one.1 hf
-
-variable (V W : SemiNormedGrp)
 
 /-- Given a normed group hom `V ⟶ W`, this defines the associated morphism
 from the completion of `V` to the completion of `W`.

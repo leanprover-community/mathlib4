@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Probability mass functions
 
@@ -36,12 +33,12 @@ probability mass function, discrete probability measure
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {α : Type*}
 
-open NNReal ENNReal MeasureTheory CompleteLattice
+open MeasureTheory CompleteLattice
+open scoped ENNReal
 
 /-- A probability mass function, or discrete probability measures is a function `α → ℝ≥0∞` such
   that the values have (infinite) sum `1`. -/
@@ -296,8 +293,6 @@ end Measure
 end PMF
 
 namespace MeasureTheory
-
-open PMF
 
 namespace Measure
 

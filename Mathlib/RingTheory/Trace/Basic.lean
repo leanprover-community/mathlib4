@@ -40,7 +40,7 @@ the roots of the minimal polynomial of `s` over `R`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_trace
+* {url}`https://en.wikipedia.org/wiki/Field_trace`
 -/
 
 @[expose] public section
@@ -54,12 +54,9 @@ variable {ι κ : Type w}
 
 open Module
 
-open LinearMap (BilinForm)
 open LinearMap
 
 open Matrix
-
-open scoped Matrix
 
 theorem Algebra.traceForm_toMatrix_powerBasis (h : PowerBasis R S) :
     (traceForm R S).toMatrix h.basis = of fun i j => trace R S (h.gen ^ (i.val + j.val)) := by
@@ -93,16 +90,14 @@ theorem PowerBasis.trace_gen_eq_sum_roots [Nontrivial S] (pb : PowerBasis K S)
 
 namespace IntermediateField.AdjoinSimple
 
-open IntermediateField
-
 theorem trace_gen_eq_zero {x : L} (hx : ¬IsIntegral K x) :
     Algebra.trace K K⟮x⟯ (AdjoinSimple.gen K x) = 0 := by
-  rw [trace_eq_zero_of_not_exists_basis, LinearMap.zero_apply]
+  rw [trace_eq_zero_of_not_exists_basis, zero_apply]
   contrapose hx
   obtain ⟨s, ⟨b⟩⟩ := hx
   refine .of_mem_of_fg K⟮x⟯.toSubalgebra ?_ x ?_
   · exact (Submodule.fg_iff_finiteDimensional _).mpr (b.finiteDimensional_of_finite)
-  · exact subset_adjoin K _ (Set.mem_singleton x)
+  · exact subset_adjoin K _ (Set.mem_singleton_self x)
 
 theorem trace_gen_eq_sum_roots (x : L) (hf : ((minpoly K x).map (algebraMap K F)).Splits) :
     algebraMap K F (trace K K⟮x⟯ (AdjoinSimple.gen K x)) =
@@ -176,12 +171,13 @@ lemma Algebra.trace_eq_of_algEquiv {A B C : Type*} [CommRing A] [CommRing B] [Co
 
 set_option backward.isDefEq.respectTransparency false in
 lemma Algebra.trace_eq_of_ringEquiv {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
-    [Algebra A C] [Algebra B C] (e : A ≃+* B) (he : (algebraMap B C).comp e = algebraMap A C) (x) :
+    [Algebra A C] [Algebra B C] (e : A ≃+* B)
+    (he : (algebraMap B C).comp e.toRingHom = algebraMap A C) (x) :
     e (Algebra.trace A C x) = Algebra.trace B C x := by
   classical
   by_cases h : ∃ s : Finset C, Nonempty (Basis s B C)
   · obtain ⟨s, ⟨b⟩⟩ := h
-    let : Algebra A B := RingHom.toAlgebra e
+    let : Algebra A B := RingHom.toAlgebra e.toRingHom
     let : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' he.symm
     rw [Algebra.trace_eq_matrix_trace b,
       Algebra.trace_eq_matrix_trace (b.mapCoeffs e.symm (by simp [Algebra.smul_def, ← he]))]
@@ -189,16 +185,16 @@ lemma Algebra.trace_eq_of_ringEquiv {A B C : Type*} [CommRing A] [CommRing B] [C
     congr
     ext i j
     simp [leftMulMatrix_apply, LinearMap.toMatrix_apply]
-  rw [trace_eq_zero_of_not_exists_basis _ h, trace_eq_zero_of_not_exists_basis,
-    LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
+  rw [trace_eq_zero_of_not_exists_basis _ h, trace_eq_zero_of_not_exists_basis, zero_apply,
+    zero_apply, map_zero]
   intro ⟨s, ⟨b⟩⟩
   exact h ⟨s, ⟨b.mapCoeffs e (by simp [Algebra.smul_def, ← he])⟩⟩
 
 lemma Algebra.trace_eq_of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*} [CommRing A₁] [CommRing B₁]
     [CommRing A₂] [CommRing B₂] [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)
-    (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁)) (x) :
+    (he : RingHom.comp (algebraMap A₂ B₂) e₁.toRingHom = e₂.toRingHom.comp (algebraMap A₁ B₁)) (x) :
     Algebra.trace A₁ B₁ x = e₁.symm (Algebra.trace A₂ B₂ (e₂ x)) := by
-  let := (RingHom.comp (e₂ : B₁ →+* B₂) (algebraMap A₁ B₁)).toAlgebra
+  let := (RingHom.comp e₂.toRingHom (algebraMap A₁ B₁)).toAlgebra
   let e' : B₁ ≃ₐ[A₁] B₂ := .ofCommutes e₂ fun _ ↦ rfl
   rw [← Algebra.trace_eq_of_ringEquiv e₁ he, ← Algebra.trace_eq_of_algEquiv e',
     RingEquiv.symm_apply_apply]
@@ -240,7 +236,7 @@ theorem sum_embeddings_eq_finrank_mul [FiniteDimensional K F] [Algebra.IsSeparab
   rw [Fintype.sum_equiv algHomEquivSigma (fun σ : F →ₐ[K] E => _) fun σ => σ.1 pb.gen,
     ← Finset.univ_sigma_univ, Finset.sum_sigma, ← Finset.sum_nsmul]
   · refine Finset.sum_congr rfl fun σ _ => ?_
-    let : Algebra L E := σ.toRingHom.toAlgebra
+    let : Algebra L E := σ.toAlgebra
     simp_rw [Finset.sum_const, Finset.card_univ, ← AlgHom.card L F E]
   · intro σ
     simp only [algHomEquivSigma, Equiv.coe_fn_mk, AlgHom.domRestrict, AlgHom.comp_apply,
@@ -297,7 +293,7 @@ lemma Algebra.trace_eq_zero_of_not_isSeparable (H : ¬ Algebra.IsSeparable K L) 
         cases H hn
       | prime hprime =>
         rw [hn, pow_succ', mul_smul, LinearMap.map_smul_of_tower, nsmul_eq_mul,
-          CharP.cast_eq_zero, zero_mul, LinearMap.zero_apply]
+          CharP.cast_eq_zero, zero_mul, zero_apply]
   · rw [trace_eq_finrank_mul_minpoly_nextCoeff]
     obtain ⟨g, hg₁, m, hg₂⟩ :=
       (minpoly.irreducible (IsIntegral.isIntegral (R := K) x)).hasSeparableContraction p
@@ -307,7 +303,7 @@ lemma Algebra.trace_eq_zero_of_not_isSeparable (H : ¬ Algebra.IsSeparable K L) 
       cases hx hg₁
     | succ n =>
       rw [nextCoeff, ite_eq_right, ← hg₂, coeff_expand (by positivity),
-        ite_eq_right, neg_zero, mul_zero, LinearMap.zero_apply]
+        ite_eq_right, neg_zero, mul_zero, zero_apply]
       · rw [natDegree_expand]
         intro h
         have := Nat.dvd_sub (dvd_mul_left (p ^ (n + 1)) g.natDegree) h
@@ -419,6 +415,11 @@ theorem embeddingsMatrix_apply (b : κ → B) (i) (σ : B →ₐ[A] C) :
 def embeddingsMatrixReindex (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) :=
   reindex (Equiv.refl κ) e.symm (embeddingsMatrix A C b)
 
+@[simp]
+theorem embeddingsMatrixReindex_apply (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) (i j : κ) :
+    embeddingsMatrixReindex A C b e i j = e j (b i) :=
+  rfl
+
 variable {A}
 
 theorem embeddingsMatrixReindex_eq_vandermonde (pb : PowerBasis A B)
@@ -453,7 +454,7 @@ open Algebra
 
 variable (pb : PowerBasis K L)
 
-theorem det_traceMatrix_ne_zero' [Algebra.IsSeparable K L] : det (traceMatrix K pb.basis) ≠ 0 := by
+theorem det_traceMatrix_ne_zero [Algebra.IsSeparable K L] : det (traceMatrix K pb.basis) ≠ 0 := by
   suffices algebraMap K (AlgebraicClosure L) (det (traceMatrix K pb.basis)) ≠ 0 by
     refine mt (fun ht => ?_) this
     rw [ht, map_zero]
@@ -464,9 +465,11 @@ theorem det_traceMatrix_ne_zero' [Algebra.IsSeparable K L] : det (traceMatrix K 
       embeddingsMatrixReindex_eq_vandermonde, det_mul, det_transpose]
     refine mt mul_self_eq_zero.mp ?_
     simp only [det_vandermonde, Finset.prod_eq_zero_iff, not_exists, sub_eq_zero]
-    rintro i ⟨_, j, hij, h⟩
+    rintro i ⟨-, j, hij, h⟩
     exact (Finset.mem_Ioi.mp hij).ne' (e.injective <| pb.algHom_ext h)
   · rw [AlgHom.card, pb.finrank]
+
+@[deprecated (since := "2026-11-23")] alias det_traceMatrix_ne_zero' := det_traceMatrix_ne_zero
 
 theorem det_traceForm_ne_zero [Algebra.IsSeparable K L] [Fintype ι] [DecidableEq ι]
     (b : Basis ι K L) :
@@ -488,11 +491,11 @@ theorem det_traceForm_ne_zero [Algebra.IsSeparable K L] [Fintype ι] [DecidableE
       _ = 1 := by
         simp only [Basis.toMatrix_mul_toMatrix_flip, Matrix.transpose_one, Matrix.mul_one,
           Matrix.det_one]
-  simpa only [traceMatrix_of_basis] using det_traceMatrix_ne_zero' pb
+  simpa only [traceMatrix_of_basis] using det_traceMatrix_ne_zero pb
 
 variable (K L)
 
-/-- Let $L/K$ be a finite extension of fields. If $L/K$ is separable,
+/-- Let `L/K` be a finite extension of fields. If `L/K` is separable,
 then `traceForm` is nondegenerate. -/
 @[stacks 0BIL "(1) => (3)"]
 theorem traceForm_nondegenerate [FiniteDimensional K L] [Algebra.IsSeparable K L] :
@@ -608,10 +611,10 @@ lemma Module.Basis.traceDual_powerBasis_eq (pb : PowerBasis K L) (i) :
   intro i j
   apply (algebraMap K (AlgebraicClosure K)).injective
   have := congr($(sum_smul_minpolyDiv_eq_X_pow (AlgebraicClosure K)
-    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.prop)).coeff i)
-  simp only [Polynomial.map_smul, map_div₀, map_pow, RingHom.coe_coe, finsetSum_coeff,
-    AddMonoidAlgebra.coeff_smul_apply, coeff_map, smul_eq_mul, coeff_X_pow, ← Fin.ext_iff,
-    @eq_comm _ i] at this
+    pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.isLt)).coeff i)
+  simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom,
+    AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_smul, sum_apply, smul_apply, coeff_map,
+    smul_eq_mul, coeff_X_pow_apply, ← Fin.ext_iff, @eq_comm _ i] at this
   rw [PowerBasis.coe_basis]
   simp only [traceForm_apply, MonoidWithZeroHom.map_ite_one_zero]
   rw [← this, trace_eq_sum_embeddings (E := AlgebraicClosure K)]

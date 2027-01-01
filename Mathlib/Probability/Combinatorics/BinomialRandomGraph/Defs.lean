@@ -10,9 +10,6 @@ public import Mathlib.Probability.Distributions.SetBernoulli
 
 import Mathlib.Data.Sym.Card
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binomial random graphs
 
@@ -39,7 +36,6 @@ Erdos-Renyi graph
 public section
 
 open MeasureTheory Measure ProbabilityTheory unitInterval
-open scoped Finset
 
 namespace SimpleGraph
 variable {V : Type*} {p : I}

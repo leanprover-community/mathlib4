@@ -13,18 +13,18 @@ public import Mathlib.RingTheory.Morita.Basic
 
 ## Main definitions
 
-- `ModuleCat.toMatrixModCat`: The functor from `Mod-R` to `Mod-Mₙ(R)` induced by
+* `ModuleCat.toMatrixModCat`: The functor from `Mod-R` to `Mod-Mₙ(R)` induced by
   `LinearMap.mapMatrixModule` and `Matrix.Module.matrixModule`.
-- `MatrixModCat.toModuleCat`: The functor from `Mod-Mₙ(R)` to `Mod-R` induced by sending `M` to
+* `MatrixModCat.toModuleCat`: The functor from `Mod-Mₙ(R)` to `Mod-R` induced by sending `M` to
   the image of `Eᵢᵢ • ·` where `Eᵢᵢ` is the elementary matrix.
-- `ModuleCat.matrixEquivalence`: An equivalence of categories composed by
+* `ModuleCat.matrixEquivalence`: An equivalence of categories composed by
   `ModuleCat.toMatrixModCat R ι`.
   and `MatrixModCat.toModuleCat R i`.
-- `moritaEquivalentToMatrix`: `moritaEquivalentToMatrix` is a `MoritaEquivalence`.
+* `moritaEquivalentToMatrix`: `moritaEquivalentToMatrix` is a `MoritaEquivalence`.
 
 ## Main results
 
-- `IsMoritaEquivalent.matrix`: `R` and `Mₙ(R)` are Morita equivalent.
+* `IsMoritaEquivalent.matrix`: `R` and `Mₙ(R)` are Morita equivalent.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -209,10 +209,10 @@ def moritaEquivalenceMatrix (R₀ : Type*) [CommRing R₀] [Algebra R₀ R] (i :
   linear.map_smul {X Y} f r := by
     ext (v : ι → X)
     simp only [ModuleCat.matrixEquivalence_functor, ModuleCat.toMatrixModCat_obj_carrier,
-      ModuleCat.toMatrixModCat_map, ModuleCat.hom_smul, ModuleCat.hom_ofHom, LinearMap.smul_apply]
+      ModuleCat.toMatrixModCat_map, ModuleCat.hom_smul, ModuleCat.hom_ofHom]
     ext i
     simp only [LinearMap.mapMatrixModule_apply, LinearMap.compLeft_apply, Function.comp_apply,
-      LinearMap.smul_apply]
+      smul_apply]
     change _ = ((algebraMap R₀ (Matrix ι ι R) r) • ((ModuleCat.Hom.hom f).mapMatrixModule ι v)) i
     simp [Matrix.algebraMap_matrix_apply]
 

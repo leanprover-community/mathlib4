@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplices
 import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 import Mathlib.CategoryTheory.Subfunctor.Equalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Any simplicial set is the colimit of its monogenous subcomplexes
 
@@ -24,7 +21,7 @@ type `X.N` of nondegenerate simplices of `X`).
 
 universe u
 
-open CategoryTheory Limits Simplicial Opposite
+open CategoryTheory Limits
 
 namespace SSet
 
@@ -59,7 +56,6 @@ lemma multicoequalizerDiagram :
 variable {X}
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `SSet.isColimitCoconeN`. -/
 noncomputable abbrev desc (s : Cocone X.functorN) : X ⟶ s.pt :=
   (Subcomplex.topIso X).inv ≫

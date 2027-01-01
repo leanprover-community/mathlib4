@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiequalizers in Type
 
@@ -23,8 +20,6 @@ that `c` is a limit iff the canonical map
 @[expose] public section
 
 universe v u
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 

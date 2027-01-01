@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Essentially small categories.
 
@@ -27,7 +24,6 @@ the type `Skeleton C` is `w`-small, and `C` is `w`-locally small.
 -/
 
 @[expose] public section
-
 
 universe w w' v v' u u'
 

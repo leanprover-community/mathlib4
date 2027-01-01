@@ -13,8 +13,9 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 This file provides the following results in the `Pointwise` locale:
 
 When we consider subsets of `R` acting on `M`
-- `Submodule.pointwiseSetDistribMulAction` : the action described above is distributive.
-- `Submodule.mem_set_smul` : `x ∈ s • N` iff `x` can be written as `r₀ n₀ + ... + rₖ nₖ` where
+
+* `Submodule.pointwiseSetDistribMulAction` : the action described above is distributive.
+* `Submodule.mem_set_smul` : `x ∈ s • N` iff `x` can be written as `r₀ n₀ + ... + rₖ nₖ` where
   `rᵢ ∈ s` and `nᵢ ∈ N`.
 -/
 
@@ -22,7 +23,7 @@ When we consider subsets of `R` acting on `M`
 
 assert_not_exists Ideal
 
-variable {α : Type*} {R : Type*} {M : Type*}
+variable {R : Type*} {M : Type*}
 
 open scoped Pointwise
 
@@ -32,10 +33,7 @@ variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 section DistribMulAction
 
-variable {S : Type*} [Monoid S]
-variable [DistribMulAction S M]
-
-variable (sR : Set R) (s : Set S) (N : Submodule R M)
+variable (sR : Set R) (N : Submodule R M)
 
 -- Implementation note: if `N` is both an `R`-submodule and `S`-submodule and `SMulCommClass R S M`,
 -- this lemma is also true for any `s : Set S`.

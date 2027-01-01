@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Abelian.Opposite
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exact short complexes
 
@@ -30,7 +27,8 @@ see `Exact.op` and `Exact.unop`.
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject Preadditive
+open Category Limits Preadditive
+open scoped ZeroObject
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -483,8 +481,6 @@ lemma Exact.isZero_X₂_iff (hS : S.Exact) : IsZero S.X₂ ↔ S.f = 0 ∧ S.g =
   · rintro ⟨hf, hg⟩
     exact hS.isZero_X₂ hf hg
 
-variable (S)
-
 /-- A splitting for a short complex `S` consists of the data of a retraction `r : X₂ ⟶ X₁`
 of `S.f` and section `s : X₃ ⟶ X₂` of `S.g` which satisfy `r ≫ S.f + S.g ≫ s = 𝟙 _` -/
 structure Splitting (S : ShortComplex C) where
@@ -502,8 +498,6 @@ structure Splitting (S : ShortComplex C) where
 namespace Splitting
 
 attribute [reassoc (attr := simp)] f_r s_g
-
-variable {S}
 
 @[reassoc]
 lemma r_f (s : S.Splitting) : s.r ≫ S.f = 𝟙 _ - S.g ≫ s.s := by rw [← s.id, add_sub_cancel_right]
@@ -712,7 +706,6 @@ end Splitting
 
 section Balanced
 
-variable {S}
 variable [Balanced C]
 
 namespace Exact
@@ -946,7 +939,6 @@ lemma Exact.liftFromProjective_comp
   dsimp [liftFromProjective]
   rw [← toCycles_i, Projective.factorThru_comp_assoc, liftCycles_i]
 
-
 end Abelian
 
 end ShortComplex
@@ -962,13 +954,11 @@ instance : F.PreservesMonomorphisms where
     exact ((S.map F).exact_iff_mono (by simp [S])).1
       (((S.exact_iff_mono rfl).2 hf).map F)
 
-
 instance : F.PreservesEpimorphisms where
   preserves {X Y} f hf := by
     let S := ShortComplex.mk f (0 : Y ⟶ Y) comp_zero
     exact ((S.map F).exact_iff_epi (by simp [S])).1
       (((S.exact_iff_epi rfl).2 hf).map F)
-
 
 end Functor
 

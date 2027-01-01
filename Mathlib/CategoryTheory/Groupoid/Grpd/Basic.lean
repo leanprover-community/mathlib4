@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.SingleObj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category of groupoids
 
@@ -45,7 +42,6 @@ namespace Grpd
 
 instance : Inhabited Grpd :=
   ⟨Bundled.of (SingleObj PUnit)⟩
-
 
 instance str' (C : Grpd.{v, u}) : Groupoid.{v, u} C.α :=
   C.str

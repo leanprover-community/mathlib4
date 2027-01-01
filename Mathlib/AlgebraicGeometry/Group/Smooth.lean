@@ -14,7 +14,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
 ## Main results
 
-- `AlgebraicGeometry.smooth_of_grpObj`:
+* `AlgebraicGeometry.smooth_of_grpObj`:
   If `G` is a group scheme over a field `k` that is geometrically reduced and locally
   of finite type, then `G` is smooth over `k`.
 -/
@@ -64,7 +64,7 @@ lemma smooth_of_grpObj [GeometricallyReduced f] : Smooth f := by
   let Ω : Type u := AlgebraicClosure K
   let g : Spec (.of Ω) ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom <| algebraMap K Ω)
   apply MorphismProperty.of_pullback_snd_of_descendsAlong
-    (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (g := g)
+    (Q := surjective ⊓ flat ⊓ quasiCompact) (g := g)
   · exact ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
   · let : GrpObj (Over.mk (Limits.pullback.snd f g)) := Over.grpObjMkPullbackSnd
     exact smooth_of_grpObj_of_isAlgClosed _

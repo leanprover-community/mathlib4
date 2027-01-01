@@ -16,11 +16,10 @@ import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 ## Main definition
 
-- `LinearMap.rank`: The rank of a linear map.
+* `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
-
 
 noncomputable section
 
@@ -28,7 +27,8 @@ universe u v v' v''
 
 variable {K : Type u} {V V₁ : Type v} {V' V'₁ : Type v'} {V'' : Type v''}
 
-open Cardinal Submodule Function Set
+open Submodule Function Set
+open scoped Cardinal
 
 namespace LinearMap
 
@@ -73,9 +73,11 @@ variable [AddCommGroup V'₁] [Module K V'₁]
 theorem rank_comp_le_right (g : V →ₗ[K] V') (f : V' →ₗ[K] V'₁) : rank (f.comp g) ≤ rank g := by
   simpa only [Cardinal.lift_id] using lift_rank_comp_le_right g f
 
-/-- The rank of the composition of two maps is less than the minimum of their ranks.
+/--
+The rank of the composition of two maps is less than the minimum of their ranks.
 
-See `lift_rank_comp_le` for the universe-polymorphic version. -/
+See `lift_rank_comp_le` for the universe-polymorphic version.
+-/
 theorem rank_comp_le (g : V →ₗ[K] V') (f : V' →ₗ[K] V'₁) :
     rank (f.comp g) ≤ min (rank f) (rank g) := by
   simpa only [Cardinal.lift_id] using lift_rank_comp_le g f
@@ -84,8 +86,8 @@ end Semiring
 
 section HasRankNullity
 
-variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V] [AddCommGroup V₁]
-  [Module K V₁] [AddCommGroup V'] [Module K V']
+variable [Ring K] [HasRankNullity.{v'} K] [AddCommGroup V] [Module K V]
+  [AddCommGroup V'] [Module K V']
 
 theorem rank_add_le (f g : V →ₗ[K] V') : rank (f + g) ≤ rank f + rank g :=
   calc
@@ -105,7 +107,7 @@ end HasRankNullity
 
 section DivisionRing
 
-variable [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup V₁] [Module K V₁]
+variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [AddCommGroup V'] [Module K V']
 
 theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'} :
@@ -118,21 +120,21 @@ theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'}
     refine ⟨g '' s, Cardinal.mk_image_eq_lift _ _ fg.injective, ?_⟩
     replace fg : ∀ x, f (g x) = x := by
       intro x
-      convert! congr($(fg x).val)
+      exact congr($(fg x).val)
     replace si : LinearIndepOn K (fun x => f (g x)) s := by
       simpa only [fg] using! si.map' _ (ker_subtype _)
     exact si.image_of_comp
   · rintro ⟨s, hsc, si⟩
     have : LinearIndepOn K f.rangeRestrict s :=
-      LinearIndependent.of_comp (LinearMap.range f).subtype (by convert! si)
+      LinearIndependent.of_comp (LinearMap.range f).subtype (si)
     convert this.id_image.cardinal_le_rank
     rw [← Cardinal.lift_inj, ← hsc, Cardinal.mk_image_eq_of_injOn_lift]
     exact injOn_iff_injective.2 this.injective
 
 theorem le_rank_iff_exists_linearIndependent_finset {n : ℕ} {f : V →ₗ[K] V'} :
     ↑n ≤ rank f ↔ ∃ s : Finset V, s.card = n ∧ LinearIndependent K fun x : (s : Set V) => f x := by
-  simp only [le_rank_iff_exists_linearIndependent, Cardinal.lift_natCast, Cardinal.lift_eq_nat_iff,
-    Cardinal.mk_set_eq_nat_iff_finset]
+  simp only [le_rank_iff_exists_linearIndependent, Cardinal.lift_natCast,
+    Cardinal.lift_eq_natCast_iff, Cardinal.mk_set_eq_nat_iff_finset]
   constructor
   · rintro ⟨s, ⟨t, rfl, rfl⟩, si⟩
     exact ⟨t, rfl, si⟩
