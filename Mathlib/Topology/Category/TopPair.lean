@@ -101,9 +101,11 @@ def incl : TopCat.{u} ⥤ TopPair.{u} where
 /-- The functor from topological spaces to topological pairs that sends a space X to the identity
 morphism on X. -/
 @[implicit_reducible]
-def diag : TopCat.{u} ⥤ TopPair.{u} where
+def diagonal : TopCat.{u} ⥤ TopPair.{u} where
   obj X := TopPair.of (𝟙 X) Topology.IsEmbedding.id
   map f := TopPair.ofHom f f
+
+@[deprecated (since := "2026-09-06")] alias diag := diagonal
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The inclusion functor is left adjoint to the projection to the first component. -/
@@ -114,10 +116,14 @@ def inclAdjProj₁ : incl ⊣ proj₁ where
 
 /-- The projection functor to the first component is left adjoint to the diagonal functor. -/
 @[simps]
-def proj₁AdjDiag : proj₁ ⊣ diag where
+def proj₁AdjDiagonal : proj₁ ⊣ diagonal where
   unit.app X := TopPair.ofHom (𝟙 X.fst) X.map
   unit.naturality X Y f := MorphismProperty.Arrow.Hom.ext f.w (by cat_disch)
   counit.app X := 𝟙 X
+
+@[deprecated (since := "2026-09-06")] alias proj₁AdjDiag := proj₁AdjDiagonal
+@[deprecated (since := "2026-09-06")] alias proj₁AdjDiag_unit_app := proj₁AdjDiagonal_unit_app
+@[deprecated (since := "2026-09-06")] alias proj₁AdjDiag_counit_app := proj₁AdjDiagonal_counit_app
 
 /-- The unique morphism (X, ∅) ⟶ (X, A) that is the identity on X. -/
 abbrev j (X : TopPair.{u}) : TopPair.incl.obj X.fst ⟶ X :=

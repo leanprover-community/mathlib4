@@ -335,12 +335,14 @@ theorem Filter.Tendsto.uniformity_symm {l : Filter Y} {f : Y → X × X} (h : Te
   tendsto_swap_uniformity.comp h
 
 /-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 X)` is reflexive. -/
-theorem tendsto_diag_uniformity (f : Y → X) (l : Filter Y) :
+theorem tendsto_diagonal_uniformity (f : Y → X) (l : Filter Y) :
     Tendsto (fun x => (f x, f x)) l (𝓤 X) := fun _s hs =>
   mem_map.2 <| univ_mem' fun _ => refl_mem_uniformity hs
 
+@[deprecated (since := "2026-09-06")] alias tendsto_diag_uniformity := tendsto_diagonal_uniformity
+
 theorem tendsto_const_uniformity {a : X} {f : Filter Y} : Tendsto (fun _ => (a, a)) f (𝓤 X) :=
-  tendsto_diag_uniformity (fun _ => a) f
+  tendsto_diagonal_uniformity (fun _ => a) f
 
 theorem symm_of_uniformity {s : SetRel X X} (hs : s ∈ 𝓤 X) :
     ∃ t ∈ 𝓤 X, SetRel.IsSymm t ∧ t ⊆ s :=
