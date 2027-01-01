@@ -126,7 +126,7 @@ instance Finsupp.mapDomain_tendstoCofinite [TendstoCofinite f] :
     Set.mem_ofPred_eq]
   refine fun y hy ↦ ⟨y.comapDomain e e.injective.injOn, ?_, embDomain_comapDomain ?_⟩
   · rw [← hy, degree_mapDomain]
-    exact degree_comapDomain_le_of_canonicallyOrderedAdd ..
+    exact degree_comapDomain_le_of_isOrdered ..
   · suffices y.support ⊆ s by simpa [e]
     simpa [← hy, mapDomain, sum, Finset.subset_iff, single_apply, s] using
       fun i hi ↦ ⟨i, by simp [hi]⟩

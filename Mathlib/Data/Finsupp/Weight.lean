@@ -275,7 +275,7 @@ theorem degree_mapDomain {τ : Type*} (f : σ → τ) [AddCommMonoid M] (x : σ 
   dsimp [degree_apply]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem degree_comapDomain_le_of_canonicallyOrderedAdd {τ : Type*} {f : σ → τ} [AddCommMonoid M]
+theorem degree_comapDomain_le_of_isOrdered {τ : Type*} {f : σ → τ} [AddCommMonoid M]
     [PartialOrder M] [IsBotZeroClass M] [IsOrderedAddMonoid M] {x : τ →₀ M}
     (hf : Set.InjOn f (f ⁻¹' x.support)) :
       degree (x.comapDomain f hf) ≤ degree x := by
