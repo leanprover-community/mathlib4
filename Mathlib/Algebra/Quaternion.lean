@@ -693,6 +693,98 @@ def starAe : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] ℍ[R,c₁,c₂,c₃]ᵐᵒᵖ wher
 theorem coe_starAe : ⇑(starAe : ℍ[R,c₁,c₂,c₃] ≃ₐ[R] _) = op ∘ star :=
   rfl
 
+/-- The reduced norm `a ↦ (a * star a).re` on a general quaternion algebra
+`ℍ[R, c₁, c₂, c₃]` as a `MonoidWithZeroHom`. -/
+def normSq : ℍ[R,c₁,c₂,c₃] →*₀ R where
+  toFun a := (a * star a).re
+  map_zero' := by simp only [star_zero, zero_mul, re_zero]
+  map_one' := by simp only [star_one, one_mul, re_one]
+  map_mul' p q := coe_injective (c₁ := c₁) (c₂ := c₂) (c₃ := c₃) <| by
+    conv_lhs =>
+      rw [← mul_star_eq_coe, star_mul, mul_assoc, ← mul_assoc q, q.mul_star_eq_coe,
+        coe_commutes, ← mul_assoc, p.mul_star_eq_coe, ← coe_mul]
+
+theorem normSq_def : normSq a = (a * star a).re := rfl
+
+theorem normSq_def' :
+    normSq a = a.re ^ 2 + c₂ * a.re * a.imI - c₁ * a.imI ^ 2
+      - c₃ * a.imJ ^ 2 - c₂ * c₃ * a.imJ * a.imK + c₁ * c₃ * a.imK ^ 2 := by
+  simp only [normSq_def, re_mul, re_star, imI_star, imJ_star, imK_star]
+  ring
+
+@[simp]
+theorem normSq_coe : normSq (x : ℍ[R,c₁,c₂,c₃]) = x ^ 2 := by
+  rw [normSq_def, star_coe, ← coe_mul, re_coe, sq]
+
+@[simp]
+theorem normSq_star : normSq (star a) = normSq a := by
+  simp only [normSq_def, star_star, star_comm_self']
+
+@[norm_cast]
+theorem normSq_natCast (n : ℕ) : normSq (n : ℍ[R,c₁,c₂,c₃]) = (n : R) ^ 2 := by
+  rw [← coe_natCast, normSq_coe]
+
+@[norm_cast]
+theorem normSq_intCast (z : ℤ) : normSq (z : ℍ[R,c₁,c₂,c₃]) = (z : R) ^ 2 := by
+  rw [← coe_intCast, normSq_coe]
+
+@[simp]
+theorem normSq_neg : normSq (-a) = normSq a := by
+  simp only [normSq_def, star_neg, neg_mul_neg]
+
+theorem self_mul_star : a * star a = normSq a := by
+  rw [mul_star_eq_coe, normSq_def]
+
+theorem star_mul_self : star a * a = normSq a := by
+  rw [star_comm_self', self_mul_star]
+
+theorem normSq_smul (r : R) (q : ℍ[R,c₁,c₂,c₃]) : normSq (r • q) = r ^ 2 * normSq q := by
+  simp only [normSq_def', re_smul, imI_smul, imJ_smul, imK_smul, smul_eq_mul]
+  ring
+
+theorem coe_normSq_add :
+    (↑(normSq (a + b)) : ℍ[R,c₁,c₂,c₃]) = ↑(normSq a) + a * star b + b * star a + ↑(normSq b) := by
+  simp only [← self_mul_star, star_add, mul_add, add_mul, add_assoc, add_left_comm]
+
+theorem normSq_add :
+    normSq (a + b) = normSq a + normSq b + 2 * (a * star b).re + c₂ * (a * star b).imI := by
+  have h : a * star b + b * star a = ↑(2 * (a * star b).re + c₂ * (a * star b).imI) := by
+    have hstar : star (a * star b) = b * star a := by simp
+    rw [← hstar, self_add_star']
+  have hre := congr_arg QuaternionAlgebra.re (coe_normSq_add a b)
+  rw [add_assoc (↑(normSq a) : ℍ[R,c₁,c₂,c₃]) (a * star b) (b * star a), h] at hre
+  simp only [re_coe, re_add] at hre
+  rw [hre]
+  ring
+
+theorem coe_normSq_sub :
+    (↑(normSq (a - b)) : ℍ[R,c₁,c₂,c₃]) = ↑(normSq a) - a * star b - b * star a + ↑(normSq b) := by
+  have h := coe_normSq_add a (-b)
+  simp only [← sub_eq_add_neg, star_neg, mul_neg, neg_mul, normSq_neg] at h
+  exact h
+
+theorem normSq_sub :
+    normSq (a - b) = normSq a + normSq b - 2 * (a * star b).re - c₂ * (a * star b).imI := by
+  have h := normSq_add a (-b)
+  simp only [← sub_eq_add_neg, star_neg, mul_neg, re_neg, imI_neg, normSq_neg] at h
+  rw [h]
+
+/-- Generalized parallelogram law for any quaternion algebra `ℍ[R, c₁, c₂, c₃]`. -/
+theorem normSq_add_normSq_sub :
+    normSq (a + b) + normSq (a - b) = 2 * (normSq a + normSq b) := by
+  rw [normSq_add, normSq_sub]
+  ring
+
+/-- An element of a general quaternion algebra `ℍ[R, c₁, c₂, c₃]` is a unit iff its
+reduced norm is a unit in `R`. -/
+theorem isUnit_iff_isUnit_normSq {a : ℍ[R,c₁,c₂,c₃]} : IsUnit a ↔ IsUnit (normSq a) := by
+  constructor
+  · exact IsUnit.map normSq
+  · rintro ⟨u, hu⟩
+    refine ⟨⟨a, ((u⁻¹ : Rˣ) : R) • star a, ?_, ?_⟩, rfl⟩
+    · rw [Algebra.mul_smul_comm, self_mul_star, ← hu, smul_coe, Units.inv_mul, coe_one]
+    · rw [Algebra.smul_mul_assoc, star_mul_self, ← hu, smul_coe, Units.inv_mul, coe_one]
+
 end QuaternionAlgebra
 
 /-- Space of quaternions over a type, denoted as `ℍ[R]`.
