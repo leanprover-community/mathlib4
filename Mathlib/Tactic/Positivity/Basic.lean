@@ -26,7 +26,7 @@ public meta section
 variable {α : Type*}
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Function
+open Lean Meta Qq
 
 section ite
 variable [Zero α] (p : Prop) [Decidable p] {a b : α}
@@ -625,14 +625,14 @@ meta def evalNatSucc : PositivityExt where eval {u α} _zα _ e := do
     pure (.nonzero q(Nat.succ_ne_zero $a))
   | _, _, _ => throwError "not Nat.succ"
 
-/-- Extension for `PNat.val`. -/
-@[positivity PNat.val _]
+/-- Extension for the coercion `ℕ+ → ℕ`. -/
+@[positivity Pos.val _]
 meta def evalPNatVal : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
-  | 0, ~q(ℕ), ~q(PNat.val $a) =>
+  | 0, ~q(ℕ), ~q(Pos.val (α := ℕ) $a) =>
     assertInstancesCommute
     pure (.nonzero q((PNat.pos $a).ne'))
-  | _, _, _ => throwError "not PNat.val"
+  | _, _, _ => throwError "not the coercion ℕ+ → ℕ"
 
 /-- Extension for `Nat.factorial`. -/
 @[positivity Nat.factorial _]

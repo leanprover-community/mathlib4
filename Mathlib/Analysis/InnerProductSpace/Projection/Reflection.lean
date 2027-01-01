@@ -22,7 +22,7 @@ namespace Submodule
 
 section reflection
 
-open Submodule RCLike
+open RCLike
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
@@ -53,9 +53,9 @@ def reflection : E ≃ₗᵢ[𝕜] E :=
       let v := x - w
       have : ⟪v, w⟫ = 0 := starProjection_inner_eq_zero x w w.property
       convert norm_sub_eq_norm_add this
-      · dsimp [reflectionLinearEquiv, v, w]
+      · simp [reflectionLinearEquiv, v, w]
         abel
-      · simp only [v, add_sub_cancel] }
+      · simp [v] }
 
 variable {K}
 

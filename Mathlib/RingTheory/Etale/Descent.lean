@@ -37,7 +37,7 @@ We also provide the corresponding `RingHom.CodescendsAlong` lemmas.
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra
 

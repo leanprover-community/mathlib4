@@ -95,7 +95,7 @@ end X_mem
 
 section X_notMem
 
-variable (hXI : X ∉ I) [I.IsPrime]
+variable [I.IsPrime]
 
 theorem eq_of_le_of_X_notMem_of_fg_of_isPrime {J : Ideal R⟦X⟧} (hJI : J ≤ I) (hXI : X ∉ I)
     (hJ : J.FG) (h' : I.map constantCoeff ≤ J.map constantCoeff) : I = J := by
@@ -191,7 +191,7 @@ lemma fg_iff_of_isPrime : P.FG ↔ (P.map constantCoeff).FG := by
         Finite.insert X <| Finite.image _ S.finite_toSet
       lift insert X <| (C (R := R)) '' S to Finset R⟦X⟧ using this with T hT
       exact ⟨T, hT ▸ H.symm⟩
-    · obtain ⟨T, hT, hT₂, _⟩ := exist_eq_span_eq_ncard_of_X_notMem hX hS S.finite_toSet
+    · obtain ⟨T, hT, hT₂, -⟩ := exist_eq_span_eq_ncard_of_X_notMem hX hS S.finite_toSet
       lift T to Finset R⟦X⟧ using hT₂
       exact ⟨T, hT.symm⟩
 

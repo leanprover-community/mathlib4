@@ -26,7 +26,7 @@ lemmas about preimages and images of all intervals. We also prove a few lemmas a
 
 public section
 
-open Pointwise
+open scoped Pointwise
 
 open scoped Interval
 
@@ -210,7 +210,7 @@ lemma inv_Ioo (a b : α) : (Ioo a b)⁻¹ = Ioo b⁻¹ a⁻¹ := by simp [← Io
 
 @[to_additive]
 lemma Icc_div_Icc_subset (a b c d : α) : Icc a b / Icc c d ⊆ Icc (a / d) (b / c) := by
-  simp only [div_eq_mul_inv, inv_Icc, Icc_mul_Icc_subset]
+  simp [div_eq_mul_inv, Icc_mul_Icc_subset]
 
 @[deprecated (since := "2026-11-22"), to_additive existing Icc_sub_Icc_subset]
 alias Icc_div_Icc_subset' := Set.Icc_div_Icc_subset
@@ -703,7 +703,7 @@ instead of depending on commutativity.
 
 section CommGroupWithZero
 
-variable {G₀ : Type*} [CommGroupWithZero G₀] [PartialOrder G₀] [PosMulReflectLT G₀] {a b c : G₀}
+variable {G₀ : Type*} [CommGroupWithZero G₀] [PartialOrder G₀] [PosMulReflectLT G₀] {c : G₀}
 
 @[simp]
 theorem preimage_const_mul_Iic₀ (a : G₀) (h : 0 < c) : (c * ·) ⁻¹' Iic a = Iic (a / c) :=

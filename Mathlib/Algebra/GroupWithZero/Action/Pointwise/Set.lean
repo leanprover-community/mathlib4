@@ -62,7 +62,7 @@ lemma zero_mem_smul_set (h : (0 : β) ∈ t) : (0 : β) ∈ a • t := ⟨0, h, 
 end SMulZeroClass
 section SMulWithZero
 
-variable [Zero α] [Zero β] [SMulWithZero α β] {s : Set α} {t : Set β}
+variable [Zero α] [Zero β] [SMulWithZero α β] {t : Set β}
 
 /-!
 Note that we have neither `SMulWithZero α (Set β)` nor `SMulWithZero (Set α) (Set β)`
@@ -76,7 +76,7 @@ lemma Nonempty.zero_smul (ht : t.Nonempty) : (0 : Set α) • t = 0 :=
 
 /-- A nonempty set is scaled by zero to the singleton set containing 0. -/
 @[simp] lemma zero_smul_set {s : Set β} (h : s.Nonempty) : (0 : α) • s = (0 : Set β) := by
-  simp only [← image_smul, zero_smul, h.image_const, singleton_zero]
+  simp [← image_smul, h.image_const, singleton_zero]
 
 lemma zero_smul_set_subset (s : Set β) : (0 : α) • s ⊆ 0 :=
   image_subset_iff.2 fun x _ ↦ zero_smul α x

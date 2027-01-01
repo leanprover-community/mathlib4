@@ -27,8 +27,6 @@ monoid action, group action
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
-
 variable {G M A α : Type*}
 
 /-! ### Tautological actions -/

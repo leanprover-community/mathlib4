@@ -24,7 +24,7 @@ This file defines unoriented angles in Euclidean affine spaces.
 
 noncomputable section
 
-open Real
+open scoped Real
 
 namespace EuclideanGeometry
 
@@ -66,7 +66,7 @@ theorem _root_.AffineSubspace.angle_coe {s : AffineSubspace ℝ P} (p₁ p₂ p�
 @[simp] lemma angle_homothety (p p₁ p₂ p₃ : P) {r : ℝ} (h : r ≠ 0) :
     ∠ (AffineMap.homothety p r p₁) (AffineMap.homothety p r p₂) (AffineMap.homothety p r p₃) =
       ∠ p₁ p₂ p₃ := by
-  simp_rw [angle, ← AffineMap.linear_apply_vsub, AffineMap.homothety_linear, LinearMap.smul_apply,
+  simp_rw [angle, ← AffineMap.linear_apply_vsub, AffineMap.homothety_linear, smul_apply,
     LinearMap.id_coe, id_eq]
   rcases h.lt_or_gt with hlt | hlt <;> simp [hlt, -neg_vsub_eq_vsub_rev]
 
@@ -174,7 +174,7 @@ theorem angle_eq_zero_of_angle_eq_pi_right {p₁ p₂ p₃ : P} (h : ∠ p₁ p�
 theorem angle_eq_angle_of_angle_eq_pi (p₁ : P) {p₂ p₃ p₄ : P} (h : ∠ p₂ p₃ p₄ = π) :
     ∠ p₁ p₂ p₃ = ∠ p₁ p₂ p₄ := by
   unfold angle at *
-  rcases angle_eq_pi_iff.1 h with ⟨_, ⟨r, ⟨hr, hpr⟩⟩⟩
+  rcases angle_eq_pi_iff.1 h with ⟨-, ⟨r, ⟨hr, hpr⟩⟩⟩
   rw [eq_comm]
   replace hpr : (-r + 1) • (p₃ -ᵥ p₂) = p₄ -ᵥ p₂ := by
     rw [add_smul, ← neg_vsub_eq_vsub_rev p₂ p₃, smul_neg, neg_smul, ← hpr]
@@ -190,7 +190,7 @@ nonrec theorem angle_add_angle_eq_pi_of_angle_eq_pi (p₁ : P) {p₂ p₃ p₄ :
   unfold angle
   exact angle_add_angle_eq_pi_of_angle_eq_pi _ h
 
-/-- **Vertical Angles Theorem**: angles opposite each other, formed by two intersecting straight
+/-- *Vertical Angles Theorem*: angles opposite each other, formed by two intersecting straight
 lines, are equal. -/
 theorem angle_eq_angle_of_angle_eq_pi_of_angle_eq_pi {p₁ p₂ p₃ p₄ p₅ : P} (hapc : ∠ p₁ p₅ p₃ = π)
     (hbpd : ∠ p₂ p₅ p₄ = π) : ∠ p₁ p₅ p₂ = ∠ p₃ p₅ p₄ := by

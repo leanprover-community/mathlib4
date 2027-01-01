@@ -43,10 +43,8 @@ noncomputable section
 
 open Polynomial
 
-open Finset
-
-variable {M N G R S F : Type*}
-variable [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
+variable {M N R S F : Type*}
+variable [CommMonoid M] [CommMonoid N]
 
 section rootsOfUnity
 
@@ -105,7 +103,7 @@ theorem rootsOfUnity_le_of_dvd (h : k ∣ l) : rootsOfUnity k M ≤ rootsOfUnity
   simp_all only [mem_rootsOfUnity, pow_mul, one_pow]
 
 theorem map_rootsOfUnity (f : Mˣ →* Nˣ) (k : ℕ) : (rootsOfUnity k M).map f ≤ rootsOfUnity k N := by
-  rintro _ ⟨ζ, h, rfl⟩
+  rintro - ⟨ζ, h, rfl⟩
   simp_all only [← map_pow, mem_rootsOfUnity, SetLike.mem_coe, map_one]
 
 instance : Subsingleton (rootsOfUnity 1 M) := by simp [subsingleton_iff]

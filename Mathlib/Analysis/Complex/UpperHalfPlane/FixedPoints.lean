@@ -30,7 +30,7 @@ on the upper half-plane.
 -/
 
 open Matrix
-open scoped MatrixGroups ComplexConjugate
+open scoped MatrixGroups
 
 public noncomputable section
 

@@ -38,7 +38,7 @@ and Chris Hughes (on an earlier repository).
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 * {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 -/
 
@@ -61,7 +61,7 @@ namespace PrimeSpectrum
 section CommSemiRing
 
 variable [CommSemiring R] [CommSemiring S]
-variable {R S}
+variable {R}
 
 lemma nonempty_iff_nontrivial : Nonempty (PrimeSpectrum R) ↔ Nontrivial R := by
   refine ⟨fun ⟨p⟩ ↦ ⟨0, 1, fun h ↦ p.isPrime.ne_top ?_⟩, fun h ↦ ?_⟩
@@ -82,7 +82,7 @@ instance [Subsingleton R] : IsEmpty (PrimeSpectrum R) :=
 lemma nontrivial (p : PrimeSpectrum R) : Nontrivial R :=
   nonempty_iff_nontrivial.mp ⟨p⟩
 
-variable (R S)
+variable (R)
 
 theorem range_asIdeal : Set.range PrimeSpectrum.asIdeal = {J : Ideal R | J.IsPrime} :=
   Set.ext fun J ↦
@@ -104,10 +104,10 @@ noncomputable def primeSpectrumProd :
         constructor
         · rintro (⟨I, hI⟩ | ⟨J, hJ⟩) (⟨I', hI'⟩ | ⟨J', hJ'⟩) h <;>
           simp only [mk.injEq, Ideal.prod_inj, primeSpectrumProdOfSum] at h
-          · simp only [h]
+          · simp [h]
           · exact False.elim (hI.ne_top h.left)
           · exact False.elim (hJ.ne_top h.right)
-          · simp only [h]
+          · simp [h]
         · rintro ⟨I, hI⟩
           rcases (Ideal.ideal_prod_prime I).mp hI with (⟨p, ⟨hp, rfl⟩⟩ | ⟨p, ⟨hp, rfl⟩⟩)
           · exact ⟨Sum.inl ⟨p, hp⟩, rfl⟩
@@ -282,7 +282,7 @@ theorem zeroLocus_empty_of_one_mem {s : Set R} (h : (1 : R) ∈ s) : zeroLocus s
 
 @[simp]
 theorem zeroLocus_singleton_one : zeroLocus ({1} : Set R) = ∅ :=
-  zeroLocus_empty_of_one_mem (Set.mem_singleton (1 : R))
+  zeroLocus_empty_of_one_mem (Set.mem_singleton_self (1 : R))
 
 theorem zeroLocus_empty_iff_eq_top {I : Ideal R} : zeroLocus (I : Set R) = ∅ ↔ I = ⊤ := by
   constructor
@@ -330,7 +330,7 @@ theorem zeroLocus_iUnion₂ {ι : Sort*} {κ : (i : ι) → Sort*} (s : ∀ i, �
   (gc_set R).l_iSup₂
 
 theorem zeroLocus_bUnion (s : Set (Set R)) :
-    zeroLocus (⋃ s' ∈ s, s' : Set R) = ⋂ s' ∈ s, zeroLocus s' := by simp only [zeroLocus_iUnion]
+    zeroLocus (⋃ s' ∈ s, s' : Set R) = ⋂ s' ∈ s, zeroLocus s' := by simp [zeroLocus_iUnion]
 
 theorem vanishingIdeal_iUnion {ι : Sort*} (t : ι → Set (PrimeSpectrum R)) :
     vanishingIdeal (⋃ i, t i) = ⨅ i, vanishingIdeal (t i) :=

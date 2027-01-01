@@ -6,7 +6,6 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.Positivity.Basic
 
@@ -53,12 +52,12 @@ overengineering basic definitions is likely to hinder user experience.
 -- TODO
 -- assert_not_exists Ring
 
-open Function Nat
+open Function
 
 variable {𝕜 α β : Type*} [Fintype α] [Fintype β]
 
 namespace Finset
-variable {s t : Finset α} {a b : α}
+variable {s t : Finset α} {a : α}
 
 /--
 Density of a finset.

@@ -28,7 +28,8 @@ for terms in `SSet.Homotopy f g` which involve a morphism `X ⊗ Δ[1] ⟶ Y`.
 
 universe u
 
-open CategoryTheory Simplicial
+open CategoryTheory
+open scoped Simplicial
 
 namespace SSet
 

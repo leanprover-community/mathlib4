@@ -38,7 +38,8 @@ integrable
 
 noncomputable section
 
-open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
+open ENNReal Filter MeasureTheory Set TopologicalSpace
+open scoped NNReal
 
 open scoped Topology
 
@@ -601,7 +602,7 @@ theorem Integrable.abs {β}
 
 -- TODO: generalise the following lemmas to eNorm classes
 
-/-- **Hölder's inequality for integrable functions**: the scalar multiplication of an integrable
+/-- *Hölder's inequality for integrable functions*: the scalar multiplication of an integrable
 vector-valued function by a scalar function with finite essential supremum is integrable. -/
 theorem Integrable.essSup_smul {R : Type*} [NormedRing R] [Module R β] [IsBoundedSMul R β]
     {f : α → β} (hf : Integrable f μ) {g : α → R}
@@ -772,13 +773,13 @@ theorem ofReal_toReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < 
     (fun x => ENNReal.ofReal (f x).toReal) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp only [hx.ne, ofReal_toReal, Ne, not_false_iff]
+  simp [hx.ne, Ne]
 
 theorem coe_toNNReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < ∞) :
     (fun x => ((f x).toNNReal : ℝ≥0∞)) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp only [hx.ne, Ne, not_false_iff, coe_toNNReal]
+  simp [hx.ne, Ne]
 
 section count
 
@@ -820,7 +821,7 @@ theorem integrable_withDensity_iff_integrable_coe_smul {f : α → ℝ≥0} (hf 
     rw [lintegral_withDensity_eq_lintegral_mul₀' hf.coe_nnreal_ennreal.aemeasurable]
     · simp [eNorm_smul]
     · simpa [aemeasurable_withDensity_ennreal_iff hf, eNorm_smul] using H.eNorm
-  · simp only [Integrable, aestronglyMeasurable_withDensity_iff hf, H, false_and]
+  · simp [Integrable, aestronglyMeasurable_withDensity_iff hf, H]
 
 theorem integrable_withDensity_iff_integrable_smul {f : α → ℝ≥0} (hf : Measurable f) {g : α → E} :
     Integrable g (μ.withDensity fun x => f x) ↔ Integrable (fun x => f x • g x) μ :=
@@ -898,7 +899,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     intro x hu hv huv h' h''
     rw [huv, h', Pi.add_apply, hu, hv]
     rcases eq_or_ne (f x) 0 with (hx | hx)
-    · simp only [hx, zero_smul, add_zero]
+    · simp [hx]
     · rw [h'' _, Pi.add_apply, smul_add]
       simpa
   map_smul' := by
@@ -911,7 +912,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     intro x h h' h'' h'''
     rw [RingHom.id_apply, h', h'', Pi.smul_apply, h''']
     rcases eq_or_ne (f x) 0 with (hx | hx)
-    · simp only [hx, zero_smul, smul_zero]
+    · simp [hx]
     · rw [h _, smul_comm, Pi.smul_apply]
       simpa
   norm_map' := by
@@ -1057,7 +1058,7 @@ end NormedSpaceOverCompleteField
 
 section NormedRing
 
-variable {𝕜 : Type*} [NormedRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.const_mul {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1115,7 +1116,7 @@ end NormedRing
 
 section NormedDivisionRing
 
-variable {𝕜 : Type*} [NormedDivisionRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.div_const {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1206,8 +1207,6 @@ end restrict
 end MeasureTheory
 
 section ContinuousLinearMap
-
-open MeasureTheory
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H]
   {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']

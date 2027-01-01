@@ -27,8 +27,6 @@ universe u v
 
 open Algebra Polynomial Nat IsPrimitiveRoot PowerBasis
 
-open scoped Polynomial Cyclotomic
-
 namespace IsPrimitiveRoot
 
 variable {n : ℕ} [NeZero n] {K : Type u} [Field K] [CharZero K] {ζ : K}

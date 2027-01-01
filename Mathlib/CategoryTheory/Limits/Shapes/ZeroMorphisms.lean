@@ -33,8 +33,6 @@ noncomputable section
 
 universe w v v' u u'
 
-open CategoryTheory
-
 open CategoryTheory.Category
 
 namespace CategoryTheory.Limits
@@ -106,7 +104,7 @@ instance : Subsingleton (HasZeroMorphisms C) :=
 
 end HasZeroMorphisms
 
-open Opposite HasZeroMorphisms
+open Opposite
 
 instance hasZeroMorphismsOpposite [HasZeroMorphisms C] : HasZeroMorphisms Cᵒᵖ where
   zero X Y := ⟨(0 : unop Y ⟶ unop X).op⟩
@@ -169,9 +167,9 @@ theorem eq_zero_of_src {X Y : C} (o : IsZero X) (f : X ⟶ Y) : f = 0 :=
 theorem iff_id_eq_zero (X : C) : IsZero X ↔ 𝟙 X = 0 :=
   ⟨fun h => h.eq_of_src _ _, fun h =>
     ⟨fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp only⟩⟩,
+        rw [← id_comp f, ← id_comp (0 : X ⟶ Y), h, zero_comp, zero_comp]; simp⟩⟩,
     fun Y => ⟨⟨⟨0⟩, fun f => by
-        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp only ⟩⟩⟩⟩
+        rw [← comp_id f, ← comp_id (0 : Y ⟶ X), h, comp_zero, comp_zero]; simp ⟩⟩⟩⟩
 
 @[to_dual (reorder := X Y)]
 theorem of_epi_zero (X Y : C) [Epi (0 : X ⟶ Y)] : IsZero Y :=
@@ -227,7 +225,7 @@ namespace HasZeroObject
 
 variable [HasZeroObject C]
 
-open ZeroObject
+open scoped ZeroObject
 
 /--
 A category with a zero object has zero morphisms.
@@ -246,12 +244,12 @@ def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
     change ((default : X ⟶ 0) ≫ default) ≫ f = (default : X ⟶ 0) ≫ default
     rw [Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
   comp_zero {X Y} f Z := by
     change f ≫ (default : Y ⟶ 0) ≫ default = (default : X ⟶ 0) ≫ default
     rw [← Category.assoc]
     congr
-    simp only [eq_iff_true_of_subsingleton]
+    simp [eq_iff_true_of_subsingleton]
 
 section HasZeroMorphisms
 
@@ -271,14 +269,12 @@ theorem zeroIsoInitial_inv : zeroIsoInitial.inv = (0 : ⊥_ C ⟶ 0) := by ext
 
 end HasZeroMorphisms
 
-open ZeroObject
-
 instance {B : Type*} [Category* B] : HasZeroObject (B ⥤ C) :=
   (((CategoryTheory.Functor.const B).obj (0 : C)).isZero fun _ => isZero_zero _).hasZeroObject
 
 end HasZeroObject
 
-open ZeroObject
+open scoped ZeroObject
 
 @[simp, to_dual self]
 theorem IsZero.map [HasZeroObject D] [HasZeroMorphisms D] {F : C ⥤ D} (hF : IsZero F) {X Y : C}
@@ -298,8 +294,6 @@ theorem _root_.CategoryTheory.zero_map [HasZeroObject D] [HasZeroMorphisms D] {X
 section
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
-
-open ZeroObject
 
 @[simp]
 theorem id_zero : 𝟙 (0 : C) = (0 : (0 : C) ⟶ 0) := by apply HasZeroObject.from_zero_ext
@@ -390,8 +384,6 @@ def isIsoZeroSelfEquiv (X : C) : IsIso (0 : X ⟶ X) ≃ 𝟙 X = 0 := by simpa 
 
 variable [HasZeroObject C]
 
-open ZeroObject
-
 /-- A zero morphism `0 : X ⟶ Y` is an isomorphism if and only if
 `X` and `Y` are isomorphic to the zero object.
 -/
@@ -458,8 +450,6 @@ theorem comp_factorThruImage_eq_zero {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} [Ha
   zero_of_comp_mono (image.ι g) <| by simp [h]
 
 variable [HasZeroObject C]
-
-open ZeroObject
 
 /-- The zero morphism has a `MonoFactorisation` through the zero object.
 -/

@@ -29,7 +29,7 @@ a suitable measure).
 
 open Filter
 
-open scoped Manifold ContDiff MatrixGroups Topology
+open scoped Manifold ContDiff Topology
 
 variable {n : ℕ∞ω}
 
@@ -54,10 +54,10 @@ lemma contMDiffAt_ofComplex {z : ℂ} (hz : 0 < z.im) : CMDiffAt n ofComplex z :
   constructor
   · -- continuity at z
     rw [ContinuousAt, nhds_induced, tendsto_comap_iff]
-    refine Tendsto.congr' (eventuallyEq_coe_comp_ofComplex hz).symm ?_
+    refine Tendsto.congr' (coe_comp_ofComplex_eventuallyEq_id hz).symm ?_
     simpa [ofComplex_apply_of_im_pos hz] using! tendsto_id
   · -- smoothness in local chart
-    simpa using! contDiffAt_id.congr_of_eventuallyEq (eventuallyEq_coe_comp_ofComplex hz)
+    simpa using! contDiffAt_id.congr_of_eventuallyEq (coe_comp_ofComplex_eventuallyEq_id hz)
 
 lemma mdifferentiableAt_ofComplex {z : ℂ} (hz : 0 < z.im) : MDiffAt ofComplex z :=
   (contMDiffAt_ofComplex hz).mdifferentiableAt one_ne_zero
