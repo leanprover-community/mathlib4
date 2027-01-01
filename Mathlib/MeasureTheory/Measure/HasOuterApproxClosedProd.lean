@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characterization of a finite measure by the integrals of products of bounded functions
 
@@ -59,7 +56,7 @@ bounded continuous function, product measure
 public section
 
 open BoundedContinuousFunction MeasureTheory Filter Set ENNReal NNReal MeasurableSpace
-open scoped Topology ENNReal NNReal
+open scoped Topology
 
 namespace Measure
 

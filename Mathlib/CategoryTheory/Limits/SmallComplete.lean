@@ -20,7 +20,7 @@ we instead show that the homsets are subsingleton.
 
 ## References
 
-* https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic
+* {url}`https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic`
 
 ## Tags
 
@@ -31,9 +31,9 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
-open Cardinal
+open scoped Cardinal
 
 universe u
 

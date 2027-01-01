@@ -14,10 +14,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Normed.Module.Completion
 
 import Mathlib.Analysis.Analytic.Within
-import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Fréchet derivatives of analytic functions.
@@ -378,7 +374,7 @@ protected theorem AnalyticOn.fderivWithin (h : AnalyticOn 𝕜 f s) (hu : Unique
     AnalyticOn 𝕜 (fderivWithin 𝕜 f s) s := by
   intro x hx
   rcases h x hx with ⟨p, r, hr⟩
-  refine ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
+  exact ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
 
 /-- If a function is analytic on a set `s`, so are its successive Fréchet derivative within this
 set. Note that this theorem does not require completeness of the space. -/
@@ -443,7 +439,7 @@ end fderiv
 
 section deriv
 
-variable {p : FormalMultilinearSeries 𝕜 𝕜 F} {r : ℝ≥0∞}
+variable {p : FormalMultilinearSeries 𝕜 𝕜 F}
 variable {f : 𝕜 → F} {x : 𝕜} {s : Set 𝕜}
 
 protected theorem HasFPowerSeriesAt.hasStrictDerivAt (h : HasFPowerSeriesAt f p x) :
@@ -601,7 +597,7 @@ theorem changeOriginSeries_support {k l : ℕ} (h : k + l ≠ Fintype.card ι) :
     simp_rw [FormalMultilinearSeries.changeOriginSeriesTerm,
       toFormalMultilinearSeries, dite_eq_right h.symm, LinearIsometryEquiv.map_zero]
 
-variable {n : WithTop ℕ∞} (x : ∀ i, E i)
+variable (x : ∀ i, E i)
 
 open Finset in
 theorem changeOrigin_toFormalMultilinearSeries [DecidableEq ι] :
@@ -773,7 +769,7 @@ theorem hasFTaylorSeriesUpTo_iteratedFDeriv :
     by_cases hke : k ∈ Set.range e
     · simp only [hke, ↓reduceDIte]
       split_ifs with hkf
-      · simp only [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke, Fin.cons_succ]
+      · simp [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke]
       · obtain rfl : k = e 0 := by
           rcases hke with ⟨j, rfl⟩
           simpa using hkf
@@ -848,7 +844,7 @@ end FormalMultilinearSeries
 
 namespace HasFPowerSeriesOnBall
 
-open FormalMultilinearSeries ENNReal Nat
+open FormalMultilinearSeries Nat
 
 variable {p : FormalMultilinearSeries 𝕜 E F} {f : E → F} {x : E} {r : ℝ≥0∞}
   (h : HasFPowerSeriesOnBall f p x r) (y : E)
@@ -857,8 +853,6 @@ include h in
 theorem iteratedFDeriv_zero_apply_diag : iteratedFDeriv 𝕜 0 f x = p 0 := by
   ext
   simpa using (coeff_zero h _).symm
-
-open ContinuousLinearMap
 
 private theorem factorial_smul' {n : ℕ} : ∀ {F : Type max u v} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [CompleteSpace F] {p : FormalMultilinearSeries 𝕜 E F}

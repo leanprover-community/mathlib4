@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.Translate.Core
 public import Mathlib.Tactic.Translate.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tagging of unfold boundaries for translation attributes
 
@@ -23,7 +20,7 @@ meta section
 
 namespace Mathlib.Tactic.Translate
 
-open Lean Meta Elab Command Term UnfoldBoundary
+open Lean Meta Elab Command Term
 
 /-- There are 3 kinds of casting functions for a definition `foo := body`:
 1. Equality: `foo = body`

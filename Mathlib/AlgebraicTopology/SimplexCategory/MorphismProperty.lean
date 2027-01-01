@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of morphisms in the simplex category
 
@@ -22,7 +19,7 @@ We first prove the stamentes in `SimplexCategory.Truncated d`, and then in `Simp
 
 public section
 
-open CategoryTheory Simplicial
+open CategoryTheory
 
 namespace SimplexCategory
 

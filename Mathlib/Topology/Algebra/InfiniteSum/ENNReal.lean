@@ -10,11 +10,6 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.Bound
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sums in extended nonnegative reals
 
@@ -31,9 +26,7 @@ these sums.
 
 public section
 
-open Set Function
-
-open Filter Function Metric Set
+open Filter Function Set
 
 open scoped Topology Finset ENNReal NNReal
 
@@ -41,7 +34,7 @@ variable {α : Type*} {β : Type*} {γ : Type*}
 
 namespace ENNReal
 
-variable {a b : ℝ≥0∞} {r : ℝ≥0} {x : ℝ≥0∞} {ε : ℝ≥0∞}
+variable {a : ℝ≥0∞} {r : ℝ≥0}
 
 section tsum
 
@@ -180,10 +173,9 @@ protected theorem lt_top_of_tsum_ne_top {a : α → ℝ≥0∞} (tsum_ne_top : �
   contrapose! tsum_ne_top with h
   exact tsum_eq_top_of_eq_top ⟨j, top_unique h⟩
 
-@[simp]
+@[deprecated tsum_top +typeChanged (since := "2026-12-26")]
 protected theorem tsum_top [Nonempty α] : ∑' _ : α, ∞ = ∞ :=
-  let ⟨a⟩ := ‹Nonempty α›
-  tsum_eq_top_of_eq_top ⟨a, rfl⟩
+  tsum_top
 
 theorem tsum_const_eq_top_of_ne_zero {α : Type*} [Infinite α] {c : ℝ≥0∞} (hc : c ≠ 0) :
     ∑' _ : α, c = ∞ := by
@@ -318,7 +310,7 @@ protected theorem tsum_eq_add_tsum_ite {f : β → ℝ≥0∞} (b : β) :
 
 theorem tsum_add_one_eq_top {f : ℕ → ℝ≥0∞} (hf : ∑' n, f n = ∞) (hf0 : f 0 ≠ ∞) :
     ∑' n, f (n + 1) = ∞ := by
-  rw [tsum_eq_zero_add' CompleteLattice.summable, add_eq_top] at hf
+  rw [tsum_eq_zero_add CompleteLattice.summable, add_eq_top] at hf
   exact hf.resolve_left hf0
 
 /-- A sum of extended nonnegative reals which is finite can have only finitely many terms

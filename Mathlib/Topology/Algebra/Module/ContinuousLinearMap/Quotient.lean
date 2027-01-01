@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear maps and quotient topological modules
 
@@ -41,8 +38,6 @@ variable {R R₂ : Type*} [Ring R] [Ring R₂] {σ : R →+* R₂} {M M₂ : Typ
   [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [TopologicalSpace M₂] [AddCommGroup M₂] [Module R₂ M₂]
   (S : Submodule R M)
-
-open ContinuousLinearMap
 
 /-- `Submodule.mkQ` as a `ContinuousLinearMap`. -/
 def mkQL : M →L[R] M ⧸ S where
@@ -79,6 +74,10 @@ theorem coe_liftQL (f : M →SL[σ] M₂) (h : S ≤ f.ker) :
 theorem liftQL_apply (f : M →SL[σ] M₂) (h : S ≤ f.ker) (x : M ⧸ S) :
     S.liftQL f h x = S.liftQ f.toLinearMap h x := by
   simp
+
+@[simp]
+theorem liftQL_comp_mkQL (f : M →SL[σ] M₂) (h : S ≤ f.ker) : (S.liftQL f h).comp S.mkQL = f :=
+  rfl
 
 end Ring
 

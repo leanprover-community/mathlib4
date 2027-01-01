@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse of the sinh function
 
@@ -44,7 +41,7 @@ arsinh, arcsinh, argsinh, asinh, sinh injective, sinh bijective, sinh surjective
 
 noncomputable section
 
-open Function Filter Set
+open Function Set
 
 open scoped Topology
 

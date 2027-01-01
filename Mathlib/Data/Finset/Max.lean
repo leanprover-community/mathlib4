@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Finset.Lattice.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maximum and minimum of finite sets
 -/
@@ -18,7 +15,7 @@ set_option doc.verso.suggestions false
 
 assert_not_exists IsOrderedMonoid MonoidWithZero
 
-open Function Multiset OrderDual
+open OrderDual
 
 variable {α β ι : Type*}
 
@@ -349,7 +346,7 @@ end MaxMin
 
 section MaxMinInductionValue
 
-variable [LinearOrder α] [LinearOrder β]
+variable [LinearOrder α]
 
 /-- Induction principle for `Finset`s in any type from which a given function `f` maps to a linearly
 ordered type : a predicate is true on all `s : Finset α` provided that:

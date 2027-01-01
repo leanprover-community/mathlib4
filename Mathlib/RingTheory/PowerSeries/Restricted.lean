@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Restricted
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Univariate restricted power series
 
@@ -22,7 +19,7 @@ real number `c` if `‖coeff t f‖ * c ^ t → 0` under the cofinite filter.
 namespace PowerSeries
 
 open Filter
-open scoped Topology Pointwise
+open scoped Topology
 
 variable {R : Type*} [NormedRing R] (c : ℝ) (f : PowerSeries R)
 

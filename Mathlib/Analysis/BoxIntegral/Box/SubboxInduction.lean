@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.BoxIntegral.Box.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induction on subboxes
 
@@ -43,7 +40,7 @@ namespace BoxIntegral
 
 namespace Box
 
-variable {ι : Type*} {I J : Box ι}
+variable {ι : Type*} {I : Box ι}
 
 open scoped Classical in
 /-- For a box `I`, the hyperplanes passing through its center split `I` into `2 ^ card ι` boxes.

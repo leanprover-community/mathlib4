@@ -25,16 +25,16 @@ Using this, we prove Mahler's theorem, showing that for any continuous function 
 converges (uniformly) to `f`, and this construction defines a Banach-space isomorphism between
 `C(ℤ_[p], E)` and the space of sequences `ℕ → E` tending to 0.
 
-For this, we follow the argument of Bojanić [bojanic74].
+For this, we follow the argument of {cite "bojanic74"}[Bojanić 1974].
 
 The formalisation of Mahler's theorem presented here is based on code written by Giulio Caflisch
 for his bachelor's thesis at ETH Zürich.
 
 ## References
 
-* [R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous functions of a
-  p-adic variable by polynomials_][bojanic74]
-* [P. Colmez, _Fonctions d'une variable p-adique_][colmez2010]
+* {cite "bojanic74"}[R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous
+  functions of a p-adic variable by polynomials_]
+* {cite "colmez2010"}[P. Colmez, _Fonctions d'une variable p-adique_]
 
 ## Tags
 
@@ -94,7 +94,7 @@ end PadicInt
 
 /--
 The `k`-th Mahler basis function, i.e. the unique continuous function `ℤ_[p] → ℤ_[p]`
-agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See [colmez2010], §1.2.1.
+agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See {cite "colmez2010"}[Colmez 2010], §1.2.1.
 -/
 noncomputable def mahler (k : ℕ) : C(ℤ_[p], ℤ_[p]) where
   toFun x := Ring.choose x k
@@ -122,8 +122,9 @@ lemma IsUltrametricDist.norm_fwdDiff_iter_apply_le [TopologicalSpace M] [Compact
   refine norm_sum_le_of_forall_le_of_nonneg (norm_nonneg f) fun i _ ↦ ?_
   exact (norm_zsmul_le _ _).trans (f.norm_coe_le_norm _)
 
-/-- First step in Bojanić's proof of Mahler's theorem (equation (10) of [bojanic74]): rewrite
-`Δ^[n + R] f 0` in a shape that makes it easy to bound `p`-adically. -/
+/-- First step in Bojanić's proof of Mahler's theorem (equation (10) of
+{cite "bojanic74"}[Bojanić 1974]): rewrite `Δ^[n + R] f 0` in a shape that
+makes it easy to bound `p`-adically. -/
 private lemma bojanic_mahler_step1 [AddCommMonoidWithOne M] [AddCommGroup G] (f : M → G)
     (n : ℕ) {R : ℕ} (hR : 1 ≤ R) :
     Δ_[1]^[n + R] f 0 = -∑ j ∈ range (R - 1), R.choose (j + 1) • Δ_[1]^[n + (j + 1)] f 0 +
@@ -150,9 +151,10 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type*}
   [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E]
 
 /--
-Second step in Bojanić's proof of Mahler's theorem (equation (11) of [bojanic74]): show that values
-`Δ_[1]^[n + p ^ t] f 0` for large enough `n` are bounded by the max of `(‖f‖ / p ^ s)` and `1 / p`
-times a sup over values for smaller `n`.
+Second step in Bojanić's proof of Mahler's theorem (equation (11) of
+{cite "bojanic74"}[Bojanić 1974]): show that values `Δ_[1]^[n + p ^ t] f 0`
+for large enough `n` are bounded by the max of `(‖f‖ / p ^ s)` and `1 / p` times a sup over values
+for smaller `n`.
 
 We use `nnNorm`s on the RHS since `Finset.sup` requires an order with a bottom element.
 -/
@@ -257,7 +259,7 @@ lemma norm_mahlerTerm : ‖(mahlerTerm a n : C(ℤ_[p], E))‖ = ‖a‖ := by
   apply le_antisymm
   · -- Show all values have norm ≤ 1
     rw [ContinuousMap.norm_le_of_nonempty]
-    refine fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
+    exact fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
   · -- Show norm 1 is attained at `x = k`
     refine le_trans ?_ <| (mahlerTerm a n).norm_coe_le_norm n
     simp [mahlerTerm_apply, mahler_natCast_eq]
@@ -328,7 +330,7 @@ lemma fwdDiff_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) (n) :
       Finset.mem_range, lt_add_iff_pos_right, zero_lt_one, ↓reduceIte]
 
 /--
-**Mahler's theorem**: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
+*Mahler's theorem*: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
 Mahler series with coefficients `n ↦ Δ_[1]^[n] f 0` converges to the original function `f`.
 -/
 lemma hasSum_mahler (f : C(ℤ_[p], E)) : HasSum (fun n ↦ mahlerTerm (Δ_[1]^[n] f 0) n) f := by
@@ -402,7 +404,7 @@ theorem dense_span_mahler : Dense (span R
 lemma ext_mahler {μ : C(ℤ_[p], R) →L[R] R}
     (hμ : ∀ n, μ ((mahler n : C(ℤ_[p], ℤ_[p])) • 1) = 0) : μ = 0 := by
   apply ContinuousLinearMap.ext_on dense_span_mahler
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   simpa using hμ n
 
 end DenseSpan

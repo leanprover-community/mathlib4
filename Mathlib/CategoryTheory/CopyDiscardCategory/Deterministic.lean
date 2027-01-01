@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deterministic Morphisms in Copy-Discard Categories
 
@@ -41,7 +38,7 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory ComonObj
+open scoped MonoidalCategory ComonObj
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory.{v} C] [CopyDiscardCategory.{v} C]
 

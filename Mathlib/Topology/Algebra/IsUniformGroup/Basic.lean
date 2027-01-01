@@ -29,13 +29,14 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 
 noncomputable section
 
-open Filter Pointwise
+open Filter
+open scoped Pointwise
 
 open scoped Uniformity Topology
 
 section IsUniformGroup
 
-open Filter Set
+open Set
 
 variable {α : Type*} {β : Type*}
 
@@ -46,7 +47,7 @@ theorem isUniformEmbedding_translate_mul (a : α) : IsUniformEmbedding fun x : �
   { comap_uniformity := by
       nth_rw 1 [← uniformity_translate_mul a, comap_map]
       rintro ⟨p₁, p₂⟩ ⟨q₁, q₂⟩
-      simp only [Prod.mk.injEq, mul_left_inj, imp_self]
+      simp
     injective := mul_left_injective a }
 
 section Cauchy
@@ -427,7 +428,7 @@ theorem tendstoLocallyUniformlyOn_iff [TopologicalSpace α] (F : ι → α → G
 
 end IsTopologicalGroup
 
-open Filter Set Function
+open Set
 
 section
 
@@ -539,8 +540,6 @@ private theorem extend_Z_bilin_key (x₀ : α) (y₀ : γ) : ∃ U ∈ comap e (
   have h₄ := H x₁ x₁_in x xU₁ y yV₁ y' y'V₁
   exact W4 h₁ h₂ h₃ h₄
 
-open IsDenseInducing
-
 variable [T0Space G] [CompleteSpace G]
 
 /-- Bourbaki GT III.6.5 Theorem I:
@@ -581,17 +580,16 @@ section CompleteQuotient
 
 universe u
 
-open TopologicalSpace
-
 /-- The quotient `G ⧸ N` of a complete first countable topological group `G` by a normal subgroup
-is itself complete. [N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+is itself complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_right` for
 a version in which `G` is already equipped with a uniform structure. -/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
-subspaces are complete. [N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+subspaces are complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1
+Proposition 4
 
 Because an additive topological group is not equipped with a `UniformSpace` instance by default,
 we must explicitly provide it in order to consider completeness. See
@@ -618,7 +616,7 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
   have key₀ : ∀ i j : ℕ, ∃ M : ℕ, j < M ∧ ∀ a b : ℕ, M ≤ a → M ≤ b →
       ∀ g : G, x b = g → ∃ g' : G, g / g' ∈ u i ∧ x a = g' := by
     have h𝓤GN : (𝓤 (G ⧸ N)).HasBasis (fun _ ↦ True) fun i ↦ { x | x.snd / x.fst ∈ (↑) '' u i } := by
-      simpa [uniformity_eq_comap_nhds_one', div_eq_mul_inv] using! hv.comap _
+      simpa [uniformity_eq_comap_nhds_one_right, div_eq_mul_inv] using! hv.comap _
     rw [h𝓤GN.cauchySeq_iff] at hx
     simp only [mem_ofPred_eq, forall_true_left, mem_image] at hx
     intro i j
@@ -658,7 +656,7 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
     is to show by decreasing induction that `x' m / x' n ∈ u m` if `m ≤ n`. -/
   have x'_cauchy : CauchySeq fun n => (x' n).fst := by
     have h𝓤G : (𝓤 G).HasBasis (fun _ => True) fun i => { x | x.snd / x.fst ∈ u i } := by
-      simpa [uniformity_eq_comap_nhds_one', div_eq_mul_inv] using! hu.toHasBasis.comap _
+      simpa [uniformity_eq_comap_nhds_one_right, div_eq_mul_inv] using! hu.toHasBasis.comap _
     rw [h𝓤G.cauchySeq_iff']
     simp only [mem_ofPred_eq, forall_true_left]
     exact fun m =>
@@ -680,7 +678,7 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
 /-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_right'`, in this version `G` is
 already equipped with a uniform structure.
-[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.rightUniformSpace`.
@@ -690,7 +688,7 @@ quotient obtained via other means. -/
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_right'`, in this version
 `G` is already equipped with a uniform structure.
-[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalAddGroup.rightUniformSpace`.
@@ -699,22 +697,19 @@ instance QuotientGroup.completeSpace_right (G : Type*)
     [Group G] [us : UniformSpace G] [IsRightUniformGroup G]
     [FirstCountableTopology G] (N : Subgroup G) [N.Normal] [hG : CompleteSpace G] :
     @CompleteSpace (G ⧸ N) (IsTopologicalGroup.rightUniformSpace (G ⧸ N)) := by
-  have : IsTopologicalGroup.rightUniformSpace G = us := by
-    ext : 1
-    rw [@IsRightUniformGroup.uniformity_eq (G := G) us _ _]
-    rfl
-  rw [← this] at hG
+  rw [← IsRightUniformGroup.rightUniformSpace_eq G] at hG
   infer_instance
 
 /-- The quotient `G ⧸ N` of a complete first countable topological group `G` by a normal subgroup
-is itself complete. [N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+is itself complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Because a topological group is not equipped with a `UniformSpace` instance by default, we must
 explicitly provide it in order to consider completeness. See `QuotientGroup.completeSpace_left` for
 a version in which `G` is already equipped with a uniform structure. -/
 @[to_additive /-- The quotient `G ⧸ N` of a complete first countable topological additive group
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
-subspaces are complete. [N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+subspaces are complete. {cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1
+Proposition 4
 
 Because an additive topological group is not equipped with a `UniformSpace` instance by default,
 we must explicitly provide it in order to consider completeness. See
@@ -730,7 +725,7 @@ instance QuotientGroup.completeSpace_left' (G : Type u) [Group G] [TopologicalSp
 /-- The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_left'`, in this version `G` is
 already equipped with a uniform structure.
-[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.leftUniformSpace`.
@@ -740,7 +735,7 @@ quotient obtained via other means. -/
 `G` by a normal additive subgroup is itself complete. Consequently, quotients of Banach spaces by
 subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_left'`, in this version
 `G` is already equipped with a uniform structure.
-[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4][bourbaki1966b]
+{cite "bourbaki1966b"}[N. Bourbaki, _General Topology_], IX.3.1 Proposition 4
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalAddGroup.leftUniformSpace`.
@@ -751,11 +746,7 @@ instance QuotientGroup.completeSpace_left (G : Type*)
     [Group G] [us : UniformSpace G] [IsLeftUniformGroup G]
     [FirstCountableTopology G] (N : Subgroup G) [N.Normal] [hG : CompleteSpace G] :
     @CompleteSpace (G ⧸ N) (IsTopologicalGroup.leftUniformSpace (G ⧸ N)) := by
-  have : IsTopologicalGroup.leftUniformSpace G = us := by
-    ext : 1
-    rw [@IsLeftUniformGroup.uniformity_eq (G := G) us _ _]
-    rfl
-  rw [← this] at hG
+  rw [← IsLeftUniformGroup.leftUniformSpace_eq G] at hG
   infer_instance
 
 end CompleteQuotient

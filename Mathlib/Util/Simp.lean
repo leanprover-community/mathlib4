@@ -10,9 +10,6 @@ public meta import Qq
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Additional simp utilities
 
 This file adds additional tools for metaprogramming with the `simp` tactic
@@ -20,7 +17,7 @@ This file adds additional tools for metaprogramming with the `simp` tactic
 
 public meta section
 
-open Lean Meta Qq
+open scoped Qq
 
 namespace Lean.Meta.Simp
 

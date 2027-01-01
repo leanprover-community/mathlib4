@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Set.Inclusion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subgroups
 
@@ -59,7 +56,6 @@ subgroup, subgroups
 
 assert_not_exists RelIso IsOrderedMonoid Multiset MonoidWithZero
 
-open Function
 open scoped Int
 
 variable {G : Type*} [Group G] {A : Type*} [AddGroup A]

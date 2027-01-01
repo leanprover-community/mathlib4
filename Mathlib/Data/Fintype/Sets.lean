@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Data.Finset.SymmDiff
 public import Mathlib.Data.Fintype.OfMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subsets of finite types
 
@@ -27,10 +24,6 @@ In a `Fintype`, all `Set`s are automatically `Finset`s, and there are only finit
 @[expose] public section
 
 assert_not_exists Monoid
-
-open Function
-
-open Nat
 
 universe u v
 
@@ -303,7 +296,7 @@ end Fintype
 theorem mem_image_univ_iff_mem_range {α β : Type*} [Fintype α] [DecidableEq β] {f : α → β}
     {b : β} : b ∈ univ.image f ↔ b ∈ Set.range f := by simp
 
-open Batteries.ExtendedBinder Lean Meta
+open Lean Meta
 
 /-- `finset% t` elaborates `t` as a `Finset`.
 If `t` is a `Set`, then inserts `Set.toFinset`.

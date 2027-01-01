@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Category.Pairwise
 public import Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalent formulations of the sheaf condition
 
@@ -46,7 +43,7 @@ noncomputable section
 
 universe w
 
-open TopologicalSpace TopCat Opposite CategoryTheory CategoryTheory.Limits
+open TopologicalSpace Opposite CategoryTheory CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {X : TopCat.{w}}
 
@@ -307,8 +304,6 @@ namespace TopCat.Sheaf
 
 variable (F : X.Sheaf C) (U V : Opens X)
 
-open CategoryTheory.Limits
-
 /-- For a sheaf `F`, `F(U ⊔ V)` is the pullback of `F(U) ⟶ F(U ⊓ V)` and `F(V) ⟶ F(U ⊓ V)`.
 This is the pullback cone. -/
 def interUnionPullbackCone :
@@ -356,7 +351,7 @@ def interUnionPullbackConeLift : s.pt ⟶ F.obj.obj (op (U ⊔ V)) := by
           { app := ?_
             naturality := ?_ }⟩ ≫
       F.obj.map (eqToHom hι).op
-  · rintro ((_ | _) | (_ | _))
+  · rintro ((- | -) | (- | -))
     exacts [s.fst, s.snd, s.fst ≫ F.obj.map (homOfLE inf_le_left).op,
       s.snd ≫ F.obj.map (homOfLE inf_le_left).op]
   rintro ⟨i⟩ ⟨j⟩ f
@@ -411,7 +406,7 @@ def isLimitPullbackCone : IsLimit (interUnionPullbackCone F U V) := by
   · intro m h₁ h₂
     rw [← cancel_mono (F.obj.map (eqToHom hι.symm).op)]
     apply (F.presheaf.isSheaf_iff_isSheafPairwiseIntersections.mp F.property ι).some.hom_ext
-    rintro ((_ | _) | (_ | _)) <;>
+    rintro ((- | -) | (- | -)) <;>
     rw [Category.assoc, Category.assoc, Functor.mapCone_π_app, ← F.obj.map_comp]
     · convert! h₁
       apply interUnionPullbackConeLift_left

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.BoxIntegral.Box.SubboxInduction
 public import Mathlib.Analysis.BoxIntegral.Partition.Tagged
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induction on subboxes
 
@@ -140,7 +137,7 @@ end Box
 
 namespace Prepartition
 
-open TaggedPrepartition Finset Function
+open TaggedPrepartition Finset
 
 /--
 Given a box `I` in `ℝⁿ`, a function `r : ℝⁿ → (0, ∞)`, and a prepartition `π` of `I`, there

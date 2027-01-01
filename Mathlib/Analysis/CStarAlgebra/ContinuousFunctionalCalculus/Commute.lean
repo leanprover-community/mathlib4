@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Commuting with applications of the continuous functional calculus
 
 This file shows that if an element `b` commutes with both `a` and `star a`, then it commutes
@@ -135,7 +132,7 @@ variable {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [StarRing A]
 variable [Module 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p] [IsTopologicalRing A] [T2Space A]
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 open NonUnitalStarAlgebra.elemental in
 protected theorem Commute.cfcₙHom {a b : A} (ha : p a) (hb₁ : Commute a b)

@@ -9,9 +9,6 @@ public meta import Lean.Meta.ExprLens
 public meta import Mathlib.Tactic.ClickSuggestions.Util
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Support for `grw` suggestions in `#click_suggestions`
 -/
@@ -20,7 +17,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta Mathlib.Tactic ProofWidgets
+open Lean Meta
 
 /-- A relation for a `grw` lemma. -/
 structure GrwRel where

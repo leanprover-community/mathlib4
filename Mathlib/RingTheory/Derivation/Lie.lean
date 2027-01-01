@@ -9,15 +9,12 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.RingTheory.Derivation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie Algebra Structure on Derivations
 
 ## Main statements
 
-- `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
+* `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
 -/
 
 @[expose] public section
@@ -36,8 +33,8 @@ section LieStructures
 instance : Bracket (Derivation R A A) (Derivation R A A) :=
   ⟨fun D1 D2 =>
     mk' ⁅(D1 : Module.End R A), (D2 : Module.End R A)⁆ fun a b => by
-      simp only [Ring.lie_def, map_add, smul_eq_mul, mul_apply_eq_comp, leibniz,
-        coeFn_coe, LinearMap.sub_apply]
+      simp only [Ring.lie_def, map_add, smul_eq_mul, mul_apply_eq_comp, leibniz, coeFn_coe,
+        sub_apply]
       ring⟩
 
 @[simp]

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.Weights.Basic
 
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie's theorem for Solvable Lie algebras.
 
@@ -49,7 +46,6 @@ variable [IsLieTower L A V] [IsLieTower A L V]
 variable (χ : A → R)
 
 open Module (finrank)
-open LieModule
 
 local notation "π" => LieModule.toEnd R _ V
 
@@ -79,16 +75,15 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
     simp only [Set.subset_def, Set.mem_ofPred_eq, Set.mem_preimage, SetLike.mem_coe,
       forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
     induction n generalizing w
-    · simp only [zero_add, Nat.lt_one_iff, LinearMap.sub_apply, LieModule.toEnd_apply_apply,
-        LinearMap.smul_apply, one_apply_eq_self, forall_eq, pow_zero, hv w, sub_self, zero_mem]
+    · simp [hv w]
     · next n hn =>
       intro m hm
       obtain (hm | rfl) : m < n + 1 ∨ m = n + 1 := by lia
       · exact U'.mono (Nat.le_succ n) (hn w m hm)
       have H : ∀ w, ⁅w, (π z ^ n) v⁆ = (T χ w) ((π z ^ n) v) + χ w • ((π z ^ n) v) := by simp
-      rw [T, LinearMap.sub_apply, pow_succ', mul_apply_eq_comp, LieModule.toEnd_apply_apply,
-        LieModule.toEnd_apply_apply, LinearMap.smul_apply, one_apply_eq_self, leibniz_lie,
-        lie_swap_lie w z, H, H, lie_add, lie_smul, add_sub_assoc, add_sub_assoc, sub_self, add_zero]
+      rw [T, sub_apply, pow_succ', mul_apply_eq_comp, LieModule.toEnd_apply_apply,
+        LieModule.toEnd_apply_apply, smul_apply, one_apply_eq_self, leibniz_lie, lie_swap_lie w z,
+        H, H, lie_add, lie_smul, add_sub_assoc, add_sub_assoc, sub_self, add_zero]
       refine add_mem (neg_mem <| add_mem ?_ ?_) ?_
       · exact U'.mono n.le_succ (hn _ n n.lt_succ_self)
       · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨n, n.lt_succ_self, rfl⟩)
@@ -101,7 +96,7 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
       set U := ⨆ k : ℕ, U' k
       suffices Submodule.map (T χ w) U ≤ U from this <| Submodule.mem_map_of_mem hx
       rw [Submodule.map_iSup, iSup_le_iff]
-      rintro (_ | i)
+      rintro (- | i)
       · simp [U']
       · exact (T_apply_succ w i).trans (le_iSup _ _) }
   have hzU (x : V) (hx : x ∈ U) : (π z) x ∈ U := by
@@ -132,8 +127,7 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
     apply iSup_le
     intro i x hx
     simp only [Module.End.mem_maxGenEigenspace, zero_smul, sub_zero]
-    induction i using Nat.strong_induction_on generalizing x
-    next i ih =>
+    induction i using Nat.strong_induction_on generalizing x with | ind i ih
     obtain rfl | hi := eq_or_ne i 0
     · simp_all [U']
     obtain ⟨j, hj, hj'⟩ := key i hi
@@ -235,7 +229,7 @@ decreasing_by
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **Lie's theorem**: Lie modules of solvable Lie algebras over fields of characteristic 0
+/-- *Lie's theorem*: Lie modules of solvable Lie algebras over fields of characteristic 0
 have a common eigenvector for the action of all elements of the Lie algebra.
 
 See `LieModule.exists_nontrivial_weightSpace_of_isNilpotent` for the variant that

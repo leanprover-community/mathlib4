@@ -13,9 +13,6 @@ public import Mathlib.Topology.Instances.RealVectorSpace
 
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsors of normed space actions.
 
@@ -25,8 +22,6 @@ This file contains lemmas about normed additive torsors over normed spaces.
 @[expose] public section
 
 noncomputable section
-
-open NNReal
 
 variable {V P W Q : Type*} [SeminormedAddCommGroup V] [PseudoMetricSpace P] [NormedAddTorsor V P]
   [NormedAddCommGroup W] [MetricSpace Q] [NormedAddTorsor W Q]

@@ -20,7 +20,7 @@ In this file we show the isomorphism
   `CliffordAlgebra.ofBaseChange A Q`.
 
 This covers a more general case of the complexification of clifford algebras (as described in §2.2
-of https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf), where ℂ and ℝ are replaced by an
+of {url}`https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf`), where ℂ and ℝ are replaced by an
 `R`-algebra `A` (where `2 : R` is invertible).
 
 We show the additional results:
@@ -75,7 +75,6 @@ def ofBaseChange (Q : QuadraticForm R V) :
   change algebraMap _ _ z * ofBaseChangeAux A Q 1 = _
   rw [map_one, mul_one]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Convert from the clifford algebra over a base-changed module to the base-changed clifford
 algebra. -/
 def toBaseChange (Q : QuadraticForm R V) :
@@ -91,9 +90,8 @@ def toBaseChange (Q : QuadraticForm R V) :
       -- we then have access to all the partially-applied `ext` lemmas.
       rw [CliffordAlgebra.forall_mul_self_eq_iff (isUnit_of_invertible _)]
       refine TensorProduct.AlgebraTensorModule.curry_injective ?_
-      ext v w
-      dsimp
-      exact hpure_tensor v w
+      ext
+      simp_all
     intro v w
     rw [← TensorProduct.tmul_add, CliffordAlgebra.ι_mul_ι_add_swap,
       QuadraticForm.polarBilin_baseChange, LinearMap.BilinForm.baseChange_tmul, one_mul,
@@ -175,7 +173,7 @@ theorem ofBaseChange_comp_toBaseChange (Q : QuadraticForm R V) :
   congr($(ofBaseChange_comp_toBaseChange A Q) x)
 
 /-- Base-changing the vector space of a clifford algebra is isomorphic as an A-algebra to
-base-changing the clifford algebra itself; $<|Cℓ(A ⊗_R V, Q_A) ≅ A ⊗_R Cℓ(V, Q)<|$.
+base-changing the clifford algebra itself; $`<|Cℓ(A ⊗_R V, Q_A) ≅ A ⊗_R Cℓ(V, Q)<|`.
 
 This is `CliffordAlgebra.toBaseChange` and `CliffordAlgebra.ofBaseChange` as an equivalence. -/
 @[simps!]

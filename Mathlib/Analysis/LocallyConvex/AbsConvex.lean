@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.TotallyBounded
 public import Mathlib.Analysis.LocallyConvex.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolutely convex sets
 
@@ -41,9 +38,9 @@ disks, convex, balanced
 
 @[expose] public section
 
-open NormedField Set
+open Set
 
-open NNReal Pointwise
+open scoped Pointwise
 
 open scoped Topology
 
@@ -329,8 +326,7 @@ theorem convexHull_union_neg_eq_absConvexHull {s : Set E} :
       rw [← Convex.convexHull_eq (convex_convexHull ℝ (s ∪ -s))]
       exact convexHull_mono balancedHull_subset_convexHull_union_neg)
 
-variable (𝕜) {s : Set E}
-variable [NontriviallyNormedField 𝕜] [PartialOrder 𝕜] [Module 𝕜 E] [SMulCommClass ℝ 𝕜 E]
+variable {s : Set E}
 variable [UniformSpace E] [IsUniformAddGroup E] [lcs : LocallyConvexSpace ℝ E] [ContinuousSMul ℝ E]
 
 @[simp]

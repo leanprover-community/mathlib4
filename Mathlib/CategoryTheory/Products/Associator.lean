@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Products.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The associator equivalence for products of categories
 
@@ -19,8 +16,6 @@ The associator functor `((C × D) × E) ⥤ (C × (D × E))` and its inverse for
 @[expose] public section
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
-
-open CategoryTheory
 
 namespace CategoryTheory.prod
 

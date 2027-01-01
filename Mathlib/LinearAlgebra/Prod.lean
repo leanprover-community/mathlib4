@@ -42,7 +42,7 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 universe u v w x y z u' v' w' y'
 
 variable {R : Type u} {M : Type v} {M₂ : Type w}
-variable {M₃ : Type y} {M₄ : Type z} {ι : Type x}
+variable {M₃ : Type y} {M₄ : Type z}
 variable {M₅ M₆ : Type*}
 
 section Prod
@@ -54,33 +54,26 @@ variable [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMon
 variable [AddCommMonoid M₅] [AddCommMonoid M₆]
 variable [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
 variable [Module R M₅] [Module R M₆]
-variable (f : M →ₗ[R] M₂)
 
 section
 
 variable (R M M₂)
 
 /-- The first projection of a product is a linear map. -/
+@[simps]
 def fst : M × M₂ →ₗ[R] M where
   toFun := Prod.fst
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 /-- The second projection of a product is a linear map. -/
+@[simps]
 def snd : M × M₂ →ₗ[R] M₂ where
   toFun := Prod.snd
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 end
-
-@[simp]
-theorem fst_apply (x : M × M₂) : fst R M M₂ x = x.1 :=
-  rfl
-
-@[simp]
-theorem snd_apply (x : M × M₂) : snd R M M₂ x = x.2 :=
-  rfl
 
 @[simp, norm_cast] lemma coe_fst : ⇑(fst R M M₂) = Prod.fst := rfl
 
@@ -89,6 +82,22 @@ theorem snd_apply (x : M × M₂) : snd R M M₂ x = x.2 :=
 theorem fst_surjective : Function.Surjective (fst R M M₂) := fun x => ⟨(x, 0), rfl⟩
 
 theorem snd_surjective : Function.Surjective (snd R M M₂) := fun x => ⟨(0, x), rfl⟩
+
+variable (R M M₂) in
+/-- `M` as a submodule of `M × N`. -/
+def _root_.Submodule.fst : Submodule R (M × M₂) :=
+  ker (snd R M M₂)
+
+variable (R M M₂) in
+/-- `N` as a submodule of `M × N`. -/
+def _root_.Submodule.snd : Submodule R (M × M₂) :=
+  ker (fst R M M₂)
+
+@[simp]
+theorem _root_.Submodule.mem_fst {x : M × M₂} : x ∈ Submodule.fst R M M₂ ↔ x.2 = 0 := .rfl
+
+@[simp]
+theorem _root_.Submodule.mem_snd {x : M × M₂} : x ∈ Submodule.snd R M M₂ ↔ x.1 = 0 := .rfl
 
 /-- The prod of two linear maps is a linear map. -/
 @[simps]
@@ -127,7 +136,8 @@ theorem prod_comp (f : M₂ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
 /-- Taking the product of two maps with the same domain is equivalent to taking the product of
 their codomains.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used. -/
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used. -/
 @[simps]
 def prodEquiv [Module S M₂] [Module S M₃] [SMulCommClass R S M₂] [SMulCommClass R S M₃] :
     ((M →ₗ[R] M₂) × (M →ₗ[R] M₃)) ≃ₗ[S] M →ₗ[R] M₂ × M₃ where
@@ -148,29 +158,21 @@ def inl : M →ₗ[R] M × M₂ :=
 def inr : M₂ →ₗ[R] M × M₂ :=
   prod 0 LinearMap.id
 
-theorem range_inl : range (inl R M M₂) = ker (snd R M M₂) := by
-  ext x
-  simp only [mem_ker, mem_range]
-  constructor
-  · rintro ⟨y, rfl⟩
-    rfl
-  · intro h
-    exact ⟨x.fst, Prod.ext rfl h.symm⟩
+@[simp]
+theorem ker_snd : ker (snd R M M₂) = .fst R M M₂ := rfl
 
-theorem ker_snd : ker (snd R M M₂) = range (inl R M M₂) :=
-  Eq.symm <| range_inl R M M₂
+@[simp]
+theorem ker_fst : ker (fst R M M₂) = .snd R M M₂ := rfl
 
-theorem range_inr : range (inr R M M₂) = ker (fst R M M₂) := by
-  ext x
-  simp only [mem_ker, mem_range]
-  constructor
-  · rintro ⟨y, rfl⟩
-    rfl
-  · intro h
-    exact ⟨x.snd, Prod.ext h.symm rfl⟩
+@[simp]
+theorem range_inl : range (inl R M M₂) = .fst R M M₂ := by
+  ext ⟨x, y⟩
+  simp [inl, eq_comm]
 
-theorem ker_fst : ker (fst R M M₂) = range (inr R M M₂) :=
-  Eq.symm <| range_inr R M M₂
+@[simp]
+theorem range_inr : range (inr R M M₂) = .snd R M M₂ := by
+  ext ⟨x, y⟩
+  simp [inr, eq_comm]
 
 @[simp] theorem fst_comp_inl : fst R M M₂ ∘ₗ inl R M M₂ = id := rfl
 
@@ -267,7 +269,8 @@ theorem coprod_comp_inl_inr (f : M × M₂ →ₗ[R] M₃) :
 /-- Taking the product of two maps with the same codomain is equivalent to taking the product of
 their domains.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used. -/
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used. -/
 @[simps]
 def coprodEquiv [Module S M₃] [SMulCommClass R S M₃] :
     ((M →ₗ[R] M₃) × (M₂ →ₗ[R] M₃)) ≃ₗ[S] M × M₂ →ₗ[R] M₃ where
@@ -277,7 +280,7 @@ def coprodEquiv [Module S M₃] [SMulCommClass R S M₃] :
   right_inv f := by simp only [← comp_coprod, comp_id, coprod_inl_inr]
   map_add' a b := by
     ext
-    simp only [Prod.snd_add, LinearMap.add_apply, coprod_apply, Prod.fst_add, add_add_add_comm]
+    simp [add_add_add_comm]
   map_smul' r a := by
     dsimp
     ext
@@ -291,7 +294,7 @@ theorem prod_ext_iff {f g : M × M₂ →ₗ[R] M₃} :
 Split equality of linear maps from a product into linear maps over each component, to allow `ext`
 to apply lemmas specific to `M →ₗ M₃` and `M₂ →ₗ M₃`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100]
 theorem prod_ext {f g : M × M₂ →ₗ[R] M₃} (hl : f.comp (inl _ _ _) = g.comp (inl _ _ _))
     (hr : f.comp (inr _ _ _) = g.comp (inr _ _ _)) : f = g :=
@@ -409,7 +412,7 @@ def prodMapRingHom : (M →ₗ[R] M) × (M₂ →ₗ[R] M₂) →+* M × M₂ �
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
 
-variable {R M M₂ M₃ M₄}
+variable {R}
 
 section map_mul
 
@@ -448,29 +451,46 @@ namespace LinearMap
 
 open Submodule
 
-variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄]
-  [Module R M] [Module R M₂] [Module R M₃] [Module R M₄]
+variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [Module R M] [Module R M₂] [Module R M₃]
 
 theorem range_coprod (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) : range (f.coprod g) = range f ⊔ range g :=
   Submodule.ext fun x => by simp [mem_sup]
 
+section
+
+variable (R M M₂)
+
+theorem _root_.Submodule.disjoint_fst_snd : Disjoint (Submodule.fst R M M₂) (.snd R M M₂) := by
+  simp [disjoint_def]
+
+theorem _root_.Submodule.codisjoint_fst_snd : Codisjoint (Submodule.fst R M M₂) (.snd R M M₂) := by
+  simp [codisjoint_iff_exists_add_eq]
+
+theorem _root_.Submodule.isCompl_fst_snd : IsCompl (Submodule.fst R M M₂) (.snd R M M₂) :=
+  ⟨Submodule.disjoint_fst_snd R M M₂, Submodule.codisjoint_fst_snd R M M₂⟩
+
+@[simp]
+theorem _root_.Submodule.fst_sup_snd : Submodule.fst R M M₂ ⊔ .snd R M M₂ = ⊤ :=
+  (Submodule.isCompl_fst_snd R M M₂).sup_eq_top
+
+@[simp]
+theorem _root_.Submodule.fst_inf_snd : Submodule.fst R M M₂ ⊓ .snd R M M₂ = ⊥ :=
+  (Submodule.isCompl_fst_snd R M M₂).inf_eq_bot
+
+end
+
+@[deprecated Submodule.isCompl_fst_snd +typeChanged (since := "2026-11-13")]
 theorem isCompl_range_inl_inr : IsCompl (range <| inl R M M₂) (range <| inr R M M₂) := by
-  constructor
-  · rw [disjoint_def]
-    rintro ⟨_, _⟩ ⟨x, hx⟩ ⟨y, hy⟩
-    simp only [Prod.ext_iff, inl_apply, inr_apply] at hx hy ⊢
-    exact ⟨hy.1.symm, hx.2.symm⟩
-  · rw [codisjoint_iff_le_sup]
-    rintro ⟨x, y⟩ -
-    simp only [mem_sup, mem_range]
-    refine ⟨(x, 0), ⟨x, rfl⟩, (0, y), ⟨y, rfl⟩, ?_⟩
-    simp
+  simpa using Submodule.isCompl_fst_snd R M M₂
 
-theorem sup_range_inl_inr : (range <| inl R M M₂) ⊔ (range <| inr R M M₂) = ⊤ :=
-  IsCompl.sup_eq_top isCompl_range_inl_inr
+@[deprecated Submodule.fst_sup_snd +typeChanged (since := "2026-11-13")]
+theorem sup_range_inl_inr : (range <| inl R M M₂) ⊔ (range <| inr R M M₂) = ⊤ := by
+  simp
 
+@[deprecated Submodule.disjoint_fst_snd +typeChanged (since := "2026-11-13")]
 theorem disjoint_inl_inr : Disjoint (range <| inl R M M₂) (range <| inr R M M₂) := by
-  simp +contextual [disjoint_def, @eq_comm M 0]
+  simpa using Submodule.disjoint_fst_snd R M M₂
 
 theorem map_coprod_prod (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) (p : Submodule R M)
     (q : Submodule R M₂) : map (coprod f g) (p.prod q) = map f p ⊔ map g q :=
@@ -499,7 +519,7 @@ theorem ker_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ker (prod f g) 
 theorem range_prod_le (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
     range (prod f g) ≤ (range f).prod (range g) := by
   simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp]
-  rintro _ x rfl
+  rintro - x rfl
   exact ⟨⟨x, rfl⟩, ⟨x, rfl⟩⟩
 
 theorem ker_prod_ker_le_ker_coprod {M₂ : Type*} [AddCommMonoid M₂] [Module R M₂] {M₃ : Type*}
@@ -562,10 +582,10 @@ theorem map_inr : q.map (inr R M M₂) = prod ⊥ q := by
   ext ⟨x, y⟩; simp [and_left_comm, eq_comm, and_comm]
 
 @[simp]
-theorem comap_fst : p.comap (fst R M M₂) = prod p ⊤ := by ext ⟨x, y⟩; simp
+theorem comap_fst : p.comap (.fst R M M₂) = prod p ⊤ := by ext ⟨x, y⟩; simp
 
 @[simp]
-theorem comap_snd : q.comap (snd R M M₂) = prod ⊤ q := by ext ⟨x, y⟩; simp
+theorem comap_snd : q.comap (.snd R M M₂) = prod ⊤ q := by ext ⟨x, y⟩; simp
 
 @[simp]
 theorem prod_comap_inl : (prod p q).comap (inl R M M₂) = p := by ext; simp
@@ -574,11 +594,11 @@ theorem prod_comap_inl : (prod p q).comap (inl R M M₂) = p := by ext; simp
 theorem prod_comap_inr : (prod p q).comap (inr R M M₂) = q := by ext; simp
 
 @[simp]
-theorem prod_map_fst : (prod p q).map (fst R M M₂) = p := by
+theorem prod_map_fst : (prod p q).map (.fst R M M₂) = p := by
   ext x; simp [(⟨0, zero_mem _⟩ : ∃ x, x ∈ q)]
 
 @[simp]
-theorem prod_map_snd : (prod p q).map (snd R M M₂) = q := by
+theorem prod_map_snd : (prod p q).map (.snd R M M₂) = q := by
   ext x; simp [(⟨0, zero_mem _⟩ : ∃ x, x ∈ p)]
 
 @[simp]
@@ -588,92 +608,55 @@ theorem ker_inl : ker (inl R M M₂) = ⊥ := by rw [ker, ← prod_bot, prod_com
 theorem ker_inr : ker (inr R M M₂) = ⊥ := by rw [ker, ← prod_bot, prod_comap_inr]
 
 @[simp]
-theorem range_fst : range (fst R M M₂) = ⊤ := by rw [range_eq_map, ← prod_top, prod_map_fst]
+theorem range_fst : range (.fst R M M₂) = ⊤ := by
+  rw [range_eq_map, ← prod_top, prod_map_fst]
 
 @[simp]
-theorem range_snd : range (snd R M M₂) = ⊤ := by rw [range_eq_map, ← prod_top, prod_map_snd]
+theorem range_snd : range (.snd R M M₂) = ⊤ := by
+  rw [range_eq_map, ← prod_top, prod_map_snd]
+
 
 variable (R M M₂)
-
-/-- `M` as a submodule of `M × N`. -/
-def fst : Submodule R (M × M₂) :=
-  (⊥ : Submodule R M₂).comap (LinearMap.snd R M M₂)
 
 /-- `M` as a submodule of `M × N` is isomorphic to `M`. -/
 @[simps]
 def fstEquiv : Submodule.fst R M M₂ ≃ₗ[R] M where
-  toFun x := x.val.1
-  invFun m := ⟨⟨m, 0⟩, by aesop⟩
+  toFun x := x.val.fst
+  invFun m := ⟨⟨m, 0⟩, rfl⟩
   map_add' := by simp
   map_smul' := by simp
-  left_inv x := by aesop (add norm simp Submodule.fst)
-  right_inv x := by simp
+  left_inv x := Subtype.ext <| Prod.ext rfl x.prop.symm
+  right_inv _ := rfl
 
-theorem fst_map_fst : (Submodule.fst R M M₂).map (LinearMap.fst R M M₂) = ⊤ := by
-  aesop
+theorem fst_map_fst : (Submodule.fst R M M₂).map (LinearMap.fst R M M₂) = ⊤ :=
+  top_unique fun x _ ↦ ⟨(x, 0), rfl, rfl⟩
 
-theorem fst_map_snd : (Submodule.fst R M M₂).map (LinearMap.snd R M M₂) = ⊥ := by
-  aesop (add simp fst)
-
-/-- `N` as a submodule of `M × N`. -/
-def snd : Submodule R (M × M₂) :=
-  (⊥ : Submodule R M).comap (LinearMap.fst R M M₂)
+theorem fst_map_snd : (Submodule.fst R M M₂).map (LinearMap.snd R M M₂) = ⊥ :=
+  bot_unique <| map_le_iff_le_comap.2 fun x hx ↦ by simpa using hx
 
 /-- `N` as a submodule of `M × N` is isomorphic to `N`. -/
 @[simps]
 def sndEquiv : Submodule.snd R M M₂ ≃ₗ[R] M₂ where
-  toFun x := x.val.2
-  invFun n := ⟨⟨0, n⟩, by aesop⟩
+  toFun x := x.val.snd
+  invFun n := ⟨⟨0, n⟩, rfl⟩
   map_add' := by simp
   map_smul' := by simp
-  left_inv x := by aesop (add norm simp Submodule.snd)
+  left_inv x := Subtype.ext <| Prod.ext x.prop.symm rfl
+  right_inv _ := rfl
 
-theorem snd_map_fst : (Submodule.snd R M M₂).map (LinearMap.fst R M M₂) = ⊥ := by
-  aesop (add simp snd)
+theorem snd_map_fst : (Submodule.snd R M M₂).map (LinearMap.fst R M M₂) = ⊥ :=
+  eq_bot_iff.2 <| map_le_iff_le_comap.2 fun x hx ↦ by simpa using hx
 
-theorem snd_map_snd : (Submodule.snd R M M₂).map (LinearMap.snd R M M₂) = ⊤ := by
-  aesop
-
-theorem isCompl_fst_snd : IsCompl (Submodule.fst R M M₂) (Submodule.snd R M M₂) := by
-  simpa [range_inl, range_inr] using! isCompl_range_inl_inr
-
-theorem fst_sup_snd : Submodule.fst R M M₂ ⊔ Submodule.snd R M M₂ = ⊤ :=
-  (isCompl_fst_snd R M M₂).sup_eq_top
-
-theorem fst_inf_snd : Submodule.fst R M M₂ ⊓ Submodule.snd R M M₂ = ⊥ :=
-  (isCompl_fst_snd R M M₂).inf_eq_bot
+theorem snd_map_snd : (Submodule.snd R M M₂).map (LinearMap.snd R M M₂) = ⊤ :=
+  eq_top_iff.2 fun x _ ↦ ⟨(0, x), rfl, rfl⟩
 
 theorem le_prod_iff {p₁ : Submodule R M} {p₂ : Submodule R M₂} {q : Submodule R (M × M₂)} :
     q ≤ p₁.prod p₂ ↔ map (LinearMap.fst R M M₂) q ≤ p₁ ∧ map (LinearMap.snd R M M₂) q ≤ p₂ := by
-  constructor
-  · intro h
-    constructor
-    · rintro x ⟨⟨y1, y2⟩, ⟨hy1, rfl⟩⟩
-      exact (h hy1).1
-    · rintro x ⟨⟨y1, y2⟩, ⟨hy1, rfl⟩⟩
-      exact (h hy1).2
-  · rintro ⟨hH, hK⟩ ⟨x1, x2⟩ h
-    exact ⟨hH ⟨_, h, rfl⟩, hK ⟨_, h, rfl⟩⟩
+  simp only [prod_eq_inf_comap, le_inf_iff, map_le_iff_le_comap]
 
 theorem prod_le_iff {p₁ : Submodule R M} {p₂ : Submodule R M₂} {q : Submodule R (M × M₂)} :
     p₁.prod p₂ ≤ q ↔ map (LinearMap.inl R M M₂) p₁ ≤ q ∧ map (LinearMap.inr R M M₂) p₂ ≤ q := by
-  constructor
-  · intro h
-    constructor
-    · rintro _ ⟨x, hx, rfl⟩
-      apply h
-      exact ⟨hx, zero_mem p₂⟩
-    · rintro _ ⟨x, hx, rfl⟩
-      apply h
-      exact ⟨zero_mem p₁, hx⟩
-  · rintro ⟨hH, hK⟩ ⟨x1, x2⟩ ⟨h1, h2⟩
-    have h1' : (LinearMap.inl R _ _) x1 ∈ q := by
-      apply hH
-      simpa using h1
-    have h2' : (LinearMap.inr R _ _) x2 ∈ q := by
-      apply hK
-      simpa using h2
-    simpa using add_mem h1' h2'
+  rw [LinearMap.prod_eq_sup_map, sup_le_iff]
 
 theorem prod_eq_bot_iff {p₁ : Submodule R M} {p₂ : Submodule R M₂} :
     p₁.prod p₂ = ⊥ ↔ p₁ = ⊥ ∧ p₂ = ⊥ := by
@@ -907,7 +890,7 @@ theorem range_prod_eq {f : M →ₗ[R] M₂} {g : M →ₗ[R] M₃} (h : ker f �
   refine le_antisymm (f.range_prod_le g) ?_
   simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp, and_imp,
     Prod.forall, Function.prod_apply]
-  rintro _ _ x rfl y rfl
+  rintro - - x rfl y rfl
   -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 had to specify `(f := f)`
   simp only [Prod.mk_inj, ← sub_mem_ker_iff (f := f)]
   have : y - x ∈ ker f ⊔ ker g := by simp only [h, mem_top]
@@ -955,7 +938,7 @@ end LinearMap
 
 section LineTest
 
-open Set Function
+open Function
 
 variable {R S G H I : Type*}
   [Semiring R] [Semiring S] {σ : R →+* S} [RingHomSurjective σ]
@@ -963,7 +946,7 @@ variable {R S G H I : Type*}
   [AddCommMonoid H] [Module S H]
   [AddCommMonoid I] [Module S I]
 
-/-- **Vertical line test** for linear maps.
+/-- *Vertical line test* for linear maps.
 
 Let `f : G → H × I` be a linear (or semilinear) map to a product. Assume that `f` is surjective on
 the first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at
@@ -989,7 +972,7 @@ lemma LinearMap.exists_range_eq_graph {f : G →ₛₗ[σ] H × I} (hf₁ : Surj
   simpa only [mem_range, Eq.comm, ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, mem_graph_iff,
     coe_mk, AddHom.coe_mk, AddMonoidHom.coe_ofClass, Set.mem_range] using hf' x
 
-/-- **Vertical line test** for linear maps.
+/-- *Vertical line test* for linear maps.
 
 Let `G ≤ H × I` be a submodule of a product of modules. Assume that `G` maps bijectively to the
 first factor. Then `G` is the graph of some linear map `f : H →ₗ[R] I`. -/
@@ -998,7 +981,7 @@ lemma Submodule.exists_eq_graph {G : Submodule S (H × I)} (hf₁ : Bijective (P
   simpa only [range_subtype] using LinearMap.exists_range_eq_graph hf₁.surjective
       (fun a b h ↦ congr((Prod.snd ∘ G.subtype) $(hf₁.injective h)))
 
-/-- **Line test** for module isomorphisms.
+/-- *Line test* for module isomorphisms.
 
 Let `f : G → H × I` be a linear (or semilinear) map to a product of modules. Assume that `f` is
 surjective onto both factors and that the image of `f` intersects every "vertical line"
@@ -1023,7 +1006,7 @@ lemma LinearMap.exists_linearEquiv_eq_graph {f : G →ₛₗ[σ] H × I} (hf₁ 
     left_inv := fun h ↦ by rw [← he₁₂]
     right_inv := fun i ↦ by rw [he₁₂] }, he₁⟩
 
-/-- **Goursat's lemma** for module isomorphisms.
+/-- *Goursat's lemma* for module isomorphisms.
 
 Let `G ≤ H × I` be a submodule of a product of modules. Assume that the natural maps from `G` to
 both factors are bijective. Then `G` is the graph of some module isomorphism `f : H ≃ I`. -/

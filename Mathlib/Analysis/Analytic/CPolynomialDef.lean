@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Analytic.ChangeOrigin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuously polynomial functions
 
@@ -61,7 +58,7 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 open scoped Topology
 open Set Filter ENNReal
 
-variable {f g : E → F} {p pf : FormalMultilinearSeries 𝕜 E F} {x : E} {r r' : ℝ≥0∞} {n m : ℕ}
+variable {f g : E → F} {p pf : FormalMultilinearSeries 𝕜 E F} {x : E} {r r' : ℝ≥0∞} {n : ℕ}
 
 section FiniteFPowerSeries
 

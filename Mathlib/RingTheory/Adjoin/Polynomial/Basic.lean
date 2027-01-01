@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomials and adjoining roots
 
@@ -27,23 +24,19 @@ public section
 
 noncomputable section
 
-open Finset
-
 open Polynomial
 
 namespace Algebra
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {A : Type z} {B : Type*} {a b : R} {n : ℕ}
+variable {R : Type u} {A : Type z}
 
 section aeval
 
-open Algebra
-
-variable [CommSemiring R] [Semiring A] [Semiring B]
-variable [Algebra R A] [Algebra R B]
-variable {p q : R[X]} (x : A)
+variable [CommSemiring R] [Semiring A]
+variable [Algebra R A]
+variable {p : R[X]} (x : A)
 
 @[simp]
 theorem _root_.Polynomial.adjoin_X : R[(X : R[X])] = ⊤ := by
@@ -54,7 +47,7 @@ theorem _root_.Polynomial.adjoin_X : R[(X : R[X])] = ⊤ := by
 
 variable (R)
 theorem adjoin_singleton_eq_range_aeval (x : A) : R[x] = (aeval x).range := by
-  rw [← Algebra.map_top, ← adjoin_X, AlgHom.map_adjoin, Set.image_singleton, aeval_X]
+  rw [← Algebra.map_top, ← adjoin_X, map_adjoin, Set.image_singleton, aeval_X]
 
 @[simp]
 theorem _root_.Polynomial.aeval_mem_adjoin_singleton : aeval x p ∈ R[x] := by
@@ -108,8 +101,7 @@ instance instCommSemiringAdjoinSingleton :
   mul_comm := fun ⟨p, hp⟩ ⟨q, hq⟩ ↦ by
       obtain ⟨p', rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval R x ▸ hp
       obtain ⟨q', rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval R x ▸ hq
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, MulMemClass.mk_mul_mk, ← map_mul,
-        mul_comm p' q']
+      simp [← map_mul, mul_comm p' q']
 
 instance instCommRingAdjoinSingleton {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (x : A) :
     CommRing R[x] where

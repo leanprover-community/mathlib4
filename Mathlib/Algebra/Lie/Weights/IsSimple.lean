@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.CartanCriterion
 public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie ideals, invariant root submodules, and simple Lie algebras
 
@@ -56,7 +53,7 @@ lemma corootSubmodule_le (I : LieIdeal K L) {α : Weight K H L}
   have : (⟨a.val, a.property⟩ : H) ∈ corootSpace α := ha
   rw [mem_corootSpace] at this
   refine (Submodule.span_le.mpr ?_) this
-  rintro _ ⟨y, hy, _, -, rfl⟩
+  rintro - ⟨y, hy, -, -, rfl⟩
   exact lie_mem_left K L I y _ (hα hy)
 
 /-- The set of roots whose root space is contained in a given Lie ideal. -/
@@ -205,7 +202,7 @@ lemma mem_rootSet_of_mem_rootSpan (I : LieIdeal K L)
   have hα_nz := H.isNonZero_coe_root α
   have : I.rootSpan ≤ LinearMap.ker (Dual.eval K H (coroot (α : Weight K H L))) := by
     rw [LieIdeal.rootSpan, Submodule.span_le]
-    rintro _ ⟨γ, hγ, rfl⟩
+    rintro - ⟨γ, hγ, rfl⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, Dual.eval_apply, rootSystem_root_apply]
     exact I.rootSet_apply_coroot_eq_zero_of_notMem_rootSet hγ hα_not
   have := LinearMap.mem_ker.mp (this hα_span)
@@ -234,7 +231,7 @@ end LieIdeal
 
 namespace LieAlgebra.IsKilling
 
-open LieAlgebra LieModule Module
+open LieModule Module
 
 variable {K L : Type*} [Field K] [CharZero K]
   [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
@@ -427,7 +424,7 @@ private theorem invtSubmoduleToLieIdeal_aux (hm_α : m_α ∈ sl2SubmoduleOfRoot
   · have hx_χ_in_H : x_χ ∈ H.toLieSubmodule := by
       rw [← rootSpace_zero_eq K L H]
       convert hx_χ; ext h; simp only [Pi.zero_apply]
-      have h_apply : (χ.toLinear : H → K) h = 0 := by rw [w_chi, LinearMap.zero_apply]
+      have h_apply : (χ.toLinear : H → K) h = 0 := by rw [w_chi, zero_apply]
       exact h_apply.symm
     apply LieSubmodule.mem_iSup_of_mem ⟨α, hαq, hα₀⟩
     rw [← (by rfl : ⁅(⟨x_χ, hx_χ_in_H⟩ : H), m_α⁆ = ⁅x_χ, m_α⁆)]

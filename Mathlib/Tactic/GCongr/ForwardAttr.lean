@@ -7,16 +7,13 @@ module
 
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Environment extension for the forward-reasoning part of the `gcongr` tactic
 -/
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Elab
 
 namespace Mathlib.Tactic.GCongr
 

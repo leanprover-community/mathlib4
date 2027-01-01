@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transport rigid structures over a monoidal equivalence.
 -/
@@ -18,7 +15,8 @@ set_option doc.verso.suggestions false
 
 namespace CategoryTheory
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open Functor.LaxMonoidal Functor.OplaxMonoidal
+open scoped MonoidalCategory
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   (F : C ⥤ D) [F.Monoidal]

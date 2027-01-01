@@ -16,9 +16,6 @@ import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Algebra.Order.Hom.TypeTags
 import Mathlib.Tactic.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further properties of cyclic groups
 
@@ -48,13 +45,13 @@ cyclic group, exponent, totient
 
 assert_not_exists Ideal TwoSidedIdeal
 
-variable {α G G' : Type*} {a : α}
+variable {α G G' : Type*}
 
 section Cyclic
 
 open Subgroup
 
-variable [Group α] [Group G] [Group G']
+variable [Group α]
 
 open Finset Nat
 
@@ -88,7 +85,7 @@ open Nat
 @[to_additive]
 private theorem card_orderOf_eq_totient_aux₁ {d : ℕ} (hd : d ∣ Fintype.card α)
     (hpos : 0 < #{a : α | orderOf a = d}) : #{a : α | orderOf a = d} = φ d := by
-  induction d using Nat.strong_induction_on with | _ d IH
+  induction d using Nat.strong_induction_on with | ind d IH
   rcases Decidable.eq_or_ne d 0 with (rfl | hd0)
   · cases Fintype.card_ne_zero (eq_zero_of_zero_dvd hd)
   rcases Finset.card_pos.1 hpos with ⟨a, ha'⟩
@@ -796,7 +793,7 @@ def monoidHomOfForallMemZpowers : G →* G' where
     simp only [← zpow_add, zpow_eq_zpow_iff_modEq]
     apply Int.ModEq.of_dvd (Int.natCast_dvd_natCast.mpr hg')
     rw [← zpow_eq_zpow_iff_modEq, zpow_add]
-    simp only [fun x ↦ Classical.choose_spec <| mem_zpowers_iff.mp <| hg x]
+    simp [fun x ↦ Classical.choose_spec <| mem_zpowers_iff.mp <| hg x]
 
 @[to_additive (attr := simp)]
 lemma monoidHomOfForallMemZpowers_apply_gen :

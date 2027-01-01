@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.RingHom.Etale
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard smooth ring homomorphisms
 
@@ -35,7 +32,7 @@ universe t t' w w' u v
 
 variable (n m : ℕ)
 
-open TensorProduct
+open scoped TensorProduct
 
 namespace RingHom
 
@@ -84,7 +81,7 @@ lemma IsStandardSmoothOfRelativeDimension.id :
   Algebra.IsStandardSmoothOfRelativeDimension.id R
 
 lemma IsStandardSmoothOfRelativeDimension.equiv (e : R ≃+* S) :
-    IsStandardSmoothOfRelativeDimension 0 (e : R →+* S) := by
+    IsStandardSmoothOfRelativeDimension 0 e.toRingHom := by
   algebraize [e.toRingHom]
   exact Algebra.IsStandardSmoothOfRelativeDimension.of_algebraMap_bijective e.bijective
 
@@ -211,7 +208,6 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
     (MvPolynomial.sumAlgEquiv R _ _).symm.trans (MvPolynomial.renameEquiv _ e₀)
   let φ := e.toAlgHom.comp (IsScalarTower.toAlgHom _ (MvPolynomial (Fin n) R) _)
   algebraize [φ.toRingHom, (algebraMap P.Ring S).comp φ.toRingHom]
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsScalarTower R (MvPolynomial (Fin n) R) S := .to₁₂₄ _ _ P.Ring _
   refine ⟨IsScalarTower.toAlgHom _ _ _, ?_⟩
   have H : (MvPolynomial.aeval fun x ↦ (algebraMap P.Ring S) (e (MvPolynomial.X x))).toRingHom =
@@ -225,14 +221,13 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
       convert P.algebraMap_surjective.comp e.surjective
       congrm $H
     relation := e.symm ∘ P.relation
-    span_range_relation_eq_ker := by
+    span_range_relation_eq_ker :=
       calc
         _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
-        _ = Ideal.map (e.toRingEquiv.symm) P.ker := by
+        _ = Ideal.map e.symm.toRingHom P.ker := by
           rw [← Ideal.map_span, P.span_range_relation_eq_ker]
-          simp
         _ = _ := by
-          rw [Ideal.map_symm]
+          rw [AlgEquiv.symm_toRingEquiv, Ideal.map_symm]
           exact congr(RingHom.ker $H).symm
     map := _
     map_inj := Function.injective_id }

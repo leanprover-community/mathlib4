@@ -9,9 +9,6 @@ public meta import Lean.CoreM
 public meta import Lean.Util.FoldConsts
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A rudimentary export format
 
@@ -23,9 +20,6 @@ with support for Lean 4 kernel primitives.
 deprecated_module "instead, use https://github.com/leanprover/lean4export" (since := "2026-10-27")
 
 public meta section
-
-open Lean
-open Std (HashMap HashSet)
 
 namespace Lean
 
@@ -148,6 +142,7 @@ partial def exportExpr (E : Expr) : ExportM Nat := do
       IO.println s!"{i} #EP {← exportExpr e₁} {← exportExpr e₂} {← exportExpr e₃}"; pure i
     | .lit (.natVal n) => let i ← alloc E; IO.println s!"{i} #EN {n}"; pure i
     | .lit (.strVal s) => let i ← alloc E; IO.println s!"{i} #ET {s}"; pure i
+    | .lit (.byteArrayVal _) => throwError "byte array literals are not supported by this exporter"
     | .mdata _ _ => unreachable!
     | .proj n k e =>
       let i ← alloc E; IO.println s!"{i} #EJ {← exportName n} {k} {← exportExpr e}"; pure i

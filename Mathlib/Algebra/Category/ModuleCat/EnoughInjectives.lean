@@ -10,13 +10,10 @@ public import Mathlib.Algebra.Category.Grp.EnoughInjectives
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Mathlib.Algebra.Ring.Shrink
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
-# Category of $R$-modules has enough injectives
+# Category of `R`-modules has enough injectives
 
-We lift enough injectives of abelian groups to arbitrary $R$-modules by adjoint functors
+We lift enough injectives of abelian groups to arbitrary `R`-modules by adjoint functors
 `restrictScalars ⊣ coextendScalars`
 -/
 

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categories where inclusions into coproducts are monomorphisms
 
@@ -39,7 +36,7 @@ universe u
 
 namespace CategoryTheory
 
-open CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.Category
 
 namespace Limits
 

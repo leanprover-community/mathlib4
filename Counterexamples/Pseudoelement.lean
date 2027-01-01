@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Abelian.Pseudoelements
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pseudoelements and pullbacks
 
@@ -95,8 +92,6 @@ theorem x_not_pseudo_eq : ¬PseudoEqual _ x y := by
   simp_all [π₂, φ]
 
 attribute [local instance] Pseudoelement.setoid
-
-open scoped Pseudoelement
 
 /-- `biprod.fst ⟦x⟧ = biprod.fst ⟦y⟧`. -/
 theorem fst_mk'_x_eq_fst_mk'_y :

@@ -12,9 +12,6 @@ public import Mathlib.Topology.Sheaves.CommRingCat
 import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine schemes
 
@@ -47,8 +44,6 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
-
-open Spec (structureSheaf)
 
 /-- The category of affine schemes -/
 def AffineScheme :=
@@ -633,7 +628,7 @@ include hU in
 theorem exists_basicOpen_le {V : X.Opens} (x : V) (h : ↑x ∈ U) :
     ∃ f : Γ(X, U), X.basicOpen f ≤ V ∧ ↑x ∈ X.basicOpen f := by
   have : IsAffine _ := hU
-  obtain ⟨_, ⟨_, ⟨r, rfl⟩, rfl⟩, h₁, h₂ : _ ≤ U.ι ⁻¹ᵁ V⟩ :=
+  obtain ⟨-, ⟨-, ⟨r, rfl⟩, rfl⟩, h₁, h₂ : _ ≤ U.ι ⁻¹ᵁ V⟩ :=
     (isBasis_basicOpen U).exists_subset_of_mem_open (x.property : (⟨x, h⟩ : U) ∈ _)
       (U.ι ⁻¹ᵁ V).isOpen
   replace h₁ : x.val ∈ X.basicOpen r := by simpa [U.mem_basicOpen_toScheme] using! h₁
@@ -750,7 +745,7 @@ include hU in
 theorem basicOpen_basicOpen_is_basicOpen (g : Γ(X, X.basicOpen f)) :
     ∃ f' : Γ(X, U), X.basicOpen f' = X.basicOpen g := by
   have := isLocalization_basicOpen hU f
-  obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.surj' (Submonoid.powers f) g
+  obtain ⟨x, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.surj' (Submonoid.powers f) g
   use f * x
   rw [Algebra.smul_def, Scheme.basicOpen_mul, Scheme.basicOpen_mul, RingHom.algebraMap_toAlgebra,
     Scheme.basicOpen_res]
@@ -1023,7 +1018,7 @@ lemma iSup_basicOpen_of_span_eq_top {X : Scheme} (U) (s : Set Γ(X, U))
   · rw [iSup₂_le_iff]
     exact fun i _ ↦ X.basicOpen_le i
   · intro x hx
-    obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+    obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
     refine SetLike.mem_of_subset ?_ hxV
     rw [← (hV.iSup_basicOpen_eq_self_iff (s := X.presheaf.map (homOfLE hVU).op '' s)).mpr
@@ -1041,7 +1036,7 @@ lemma iSup_basicOpen_of_span_eq_top {X : Scheme} (U) (s : Set Γ(X, U))
 
 Then `P` holds for every affine open of `X`.
 
-This is also known as the **Affine communication lemma** in {cite "RisingSea"}[_The rising sea_]. -/
+This is also known as the *Affine communication lemma* in {cite "RisingSea"}[_The rising sea_]. -/
 @[elab_as_elim]
 theorem of_affine_open_cover {X : Scheme} {P : X.affineOpens → Prop}
     {ι} (U : ι → X.affineOpens) (iSup_U : (⨆ i, U i : X.Opens) = ⊤)
@@ -1295,7 +1290,7 @@ end Factorization
 
 section Stalks
 
-variable {R S : CommRingCat.{u}} (f : R ⟶ S) (p : PrimeSpectrum S) (x : PrimeSpectrum R)
+variable {R : CommRingCat.{u}} (x : PrimeSpectrum R)
 
 variable (R) (x : PrimeSpectrum R) in
 /-- The stalk of `Spec R` at `x` is isomorphic to `Rₚ`,

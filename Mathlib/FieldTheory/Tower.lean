@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of `IsScalarTower`
 
@@ -29,8 +26,6 @@ tower law
 public section
 
 universe u v w u₁ v₁ w₁
-
-open Submodule
 
 variable (F : Type u) (K : Type v) (A : Type w)
 

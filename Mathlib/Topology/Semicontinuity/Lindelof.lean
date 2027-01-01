@@ -34,8 +34,8 @@ equipped with the order topology.
 
 ## References
 
-* [N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
-  not seem to exist in the English translation)
+* {cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_], Chapitre IX, Appendice I (this appendix
+  does not seem to exist in the English translation)
 -/
 
 public section
@@ -52,7 +52,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the infimum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+{cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_], Chapitre IX, Appendice I, Proposition 3
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X → E)}
@@ -67,7 +67,7 @@ theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X 
     simp [U, isGLB_lt_iff (h𝓕 x)]
   have (d : E) : ∃ A ⊆ 𝓕, A.Countable ∧ {x | s x < d} = ⋃ f ∈ A, U f d := by
     simp_rw [this d]
-    rcases eq_open_union_countable (fun f : 𝓕 ↦ U f d) (fun f ↦ U_open f.property d) with
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (fun f : 𝓕 ↦ U_open f.property d) with
       ⟨t, t_count, ht⟩
     use (↑) '' t, image_val_subset, t_count.image _
     rw [← ht, biUnion_image]
@@ -89,7 +89,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the supremum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+{cite "bourbaki1974"}[N. Bourbaki, _Topologie Générale_], Chapitre IX, Appendice I, Proposition 3
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_lowerSemicontinuous_isLUB {s : X → E} {𝓕 : Set (X → E)}

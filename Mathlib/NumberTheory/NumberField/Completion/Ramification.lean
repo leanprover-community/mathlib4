@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ramification theory of completions of number fields
 
@@ -41,7 +38,7 @@ section infinite_place
 
 namespace NumberField.InfinitePlace
 
-open NumberField.ComplexEmbedding Finset AbsoluteValue.Completion
+open NumberField.ComplexEmbedding AbsoluteValue.Completion
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (v : InfinitePlace K) {w : InfinitePlace L}
 

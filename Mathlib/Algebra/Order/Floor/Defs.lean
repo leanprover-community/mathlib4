@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Ring.Cast
 
 import Mathlib.Order.Int.LeastGreatest
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Floor and ceil
 
@@ -51,7 +48,7 @@ rounding, floor, ceil
 
 assert_not_exists Finset
 
-variable {α β : Type*}
+variable {α : Type*}
 
 /-! ### Floor semiring -/
 

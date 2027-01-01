@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.WittVector.Complete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Teichmuller Series
 
@@ -34,7 +31,6 @@ Show that the Teichmuller series is unique.
 
 public section
 
-open Ideal
 namespace WittVector
 
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]

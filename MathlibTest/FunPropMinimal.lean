@@ -11,10 +11,14 @@ public import Mathlib.Logic.Function.Basic
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `fun_prop` tactic
 
-This file is designed for development of fun_prop and does not depend on most of mathlib. It defines
-two function properties `Con` and `Lin` which roughly correspond to `Continuity` and `IsLinearMap`.
+This file is designed for development of `fun_prop` and does not depend on most of mathlib. It
+defines two function properties `Con` and `Lin` which roughly correspond to `Continuity` and
+`IsLinearMap`.
 -/
 
 @[expose] public section
@@ -392,7 +396,7 @@ example : Con fun ((_, x, _) : α × α × α) => x := by fun_prop
 example : Con fun ((_, _, x) : α × α × α) => x := by fun_prop
 
 example [Add α] : let f := (by exact (fun x : α => x+x)); Con f := by
-  intro f;
+  intro f
   let F := fun x : α => x+x
   have : Con F := by fun_prop -- this used to be problematic
   fun_prop

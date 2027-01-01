@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Opposite
 public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.CategoryTheory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Endomorphisms
 
@@ -59,8 +56,6 @@ protected instance inhabited : Inhabited (End X) := ⟨.of (𝟙 X)⟩
 @[simps]
 protected instance : Mul (End X) where
   mul f g := .of (g.asHom ≫ f.asHom)
-
-variable {X}
 
 @[deprecated (since := "2026-09-12")] alias one_def := one_asHom
 @[deprecated (since := "2026-09-12")] alias mul_def := mul_asHom

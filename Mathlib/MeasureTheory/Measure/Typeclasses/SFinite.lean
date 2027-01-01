@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for s-finite measures
 
@@ -24,8 +21,8 @@ We introduce the following typeclasses for measures:
 
 namespace MeasureTheory
 
-open Set Filter Function Measure MeasurableSpace NNReal ENNReal
-open scoped Topology
+open Set Filter Measure MeasurableSpace ENNReal
+open scoped Topology Function NNReal
 
 variable {α β ι : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] {μ ν : Measure α}
   {s t : Set α} {a : α}
@@ -174,7 +171,7 @@ theorem preimage_spanningSetsIndex_singleton (μ : Measure α) [SigmaFinite μ] 
 
 theorem spanningSetsIndex_eq_iff (μ : Measure α) [SigmaFinite μ] {x : α} {n : ℕ} :
     spanningSetsIndex μ x = n ↔ x ∈ disjointed (spanningSets μ) n := by
-  convert! Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
+  exact Set.ext_iff.1 (preimage_spanningSetsIndex_singleton μ n) x
 
 theorem mem_disjointed_spanningSetsIndex (μ : Measure α) [SigmaFinite μ] (x : α) :
     x ∈ disjointed (spanningSets μ) (spanningSetsIndex μ x) :=
@@ -622,7 +619,6 @@ lemma Measure.sigmaFinite_iff_measure_singleton_lt_top [Countable α] :
 
 theorem sigmaFinite_bot_iff (μ : @Measure α ⊥) : SigmaFinite μ ↔ IsFiniteMeasure μ := by
   refine ⟨fun h => ⟨?_⟩, fun h => by infer_instance⟩
-  have : SigmaFinite μ := h
   let s := spanningSets μ
   have hs_univ : ⋃ i, s i = Set.univ := iUnion_spanningSets μ
   have hs_meas : ∀ i, MeasurableSet[⊥] (s i) := measurableSet_spanningSets μ
@@ -750,7 +746,7 @@ instance (priority := 100) SigmaFinite.of_isFiniteMeasureOnCompacts [Topological
 instance (priority := 100) sigmaFinite_of_locallyFinite [TopologicalSpace α]
     [SecondCountableTopology α] [IsLocallyFiniteMeasure μ] : SigmaFinite μ := by
   choose s hsx hsμ using μ.finiteAt_nhds
-  rcases TopologicalSpace.countable_cover_nhds hsx with ⟨t, htc, htU⟩
+  rcases LindelofSpace.elim_nhds_subcover s hsx with ⟨t, htc, htU⟩
   refine Measure.sigmaFinite_of_countable (htc.image s) (forall_mem_image.2 fun x _ => hsμ x) ?_
   rwa [sUnion_image]
 

@@ -13,9 +13,6 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sigmoid function
 
@@ -282,7 +279,7 @@ end unitInterval
 
 section Embedding
 
-open unitInterval Function Set
+open scoped unitInterval
 
 /-- The Sigmoid function as an `OrderEmbedding` from `ℝ` to `I`. -/
 noncomputable def OrderEmbedding.sigmoid : ℝ ↪o I :=

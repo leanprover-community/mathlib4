@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 import Batteries.Data.Fin.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subpaths and concatenation of paths
 
@@ -32,7 +29,7 @@ Prove that `Path.truncateOfLE` and `Path.subpath` are reparameterizations of eac
 
 @[expose] public noncomputable section
 
-open Fin Function Set unitInterval
+open Fin Set unitInterval
 
 variable {X : Type*} [TopologicalSpace X] {a b : X}
 

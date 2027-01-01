@@ -12,9 +12,6 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 
 import Mathlib.GroupTheory.OrderOfElement
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective resolution of `k` as a trivial `k`-linear representation of a finite cyclic group
 
@@ -50,7 +47,7 @@ open CategoryTheory Finsupp
 
 namespace Representation.FiniteCyclicGroup
 
-variable {k G V : Type*} [CommRing k] [Group G] {V : Type*} [AddCommGroup V]
+variable {k G : Type*} [CommRing k] [Group G] {V : Type*} [AddCommGroup V]
   [Module k V] (ρ : Representation k G V) (g : G)
 
 variable [Finite G] in
@@ -81,7 +78,7 @@ lemma coinvariantsKer_leftRegular_eq_ker :
   refine le_antisymm (Submodule.span_le.2 ?_) fun x hx => ?_
   · rintro x ⟨⟨g, y⟩, rfl⟩
     simpa [linearCombination, sub_eq_zero, sum_fintype]
-      using Finset.sum_bijective _ (Group.mulLeft_bijective g⁻¹) (by simp) (by lia)
+      using Finset.sum_bijective _ (Group.mulLeft_bijective g⁻¹) (by simp) (by lia -filterFacts)
   · have : x = x.coeff.sum (fun g r => .single g r - .single 1 r) := by
       ext g
       by_cases hg : g = 1
@@ -99,7 +96,7 @@ variable (k : Type u) {G : Type u} [CommRing k] [CommGroup G] [Fintype G] (A : R
 
 namespace leftRegular
 
-open Finsupp Representation
+open Representation
 
 lemma range_norm_eq_ker_applyAsHom_sub (hg : ∀ x, x ∈ Subgroup.zpowers g) :
     LinearMap.range (leftRegular k G).norm.asHom.hom.toLinearMap =

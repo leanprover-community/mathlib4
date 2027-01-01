@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Logic.Equiv.Defs
 
+import Mathlib.Tactic.CrossRefAttribute
+
 /-!
 # Definition of the `Finite` typeclass
 
@@ -84,7 +86,7 @@ Implementation note: this is a reason `Finite α` is not defined as `Nonempty (F
 Every `Fintype` instance provides a `Finite` instance via `Finite.of_fintype`.
 Conversely, one can noncomputably create a `Fintype` instance from a `Finite` instance
 via `Fintype.ofFinite`. In a proof one might write
-```lean
+```code lean
   have := Fintype.ofFinite α
 ```
 to obtain such an instance.
@@ -98,6 +100,7 @@ require `Fintype`.
 Definitions should prefer `Finite` as well, unless it is important that the definitions
 are meant to be computable in the reduction or `#eval` sense.
 -/
+@[pibase topology P000078]
 class inductive Finite (α : Sort*) : Prop
   | intro {n : ℕ} : α ≃ Fin n → Finite _
 
@@ -235,8 +238,6 @@ theorem Equiv.set_finite_iff {s : Set α} {t : Set β} (hst : s ≃ t) : s.Finit
 namespace Set
 
 /-! ### Infinite sets -/
-
-variable {s : Set α}
 
 theorem infinite_coe_iff {s : Set α} : Infinite s ↔ s.Infinite :=
   not_finite_iff_infinite.symm.trans finite_coe_iff.not

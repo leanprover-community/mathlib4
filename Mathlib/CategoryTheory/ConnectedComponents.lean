@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sigma.Basic
 
 import Mathlib.Data.List.Chain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connected components of a category
 
@@ -30,8 +27,6 @@ components of `J`, and it is shown that this is equivalent to `J`.
 universe v₁ v₂ v₃ u₁ u₂
 
 noncomputable section
-
-open CategoryTheory.Category
 
 namespace CategoryTheory
 

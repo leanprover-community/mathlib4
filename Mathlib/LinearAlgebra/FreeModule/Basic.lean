@@ -13,9 +13,6 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free modules
 
@@ -36,7 +33,7 @@ assert_not_exists DirectSum Matrix TensorProduct
 
 universe u v w z
 
-variable {ι : Type*} (R : Type u) (M : Type v) (N : Type z)
+variable (R : Type u) (M : Type v) (N : Type z)
 
 namespace Module
 section Basic

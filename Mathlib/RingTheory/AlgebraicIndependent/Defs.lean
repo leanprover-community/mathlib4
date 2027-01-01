@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic Independence
 
@@ -41,7 +38,7 @@ We show that algebraic independence is preserved under injective maps of the ind
 
 noncomputable section
 
-open Function Set Subalgebra MvPolynomial Algebra
+open Function Set MvPolynomial
 
 variable {ι ι' : Type*} (R : Type*) {A A' : Type*} (x : ι → A)
 variable [CommRing R] [CommRing A] [CommRing A'] [Algebra R A] [Algebra R A']
@@ -90,8 +87,6 @@ theorem coe_range : AlgebraicIndependent R ((↑) : range x → A) := by
   simpa using hx.comp _ (rangeSplitting_injective x)
 
 end AlgebraicIndependent
-
-open AlgebraicIndependent
 
 theorem algebraicIndependent_equiv (e : ι ≃ ι') {f : ι' → A} :
     AlgebraicIndependent R (f ∘ e) ↔ AlgebraicIndependent R f :=

@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Choose.Cast
 
 import Mathlib.Data.Fintype.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Katona circle method
 
@@ -23,7 +20,8 @@ This file provides tooling to use the Katona circle method, which is double-coun
 
 @[expose] public section
 
-open Fintype Finset Nat
+open Fintype Finset
+open scoped Nat
 
 variable {X : Type*} [Fintype X]
 

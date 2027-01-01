@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute Continuity of Measures
 
@@ -40,7 +37,7 @@ variable {α β δ ι R : Type*}
 
 namespace MeasureTheory
 
-open Set ENNReal NNReal
+open scoped ENNReal NNReal
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ μ₁ μ₂ μ₃ ν ν' : Measure α} {s t : Set α}
@@ -99,7 +96,7 @@ protected theorem map_of_aemeasurable (h : μ ≪ ν) {f : α → β} (hf : AEMe
 
 protected theorem smul_left [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] (h : μ ≪ ν) (c : R) :
     c • μ ≪ ν := fun s hνs => by
-  simp only [h hνs, smul_apply, smul_zero, ← smul_one_smul ℝ≥0∞ c (0 : ℝ≥0∞)]
+  simp [h hνs, ← smul_one_smul ℝ≥0∞ c (0 : ℝ≥0∞)]
 
 /--
 If `μ ≪ ν`, then `c • μ ≪ c • ν`.

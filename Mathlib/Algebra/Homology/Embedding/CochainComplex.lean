@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Truncations on cochain complexes indexed by the integers.
 
@@ -25,7 +22,7 @@ complexes indexed by `ℤ`, as well as the conditions
 
 @[expose] public section
 
-open CategoryTheory Category Limits ComplexShape ZeroObject
+open CategoryTheory Limits ComplexShape
 
 namespace CochainComplex
 
@@ -409,8 +406,8 @@ end Preadditive
 section HasZeroMorphisms
 
 variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
-  (K L : CochainComplex C ℤ) (φ : K ⟶ L) (e : K ≅ L)
-  [∀ (i : ℤ), K.HasHomology i] [∀ (i : ℤ), L.HasHomology i] (n : ℤ)
+  (K : CochainComplex C ℤ)
+  [∀ (i : ℤ), K.HasHomology i]
 
 /-- When `K` is a cochain complex indexed by `ℤ` and `n < i`, this is
 the isomorphism `(K.truncGE n).X i ≅ K.X i`. -/
@@ -421,7 +418,7 @@ noncomputable def truncGEXIso (n i : ℤ) (hi : n < i := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), add_sub_cancel])
     (fun h ↦ by
       rw [boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
 /-- When `K` is a cochain complex indexed by `ℤ` and `i < n`, this is
 the isomorphism `(K.truncLE n).X i ≅ K.X i`. -/
@@ -432,7 +429,7 @@ noncomputable def truncLEXIso (n i : ℤ) (hi : i < n := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), sub_sub_cancel])
     (fun h ↦ by
       rw [boundaryLE_embeddingUpIntLE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
 /-- When `K` is a cochain complex indexed by `ℤ`, this is the isomorphism
 `(K.truncGE n).X n ≅ K.opcycles n`. -/
@@ -464,7 +461,7 @@ end HasZeroMorphisms
 
 section Abelian
 
-variable [Abelian C] (K L : CochainComplex C ℤ)
+variable [Abelian C] (K : CochainComplex C ℤ)
 
 /-- The cokernel sequence of the monomorphism `K.ιTruncLE n`. -/
 noncomputable abbrev shortComplexTruncLE (n : ℤ) : ShortComplex (CochainComplex C ℤ) :=

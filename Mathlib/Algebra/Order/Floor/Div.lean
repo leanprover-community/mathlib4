@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.Preorder.Finsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flooring, ceiling division
 

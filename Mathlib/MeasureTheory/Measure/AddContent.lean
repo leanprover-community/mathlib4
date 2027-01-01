@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.Induced
 public import Mathlib.MeasureTheory.SetSemiring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive Contents
 
@@ -50,7 +47,7 @@ If `C` is a set ring (`MeasureTheory.IsSetRing C`), we have
 
 * `MeasureTheory.addContent_union_le`: for `s, t ∈ C`, `m (s ∪ t) ≤ m s + m t`
 * `MeasureTheory.addContent_le_sdiff`: for `s, t ∈ C`, `m s - m t ≤ m (s \ t)`
-* `IsSetRing.addContent_of_union`: a function on a ring of sets which is additive on pairs of
+* `IsSetRing.addContentOfUnion`: a function on a ring of sets which is additive on pairs of
   disjoint sets defines an additive content
 * `addContent_iUnion_eq_sum_of_tendsto_zero`: if an additive content is continuous at `∅`, then
   its value on a countable disjoint union is the sum of the values
@@ -63,7 +60,7 @@ made of open-closed intervals, mapping `(a, b]` to `f b - f a`.
 
 @[expose] public section
 
-open Set Finset Function Filter
+open Set Finset Filter
 
 open scoped ENNReal Topology Function
 
@@ -135,7 +132,7 @@ lemma addContent_union' (hs : s ∈ C) (ht : t ∈ C) (hst : s ∪ t ∈ C) (h_d
   convert addContent_iUnion (f := ![s, t]) (m := m) (fun i ↦ ?_) (fun i j hij ↦ ?_) ?_ using 2
   · simp [Fin.univ_castSuccEmb, add_comm]
   · fin_cases i <;> simpa
-  · #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  · #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed all four
     cases. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
     the new canonicalizer; a minimization would help. The original proof was:
@@ -192,7 +189,7 @@ theorem sum_addContent_eq_of_sUnion_eq (hC : IsSetSemiring C) (J J' : Finset (Se
     (hJ : ↑J ⊆ C) (hJdisj : PairwiseDisjoint (J : Set (Set α)) id)
     (hJ' : ↑J' ⊆ C) (hJ'disj : PairwiseDisjoint (J' : Set (Set α)) id)
     (h : ⋃₀ (J : Set (Set α)) = ⋃₀ J') :
-    ∑ s ∈ J, m s = ∑ t ∈ J', m t := by
+    ∑ s ∈ J, m s = ∑ t ∈ J', m t :=
   calc ∑ s ∈ J, m s
   _ = ∑ s ∈ J, (∑ t ∈ J', m (s ∩ t)) := by
     apply Finset.sum_congr rfl (fun s hs ↦ ?_)
@@ -295,7 +292,7 @@ lemma addContent_mono (hC : IsSetSemiring C) (hs : s ∈ C) (ht : t ∈ C)
   have h := sum_addContent_le_of_subset (m := m) hC (I := {s}) ?_ ?_ ht ?_
   · simpa only [sum_singleton] using h
   · rwa [singleton_subset_set_iff]
-  · simp only [coe_singleton, pairwiseDisjoint_singleton]
+  · simp
   · simp [hst]
 
 lemma addContent_le_sum_of_subset_sUnion {m : AddContent G C} (hC : IsSetSemiring C)
@@ -339,13 +336,13 @@ theorem addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le {m : AddCo
   refine sum_addContent_le_of_subset hC (I := I.image f) ?_ ?_ hf_Union ?_
   · simp only [coe_image, Set.image_subset_iff]
     refine (subset_preimage_image f I).trans (preimage_mono ?_)
-    rintro i ⟨j, _, rfl⟩
+    rintro i ⟨j, -, rfl⟩
     exact hf j
   · simp only [coe_image]
     intro s hs t ht hst
     rw [Set.mem_image] at hs ht
-    obtain ⟨i, _, rfl⟩ := hs
-    obtain ⟨j, _, rfl⟩ := ht
+    obtain ⟨i, -, rfl⟩ := hs
+    obtain ⟨j, -, rfl⟩ := ht
     have hij : i ≠ j := by intro h_eq; rw [h_eq] at hst; exact hst rfl
     exact hf_disj hij
   · simp only [Finset.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
@@ -524,14 +521,14 @@ lemma addContent_accumulate (m : AddContent G C) (hC : IsSetRing C)
 
 /-- A function which is additive on disjoint elements in a ring of sets `C` defines an
 additive content on `C`. -/
-def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
+def IsSetRing.addContentOfUnion (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
     (m_add : ∀ {s t : Set α} (_hs : s ∈ C) (_ht : t ∈ C), Disjoint s t → m (s ∪ t) = m s + m t) :
     AddContent G C where
   toFun := m
   empty' := m_empty
   sUnion' I h_ss h_dis h_mem := by
     induction I using Finset.induction with
-    | empty => simp only [Finset.coe_empty, Set.sUnion_empty, Finset.sum_empty, m_empty]
+    | empty => simp [m_empty]
     | insert s I hsI h =>
       rw [Finset.coe_insert] at *
       rw [Set.insert_subset_iff] at h_ss
@@ -545,6 +542,9 @@ def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty
       rw [Set.sUnion_insert, m_add h_ss.1 h_sUnion_mem (Set.disjoint_sUnion_right.mpr h_dis.2),
         Finset.sum_insert hsI, h h_ss.2 h_dis.1]
       exact h_sUnion_mem
+
+@[deprecated (since := "2026-12-21")]
+alias IsSetRing.addContent_of_union := IsSetRing.addContentOfUnion
 
 variable [PartialOrder G] [CanonicallyOrderedAdd G]
 

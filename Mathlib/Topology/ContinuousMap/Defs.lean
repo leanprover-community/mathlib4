@@ -9,9 +9,6 @@ public import Mathlib.Basic.FunLike.Basic
 public import Mathlib.Tactic.Lift
 public import Mathlib.Topology.Defs.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous bundled maps
 
@@ -24,7 +21,6 @@ which is meant to be satisfied by itself and all stricter types.
 @[expose] public section
 
 open Function
-open scoped Topology
 
 /--
 The type of continuous maps from `X` to `Y`.

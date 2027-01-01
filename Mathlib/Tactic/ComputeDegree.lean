@@ -34,7 +34,7 @@ See the doc-strings for more details.
 ## TODO
 
 * Currently, `compute_degree` does not deal correctly with some edge cases.  For instance,
-  ```lean
+  ```code lean
   example [Semiring R] : natDegree (C 0 : R[X]) = 0 := by
     compute_degree
   --  ⊢ 0 ≠ 0
@@ -217,7 +217,7 @@ end recursion_lemmas
 
 section Tactic
 
-open Lean Elab Tactic Meta Expr
+open Lean Elab Tactic Expr
 
 /-- `twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of

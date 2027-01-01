@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Lie.Solvable
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent Lie algebras
 
@@ -21,10 +18,10 @@ carries a natural concept of nilpotency. We define these here via the lower cent
 
 ## Main definitions
 
-  * `LieModule.lowerCentralSeries`
-  * `LieModule.IsNilpotent`
-  * `LieModule.maxNilpotentSubmodule`
-  * `LieAlgebra.maxNilpotentIdeal`
+* `LieModule.lowerCentralSeries`
+* `LieModule.IsNilpotent`
+* `LieModule.maxNilpotentSubmodule`
+* `LieAlgebra.maxNilpotentIdeal`
 
 ## Tags
 
@@ -197,7 +194,8 @@ theorem trivial_iff_lower_central_eq_bot : IsTrivial L M ↔ lowerCentralSeries 
   · simp
   · rw [LieSubmodule.eq_bot_iff] at h; apply IsTrivial.mk; intro x m; apply h
     apply LieSubmodule.subset_lieSpan
-    simp only [Subtype.exists, LieSubmodule.mem_top, exists_prop, true_and, Set.mem_ofPred]
+    simp only [Function.iterate_zero_apply, Subtype.exists, LieSubmodule.mem_top, exists_prop,
+      true_and, Set.mem_ofPred]
     exact ⟨x, m, rfl⟩
 
 section
@@ -325,7 +323,7 @@ theorem exists_forall_pow_toEnd_eq_zero [IsNilpotent L M] :
   obtain ⟨k, hM⟩ := IsNilpotent.nilpotent R L M
   use k
   intro x; ext m
-  rw [pow_apply_eq_iterate, LinearMap.zero_apply, ← @LieSubmodule.mem_bot R L M, ← hM]
+  rw [pow_apply_eq_iterate, zero_apply, ← @LieSubmodule.mem_bot R L M, ← hM]
   exact iterate_toEnd_mem_lowerCentralSeries R L M x m k
 
 theorem isNilpotent_toEnd_of_isNilpotent [IsNilpotent L M] (x : L) :
@@ -341,7 +339,7 @@ theorem isNilpotent_toEnd_of_isNilpotent₂ [IsNilpotent L M] (x y : L) :
     rw [eq_bot_iff, ← hM]; exact antitone_lowerCentralSeries R L M (by lia)
   use k
   ext m
-  rw [pow_apply_eq_iterate, LinearMap.zero_apply, ← LieSubmodule.mem_bot (R := R) (L := L), ← hM]
+  rw [pow_apply_eq_iterate, zero_apply, ← LieSubmodule.mem_bot (R := R) (L := L), ← hM]
   exact iterate_toEnd_mem_lowerCentralSeries₂ R L M x y m k
 
 @[simp] lemma maxGenEigenSpace_toEnd_eq_top [IsNilpotent L M] (x : L) :
@@ -942,7 +940,8 @@ end LieIdeal
 
 section ExtendScalars
 
-open LieModule TensorProduct
+open LieModule
+open scoped TensorProduct
 
 variable (R A L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]

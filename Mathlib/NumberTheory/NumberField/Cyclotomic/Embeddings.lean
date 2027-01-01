@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cyclotomic extensions of `ℚ` are totally complex number fields.
 
@@ -29,7 +26,7 @@ universe u
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField InfinitePlace Module Complex Nat Polynomial
+open NumberField InfinitePlace Nat Polynomial
 
 variable {n : ℕ} [NeZero n] (K : Type u) [Field K] [CharZero K]
 

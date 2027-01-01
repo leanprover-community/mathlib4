@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrix results for barycentric co-ordinates
 
@@ -20,7 +17,7 @@ respect to some affine basis.
 
 @[expose] public section
 
-open Matrix
+open scoped Matrix
 
 open scoped Affine
 
@@ -86,7 +83,7 @@ theorem affineSpan_eq_top_of_toMatrix_left_inv [Finite ι] [Fintype ι'] [Decida
     rintro q ⟨i, rfl⟩
     exact this i
   intro i
-  have hAi : ∑ j, A i j = 1 := by
+  have hAi : ∑ j, A i j = 1 :=
     calc
       ∑ j, A i j = ∑ j, A i j * ∑ l, b.toMatrix p j l := by simp
       _ = ∑ j, ∑ l, A i j * b.toMatrix p j l := by simp_rw [Finset.mul_sum]
@@ -129,8 +126,10 @@ theorem isUnit_toMatrix : IsUnit (b.toMatrix b₂) :=
       val_inv := b.toMatrix_mul_toMatrix b₂
       inv_val := b₂.toMatrix_mul_toMatrix b }, rfl⟩
 
-theorem isUnit_toMatrix_iff [Nontrivial k] (p : ι → P) :
+theorem isUnit_toMatrix_iff (p : ι → P) :
     IsUnit (b.toMatrix p) ↔ AffineIndependent k p ∧ affineSpan k (range p) = ⊤ := by
+  have := b.nonempty
+  nontriviality k using range_nonempty
   constructor
   · rintro ⟨⟨B, A, hA, hA'⟩, rfl : B = b.toMatrix p⟩
     exact ⟨b.affineIndependent_of_toMatrix_right_inv p hA,

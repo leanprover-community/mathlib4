@@ -11,9 +11,6 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Fintype.OfMap  -- shake: keep (metaprogram output dependency)
 public import Mathlib.Tactic.ProxyType
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `Fintype` derive handler
 
@@ -78,7 +75,7 @@ for each individual constructor's proxy type.
 public meta section
 
 namespace Mathlib.Deriving.Fintype
-open Lean Elab Lean.Parser.Term
+open Lean Elab
 open Meta Command
 
 /--

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.CategoryTheory.Shift.ShiftSequence
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Homological functors
 
 In this file, given a functor `F : C ⥤ A` from a pretriangulated category to
@@ -44,14 +41,15 @@ for "contravariant" functors (i.e. functors `Cᵒᵖ ⥤ A`).
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Limits Pretriangulated ZeroObject Preadditive
+open Category Limits Pretriangulated Preadditive
+open scoped ZeroObject
 
 variable {C D A : Type*} [Category* C] [HasShift C ℤ]
   [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]

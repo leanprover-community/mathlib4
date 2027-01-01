@@ -10,9 +10,6 @@ public import Mathlib.Order.Filter.Bases.Finite
 
 import Mathlib.Order.Filter.Tendsto
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)product of a family of filters
 
@@ -28,7 +25,7 @@ In this file we prove some basic properties of two filters on `Π i, α i`.
 
 @[expose] public section
 
-open Set Function Filter
+open Set Function
 
 namespace Filter
 

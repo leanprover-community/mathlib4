@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution with a bump function
 
@@ -49,7 +46,7 @@ namespace ContDiffBump
 
 variable {G : Type uG} {E' : Type uE'} [NormedAddCommGroup E'] {g : G → E'} [MeasurableSpace G]
   {μ : MeasureTheory.Measure G} [NormedSpace ℝ E'] [NormedAddCommGroup G] [NormedSpace ℝ G]
-  [CompleteSpace E'] {φ : ContDiffBump (0 : G)} {x₀ : G}
+  [CompleteSpace E'] {φ : ContDiffBump (0 : G)}
 
 /-- If `φ` is a bump function, compute `(φ ⋆ g) x₀`
 if `g` is constant on `Metric.ball x₀ φ.rOut`. -/
@@ -117,11 +114,10 @@ theorem ae_convolution_tendsto_right_of_locallyIntegrable
     tendsto_nhdsWithin_iff.2 ⟨hφ, Eventually.of_forall (fun i ↦ (φ i).rOut_pos)⟩
   have := (h₀.comp (Besicovitch.tendsto_filterAt μ x₀)).comp hφ'
   apply tendsto_integral_smul_of_tendsto_average_norm_sub (K ^ (Module.finrank ℝ G)) this
-  · filter_upwards with i using
-      hg.integrableOn_isCompact (isCompact_closedBall _ _)
+  · filter_upwards; fun_prop (disch := compactness)
   · apply tendsto_const_nhds.congr (fun i ↦ ?_)
     rw [← integral_neg_eq_self]
-    simp only [sub_neg_eq_add, integral_add_left_eq_self, integral_normed]
+    simp [integral_add_left_eq_self, integral_normed]
   · filter_upwards with i
     change support ((ContDiffBump.normed (φ i) μ) ∘ (fun y ↦ x₀ - y)) ⊆ closedBall x₀ (φ i).rOut
     simp only [support_comp_eq_preimage, support_normed_eq]

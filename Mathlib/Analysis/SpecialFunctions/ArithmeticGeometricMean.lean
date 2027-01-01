@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Real.Sqrt
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 
 /-!
 # The arithmetic-geometric mean
@@ -66,7 +63,7 @@ variable {x y : ℝ≥0} {n : ℕ}
 lemma agmSequences_zero : agmSequences x y 0 = (sqrt (x * y), (x + y) / 2) := rfl
 
 lemma agmSequences_succ : agmSequences x y (n + 1) = agmSequences (sqrt (x * y)) ((x + y) / 2) n :=
-  rfl
+  iterate_succ_apply _ _ _
 
 lemma agmSequences_succ' :
     agmSequences x y (n + 1) =
@@ -110,7 +107,9 @@ lemma agmSequences_monotone_and_antitone :
   intro n
   induction n generalizing x y with
   | zero => exact le_gm_and_am_le (sqrt_mul_le_half_add ..)
-  | succ n ih => exact Prod.mk_le_mk.mp ih
+  | succ n ih =>
+    rw [agmSequences_succ (n := n), agmSequences_succ (n := n + 1)]
+    exact ih
 
 lemma agmSequences_fst_monotone : Monotone fun n ↦ (agmSequences x y n).1 :=
   agmSequences_monotone_and_antitone.1
@@ -126,7 +125,9 @@ lemma agmSequences_fst_le_snd (n m : ℕ) : (agmSequences x y n).1 ≤ (agmSeque
   intro k
   induction k generalizing x y with
   | zero => exact sqrt_mul_le_half_add ..
-  | succ n ih => exact ih
+  | succ n ih =>
+    rw [agmSequences_succ]
+    exact ih
 
 lemma agmSequences_fst_lt_snd_of_ne (h : x ≠ y) (n m : ℕ) :
     (agmSequences x y n).1 < (agmSequences x y m).2 := by
@@ -262,7 +263,7 @@ lemma agmSequences_fst_lt_agm_of_pos_of_ne (hx : 0 < x) (hy : 0 < y) (hn : x ≠
   set q := (agmSequences x y n).2
   apply (?_ : p < sqrt (p * q)).trans_le (agmSequences_fst_le_agm 0)
   have ppos : 0 < p :=
-    (show 0 < sqrt (x * y) by positivity).trans_le (agmSequences_fst_monotone zero_le)
+    (show 0 < sqrt (x * y) by positivity).trans_le (agmSequences_fst_monotone (a := 0) zero_le)
   have plq : p < q := agmSequences_fst_lt_snd_of_ne hn ..
   nth_rw 1 [← mul_self_sqrt p, sqrt_mul]
   gcongr

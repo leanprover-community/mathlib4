@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category `Discrete PUnit`
 
@@ -38,12 +35,14 @@ variable {C}
 /-- Any two functors to `Discrete PUnit` are isomorphic. -/
 @[simps!]
 def punitExt (F G : C ⥤ Discrete PUnit.{w + 1}) : F ≅ G :=
-  NatIso.ofComponents fun X => eqToIso (by simp only [eq_iff_true_of_subsingleton])
+  NatIso.ofComponents fun X => eqToIso (by simp [eq_iff_true_of_subsingleton])
 
 /-- Any two functors to `Discrete PUnit` are _equal_.
 You probably want to use `punitExt` instead of this. -/
-theorem punit_ext' (F G : C ⥤ Discrete PUnit.{w + 1}) : F = G :=
-  Functor.ext fun X => by simp only [eq_iff_true_of_subsingleton]
+theorem punit_ext (F G : C ⥤ Discrete PUnit.{w + 1}) : F = G :=
+  Functor.ext fun X => by simp [eq_iff_true_of_subsingleton]
+
+@[deprecated (since := "2026-11-23")] alias punit_ext' := CategoryTheory.Functor.punit_ext
 
 /-- The functor from `Discrete PUnit` sending everything to the given object. -/
 abbrev fromPUnit (X : C) : Discrete PUnit.{w + 1} ⥤ C :=
@@ -70,8 +69,8 @@ theorem equiv_punit_iff_unique :
   · rintro ⟨h⟩
     refine ⟨⟨h.inverse.obj ⟨⟨⟩⟩⟩, fun x y => Nonempty.intro ?_⟩
     let f : x ⟶ y := by
-      have hx : x ⟶ h.inverse.obj ⟨⟨⟩⟩ := by convert! h.unit.app x
-      have hy : h.inverse.obj ⟨⟨⟩⟩ ⟶ y := by convert! h.unitInv.app y
+      have hx : x ⟶ h.inverse.obj ⟨⟨⟩⟩ := h.unit.app x
+      have hy : h.inverse.obj ⟨⟨⟩⟩ ⟶ y := h.unitInv.app y
       exact hx ≫ hy
     suffices sub : Subsingleton (x ⟶ y) from uniqueOfSubsingleton f
     have : ∀ z, z = h.unit.app x ≫ (h.functor ⋙ h.inverse).map z ≫ h.unitInv.app y := by

@@ -9,9 +9,6 @@ public import Mathlib.Order.Filter.Basic
 
 import Mathlib.Data.Set.Piecewise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of `Filter.atTop` and `Filter.atBot` filters
 
@@ -25,7 +22,7 @@ In this file we define the filters
 
 assert_not_exists Finset
 
-variable {ι α β : Type*}
+variable {ι α : Type*}
 
 open Set
 

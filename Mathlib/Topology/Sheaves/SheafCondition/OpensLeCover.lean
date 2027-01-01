@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Another version of the sheaf condition.
 
@@ -42,7 +39,7 @@ universe w
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopologicalSpace.Opens Opposite
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 namespace TopCat
 

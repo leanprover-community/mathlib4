@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
 import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Small classes of morphisms
 
@@ -59,8 +56,8 @@ lemma isSmall_iff_eq_ofHoms :
     · intro hf
       exact ⟨equivShrink _ ⟨f, hf⟩, by simp⟩
     · rintro ⟨i, hi⟩
-      simp only [← W.arrow_mk_mem_toSet_iff, hi, Arrow.mk_eq, Subtype.coe_prop]
-  · rintro ⟨_, _, _, _, rfl⟩
+      simp [← W.arrow_mk_mem_toSet_iff, hi]
+  · rintro ⟨-, -, -, -, rfl⟩
     infer_instance
 
 instance isSmall_iSup {α : Type*} (W : α → MorphismProperty C)

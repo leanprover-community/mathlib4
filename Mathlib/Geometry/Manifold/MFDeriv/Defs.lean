@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of functions between manifolds
 
@@ -108,7 +105,7 @@ derivative, manifold
 
 noncomputable section
 
-open scoped Topology ContDiff
+open scoped Topology
 open Set ChartedSpace
 
 section DerivativesDefinitions

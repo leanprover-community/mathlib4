@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Topology.Instances.AddCircle.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Character module of a module
 
@@ -245,8 +242,8 @@ lemma surjective_of_dual_injective (f : A →ₗ[R] A') (hf : Function.Injective
   obtain ⟨b, rfl⟩ := QuotientAddGroup.mk'_surjective _ a
   suffices eq : dual (Submodule.mkQ _) c = 0 from congr($eq b)
   refine hf ?_
-  rw [← LinearMap.comp_apply, ← dual_comp, LinearMap.range_mkQ_comp, dual_zero,
-    LinearMap.zero_apply, dual_apply, AddMonoidHom.zero_comp]
+  rw [← LinearMap.comp_apply, ← dual_comp, LinearMap.range_mkQ_comp, dual_zero, zero_apply,
+    dual_apply, AddMonoidHom.zero_comp]
 
 lemma dual_injective_iff_surjective {f : A →ₗ[R] A'} :
     Function.Injective (dual f) ↔ Function.Surjective f :=

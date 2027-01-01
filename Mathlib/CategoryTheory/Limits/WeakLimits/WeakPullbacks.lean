@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weak pullbacks
 
@@ -25,13 +22,11 @@ universe u v w
 
 noncomputable section
 
-open CategoryTheory
-
 variable {C : Type*} [Category* C]
 
 namespace CategoryTheory.Limits
 
-variable {W X Y Z : C}
+variable {X Y Z : C}
 
 /-- Two morphisms `f : X ⟶ Z` and `g : Y ⟶ Z` have a weak pullback if the diagram
 `cospan f g` has a weak limit. -/
@@ -127,7 +122,7 @@ abbrev weakPullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [Has
     (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) :
     weakPullback f₁ f₂ ⟶ weakPullback g₁ g₂ :=
   weakPullback.lift (weakPullback.fst f₁ f₂ ≫ i₁) (weakPullback.snd f₁ f₂ ≫ i₂)
-    (by simp only [Category.assoc, ← eq₁, ← eq₂, weakPullback.condition_assoc])
+    (by simp [← eq₁, ← eq₂, weakPullback.condition_assoc])
 
 /-- A morphism from the weak pullback of `W ⟶ S` and `X ⟶ S` to the weak pullback of
 `Y ⟶ T` and `Z ⟶ T` given `S ⟶ T`. -/

@@ -9,11 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Sym.Card
 
-import Mathlib.Data.Set.Card
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions for finite and locally finite graphs
 
@@ -296,7 +291,7 @@ theorem nontrivial_of_degree_ne_zero {G : SimpleGraph V} {v : V} [Fintype (G.nei
 theorem degree_eq_one_iff_existsUnique_adj {G : SimpleGraph V} {v : V} [Fintype (G.neighborSet v)] :
     G.degree v = 1 ↔ ∃! w : V, G.Adj v w := by
   rw [degree, Finset.card_eq_one, Finset.singleton_iff_unique_mem]
-  simp only [mem_neighborFinset]
+  simp
 
 theorem degree_compl [Fintype (Gᶜ.neighborSet v)] [Fintype V] :
     Gᶜ.degree v = Fintype.card V - 1 - G.degree v := by
@@ -598,16 +593,12 @@ theorem card_commonNeighbors_lt_card_verts [DecidableRel G.Adj] (v w : V) :
     Fintype.card (G.commonNeighbors v w) < Fintype.card V :=
   Nat.lt_of_le_of_lt (G.card_commonNeighbors_le_degree_left _ _) (G.degree_lt_card_verts v)
 
-/-- If the condition `G.Adj v w` fails, then `card_commonNeighbors_le_degree` is
+/-- Adjacent vertices have fewer common neighbors then the degree of one of them.
+For non-adjacent vertices, the weak inequality in `card_commonNeighbors_le_degree_left` is
 the best we can do in general. -/
 theorem Adj.card_commonNeighbors_lt_degree {G : SimpleGraph V} [DecidableRel G.Adj] {v w : V}
     (h : G.Adj v w) : Fintype.card (G.commonNeighbors v w) < G.degree v := by
-  classical
-  rw [← Set.toFinset_card]
-  refine Finset.card_lt_card <| Finset.ssubset_iff.mpr ⟨w, ?_, ?_⟩
-  · rw [Set.mem_toFinset]
-    apply notMem_commonNeighbors_right
-  · simpa [Finset.insert_subset_iff, G.commonNeighbors_subset_neighborSet_left v w]
+  grw [Set.card_lt_card <| commonNeighbors_ssubset_neighborSet_left h, card_neighborSet_eq_degree]
 
 theorem card_commonNeighbors_top [DecidableEq V] {v w : V} (h : v ≠ w) :
     Fintype.card (commonNeighbors ⊤ v w) = Fintype.card V - 2 := by
@@ -627,6 +618,10 @@ theorem encard_commonNeighbors_top {u v : V} (h : u ≠ v) :
 @[simp] lemma neighborFinset_eq_erase_univ [DecidableEq V] [DecidableRel G.Adj] (v : V) :
     G.neighborFinset v = univ.erase v ↔ G.IsUniversal v := by
   grind [insert_neighborFinset_eq_univ, notMem_neighborFinset_self]
+
+@[simp] lemma toFinset_commonNeighbors [DecidableEq V] [DecidableRel G.Adj] (v w : V) :
+    (G.commonNeighbors v w).toFinset = G.neighborFinset v ∩ G.neighborFinset w := by
+  ext; simp [mem_commonNeighbors]
 
 @[simp]
 lemma degree_eq_card_sub_one [DecidableRel G.Adj] (v : V) :

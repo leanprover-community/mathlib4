@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Multilinear.Basis
 
 import Mathlib.Algebra.Group.Action.FunLike
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Alternating Maps
 
@@ -536,7 +533,7 @@ theorem add_compLinearMap (f₁ f₂ : M [⋀^ι]→ₗ[R] N) (g : M₂ →ₗ[R
 theorem compLinearMap_zero [Nonempty ι] (f : M [⋀^ι]→ₗ[R] N) :
     f.compLinearMap (0 : M₂ →ₗ[R] M) = 0 := by
   ext
-  simp_rw [compLinearMap_apply, LinearMap.zero_apply, ← Pi.zero_def, map_zero, zero_apply]
+  simp_rw [compLinearMap_apply, zero_apply, ← Pi.zero_def, map_zero]
 
 /-- Composing an alternating map with the identity linear map in each argument. -/
 @[simp]
@@ -610,10 +607,9 @@ theorem compLinearEquiv_eq_zero_iff (f : M [⋀^ι]→ₗ[R] N) (g : M₂ ≃ₗ
     f.compLinearMap (g : M₂ →ₗ[R] M) = 0 ↔ f = 0 :=
   (domLCongr R N ι ℕ g.symm).map_eq_zero_iff
 
-variable (f f' : M [⋀^ι]→ₗ[R] N)
-variable (g g₂ : M [⋀^ι]→ₗ[R] N')
-variable (g' : M' [⋀^ι]→ₗ[R] N')
-variable (v : ι → M) (v' : ι → M')
+variable (f : M [⋀^ι]→ₗ[R] N)
+variable (g : M [⋀^ι]→ₗ[R] N')
+variable (v : ι → M)
 
 open Function
 
@@ -797,12 +793,10 @@ theorem map_linearDependent {K M N : Type*} [Ring K] [IsDomain K] [AddCommGroup 
   rw [h, f.map_update_neg, f.map_update_sum, neg_eq_zero]
   apply Finset.sum_eq_zero
   intro j hj
-  obtain ⟨hij, _⟩ := Finset.mem_erase.mp hj
+  obtain ⟨hij, -⟩ := Finset.mem_erase.mp hj
   rw [f.map_update_smul, f.map_update_self _ hij.symm, smul_zero]
 
 section Fin
-
-open Fin
 
 /-- A version of `MultilinearMap.cons_add` for `AlternatingMap`. -/
 theorem map_vecCons_add {n : ℕ} (f : M [⋀^Fin n.succ]→ₗ[R] N) (m : Fin n → M) (x y : M) :
@@ -917,8 +911,8 @@ theorem Module.Basis.ext_alternating {f g : N₁ [⋀^ι]→ₗ[R'] N₂} (e : B
 
 end Basis
 
-variable {R' : Type*} {M'' M₂'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
-  [AddCommMonoid M₂''] [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M''] [Module R' M₂'']
+variable {R' : Type*} {M'' N'' N₂'' : Type*} [CommSemiring R'] [AddCommMonoid M'']
+  [AddCommMonoid N''] [AddCommMonoid N₂''] [Module R' M'']
   [Module R' N''] [Module R' N₂'']
 
 /--
