@@ -25,8 +25,6 @@ namespace MeasureTheory
 
 open Filter Filtration Set TopologicalSpace
 
-open scoped Topology
-
 variable {X Y Z : Type*} [mY : MeasurableSpace Y] {f : X → Y} {g : X → Z}
 
 section FactorsThrough

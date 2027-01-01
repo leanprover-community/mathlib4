@@ -18,15 +18,13 @@ the collection.
 
 @[expose] public section
 
-open Set Filter
+open Set
 
-variable {α : Type*} {ι ι' : Sort*}
+variable {α : Type*}
 
 namespace Filter
 
 section SameType
-
-variable {l : Filter α} {p : ι → Prop} {s : ι → Set α} {t : Set α} {i : ι}
 
 theorem hasBasis_generate (s : Set (Set α)) :
     (generate s).HasBasis (fun t => Set.Finite t ∧ t ⊆ s) fun t => ⋂₀ t :=
@@ -103,7 +101,7 @@ theorem HasBasis.biInf_finset {ι : Type*} {ι' : ι → Type*} (I : Finset ι)
     (⨅ i ∈ I, l i).HasBasis (fun f : ∀ i : I, ι' i ↦ ∀ i : I, p i (f i))
       fun f ↦ ⋂ i : I, s i (f i) := by
   rw [iInf_subtype']
-  exact HasBasis.iInf_of_finite fun i : I ↦ hl i i.2
+  exact HasBasis.iInf_of_finite fun i : I ↦ hl i i.property
 
 open scoped Function in -- required for scoped `on` notation
 theorem _root_.Pairwise.exists_mem_filter_basis_of_disjoint {I} [Finite I] {l : I → Filter α}

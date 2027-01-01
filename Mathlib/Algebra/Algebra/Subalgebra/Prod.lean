@@ -20,10 +20,7 @@ In this file we define the product of two subalgebras as a subalgebra of the pro
 
 @[expose] public section
 
-
 namespace Subalgebra
-
-open Algebra
 
 variable {R A B C D : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
          [Semiring C] [Algebra R C] [Semiring D] [Algebra R D]

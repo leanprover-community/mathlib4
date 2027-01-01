@@ -19,7 +19,6 @@ The result requires `α` to be countable or `β` to be a countably generated mea
 ## Main statements
 
 * `compProd_eq_iff`: `μ ⊗ₘ κ = μ ⊗ₘ η ↔ κ =ᵐ[μ] η`
-
 -/
 
 public section
@@ -30,7 +29,6 @@ open scoped ENNReal
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {κ : Kernel α β}
-  {f : α → β → ℝ≥0∞}
 
 namespace ProbabilityTheory.Kernel
 

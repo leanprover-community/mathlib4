@@ -5,19 +5,18 @@ Authors: Johannes Hölzl, Jens Wagemaker, Aaron Anderson
 -/
 module
 
-public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import Mathlib.Algebra.GCDMonoid.Basic
+public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Building GCD out of unique factorization
 
 ## Main results
+
 * `UniqueFactorizationMonoid.toGCDMonoid`: choose a GCD monoid structure given unique factorization.
 -/
 
 @[expose] public section
-
-variable {α : Type*}
 
 local infixl:50 " ~ᵤ " => Associated
 
@@ -59,9 +58,9 @@ noncomputable def UniqueFactorizationMonoid.toNormalizedGCDMonoid (α : Type*)
   { ‹NormalizationMonoid α› with
     gcd := fun a b => (Associates.mk a ⊓ Associates.mk b).out
     lcm := fun a b => (Associates.mk a ⊔ Associates.mk b).out
-    gcd_dvd_left := fun a b => (out_dvd_iff a (Associates.mk a ⊓ Associates.mk b)).2 <| inf_le_left
+    gcd_dvd_left := fun a b => (out_dvd_iff a (Associates.mk a ⊓ Associates.mk b)).2 inf_le_left
     gcd_dvd_right := fun a b =>
-      (out_dvd_iff b (Associates.mk a ⊓ Associates.mk b)).2 <| inf_le_right
+      (out_dvd_iff b (Associates.mk a ⊓ Associates.mk b)).2 inf_le_right
     dvd_gcd := fun {a} {b} {c} hac hab =>
       show a ∣ (Associates.mk c ⊓ Associates.mk b).out by
         rw [dvd_out_iff, le_inf_iff, mk_le_mk_iff_dvd, mk_le_mk_iff_dvd]

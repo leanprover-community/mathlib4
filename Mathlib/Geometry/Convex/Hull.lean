@@ -21,7 +21,7 @@ open Set
 
 namespace Convexity
 variable {R X Y : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X]
-  [ConvexSpace R Y] {C s t : Set X} {x y : X}
+  [ConvexSpace R Y] {C s t : Set X} {x : X}
 
 variable (R) in
 /-- The convex hull of a set `s` is the minimal convex set that includes `s`. -/
@@ -71,7 +71,7 @@ variable (R) in
   simp [← subset_empty_iff, IsConvexSet.empty.convexHull_subset_iff]
 
 @[simp] lemma convexHull_nonempty : (convexHull R s).Nonempty ↔ s.Nonempty := by
-  simp [nonempty_iff_ne_empty]
+  simp [← ne_empty_iff_nonempty]
 
 protected alias ⟨_, Set.Nonempty.convexHull'⟩ := convexHull_nonempty
 
@@ -106,7 +106,7 @@ lemma IsConvexSet.sdiff_singleton_iff_notMem_convexHull (hs : IsConvexSet R s) :
     IsConvexSet R (s \ {x}) ↔ x ∉ convexHull R (s \ {x}) where
   mp hsx hx := by
     rw [hsx.convexHull_eq_self] at hx
-    exact hx.2 (mem_singleton _)
+    exact hx.2 (mem_singleton_self _)
   mpr hx := by
     rw [← convexHull_subset_self]
     rintro y hy

@@ -5,7 +5,6 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 public import Mathlib.Algebra.Polynomial.Reverse
 
 /-!
@@ -17,17 +16,15 @@ divisible by `X`.
 
 ## Main definitions
 
-- `Polynomial.mirror`
+* `Polynomial.mirror`
 
 ## Main results
 
-- `Polynomial.mirror_mul_of_domain`: `mirror` preserves multiplication.
-- `Polynomial.irreducible_of_mirror`: an irreducibility criterion involving `mirror`
-
+* `Polynomial.mirror_mul_of_domain`: `mirror` preserves multiplication.
+* `Polynomial.irreducible_of_mirror`: an irreducibility criterion involving `mirror`
 -/
 
 @[expose] public section
-
 
 namespace Polynomial
 
@@ -56,7 +53,7 @@ theorem mirror_C (a : R) : (C a).mirror = C a :=
 theorem mirror_X : X.mirror = (X : R[X]) :=
   mirror_monomial 1 (1 : R)
 
-theorem mirror_natDegree : p.mirror.natDegree = p.natDegree := by
+@[simp] theorem mirror_natDegree : p.mirror.natDegree = p.natDegree := by
   by_cases hp : p = 0
   · rw [hp, mirror_zero]
   nontriviality R
@@ -64,6 +61,7 @@ theorem mirror_natDegree : p.mirror.natDegree = p.natDegree := by
     tsub_add_cancel_of_le p.natTrailingDegree_le_natDegree]
   rwa [leadingCoeff_X_pow, mul_one, reverse_leadingCoeff, Ne, trailingCoeff_eq_zero]
 
+@[simp]
 theorem mirror_natTrailingDegree : p.mirror.natTrailingDegree = p.natTrailingDegree := by
   by_cases hp : p = 0
   · rw [hp, mirror_zero]
@@ -109,9 +107,7 @@ theorem mirror_eval_one : p.mirror.eval 1 = p.eval 1 := by
       rwa [coeff_mirror, revAt_invol]
   · exact fun n _ _ => p.coeff_mirror n
 
-theorem mirror_mirror : p.mirror.mirror = p :=
-  Polynomial.ext fun n => by
-    rw [coeff_mirror, coeff_mirror, mirror_natDegree, mirror_natTrailingDegree, revAt_invol]
+theorem mirror_mirror : p.mirror.mirror = p := by ext; simp [coeff_mirror]
 
 variable {p q}
 
@@ -141,14 +137,12 @@ theorem mirror_leadingCoeff : p.mirror.leadingCoeff = p.trailingCoeff := by
   rw [← p.mirror_mirror, mirror_trailingCoeff, p.mirror_mirror]
 
 theorem coeff_mul_mirror :
-    (p * p.mirror).coeff (p.natDegree + p.natTrailingDegree) = p.sum fun _ => (· ^ 2) := by
-  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  refine
-    (Finset.sum_congr rfl fun n hn => ?_).trans
-      (p.sum_eq_of_subset (fun _ ↦ (· ^ 2)) (fun _ ↦ zero_pow two_ne_zero) fun n hn ↦
-          Finset.mem_range_succ_iff.mpr
-            ((le_natDegree_of_mem_supp n hn).trans (Nat.le_add_right _ _))).symm
-  rw [coeff_mirror, ← revAt_le (Finset.mem_range_succ_iff.mp hn), revAt_invol, ← sq]
+    (p * p.mirror).coeff (p.natDegree + p.natTrailingDegree) = p.coeff.sum fun _ => (· ^ 2) := by
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
+    p.coeff.sum_of_support_subset (s := .range <| p.natDegree + p.natTrailingDegree + 1)
+      (supp_subset_range <| by grw [degree_le_natDegree]; norm_cast; lia) _ (by simp)]
+  congr! with n hn
+  simp  [coeff_mirror, ← revAt_le (Finset.mem_range_succ_iff.mp hn), revAt_invol, ← sq]
 
 variable [NoZeroDivisors R]
 

@@ -5,10 +5,11 @@ Authors: Bjørn Solheim
 -/
 module
 
-public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.PerfectPairing
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Continuous Perfect Pairing for `topDualPairing`
@@ -23,8 +24,6 @@ finite-dimensional Hausdorff space over a complete nontrivially normed field.
 -/
 
 public section
-
-open Module
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]

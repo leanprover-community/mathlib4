@@ -6,9 +6,12 @@ Authors: Brian Nugent
 
 module
 
-public import Mathlib.Topology.Sheaves.Abelian
-public import Mathlib.CategoryTheory.Sites.SheafCohomology.ExactSequences
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.ExactSequences
+public import Mathlib.Topology.Sheaves.Abelian
 
 /-!
 # Sheaves of abelian groups.
@@ -18,20 +21,16 @@ Results for sheaves of abelian groups on topological spaces.
 ## Main definitions
 
 * `TopCat.Sheaf.H`: The cohomology of a sheaf of abelian groups in degree `n`
-
 * `TopCat.Sheaf.H.map`: Given a morphism `𝓕 ⟶ 𝓖`, we get an induced morphism on cohomology
   `H 𝓕 n ⟶ H 𝓖 n`
-
-* `TopCat.Sheaf.H.equiv₀`: The equivalence between `H F 0` and the global sections of `F`. This is
-  shown to be natural in `TopCat.Sheaf.H.equiv₀_comp`.
-
+* `TopCat.Sheaf.H.equiv₀`: The equivalence between `H F 0` and the global sections of `F`.
 -/
 
 public section
 
 universe u
 
-open TopologicalSpace Opposite CategoryTheory TopCat
+open TopologicalSpace Opposite CategoryTheory
 open scoped AlgebraicGeometry
 
 variable {X : TopCat.{u}} {U : Opens X}
@@ -64,7 +63,7 @@ namespace Sheaf
 
 noncomputable section
 
-/-- The documention for `HasExt` says to be very careful about making instances of it so we only
+/-- The documentation for `HasExt` says to be very careful about making instances of it so we only
 make this instance for `AddCommGrpCat`. -/
 instance : HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
   hasExt_of_enoughInjectives _

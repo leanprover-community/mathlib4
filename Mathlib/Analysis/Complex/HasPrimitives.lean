@@ -6,7 +6,8 @@ Authors: Ian Jauslin, Alex Kontorovich, Oliver Nash
 module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.Complex.Convex
+
+import Mathlib.Analysis.Complex.Convex
 
 /-!
 # Primitives of Holomorphic Functions
@@ -22,7 +23,7 @@ segment in the disk), and compute its derivative.
 
 ## Main results
 
-* `Complex.IsConservativeOn.isExactOn_ball`: **Morera's Theorem**: On a disk, a continuous function
+* `Complex.IsConservativeOn.isExactOn_ball`: *Morera's Theorem*: On a disk, a continuous function
   whose integrals on rectangles vanish, has primitives.
 * `DifferentiableOn.isExactOn_ball`: On a disk, a holomorphic function has primitives.
 
@@ -110,9 +111,11 @@ lemma wedgeIntegral_add_wedgeIntegral_eq (z w : ℂ) (f : ℂ → E) :
 def IsConservativeOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∀ z w, Rectangle z w ⊆ U → wedgeIntegral z w f = - wedgeIntegral w z f
 
-/-- A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
+/--
+A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
 
-In complex variable theory, this is also referred to as "having a primitive". -/
+In complex variable theory, this is also referred to as "having a primitive".
+-/
 def IsExactOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∃ g, ∀ z ∈ U, HasDerivAt g (f z) z
 
@@ -233,7 +236,7 @@ private lemma hasDerivAt_wedgeIntegral_im_aux :
   have : (fun w ↦ f w - f z) =o[𝓝 z] fun _ ↦ (1 : ℝ) := by
     rw [Asymptotics.isLittleO_one_iff, tendsto_sub_nhds_zero_iff]
     exact f_cont.continuousAt <| _root_.mem_nhds_iff.mpr ⟨ball c r, le_refl _, isOpen_ball, hz⟩
-  rw [Asymptotics.IsLittleO] at this ⊢
+  rw [Asymptotics.isLittleO_iff_forall_isBigOWith] at this ⊢
   intro ε ε_pos
   replace := this ε_pos
   simp only [Asymptotics.isBigOWith_iff, norm_one, mul_one] at this ⊢
@@ -270,7 +273,7 @@ theorem IsConservativeOn.hasDerivAt_wedgeIntegral (h : IsConservativeOn f (ball 
 
 end ContinuousOnBall
 
-/-- **Morera's theorem for a disk** On a disk, a continuous function whose integrals on rectangles
+/-- *Morera's theorem for a disk* On a disk, a continuous function whose integrals on rectangles
   vanish, has primitives. -/
 theorem IsConservativeOn.isExactOn_ball (hf' : ContinuousOn f (ball c r))
     (hf : IsConservativeOn f (ball c r)) :
@@ -287,13 +290,13 @@ theorem isConservativeOn_and_continuousOn_iff_isDifferentiableOn
   apply (this z (mem_ball_self h₀)).mono_of_mem_nhdsWithin
   exact mem_nhdsWithin.mpr ⟨ball z r, isOpen_ball, mem_ball_self h₀, inter_subset_left⟩
 
-/-- **Morera's theorem for a disk** On a disk, a holomorphic function has primitives. -/
+/-- *Morera's theorem for a disk* On a disk, a holomorphic function has primitives. -/
 theorem _root_.DifferentiableOn.isExactOn_ball (hf : DifferentiableOn ℂ f (ball c r)) :
     IsExactOn f (ball c r) :=
   hf.isConservativeOn.isExactOn_ball hf.continuousOn
 
 /--
-**Morera's theorem for the complex plane** A continuous function on `ℂ` whose integrals on
+*Morera's theorem for the complex plane* A continuous function on `ℂ` whose integrals on
 rectangles vanish, has primitives.
 -/
 theorem IsConservativeOn.isExactOn_univ (h₁ : Continuous f) (h₂ : IsConservativeOn f univ) :
@@ -304,7 +307,7 @@ theorem IsConservativeOn.isExactOn_univ (h₁ : Continuous f) (h₂ : IsConserva
   exact h₃.hasDerivAt_wedgeIntegral (by fun_prop) (by aesop)
 
 /--
-**Morera's theorem for the complex plane** A holomorphic function on `ℂ` has
+*Morera's theorem for the complex plane* A holomorphic function on `ℂ` has
 primitives.
 -/
 theorem _root_.Differentiable.isExactOn_univ (hf : Differentiable ℂ f) : IsExactOn f univ := by

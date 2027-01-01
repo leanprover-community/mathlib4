@@ -6,7 +6,6 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Basic.Finite.Prod
-public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Sym.Basic
 
 /-!
@@ -14,8 +13,6 @@ public import Mathlib.Data.Sym.Basic
 -/
 
 public section
-
-open List (Vector)
 
 variable {α : Type*}
 

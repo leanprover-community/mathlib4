@@ -17,7 +17,6 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 * `PiTensorProduct.dualDistrib`: The canonical linear map from `⨂[R] i, Dual R (M i)` to
   `Dual R (⨂[R] i, M i)`, sending `⨂ₜ[R] i, f i` to the composition of
   `PiTensorProduct.map f` with the linear equivalence `⨂[R] i, R →ₗ R` given by multiplication.
-
 * `PiTensorProduct.dualDistribEquiv`: A linear equivalence between `⨂[R] i, Dual R (M i)`
   and `Dual R (⨂[R] i, M i)` when all `M i` are finite free modules. If
   `f : (i : ι) → Dual R (M i)`, then this equivalence sends `⨂ₜ[R] i, f i` to the composition of
@@ -28,7 +27,8 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 
 namespace PiTensorProduct
 
-open PiTensorProduct LinearMap Module TensorProduct
+open LinearMap Module
+open scoped TensorProduct
 
 variable {ι : Type*}
 
@@ -72,10 +72,10 @@ open scoped Classical in
 theorem dualDistribInvOfBasis_apply [Fintype ι] [∀ i, Fintype (κ i)] (b : Π i, Basis (κ i) R (M i))
     (f : Dual R (⨂[R] i, M i)) : dualDistribInvOfBasis b f =
     ∑ p : (Π i, κ i), f (⨂ₜ[R] i, b i (p i)) • (⨂ₜ[R] i, (b i).dualBasis (p i)) := by
-  simp only [dualDistribInvOfBasis, Basis.coe_dualBasis, ringLmapEquivSelf_symm_apply, coe_sum,
-    coe_comp, coe_smulRight, End.one_apply, Finset.sum_apply, Function.comp_apply,
+  simp only [dualDistribInvOfBasis, Basis.coe_dualBasis, ringLmapEquivSelf_symm_apply,
+    coe_comp, coe_smulRight, one_apply_eq_self, sum_apply, Function.comp_apply,
     applyₗ_apply_apply]
-  convert! rfl
+  convert rfl
 
 theorem dualDistrib_dualDistribInvOfBasis_left_inverse [Finite ι] [∀ i, Finite (κ i)]
     (b : Π i, Basis (κ i) R (M i)) :

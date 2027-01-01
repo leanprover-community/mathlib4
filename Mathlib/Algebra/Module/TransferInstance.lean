@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Module.Equiv.Defs
-public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.NoZeroSMulDivisors.Defs
 
 /-!
@@ -24,7 +23,6 @@ universe u v
 variable {R α β : Type*} [Semiring R]
 
 namespace Equiv
-variable (e : α ≃ β)
 
 variable (R : Type*) [Zero R] in
 /-- Transfer `NoZeroSMulDivisors` across an `Equiv` -/

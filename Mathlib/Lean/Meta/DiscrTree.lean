@@ -5,6 +5,7 @@ Authors: Kim Morrison
 -/
 module
 
+public import Lean.Meta.DiscrTree.Main
 public import Mathlib.Init
 
 /-!

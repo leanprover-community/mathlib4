@@ -28,17 +28,16 @@ quotient monoid
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
-open Function Setoid
+open Function
 
 variable {M}
 
 namespace Con
 
 section Mul
-variable {F} [Mul M] [Mul N] [Mul P] [FunLike F M N] [MulHomClass F M N]
+variable {F} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
 
 /-- The natural homomorphism from a magma to its quotient by a congruence relation. -/
 @[to_additive (attr := simps) /-- The natural homomorphism from an additive magma to its quotient by
@@ -108,7 +107,7 @@ the order-preserving bijection between the set of additive congruence relations 
 the additive congruence relations on the quotient of `M` by `c`. -/]
 def correspondence {c : Con M} : { d // c ≤ d } ≃o Con c.Quotient where
   toFun d :=
-    d.1.mapOfSurjective (mkMulHom c) (by rw [Con.ker_mkMulHom_eq]; exact d.2) <|
+    d.val.mapOfSurjective (mkMulHom c) (by rw [Con.ker_mkMulHom_eq]; exact d.property)
       Quotient.mk_surjective
   invFun d :=
     ⟨comap ((↑) : M → c.Quotient) (fun _ _ => rfl) d, fun x y h =>
@@ -117,7 +116,8 @@ def correspondence {c : Con M} : { d // c ≤ d } ≃o Con c.Quotient where
     Subtype.ext_iff.2 <|
       ext fun x y =>
         ⟨fun ⟨a, b, H, hx, hy⟩ =>
-          d.1.trans (d.1.symm <| d.2 <| c.eq.1 hx) <| d.1.trans H <| d.2 <| c.eq.1 hy,
+          d.val.trans (d.val.symm <| d.property <| c.eq.1 hx) <|
+            d.val.trans H <| d.property <| c.eq.1 hy,
           fun h => ⟨_, _, h, rfl, rfl⟩⟩
   right_inv d :=
     Con.ext fun x y ↦ by
@@ -128,7 +128,8 @@ def correspondence {c : Con M} : { d // c ≤ d } ≃o Con c.Quotient where
     constructor
     · intro h x y hs
       rcases h ⟨x, y, hs, rfl, rfl⟩ with ⟨a, b, ht, hx, hy⟩
-      exact t.1.trans (t.1.symm <| t.2 <| c.eq.1 hx) (t.1.trans ht (t.2 <| c.eq.1 hy))
+      exact t.val.trans (t.val.symm <| t.property <| c.eq.1 hx)
+        (t.val.trans ht (t.property <| c.eq.1 hy))
     · exact Relation.map_mono
 
 end Mul
@@ -145,8 +146,6 @@ congruence relation. -/]
 def mk' : M →* c.Quotient where
   __ := mkMulHom c
   map_one' := rfl
-
-variable (x y : M)
 
 /-- The kernel of the natural homomorphism from a monoid to its quotient by a congruence
 relation `c` equals `c`. -/
@@ -262,8 +261,6 @@ to `P` is injective. -/]
 theorem ker_eq_lift_of_injective (H : c ≤ ker f) (h : Injective (c.lift f H)) : ker f = c :=
   toSetoid_injective <| Setoid.ker_eq_lift_of_injective f H h
 
-variable {c}
-
 /-- The homomorphism induced on the quotient of a monoid by the kernel of a monoid homomorphism. -/
 @[to_additive /-- The homomorphism induced on the quotient of an `AddMonoid` by the kernel
 of an `AddMonoid` homomorphism. -/]
@@ -284,7 +281,7 @@ theorem kerLift_mk (x : M) : kerLift f x = f x :=
 @[to_additive /-- An `AddMonoid` homomorphism `f` induces an injective homomorphism on the quotient
 by `f`'s kernel. -/]
 theorem kerLift_injective (f : M →* P) : Injective (kerLift f) := fun x y =>
-  Quotient.inductionOn₂' x y fun _ _ => (ker f).eq.2
+  Quotient.inductionOn₂ x y fun _ _ => (ker f).eq.2
 
 /-- Given congruence relations `c, d` on a monoid such that `d` contains `c`, `d`'s quotient
 map induces a homomorphism from the quotient by `c` to the quotient by `d`. -/

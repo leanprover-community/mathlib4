@@ -5,28 +5,28 @@ Authors: Josha Dekker
 -/
 module
 
-public import Mathlib.Probability.CDF
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Probability.CDF
 
 /-! # Gamma distributions over ℝ
 
 Define the gamma measure over the reals.
 
 ## Main definitions
+
 * `gammaPDFReal`: the function `a r x ↦ r ^ a / (Gamma a) * x ^ (a - 1) * exp (-(r * x))`
   for `0 ≤ x` or `0` else, which is the probability density function of a gamma distribution with
   shape `a` and rate `r` (when `ha : 0 < a ` and `hr : 0 < r`).
 * `gammaPDF`: `ℝ≥0∞`-valued pdf,
   `gammaPDF a r = ENNReal.ofReal (gammaPDFReal a r)`.
 * `gammaMeasure`: a gamma measure on `ℝ`, parametrized by its shape `a` and rate `r`.
-
 -/
 
 @[expose] public section
 
-open scoped ENNReal NNReal
+open scoped ENNReal
 
-open MeasureTheory Real Set Filter Topology
+open MeasureTheory Real Set Filter
 
 /-- A Lebesgue Integral from -∞ to y can be expressed as the sum of one from -∞ to 0 and 0 to x -/
 lemma lintegral_Iic_eq_lintegral_Iio_add_Icc {y z : ℝ} (f : ℝ → ℝ≥0∞) (hzy : z ≤ y) :
@@ -95,8 +95,6 @@ lemma gammaPDFReal_nonneg {a r : ℝ} (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
   unfold gammaPDFReal
   split_ifs <;> positivity
 
-open Measure
-
 /-- The pdf of the gamma distribution integrates to 1 -/
 @[simp]
 lemma lintegral_gammaPDF_eq_one {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
@@ -120,8 +118,6 @@ lemma lintegral_gammaPDF_eq_one {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     simp_rw [gammaPDFReal, eq_true_intro hx, ite_true]
 
 end GammaPDF
-
-open MeasureTheory
 
 /-- Measure defined by the gamma distribution -/
 noncomputable

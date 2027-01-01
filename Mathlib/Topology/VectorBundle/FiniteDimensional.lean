@@ -4,8 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Patrick Massot
 -/
 module
-public import Mathlib.Topology.VectorBundle.Basic
+
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.VectorBundle.Basic
 
 /-! # Finite-rank vector bundles -/
 
@@ -13,7 +14,7 @@ public section
 
 namespace VectorBundle
 
-open Bundle FiberBundle
+open Bundle
 
 variable (R : Type*) {B : Type*} (F : Type*) (E : B → Type*)
   [NontriviallyNormedField R] [TopologicalSpace B]

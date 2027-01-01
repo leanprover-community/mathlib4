@@ -6,7 +6,6 @@ Authors: Yury Kudryashov, Heather Macbeth
 module
 
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
-public import Mathlib.Analysis.Normed.Module.Span
 
 /-!
 # Hahn-Banach extension theorem
@@ -17,6 +16,7 @@ its norm. For Hahn-Banach theorems for locally convex spaces, see
 `Mathlib.Analysis.LocallyConvex.HahnBanach`.
 
 We prove
+
 * `exists_extension_norm_eq`: Hahn-Banach theorem for continuous linear functionals on normed spaces
   over `ℝ` or `ℂ`.
 
@@ -30,7 +30,6 @@ of `𝕜`).
 
 public section
 
-
 universe u v
 
 section RCLike
@@ -38,7 +37,7 @@ section RCLike
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] {E : Type*}
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **Hahn-Banach theorem** for continuous linear functions over `𝕜`
+/-- *Hahn-Banach theorem* for continuous linear functions over `𝕜`
 satisfying `IsRCLikeNormedField 𝕜`. -/
 @[wikidata Q866116]
 theorem exists_extension_norm_eq (p : Subspace 𝕜 E) (f : StrongDual 𝕜 p) :

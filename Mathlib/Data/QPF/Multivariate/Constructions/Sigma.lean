@@ -5,7 +5,6 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.PFunctor.Multivariate.Basic
 public import Mathlib.Data.QPF.Multivariate.Basic
 
 /-!
@@ -14,12 +13,11 @@ public import Mathlib.Data.QPF.Multivariate.Basic
 
 @[expose] public section
 
-
 universe u
 
 namespace MvQPF
 
-open MvFunctor
+open scoped MvFunctor
 
 variable {n : ℕ} {A : Type u}
 variable (F : A → TypeVec.{u} n → Type u)
@@ -44,7 +42,6 @@ namespace Sigma
 
 instance [∀ α, MvFunctor <| F α] : MvFunctor (Sigma F) where
   map := fun f ⟨a, x⟩ => ⟨a, f <$$> x⟩
-
 
 variable [∀ α, MvQPF <| F α]
 

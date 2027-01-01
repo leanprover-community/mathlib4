@@ -5,11 +5,12 @@ Authors: Johannes Hölzl, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.Divisibility.Hom
 public import Mathlib.Algebra.Group.Irreducible.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Equiv
 public import Mathlib.Algebra.Prime.Defs
-public import Mathlib.Order.Monotone.Defs
+
+import Mathlib.Algebra.Divisibility.Hom
+import Mathlib.Order.Monotone.Defs
 
 /-!
 # Associated, prime, and irreducible elements.
@@ -48,11 +49,12 @@ theorem comap_prime (hinv : ∀ a, g (f a : N) = a) (hp : Prime (f p)) : Prime p
   ⟨fun h => hp.1 <| by simp [h], fun h => hp.2.1 <| h.map f, fun a b h => by
     refine
         (hp.2.2 (f a) (f b) <| by
-              convert! map_dvd f h
+              convert map_dvd f h
               simp).imp
-          ?_ ?_ <;>
-      · intro h
-        convert! ← map_dvd g h <;> apply hinv⟩
+          ?_ ?_
+    all_goals
+      intro h
+      convert ← map_dvd g h <;> apply hinv⟩
 
 theorem MulEquiv.prime_iff {E : Type*} [EquivLike E M N] [MulEquivClass E M N] (e : E) :
     Prime (e p) ↔ Prime p := by
@@ -158,7 +160,7 @@ section CommMonoidWithZero
 
 theorem DvdNotUnit.isUnit_of_irreducible_right [CommMonoidWithZero M] {p q : M}
     (h : DvdNotUnit p q) (hq : Irreducible q) : IsUnit p := by
-  obtain ⟨_, x, hx, hx'⟩ := h
+  obtain ⟨-, x, hx, hx'⟩ := h
   exact ((irreducible_iff.1 hq).right hx').resolve_right hx
 
 theorem not_irreducible_of_not_isUnit_of_dvdNotUnit [CommMonoidWithZero M] {p q : M}

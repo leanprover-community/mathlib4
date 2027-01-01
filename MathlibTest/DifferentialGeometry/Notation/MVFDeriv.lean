@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Tests for the differential geometry delaborators for `mvfderiv(Within)`
-
 -/
 
 set_option pp.unicode.fun true

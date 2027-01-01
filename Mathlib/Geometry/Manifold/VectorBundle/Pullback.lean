@@ -16,13 +16,11 @@ This file defines pullbacks of `C^n` vector bundles over a manifold.
 
 * `ContMDiffVectorBundle.pullback`: For a `C^n` vector bundle `E` over a manifold `B` and a `C^n`
   map `f : B' → B`, the pullback vector bundle `f *ᵖ E` is a `C^n` vector bundle.
-
 -/
 
 public section
 
-open Bundle Set
-open scoped Manifold
+open Bundle
 
 variable {𝕜 B B' : Type*} (F : Type*) (E : B → Type*) {n : WithTop ℕ∞}
 variable [NontriviallyNormedField 𝕜] [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)]

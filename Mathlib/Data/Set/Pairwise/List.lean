@@ -5,8 +5,9 @@ Authors: Mario Carneiro, Kenny Lau
 -/
 module
 
-public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.Set.Pairwise.Basic
+
+import Mathlib.Data.List.Nodup
 
 /-!
 # Translating pairwise relations on sets to lists
@@ -15,7 +16,6 @@ On a list with no duplicates, the condition of `Set.Pairwise` and `List.Pairwise
 -/
 
 public section
-
 
 variable {α : Type*} {r : α → α → Prop}
 

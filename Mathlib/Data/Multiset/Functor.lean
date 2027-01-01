@@ -5,16 +5,15 @@ Authors: Mario Carneiro, Johannes Hölzl, Simon Hudon, Kenny Lau
 -/
 module
 
-public import Mathlib.Data.Multiset.Bind
-public import Mathlib.Control.Traversable.Lemmas
 public import Mathlib.Control.Traversable.Instances
+public import Mathlib.Control.Traversable.Lemmas
+public import Mathlib.Data.Multiset.Bind
 
 /-!
 # Functoriality of `Multiset`.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -32,8 +31,6 @@ instance : LawfulFunctor Multiset where
   id_map := by simp
   comp_map := by simp
   map_const {_ _} := rfl
-
-open LawfulTraversable CommApplicative
 
 variable {F : Type u → Type u} [Applicative F] [CommApplicative F]
 variable {α' β' : Type u} (f : α' → F β')
@@ -83,8 +80,6 @@ instance : LawfulMonad Multiset := LawfulMonad.mk'
   (bind_assoc := @bind_assoc)
 
 open Functor
-
-open Traversable
 
 @[simp]
 theorem map_comp_coe {α β} (h : α → β) :

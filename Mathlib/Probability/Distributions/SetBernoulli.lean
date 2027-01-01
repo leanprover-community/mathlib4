@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProductMeasure
-public import Mathlib.Probability.HasLaw
 
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
@@ -31,10 +30,10 @@ explicit operation (like `unitInterval.toNNReal`, note the lack of dot notation!
 public section
 
 open MeasureTheory Measure unitInterval
-open scoped ENNReal Finset
+open scoped ENNReal
 
 namespace ProbabilityTheory
-variable {ι Ω : Type*} {m : MeasurableSpace Ω} {X Y : Ω → Set ι} {s u : Set ι} {i : ι} {p : I}
+variable {ι Ω : Type*} {m : MeasurableSpace Ω} {X Y : Ω → Set ι} {s u : Set ι} {p : I}
   {P : Measure Ω}
 
 variable (u p) in
@@ -86,6 +85,12 @@ lemma setBernoulli_ae_subset : ∀ᵐ s ∂setBer(u, p), s ⊆ u := by
     _ = infinitePi (fun i ↦ Ber(i ∈ u, False, p)) (cylinder {i} {fun _ ↦ True}) := by
       rw [setBernoulli_apply']; congr!; ext; simp [funext_iff]
     _ = 0 := by simp [infinitePi_cylinder, hi]
+
+lemma HasLaw.ae_subset_of_setBernoulli (hX : HasLaw X setBer(u, p) P) : ∀ᵐ ω ∂P, X ω ⊆ u :=
+  (hX.ae_iff <| by fun_prop).2 setBernoulli_ae_subset
+
+@[deprecated (since := "2026-11-19")] alias IsSetBernoulli.ae_subset :=
+  HasLaw.ae_subset_of_setBernoulli
 
 @[simp]
 lemma setBernoulli_singleton_of_not_subset {s : Set ι} (p : I) (hs : ¬ s ⊆ u) :
@@ -160,19 +165,14 @@ lemma setBernoulli_empty : setBer((∅ : Set ι), p) = dirac ∅ := by
 
 end Countable
 
-/-! ### Bernoulli random variables -/
-
 variable (X u p P) in
 /-- A random variable `X : Ω → Set ι` is `p`-bernoulli on a set `u : Set ι` if its distribution is
 the product over `u` of `p`-bernoulli distributions. -/
+@[deprecated HasLaw +typeChanged (since := "2026-11-19")]
 abbrev IsSetBernoulli : Prop := HasLaw X setBer(u, p) P
 
+@[deprecated hasLaw_congr +typeChanged (since := "2026-11-19")]
 lemma isSetBernoulli_congr (hXY : X =ᵐ[P] Y) : IsSetBernoulli X u p P ↔ IsSetBernoulli Y u p P :=
   hasLaw_congr hXY
-
-variable [Countable ι]
-
-lemma IsSetBernoulli.ae_subset (hX : IsSetBernoulli X u p P) : ∀ᵐ ω ∂P, X ω ⊆ u :=
-  (hX.ae_iff <| by fun_prop).2 setBernoulli_ae_subset
 
 end ProbabilityTheory

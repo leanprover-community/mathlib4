@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Opposite
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Algebra.Group.Units.Equiv
+public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Data.Set.Pairwise.Basic
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
-public import Mathlib.Algebra.Regular.SMul
 
 /-!
 # Pointwise actions on sets
@@ -23,7 +23,8 @@ of `α`/`Set α` on `Set β`.
 ## Implementation notes
 
 * We put all instances in the scope `Pointwise`, so that these instances are not available by
-  default. Note that we do not mark them as reducible (as argued by note [reducible non-instances])
+  default. Note that we do not mark them as reducible
+  (as argued by {library_note}`reducible non-instances`)
   since we expect the scope to be open whenever the instances are actually used (and making the
   instances reducible changes the behavior of `simp`).
 -/
@@ -58,7 +59,7 @@ lemma smul_set_pi_of_isUnit {M ι : Type*} {α : ι → Type*} [Monoid M] [∀ i
   exact smul_set_pi c I s
 
 section Mul
-variable {ι : Sort*} [Mul α] {s t u : Set α} {a b : α}
+variable [Mul α] {s t u : Set α} {a : α}
 
 @[to_additive] lemma smul_set_subset_mul : a ∈ s → a • t ⊆ s * t := image_subset_image2_right
 
@@ -273,7 +274,7 @@ theorem smul_set_subset_iff_subset_inv_smul_set : a • A ⊆ B ↔ A ⊆ a⁻¹
 
 @[to_additive]
 theorem subset_smul_set_iff : A ⊆ a • B ↔ a⁻¹ • A ⊆ B := by
-  refine (image_subset_iff.trans ?_).symm; congr! 1;
+  refine (image_subset_iff.trans ?_).symm; congr! 1
   exact ((MulAction.toPerm _).image_eq_preimage_symm _).symm
 
 @[to_additive]
@@ -321,7 +322,7 @@ theorem op_smul_inter_nonempty_iff {s t : Set α} {x : αᵐᵒᵖ} :
     obtain ⟨b, hb, rfl⟩ := mem_smul_set.mp h
     exact ⟨b, x • b, ⟨hb, ha⟩, by simp⟩
   · rintro ⟨a, b, ⟨ha, hb⟩, H⟩
-    have : MulOpposite.op (a⁻¹ * b) = x := congr_arg MulOpposite.op H
+    have : MulOpposite.op (a⁻¹ * b) = x := congr(.op $H)
     exact ⟨b, mem_inter (mem_smul_set.mpr ⟨a, ha, by simp [← this]⟩) hb⟩
 
 @[to_additive (attr := simp)]
@@ -365,12 +366,15 @@ lemma disjoint_smul_set_right : Disjoint s (a • t) ↔ Disjoint (a⁻¹ • s)
   exact ⟨fun h a ↦ by simpa using @h a 1,
     fun h i j ne ↦ by simpa [inv_mul_eq_one, eq_comm] using h _ ne⟩
 
-/-- Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
+/--
+Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
 `(s⁻¹ * s) ∩ (t⁻¹ * t)`.
 
-This is useful to show that the intersection of approximate subgroups is an approximate subgroup. -/
+This is useful to show that the intersection of approximate subgroups is an approximate subgroup.
+-/
 @[to_additive
-/-- Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
+/--
+Any intersection of translates of two sets `s` and `t` can be covered by a single translate of
 `(-s + s) ∩ (-t + t)`.
 
 This is useful to show that the intersection of approximate subgroups is an approximate subgroup.

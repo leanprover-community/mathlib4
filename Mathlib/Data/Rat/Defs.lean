@@ -6,11 +6,12 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.Rat.Init
-public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Common
-public import Mathlib.Tactic.Attr.Core
+
+import Mathlib.Data.Nat.Basic
+import Mathlib.Order.Basic
+import Mathlib.Tactic.Attr.Core
 
 /-!
 # Basics for the Rational Numbers
@@ -23,12 +24,11 @@ once the `Field` class has been defined.
 
 ## Main Definitions
 
-- `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
+* `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
 
 ## Notation
 
-- `/.` is infix notation for `Rat.divInt`.
-
+* `/.` is infix notation for `Rat.divInt`.
 -/
 
 @[expose] public section
@@ -40,7 +40,6 @@ assert_not_exists MonoidWithZero Lattice PNat Nat.gcd_greatest
 open Function
 
 namespace Rat
-variable {q : ℚ}
 
 theorem pos (a : ℚ) : 0 < a.den := Nat.pos_of_ne_zero a.den_nz
 
@@ -129,8 +128,6 @@ lemma pow_eq_divInt (q : ℚ) (n : ℕ) : q ^ n = q.num ^ n /. q.den ^ n := by
 lemma div_def' (q r : ℚ) : q / r = (q.num * r.den) /. (q.den * r.num) := by
   rw [← divInt_div_divInt, num_divInt_den, num_divInt_den]
 
-variable (a b c : ℚ)
-
 @[simp] lemma divInt_one (n : ℤ) : n /. 1 = n := by simp [divInt, mkRat, normalize]
 
 lemma divInt_one_one : 1 /. 1 = 1 := by rw [divInt_one, Rat.intCast_one]
@@ -195,11 +192,11 @@ instance commSemigroup : CommSemigroup ℚ := by infer_instance
 
 instance semigroup : Semigroup ℚ := by infer_instance
 
-@[simp]
+@[deprecated neg_den (since := "2026-11-23")]
 theorem den_neg_eq_den (q : ℚ) : (-q).den = q.den :=
   rfl
 
-@[simp]
+@[deprecated neg_num (since := "2026-11-23")]
 theorem num_neg_eq_neg_num (q : ℚ) : (-q).num = -q.num :=
   rfl
 
@@ -220,7 +217,7 @@ theorem zero_iff_num_zero {q : ℚ} : q = 0 ↔ q.num = 0 :=
 theorem num_one : (1 : ℚ).num = 1 :=
   rfl
 
-@[simp]
+-- `Not `@[simp]` as `den_ofNat` is stronger.
 theorem den_one : (1 : ℚ).den = 1 :=
   rfl
 
@@ -251,20 +248,22 @@ theorem divInt_mul_divInt_cancel {x : ℤ} (hx : x ≠ 0) (n d : ℤ) : n /. x *
     simp
   rw [divInt_mul_divInt, x.mul_comm, divInt_mul_right hx]
 
-theorem coe_int_num_of_den_eq_one {q : ℚ} (hq : q.den = 1) : (q.num : ℚ) = q := by
+theorem intCast_num_of_den_eq_one {q : ℚ} (hq : q.den = 1) : (q.num : ℚ) = q := by
   conv_rhs => rw [← num_divInt_den q, hq]
   rw [intCast_eq_divInt]
   rfl
 
+@[deprecated (since := "2026-10-27")] alias coe_int_num_of_den_eq_one := intCast_num_of_den_eq_one
+
 lemma eq_num_of_isInt {q : ℚ} (h : q.isInt) : q = q.num := by
   rw [Rat.isInt, Nat.beq_eq_true_eq] at h
-  exact (Rat.coe_int_num_of_den_eq_one h).symm
+  exact (Rat.intCast_num_of_den_eq_one h).symm
 
 theorem den_eq_one_iff (r : ℚ) : r.den = 1 ↔ ↑r.num = r :=
-  ⟨Rat.coe_int_num_of_den_eq_one, fun h => h ▸ Rat.den_intCast r.num⟩
+  ⟨Rat.intCast_num_of_den_eq_one, fun h => h ▸ Rat.den_intCast r.num⟩
 
 instance canLift : CanLift ℚ ℤ (↑) fun q => q.den = 1 :=
-  ⟨fun q hq => ⟨q.num, coe_int_num_of_den_eq_one hq⟩⟩
+  ⟨fun q hq => ⟨q.num, intCast_num_of_den_eq_one hq⟩⟩
 
 @[deprecated (since := "2026-06-06")] alias coe_int_inj := intCast_inj
 
@@ -272,7 +271,7 @@ end Casts
 
 /--
 A version of `Rat.casesOn` that uses `/` instead of `Rat.mk'`. Use as
-```lean
+```code lean
 cases r with
 | div p q nonzero coprime =>
 ```

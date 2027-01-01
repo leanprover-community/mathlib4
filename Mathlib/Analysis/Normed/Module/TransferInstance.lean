@@ -5,9 +5,8 @@ Authors: Michael Rothgang
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Algebra.Module.TransferInstance
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.TransferInstance
 
 /-!
@@ -23,8 +22,6 @@ public section
 variable {α β : Type*}
 
 namespace Equiv
-
-variable (e : α ≃ β)
 
 /-- Transfer a `SeminormedCommGroup` across an `Equiv` -/
 @[to_additive /-- Transfer a `SeminormedAddCommGroup` across an `Equiv` -/]

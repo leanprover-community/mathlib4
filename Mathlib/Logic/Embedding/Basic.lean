@@ -5,12 +5,12 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Basic.IsEmpty.Basic
-public import Mathlib.Data.Option.Basic
 public import Mathlib.Data.Prod.Basic
 public import Mathlib.Data.Prod.PProd
 public import Mathlib.Data.Sum.Basic
 public import Mathlib.Logic.Equiv.Basic
+
+import Mathlib.Basic.IsEmpty.Basic
 
 /-!
 # Injective functions
@@ -55,13 +55,15 @@ namespace Equiv
 
 variable {α : Sort u} {β : Sort v} (f : α ≃ β)
 
+-- TODO: the second example in the following docstring, marked as an error, now succeeds, so the
+-- stated problem with the coercion may be gone. This should be looked at.
 /-- Convert an `α ≃ β` to `α ↪ β`.
 
 This is also available as a coercion `Equiv.coeEmbedding`.
 The explicit `Equiv.toEmbedding` version is preferred though, since the coercion can have issues
 inferring the type of the resulting embedding. For example:
 
-```lean
+```code lean
 -- Works:
 example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f.toEmbedding = s.map f := by simp
 -- Error, `f` has type `Fin 3 ≃ Fin 3` but is expected to have type `Fin 3 ↪ ?m_1 : Type ?`
@@ -72,7 +74,6 @@ example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f = s.map f.toEmbe
 protected def toEmbedding : α ↪ β :=
   ⟨f, f.injective⟩
 
-@[simp]
 theorem coe_toEmbedding : (f.toEmbedding : α → β) = f :=
   rfl
 
@@ -257,13 +258,15 @@ def punit {β : Sort*} (b : β) : PUnit ↪ β :=
     rintro ⟨⟩ ⟨⟩ _
     rfl⟩
 
-/-- The equivalence `one ↪ α` with `α`, for `Unique one`. -/
-def oneEmbeddingEquiv {one α : Type*} [Unique one] : (one ↪ α) ≃ α where
+/-- The equivalence `α ↪ β` with `β`, for `Unique α`. -/
+def _root_.Equiv.embeddingUnique {α β : Type*} [Unique α] : (α ↪ β) ≃ β where
   toFun f := f default
-  invFun a := {
-    toFun := fun _ ↦ a
+  invFun b := {
+    toFun := fun _ ↦ b
     inj' x y h := by simp [Unique.uniq inferInstance] }
   left_inv f := by ext; simp [Unique.uniq]
+
+@[deprecated (since := "2026-11-02")] alias oneEmbeddingEquiv := Equiv.embeddingUnique
 
 /-- Fixing an element `b : β` gives an embedding `α ↪ α × β`. -/
 @[simps]
@@ -290,8 +293,6 @@ def pprodMap {α β γ δ : Sort*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : PProd
   ⟨fun x => ⟨e₁ x.1, e₂ x.2⟩, e₁.injective.pprod_map e₂.injective⟩
 
 section Sum
-
-open Sum
 
 /-- If `e₁` and `e₂` are embeddings, then so is `Sum.map e₁ e₂`. -/
 def sumMap {α β γ δ : Type*} (e₁ : α ↪ β) (e₂ : γ ↪ δ) : α ⊕ γ ↪ β ⊕ δ :=
@@ -381,9 +382,7 @@ theorem trans_arrowCongrLeft {α₁ : Sort u} {α₂ : Sort v} {α₃ : Sort x} 
 protected def subtypeMap {α β} {p : α → Prop} {q : β → Prop} (f : α ↪ β)
     (h : ∀ ⦃x⦄, p x → q (f x)) :
     { x : α // p x } ↪ { y : β // q y } :=
-  ⟨Subtype.map f h, Subtype.map_injective h f.2⟩
-
-open Set
+  ⟨Subtype.map f h, Subtype.map_injective h f.inj'⟩
 
 theorem swap_apply {α β : Type*} [DecidableEq α] [DecidableEq β] (f : α ↪ β) (x y z : α) :
     Equiv.swap (f x) (f y) (f z) = f (Equiv.swap x y z) :=

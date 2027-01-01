@@ -10,11 +10,9 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 
 /-!
-
 # Maximal ideal of local rings
 
 We prove basic properties of the maximal ideal of a local ring.
-
 -/
 
 public section
@@ -45,7 +43,8 @@ instance maximalIdeal.isMaximal : (maximalIdeal R).IsMaximal := by
     simpa using I.mul_mem_left (↑u⁻¹) H
 
 theorem isMaximal_iff {I : Ideal R} : I.IsMaximal ↔ I = maximalIdeal R where
-  mp hI := hI.eq_of_le (maximalIdeal.isMaximal R).1.1 fun _ h ↦ hI.1.1 ∘ I.eq_top_of_isUnit_mem h
+  mp hI := hI.eq_of_le (maximalIdeal.isMaximal R).out.1 fun _ h ↦
+    hI.out.1 ∘ I.eq_top_of_isUnit_mem h
   mpr e := e ▸ maximalIdeal.isMaximal R
 
 theorem maximal_ideal_unique : ∃! I : Ideal R, I.IsMaximal := by
@@ -81,7 +80,7 @@ An element `x` of a commutative local semiring is not contained in the maximal i
 iff it is a unit.
 -/
 theorem notMem_maximalIdeal {x : R} : x ∉ maximalIdeal R ↔ IsUnit x := by
-  simp only [mem_maximalIdeal, mem_nonunits_iff, not_not]
+  simp
 
 theorem isField_iff_maximalIdeal_eq : IsField R ↔ maximalIdeal R = ⊥ :=
   not_iff_not.mp

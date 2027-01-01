@@ -6,9 +6,9 @@ Authors: David Loeffler
 module
 
 public import Mathlib.GroupTheory.Commensurable
-public import Mathlib.Topology.Algebra.ContinuousMonoidHom
-public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.Topology.Algebra.OpenSubgroup
+
+import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
 /-!
 # Discrete subgroups of topological groups
@@ -19,7 +19,7 @@ be used in other files without requiring lots of group-theoretic imports.
 
 @[expose] public section
 
-open Filter Topology
+open Filter
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
@@ -41,7 +41,7 @@ def Subgroup.subgroupOfContinuousMulEquivOfLe {H K : Subgroup G} (hHK : H ≤ K)
 @[to_additive (attr := simp)]
 lemma Subgroup.subgroupOfContinuousMulEquivOfLe_symm_apply
     {H K : Subgroup G} (hHK : H ≤ K) (g : H) :
-    (subgroupOfContinuousMulEquivOfLe hHK).symm g = ⟨⟨g.1, hHK g.2⟩, g.2⟩ :=
+    (subgroupOfContinuousMulEquivOfLe hHK).symm g = ⟨⟨g.val, hHK g.property⟩, g.property⟩ :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -66,7 +66,6 @@ lemma Subgroup.discreteTopology_iff_of_finiteIndex {H : Subgroup G} [H.FiniteInd
 @[to_additive]
 lemma Subgroup.discreteTopology_iff_of_isFiniteRelIndex {H K : Subgroup G} (hHK : H ≤ K)
     [IsFiniteRelIndex H K] : DiscreteTopology H ↔ DiscreteTopology K := by
-  have : (H.subgroupOf K).FiniteIndex := IsFiniteRelIndex.to_finiteIndex_subgroupOf
   rw [← (subgroupOfContinuousMulEquivOfLe hHK).discreteTopology_iff,
     discreteTopology_iff_of_finiteIndex]
 

@@ -66,7 +66,7 @@ theorem ofReal_measureReal (h : μ s ≠ ∞ := by finiteness) : ENNReal.ofReal 
   simp [measureReal_def, h]
 
 theorem nonempty_of_measureReal_ne_zero (h : μ.real s ≠ 0) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h' ↦ h <| h'.symm ▸ measureReal_empty
+  ne_empty_iff_nonempty.1 fun h' ↦ h <| h'.symm ▸ measureReal_empty
 
 @[simp] theorem measureReal_ennreal_smul_apply (c : ℝ≥0∞) :
     (c • μ).real s = c.toReal * μ.real s := by
@@ -137,7 +137,7 @@ theorem measureReal_le_measureReal_union_right (h : μ s ≠ ∞ := by finitenes
 theorem measureReal_union_le (s₁ s₂ : Set α) : μ.real (s₁ ∪ s₂) ≤ μ.real s₁ + μ.real s₂ := by
   rcases eq_top_or_lt_top (μ (s₁ ∪ s₂)) with h | h
   · simp only [Measure.real, h, ENNReal.toReal_top]
-    exact add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+    positivity
   · have A : μ s₁ ≠ ∞ := measure_ne_top_of_subset subset_union_left h.ne
     have B : μ s₂ ≠ ∞ := measure_ne_top_of_subset subset_union_right h.ne
     simp only [Measure.real, ← ENNReal.toReal_add A B]
@@ -276,7 +276,7 @@ lemma measureReal_symmDiff_le (u : Set α)
     μ.real (s ∆ u) ≤ μ.real (s ∆ t) + μ.real (t ∆ u) := by
   rcases eq_top_or_lt_top (μ u) with hu | hu
   · simp only [measureReal_def, measure_symmDiff_eq_top h₁ hu, ENNReal.toReal_top]
-    exact add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+    positivity
   · exact le_trans (measureReal_mono (symmDiff_triangle s t u)
         (measure_union_ne_top (by finiteness) (by finiteness)))
       (measureReal_union_le (s ∆ t) (t ∆ u))
@@ -349,7 +349,7 @@ theorem le_measureReal_sdiff (h : μ s₂ ≠ ∞ := by finiteness) :
   simp only [tsub_le_iff_left]
   calc
     μ.real s₁ ≤ μ.real (s₂ ∪ s₁) := measureReal_le_measureReal_union_right h
-    _ = μ.real (s₂ ∪ s₁ \ s₂) := congr_arg μ.real union_sdiff_self.symm
+    _ = μ.real (s₂ ∪ s₁ \ s₂) := congr(μ.real $union_sdiff_self.symm)
     _ ≤ μ.real s₂ + μ.real (s₁ \ s₂) := measureReal_union_le _ _
 
 @[deprecated (since := "2026-06-03")] alias le_measureReal_diff := le_measureReal_sdiff
@@ -447,7 +447,7 @@ theorem exists_nonempty_inter_of_measureReal_univ_lt_sum_measureReal [IsFiniteMe
     (fun i mi ↦ (h i mi).nullMeasurableSet)
   simp only [Measure.real] at H
   apply (ENNReal.toReal_lt_toReal (by finiteness) _).1
-  · convert! H
+  · convert H
     rw [ENNReal.toReal_sum (by finiteness)]
   · exact (ENNReal.sum_lt_top.mpr (fun i hi ↦ measure_lt_top ..)).ne
 
@@ -487,13 +487,13 @@ end MeasureTheory
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Meta
 
 /-- Extension for the `positivity` tactic: applications of `μ.real` are nonnegative. -/
 @[positivity MeasureTheory.Measure.real _ _]
 meta def evalMeasureReal : PositivityExt where eval {_ _} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
-  let .app (.app _ a) b ← whnfR e | throwError "not measureReal"
+  let .app (.app _ a) b ← whnf e | throwError "not measureReal"
   let p ← mkAppOptM ``MeasureTheory.measureReal_nonneg #[none, none, a, b]
   pure (.nonnegative p)
 

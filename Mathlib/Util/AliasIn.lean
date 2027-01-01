@@ -6,8 +6,6 @@ Authors: Floris van Doorn
 module
 
 public meta import Mathlib.Lean.Name
-public import Batteries.Tactic.Alias
-public import Lean.Exception
 public import Mathlib.Tactic.Core
 
 /-! # The `@[alias_in]` attribute -/
@@ -38,7 +36,7 @@ alias Foo.Bar.d := A.B.C.d
 -/
 syntax (name := aliasIn) "alias_in " ident (ppSpace num)? : attr
 
-open Lean Meta Elab Command
+open Lean Elab Command
 @[inherit_doc aliasIn]
 initialize registerBuiltinAttribute {
     name := `aliasIn

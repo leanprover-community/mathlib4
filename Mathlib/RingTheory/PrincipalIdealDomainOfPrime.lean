@@ -6,14 +6,15 @@ Authors: Anne Baanen
 module
 
 public import Mathlib.RingTheory.Ideal.Oka
-public import Mathlib.RingTheory.PrincipalIdealDomain
+
+import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Principal ideal domains and prime ideals
 
 ## Main results
 
-- `IsPrincipalIdealRing.of_prime`: a ring where all prime ideals are principal is a principal ideal
+* `IsPrincipalIdealRing.of_prime`: a ring where all prime ideals are principal is a principal ideal
   ring.
 -/
 

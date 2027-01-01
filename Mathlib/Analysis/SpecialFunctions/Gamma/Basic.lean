@@ -40,9 +40,7 @@ Gamma
 
 public section
 
-
 noncomputable section
-
 
 open Filter intervalIntegral Set Real MeasureTheory Asymptotics
 
@@ -81,9 +79,11 @@ namespace Complex
 /- Technical note: In defining the Gamma integrand exp (-x) * x ^ (s - 1) for s complex, we have to
 make a choice between ↑(Real.exp (-x)), Complex.exp (↑(-x)), and Complex.exp (-↑x), all of which are
 equal but not definitionally so. We use the first of these throughout. -/
-/-- The integral defining the `Γ` function converges for complex `s` with `0 < re s`.
+/--
+The integral defining the `Γ` function converges for complex `s` with `0 < re s`.
 
-This is proved by reduction to the real case. -/
+This is proved by reduction to the real case.
+-/
 theorem GammaIntegral_convergent {s : ℂ} (hs : 0 < s.re) :
     IntegrableOn (fun x => (-x).exp * x ^ (s - 1) : ℝ → ℂ) (Ioi 0) := by
   constructor
@@ -102,11 +102,13 @@ theorem GammaIntegral_convergent {s : ℂ} (hs : 0 < s.re) :
       norm_cpow_eq_rpow_re_of_pos hx _]
     simp
 
-/-- Euler's integral for the `Γ` function (of a complex variable `s`), defined as
+/--
+Euler's integral for the `Γ` function (of a complex variable `s`), defined as
 `∫ x in Ioi 0, exp (-x) * x ^ (s - 1)`.
 
 See `Complex.GammaIntegral_convergent` for a proof of the convergence of the integral for
-`0 < re s`. -/
+`0 < re s`.
+-/
 @[expose] def GammaIntegral (s : ℂ) : ℂ :=
   ∫ x in Ioi (0 : ℝ), ↑(-x).exp * ↑x ^ (s - 1)
 
@@ -136,7 +138,6 @@ theorem GammaIntegral_one : GammaIntegral 1 = 1 := by
 end Complex
 
 /-! Now we establish the recurrence relation `Γ(s + 1) = s * Γ(s)` using integration by parts. -/
-
 
 namespace Complex
 
@@ -241,7 +242,6 @@ end GammaRecurrence
 
 /-! Now we define `Γ(s)` on the whole complex plane, by recursion. -/
 
-
 section GammaDef
 
 /-- The `n`th function in this family is `Γ(s)` if `-n < s.re`, and junk otherwise. -/
@@ -299,7 +299,7 @@ private theorem Gamma_eq_GammaAux (s : ℂ) (n : ℕ) (h1 : -s.re < ↑n) : Gamm
       simp only [sub_sub_cancel_left] at i0
       refine lt_add_of_lt_of_nonneg i0 ?_
       rw [← Nat.cast_zero, Nat.cast_le]; exact Nat.zero_le k
-  convert! (u <| n - ⌊1 - s.re⌋₊).symm; rw [Nat.add_sub_of_le]
+  convert (u <| n - ⌊1 - s.re⌋₊).symm; rw [Nat.add_sub_of_le]
   by_cases h : 0 ≤ 1 - s.re
   · apply Nat.le_of_lt_succ
     exact_mod_cast lt_of_le_of_lt (Nat.floor_le h) (by linarith : 1 - s.re < n + 1)
@@ -378,8 +378,8 @@ lemma integral_cpow_mul_exp_neg_mul_Ioi {a : ℂ} {r : ℝ} (ha : 0 < a.re) (hr 
     _ = ∫ (t : ℝ) in Ioi 0, (1 / r) ^ (a - 1) * (r * t) ^ (a - 1) * exp (-(r * t)) := by
       refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi (fun x hx ↦ ?_)
       rw [mem_Ioi] at hx
-      rw [mul_cpow_ofReal_nonneg hr.le hx.le, ← mul_assoc, one_div, ← ofReal_inv,
-        ← mul_cpow_ofReal_nonneg (inv_pos.mpr hr).le hr.le, ← ofReal_mul r⁻¹,
+      rw [ofReal_mul_cpow hr.le, ← mul_assoc, one_div, ← ofReal_inv,
+        ← ofReal_mul_cpow (inv_pos.mpr hr).le, ← ofReal_mul r⁻¹,
         inv_mul_cancel₀ hr.ne', ofReal_one, one_cpow, one_mul]
     _ = 1 / r * ∫ (t : ℝ) in Ioi 0, (1 / r) ^ (a - 1) * t ^ (a - 1) * exp (-t) := by
       simp_rw [← ofReal_mul]
@@ -465,7 +465,7 @@ in terms of the Gamma function. -/
 lemma integral_rpow_mul_exp_neg_mul_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     ∫ t : ℝ in Ioi 0, t ^ (a - 1) * exp (-(r * t)) = (1 / r) ^ a * Gamma a := by
   rw [← ofReal_inj, ofReal_mul, ← Gamma_ofReal, ofReal_cpow (by positivity), ofReal_div]
-  convert! integral_cpow_mul_exp_neg_mul_Ioi (by rwa [ofReal_re] : 0 < (a : ℂ).re) hr
+  convert integral_cpow_mul_exp_neg_mul_Ioi (by rwa [ofReal_re] : 0 < (a : ℂ).re) hr
   refine integral_ofReal.symm.trans <| setIntegral_congr_fun measurableSet_Ioi (fun t ht ↦ ?_)
   norm_cast
   simp_rw [← ofReal_cpow ht.le, RCLike.ofReal_mul, coe_algebraMap]

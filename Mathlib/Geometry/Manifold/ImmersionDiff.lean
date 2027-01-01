@@ -5,14 +5,13 @@ Authors: Michael Rothgang
 -/
 module
 
-public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-! # Immersions in the sense of differentials
 
 Given a map `f : M → N` between manifolds, we say `f` is an immersion in the sense of differentials
-at `x` if and only if the `mfderiv` of `f` at `x` *splits*, i.e. admits a continuous left inverse.
+at `x` if and only if the `mfderiv` of `f` at `x` _splits_, i.e. admits a continuous left inverse.
 (If `N` is finite-dimensional, this is equivalent to injectivity of the `mfderiv`.)
 Under (relatively mild) conditions, this is equivalent to being an immersion at `x`.
 This is not true in full generality; there are counterexamples involving manifolds with boundary.
@@ -35,19 +34,17 @@ equivalence to prove that immersions compose (in nice situations).
   then `f × g` is an immersion at `(x, y)` (all in the sense of differentials)
 * `IsDiffImmersionAt.of_injective_of_finiteDimensional`: if `f : M → N` has injective `mfderiv` at
   `x` and `N` is finite-dimensional, then `f` is an immersion at `x`
-
 -/
 
-open Function Topology
-open scoped Manifold
+open Function
+open scoped Manifold Topology
 
 public section
 
 universe u
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F F' G : Type*} {E' : Type u}
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} {E' : Type u}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
-  [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {H : Type*} [TopologicalSpace H] {H' : Type*} [TopologicalSpace H']
   {G : Type*} [TopologicalSpace G] {G' : Type*} [TopologicalSpace G']
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
@@ -58,11 +55,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F F' G : Type*} {E' : 
   {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
 
 variable (I I' f x) in
-/-- We say a map `f : M → M` is an immersion at `x` in the sense of differentials
+/--
+We say a map `f : M → M` is an immersion at `x` in the sense of differentials
 if `mfderiv I I' f x` splits, i.e. has a continuous left inverse.
 
 In nice situations (but not always), this is equivalent to `IsImmersionAt`.
-Please use `IsImmersionAt` in general. -/
+Please use `IsImmersionAt` in general.
+-/
 def IsDiffImmersionAt (f : M → M') (x : M) : Prop := mfderiv% f x |>.HasLeftInverse
 
 variable {n : WithTop ℕ∞} {f g : M → M'} {x : M}

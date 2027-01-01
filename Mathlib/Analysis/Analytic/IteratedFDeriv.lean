@@ -6,8 +6,8 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-public import Mathlib.Data.Fintype.Perm
+
+import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
 /-!
 # The iterated derivative of an analytic function
@@ -48,7 +48,7 @@ analyticity, for ease of use.
 
 @[expose] public section
 
-open scoped ENNReal Topology ContDiff
+open scoped ENNReal ContDiff
 open Equiv Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
