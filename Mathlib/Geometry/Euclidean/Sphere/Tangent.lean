@@ -472,6 +472,17 @@ lemma IsIntTangent.dist_center {s₁ s₂ : Sphere P} (h : s₁.IsIntTangent s�
   rw [← dist_add_dist_eq_iff, mem_sphere'.1 h₁, mem_sphere'.1 h₂] at h
   simp [← h, dist_comm]
 
+theorem IsExtTangent.not_isIntTangent {s₁ s₂ : Sphere P} (h : s₁.IsExtTangent s₂)
+    (h₁ : s₁.radius ≠ 0) :
+    ¬ s₁.IsIntTangent s₂ := by
+  intro h'
+  grind [h.dist_center, h'.dist_center]
+
+theorem IsIntTangent.not_isExtTangent {s₁ s₂ : Sphere P} (h : s₁.IsIntTangent s₂)
+    (h₁ : s₁.radius ≠ 0) :
+    ¬ s₁.IsExtTangent s₂ :=
+  fun h' ↦ h'.not_isIntTangent h₁ h
+
 lemma isExtTangent_iff_dist_center {s₁ s₂ : Sphere P} : s₁.IsExtTangent s₂ ↔
     dist s₁.center s₂.center = s₁.radius + s₂.radius ∧ 0 ≤ s₁.radius ∧ 0 ≤ s₂.radius := by
   refine ⟨fun h ↦ ⟨h.dist_center, ?_⟩, ?_⟩
