@@ -49,15 +49,16 @@ theorem of_norm_le {C : ℝ} (h : ∀ m, ‖ρ m‖ ≤ C) : ρ.IsRangeBounded :
 /-- Bounded range is preserved by postcomposition with bounded multiplicative maps, which need not
 be linear. -/
 theorem map_of_bound {B : Type*} [SeminormedRing B] (hρ : ρ.IsRangeBounded) (f : A →* B) {K : ℝ}
-    (hK : 0 ≤ K) (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) : (f.comp ρ).IsRangeBounded := by
+    (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) : (f.comp ρ).IsRangeBounded := by
   obtain ⟨C, hC⟩ := hρ.exists_norm_le
-  exact of_norm_le fun m ↦ (hf (ρ m)).trans (mul_le_mul_of_nonneg_left (hC m) hK)
+  refine of_norm_le (C := |K| * C) fun m ↦ (hf (ρ m)).trans ?_
+  grw [le_abs_self K, hC m]
 
 /-- Bounded range is preserved by postcomposition with continuous algebra homomorphisms. -/
 theorem map_continuousAlgHom {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
     [SeminormedRing B] [NormedAlgebra 𝕜 B] (hρ : ρ.IsRangeBounded) (f : A →A[𝕜] B) :
     ((f : A →* B).comp ρ).IsRangeBounded :=
-  hρ.map_of_bound (f : A →* B) (norm_nonneg _) f.toContinuousLinearMap.le_opNorm
+  hρ.map_of_bound (f : A →* B) f.toContinuousLinearMap.le_opNorm
 
 end IsRangeBounded
 
