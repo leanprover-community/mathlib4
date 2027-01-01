@@ -86,27 +86,21 @@ lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f‖ - f x = ‖
 
 theorem PositiveLinearMap.GNSvec_exists :
     ∃ x, Tendsto (fun x ↦ ((f.toPreGNS x) : f.GNS)) (approximateUnit A) (𝓝 x) := by
-  -- We prove the filter is Cauchy with respect to the metric on f.GNS
   apply cauchy_map_iff_exists_tendsto.mp ∘ Metric.cauchy_iff.mpr
   simp only [map_neBot, gt_iff_lt, mem_map, true_and]
   intro ε _
-  -- We create a set whose elements' image under f is within ε ^ 2 / 16 of ‖f‖
+  /- The overall strategy is that we prove the filter is Cauchy by using epsilon to choose/construct
+  a set that is 'far enough' along the filter that its diameter is less then ε.
+  That is, we construct a set t such that ∀ x ∈ t, ∀ y ∈ t, dist x y < ε. -/
   obtain ⟨set1⟩ := exists_mem (tendsto_nhds.mp (f.tendsto_nhds_opNorm) (ε ^ 2 / 16) (by positivity))
-  let almostSet := unitInterval A ∩ set1
-  -- We choose an element from that set to use in the triangle inequality later on
+  -- We choose this α to use as the third element in the triangle inequality with x and y
   obtain ⟨α, _⟩ := nonempty_def.mp (forall_mem_nonempty_iff_neBot (f := approximateUnit A).mpr
-    (instNeBotApproximateUnit A) almostSet (by simp_all [almostSet]))
-  -- We put this fact in the environment so that positivity and simp can use it later
-  have : 0 ≤ ‖f‖ := f.opNorm_nonneg
-  /- We use the approximate unit property to choose a set even further along our filter so that
-  dist (y * α) α < ε ^ 2 / (16 * (‖f‖ + 1)) for any y in our new set -/
-  obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp
-    ((increasingApproximateUnit A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by positivity))
-  simp_rw [dist_eq_norm] at set2Prop -- this is necessary for lower_bound_aux
-  /- We define the set in our filter whose elements have all the desirable properties. So, our
-  goal is now essentially to prove that this set's diameter is less than ε -/
-  let mainSet := almostSet ∩ set2
-  have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet, almostSet]
+    (instNeBotApproximateUnit A) (unitInterval A ∩ set1) (by simp_all))
+  obtain ⟨set2, _, set2Prop⟩ := exists_mem (Metric.tendsto_nhds.mp ((increasingApproximateUnit
+    A).tendsto_mul_right α) (ε ^ 2 / (16 * (‖f‖ + 1))) (by bound [f.opNorm_nonneg]))
+  -- We construct the set to use as t. It inherits all the desirable properties from the prior sets
+  let mainSet := unitInterval A ∩ set1 ∩ set2
+  have mainSetInFilter : mainSet ∈ approximateUnit A := by simp_all [mainSet]
   use mainSet.image (f.toPreGNS ·)
   simp only [mem_of_superset mainSetInFilter (subset_preimage_image _ _), mem_image, true_and,
   forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, Completion.dist_eq]
@@ -117,14 +111,14 @@ theorem PositiveLinearMap.GNSvec_exists :
     nth_rw 2 [dist_comm]
     linarith [this x (by grind), this y (by grind)]
   intro b hb
-  -- Change the goal to use normSq instead of norm
+  -- Change the goal to use dist ^ 2 instead of dist
   suffices (dist (f.toPreGNS b) (f.toPreGNS α)) ^ 2 < ε ^ 2 / 4 by nlinarith
-  -- Do some tedious calculations and use them to prove the goal
-  have : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
+  -- Do the tedious calculations to prove the goal
   have lower_bound_aux : - ε ^ 2 / 16 ≤ (f (b * α - α)).re := by
-    grw [this, ← neg_neg (f (b * α - α)), neg_re, neg_le_neg, re_le_norm _, norm_neg, f.le_opNorm _,
-      set2Prop b (by grind)]
-    field_simp; simp
+    simp only [dist_eq_norm] at set2Prop
+    have : -ε ^ 2 / 16 = -(ε ^ 2 / 16) := by field_simp
+    grw [this, ← neg_neg (f (b * α - α)), neg_re, re_le_norm _, norm_neg, f.le_opNorm _,
+      set2Prop b (mem_of_mem_inter_right hb)] <;> (field_simp; bound [f.opNorm_nonneg])
   have : ‖f‖ - f α < ε ^ 2 / 16 := by rw [aux f α]; norm_cast; grind [dist_eq_norm]
   have : ‖f‖ - ε ^ 2 / 16 < (f α).re := by exact_mod_cast (lt_def.mp (sub_lt_comm.mp this)).left
   calc
@@ -138,8 +132,7 @@ theorem PositiveLinearMap.GNSvec_exists :
     _ < (f b).re - 2 * (‖f‖ - (ε ^ 2 / 8)) + (f α).re := by gcongr; calc
       _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
       _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
-    _ ≤ ε ^ 2 / 4 := by
-      grw [f.unitBallBoundedByOpNorm_re b, f.unitBallBoundedByOpNorm_re α]; ring_nf; rfl
+    _ ≤ ε ^ 2 / 4 := by (repeat grw [f.unitBallBoundedByOpNorm_re _]); ring_nf; rfl
 
 /--
 The vector associated to the GNS representation. Defined as the limit in `f.GNS` of the approximate
