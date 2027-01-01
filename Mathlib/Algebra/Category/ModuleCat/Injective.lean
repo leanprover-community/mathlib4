@@ -55,12 +55,12 @@ end Module
 namespace ModuleCat
 
 instance injective_of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] :
-    Injective (C := ModuleCat R) (ModuleCat.of R M) :=
+    Injective (of R M) :=
   Module.injective_object_of_injective_module (inj := Module.Baer.of_isDivisibleBy.injective)
 
 theorem injective_iff_isDivisibleBy {R : Type u} [CommRing R] [NoZeroDivisors R]
     [IsPrincipalIdealRing R] {M : Type v} [AddCommGroup M] [Module R M] [Small.{v, u} R] :
-    Injective (C := ModuleCat R) (ModuleCat.of R M) ↔ IsDivisibleBy M R := by
+    Injective (of R M) ↔ IsDivisibleBy M R := by
   rw [← Module.injective_iff_isDivisibleBy, Module.injective_iff_injective_object]
 
 instance ulift_injective_of_injective.{v'} [Small.{v} R]
