@@ -110,23 +110,22 @@ theorem PNat.val_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
 @[deprecated (since := "2026-12-27")] alias PNat.coe_prod := PNat.val_prod
 
 section CanonicallyOrderedAdd
-variable [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
-  {f g h : ι → R} {s : Finset ι} {i : ι}
+variable {f g h : ι → R} {s : Finset ι} {i : ι}
 
-/-- Note that the name is to match `CanonicallyOrderedAdd.mul_pos`. -/
-@[simp] lemma _root_.CanonicallyOrderedAdd.prod_pos [NoZeroDivisors R] [Nontrivial R] :
+/-- Note that the name is to match `NoZeroDivisors.mul_pos`. -/
+@[simp] lemma _root_.NoZeroDivisors.prod_pos [CommMonoidWithZero R] [PartialOrder R]
+    [IsBotZeroClass R] [NoZeroDivisors R] [Nontrivial R] :
     0 < ∏ i ∈ s, f i ↔ (∀ i ∈ s, (0 : R) < f i) :=
-  CanonicallyOrderedAdd.multiset_prod_pos.trans Multiset.forall_mem_map_iff
+  NoZeroDivisors.multiset_prod_pos.trans Multiset.forall_mem_map_iff
 
 /-- If `g, h ≤ f` and `g i + h i ≤ f i`, then the product of `f` over `s` is at least the
   sum of the products of `g` and `h`. This is the version for `CanonicallyOrderedAdd`.
 -/
-lemma prod_add_prod_le' (hi : i ∈ s) (h2i : g i + h i ≤ f i) (hgf : ∀ j ∈ s, j ≠ i → g j ≤ f j)
-    (hhf : ∀ j ∈ s, j ≠ i → h j ≤ f j) : ((∏ i ∈ s, g i) + ∏ i ∈ s, h i) ≤ ∏ i ∈ s, f i := by
-  classical
-  simp_rw [prod_eq_mul_prod_sdiff_singleton_of_mem hi]
-  grw [← h2i, right_distrib]
-  gcongr with j hj j hj <;> simp_all
+lemma prod_add_prod_le' [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R] (hi : i ∈ s)
+    (h2i : g i + h i ≤ f i) (hgf : ∀ j ∈ s, j ≠ i → g j ≤ f j) (hhf : ∀ j ∈ s, j ≠ i → h j ≤ f j) :
+    ((∏ i ∈ s, g i) + ∏ i ∈ s, h i) ≤ ∏ i ∈ s, f i :=
+  have := CanonicallyOrderedAdd.toIsOrderedRing (R := R)
+  prod_add_prod_le hi h2i hgf hhf (by simp) (by simp)
 
 end CanonicallyOrderedAdd
 

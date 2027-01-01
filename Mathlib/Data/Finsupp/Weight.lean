@@ -5,11 +5,13 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
+public import Mathlib.Algebra.Order.Antidiag.Finsupp
+public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 import Mathlib.Algebra.Group.TypeTags.Pointwise
-import Mathlib.Data.Finsupp.Antidiagonal
+import Mathlib.Algebra.Order.Monoid.Unbundled.Units
 
 /-! # weights of Finsupp functions
 
@@ -162,7 +164,7 @@ end OrderedAddCommMonoid
 section CanonicallyOrderedAddCommMonoid
 
 variable {M : Type*} [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
-  [CanonicallyOrderedAdd M] (w : σ → M)
+  [IsBotZeroClass M] (w : σ → M)
 
 theorem le_weight_of_ne_zero' {s : σ} {f : σ →₀ ℕ} (hs : f s ≠ 0) : w s ≤ weight w f :=
   le_weight_of_ne_zero (fun _ ↦ zero_le) hs
@@ -226,17 +228,17 @@ theorem degree_single (a : σ) (r : R) : (Finsupp.single a r).degree = r :=
   Finsupp.sum_single_index (h := fun _ => id) rfl
 
 lemma degree_eq_zero_iff {R : Type*}
-    [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
+    [AddCommMonoid R] [PartialOrder R] [IsBotZeroClass R] [IsOrderedAddMonoid R]
     (d : σ →₀ R) :
     degree d = 0 ↔ d = 0 := by
   simp [degree_apply, DFunLike.ext_iff]
 
 theorem le_degree {R : Type*}
-    [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
+    [AddCommMonoid R] [PartialOrder R] [IsBotZeroClass R] [IsOrderedAddMonoid R]
     (s : σ) (f : σ →₀ R) :
     f s ≤ degree f := by
   by_cases h : s ∈ f.support
-  · exact Finset.single_le_sum_of_canonicallyOrdered h
+  · exact Finset.single_le_sum_of_isOrdered h
   · simp only [notMem_support_iff] at h
     simp only [h, zero_le]
 
@@ -273,20 +275,21 @@ theorem degree_mapDomain {τ : Type*} (f : σ → τ) [AddCommMonoid M] (x : σ 
   dsimp [degree_apply]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem degree_comapDomain_le_of_canonicallyOrderedAdd {τ : Type*} {f : σ → τ} [AddCommMonoid M]
-    [PartialOrder M] [CanonicallyOrderedAdd M] {x : τ →₀ M} (hf : Set.InjOn f (f ⁻¹' x.support)) :
+theorem degree_comapDomain_le_of_isOrdered {τ : Type*} {f : σ → τ} [AddCommMonoid M]
+    [PartialOrder M] [IsBotZeroClass M] [IsOrderedAddMonoid M] {x : τ →₀ M}
+    (hf : Set.InjOn f (f ⁻¹' x.support)) :
       degree (x.comapDomain f hf) ≤ degree x := by
   classical
   simpa [degree, comapDomain, Finset.sum_preimage' f x.support hf x] using
     Finset.sum_le_sum_of_subset (Finset.filter_subset ..)
 
-lemma degree_mono {R : Type*} [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R] :
-    Monotone (Finsupp.degree (σ := σ) (R := R)) :=
+lemma degree_mono {R : Type*} [AddCommMonoid R] [PartialOrder R] [IsBotZeroClass R]
+    [IsOrderedAddMonoid R] : Monotone (Finsupp.degree (σ := σ) (R := R)) :=
   fun _ _ e ↦
     (Finset.sum_le_sum_of_subset (support_mono e)).trans (Finset.sum_le_sum fun _ _ ↦ e _)
 
 lemma degree_strictMono {R : Type*}
-    [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R] [IsOrderedCancelAddMonoid R] :
+    [AddCommMonoid R] [PartialOrder R] [IsBotZeroClass R] [IsOrderedCancelAddMonoid R] :
     StrictMono (Finsupp.degree (σ := σ) (R := R)) := by
   intro a b h
   obtain ⟨hle, i, hi⟩ := Finsupp.lt_def.mp h
@@ -345,5 +348,31 @@ theorem image_pow_eq_finsuppProd_image {α β : Type*} [CommMonoid β] {f : α �
     by simp [Finsupp.prod_add_index, pow_add]⟩ : Multiplicative (α →₀ ℕ) →* β) _ _).symm.trans ?_
   simp [-Function.comp_apply, Set.image_comp, show Multiplicative.toAdd '' s = s from
     Set.image_id _]
+
+section Antidiagonal
+
+noncomputable instance {α M : Type*} [AddCommMonoid M] [Finset.HasAntidiagonal M]
+    [PartialOrder M] [IsBotZeroClass M] [IsOrderedAddMonoid M]
+    [DecidableEq M] [DecidableEq α] :
+    Finset.HasAntidiagonal (α →₀ M) where
+  antidiagonal f := (Finset.biUnion (Finset.HasAntidiagonal.antidiagonal f.degree)
+    (fun m ↦ (f.support.finsuppAntidiag m.1) ×ˢ (f.support.finsuppAntidiag m.2))).filter
+      (fun (x, y) ↦ x + y = f)
+  mem_antidiagonal := by
+    simp only [Finset.mem_filter, Finset.mem_biUnion, Finset.HasAntidiagonal.mem_antidiagonal,
+      Finset.mem_product, Finset.mem_finsuppAntidiag, Prod.exists, ↓existsAndEq, true_and,
+      and_iff_right_iff_imp, Prod.forall, ↓forallImpEq, map_add, forall_const]
+    intro a b
+    rw [Finsupp.degree_apply, Finsupp.degree_apply]
+    constructor
+    · congr 1
+      · exact Finset.sum_eq_of_subset (Finsupp.support_mono (le_add_of_nonneg_right zero_le)) _
+          (by simp)|> .symm
+      · exact Finset.sum_eq_of_subset (Finsupp.support_mono (le_add_of_nonneg_left zero_le)) _
+          (by simp)|> .symm
+    · exact ⟨Finsupp.support_mono (le_add_of_nonneg_right zero_le),
+        Finsupp.support_mono (le_add_of_nonneg_left zero_le)⟩
+
+end Antidiagonal
 
 end Finsupp

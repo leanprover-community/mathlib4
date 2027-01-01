@@ -149,12 +149,12 @@ lemma mapRange_finsuppAntidiag_eq {e : μ ≃+ μ'} {s : Finset ι} {n : μ} :
 
 end AddCommMonoid
 
-section CanonicallyOrderedAddCommMonoid
+section IsOrderedAddMonoid
 variable [DecidableEq ι] [DecidableEq μ] [AddCommMonoid μ] [PartialOrder μ]
-  [CanonicallyOrderedAdd μ] [HasAntidiagonal μ]
+  [IsBotZeroClass μ] [IsOrderedAddMonoid μ] [HasAntidiagonal μ]
 
 @[simp] lemma finsuppAntidiag_zero (s : Finset ι) : finsuppAntidiag s (0 : μ) = {0} := by
   ext f; simp [finsuppAntidiag, ← DFunLike.coe_fn_eq (g := f), eq_comm]
 
-end CanonicallyOrderedAddCommMonoid
+end IsOrderedAddMonoid
 end Finset

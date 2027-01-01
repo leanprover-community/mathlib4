@@ -292,7 +292,9 @@ end NatCast
 
 namespace NonemptyInterval
 
-instance [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α] :
+-- TODO: we can't use `IsOrderedMonoid` here because `CanonicallyOrderedAdd.toIsOrderedMonoid` isn't
+--   an instance.
+instance [CommSemiring α] [PartialOrder α] [IsOrderedAddMonoid α] [MulLeftMono α] [MulRightMono α] :
     CommSemiring (NonemptyInterval α) :=
   fast_instance% NonemptyInterval.toProd_injective.commSemiring _
     toProd_zero toProd_one toProd_add toProd_mul (swap toProd_nsmul) toProd_pow (fun _ => rfl)

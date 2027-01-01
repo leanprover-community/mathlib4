@@ -173,12 +173,15 @@ end CancelCommMonoid
 
 section CanonicallyOrderedMul
 
-variable [CommMonoid A] [PartialOrder A] [CanonicallyOrderedMul A] [HasMulAntidiagonal A]
+variable [CommMonoid A] [PartialOrder A] [HasMulAntidiagonal A]
 
 @[to_additive (attr := simp)]
-theorem mulAntidiagonal_one : mulAntidiagonal (1 : A) = {(1, 1)} := by
+theorem mulAntidiagonal_one [IsBotOneClass A] [MulLeftMono A] :
+    mulAntidiagonal (1 : A) = {(1, 1)} := by
   ext ⟨x, y⟩
-  simp
+  simp [mul_eq_one_iff_of_one_le_left]
+
+variable [CanonicallyOrderedMul A]
 
 @[to_additive]
 theorem mulAntidiagonal.fst_le {n : A} {kl : A × A} (hlk : kl ∈ mulAntidiagonal n) : kl.1 ≤ n := by
@@ -244,10 +247,6 @@ def sigmaMulAntidiagonalEquivProd [Mul A] [HasMulAntidiagonal A] :
 
 section
 
-variable {A : Type*}
-  [CommMagma A] [PartialOrder A] [CanonicallyOrderedMul A]
-  [LocallyFiniteOrderBot A] [DecidableEq A]
-
 /-- In a canonically ordered multiplicative type, the mulAntidiagonal can be constructed by
 filtering.
 
@@ -256,12 +255,30 @@ Note that this is not an instance, as for sometimes a more efficient algorithm i
 /-- In a canonically ordered additive type, the antidiagonal can be construct by filtering.
 
 Note that this is not an instance, as for some times a more efficient algorithm is available. -/]
-abbrev mulAntidiagonalOfLocallyFinite : HasMulAntidiagonal A where
+abbrev mulAntidiagonalOfLocallyFinite {A : Type*}
+  [Mul A] [Preorder A] [CanonicallyOrderedMul A]
+  [LocallyFiniteOrderBot A] [DecidableEq A] : HasMulAntidiagonal A where
   mulAntidiagonal n := {uv ∈ Iic n ×ˢ Iic n | uv.fst * uv.snd = n}
   mem_mulAntidiagonal {n} {a} := by
     simp only [mem_filter, and_iff_right_iff_imp]
     intro h
     simp [← h]
+
+/-- In an ordered monoid, the mulAntidiagonal can be constructed by filtering.
+
+Note that this is not an instance, as for sometimes a more efficient algorithm is available. -/
+@[to_additive
+/-- In an ordered additive monoid, the antidiagonal can be construct by filtering.
+
+Note that this is not an instance, as for some times a more efficient algorithm is available. -/]
+abbrev mulAntidiagonalOfLocallyFinite' {A : Type*}
+  [CommMonoid A] [Preorder A] [IsBotOneClass A] [MulLeftMono A]
+  [LocallyFiniteOrderBot A] [DecidableEq A] : HasMulAntidiagonal A where
+  mulAntidiagonal n := {uv ∈ Iic n ×ˢ Iic n | uv.fst * uv.snd = n}
+  mem_mulAntidiagonal {n} {a} := by
+    simp only [mem_filter, and_iff_right_iff_imp]
+    intro h
+    simp [← h, le_mul_of_one_le_right', le_mul_of_one_le_left']
 
 end
 

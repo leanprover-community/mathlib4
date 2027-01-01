@@ -215,10 +215,11 @@ theorem coe_mul_of_apply_of_mem_zero [AddMonoid ι] [SetLike.GradedMonoid A] (r 
 
 end coe
 
-section CanonicallyOrderedAddCommMonoid
+section OrderedAddCommMonoid
 
 variable [Semiring R] [SetLike σ R] [AddSubmonoidClass σ R] (A : ι → σ)
-variable [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι] [SetLike.GradedMonoid A]
+variable [AddCommMonoid ι] [PartialOrder ι] [IsBotZeroClass ι] [IsOrderedAddMonoid ι]
+  [SetLike.GradedMonoid A]
 
 theorem coe_of_mul_apply_of_not_le {i : ι} (r : A i) (r' : ⨁ i, A i) (n : ι) (h : ¬i ≤ n) :
     ((of (fun i => A i) i r * r') n : R) = 0 := by
@@ -229,7 +230,7 @@ theorem coe_of_mul_apply_of_not_le {i : ι} (r : A i) (r' : ⨁ i, A i) (n : ι)
     · simp_rw [ZeroMemClass.coe_zero, zero_mul, ite_self]
       exact DFinsupp.sum_zero
     · rw [DFinsupp.sum, Finset.sum_ite_of_false, Finset.sum_const_zero]
-      exact fun x _ H => h ((self_le_add_right i x).trans_eq H)
+      exact fun x _ H => h ((le_add_of_nonneg_right zero_le).trans_eq H)
 
 theorem coe_mul_of_apply_of_not_le (r : ⨁ i, A i) {i : ι} (r' : A i) (n : ι) (h : ¬i ≤ n) :
     ((r * of (fun i => A i) i r') n : R) = 0 := by
@@ -240,17 +241,19 @@ theorem coe_mul_of_apply_of_not_le (r : ⨁ i, A i) {i : ι} (r' : A i) (n : ι)
     · simp_rw [ZeroMemClass.coe_zero, mul_zero, ite_self]
       exact DFinsupp.sum_zero
     · rw [DFinsupp.sum, Finset.sum_ite_of_false, Finset.sum_const_zero]
-      exact fun x _ H => h ((self_le_add_left i x).trans_eq H)
+      exact fun x _ H => h ((le_add_of_nonneg_left zero_le).trans_eq H)
 
-variable [Sub ι] [OrderedSub ι] [AddLeftReflectLE ι]
+variable [Sub ι] [OrderedSub ι] [AddLeftReflectLE ι] [ExistsAddOfLE ι]
 
 /-! The following two lemmas only require the same hypotheses as `eq_tsub_iff_add_eq_of_le`, but we
 state them for the above typeclasses for convenience. -/
 
+omit [IsBotZeroClass ι] in
 theorem coe_mul_of_apply_of_le (r : ⨁ i, A i) {i : ι} (r' : A i) (n : ι) (h : i ≤ n) :
     ((r * of (fun i => A i) i r') n : R) = r (n - i) * r' :=
   coe_mul_of_apply_aux _ _ _ fun _x => (eq_tsub_iff_add_eq_of_le h).symm
 
+omit [IsBotZeroClass ι] in
 theorem coe_of_mul_apply_of_le {i : ι} (r : A i) (r' : ⨁ i, A i) (n : ι) (h : i ≤ n) :
     ((of (fun i => A i) i r * r') n : R) = r * r' (n - i) :=
   coe_of_mul_apply_aux _ _ _ fun x => by rw [eq_tsub_iff_add_eq_of_le h, add_comm]
@@ -265,7 +268,7 @@ theorem coe_of_mul_apply {i : ι} (r : A i) (r' : ⨁ i, A i) (n : ι) [Decidabl
   split_ifs with h
   exacts [coe_of_mul_apply_of_le _ _ _ n h, coe_of_mul_apply_of_not_le _ _ _ n h]
 
-end CanonicallyOrderedAddCommMonoid
+end OrderedAddCommMonoid
 
 end DirectSum
 
@@ -422,7 +425,7 @@ theorem SetLike.Homogeneous.smul [CommSemiring S] [Semiring R] [Algebra S R] {A 
 
 end HomogeneousElement
 
-/-! ## Gradings by canonically linearly ordered additive monoids -/
+/-! ## Gradings by linearly ordered additive monoids -/
 
 section LinearOrderedAddCommMonoid
 
@@ -445,7 +448,7 @@ theorem mul_apply_eq_zero {r r' : ⨁ i, A i} {m n : ι}
     apply lt_irrefl (m + n) <| lt_of_le_of_lt (by gcongr) hk
   all_goals simp [hr, hr', hx]
 
-variable [CanonicallyOrderedAdd ι]
+variable [IsBotZeroClass ι]
 
 /-- The difference with `DirectSum.listProd_apply_eq_zero` is that the indices at which
 the terms of the list are zero is allowed to vary. -/
@@ -472,7 +475,7 @@ theorem listProd_apply_eq_zero {l : List (⨁ i, A i)} {m : ι}
 
 end Semiring
 
-variable [CanonicallyOrderedAdd ι]
+variable [IsBotZeroClass ι]
 
 section CommSemiring
 

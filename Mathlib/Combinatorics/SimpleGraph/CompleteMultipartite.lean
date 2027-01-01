@@ -243,7 +243,7 @@ def completeEquipartiteGraph.turanGraph :
     exact add_lt_add_of_le_of_lt (Nat.mul_le_mul_right r (Nat.le_pred_of_lt v.2.isLt)) v.1.isLt
   invFun := by
     refine fun v ↦ (⟨v % r, ?_⟩, ⟨v / r, ?_⟩)
-    · have ⟨hr, _⟩ := CanonicallyOrderedAdd.mul_pos.mp v.pos
+    · have ⟨hr, _⟩ := NoZeroDivisors.mul_pos.mp v.pos
       exact Nat.mod_lt v hr
     · exact Nat.div_lt_of_lt_mul v.isLt
   left_inv v := by

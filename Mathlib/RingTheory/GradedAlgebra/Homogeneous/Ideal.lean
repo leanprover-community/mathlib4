@@ -569,15 +569,16 @@ namespace HomogeneousIdeal
 
 variable [Semiring A]
 variable [DecidableEq ι]
-variable [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]
+variable [AddCommMonoid ι] [PartialOrder ι] [IsBotZeroClass ι] [IsOrderedAddMonoid ι]
 variable [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ) [GradedRing 𝒜]
 
 open GradedRing
 
 /-- For a graded ring `⨁ᵢ 𝒜ᵢ` graded by
-`[AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]`, the irrelevant ideal refers to
-`⨁_{i>0} 𝒜ᵢ`, or equivalently `{a | a₀ = 0}`. This definition is used in `Proj` construction where
-`ι` is always `ℕ` so the irrelevant ideal is simply elements with `0` as 0-th coordinate.
+`[AddCommMonoid ι] [PartialOrder ι] [IsBotZeroClass ι] [IsOrderedAddMonoid ι]`, the irrelevant ideal
+refers to `⨁_{i>0} 𝒜ᵢ`, or equivalently `{a | a₀ = 0}`. This definition is used in `Proj`
+construction where `ι` is always `ℕ` so the irrelevant ideal is simply elements with `0` as 0-th
+coordinate.
 -/
 def irrelevant : HomogeneousIdeal 𝒜 :=
   ⟨RingHom.ker (GradedRing.projZeroRingHom 𝒜), fun i r (hr : (decompose 𝒜 r 0 : A) = 0) => by

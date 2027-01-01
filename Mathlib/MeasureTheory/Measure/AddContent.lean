@@ -274,7 +274,7 @@ lemma AddContent.supClosure_apply_of_mem (hC : IsSetSemiring C)
     m.supClosure hC s = m s :=
   m.supClosureFun_apply_of_mem hC hs
 
-variable [PartialOrder G] [CanonicallyOrderedAdd G]
+variable [PartialOrder G] [IsBotZeroClass G] [IsOrderedAddMonoid G]
 
 /-- For an `m : addContent C` on a `SetSemiring C`, if `I` is a `Finset` of pairwise disjoint
   sets in `C` and `⋃₀ I ⊆ t` for `t ∈ C`, then `∑ s ∈ I, m s ≤ m t`. -/
@@ -283,7 +283,7 @@ lemma sum_addContent_le_of_subset (hC : IsSetSemiring C)
     (ht : t ∈ C) (hJt : ∀ s ∈ I, s ⊆ t) :
     ∑ u ∈ I, m u ≤ m t := by
   rw [addContent_eq_add_disjointOfDiffUnion_of_subset hC ht h_ss hJt h_dis]
-  exact le_add_right le_rfl
+  exact le_add_of_le_of_nonneg le_rfl zero_le
 
 /-- An `addContent C` on a `SetSemiring C` is monotone. -/
 lemma addContent_mono (hC : IsSetSemiring C) (hs : s ∈ C) (ht : t ∈ C)
@@ -546,7 +546,7 @@ def IsSetRing.addContentOfUnion (m : Set α → G) (hC : IsSetRing C) (m_empty :
 @[deprecated (since := "2026-12-21")]
 alias IsSetRing.addContent_of_union := IsSetRing.addContentOfUnion
 
-variable [PartialOrder G] [CanonicallyOrderedAdd G]
+variable [PartialOrder G] [IsBotZeroClass G] [IsOrderedAddMonoid G]
 
 lemma addContent_union_le (hC : IsSetRing C) (hs : s ∈ C) (ht : t ∈ C) :
     m (s ∪ t) ≤ m s + m t := by
