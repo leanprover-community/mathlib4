@@ -164,6 +164,10 @@ theorem IsMatching.encard_verts (h : M.IsMatching) : M.verts.encard = 2 * M.edge
 theorem IsMatching.ncard_verts (h : M.IsMatching) : M.verts.ncard = 2 * M.edgeSet.ncard := by
   simp [Set.ncard_def, h.encard_verts]
 
+/-- Matchings have size at most `|V| / 2`. -/
+theorem IsMatching.two_mul_cardinalMk_edgeSet_le (h : M.IsMatching) : 2 * #M.edgeSet ≤ #V := by
+  grw [← h.cardinalMk_verts, mk_set_le]
+
 lemma IsMatching.sup (hM : M.IsMatching) (hM' : M'.IsMatching)
     (hd : Disjoint M.support M'.support) : (M ⊔ M').IsMatching := by
   intro v hv
