@@ -76,11 +76,10 @@ variable [StarOrderedRing A]
 
 private
 lemma aux (x : A) (hyp : x ∈ unitInterval A := by grind) : ‖f‖ - f x = ‖f x - ‖f‖‖ := by
-    have := (PositiveLinearMap.id ℂ ℂ).ofSelfAdjointNonneg_eq_norm
+    rw [f.ofSelfAdjointNonneg_eq_norm _ (by grind) (by grind), norm_sub_rev]
+    simpa [PositiveLinearMap.id_apply] using (PositiveLinearMap.id ℂ ℂ).ofSelfAdjointNonneg_eq_norm
       ((‖f‖ - ‖f x‖) : ℂ) (IsSelfAdjoint.sub (by simp [IsSelfAdjoint]) (by simp [IsSelfAdjoint]))
       (by simp [f.unitBallBoundedByOpNorm x (unitInterval.inUnitBall x)])
-    simp only [PositiveLinearMap.id_apply] at this
-    rw [f.ofSelfAdjointNonneg_eq_norm, norm_sub_rev, ← this] <;> grind
 
 theorem PositiveLinearMap.GNSvec_exists :
     ∃ x, Tendsto (fun x ↦ ((f.toPreGNS x) : f.GNS)) (approximateUnit A) (𝓝 x) := by
