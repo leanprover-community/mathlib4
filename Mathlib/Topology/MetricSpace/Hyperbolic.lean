@@ -103,8 +103,7 @@ lemma isHyperbolicWith_zero_of_subsingleton [Subsingleton X] : IsHyperbolicWith 
 /-- A bounded space is δ-hyperbolic with respect to its diameter. -/
 theorem isHyperbolicWith_diam_univ {X : Type*} [PseudoMetricSpace X] [BoundedSpace X] :
     IsHyperbolicWith X (diam (Set.univ : Set X)).toNNReal :=
-  isHyperbolicWith_of_forall_edist_le (by grind [ENNReal.ofNNReal_toNNReal,
-    diam_nonneg, dist_le_diam_of_mem])
+  isHyperbolicWith_of_forall_edist_le (by grind [ENNReal.ofNNReal_toNNReal, dist_le_diam_of_mem])
 
 /-! ### Hyperbolic spaces -/
 

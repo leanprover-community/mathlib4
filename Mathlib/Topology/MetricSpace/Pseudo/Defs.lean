@@ -353,8 +353,6 @@ theorem edist_lt_ofReal {x y : X} {r : ℝ} : edist x y < ENNReal.ofReal r ↔ d
 /-- For any nonnegative number `r`, `edist x y` is at most `r` if and only if `dist x y` is
 at most `r`. -/
 @[simp, grind =]
-theorem edist_le_ofReal {x y : α} {r : ℝ} (hr : 0 ≤ r) :
-@[simp]
 theorem edist_le_ofReal {x y : X} {r : ℝ} (hr : 0 ≤ r) :
     edist x y ≤ ENNReal.ofReal r ↔ dist x y ≤ r := by
   rw [edist_dist, ENNReal.ofReal_le_ofReal_iff hr]
