@@ -620,7 +620,7 @@ instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
 
 @[to_dual]
 instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
-  LocallyFiniteOrder.toLocallyFiniteOrderTop
+  inferInstance
 
 instance : Subsingleton (LocallyFiniteOrder α) :=
   Subsingleton.intro fun h₀ h₁ => by
