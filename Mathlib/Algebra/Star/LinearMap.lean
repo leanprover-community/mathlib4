@@ -182,7 +182,7 @@ lemma convIntrinsicStarRing [Coalgebra R C]
   star_mul := intrinsicStar_convMul h
 
 variable {n : Type*} [DecidableEq n] {B : n → Type*} [Π i, AddCommMonoid (B i)]
-  [Π i, Module R (B i)] [Π i, Star (B i)] [Π i, StarAddMonoid (B i)] [∀ i, StarModule R (B i)]
+  [Π i, Module R (B i)] [Π i, Star (B i)] [∀ i, StarAddMonoid (B i)] [∀ i, StarModule R (B i)]
 
 @[simp] theorem intrinsicStar_single (i : n) :
     star (toConv (single R B i)) = toConv (single R B i) := by

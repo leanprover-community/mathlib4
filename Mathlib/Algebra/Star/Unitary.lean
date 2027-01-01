@@ -231,7 +231,7 @@ lemma unitary_eq : unitary (R × S) = (unitary R).prod (unitary S) :=
 end Prod
 
 namespace Pi
-variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, Star (R i)] [Π i, StarMul (R i)]
+variable {ι} {R : ι → Type*} [Π i, Monoid (R i)] [Π i, Star (R i)] [∀ i, StarMul (R i)]
 
 lemma mem_unitary_iff {p : Π i, R i} : p ∈ unitary (Π i, R i) ↔ ∀ i, p i ∈ unitary (R i) := by
   simp [Unitary.mem_iff, funext_iff, forall_and]
