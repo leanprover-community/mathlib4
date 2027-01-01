@@ -237,6 +237,7 @@ protected theorem one [StarOrderedRing R] [DecidableEq n] [IsProperStar R] :
     PosDef (1 : Matrix n n R) :=
   ⟨isHermitian_one, fun x hx ↦ Finsupp.sum_pos (by aesop (add simp Matrix.one_apply)) hx⟩
 
+-- TODO: generalize these cast lemmas from `NoZeroDivisors` to `IsProperStar`.
 protected theorem natCast [StarOrderedRing R] [DecidableEq n] [NoZeroDivisors R]
     (d : ℕ) (hd : d ≠ 0) :
     PosDef (d : Matrix n n R) := by
