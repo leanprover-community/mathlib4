@@ -151,9 +151,52 @@ def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :
     simp only [Module.End.smul_def, half_moduleEnd_apply_eq_half_smul, smul_eq_mul,
       invOf_mul_cancel_left']
 
-/-!
-TODO: show that `QuadraticForm.toDualProd` is an `QuadraticForm.IsometryEquiv`
--/
+/-- When `2` is invertible in `R` and `Q.associated : M →ₗ[R] Module.Dual R M` is bijective,
+`QuadraticForm.toDualProd Q` promotes to an `IsometryEquiv` between `Q.prod (-Q)` and
+`QuadraticForm.dualProd R M` (Bass, *Hermitian K-Theory*, Prop. 4.8). -/
+noncomputable def toDualProdIsometryEquiv (Q : QuadraticForm R M) [Invertible (2 : R)]
+    (hQ : Function.Bijective (Q.associated : M →ₗ[R] Module.Dual R M)) :
+    (Q.prod <| -Q).IsometryEquiv (QuadraticForm.dualProd R M) := by
+  let e : M ≃ₗ[R] Module.Dual R M := LinearEquiv.ofBijective Q.associated hQ
+  refine
+    { toLinearEquiv :=
+        { toLinearMap := (Q.toDualProd).toLinearMap
+          invFun := fun p =>
+            ((⅟(2 : R)) • (e.symm p.1 + p.2), (⅟(2 : R)) • (e.symm p.1 - p.2))
+          left_inv := fun ⟨x, y⟩ => by
+            have hadd : e (x + y) = Q.associated x + Q.associated y := by
+              change Q.associated (x + y) = Q.associated x + Q.associated y
+              exact map_add _ x y
+            have he : e.symm (Q.associated x + Q.associated y) = x + y := by
+              rw [← hadd, e.symm_apply_apply]
+            apply Prod.ext
+            · change (⅟(2 : R)) • (e.symm (Q.associated x + Q.associated y) + (x - y)) = x
+              rw [he, show (x + y) + (x - y) = (2 : R) • x by
+                rw [two_smul]; abel, smul_smul, invOf_mul_self, one_smul]
+            · change (⅟(2 : R)) • (e.symm (Q.associated x + Q.associated y) - (x - y)) = y
+              rw [he, show (x + y) - (x - y) = (2 : R) • y by
+                rw [two_smul]; abel, smul_smul, invOf_mul_self, one_smul]
+          right_inv := fun ⟨f, d⟩ => by
+            apply Prod.ext
+            · change Q.associated ((⅟(2 : R)) • (e.symm f + d)) +
+                  Q.associated ((⅟(2 : R)) • (e.symm f - d)) = f
+              rw [← map_add, ← smul_add,
+                show (e.symm f + d) + (e.symm f - d) = (2 : R) • e.symm f by
+                  rw [two_smul]; abel,
+                smul_smul, invOf_mul_self, one_smul]
+              exact e.apply_symm_apply f
+            · change (⅟(2 : R)) • (e.symm f + d) - (⅟(2 : R)) • (e.symm f - d) = d
+              rw [← smul_sub,
+                show (e.symm f + d) - (e.symm f - d) = (2 : R) • d by
+                  rw [two_smul]; abel,
+                smul_smul, invOf_mul_self, one_smul] }
+      map_app' := (Q.toDualProd).map_app' }
+
+@[simp]
+theorem toDualProdIsometryEquiv_toIsometry (Q : QuadraticForm R M) [Invertible (2 : R)]
+    (hQ : Function.Bijective (Q.associated : M →ₗ[R] Module.Dual R M)) :
+    (toDualProdIsometryEquiv Q hQ).toIsometry = Q.toDualProd :=
+  rfl
 
 end Ring
 
