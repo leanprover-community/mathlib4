@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Coalgebra.Equiv
 public import Mathlib.RingTheory.Flat.Domain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group-like elements in a coalgebra
 
@@ -31,7 +28,7 @@ variable {F R A B : Type*}
 
 section CommSemiring
 variable [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Coalgebra R A]
-  [Module R B] [Coalgebra R B] {a b : A}
+  [Module R B] [Coalgebra R B] {a : A}
 
 variable (R) in
 /-- A group-like element in a coalgebra is an element `a` such that `ε(a) = 1` and `Δ(a) = a ⊗ₜ a`,

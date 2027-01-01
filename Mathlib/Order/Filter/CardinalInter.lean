@@ -36,7 +36,6 @@ filter, cardinal
 
 @[expose] public section
 
-
 open Set Filter Cardinal
 
 universe u
@@ -57,9 +56,7 @@ theorem cardinal_sInter_mem {S : Set (Set α)} [CardinalInterFilter l c] (hSc : 
 
 /-- Every filter is a CardinalInterFilter with c = ℵ₀ -/
 theorem _root_.Filter.cardinalInterFilter_aleph0 (l : Filter α) : CardinalInterFilter l ℵ₀ where
-  cardinal_sInter_mem := by
-    simp_all only [lt_aleph0_iff_subtype_finite, ofPred_mem_eq, sInter_mem,
-      implies_true]
+  cardinal_sInter_mem := by simp +contextual [mk_subtype_lt_aleph0_iff]
 
 /-- Every CardinalInterFilter with c > ℵ₀ is a CountableInterFilter -/
 theorem CardinalInterFilter.toCountableInterFilter (l : Filter α) [CardinalInterFilter l c]
@@ -190,7 +187,7 @@ def ofCardinalInter (l : Set (Set α)) (hc : 2 < c)
   sets_of_superset := h_mono _ _
   inter_sets {s t} hs ht := sInter_pair s t ▸ by
     apply hl _ (?_) (insert_subset_iff.2 ⟨hs, singleton_subset_iff.2 ht⟩)
-    have : #({s, t} : Set (Set α)) ≤ 2 := by
+    have : #({s, t} : Set (Set α)) ≤ 2 :=
       calc
       _ ≤ #({t} : Set (Set α)) + 1 := Cardinal.mk_insert_le
       _ = 2 := by norm_num

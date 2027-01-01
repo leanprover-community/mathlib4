@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 import Mathlib.CategoryTheory.Limits.Shapes.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characterization of (pre)stacks for a precoverage
 
@@ -37,13 +34,12 @@ Grothendieck topology associated to `J` if `F` satisfies
 that are part of `J`.
 -/
 
-set_option backward.defeqAttrib.useBackward true
-
 universe t t' v' v u' u
 
 namespace CategoryTheory
 
-open Limits Opposite Bicategory
+open Limits Opposite
+open scoped Bicategory
 
 namespace Pseudofunctor
 
@@ -59,7 +55,6 @@ variable {J : GrothendieckTopology C} [F.IsPrestack J]
   {α : ι' → ι} {p' : ∀ j, X' j ⟶ X (α j)} (w : ∀ j, p' j ≫ f (α j) = f' j)
   (hf' : Sieve.ofArrows _ f' ∈ J S)
 
-set_option backward.isDefEq.respectTransparency false in
 include hf' in
 public lemma faithful_pullFunctor :
     (pullFunctor F (f := f) (p := 𝟙 _) (f' := f') (p' := p') (by cat_disch)).Faithful where
@@ -122,7 +117,7 @@ variable {i : ι} {Z : C} {q : Z ⟶ X i}
 
 include hq in
 lemma exists_fac : ∃ (j : ι') (a : Z ⟶ X' j), a ≫ f' j = q ≫ f i := by
-  obtain ⟨_, q, _, ⟨j⟩, fac⟩ := hq
+  obtain ⟨-, q, -, ⟨j⟩, fac⟩ := hq
   exact ⟨j, q, fac⟩
 
 /-- If a morphism `q : Z ⟶ X i` belongs to `sieve f f' i`, this is a choice of
@@ -157,7 +152,6 @@ lemma mor_eq ⦃i : ι⦄ {Z : C} (q : Z ⟶ X i) ⦃j : ι'⦄ (a : Z ⟶ X' j)
   subst hq' ha'
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 include w φ in
 lemma mor_precomp ⦃i : ι⦄ {Z : C} (q : Z ⟶ X i) ⦃j : ι'⦄ (a : Z ⟶ X' j)
     (fac : a ≫ f' j = q ≫ f i) {Z' : C} (r : Z' ⟶ Z)
@@ -181,7 +175,6 @@ lemma mor_precomp ⦃i : ι⦄ {Z : C} (q : Z ⟶ X i) ⦃j : ι'⦄ (a : Z ⟶ 
     (p' j).op.toLoc a.op.toLoc r.op.toLoc ((p' j).op.toLoc ≫ a.op.toLoc) a'.op.toLoc
       (((p' j).op.toLoc ≫ a.op.toLoc) ≫ r.op.toLoc) rfl (by grind) (by grind)]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma mor_unique ⦃i : ι⦄ {Z : C} (q : Z ⟶ X i)
     ⦃j₁ : ι'⦄ (a₁ : Z ⟶ X' j₁) ⦃j₂ : ι'⦄ (a₂ : Z ⟶ X' j₂)
     (fac₁ : a₁ ≫ f' j₁ = q ≫ f i := by cat_disch)
@@ -228,8 +221,8 @@ lemma compatible_familyOfElements (i : ι) :
   obtain rfl : f₂ = Over.homMk Y₂.hom := by ext; simpa using Over.w f₂
   obtain ⟨g₁, hg₁, rfl⟩ := Over.homMk_surjective g₁
   obtain ⟨g₂, hg₂, rfl⟩ := Over.homMk_surjective g₂
-  obtain ⟨_, a₁, _, ⟨j₁⟩, fac₁⟩ := h₁
-  obtain ⟨_, a₂, _, ⟨j₂⟩, fac₂⟩ := h₂
+  obtain ⟨-, a₁, -, ⟨j₁⟩, fac₁⟩ := h₁
+  obtain ⟨-, a₂, -, ⟨j₂⟩, fac₂⟩ := h₂
   dsimp at *
   rw [familyOfElements_eq _ _ _ _ fac₁, familyOfElements_eq _ _ _ _ fac₂,
     ← dsimp% mor_precomp w φ Y₁.hom a₁ fac₁ _ _ _ hg₁ rfl,
@@ -249,7 +242,6 @@ noncomputable def hom (i : ι) : D₁.obj i ⟶ D₂.obj i :=
         (by simpa using sieve_mem _ hf' i)) _
           (compatible_familyOfElements w φ i))
 
-set_option backward.isDefEq.respectTransparency false in
 lemma map_hom ⦃i : ι⦄ ⦃Y : C⦄ (q : Y ⟶ X i) ⦃j : ι'⦄
     (a : Y ⟶ X' j) (fac : a ≫ f' j = q ≫ f i := by cat_disch) :
     (F.map q.op.toLoc).toFunctor.map (hom w hf' φ i) = mor w φ q a fac := by
@@ -265,7 +257,6 @@ lemma map_hom ⦃i : ι⦄ ⦃Y : C⦄ (q : Y ⟶ X i) ⦃j : ι'⦄
     presheafHomObjHomEquiv, pullHom, mapComp'_id_comp_hom_app,
     mapComp'_id_comp_inv_app] using hs _ (mem_sieve _ _ fac)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma comm ⦃W : C⦄ (q : W ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : W ⟶ X i₁) (f₂ : W ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q := by cat_disch)
@@ -280,7 +271,7 @@ lemma comm ⦃W : C⦄ (q : W ⟶ S) ⦃i₁ i₂ : ι⦄
     exact J.pullback_stable _ hf'
   refine ((isSheaf_iff_isSheaf_of_type _ _).1
     (IsPrestack.isSheaf J (D₁.obj i₁) (D₂.obj i₁)) _ H).isSeparatedFor.ext ?_
-  rintro T p ⟨_, g, _, ⟨j⟩, fac⟩
+  rintro T p ⟨-, g, -, ⟨j⟩, fac⟩
   obtain ⟨T, t, rfl⟩ := T.mk_surjective
   obtain ⟨p, hp, rfl⟩ := Over.homMk_surjective p
   dsimp [pullHom] at t g p hp fac ⊢
@@ -300,7 +291,6 @@ end full_pullFunctor
 
 public section
 
-set_option backward.isDefEq.respectTransparency.types false in
 open full_pullFunctor in
 include w hf' in
 lemma full_pullFunctor :
@@ -333,7 +323,7 @@ lemma isEquivalence_toDescentData_of_sieve_le
     [(F.toDescentData f').IsEquivalence] :
     (F.toDescentData f).IsEquivalence := by
   have H (i' : ι') : ∃ (i : ι) (p : X' i' ⟶ X i), p ≫ f i = f' i' := by
-    obtain ⟨_, p, _, ⟨i⟩, fac⟩ := h₂ _ (Sieve.ofArrows_mk _ f' i')
+    obtain ⟨-, p, -, ⟨i⟩, fac⟩ := h₂ _ (Sieve.ofArrows_mk _ f' i')
     exact ⟨_, _, fac⟩
   choose α p hp using H
   obtain ⟨H, h, ⟨e⟩⟩ :
@@ -398,7 +388,7 @@ lemma IsPrestack.of_precoverage
       Over.forget_obj] at hR
     obtain ⟨R', hR'⟩ := (Sieve.overEquiv _).symm.surjective (Sieve.generate R)
     rw [Presieve.isSheafFor_iff_generate]
-    apply IsPrestackFor.isSheafFor'
+    apply IsPrestackFor.isSheafFor
     simpa [Sieve.overEquiv_generate, ← Sieve.arrows_generate_map_eq_functorPushforward]
       using hF _ _ hR
 

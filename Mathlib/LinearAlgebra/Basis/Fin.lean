@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases indexed by `Fin`
 -/
@@ -23,19 +20,12 @@ noncomputable section
 
 universe u
 
-open Function Set Submodule Finsupp
-
-variable {ι : Type*} {ι' : Type*} {R : Type*} {R₂ : Type*} {M : Type*} {M' : Type*}
+variable {R : Type*} {M : Type*}
 
 namespace Module
 
-open LinearMap
-
-variable {v : ι → M}
-variable [Ring R] [CommRing R₂] [AddCommGroup M]
-variable [Module R M] [Module R₂ M]
-variable {x y : M}
-variable (b : Basis ι R M)
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 namespace Basis
 

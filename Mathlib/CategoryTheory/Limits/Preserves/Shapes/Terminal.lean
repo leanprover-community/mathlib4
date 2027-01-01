@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving terminal object
 
@@ -23,12 +20,11 @@ objects.
 
 @[expose] public section
 
-
 universe w v v₁ v₂ u u₁ u₂
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

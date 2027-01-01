@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivative of `x ↦ f (cx)`
 
@@ -23,7 +20,6 @@ nor assumptions like `UniqueDiffWithinAt 𝕜 s x`.
 
 public section
 
-open Set
 open scoped Pointwise
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]

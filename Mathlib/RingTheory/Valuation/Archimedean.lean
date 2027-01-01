@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.ArchimedeanDensely
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring of integers under a given valuation in a multiplicatively archimedean codomain
 -/
@@ -37,17 +34,23 @@ instance Valuation.instLinearOrderedCommGroupWithZeroMrange :
     LinearOrderedCommGroupWithZero (MonoidHom.mrange v) :=
   inferInstanceAs (LinearOrderedCommGroupWithZero (MonoidHom.mrange (v : F →*₀ Γ₀)))
 
-namespace Valuation.Integers
+namespace Valuation.IsIntegers
 
 open scoped Function in
-lemma wfDvdMonoid_iff_wellFounded_gt_on_v (hv : Integers v O) :
+lemma wfDvdMonoid_iff_wellFounded_gt_on_v (hv : IsIntegers v O) :
     WfDvdMonoid O ↔ WellFounded ((· > ·) on (v ∘ algebraMap O F)) := by
   refine ⟨fun _ ↦ wellFounded_dvdNotUnit.mono ?_, fun h ↦ h.mono ?_⟩ <;>
   simp [Function.onFun, hv.dvdNotUnit_iff_lt]
 
+open scoped Function in
+@[deprecated IsIntegers.wfDvdMonoid_iff_wellFounded_gt_on_v +typeChanged (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.wfDvdMonoid_iff_wellFounded_gt_on_v (hv : Integers v O) :
+    WfDvdMonoid O ↔ WellFounded ((· > ·) on (v ∘ algebraMap O F)) :=
+  IsIntegers.wfDvdMonoid_iff_wellFounded_gt_on_v hv
+
 open scoped Function WithZero in
 lemma wellFounded_gt_on_v_iff_discrete_mrange [Nontrivial (MonoidHom.mrange v)ˣ]
-    (hv : Integers v O) :
+    (hv : IsIntegers v O) :
     WellFounded ((· > ·) on (v ∘ algebraMap O F)) ↔
       Nonempty (MonoidHom.mrange v ≃*o ℤᵐ⁰) := by
   rw [←
@@ -55,7 +58,7 @@ lemma wellFounded_gt_on_v_iff_discrete_mrange [Nontrivial (MonoidHom.mrange v)ˣ
     one_ne_zero, ← Set.wellFoundedOn_range]
   classical
   refine ⟨fun h ↦ (h.mapsTo Subtype.val ?_).mono' (by simp), fun h ↦ (h.mapsTo ?_ ?_).mono' ?_⟩
-  · rintro ⟨_, x, rfl⟩
+  · rintro ⟨-, x, rfl⟩
     simp only [← Subtype.coe_le_coe, OneMemClass.coe_one, Set.mem_ofPred_eq, Set.mem_range,
       Function.comp_apply]
     intro hx
@@ -69,25 +72,49 @@ lemma wellFounded_gt_on_v_iff_discrete_mrange [Nontrivial (MonoidHom.mrange v)ˣ
     simp [← Subtype.coe_le_coe, hv.map_le_one]
   · simp [Function.onFun]
 
+open scoped Function WithZero in
+@[deprecated IsIntegers.wellFounded_gt_on_v_iff_discrete_mrange +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.wellFounded_gt_on_v_iff_discrete_mrange
+    [Nontrivial (MonoidHom.mrange v)ˣ] (hv : Integers v O) :
+    WellFounded ((· > ·) on (v ∘ algebraMap O F)) ↔
+      Nonempty (MonoidHom.mrange v ≃*o ℤᵐ⁰) :=
+  IsIntegers.wellFounded_gt_on_v_iff_discrete_mrange hv
+
 lemma isPrincipalIdealRing_iff_not_denselyOrdered [MulArchimedean (MonoidHom.mrange v)]
-    (hv : Integers v O) :
+    (hv : IsIntegers v O) :
     IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (Set.range v) := by
   refine ⟨fun _ ↦ not_denselyOrdered_of_isPrincipalIdealRing hv, fun H ↦ ?_⟩
   rcases subsingleton_or_nontrivial (MonoidHom.mrange v)ˣ with hs | _
   · have := bijective_algebraMap_of_subsingleton_units_mrange hv
-    exact .of_surjective _ (RingEquiv.ofBijective _ this).symm.surjective
+    exact .of_surjective (RingEquiv.ofBijective (algebraMap O F) this).symm
+      (RingEquiv.ofBijective (algebraMap O F) this).symm.surjective
   have : IsDomain O := hv.hom_inj.isDomain
-  have : ValuationRing O := ValuationRing.of_integers v hv
+  have : ValuationRing O := ValuationRing.of_isIntegers v hv
   have := ((IsBezout.tfae (R := O)).out 2 4)
   rw [this, hv.wfDvdMonoid_iff_wellFounded_gt_on_v, hv.wellFounded_gt_on_v_iff_discrete_mrange,
     LinearOrderedCommGroupWithZero.discrete_iff_not_denselyOrdered]
   exact H
 
+@[deprecated IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered
+    [MulArchimedean (MonoidHom.mrange v)] (hv : Integers v O) :
+    IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (Set.range v) :=
+  IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered hv
+
 lemma isPrincipalIdealRing_iff_not_denselyOrdered_mrange [MulArchimedean (MonoidHom.mrange v)]
-    (hv : Integers v O) :
+    (hv : IsIntegers v O) :
     IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (MonoidHom.mrange v) :=
   isPrincipalIdealRing_iff_not_denselyOrdered hv
 
-end Valuation.Integers
+@[deprecated IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange
+    [MulArchimedean (MonoidHom.mrange v)] (hv : Integers v O) :
+    IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (MonoidHom.mrange v) :=
+  IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange hv
+
+end Valuation.IsIntegers
 
 end Field

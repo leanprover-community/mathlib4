@@ -10,7 +10,7 @@ public import Mathlib.Order.Filter.Map
 /-!
 # Kernel of a filter
 
-In this file we define the *kernel* `Filter.ker f` of a filter `f`
+In this file we define the _kernel_ `Filter.ker f` of a filter `f`
 to be the intersection of all its sets.
 
 We also prove that `Filter.principal` and `Filter.ker` form a Galois coinsertion
@@ -23,7 +23,7 @@ open Function Set
 
 namespace Filter
 
-variable {ι : Sort*} {α β : Type*} {f g : Filter α} {s : Set α} {a : α}
+variable {ι : Sort*} {α β : Type*} {f : Filter α} {s : Set α} {a : α}
 
 lemma ker_def (f : Filter α) : f.ker = ⋂ s ∈ f, s := sInter_eq_biInter
 

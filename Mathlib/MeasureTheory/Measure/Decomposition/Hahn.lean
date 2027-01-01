@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unsigned Hahn decomposition theorem
 
@@ -38,7 +35,8 @@ public section
 assert_not_exists MeasureTheory.Measure.rnDeriv
 assert_not_exists MeasureTheory.VectorMeasure
 
-open Set Filter ENNReal
+open Set Filter
+open scoped ENNReal
 
 open scoped Topology
 
@@ -46,7 +44,7 @@ namespace MeasureTheory
 
 variable {α : Type*} {mα : MeasurableSpace α}
 
-/-- **Hahn decomposition theorem** -/
+/-- *Hahn decomposition theorem* -/
 theorem hahn_decomposition (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     ∃ s, MeasurableSet s ∧ (∀ t, MeasurableSet t → t ⊆ s → ν t ≤ μ t) ∧
       ∀ t, MeasurableSet t → t ⊆ sᶜ → μ t ≤ ν t := by
@@ -172,7 +170,6 @@ theorem hahn_decomposition (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMe
           _ ≤ γ + 0 := by rw [add_zero]; exact d_le_γ _ (hs.union ht)
     rw [← to_nnreal_μ, ← to_nnreal_ν, ENNReal.coe_le_coe, ← NNReal.coe_le_coe]
     simpa only [d, sub_le_iff_le_add, zero_add] using this
-
 
 /-- A set where `μ ≤ ν` (and the reverse inequality on the complement),
 defined via measurable set and measure restriction comparisons. -/

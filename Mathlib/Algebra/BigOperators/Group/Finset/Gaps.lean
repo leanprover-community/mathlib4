@@ -14,8 +14,9 @@ public import Mathlib.Order.Interval.Finset.Gaps
 This file proves that given a function `g` on `[a, b]`, `g b - g a` can be split according to a
 given finite collection of pairwise disjoint closed subintervals of `[a, b]`. It is the sum of two
 terms:
-- the sum of `g y - g x` for `[x, y]` in the collection,
-- the sum of `g y - g x` for `[x, y]` in the complement (modulo endpoints) of the union of the
+
+* the sum of `g y - g x` for `[x, y]` in the collection,
+* the sum of `g y - g x` for `[x, y]` in the complement (modulo endpoints) of the union of the
   collection in `[a, b]`.
 
 We use `Finset.intervalGapsWithin` to encode the complement.
@@ -32,7 +33,7 @@ open scoped Finset
 
 public section
 
-open Fin Fin.NatCast
+open scoped Fin.NatCast
 
 variable {α β : Type*} [LinearOrder α] [CommGroup β]
   (F : Finset (α × α)) {k : ℕ} (h : #F = k) {a b : α}

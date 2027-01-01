@@ -34,7 +34,8 @@ We prove the adjugate behaves like `det A • A⁻¹`.
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
+* {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_]
 
 ## Tags
 
@@ -43,7 +44,6 @@ cramer, cramer's rule, adjugate
 
 @[expose] public section
 
-
 namespace Matrix
 
 universe u v w
@@ -51,7 +51,8 @@ universe u v w
 variable {m : Type u} {n : Type v} {α : Type w}
 variable [DecidableEq n] [Fintype n] [DecidableEq m] [Fintype m] [CommRing α]
 
-open Matrix Polynomial Equiv Equiv.Perm Finset
+open Equiv Finset
+open scoped Polynomial
 
 section Cramer
 
@@ -62,7 +63,6 @@ section Cramer
   After defining `cramerMap` and showing it is linear,
   we will restrict our proofs to using `cramer`.
 -/
-
 
 variable (A : Matrix n n α) (b : n → α)
 
@@ -105,7 +105,7 @@ theorem cramer_transpose_row_self (i : n) : Aᵀ.cramer (A i) = Pi.single i A.de
   split_ifs with h
   · -- i = j: this entry should be `A.det`
     subst h
-    simp only [updateCol_transpose, det_transpose, updateRow_eq_self]
+    simp [updateCol_transpose]
   · -- i ≠ j: this entry should be 0
     rw [updateCol_transpose, det_transpose]
     apply det_zero_of_row_eq h
@@ -174,7 +174,6 @@ section Adjugate
 Define the `adjugate` matrix and a few equations.
 These will hold for any matrix over a commutative ring.
 -/
-
 
 /-- The adjugate matrix is the transpose of the cofactor matrix.
 
@@ -276,7 +275,7 @@ theorem adjugate_smul (r : α) (A : Matrix n n α) :
   rw [adjugate, adjugate, transpose_smul, cramer_smul]
   rfl
 
-/-- A stronger form of **Cramer's rule** that allows us to solve some instances of `A * x = b` even
+/-- A stronger form of *Cramer's rule* that allows us to solve some instances of `A * x = b` even
 if the determinant is not a unit. A sufficient (but still not necessary) condition is that `A.det`
 divides `b`. -/
 @[simp]
@@ -449,7 +448,7 @@ theorem adjugate_mul_distrib_aux (A B : Matrix n n α) (hA : IsLeftRegular A.det
   rw [mul_adjugate, Matrix.mul_assoc, ← Matrix.mul_assoc B, mul_adjugate,
     smul_mul, Matrix.one_mul, Matrix.mul_smul, mul_adjugate, smul_smul, mul_comm, ← det_mul]
 
-/-- Proof follows from "The trace Cayley-Hamilton theorem" by Darij Grinberg, Section 5.3
+/-- Proof follows {cite "grinberg2025"}[Grinberg 2025], Section 5.3.
 -/
 theorem adjugate_mul_distrib (A B : Matrix n n α) : adjugate (A * B) = adjugate B * adjugate A := by
   let g : Matrix n n α → Matrix n n α[X] := fun M =>
@@ -491,7 +490,7 @@ theorem det_smul_adjugate_adjugate (A : Matrix n n α) :
 theorem adjugate_adjugate (A : Matrix n n α) (h : Fintype.card n ≠ 1) :
     adjugate (adjugate A) = det A ^ (Fintype.card n - 2) • A := by
   -- get rid of the `- 2`
-  rcases h_card : Fintype.card n with _ | n'
+  rcases h_card : Fintype.card n with - | n'
   · subsingleton [Fintype.card_eq_zero_iff.mp h_card]
   cases n'
   · exact (h h_card).elim

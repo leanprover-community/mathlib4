@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring.NamePowerVars
 /-! # Exponential module of a commutative ring
 
 Let `R` be a commutative ring. The exponential module of `R` is the set of all power series
-`f : R⟦X⟧` that are *exponential* or *of exponential type*, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
+`f : R⟦X⟧` that are _exponential_ or _of exponential type_, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
 where `X₀` and `X₁` are two indeterminates, and `f(0) = 1`. It is an abelian group under
 multiplication, and an `R`-module under rescaling.
 
@@ -21,9 +21,7 @@ multiplication, and an `R`-module under rescaling.
 
 * `PowerSeries.IsExponential` : for `f : R⟦X⟧`, `IsExponential f` says that `f` is of
   exponential type.
-
 * `PowerSeries.ExponentialModule R` : the exponential module of the commutative ring `R`.
-
 * `PowerSeries.ExponentialModule.linearMap`: for an `A`-algebra map `f : R →ₐ[A] S`, we define
   the induced `linearMap f : ExponentialModule R →ₗ[A] ExponentialModule S`.
 
@@ -31,7 +29,6 @@ multiplication, and an `R`-module under rescaling.
 
 * `PowerSeries.IsExponential.neg` : if `f : R⟦X⟧` is an exponential power series, then the power
   series `f(-X)` is exponential.
-
 * `PowerSeries.IsExponential.invOfUnit_eq_rescale_neg_one` : if `f : R⟦X⟧` is of exponential type,
   then the inverse of `f` is equal to the power series `f(-X)`.
 
@@ -40,12 +37,11 @@ multiplication, and an `R`-module under rescaling.
 Once substitution of power series is available for `CommSemiring` (work in progress),
 `PowerSeries.IsExponential` and `PowerSeries.ExponentialModule R` could automatically be generalized
 to that setting.
-
 -/
 
 public section
 
-open Finset Finsupp MvPowerSeries Nat
+open Finset
 
 namespace PowerSeries
 
@@ -56,7 +52,7 @@ name_power_vars X₀, X₁ over R
 section CommSemiring
 
 -- TODO: generalize to `CommSemiring R`.
-variable [CommSemiring A] [CommRing R] [Algebra A R] [CommSemiring S] [Algebra A S]
+variable [CommSemiring A] [CommRing R] [Algebra A R]
 
 /-- A power series `f : R⟦X⟧` is exponential if `f(X + Y) = f(X)*f(Y)` and `f(0) = 1`. -/
 structure IsExponential (f : R⟦X⟧) : Prop where
@@ -88,7 +84,7 @@ protected theorem one : IsExponential (1 : R⟦X⟧) where
     rw [← Polynomial.coe_one, subst_coe (HasSubst.X 1), subst_coe (HasSubst.X 0),
       subst_coe ((HasSubst.X 0).add (HasSubst.X 1))]
     simp
-  constantCoeff := by simp only [map_one]
+  constantCoeff := by simp
 
 /-- If `f` and `g` are exponential, then so is `f * g`. -/
 protected theorem mul {f g : R⟦X⟧} (hf : IsExponential f) (hg : IsExponential g) :
@@ -176,8 +172,6 @@ lemma mem_exponentialModule_iff' (f : Additive R⟦X⟧) :
   simp [ExponentialModule]
 
 namespace ExponentialModule
-
-open PowerSeries Additive
 
 variable (R) in
 /-- Coercion from `ExponentialModule R` to `R⟦X⟧`. -/
@@ -288,7 +282,7 @@ end IsExponential
 
 namespace ExponentialModule
 
-open PowerSeries Additive
+open Additive
 
 variable [CommRing R]
 
@@ -331,7 +325,7 @@ modules induced by an `A`-algebra map on the coefficients. -/
 noncomputable def linearMap (φ : R →ₐ[A] S) :
     ExponentialModule R →ₗ[A] ExponentialModule S where
   toFun f := ⟨ofMul (PowerSeries.map φ (f : R⟦X⟧)),
-    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map (φ  : R →+* S))⟩
+    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map φ.toRingHom)⟩
   map_add' f g  := coe_injective (by simp)
   map_smul' a f := coe_injective (by simp [rescale_algebraMap_map])
 

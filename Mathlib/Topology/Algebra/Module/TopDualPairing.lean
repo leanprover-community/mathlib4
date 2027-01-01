@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous Perfect Pairing for `topDualPairing`
 
@@ -27,8 +24,6 @@ finite-dimensional Hausdorff space over a complete nontrivially normed field.
 -/
 
 public section
-
-open Module
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]

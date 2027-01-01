@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoids as discrete monoidal categories
 
@@ -20,10 +17,10 @@ Multiplicative morphisms induce monoidal functors.
 
 @[expose] public section
 
-
 universe u u'
 
-open CategoryTheory Discrete MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 variable (M : Type u) [Monoid M]
 

@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Basic
 import Mathlib.Analysis.Normed.Group.Uniform
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unique differentiability property of a set in the base field
 
@@ -23,8 +20,8 @@ iff `x` is an accumulation point of the set, see `uniqueDiffWithinAt_iff_accPt`.
 
 public section
 
-open Filter Set
-open scoped Topology
+open Set
+open scoped Topology Filter
 
 variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 

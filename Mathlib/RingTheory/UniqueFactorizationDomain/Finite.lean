@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of divisors
 
@@ -22,8 +19,6 @@ set_option doc.verso.suggestions false
 @[expose] public section
 
 assert_not_exists Field
-
-variable {α : Type*}
 
 local infixl:50 " ~ᵤ " => Associated
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactly generated topological spaces
 
@@ -28,7 +25,7 @@ compact Hausdorff spaces `S` mapping continuously to `X`.
 
 universe u w
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory
 
 /-- `CompactlyGenerated.{u, w}` is the type of `u`-compactly generated `w`-small topological spaces.
 This should always be used with explicit universe parameters. -/

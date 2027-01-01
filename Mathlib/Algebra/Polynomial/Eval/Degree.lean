@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-
 /-!
 # Evaluation of polynomials and degrees
 
@@ -23,17 +21,15 @@ noncomputable section
 
 open AddMonoidAlgebra Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 section Eval₂
 
@@ -58,8 +54,6 @@ end Eval₂
 
 section Eval
 
-variable {x : R}
-
 theorem eval_eq_sum_range {p : R[X]} (x : R) :
     p.eval x = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i := by
   rw [eval_eq_sum, sum_over_range]; simp
@@ -69,7 +63,7 @@ theorem eval_eq_sum_range' {p : R[X]} {n : ℕ} (hn : p.natDegree < n) (x : R) :
   rw [eval_eq_sum, p.sum_over_range' _ _ hn]; simp
 
 /-- A reformulation of the expansion of (1 + y)^d:
-$$(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.$$
+$$`(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.`
 -/
 theorem eval_monomial_one_add_sub [CommRing S] (d : ℕ) (y : S) :
     eval (1 + y) (monomial d (d + 1 : S)) - eval y (monomial d (d + 1 : S)) =
@@ -129,8 +123,7 @@ variable (f) in
 /-- If `R` and `S` are isomorphic, then so are their polynomial rings. -/
 @[simps!]
 def mapEquiv (e : R ≃+* S) : R[X] ≃+* S[X] :=
-  RingEquiv.ofRingHom (mapRingHom (e : R →+* S)) (mapRingHom (e.symm : S →+* R)) (by simp)
-    (by simp)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom) (by simp) (by simp)
 
 theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
   ⟨fun hfp x =>
@@ -148,7 +141,14 @@ lemma degree_map_le : degree (p.map f) ≤ degree p := by
   rw [degree_lt_iff_coeff_zero] at hm
   simp [hm m le_rfl]
 
+lemma degree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).degree = p.degree := by
+  apply le_antisymm degree_map_le
+  simpa [Polynomial.map_map] using degree_map_le (f := e.symm.toRingHom) (p := p.mapEquiv e)
+
 lemma natDegree_map_le : natDegree (p.map f) ≤ natDegree p := natDegree_le_natDegree degree_map_le
+
+lemma natDegree_mapEquiv (e : R ≃+* S) (p : R[X]) : (p.mapEquiv e).natDegree = p.natDegree :=
+  natDegree_eq_natDegree <| degree_mapEquiv e p
 
 lemma degree_map_lt (hp : f p.leadingCoeff = 0) (hp₀ : p ≠ 0) : (p.map f).degree < p.degree := by
   refine degree_map_le.lt_of_ne fun hpq ↦ hp₀ ?_
@@ -200,7 +200,7 @@ section Eval
 
 section
 
-variable [Semiring R] {p q : R[X]} {x : R} [CommSemiring S] (f : R →+* S)
+variable [Semiring R] {p q : R[X]} [CommSemiring S] (f : R →+* S)
 
 theorem eval₂_comp {x : S} : eval₂ f x (p.comp q) = eval₂ f (eval₂ f x q) p := by
   rw [comp, p.as_sum_range]; simp [eval₂_finsetSum, eval₂_pow]
@@ -216,7 +216,7 @@ end
 
 section
 
-variable [CommSemiring R] {p q : R[X]} {x : R} [CommSemiring S]
+variable [CommSemiring R] {p q : R[X]}
 
 @[simp]
 theorem iterate_comp_eval :

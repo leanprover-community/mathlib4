@@ -13,7 +13,7 @@ public import Mathlib.RepresentationTheory.Induced
 # (Co)induced representations of a finite index subgroup
 
 Given a commutative ring `k`, a finite index subgroup `S ≤ G`, and a `k`-linear `S`-representation
-`A`, this file defines an isomorphism $Ind_S^G(A) ≅ Coind_S^G(A)$. Given `g : G` and `a : A`, the
+`A`, this file defines an isomorphism $`Ind_S^G(A) ≅ Coind_S^G(A)`. Given `g : G` and `a : A`, the
 forward map sends `⟦g ⊗ₜ[k] a⟧` to the function `G → A` supported at `sg` by `ρ(s)(a)` for `s : S`
 and which is 0 elsewhere. Meanwhile, the inverse sends `f : G → A` to `∑ᵢ ⟦gᵢ ⊗ₜ[k] f(gᵢ)⟧` for
 `1 ≤ i ≤ n`, where `g₁, ..., gₙ` is a set of right coset representatives of `S`.
@@ -192,7 +192,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def indCoindNatIso :
     indFunctor k S.subtype ≅ coindFunctor.{max w u} k S.subtype :=
   NatIso.ofComponents (fun (A : Rep k S) => indCoindIso A) fun f => by
-    simp only [indFunctor_obj, coindFunctor_obj];
+    simp only [indFunctor_obj, coindFunctor_obj]
     ext g1 x g2
     simp [indToCoind, indMap, indToCoindAux_comm]
 

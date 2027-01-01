@@ -20,7 +20,8 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Nat Qq Lean Elab.Tactic Meta
+open Nat Lean
+open scoped Qq
 
 lemma asc_factorial_aux (n l m a b : ℕ) (h₁ : n.ascFactorial l = a)
     (h₂ : (n + l).ascFactorial m = b) : n.ascFactorial (l + m) = a * b := by
@@ -59,7 +60,7 @@ partial def proveAscFactorial (n l : ℕ) (en el : Q(ℕ)) :
 lemma isNat_factorial {n x : ℕ} (h₁ : IsNat n x) (a : ℕ) (h₂ : (1).ascFactorial x = a) :
     IsNat (n !) a := by
   constructor
-  simp only [h₁.out, cast_id, ← h₂, one_ascFactorial]
+  simp [h₁.out, ← h₂]
 
 /-- Evaluates the `Nat.factorial` function. -/
 @[nolint unusedHavesSuffices, norm_num Nat.factorial _]

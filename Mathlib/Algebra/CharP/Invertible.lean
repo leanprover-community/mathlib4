@@ -13,9 +13,6 @@ public import Mathlib.Data.Int.GCD
 
 import Mathlib.Algebra.Ring.Int.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Invertibility of elements given a characteristic
 
@@ -26,7 +23,6 @@ when needed. To construct instances for concrete numbers,
 -/
 
 @[expose] public section
-
 
 variable {R K : Type*}
 
@@ -123,7 +119,6 @@ instance invertibleSucc (n : ℕ) : Invertible (n.succ : K) :=
 A few `Invertible n` instances for small numerals `n`. Feel free to add your own
 number when you need its inverse.
 -/
-
 
 instance invertibleTwo : Invertible (2 : K) :=
   invertibleOfNonzero (mod_cast (by decide : 2 ≠ 0))

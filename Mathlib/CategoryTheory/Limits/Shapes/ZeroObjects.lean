@@ -16,19 +16,16 @@ see `CategoryTheory.Limits.Shapes.ZeroMorphisms`.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
 universe v u v' u'
 
 open CategoryTheory
-
-open CategoryTheory.Category
 
 variable {C : Type u} [Category.{v} C]
 variable {D : Type u'} [Category.{v'} D]
@@ -39,7 +36,7 @@ namespace Limits
 
 to_dual_name_hint To From
 
-/-- An object `X` in a category is a *zero object* if for every object `Y`
+/-- An object `X` in a category is a _zero object_ if for every object `Y`
 there is a unique morphism `to : X → Y` and a unique morphism `from : Y → X`.
 
 This is a characteristic predicate for `HasZeroObject`. -/
@@ -55,12 +52,14 @@ namespace IsZero
 
 variable {X Y : C}
 
-/-- If `h : IsZero X`, then `h.to_ Y` is a choice of unique morphism `X → Y`.
+/--
+If `h : IsZero X`, then `h.to_ Y` is a choice of unique morphism `X → Y`.
 
 `to` is a reserved word, it was replaced by `to_`
 -/
 @[no_expose, to_dual
-/-- If `h : is_zero X`, then `h.from_ Y` is a choice of unique morphism `Y → X`.
+/--
+If `h : is_zero X`, then `h.from_ Y` is a choice of unique morphism `Y → X`.
 
 `from` is a reserved word, it was replaced by `from_`
 -/]
@@ -185,7 +184,7 @@ protected def HasZeroObject.zero' : Zero C where zero := HasZeroObject.zero.choo
 
 scoped[ZeroObject] attribute [instance] CategoryTheory.Limits.HasZeroObject.zero'
 
-open ZeroObject
+open scoped ZeroObject
 
 theorem isZero_zero : IsZero (0 : C) :=
   HasZeroObject.zero.choose_spec
@@ -195,7 +194,7 @@ instance hasZeroObject_op : HasZeroObject Cᵒᵖ :=
 
 end
 
-open ZeroObject
+open scoped ZeroObject
 
 theorem hasZeroObject_unop [HasZeroObject Cᵒᵖ] : HasZeroObject C :=
   ⟨⟨Opposite.unop 0, IsZero.unop (isZero_zero Cᵒᵖ)⟩⟩
@@ -205,7 +204,7 @@ variable {C}
 theorem IsZero.hasZeroObject {X : C} (hX : IsZero X) : HasZeroObject C :=
   ⟨⟨X, hX⟩⟩
 
-/-- Every zero object is isomorphic to *the* zero object. -/
+/-- Every zero object is isomorphic to _the_ zero object. -/
 def IsZero.isoZero [HasZeroObject C] {X : C} (hX : IsZero X) : X ≅ 0 :=
   hX.iso (isZero_zero C)
 
@@ -276,10 +275,6 @@ instance (priority := 100) initialMonoClass : InitialMonoClass C :=
 end HasZeroObject
 
 end Limits
-
-open CategoryTheory.Limits
-
-open ZeroObject
 
 theorem Functor.isZero_iff [HasZeroObject D] (F : C ⥤ D) : IsZero F ↔ ∀ X, IsZero (F.obj X) :=
   ⟨fun hF X => hF.obj X, Functor.isZero _⟩

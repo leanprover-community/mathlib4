@@ -193,9 +193,11 @@ section NormedDivisionRing
 variable [NormedDivisionRing α] [SeminormedAddGroup β]
 variable [MulActionWithZero α β] [IsBoundedSMul α β]
 
-/-- For a normed division ring, a sub-multiplicative norm is actually strictly multiplicative.
+/--
+For a normed division ring, a sub-multiplicative norm is actually strictly multiplicative.
 
-This is not an instance as it forms a loop with `NormSMulClass.toIsBoundedSMul`. -/
+This is not an instance as it forms a loop with `NormSMulClass.toIsBoundedSMul`.
+-/
 lemma NormedDivisionRing.toNormSMulClass : NormSMulClass α β where
   norm_smul r x := by
     by_cases h : r = 0

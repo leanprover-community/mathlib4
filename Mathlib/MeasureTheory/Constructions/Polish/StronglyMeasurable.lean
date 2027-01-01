@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results about strongly measurable functions
 
@@ -26,7 +23,7 @@ The purpose of this file is to collect those results.
 
 public section
 
-open Filter MeasureTheory Set TopologicalSpace
+open Filter Set TopologicalSpace
 
 open scoped Topology
 
@@ -39,7 +36,7 @@ theorem measurableSet_exists_tendsto [IsCompletelyPseudoMetrizableSpace E]
     (hf : ∀ i, StronglyMeasurable (f i)) :
     MeasurableSet {x | ∃ c, Tendsto (f · x) l (𝓝 c)} := by
   obtain rfl | hl := eq_or_neBot l
-  · simp_all
+  · simp
   borelize E
   let := upgradeIsCompletelyPseudoMetrizable E
   let s := closure (⋃ i, range (f i))

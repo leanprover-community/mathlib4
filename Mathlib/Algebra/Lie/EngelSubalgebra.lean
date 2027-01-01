@@ -32,18 +32,19 @@ and minimal ones are nilpotent (TODO), hence Cartan subalgebras.
 
 open LieAlgebra
 
-variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
-  [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
+variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 namespace LieSubalgebra
 
 variable (R)
 
-/-- The Engel subalgebra `Engel R x` consists of
+/--
+The Engel subalgebra `Engel R x` consists of
 all `y : L` such that `(ad R L x)^n` kills `y` for some `n`.
 
 Engel subalgebras are self-normalizing (`LieSubalgebra.normalizer_engel`),
-and minimal ones are nilpotent, hence Cartan subalgebras. -/
+and minimal ones are nilpotent, hence Cartan subalgebras.
+-/
 @[simps!]
 def engel (x : L) : LieSubalgebra R L :=
   { (ad R L x).maxGenEigenspace 0 with
@@ -73,7 +74,7 @@ lemma engel_zero : engel R (0 : L) = ⊤ := by
   rintro x -
   rw [mem_engel_iff, map_zero]
   use 1
-  simp only [pow_one, LinearMap.zero_apply]
+  simp
 
 /-- Engel subalgebras are self-normalizing.
 See `LieSubalgebra.normalizer_eq_self_of_engel_le` for a proof that Lie-subalgebras
@@ -134,7 +135,7 @@ lemma normalizer_eq_self_of_engel_le [IsArtinian R L]
   · rw [← Submodule.map_le_iff_le_comap]
     apply le_sup_of_le_right
     rw [Submodule.map_le_iff_le_comap]
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     simp only [pow_succ', mul_apply_eq_comp, Submodule.mem_comap, mem_toSubmodule]
     apply aux₁
     simp only [Submodule.coe_subtype, SetLike.coe_mem]

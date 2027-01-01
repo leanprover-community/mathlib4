@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.RepresentationTheory.Rep.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Restriction of representations
 
@@ -52,7 +49,9 @@ lemma resMap_id {X Y : Rep k G} (p : X ⟶ Y) : resMap (MonoidHom.id G) p = p :=
 
 @[simp] lemma res_obj_ρ : (res f M).ρ = (M.ρ.comp f) := rfl
 
-lemma coe_res_obj_ρ' (h : H) : (res f M).ρ h = M.ρ (f h) := rfl
+lemma coe_res_obj_ρ (h : H) : (res f M).ρ h = M.ρ (f h) := rfl
+
+@[deprecated (since := "2026-11-23")] alias coe_res_obj_ρ' := Rep.coe_res_obj_ρ
 
 lemma res_obj_V : (res f M).V = M.V := rfl
 
@@ -81,7 +80,6 @@ abbrev liftHomOfSurj {X Y : Rep k G} (hf : Function.Surjective f) (f' : res f X 
   ofHom ⟨f'.hom.toLinearMap, fun g ↦ by
     obtain ⟨h, rfl⟩ := hf g; simpa using f'.hom.isIntertwining' h⟩
 
-@[simp]
 lemma liftHomOfSurj_toLinearMap {X Y : Rep k G} (hf : Function.Surjective f)
     (f' : res f X ⟶ res f Y) : (liftHomOfSurj f hf f').hom.toLinearMap =
       f'.hom.toLinearMap := rfl

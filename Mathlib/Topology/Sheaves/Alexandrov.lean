@@ -79,7 +79,8 @@ abbrev generator (U : Opens X) :
     StructuredArrow (.op U) (principals X) ⥤ X :=
   StructuredArrow.proj (.op U) (principals X)
 
-/-- Given a structured arrow `f` with domain `iSup Us` over `principals X`,
+/--
+Given a structured arrow `f` with domain `iSup Us` over `principals X`,
 where `Us` is a family of `Opens X`, this functor sends `f` to the principal open
 associated with it, considered as an object in the full subcategory of all `V : Opens X`
 such that `V ≤ Us i` for some `i`.

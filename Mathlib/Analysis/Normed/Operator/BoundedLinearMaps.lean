@@ -42,7 +42,7 @@ is normed) that `‖f x‖` is bounded by a multiple of `‖x‖`. Hence the "bo
 ## Implementation notes
 
 The main use of this file is `IsBoundedBilinearMap`.
-The file `Mathlib/Analysis/NormedSpace/Multilinear/Basic.lean`
+The file `Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean`
 already expounds the theory of multilinear maps,
 but the `2`-variables case is sufficiently simpler to currently deserve its own treatment.
 
@@ -54,7 +54,6 @@ artifact, really.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -73,11 +72,13 @@ variable {𝕜 E F G : Type*} [Semiring 𝕜]
     {f g : E → F}
 
 variable (𝕜 f) in
-/-- A function `f` satisfies `IsBoundedLinearMap 𝕜 f` if it is linear and satisfies the
+/--
+A function `f` satisfies `IsBoundedLinearMap 𝕜 f` if it is linear and satisfies the
 inequality `‖f x‖ ≤ M * ‖x‖` for some positive constant `M`.
 
 (We put only the typeclasses strictly necessary for the definition, although the main case of
-interest is when `𝕜` itself is a normed ring and `E, F` are normed modules.) -/
+interest is when `𝕜` itself is a normed ring and `E, F` are normed modules.)
+-/
 @[wikidata Q2342396]
 structure IsBoundedLinearMap : Prop
     extends IsLinearMap 𝕜 f where
@@ -311,8 +312,6 @@ theorem ContinuousLinearMap.isBoundedLinearMap (f : E →L[𝕜] F) : IsBoundedL
 
 namespace IsBoundedLinearMap
 
-variable {f : E → F}
-
 /-- A map between normed spaces is linear and continuous if and only if it is bounded. -/
 theorem isLinearMap_and_continuous_iff_isBoundedLinearMap (f : E → F) :
     IsLinearMap 𝕜 f ∧ Continuous f ↔ IsBoundedLinearMap 𝕜 f where
@@ -471,6 +470,9 @@ theorem ContinuousWithinAt.clm_comp {g : X → F →L[𝕜] G} {f : X → E →L
 theorem Continuous.clm_apply {f : X → E →L[𝕜] F} {g : X → E}
     (hf : Continuous f) (hg : Continuous g) : Continuous (fun x ↦ f x (g x)) :=
   isBoundedBilinearMap_apply.continuous.comp₂ hf hg
+
+instance : ContinuousEval (E →L[𝕜] F) E F where
+  continuous_eval := Continuous.clm_apply continuous_fst continuous_snd
 
 @[fun_prop]
 theorem ContinuousOn.clm_apply {f : X → E →L[𝕜] F} {g : X → E}

@@ -11,9 +11,6 @@ public import Mathlib.Data.Fintype.Option
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback  -- shake: keep (`example`)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categories with finite limits.
 
@@ -22,12 +19,9 @@ A typeclass for categories with all finite (co)limits.
 
 public section
 
-
 universe w' w v' u' v u
 
 noncomputable section
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 

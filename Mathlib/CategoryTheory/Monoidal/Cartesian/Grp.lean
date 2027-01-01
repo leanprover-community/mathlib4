@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Monoidal.Grp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Yoneda embedding of `Grp C`
 
@@ -23,7 +20,8 @@ showing that it is fully faithful and its (essential) image is the representable
 
 assert_not_exists Field
 
-open CategoryTheory MonoidalCategory Limits Opposite CartesianMonoidalCategory MonObj
+open CategoryTheory Opposite CartesianMonoidalCategory MonObj
+open scoped MonoidalCategory
 
 namespace CategoryTheory
 universe w v u

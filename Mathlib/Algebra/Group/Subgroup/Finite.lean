@@ -44,7 +44,6 @@ end Subgroup
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
 
-
 namespace Subgroup
 
 variable (H K : Subgroup G)
@@ -233,8 +232,6 @@ end Subgroup
 namespace MonoidHom
 
 variable {N : Type*} [Group N]
-
-open Subgroup
 
 @[to_additive]
 instance decidableMemRange (f : G →* N) [Fintype G] [DecidableEq N] : DecidablePred (· ∈ f.range) :=

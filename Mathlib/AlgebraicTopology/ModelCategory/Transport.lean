@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transport a model category via an equivalence
 
@@ -29,7 +26,7 @@ hold if they hold for `D`.
 
 namespace HomotopicalAlgebra
 
-open CategoryTheory Limits
+open CategoryTheory
 
 /-- Transport of a model category structure on a category `D` via an equivalence of
 categories `e : C ≌ D`. We assume that the category `C` is already endowed

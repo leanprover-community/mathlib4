@@ -13,7 +13,7 @@ import Mathlib.Data.Int.Basic
 /-!
 # Facts about `ℤ` as an (unbundled) ordered group
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Recursors
 
@@ -29,8 +29,6 @@ public section
 
 -- We should need only a minimal development of sets in order to get here.
 assert_not_exists Set.Subsingleton Ring
-
-open Nat
 
 namespace Int
 
@@ -114,7 +112,7 @@ theorem abs_ediv_le_abs : ∀ a b : ℤ, |a / b| ≤ |a| :=
     | _, ⟨n, Or.inl rfl⟩ => this _ _
     | _, ⟨n, Or.inr rfl⟩ => by rw [Int.ediv_neg, abs_neg]; apply this
   fun a n => by
-  rw [abs_eq_natAbs, abs_eq_natAbs];
+  rw [abs_eq_natAbs, abs_eq_natAbs]
   exact ofNat_le_ofNat_of_le
     (match a, n with
       | (m : ℕ), n => Nat.div_le_self _ _
@@ -124,9 +122,11 @@ theorem abs_ediv_le_abs : ∀ a b : ℤ, |a / b| ≤ |a| :=
 theorem abs_sign_of_ne_zero {z : ℤ} (hz : z ≠ 0) : |z.sign| = 1 := by
   rw [abs_eq_natAbs, natAbs_sign_of_ne_zero hz, Int.ofNat_one]
 
-protected theorem sign_eq_ediv_abs' (a : ℤ) : sign a = a / |a| :=
+protected theorem sign_eq_ediv_abs (a : ℤ) : sign a = a / |a| :=
   if az : a = 0 then by simp [az]
   else (Int.ediv_eq_of_eq_mul_left (mt abs_eq_zero.1 az) (sign_mul_abs _).symm).symm
+
+@[deprecated (since := "2026-11-22")] protected alias sign_eq_ediv_abs' := Int.sign_eq_ediv_abs
 
 protected theorem sign_eq_abs_ediv (a : ℤ) : sign a = |a| / a :=
   if az : a = 0 then by simp [az]
