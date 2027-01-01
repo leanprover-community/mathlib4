@@ -73,7 +73,7 @@ theorem X_pow_sub_X_sub_one_irreducible_rat (hn1 : n ≠ 1) : Irreducible (X ^ n
     (X_pow_sub_X_sub_one_irreducible hn1)
   · rwa [Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_one,
       Polynomial.map_X] at h
-  · exact hp ▸ (trinomial_monic zero_lt_one hn).isPrimitive
+  · exact hp.symm ▸ (trinomial_monic zero_lt_one hn).isPrimitive
 
 theorem X_pow_sub_X_sub_one_gal :
     Function.Bijective (Gal.galActionHom (X ^ n - X - 1 : ℚ[X]) ℂ) := by
