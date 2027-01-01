@@ -38,7 +38,9 @@ theorem intCast_sign_permOfSwaps {α : Type*} [Ring α] {m : Type*} [DecidableEq
     ((Equiv.Perm.sign (permOfSwaps l) : ℤ) : α) = (-1) ^ k := by
   rw [permOfSwaps, ← List.prod_eq_foldl, Equiv.Perm.sign_prod_list_swap]
   · simp [hk]
-  · grind [Equiv.Perm.IsSwap]
+  · simp only [List.mem_map]
+    rintro _ ⟨p, hp, rfl⟩
+    exact Equiv.Perm.isSwap_swap (by grind)
 
 meta section
 
