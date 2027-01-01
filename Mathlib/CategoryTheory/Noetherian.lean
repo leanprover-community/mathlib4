@@ -20,16 +20,14 @@ have infinite increasing sequences of subobjects.
 Note: In the file, `Mathlib/CategoryTheory/Subobject/ArtinianObject.lean`,
 it is shown that any nonzero Artinian object has a simple subobject.
 
-## Future work
-The Jordan-Hölder theorem, following https://stacks.math.columbia.edu/tag/0FCK.
+## TODO
+
+The Jordan-Hölder theorem, following {url}`https://stacks.math.columbia.edu/tag/0FCK`.
 -/
 
-@[expose] public section
-
+public section
 
 namespace CategoryTheory
-
-open CategoryTheory.Limits
 
 variable (C : Type*) [Category* C]
 

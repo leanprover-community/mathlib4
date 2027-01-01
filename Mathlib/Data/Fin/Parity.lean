@@ -6,7 +6,6 @@ Authors: Yury Kudryashov, Iván Renison
 module
 
 public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.ZMod.Defs
 
 /-!
@@ -21,11 +20,9 @@ which can be used to prove `d ∘ d = 0` for de Rham cohomologies.
 
 public section
 
-open Fin
-
 namespace Fin
 
-open Fin.CommRing
+open scoped Fin.CommRing
 
 variable {n : ℕ} {k : Fin n}
 

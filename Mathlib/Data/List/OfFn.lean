@@ -17,8 +17,8 @@ of length `n`.
 
 The main statements pertain to lists generated using `List.ofFn`
 
-- `List.get?_ofFn`, which tells us the nth element of such a list
-- `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
+* `List.get?_ofFn`, which tells us the nth element of such a list
+* `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
   via `List.ofFn`.
 -/
 
@@ -37,15 +37,12 @@ namespace List
 theorem get_ofFn {n} (f : Fin n → α) (i) : get (ofFn f) i = f (Fin.cast (by simp) i) := by
   simp; congr
 
-@[simp]
-theorem map_ofFn {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
-    map g (ofFn f) = ofFn (g ∘ f) :=
-  ext_get (by simp) fun i h h' => by simp
-
 /-- Useful if `rw [← map_ofFn]` complains that `g ∘ f` is not the same as `fun i => g (f i)`. -/
-theorem ofFn_comp' {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
+theorem ofFn_comp {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
     ofFn (fun i => g (f i)) = map g (ofFn f) :=
-  (map_ofFn f g).symm
+  map_ofFn.symm
+
+@[deprecated (since := "2026-11-23")] alias ofFn_comp' := List.ofFn_comp
 
 @[congr]
 theorem ofFn_congr {m n : ℕ} (h : m = n) (f : Fin m → α) :
@@ -72,8 +69,8 @@ theorem ofFn_mul {m n} (f : Fin (m * n) → α) :
     List.ofFn f = List.flatten (List.ofFn fun i : Fin m => List.ofFn fun j : Fin n => f ⟨i * n + j,
     calc
       ↑i * n + j < (i + 1) * n :=
-        (Nat.add_lt_add_left j.prop _).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
-      _ ≤ _ := Nat.mul_le_mul_right _ i.prop⟩) := by
+        (Nat.add_lt_add_left j.isLt _).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
+      _ ≤ _ := Nat.mul_le_mul_right _ i.isLt⟩) := by
   induction m with
   | zero => simp [ofFn_zero, Nat.zero_mul, ofFn_zero]
   | succ m IH =>
@@ -86,8 +83,8 @@ theorem ofFn_mul' {m n} (f : Fin (m * n) → α) :
     List.ofFn f = List.flatten (List.ofFn fun i : Fin n => List.ofFn fun j : Fin m => f ⟨m * i + j,
     calc
       m * i + j < m * (i + 1) :=
-        (Nat.add_lt_add_left j.prop _).trans_eq (by rw [Nat.mul_add, Nat.mul_one])
-      _ ≤ _ := Nat.mul_le_mul_left _ i.prop⟩) := by simp_rw [m.mul_comm, ofFn_mul, Fin.cast_mk]
+        (Nat.add_lt_add_left j.isLt _).trans_eq (by rw [Nat.mul_add, Nat.mul_one])
+      _ ≤ _ := Nat.mul_le_mul_left _ i.isLt⟩) := by simp_rw [m.mul_comm, ofFn_mul, Fin.cast_mk]
 
 @[simp]
 theorem ofFn_get : ∀ l : List α, (ofFn (get l)) = l
@@ -98,16 +95,8 @@ theorem ofFn_get : ∀ l : List α, (ofFn (get l)) = l
     exact ofFn_get l
 
 @[simp]
-theorem ofFn_getElem : ∀ l : List α, (ofFn (fun i : Fin l.length => l[(i : Nat)])) = l
-  | [] => by rw [ofFn_zero]
-  | a :: l => by
-    rw [ofFn_succ]
-    congr
-    exact ofFn_get l
-
-@[simp]
 theorem ofFn_getElem_eq_map {β : Type*} (l : List α) (f : α → β) :
-    ofFn (fun i : Fin l.length => f <| l[(i : Nat)]) = l.map f := by
+    ofFn (fun i : Fin l.length => f l[(i : Nat)]) = l.map f := by
   rw [← Function.comp_def, ← map_ofFn, ofFn_getElem]
 
 -- Note there is a now another `mem_ofFn` defined in Lean, with an existential on the RHS,
@@ -135,9 +124,6 @@ theorem pairwise_ofFn {R : α → α → Prop} {n} {f : Fin n → α} :
     Fin.forall_iff,
     Fin.mk_lt_mk, forall_comm (α := (_ : Prop)) (β := ℕ)]
 
-@[deprecated (since := "2025-10-11")]
-alias sorted_ofFn_iff := pairwise_ofFn
-
 lemma getLast_ofFn_succ {n : ℕ} (f : Fin n.succ → α) :
     (ofFn f).getLast (mt ofFn_eq_nil_iff.1 (Nat.succ_ne_zero _)) = f (Fin.last _) :=
   getLast_ofFn _
@@ -150,10 +136,11 @@ lemma find?_ofFn_eq_some {n} {f : Fin n → α} {p : α → Bool} {b : α} :
     (ofFn f).find? p = some b ↔ p b = true ∧ ∃ i, f i = b ∧ ∀ j < i, ¬(p (f j) = true) := by
   rw [find?_eq_some_iff_getElem]
   exact ⟨fun ⟨hpb, i, hi, hfb, h⟩ ↦
-      ⟨hpb, ⟨⟨i, length_ofFn (f := f) ▸ hi⟩, by simpa using hfb, fun j hj ↦ by simpa using h j hj⟩⟩,
+      ⟨hpb, ⟨⟨i, length_ofFn (f := f) ▸ hi⟩, by simpa
+        using! hfb, fun j hj ↦ by simpa using! h j hj⟩⟩,
     fun ⟨hpb, i, hfb, h⟩ ↦
-      ⟨hpb, ⟨i, (length_ofFn (f := f)).symm ▸ i.isLt, by simpa using hfb,
-        fun j hj ↦ by simpa using h ⟨j, by lia⟩ (by simpa using hj)⟩⟩⟩
+      ⟨hpb, ⟨i, (length_ofFn (f := f)).symm ▸ i.isLt, by simpa using! hfb,
+        fun j hj ↦ by simpa using! h ⟨j, by lia⟩ (by simpa using! hj)⟩⟩⟩
 
 lemma find?_ofFn_eq_some_of_injective {n} {f : Fin n → α} {p : α → Bool} {i : Fin n}
     (h : Function.Injective f) :
@@ -169,12 +156,14 @@ def equivSigmaTuple : List α ≃ Σ n, Fin n → α where
   right_inv := fun ⟨_, f⟩ =>
     Fin.sigma_eq_of_eq_comp_cast length_ofFn <| funext fun i => get_ofFn f i
 
-/-- A recursor for lists that expands a list into a function mapping to its elements.
+/--
+A recursor for lists that expands a list into a function mapping to its elements.
 
-This can be used with `induction l using List.ofFnRec`. -/
+This can be used with `induction l using List.ofFnRec`.
+-/
 @[elab_as_elim]
 def ofFnRec {C : List α → Sort*} (h : ∀ (n) (f : Fin n → α), C (List.ofFn f)) (l : List α) : C l :=
-  cast (congr_arg C l.ofFn_get) <|
+  cast congr(C $l.ofFn_get) <|
     h l.length l.get
 
 @[simp]
@@ -193,7 +182,7 @@ theorem forall_iff_forall_tuple {P : List α → Prop} :
 /-- `Fin.sigma_eq_iff_eq_comp_cast` may be useful to work with the RHS of this expression. -/
 theorem ofFn_inj' {m n : ℕ} {f : Fin m → α} {g : Fin n → α} :
     ofFn f = ofFn g ↔ (⟨m, f⟩ : Σ n, Fin n → α) = ⟨n, g⟩ :=
-  Iff.symm <| equivSigmaTuple.symm.injective.eq_iff.symm
+  Iff.symm equivSigmaTuple.symm.injective.eq_iff.symm
 
 /-- Note we can only state this when the two functions are indexed by defeq `n`. -/
 theorem ofFn_injective {n : ℕ} : Function.Injective (ofFn : (Fin n → α) → List α) := fun f g h =>

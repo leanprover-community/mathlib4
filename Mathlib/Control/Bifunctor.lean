@@ -5,6 +5,7 @@ Authors: Simon Hudon
 -/
 module
 
+public import Mathlib.Control.Basic
 public import Mathlib.Control.Functor
 public import Mathlib.Tactic.Common
 
@@ -15,6 +16,7 @@ This file defines bifunctors.
 
 A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap which turns `F α β` into
 `F α' β'` given two functions `α → α'` and `β → β'`. It further
+
 * respects the identity: `bimap id id = id`
 * composes in the obvious way: `(bimap f' g') ∘ (bimap f g) = bimap (f' ∘ f) (g' ∘ g)`
 
@@ -24,12 +26,9 @@ A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap whi
 * `LawfulBifunctor`: A typeclass asserting this bimap respects the bifunctor laws.
 -/
 
-@[expose] public section
-
+public section
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
-
-open Function
 
 /-- Lawless bifunctor. This typeclass only holds the data for the bimap. -/
 class Bifunctor (F : Type u₀ → Type u₁ → Type u₂) where
@@ -113,6 +112,7 @@ instance LawfulBifunctor.const : LawfulBifunctor Const where
 instance Bifunctor.flip : Bifunctor (flip F) where
   bimap {_α α' _β β'} f f' x := (bimap f' f x : F β' α')
 
+set_option backward.isDefEq.respectTransparency false in
 instance LawfulBifunctor.flip [LawfulBifunctor F] : LawfulBifunctor (flip F) where
   id_bimap := by simp [bimap, functor_norm]
   bimap_bimap := by simp [bimap, functor_norm]
@@ -122,8 +122,6 @@ instance Sum.bifunctor : Bifunctor Sum where bimap := @Sum.map
 instance Sum.lawfulBifunctor : LawfulBifunctor Sum where
   id_bimap := by aesop
   bimap_bimap := by aesop
-
-open Bifunctor
 
 instance (priority := 10) Bifunctor.functor {α} : Functor (F α) where map f x := snd f x
 
@@ -140,6 +138,7 @@ variable (G : Type* → Type u₀) (H : Type* → Type u₁) [Functor G] [Functo
 instance Function.bicompl.bifunctor : Bifunctor (bicompl F G H) where
   bimap {_α α' _β β'} f f' x := (bimap (map f) (map f') x : F (G α') (H β'))
 
+set_option backward.isDefEq.respectTransparency false in
 instance Function.bicompl.lawfulBifunctor [LawfulFunctor G] [LawfulFunctor H] [LawfulBifunctor F] :
     LawfulBifunctor (bicompl F G H) := by
   constructor <;> intros <;> simp [bimap, map_id, map_comp_map, functor_norm]
@@ -153,6 +152,7 @@ variable (G : Type u₂ → Type*) [Functor G]
 instance Function.bicompr.bifunctor : Bifunctor (bicompr G F) where
   bimap {_α α' _β β'} f f' x := (map (bimap f f') x : G (F α' β'))
 
+set_option backward.isDefEq.respectTransparency false in
 instance Function.bicompr.lawfulBifunctor [LawfulFunctor G] [LawfulBifunctor F] :
     LawfulBifunctor (bicompr G F) := by
   constructor <;> intros <;> simp [bimap, functor_norm]

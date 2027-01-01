@@ -8,10 +8,9 @@ module
 public import Mathlib.RingTheory.Trace.Basic
 
 /-!
-
 # Normalized trace
 
-This file defines the *normalized trace* map; that is, an `F`-linear map from the algebraic closure
+This file defines the _normalized trace_ map; that is, an `F`-linear map from the algebraic closure
 of `F` to `F` defined as the trace of an element from its adjoin extension divided by its degree.
 
 To avoid heavy imports, we define it here as a map from an arbitrary algebraic (equivalently
@@ -19,18 +18,17 @@ integral) extension of `F`.
 
 ## Main definitions
 
-- `normalizedTrace`: the trace of an element from the simple adjoin divided by the degree;
+* `normalizedTrace`: the trace of an element from the simple adjoin divided by the degree;
   it is a non-trivial `F`-linear map from an arbitrary algebraic extension `K` to `F`.
 
 ## Main results
 
-- `normalizedTrace_intermediateField`: for a tower `K / E / F` of algebraic extensions,
+* `normalizedTrace_intermediateField`: for a tower `K / E / F` of algebraic extensions,
   `normalizedTrace F E` agrees with `normalizedTrace F K` on `E`.
-- `normalizedTrace_trans`: for a tower `K / E / F` of algebraic extensions, the normalized trace
+* `normalizedTrace_trans`: for a tower `K / E / F` of algebraic extensions, the normalized trace
   from `K` to `E` composed with the normalized trace from `E` to `F` equals the normalized trace
   from `K` to `F`.
-- `normalizedTrace_self`: `normalizedTrace F F` is the identity map.
-
+* `normalizedTrace_self`: `normalizedTrace F F` is the identity map.
 -/
 
 @[expose] public section
@@ -138,17 +136,9 @@ theorem normalizedTrace_eq_of_finiteDimensional_apply [FiniteDimensional F K] (a
     normalizedTrace F K a = (Module.finrank F K : F)⁻¹ • trace F K a :=
   normalizedTraceAux_eq_of_finiteDimensional F a
 
-@[deprecated (since := "2025-10-22")]
-alias normalizedTrace_eq_of_fininteDimensional_apply :=
-  normalizedTrace_eq_of_finiteDimensional_apply
-
 theorem normalizedTrace_eq_of_finiteDimensional [FiniteDimensional F K] :
     normalizedTrace F K = (Module.finrank F K : F)⁻¹ • trace F K :=
   LinearMap.ext <| normalizedTrace_eq_of_finiteDimensional_apply F
-
-@[deprecated (since := "2025-10-22")]
-alias normalizedTrace_eq_of_fininteDimensional :=
-  normalizedTrace_eq_of_finiteDimensional
 
 /-- The normalized trace transfers via (injective) maps. -/
 @[simp]
@@ -188,6 +178,7 @@ theorem normalizedTrace_algebraMap_of_lifts [CharZero E] [Algebra.IsIntegral E K
   simp [normalizedTrace_minpoly F a, normalizedTrace_minpoly E a, ← minpoly.map_algebraMap ha h,
     (minpoly F a).nextCoeff_map_eq, map_mul, map_neg]
 
+set_option backward.isDefEq.respectTransparency false in
 /- An auxiliary result to prove `normalizedTrace_trans_apply`. It differs from
 `normalizedTrace_trans_apply` only by the extra assumption about finiteness of `E` over `F`. -/
 private theorem normalizedTrace_trans_apply_aux [FiniteDimensional F E] [Algebra.IsIntegral E K]
@@ -196,7 +187,7 @@ private theorem normalizedTrace_trans_apply_aux [FiniteDimensional F E] [Algebra
   have : FiniteDimensional E E⟮a⟯ :=
     IntermediateField.adjoin.finiteDimensional (IsIntegral.isIntegral a)
   rw [normalizedTrace_def E K, inv_natCast_smul_eq (R := E) (S := F), map_smul,
-    normalizedTrace_eq_of_finiteDimensional F E, LinearMap.smul_apply, ← smul_assoc,
+    normalizedTrace_eq_of_finiteDimensional F E, smul_apply, ← smul_assoc,
     smul_eq_mul (a := _⁻¹), ← mul_inv, trace_trace, mul_comm,
     ← Nat.cast_mul, Module.finrank_mul_finrank, eq_comm]
   let E' := E⟮a⟯.restrictScalars F
@@ -217,7 +208,6 @@ theorem normalizedTrace_trans_apply [Algebra.IsIntegral E K] [CharZero E] (a : K
   let E₀ := IntermediateField.adjoin F S
   have : FiniteDimensional F E₀ := IntermediateField.finiteDimensional_adjoin
     fun x _ ↦ Algebra.IsIntegral.isIntegral x
-  have : Algebra.IsIntegral E₀ E := IsIntegral.tower_top F
   have : Algebra.IsIntegral E₀ K := IsIntegral.trans E
   have hsub : S ⊆ (algebraMap E₀ E).range :=
     Subalgebra.range_algebraMap E₀.toSubalgebra ▸ IntermediateField.subset_adjoin F S
@@ -253,6 +243,6 @@ theorem normalizedTrace_surjective : Function.Surjective (normalizedTrace F K) :
 /-- The normalized trace map is non-trivial. -/
 theorem normalizedTrace_ne_zero : normalizedTrace F K ≠ 0 :=
   let ⟨a, ha⟩ := normalizedTrace_surjective F K 1
-  DFunLike.ne_iff.mpr <| ⟨a, ha ▸ one_ne_zero⟩
+  DFunLike.ne_iff.mpr ⟨a, ha ▸ one_ne_zero⟩
 
 end Algebra

@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 public import Mathlib.CategoryTheory.HomCongr
+public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
 /-!
 # Bijections between morphisms in two localized categories
@@ -20,7 +20,6 @@ More generally, given a localizer morphism `Φ : LocalizerMorphism W₁ W₂`, w
 `Φ.homMap L₁ L₂ : (L₁.obj X ⟶ L₁.obj Y) ⟶ (L₂.obj (Φ.functor.obj X) ⟶ L₂.obj (Φ.functor.obj Y))`.
 The definition `Localization.homEquiv` is obtained by applying the construction
 to the identity localizer morphism.
-
 -/
 
 @[expose] public section
@@ -74,7 +73,7 @@ lemma homMap_apply (G : D₁ ⥤ D₂) (e : Φ.functor ⋙ L₂ ≅ L₁ ⋙ G) 
   let G' := Φ.localizedFunctor L₁ L₂
   let e' := CatCommSq.iso Φ.functor L₁ L₂ G'
   change e'.hom.app X ≫ G'.map f ≫ e'.inv.app Y = _
-  letI : Localization.Lifting L₁ W₁ (Φ.functor ⋙ L₂) G := ⟨e.symm⟩
+  let : Localization.Lifting L₁ W₁ (Φ.functor ⋙ L₂) G := ⟨e.symm⟩
   let α : G' ≅ G := Localization.liftNatIso L₁ W₁ (L₁ ⋙ G') (Φ.functor ⋙ L₂) _ _ e'.symm
   have : e = e' ≪≫ Functor.isoWhiskerLeft _ α := by
     ext
@@ -139,7 +138,7 @@ lemma homEquiv_refl (f : L₁.obj X ⟶ L₁.obj Y) :
 
 lemma homEquiv_trans (f : L₁.obj X ⟶ L₁.obj Y) :
     homEquiv W L₂ L₃ (homEquiv W L₁ L₂ f) = homEquiv W L₁ L₃ f := by
-  dsimp only [homEquiv_apply]
+  simp only [homEquiv_apply]
   apply LocalizerMorphism.homMap_homMap
 
 lemma homEquiv_comp (f : L₁.obj X ⟶ L₁.obj Y) (g : L₁.obj Y ⟶ L₁.obj Z) :

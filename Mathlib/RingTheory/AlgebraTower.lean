@@ -27,21 +27,19 @@ base rings to be a field, so we also generalize the lemma to rings in this file.
 
 @[expose] public section
 
-open Module
-open scoped Pointwise
-
 variable (R S A B : Type*)
 
 namespace IsScalarTower
 
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
-variable [IsScalarTower R S A] [IsScalarTower R S B]
+variable [CommSemiring R] [CommSemiring S] [Semiring A]
+variable [Algebra R S] [Algebra S A] [Algebra R A]
+variable [IsScalarTower R S A]
 
 /-- Suppose that `R → S → A` is a tower of algebras.
 If an element `r : R` is invertible in `S`, then it is invertible in `A`. -/
+@[instance_reducible]
 def Invertible.algebraTower (r : R) [Invertible (algebraMap R S r)] :
     Invertible (algebraMap R A r) :=
   Invertible.copy (Invertible.map (algebraMap S A) (algebraMap R S r)) (algebraMap R A r)
@@ -49,9 +47,10 @@ def Invertible.algebraTower (r : R) [Invertible (algebraMap R S r)] :
 
 /-- A natural number that is invertible when coerced to `R` is also invertible
 when coerced to any `R`-algebra. -/
+@[instance_reducible]
 def invertibleAlgebraCoeNat (n : ℕ) [inv : Invertible (n : R)] : Invertible (n : A) :=
   haveI : Invertible (algebraMap ℕ R n) := inv
-  Invertible.algebraTower ℕ R A n
+  fast_instance% Invertible.algebraTower ℕ R A n
 
 end Semiring
 end IsScalarTower
@@ -62,15 +61,11 @@ variable {R} {ι M : Type*} [CommSemiring R] [Semiring A] [AddCommMonoid M]
 variable [Algebra R A] [Module A M] [Module R M] [IsScalarTower R A M]
 variable (b : Basis ι R M) (h : Function.Bijective (algebraMap R A))
 
-
 /-- If `R` and `A` have a bijective `algebraMap R A` and act identically on `M`,
 then a basis for `M` as `R`-module is also a basis for `M` as `R'`-module. -/
-@[simps! repr_apply_apply]
+@[simps! -isSimp repr_apply_apply]
 noncomputable def algebraMapCoeffs : Basis ι A M :=
   b.mapCoeffs (RingEquiv.ofBijective _ h) fun c x => by simp
-
-@[deprecated (since := "2025-12-15")]
-alias algebraMapCoeffs_repr_apply_toFun := algebraMapCoeffs_repr_apply_apply
 
 @[simp]
 theorem algebraMapCoeffs_repr (m : M) :
@@ -98,10 +93,9 @@ variable [Module R S] [Module S A] [Module R A] [IsScalarTower R S A]
 theorem linearIndependent_smul {ι : Type*} {b : ι → S} {ι' : Type*} {c : ι' → A}
     (hb : LinearIndependent R b) (hc : LinearIndependent S c) :
     LinearIndependent R fun p : ι × ι' ↦ b p.1 • c p.2 := by
-  classical
   rw [← linearIndependent_equiv' (.prodComm ..) (g := fun p : ι' × ι ↦ b p.2 • c p.1) rfl,
     LinearIndependent, linearCombination_smul]
-  simpa using Function.Injective.comp hc
+  simpa using! Function.Injective.comp hc
     ((mapRange_injective _ (map_zero _) hb).comp <| Equiv.injective _)
 
 variable (R)
@@ -143,8 +137,7 @@ theorem smulTower_apply (ij) : (b.smulTower c) ij = b ij.1 • c ij.2 := by
   obtain ⟨i, j⟩ := ij
   rw [Basis.apply_eq_iff]
   ext ⟨i', j'⟩
-  rw [Basis.smulTower_repr, map_smul, Basis.repr_self, Finsupp.smul_apply,
-    Finsupp.single_apply]
+  rw [Basis.smulTower_repr, map_smul, Basis.repr_self, smul_apply, Finsupp.single_apply]
   dsimp only
   split_ifs with hi
   · simp [hi, Finsupp.single_apply]
@@ -188,23 +181,25 @@ variable {A} {C D : Type*} [CommSemiring A] [CommSemiring C] [CommSemiring D] [A
 variable [CommSemiring B] [Algebra A B] [Algebra B C] [IsScalarTower A B C] (f : C →ₐ[A] D)
 
 /-- Restrict the domain of an `AlgHom`. -/
-def AlgHom.restrictDomain : B →ₐ[A] D :=
+def AlgHom.domRestrict : B →ₐ[A] D :=
   f.comp (IsScalarTower.toAlgHom A B C)
 
+@[deprecated (since := "2026-07-19")] alias AlgHom.restrictDomain := AlgHom.domRestrict
+
 /-- Extend the scalars of an `AlgHom`. -/
-def AlgHom.extendScalars : @AlgHom B C D _ _ _ _ (f.restrictDomain B).toRingHom.toAlgebra where
-  __ := f
-  commutes' := fun _ ↦ rfl
-  __ := (f.restrictDomain B).toRingHom.toAlgebra
+def AlgHom.extendScalars : @AlgHom B C D _ _ _ _ (f.domRestrict B).toAlgebra where
+  __ := f.toRingHom
+  commutes' _ := rfl
+  __ := (f.domRestrict B).toAlgebra
 
 variable {B}
 
 /-- `AlgHom`s from the top of a tower are equivalent to a pair of `AlgHom`s. -/
 def algHomEquivSigma :
-    (C →ₐ[A] D) ≃ Σ f : B →ₐ[A] D, @AlgHom B C D _ _ _ _ f.toRingHom.toAlgebra where
-  toFun f := ⟨f.restrictDomain B, f.extendScalars B⟩
+    (C →ₐ[A] D) ≃ Σ f : B →ₐ[A] D, @AlgHom B C D _ _ _ _ f.toAlgebra where
+  toFun f := ⟨f.domRestrict B, f.extendScalars B⟩
   invFun fg :=
-    let _ := fg.1.toRingHom.toAlgebra
+    let _ := fg.1.toAlgebra
     fg.2.restrictScalars A
   left_inv f := by
     dsimp only

@@ -5,14 +5,13 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Polynomial.Basic
-public import Mathlib.Algebra.GroupWithZero.Associated
 
 /-!
 # Evaluating a polynomial
 
 ## Main definitions
+
 * `Polynomial.eval₂`: evaluate `p : R[X]` in `S` given a ring hom `f : R →+* S` and `x : S`.
 * `Polynomial.eval`: evaluate `p : R[X]` given `x : R`.
 * `Polynomial.IsRoot`: `x : R` is a root of `p : R[X]`.
@@ -20,13 +19,13 @@ public import Mathlib.Algebra.GroupWithZero.Associated
 * `Polynomial.map`: apply `f : R →+* S` to the coefficients of `p : R[X]`.
 
 We also provide the following bundled versions:
+
 * `Polynomial.eval₂AddMonoidHom`, `Polynomial.eval₂RingHom`
 * `Polynomial.evalRingHom`
 * `Polynomial.compRingHom`
 * `Polynomial.mapRingHom`
 
 We include results on applying the definitions to `C`, `X` and ring operations.
-
 -/
 
 @[expose] public section
@@ -35,13 +34,11 @@ noncomputable section
 
 open Finset AddMonoidAlgebra
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v w y
 
-variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {T : Type w} {ι : Type y} {a b : R}
 
 section Semiring
 
@@ -54,28 +51,33 @@ variable (f : R →+* S) (x : S)
 
 /-- Evaluate a polynomial `p` given a ring hom `f` from the scalar ring
   to the target and a value `x` for the variable in the target -/
-irreducible_def eval₂ (p : R[X]) : S :=
-  p.sum fun e a => f a * x ^ e
+@[no_expose] def eval₂ (p : R[X]) : S :=
+  p.coeff.sum fun e a => f a * x ^ e
 
-theorem eval₂_eq_sum {f : R →+* S} {x : S} : p.eval₂ f x = p.sum fun e a => f a * x ^ e := by
-  rw [eval₂_def]
+lemma eval₂_eq_sum_coeff (f : R →+* S) (x : S) : p.eval₂ f x = p.coeff.sum fun n a ↦ f a * x ^ n :=
+  (rfl)
+
+@[deprecated eval₂_eq_sum_coeff +typeChanged (since := "2026-11-02")]
+theorem eval₂_eq_sum {f : R →+* S} {x : S} : p.eval₂ f x = p.sum fun e a => f a * x ^ e := (rfl)
+
+@[deprecated (since := "2026-10-20")] alias eval₂_def := eval₂_eq_sum_coeff
 
 theorem eval₂_congr {R S : Type*} [Semiring R] [Semiring S] {f g : R →+* S} {s t : S}
     {φ ψ : R[X]} : f = g → s = t → φ = ψ → eval₂ f s φ = eval₂ g t ψ := by
   rintro rfl rfl rfl; rfl
 
 @[simp]
-theorem eval₂_zero : (0 : R[X]).eval₂ f x = 0 := by simp [eval₂_eq_sum]
+theorem eval₂_zero : (0 : R[X]).eval₂ f x = 0 := by simp [eval₂_eq_sum_coeff]
 
 @[simp]
-theorem eval₂_C : (C a).eval₂ f x = f a := by simp [eval₂_eq_sum]
+theorem eval₂_C : (C a).eval₂ f x = f a := by simp [eval₂_eq_sum_coeff]
 
 @[simp]
-theorem eval₂_X : X.eval₂ f x = x := by simp [eval₂_eq_sum]
+theorem eval₂_X : X.eval₂ f x = x := by simp [eval₂_eq_sum_coeff]
 
 @[simp]
 theorem eval₂_monomial {n : ℕ} {r : R} : (monomial n r).eval₂ f x = f r * x ^ n := by
-  simp [eval₂_eq_sum]
+  simp [eval₂_eq_sum_coeff]
 
 @[simp]
 theorem eval₂_X_pow {n : ℕ} : (X ^ n).eval₂ f x = x ^ n := by
@@ -85,8 +87,7 @@ theorem eval₂_X_pow {n : ℕ} : (X ^ n).eval₂ f x = x ^ n := by
 
 @[simp]
 theorem eval₂_add : (p + q).eval₂ f x = p.eval₂ f x + q.eval₂ f x := by
-  simp only [eval₂_eq_sum]
-  apply sum_add_index <;> simp [add_mul]
+  simp [eval₂_eq_sum_coeff, Finsupp.sum_add_index', add_mul]
 
 @[simp]
 theorem eval₂_one : (1 : R[X]).eval₂ f x = 1 := by rw [← C_1, eval₂_C, f.map_one]
@@ -112,15 +113,17 @@ lemma eval₂_ofNat {S : Type*} [Semiring S] (n : ℕ) [n.AtLeastTwo] (f : R →
 
 variable [Semiring T]
 
-theorem eval₂_sum (p : T[X]) (g : ℕ → T → R[X]) (x : S) :
-    (p.sum g).eval₂ f x = p.sum fun n a => (g n a).eval₂ f x := by
+theorem eval₂_finsuppSum {α : Type*} (c : α →₀ T) (g : α → T → R[X]) (x : S) :
+    (c.sum g).eval₂ f x = c.sum fun n a => (g n a).eval₂ f x := by
   let T : R[X] →+ S :=
     { toFun := eval₂ f x
       map_zero' := eval₂_zero _ _
       map_add' := fun p q => eval₂_add _ _ }
   have A : ∀ y, eval₂ f x y = T y := fun y => rfl
   simp only [A]
-  rw [sum, map_sum, sum]
+  rw [Finsupp.sum, map_sum, Finsupp.sum]
+
+@[deprecated (since := "2026-11-02")] alias eval₂_sum := eval₂_finsuppSum
 
 theorem eval₂_list_sum (l : List R[X]) (x : S) : eval₂ f x l.sum = (l.map (eval₂ f x)).sum :=
   map_list_sum (eval₂AddMonoidHom f x) l
@@ -129,20 +132,22 @@ theorem eval₂_multiset_sum (s : Multiset R[X]) (x : S) :
     eval₂ f x s.sum = (s.map (eval₂ f x)).sum :=
   map_multiset_sum (eval₂AddMonoidHom f x) s
 
-theorem eval₂_finset_sum (s : Finset ι) (g : ι → R[X]) (x : S) :
+theorem eval₂_finsetSum (s : Finset ι) (g : ι → R[X]) (x : S) :
     (∑ i ∈ s, g i).eval₂ f x = ∑ i ∈ s, (g i).eval₂ f x :=
   map_sum (eval₂AddMonoidHom f x) _ _
 
+theorem eval₂_eq_liftNC {f : R →+* S} {x : S} {p : R[X]} :
+    eval₂ f x p = liftNC f (powersHom S x) p := by
+  simp [eval₂_eq_sum_coeff, liftNC, Finsupp.sum]
+
+@[deprecated eval₂_eq_liftNC +typeChanged (since := "2026-10-25")]
 theorem eval₂_ofFinsupp {f : R →+* S} {x : S} {p : R[ℕ]} :
-    eval₂ f x (⟨p⟩ : R[X]) = liftNC (↑f) (powersHom S x) p := by
-  simp only [eval₂_eq_sum, sum, support, coeff]
-  rfl
+    eval₂ f x (ofFinsupp p : R[X]) = liftNC (↑f) (powersHom S x) p :=
+  eval₂_eq_liftNC
 
 theorem eval₂_mul_noncomm (hf : ∀ k, Commute (f <| q.coeff k) x) :
     eval₂ f x (p * q) = eval₂ f x p * eval₂ f x q := by
-  rcases p with ⟨p⟩; rcases q with ⟨q⟩
-  simp only [coeff] at hf
-  simp only [← ofFinsupp_mul, eval₂_ofFinsupp]
+  simp only [eval₂_eq_liftNC]
   exact liftNC_mul _ _ p q fun {k n} _hn => (hf k).pow_right n
 
 @[simp]
@@ -150,17 +155,19 @@ theorem eval₂_mul_X : eval₂ f x (p * X) = eval₂ f x p * x := by
   refine _root_.trans (eval₂_mul_noncomm _ _ fun k => ?_) (by rw [eval₂_X])
   rcases em (k = 1) with (rfl | hk)
   · simp
-  · simp [coeff_X_of_ne_one hk]
+  · simp [Finsupp.single_eq_of_ne hk]
 
 @[simp]
 theorem eval₂_X_mul : eval₂ f x (X * p) = eval₂ f x p * x := by rw [X_mul, eval₂_mul_X]
 
-theorem eval₂_mul_C' (h : Commute (f a) x) : eval₂ f x (p * C a) = eval₂ f x p * f a := by
+theorem eval₂_mul_C (h : Commute (f a) x) : eval₂ f x (p * C a) = eval₂ f x p * f a := by
   rw [eval₂_mul_noncomm, eval₂_C]
   intro k
   by_cases hk : k = 0
   · simp only [hk, h, coeff_C_zero]
-  · simp only [coeff_C_ne_zero hk, map_zero, Commute.zero_left]
+  · simp only [coeff_C_of_ne_zero hk, map_zero, Commute.zero_left]
+
+@[deprecated (since := "2026-11-23")] alias eval₂_mul_C' := Polynomial.eval₂_mul_C
 
 theorem eval₂_list_prod_noncomm (ps : List R[X])
     (hf : ∀ p ∈ ps, ∀ (k), Commute (f <| coeff p k) x) :
@@ -187,7 +194,6 @@ We next prove that eval₂ is multiplicative
 as long as target ring is commutative
 (even if the source ring is not).
 -/
-
 
 section Eval₂
 
@@ -216,6 +222,11 @@ def eval₂RingHom (f : R →+* S) (x : S) : R[X] →+* S :=
 @[simp]
 theorem coe_eval₂RingHom (f : R →+* S) (x) : ⇑(eval₂RingHom f x) = eval₂ f x :=
   rfl
+
+@[simp]
+theorem eval₂RingHom_comp_C (f : R →+* S) (x : S) : (eval₂RingHom f x).comp C = f := by
+  ext
+  simp
 
 theorem eval₂_pow (n : ℕ) : (p ^ n).eval₂ f x = p.eval₂ f x ^ n :=
   (eval₂RingHom _ _).map_pow _ _
@@ -246,15 +257,18 @@ def eval (x : R) (p : R[X]) : R :=
 @[simp]
 theorem eval₂_id : eval₂ (RingHom.id _) x p = p.eval x := rfl
 
-theorem eval_eq_sum : p.eval x = p.sum fun e a => a * x ^ e := by
-  rw [eval, eval₂_eq_sum]
+theorem eval_eq_sum_coeff : p.eval x = p.coeff.sum fun e a => a * x ^ e := by
+  rw [eval, eval₂_eq_sum_coeff]
   rfl
+
+lemma eval_one_eq_sum_coeff : p.eval 1 = p.coeff.sum fun _ a ↦ a := by simp [eval_eq_sum_coeff]
+
+@[deprecated (since := "2026-11-02")] alias eval_eq_sum := eval_eq_sum_coeff
 
 @[simp]
 theorem eval₂_at_apply {S : Type*} [Semiring S] (f : R →+* S) (r : R) :
     p.eval₂ f (f r) = f (p.eval r) := by
-  rw [eval₂_eq_sum, eval_eq_sum, sum, sum, map_sum f]
-  simp only [f.map_mul, f.map_pow]
+  simp [eval₂_eq_sum_coeff, eval_eq_sum_coeff, Finsupp.sum, map_sum f]
 
 @[simp]
 theorem eval₂_at_one {S : Type*} [Semiring S] (f : R →+* S) : p.eval₂ f 1 = f (p.eval 1) := by
@@ -323,6 +337,9 @@ theorem eval_mul_X_pow {k : ℕ} : (p * X ^ k).eval x = p.eval x * x ^ k := by
   | zero => simp
   | succ k ih => simp [pow_succ, ← mul_assoc, ih]
 
+theorem eval_mul_C_of_commute (h : Commute a x) : (p * C a).eval x = p.eval x * a := by
+  rw [eval, eval₂_mul_C] <;> simp [h]
+
 /-- Polynomial evaluation commutes with `List.sum`. -/
 theorem eval_listSum (l : List R[X]) (x : R) : eval x l.sum = (l.map (eval x)).sum :=
   eval₂_list_sum ..
@@ -331,20 +348,22 @@ theorem eval_listSum (l : List R[X]) (x : R) : eval x l.sum = (l.map (eval x)).s
 theorem eval_multisetSum (s : Multiset R[X]) (x : R) : eval x s.sum = (s.map (eval x)).sum :=
   eval₂_multiset_sum ..
 
-theorem eval_sum (p : R[X]) (f : ℕ → R → R[X]) (x : R) :
-    (p.sum f).eval x = p.sum fun n a => (f n a).eval x :=
-  eval₂_sum _ _ _ _
+theorem eval_finsuppSum {α : Type*} (c : α →₀ R) (f : α → R → R[X]) (x : R) :
+    (c.sum f).eval x = c.sum fun n a => (f n a).eval x :=
+  eval₂_finsuppSum _ _ _ _
 
-theorem eval_finset_sum (s : Finset ι) (g : ι → R[X]) (x : R) :
+@[deprecated (since := "2026-11-02")] alias eval_sum := eval_finsuppSum
+
+theorem eval_finsetSum (s : Finset ι) (g : ι → R[X]) (x : R) :
     (∑ i ∈ s, g i).eval x = ∑ i ∈ s, (g i).eval x :=
-  eval₂_finset_sum _ _ _ _
+  eval₂_finsetSum _ _ _ _
 
 /-- `IsRoot p x` implies `x` is a root of `p`. The evaluation of `p` at `x` is zero -/
 def IsRoot (p : R[X]) (a : R) : Prop :=
   p.eval a = 0
 
-instance IsRoot.decidable [DecidableEq R] : Decidable (IsRoot p a) := by
-  unfold IsRoot; infer_instance
+instance IsRoot.decidable [DecidableEq R] : Decidable (IsRoot p a) :=
+  inferInstanceAs <| Decidable (eval a p = 0)
 
 @[simp]
 theorem IsRoot.def : IsRoot p a ↔ p.eval a = 0 :=
@@ -369,12 +388,14 @@ section Comp
 def comp (p q : R[X]) : R[X] :=
   p.eval₂ C q
 
-theorem comp_eq_sum_left : p.comp q = p.sum fun e a => C a * q ^ e := by rw [comp, eval₂_eq_sum]
+theorem comp_eq_sum_coeff_left : p.comp q = p.coeff.sum fun e a => C a * q ^ e := by
+  rw [comp, eval₂_eq_sum_coeff]
+
+@[deprecated (since := "2026-11-02")] alias comp_eq_sum_left := comp_eq_sum_coeff_left
 
 @[simp]
 theorem comp_X : p.comp X = p := by
-  simp only [comp, eval₂_def, C_mul_X_pow_eq_monomial]
-  exact sum_monomial_eq _
+  simp [comp, eval₂_eq_sum_coeff, C_mul_X_pow_eq_monomial]
 
 @[simp]
 theorem X_comp : X.comp p = p :=
@@ -464,12 +485,13 @@ theorem pow_comp {R : Type*} [CommSemiring R] (p q : R[X]) (n : ℕ) :
 
 theorem comp_assoc {R : Type*} [CommSemiring R] (φ ψ χ : R[X]) :
     (φ.comp ψ).comp χ = φ.comp (ψ.comp χ) := by
-  refine Polynomial.induction_on φ ?_ ?_ ?_ <;>
-    · intros
-      simp_all only [add_comp, mul_comp, C_comp, X_comp, pow_succ, ← mul_assoc]
+  refine Polynomial.induction_on φ ?_ ?_ ?_
+  all_goals
+    intros
+    simp_all only [add_comp, mul_comp, C_comp, X_comp, pow_succ, ← mul_assoc]
 
 @[simp] lemma sum_comp (s : Finset ι) (p : ι → R[X]) (q : R[X]) :
-    (∑ i ∈ s, p i).comp q = ∑ i ∈ s, (p i).comp q := Polynomial.eval₂_finset_sum _ _ _ _
+    (∑ i ∈ s, p i).comp q = ∑ i ∈ s, (p i).comp q := Polynomial.eval₂_finsetSum _ _ _ _
 
 end Comp
 
@@ -573,7 +595,7 @@ protected theorem map_sum {ι : Type*} (g : ι → R[X]) (s : Finset ι) :
   map_sum (mapRingHom f) _ _
 
 theorem map_comp (p q : R[X]) : map f (p.comp q) = (map f p).comp (map f q) :=
-  Polynomial.induction_on p (by simp only [map_C, forall_const, C_comp])
+  Polynomial.induction_on p (by simp)
     (by
       simp +contextual only [Polynomial.map_add, add_comp, forall_const,
         imp_true_iff])
@@ -632,17 +654,17 @@ theorem coe_compRingHom (q : R[X]) : (compRingHom q : R[X] → R[X]) = fun p => 
 theorem coe_compRingHom_apply (p q : R[X]) : (compRingHom q : R[X] → R[X]) p = comp p q :=
   rfl
 
-theorem root_mul_left_of_isRoot (p : R[X]) {q : R[X]} : IsRoot q a → IsRoot (p * q) a := fun H => by
-  rw [IsRoot, eval_mul, IsRoot.def.1 H, mul_zero]
+theorem root_mul_left_of_isRoot (p : R[X]) {q : R[X]} (hq : IsRoot q a) : IsRoot (p * q) a := by
+  rw [IsRoot, eval_mul, IsRoot.def.1 hq, mul_zero]
 
-theorem root_mul_right_of_isRoot {p : R[X]} (q : R[X]) : IsRoot p a → IsRoot (p * q) a := fun H =>
-  by rw [IsRoot, eval_mul, IsRoot.def.1 H, zero_mul]
+theorem root_mul_right_of_isRoot {p : R[X]} (q : R[X]) (hp : IsRoot p a) : IsRoot (p * q) a := by
+  rw [IsRoot, eval_mul, IsRoot.def.1 hp, zero_mul]
 
 theorem eval₂_multiset_prod (s : Multiset R[X]) (x : S) :
     eval₂ f x s.prod = (s.map (eval₂ f x)).prod :=
   map_multiset_prod (eval₂RingHom f x) s
 
-theorem eval₂_finset_prod (s : Finset ι) (g : ι → R[X]) (x : S) :
+theorem eval₂_finsetProd (s : Finset ι) (g : ι → R[X]) (x : S) :
     (∏ i ∈ s, g i).eval₂ f x = ∏ i ∈ s, (g i).eval₂ f x :=
   map_prod (eval₂RingHom f x) _ _
 
@@ -687,7 +709,7 @@ theorem eval_eq_zero_of_dvd_of_eval_eq_zero : p ∣ q → eval x p = 0 → eval 
 
 @[simp]
 theorem eval_geom_sum {R} [CommSemiring R] {n : ℕ} {x : R} :
-    eval x (∑ i ∈ range n, X ^ i) = ∑ i ∈ range n, x ^ i := by simp [eval_finset_sum]
+    eval x (∑ i ∈ range n, X ^ i) = ∑ i ∈ range n, x ^ i := by simp [eval_finsetSum]
 
 variable [NoZeroDivisors R]
 

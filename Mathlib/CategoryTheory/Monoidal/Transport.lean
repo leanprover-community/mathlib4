@@ -25,10 +25,7 @@ with respect to the new monoidal structure on `D`.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
-
-open CategoryTheory
 
 open CategoryTheory.Category
 
@@ -79,12 +76,13 @@ where the operations are already defined on the destination type `D`.
 The functor `F` must preserve all the data parts of the monoidal structure between the two
 categories.
 -/
+@[instance_reducible]
 def induced [MonoidalCategoryStruct D] (F : D ⥤ C) [F.Faithful]
     (fData : InducingFunctorData F) :
     MonoidalCategory.{v₂} D where
   tensorHom_def {X₁ Y₁ X₂ Y₂} f g := F.map_injective <| by
     rw [fData.tensorHom_eq, Functor.map_comp, fData.whiskerRight_eq, fData.whiskerLeft_eq]
-    simp only [tensorHom_def, assoc, Iso.hom_inv_id_assoc]
+    simp [tensorHom_def]
   id_tensorHom_id X₁ X₂ := F.map_injective <| by cases fData; cat_disch
   tensorHom_comp_tensorHom f₁ f₂ g₁ g₂ := F.map_injective <| by cases fData; cat_disch
   whiskerLeft_id X Y := F.map_injective <| by simp [fData.whiskerLeft_eq]
@@ -131,7 +129,7 @@ instance fromInducedMonoidal [MonoidalCategoryStruct D] (F : D ⥤ C) [F.Faithfu
 
 /-- Transport a monoidal structure along an equivalence of (plain) categories.
 -/
-@[simps -isSimp]
+@[simps -isSimp, instance_reducible]
 def transportStruct (e : C ≌ D) : MonoidalCategoryStruct.{v₂} D where
   tensorObj X Y := e.functor.obj (e.inverse.obj X ⊗ e.inverse.obj Y)
   whiskerLeft X _ _ f := e.functor.map (e.inverse.obj X ◁ e.inverse.map f)
@@ -150,14 +148,23 @@ def transportStruct (e : C ≌ D) : MonoidalCategoryStruct.{v₂} D where
     e.functor.mapIso ((whiskerLeftIso _ (e.unitIso.app _).symm) ≪≫ ρ_ (e.inverse.obj X)) ≪≫
       e.counitIso.app _
 
+#adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12244`
+the fields `whiskerLeft_eq` and following were all filled by the `cat_disch` `auto_param`. -/
 attribute [local simp] transportStruct in
 /-- Transport a monoidal structure along an equivalence of (plain) categories.
 -/
+@[instance_reducible]
 def transport (e : C ≌ D) : MonoidalCategory.{v₂} D :=
   letI : MonoidalCategoryStruct.{v₂} D := transportStruct e
   induced e.inverse
     { μIso := fun _ _ => e.unitIso.app _
-      εIso := e.unitIso.app _ }
+      εIso := e.unitIso.app _
+      whiskerLeft_eq := by simp +zetaDelta +instances
+      whiskerRight_eq := by simp +zetaDelta +instances
+      tensorHom_eq := by simp +zetaDelta +instances
+      associator_eq := by simp +zetaDelta +instances
+      leftUnitor_eq := by simp +zetaDelta +instances
+      rightUnitor_eq := by simp +zetaDelta +instances }
 
 /-- A type synonym for `D`, which will carry the transported monoidal structure. -/
 @[nolint unusedArguments]
@@ -184,7 +191,7 @@ equivalence `C ≌ Transported e`. -/
 abbrev equivalenceTransported : C ≌ Transported e := e
 
 instance : (equivalenceTransported e).inverse.Monoidal := by
-  dsimp only [Transported.instMonoidalCategory]
+  dsimp +instances only [Transported.instMonoidalCategory]
   infer_instance
 
 instance : (equivalenceTransported e).symm.functor.Monoidal :=

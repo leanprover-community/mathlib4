@@ -8,8 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.CategoryTheory.SingleObj
-public import Mathlib.Data.Setoid.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Order.Setoid.Basic
 
 /-!
 # (Co)limits of functors out of `SingleObj M`
@@ -20,10 +20,8 @@ We characterise (co)limits of shape `SingleObj M`. Currently only in the categor
 
 * `SingleObj.Types.limitEquivFixedPoints`: The limit of `J : SingleObj G ⥤ Type u` is the fixed
   points of `J.obj (SingleObj.star G)` under the induced action.
-
 * `SingleObj.Types.colimitEquivQuotient`: The colimit of `J : SingleObj G ⥤ Type u` is the
   quotient of `J.obj (SingleObj.star G)` by the induced action.
-
 -/
 
 @[expose] public section
@@ -38,18 +36,18 @@ namespace Limits
 
 namespace SingleObj
 
-variable {M G : Type v} [Monoid M] [Group G]
+variable {M : Type v} [Monoid M]
 
 /-- The induced `G`-action on the target of `J : SingleObj G ⥤ Type u`. -/
 instance (J : SingleObj M ⥤ Type u) : MulAction M (J.obj (SingleObj.star M)) where
   smul g x := J.map g x
   one_smul x := by
     change J.map (𝟙 _) x = x
-    simp only [FunctorToTypes.map_id_apply]
+    simp
   mul_smul g h x := by
     change J.map (g * h) x = (J.map h ≫ J.map g) x
     rw [← SingleObj.comp_as_mul]
-    · simp only [FunctorToTypes.map_comp_apply, types_comp_apply]
+    · simp
       rfl
 
 section Limits

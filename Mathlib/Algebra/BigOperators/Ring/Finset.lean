@@ -9,6 +9,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Multiset
+public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Int.Cast.Lemmas
@@ -26,13 +27,13 @@ assert_not_exists Field
 
 open Fintype
 
-variable {ι κ M R : Type*} {s s₁ s₂ : Finset ι} {i : ι}
+variable {ι κ M R : Type*} {s : Finset ι}
 
 namespace Finset
 
 lemma prod_neg [CommMonoid M] [HasDistribNeg M] (f : ι → M) :
     ∏ x ∈ s, -f x = (-1) ^ #s * ∏ x ∈ s, f x := by
-  simpa using (s.1.map f).prod_map_neg
+  simpa using (s.val.map f).prod_map_neg
 
 section AddCommMonoidWithOne
 variable [AddCommMonoidWithOne R]
@@ -44,6 +45,9 @@ lemma natCast_card_filter (p) [DecidablePred p] (s : Finset ι) :
 @[simp] lemma sum_boole (p) [DecidablePred p] (s : Finset ι) :
     (∑ x ∈ s, if p x then 1 else 0 : R) = #{x ∈ s | p x} :=
   (natCast_card_filter _ _).symm
+
+lemma card_eq_sum_ite {s t : Finset ι} [DecidablePred (· ∈ s)] (hst : s ⊆ t) :
+    s.card = ∑ i ∈ t, if i ∈ s then 1 else 0 := by simp [hst]
 
 end AddCommMonoidWithOne
 
@@ -110,7 +114,7 @@ theorem prod_add_prod_eq {s : Finset ι} {i : ι} {f g h : ι → R} (hi : i ∈
     (h1 : g i + h i = f i) (h2 : ∀ j ∈ s, j ≠ i → g j = f j) (h3 : ∀ j ∈ s, j ≠ i → h j = f j) :
     (∏ i ∈ s, g i) + ∏ i ∈ s, h i = ∏ i ∈ s, f i := by
   classical
-    simp_rw [prod_eq_mul_prod_diff_singleton hi, ← h1, right_distrib]
+    simp_rw [prod_eq_mul_prod_sdiff_singleton_of_mem hi, ← h1, right_distrib]
     congr 2 <;> apply prod_congr rfl <;> simpa
 
 section DecidableEq
@@ -119,7 +123,7 @@ variable [DecidableEq ι]
 /-- The product over a sum can be written as a sum over the product of sets, `Finset.Pi`.
   `Finset.prod_univ_sum` is an alternative statement when the product is over `univ`. -/
 lemma prod_sum {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (f : ∀ i, κ i → R) :
-    ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f x.1 (p x.1 x.2) := by
+    ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f x.val (p x.val x.property) := by
   classical
   induction s using Finset.induction with
   | empty => simp
@@ -128,7 +132,7 @@ lemma prod_sum {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (f
       Disjoint (image (Pi.cons s a x) (pi s t)) (image (Pi.cons s a y) (pi s t)) := by
       intro x _ y _ h
       simp only [disjoint_iff_ne, mem_image]
-      rintro _ ⟨p₂, _, eq₂⟩ _ ⟨p₃, _, eq₃⟩ eq
+      rintro _ ⟨p₂, -, eq₂⟩ _ ⟨p₃, -, eq₃⟩ eq
       have : Pi.cons s a x p₂ a (mem_insert_self _ _)
               = Pi.cons s a y p₃ a (mem_insert_self _ _) := by rw [eq₂, eq₃, eq]
       rw [Pi.cons_same, Pi.cons_same] at this
@@ -172,7 +176,7 @@ theorem prod_add (f g : ι → R) (s : Finset ι) :
     ∏ i ∈ s, (f i + g i) =
         ∏ i ∈ s, ∑ p ∈ ({True, False} : Finset Prop), if p then f i else g i := by simp
     _ = ∑ p ∈ (s.pi fun _ => {True, False} : Finset (∀ a ∈ s, Prop)),
-          ∏ a ∈ s.attach, if p a.1 a.2 then f a.1 else g a.1 := prod_sum _ _ _
+          ∏ a ∈ s.attach, if p a.val a.property then f a.val else g a.val := prod_sum _ _ _
     _ = ∑ t ∈ s.powerset, (∏ a ∈ t, f a) * ∏ a ∈ s \ t, g a :=
       sum_bij'
         (fun f _ ↦ {a ∈ s | ∃ h : a ∈ s, f a h})
@@ -180,7 +184,7 @@ theorem prod_add (f g : ι → R) (s : Finset ι) :
         (by simp)
         (by simp [Classical.em])
         (by simp_rw [mem_filter, funext_iff, eq_iff_iff, mem_pi, mem_insert]; tauto)
-        (by simp_rw [Finset.ext_iff, @mem_filter _ _ (id _), mem_powerset]; tauto)
+        (by simp_rw [Finset.ext_iff, mem_filter, mem_powerset]; tauto)
         (fun a _ ↦ by
           simp only [prod_ite, filter_attach', prod_map, Function.Embedding.coeFn_mk,
             Subtype.map_coe, id_eq, prod_attach]
@@ -199,6 +203,7 @@ theorem prod_add_one {f : ι → R} (s : Finset ι) :
   classical simp only [prod_add, prod_const_one, mul_one]
 
 /-- `∏ i, (f i + g i) = (∏ i, f i) + ∑ i, g i * (∏ j < i, f j + g j) * (∏ j > i, f j)`. -/
+@[to_dual prod_add_ordered']
 theorem prod_add_ordered [LinearOrder ι] (s : Finset ι) (f g : ι → R) :
     ∏ i ∈ s, (f i + g i) =
       (∏ i ∈ s, f i) +
@@ -207,7 +212,7 @@ theorem prod_add_ordered [LinearOrder ι] (s : Finset ι) (f g : ι → R) :
   clear s
   intro a s ha ihs
   have ha' : a ∉ s := fun ha' => lt_irrefl a (ha a ha')
-  rw [prod_insert ha', prod_insert ha', sum_insert ha', filter_insert, if_neg (lt_irrefl a),
+  rw [prod_insert ha', prod_insert ha', sum_insert ha', filter_insert, ite_eq_right (lt_irrefl a),
     filter_true_of_mem ha, ihs, add_mul, mul_add, mul_add, add_assoc]
   congr 1
   rw [add_comm]
@@ -216,10 +221,11 @@ theorem prod_add_ordered [LinearOrder ι] (s : Finset ι) (f g : ι → R) :
     exact (forall_mem_insert _ _ _).2 ⟨lt_irrefl a, fun i hi => (ha i hi).not_gt⟩
   · rw [mul_sum]
     refine sum_congr rfl fun i hi => ?_
-    rw [filter_insert, if_neg (ha i hi).not_gt, filter_insert, if_pos (ha i hi), prod_insert,
-      mul_left_comm]
+    rw [filter_insert, ite_eq_right (ha i hi).not_gt, filter_insert, ite_eq_left (ha i hi),
+      prod_insert, mul_left_comm]
     exact mt (fun ha => (mem_filter.1 ha).1) ha'
 
+@[to_dual prod_one_add_ordered']
 theorem prod_one_add_ordered [LinearOrder ι] (s : Finset ι) (f : ι → R) :
     ∏ i ∈ s, (1 + f i) = 1 + ∑ i ∈ s, f i * ∏ j ∈ s with j < i, (1 + f j) := by
   rw [prod_add_ordered]
@@ -258,6 +264,7 @@ lemma prod_sub [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
   simp [sub_eq_neg_add, prod_add, prod_neg, mul_right_comm]
 
 /-- `∏ i, (f i - g i) = (∏ i, f i) - ∑ i, g i * (∏ j < i, f j - g j) * (∏ j > i, f j)`. -/
+@[to_dual prod_sub_ordered']
 lemma prod_sub_ordered [LinearOrder ι] (s : Finset ι) (f g : ι → R) :
     ∏ i ∈ s, (f i - g i) =
       (∏ i ∈ s, f i) -
@@ -268,6 +275,7 @@ lemma prod_sub_ordered [LinearOrder ι] (s : Finset ι) (f g : ι → R) :
 
 /-- `∏ i, (1 - f i) = 1 - ∑ i, f i * (∏ j < i, 1 - f j)`. This formula is useful in construction of
 a partition of unity from a collection of “bump” functions. -/
+@[to_dual prod_one_sub_ordered']
 theorem prod_one_sub_ordered [LinearOrder ι] (s : Finset ι) (f : ι → R) :
     ∏ i ∈ s, (1 - f i) = 1 - ∑ i ∈ s, f i * ∏ j ∈ s with j < i, (1 - f j) := by
   rw [prod_sub_ordered]
@@ -282,12 +290,13 @@ theorem prod_range_natCast_sub (n k : ℕ) :
     rw [prod_eq_zero hnk, prod_eq_zero hnk] <;> simp
 
 end CommRing
+
 end Finset
 
 open Finset
 
 namespace Fintype
-variable {ι κ R : Type*} [Fintype ι] [Fintype κ] [CommSemiring R]
+variable {ι κ R : Type*} [Fintype ι] [CommSemiring R]
 
 lemma sum_pow (f : ι → R) (n : ℕ) : (∑ a, f a) ^ n = ∑ p : Fin n → ι, ∏ i, f (p i) := by
   simp [sum_pow']
@@ -312,6 +321,14 @@ protected lemma sum_div (hf : ∀ i ∈ s, n ∣ f i) : (∑ i ∈ s, f i) / n =
   rw [Nat.div_eq_iff_eq_mul_left hn (dvd_sum hf), sum_mul]
   refine sum_congr rfl fun s hs ↦ ?_
   rw [Nat.div_mul_cancel (hf _ hs)]
+
+theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih => simp [odd_mul, ih]
+
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
 
 @[simp, norm_cast]
 lemma cast_list_sum [AddMonoidWithOne R] (s : List ℕ) : (↑s.sum : R) = (s.map (↑)).sum :=
@@ -351,6 +368,14 @@ protected lemma sum_div (hf : ∀ i ∈ s, n ∣ f i) : (∑ i ∈ s, f i) / n =
   rw [Int.ediv_eq_iff_eq_mul_left hn (dvd_sum hf), sum_mul]
   refine sum_congr rfl fun s hs ↦ ?_
   rw [Int.ediv_mul_cancel (hf _ hs)]
+
+theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih => simp [odd_mul, ih]
+
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
 
 @[simp, norm_cast]
 lemma cast_list_sum [AddGroupWithOne R] (s : List ℤ) : (↑s.sum : R) = (s.map (↑)).sum :=

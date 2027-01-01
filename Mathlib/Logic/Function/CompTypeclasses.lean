@@ -5,8 +5,7 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Tactic.TypeStar
-public import Mathlib.Tactic.Lemma
+import Mathlib.Init
 
 /-!
 # Propositional typeclasses on several maps
@@ -19,11 +18,11 @@ by Frédéric Dupuis and Heather Macbeth for linear maps.
 * `CompTriple.IsId φ`, which expresses that `φ = id`
 
 TODO :
-* align with RingHomCompTriple
 
+* align with RingHomCompTriple
 -/
 
-@[expose] public section
+public section
 
 section CompTriple
 
@@ -45,11 +44,11 @@ instance {M : Type*} : IsId (@id M) where
 
 instance instComp_id {N P : Type*} {φ : N → N} [IsId φ] {ψ : N → P} :
     CompTriple φ ψ ψ where
-  comp_eq := by simp only [IsId.eq_id, Function.comp_id]
+  comp_eq := by simp [IsId.eq_id]
 
 instance instId_comp {M N : Type*} {φ : M → N} {ψ : N → N} [IsId ψ] :
     CompTriple φ ψ φ where
-  comp_eq := by simp only [IsId.eq_id, Function.id_comp]
+  comp_eq := by simp [IsId.eq_id]
 
 /-- `φ`, `ψ` and `ψ ∘ φ` for a `CompTriple`. -/
 theorem comp {M N P : Type*}
@@ -60,7 +59,7 @@ theorem comp {M N P : Type*}
 lemma comp_inv {M N : Type*} {φ : M → N} {ψ : N → M}
     (h : Function.RightInverse φ ψ) {χ : M → M} [IsId χ] :
     CompTriple φ ψ χ where
-  comp_eq := by simp only [IsId.eq_id, h.id]
+  comp_eq := by simp [IsId.eq_id, h.id]
 
 lemma comp_apply {M N P : Type*}
     {φ : M → N} {ψ : N → P} {χ : M → P} (h : CompTriple φ ψ χ) (x : M) :

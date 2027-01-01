@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 # Pullbacks in functor categories
 
 We prove the isomorphism `(pullback f g).obj d ≅ pullback (f.app d) (g.app d)`.
-
 -/
 
 @[expose] public section
@@ -29,7 +28,7 @@ section Pullback
 with a collection of limiting pullback cones for each cospan `F X ⟶ H X, G X ⟶ H X`, we can stitch
 them together to give a pullback cone for the cospan formed by `f` and `g`.
 `combinePullbackConesIsLimit` shows that this pullback cone is limiting. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def PullbackCone.combine (f : F ⟶ H) (g : G ⟶ H) (c : ∀ X, PullbackCone (f.app X) (g.app X))
     (hc : ∀ X, IsLimit (c X)) : PullbackCone f g :=
   PullbackCone.mk (W := {
@@ -50,7 +49,7 @@ def PullbackCone.combineIsLimit (f : F ⟶ H) (g : G ⟶ H)
   evaluationJointlyReflectsLimits _ fun k ↦ by
     refine IsLimit.equivOfNatIsoOfIso ?_ _ _ ?_ (hc k)
     · exact cospanIsoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    · refine Cones.ext (Iso.refl _) ?_
+    · refine Cone.ext (Iso.refl _) ?_
       rintro (_ | _ | _)
       all_goals cat_disch
 

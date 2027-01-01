@@ -5,9 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Adjunction.Opposites
-public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
+
+import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+import Mathlib.CategoryTheory.Adjunction.Opposites
 
 /-!
 # The calculus of fractions deduced from an adjunction
@@ -22,7 +23,6 @@ holds in particular if `W` is the inverse image of
 the class of isomorphisms by `G`.
 
 (The dual statement is also obtained.)
-
 -/
 
 public section
@@ -40,7 +40,7 @@ lemma hasLeftCalculusOfFractions (adj : G ⊣ F) (W : MorphismProperty C₁)
     [W.IsMultiplicative] (hW : W.IsInvertedBy G) (hW' : (W.functorCategory C₁) adj.unit) :
     W.HasLeftCalculusOfFractions where
   exists_leftFraction X Y φ := by
-    obtain ⟨T, s, _, f, rfl⟩ := φ.cases
+    obtain ⟨T, s, -, f, rfl⟩ := φ.cases
     dsimp
     have := hW s (by assumption)
     exact ⟨{
@@ -93,13 +93,13 @@ lemma isLocalization_rightAdjoint
 lemma functorCategory_inverseImage_isomorphisms_unit (adj : G ⊣ F) :
     ((isomorphisms C₂).inverseImage G).functorCategory C₁ adj.unit := by
   intro
-  simp only [Functor.id_obj, Functor.comp_obj, inverseImage_iff, isomorphisms.iff]
+  simp only [Functor.id_obj, inverseImage_iff, isomorphisms.iff]
   infer_instance
 
 lemma functorCategory_inverseImage_isomorphisms_counit (adj : F ⊣ G) :
     ((isomorphisms C₂).inverseImage G).functorCategory C₁ adj.counit := by
   intro
-  simp only [Functor.id_obj, Functor.comp_obj, inverseImage_iff, isomorphisms.iff]
+  simp only [Functor.id_obj, inverseImage_iff, isomorphisms.iff]
   infer_instance
 
 lemma isLocalization_leftAdjoint' (adj : G ⊣ F) :

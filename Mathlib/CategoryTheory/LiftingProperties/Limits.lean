@@ -13,16 +13,15 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
 In this file, we show some consequences of lifting properties in the presence of
 certain (co)limits.
-
 -/
 
-@[expose] public section
+public section
 
 universe v
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
 variable {C : Type*} [Category* C] {X Y Z W : C}
   {f : X ⟶ Y} {s : X ⟶ Z} {g : Z ⟶ W} {t : Y ⟶ W}

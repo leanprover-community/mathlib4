@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Generator.Abelian
 # Grothendieck categories have a coseparator
 -/
 
-@[expose] public section
+public section
 
 universe w v u
 

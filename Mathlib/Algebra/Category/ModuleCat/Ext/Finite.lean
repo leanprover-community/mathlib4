@@ -7,16 +7,13 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
-
 # `Ext`-modules between finitely generated modules over Noetherian rings are finitely generated
-
 -/
 
-@[expose] public section
+public section
 
 universe v u
 

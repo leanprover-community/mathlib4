@@ -5,16 +5,11 @@ Authors: Kim Morrison, Jakob von Raumer
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.Cat.AsSmall
-public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
-public import Mathlib.CategoryTheory.IsConnected
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
-public import Mathlib.CategoryTheory.Limits.Types.Products
-public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 public import Mathlib.CategoryTheory.Filtered.Basic
+public import Mathlib.CategoryTheory.IsConnected
+public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
+public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Yoneda
-public import Mathlib.CategoryTheory.PUnit
-public import Mathlib.CategoryTheory.Grothendieck
 
 /-!
 # Final and initial functors
@@ -29,6 +24,7 @@ We show that right adjoints are examples of final functors, while
 left adjoints are examples of initial functors.
 
 For final functors, we prove that the following three statements are equivalent:
+
 1. `F : C ⥤ D` is final.
 2. Every functor `G : D ⥤ E` has a colimit if and only if `F ⋙ G` does,
    and these colimits are isomorphic via `colimit.pre G F`.
@@ -51,26 +47,29 @@ In the end of the file, we characterize the finality of some important induced f
 Grothendieck construction (`Grothendieck.pre` and `Grothendieck.map`).
 
 ## Naming
+
 There is some discrepancy in the literature about naming; some say 'cofinal' instead of 'final'.
-The explanation for this is that the 'co' prefix here is *not* the usual category-theoretic one
+The explanation for this is that the 'co' prefix here is _not_ the usual category-theoretic one
 indicating duality, but rather indicating the sense of "along with".
 
 ## See also
+
 In `CategoryTheory.Filtered.Final` we give additional equivalent conditions in the case that
 `C` is filtered.
 
-## Future work
+## TODO
+
 Dualise condition 3 above and the implications 2 ⇒ 3 and 3 ⇒ 1 to initial functors.
 
 ## References
-* https://stacks.math.columbia.edu/tag/09WN
-* https://ncatlab.org/nlab/show/final+functor
-* Borceux, Handbook of Categorical Algebra I, Section 2.11.
+
+* {url}`https://stacks.math.columbia.edu/tag/09WN`
+* {url}`https://ncatlab.org/nlab/show/final+functor`
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.11.
   (Note he reverses the roles of definition and main result relative to here!)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -198,7 +197,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : d ⟶ F.obj X₀` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : d ⟶ F.obj X), Sort*)
     (h₁ :
@@ -209,23 +208,16 @@ def induction {d : D} (Z : ∀ (X : C) (_ : d ⟶ F.obj X), Sort*)
         k₁ ≫ F.map f = k₂ → Z X₂ k₂ → Z X₁ k₁)
     {X₀ : C} {k₀ : d ⟶ F.obj X₀} (z : Z X₀ k₀) : Z (lift F d) (homToLift F d) := by
   apply Nonempty.some
-  apply
-    @isPreconnected_induction _ _ _ (fun Y : StructuredArrow d F => Z Y.right Y.hom) _ _
-      (StructuredArrow.mk k₀) z
-  · intro j₁ j₂ f a
-    fapply h₁ _ _ _ _ f.right _ a
-    convert f.w.symm
-    simp
-  · intro j₁ j₂ f a
-    fapply h₂ _ _ _ _ f.right _ a
-    convert f.w.symm
-    simp
+  refine isPreconnected_induction (Z := fun Y : StructuredArrow d F => Z Y.right Y.hom)
+    ?_ ?_ (j₀ := StructuredArrow.mk k₀) z _
+  · exact fun f a ↦ h₁ _ _ _ _ f.right f.w a
+  · exact fun f a ↦ h₂ _ _ _ _ f.right f.w a
 
 variable {F G}
 
 /-- Given a cocone over `F ⋙ G`, we can construct a `Cocone G` with the same cocone point.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def extendCocone : Cocone (F ⋙ G) ⥤ Cocone G where
   obj c :=
     { pt := c.pt
@@ -266,11 +258,11 @@ theorem colimit_cocone_comp_aux (s : Cocone (F ⋙ G)) (j : C) :
   · intro j₁ j₂ k₁ k₂ f w h
     rw [← w]
     rw [← s.w f] at h
-    simpa using h
+    simpa using! h
   · intro j₁ j₂ k₁ k₂ f w h
     rw [← w] at h
     rw [← s.w f]
-    simpa using h
+    simpa using! h
   · exact s.w (𝟙 _)
 
 variable (F G)
@@ -279,12 +271,12 @@ variable (F G)
 the category of cocones on `F ⋙ G` is equivalent to the category of cocones on `G`,
 for any `G : D ⥤ E`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def coconesEquiv : Cocone (F ⋙ G) ≌ Cocone G where
   functor := extendCocone
-  inverse := Cocones.whiskering F
-  unitIso := NatIso.ofComponents fun c => Cocones.ext (Iso.refl _)
-  counitIso := NatIso.ofComponents fun c => Cocones.ext (Iso.refl _)
+  inverse := Cocone.whiskering F
+  unitIso := NatIso.ofComponents fun c => Cocone.ext (Iso.refl _)
+  counitIso := NatIso.ofComponents fun c => Cocone.ext (Iso.refl _)
 
 variable {G}
 
@@ -302,7 +294,7 @@ def isColimitExtendCoconeEquiv (t : Cocone (F ⋙ G)) :
   IsColimit.ofCoconeEquiv (coconesEquiv F G)
 
 /-- Given a colimit cocone over `G : D ⥤ E` we can construct a colimit cocone over `F ⋙ G`. -/
-@[simps]
+@[simps, implicit_reducible]
 def colimitCoconeComp (t : ColimitCocone G) : ColimitCocone (F ⋙ G) where
   cocone := _
   isColimit := (isColimitWhiskerEquiv F _).symm t.isColimit
@@ -315,26 +307,25 @@ instance (priority := 100) comp_preservesColimit {B : Type u₄} [Category.{v₄
   preserves {c} hc := by
     refine ⟨isColimitExtendCoconeEquiv (G := G ⋙ H) F (H.mapCocone c) ?_⟩
     let hc' := isColimitOfPreserves H ((isColimitExtendCoconeEquiv F c).symm hc)
-    exact IsColimit.ofIsoColimit hc' (Cocones.ext (Iso.refl _) (by simp))
+    exact IsColimit.ofIsoColimit hc' (Cocone.ext (Iso.refl _) (by simp))
 
 instance (priority := 100) comp_reflectsColimit {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [ReflectsColimit G H] : ReflectsColimit (F ⋙ G) H where
   reflects {c} hc := by
     refine ⟨isColimitExtendCoconeEquiv F _ (isColimitOfReflects H ?_)⟩
     let hc' := (isColimitExtendCoconeEquiv (G := G ⋙ H) F _).symm hc
-    exact IsColimit.ofIsoColimit hc' (Cocones.ext (Iso.refl _) (by simp))
+    exact IsColimit.ofIsoColimit hc' (Cocone.ext (Iso.refl _) (by simp))
 
 instance (priority := 100) compCreatesColimit {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [CreatesColimit G H] : CreatesColimit (F ⋙ G) H where
   lifts {c} hc := by
     refine ⟨(liftColimit ((isColimitExtendCoconeEquiv F (G := G ⋙ H) _).symm hc)).whisker F, ?_⟩
     let i := liftedColimitMapsToOriginal ((isColimitExtendCoconeEquiv F (G := G ⋙ H) _).symm hc)
-    exact (Cocones.whiskering F).mapIso i ≪≫ ((coconesEquiv F (G ⋙ H)).unitIso.app _).symm
+    exact (Cocone.whiskering F).mapIso i ≪≫ ((coconesEquiv F (G ⋙ H)).unitIso.app _).symm
 
 instance colimit_pre_isIso [HasColimit G] : IsIso (colimit.pre G F) := by
-  rw [colimit.pre_eq (colimitCoconeComp F (getColimitCocone G)) (getColimitCocone G)]
-  erw [IsColimit.desc_self]
-  dsimp
+  simp only [colimit.pre_eq (colimitCoconeComp F (getColimitCocone G)) (getColimitCocone G),
+    colimitCoconeComp_cocone, IsColimit.desc_self]
   infer_instance
 
 section
@@ -371,12 +362,13 @@ def colimIso [HasColimitsOfShape D E] [HasColimitsOfShape C E] :
 end
 
 /-- Given a colimit cocone over `F ⋙ G` we can construct a colimit cocone over `G`. -/
-@[simps]
+@[simps, implicit_reducible]
 def colimitCoconeOfComp (t : ColimitCocone (F ⋙ G)) : ColimitCocone G where
   cocone := extendCocone.obj t.cocone
   isColimit := (isColimitExtendCoconeEquiv F _).symm t.isColimit
 
-/-- When `F` is final, and `F ⋙ G` has a colimit, then `G` has a colimit also.
+/--
+When `F` is final, and `F ⋙ G` has a colimit, then `G` has a colimit also.
 
 We can't make this an instance, because `F` is not determined by the goal.
 (Even if this weren't a problem, it would cause a loop with `comp_hasColimit`.)
@@ -393,16 +385,21 @@ theorem preservesColimit_of_comp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ 
   preserves {c} hc := by
     refine ⟨isColimitWhiskerEquiv F _ ?_⟩
     let hc' := isColimitOfPreserves H ((isColimitWhiskerEquiv F _).symm hc)
-    exact IsColimit.ofIsoColimit hc' (Cocones.ext (Iso.refl _) (by simp))
+    exact IsColimit.ofIsoColimit hc' (Cocone.ext (Iso.refl _) (by simp))
+
+lemma preservesColimit_comp_iff {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B} :
+    PreservesColimit (F ⋙ G) H ↔ PreservesColimit G H :=
+  ⟨fun _ ↦ preservesColimit_of_comp F, fun _ ↦ inferInstance⟩
 
 theorem reflectsColimit_of_comp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [ReflectsColimit (F ⋙ G) H] : ReflectsColimit G H where
   reflects {c} hc := by
     refine ⟨isColimitWhiskerEquiv F _ (isColimitOfReflects H ?_)⟩
     let hc' := (isColimitWhiskerEquiv F _).symm hc
-    exact IsColimit.ofIsoColimit hc' (Cocones.ext (Iso.refl _) (by simp))
+    exact IsColimit.ofIsoColimit hc' (Cocone.ext (Iso.refl _) (by simp))
 
 /-- If `F` is final and `F ⋙ G` creates colimits of `H`, then so does `G`. -/
+@[instance_reducible]
 def createsColimitOfComp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [CreatesColimit (F ⋙ G) H] : CreatesColimit G H where
   reflects := (reflectsColimit_of_comp F).reflects
@@ -410,7 +407,7 @@ def createsColimitOfComp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     refine ⟨(extendCocone (F := F)).obj (liftColimit ((isColimitWhiskerEquiv F _).symm hc)), ?_⟩
     let i := liftedColimitMapsToOriginal (K := (F ⋙ G)) ((isColimitWhiskerEquiv F _).symm hc)
     refine ?_ ≪≫ ((extendCocone (F := F)).mapIso i) ≪≫ ((coconesEquiv F (G ⋙ H)).counitIso.app _)
-    exact Cocones.ext (Iso.refl _)
+    exact Cocone.ext (Iso.refl _)
 
 include F in
 theorem hasColimitsOfShape_of_final [HasColimitsOfShape C E] : HasColimitsOfShape D E where
@@ -429,6 +426,7 @@ theorem reflectsColimitsOfShape_of_final {B : Type u₄} [Category.{v₄} B] (H 
 include F in
 /-- If `H` creates colimits of shape `C` and `F : C ⥤ D` is final, then `H` creates colimits of
 shape `D`. -/
+@[instance_reducible]
 def createsColimitsOfShapeOfFinal {B : Type u₄} [Category.{v₄} B] (H : E ⥤ B)
     [CreatesColimitsOfShape C H] : CreatesColimitsOfShape D H where
   CreatesColimit := createsColimitOfComp F
@@ -455,13 +453,8 @@ theorem zigzag_of_eqvGen_colimitTypeRel {F : C ⥤ D} {d : D} {f₁ f₂ : Σ X,
     left; fconstructor
     exact StructuredArrow.homMk f
   | refl => fconstructor
-  | symm x y _ ih =>
-    apply zigzag_symmetric
-    exact ih
-  | trans x y z _ _ ih₁ ih₂ =>
-    apply Relation.ReflTransGen.trans
-    · exact ih₁
-    · exact ih₂
+  | symm x y _ ih => exact ih.symm
+  | trans x y z _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 end Final
 
@@ -544,7 +537,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : F.obj X₀ ⟶ d` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : F.obj X ⟶ d), Sort*)
     (h₁ :
@@ -559,19 +552,15 @@ def induction {d : D} (Z : ∀ (X : C) (_ : F.obj X ⟶ d), Sort*)
     @isPreconnected_induction _ _ _ (fun Y : CostructuredArrow F d => Z Y.left Y.hom) _ _
       (CostructuredArrow.mk k₀) z
   · intro j₁ j₂ f a
-    fapply h₁ _ _ _ _ f.left _ a
-    convert f.w
-    simp
+    exact h₁ _ _ _ _ f.left f.w a
   · intro j₁ j₂ f a
-    fapply h₂ _ _ _ _ f.left _ a
-    convert f.w
-    simp
+    exact h₂ _ _ _ _ f.left f.w a
 
 variable {F G}
 
 /-- Given a cone over `F ⋙ G`, we can construct a `Cone G` with the same cocone point.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def extendCone : Cone (F ⋙ G) ⥤ Cone G where
   obj c :=
     { pt := c.pt
@@ -628,12 +617,12 @@ variable (F G)
 the category of cones on `F ⋙ G` is equivalent to the category of cones on `G`,
 for any `G : D ⥤ E`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def conesEquiv : Cone (F ⋙ G) ≌ Cone G where
   functor := extendCone
-  inverse := Cones.whiskering F
-  unitIso := NatIso.ofComponents fun c => Cones.ext (Iso.refl _)
-  counitIso := NatIso.ofComponents fun c => Cones.ext (Iso.refl _)
+  inverse := Cone.whiskering F
+  unitIso := NatIso.ofComponents fun c => Cone.ext (Iso.refl _)
+  counitIso := NatIso.ofComponents fun c => Cone.ext (Iso.refl _)
 
 variable {G}
 
@@ -650,7 +639,7 @@ def isLimitExtendConeEquiv (t : Cone (F ⋙ G)) : IsLimit (extendCone.obj t) ≃
   IsLimit.ofConeEquiv (conesEquiv F G)
 
 /-- Given a limit cone over `G : D ⥤ E` we can construct a limit cone over `F ⋙ G`. -/
-@[simps]
+@[simps, implicit_reducible]
 def limitConeComp (t : LimitCone G) : LimitCone (F ⋙ G) where
   cone := _
   isLimit := (isLimitWhiskerEquiv F _).symm t.isLimit
@@ -663,26 +652,26 @@ instance (priority := 100) comp_preservesLimit {B : Type u₄} [Category.{v₄} 
   preserves {c} hc := by
     refine ⟨isLimitExtendConeEquiv (G := G ⋙ H) F (H.mapCone c) ?_⟩
     let hc' := isLimitOfPreserves H ((isLimitExtendConeEquiv F c).symm hc)
-    exact IsLimit.ofIsoLimit hc' (Cones.ext (Iso.refl _) (by simp))
+    exact IsLimit.ofIsoLimit hc' (Cone.ext (Iso.refl _) (by simp))
 
 instance (priority := 100) comp_reflectsLimit {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [ReflectsLimit G H] : ReflectsLimit (F ⋙ G) H where
   reflects {c} hc := by
     refine ⟨isLimitExtendConeEquiv F _ (isLimitOfReflects H ?_)⟩
     let hc' := (isLimitExtendConeEquiv (G := G ⋙ H) F _).symm hc
-    exact IsLimit.ofIsoLimit hc' (Cones.ext (Iso.refl _) (by simp))
+    exact IsLimit.ofIsoLimit hc' (Cone.ext (Iso.refl _) (by simp))
 
 instance (priority := 100) compCreatesLimit {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [CreatesLimit G H] : CreatesLimit (F ⋙ G) H where
   lifts {c} hc := by
     refine ⟨(liftLimit ((isLimitExtendConeEquiv F (G := G ⋙ H) _).symm hc)).whisker F, ?_⟩
     let i := liftedLimitMapsToOriginal ((isLimitExtendConeEquiv F (G := G ⋙ H) _).symm hc)
-    exact (Cones.whiskering F).mapIso i ≪≫ ((conesEquiv F (G ⋙ H)).unitIso.app _).symm
+    exact (Cone.whiskering F).mapIso i ≪≫ ((conesEquiv F (G ⋙ H)).unitIso.app _).symm
 
 instance limit_pre_isIso [HasLimit G] : IsIso (limit.pre G F) := by
   rw [limit.pre_eq (limitConeComp F (getLimitCone G)) (getLimitCone G)]
-  erw [IsLimit.lift_self]
-  dsimp
+  simp only [limitConeComp_cone, Cone.whisker_pt, limitConeComp_isLimit, IsLimit.lift_self,
+    Category.id_comp, isIso_comp_left_iff]
   infer_instance
 
 section
@@ -713,7 +702,8 @@ def limitConeOfComp (t : LimitCone (F ⋙ G)) : LimitCone G where
   cone := extendCone.obj t.cone
   isLimit := (isLimitExtendConeEquiv F _).symm t.isLimit
 
-/-- When `F` is initial, and `F ⋙ G` has a limit, then `G` has a limit also.
+/--
+When `F` is initial, and `F ⋙ G` has a limit, then `G` has a limit also.
 
 We can't make this an instance, because `F` is not determined by the goal.
 (Even if this weren't a problem, it would cause a loop with `comp_hasLimit`.)
@@ -730,16 +720,21 @@ theorem preservesLimit_of_comp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
   preserves {c} hc := by
     refine ⟨isLimitWhiskerEquiv F _ ?_⟩
     let hc' := isLimitOfPreserves H ((isLimitWhiskerEquiv F _).symm hc)
-    exact IsLimit.ofIsoLimit hc' (Cones.ext (Iso.refl _) (by simp))
+    exact IsLimit.ofIsoLimit hc' (Cone.ext (Iso.refl _) (by simp))
+
+lemma preservesLimit_comp_iff {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B} :
+    PreservesLimit (F ⋙ G) H ↔ PreservesLimit G H :=
+  ⟨fun _ ↦ preservesLimit_of_comp F, fun _ ↦ inferInstance⟩
 
 theorem reflectsLimit_of_comp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [ReflectsLimit (F ⋙ G) H] : ReflectsLimit G H where
   reflects {c} hc := by
     refine ⟨isLimitWhiskerEquiv F _ (isLimitOfReflects H ?_)⟩
     let hc' := (isLimitWhiskerEquiv F _).symm hc
-    exact IsLimit.ofIsoLimit hc' (Cones.ext (Iso.refl _) (by simp))
+    exact IsLimit.ofIsoLimit hc' (Cone.ext (Iso.refl _) (by simp))
 
 /-- If `F` is initial and `F ⋙ G` creates limits of `H`, then so does `G`. -/
+@[instance_reducible]
 def createsLimitOfComp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     [CreatesLimit (F ⋙ G) H] : CreatesLimit G H where
   reflects := (reflectsLimit_of_comp F).reflects
@@ -747,7 +742,7 @@ def createsLimitOfComp {B : Type u₄} [Category.{v₄} B] {H : E ⥤ B}
     refine ⟨(extendCone (F := F)).obj (liftLimit ((isLimitWhiskerEquiv F _).symm hc)), ?_⟩
     let i := liftedLimitMapsToOriginal (K := (F ⋙ G)) ((isLimitWhiskerEquiv F _).symm hc)
     refine ?_ ≪≫ ((extendCone (F := F)).mapIso i) ≪≫ ((conesEquiv F (G ⋙ H)).counitIso.app _)
-    exact Cones.ext (Iso.refl _)
+    exact Cone.ext (Iso.refl _)
 
 include F in
 theorem hasLimitsOfShape_of_initial [HasLimitsOfShape C E] : HasLimitsOfShape D E where
@@ -766,6 +761,7 @@ theorem reflectsLimitsOfShape_of_initial {B : Type u₄} [Category.{v₄} B] (H 
 include F in
 /-- If `H` creates limits of shape `C` and `F : C ⥤ D` is initial, then `H` creates limits of shape
 `D`. -/
+@[instance_reducible]
 def createsLimitsOfShapeOfInitial {B : Type u₄} [Category.{v₄} B] (H : E ⥤ B)
     [CreatesLimitsOfShape C H] : CreatesLimitsOfShape D H where
   CreatesLimit := createsLimitOfComp F
@@ -905,17 +901,35 @@ variable {C : Type u₁} [Category.{v₁} C] {c : C}
 
 lemma final_fromPUnit_of_isTerminal (hc : Limits.IsTerminal c) : (fromPUnit c).Final where
   out c' := by
-    letI : Inhabited (StructuredArrow c' (fromPUnit c)) := ⟨.mk (Y := default) (hc.from c')⟩
-    letI : Subsingleton (StructuredArrow c' (fromPUnit c)) :=
+    let : Inhabited (StructuredArrow c' (fromPUnit c)) := ⟨.mk (Y := default) (hc.from c')⟩
+    let : Subsingleton (StructuredArrow c' (fromPUnit c)) :=
       ⟨fun i j ↦ StructuredArrow.obj_ext _ _ (by cat_disch) (hc.hom_ext _ _)⟩
     infer_instance
 
 lemma initial_fromPUnit_of_isInitial (hc : Limits.IsInitial c) : (fromPUnit c).Initial where
   out c' := by
-    letI : Inhabited (CostructuredArrow (fromPUnit c) c') := ⟨.mk (Y := default) (hc.to c')⟩
-    letI : Subsingleton (CostructuredArrow (fromPUnit c) c') :=
+    let : Inhabited (CostructuredArrow (fromPUnit c) c') := ⟨.mk (Y := default) (hc.to c')⟩
+    let : Subsingleton (CostructuredArrow (fromPUnit c) c') :=
       ⟨fun i j ↦ CostructuredArrow.obj_ext _ _ (by cat_disch) (hc.hom_ext _ _)⟩
     infer_instance
+
+instance [HasTerminal C] {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D)
+    [PreservesLimit (Functor.empty.{0} C) F] : F.Final :=
+  have : (fromPUnit.{0} (⊤_ C)).Final := final_fromPUnit_of_isTerminal terminalIsTerminal
+  have : (fromPUnit.{0} (F.obj (⊤_ C))).Final := final_fromPUnit_of_isTerminal
+    (terminalIsTerminal.isTerminalObj F (⊤_ C))
+  have : ((fromPUnit.{0} (⊤_ C)) ⋙ F).Final := final_of_natIso (F := fromPUnit.{0} (F.obj (⊤_ C)))
+    (Discrete.natIso (fun _ => Iso.refl _))
+  final_of_final_comp (fromPUnit.{0} (⊤_ C)) F
+
+instance [HasInitial C] {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D)
+    [PreservesColimit (Functor.empty.{0} C) F] : F.Initial :=
+  have : (fromPUnit.{0} (⊥_ C)).Initial := initial_fromPUnit_of_isInitial initialIsInitial
+  have : (fromPUnit.{0} (F.obj (⊥_ C))).Initial := initial_fromPUnit_of_isInitial
+    (initialIsInitial.isInitialObj F (⊥_ C))
+  have : ((fromPUnit.{0} (⊥_ C)) ⋙ F).Initial := initial_of_natIso
+    (F := fromPUnit.{0} (F.obj (⊥_ C))) (Discrete.natIso (fun _ => Iso.refl _))
+  initial_of_initial_comp (fromPUnit.{0} (⊥_ C)) F
 
 end
 
@@ -937,16 +951,16 @@ instance (F : Cᵒᵖ ⥤ D) [Final F] : F.rightOp.Initial :=
 
 end
 
-
 end Functor
 
 section Filtered
-open Functor
+open CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 
-/-- Final functors preserve filteredness.
+/--
+Final functors preserve filteredness.
 
 This can be seen as a generalization of `IsFiltered.of_right_adjoint` (which states that right
 adjoints preserve filteredness), as right adjoints are always final, see `final_of_adjunction`.
@@ -963,7 +977,7 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
     · refine ⟨F.obj (IsFiltered.coeq q₁ q₂),
         Final.homToLift F Y ≫ F.map (q₁ ≫ IsFiltered.coeqHom q₁ q₂), ?_⟩
       conv_lhs => rw [IsFiltered.coeq_condition]
-      simp only [F.map_comp, ← reassoc_of% h, StructuredArrow.mk_hom_eq_self, Category.assoc]
+      simp [F.map_comp, ← reassoc_of% h]
     have h₀ : P (StructuredArrow.mk (f ≫ Final.homToLift F Y)) := ⟨_, 𝟙 _, 𝟙 _, by simp⟩
     refine isPreconnected_induction P ?_ ?_ h₀ _
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
@@ -971,9 +985,10 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
       refine ⟨W, q₄, q₂ ≫ q₃, ?_⟩
       rw [F.map_comp, ← reassoc_of% hq, ← F.map_comp, hq', F.map_comp, StructuredArrow.w_assoc]
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
-      exact ⟨Z, h.right ≫ q₁, q₂, by simp only [F.map_comp, StructuredArrow.w_assoc, hq]⟩
+      exact ⟨Z, h.right ≫ q₁, q₂, by simp [F.map_comp, hq]⟩
 
-/-- Final functors preserve filteredness.
+/--
+Final functors preserve filteredness.
 
 This can be seen as a generalization of `IsFiltered.of_right_adjoint` (which states that right
 adjoints preserve filteredness), as right adjoints are always final, see `final_of_adjunction`.
@@ -982,7 +997,8 @@ theorem IsFiltered.of_final (F : C ⥤ D) [Final F] [IsFiltered C] : IsFiltered 
 { IsFilteredOrEmpty.of_final F with
   nonempty := Nonempty.map F.obj IsFiltered.nonempty }
 
-/-- Initial functors preserve cofilteredness.
+/--
+Initial functors preserve cofilteredness.
 
 This can be seen as a generalization of `IsCofiltered.of_left_adjoint` (which states that left
 adjoints preserve cofilteredness), as right adjoints are always initial,
@@ -993,7 +1009,8 @@ theorem IsCofilteredOrEmpty.of_initial (F : C ⥤ D) [Initial F] [IsCofilteredOr
   have : IsFilteredOrEmpty Dᵒᵖ := IsFilteredOrEmpty.of_final F.op
   isCofilteredOrEmpty_of_isFilteredOrEmpty_op _
 
-/-- Initial functors preserve cofilteredness.
+/--
+Initial functors preserve cofilteredness.
 
 This can be seen as a generalization of `IsCofiltered.of_left_adjoint` (which states that left
 adjoints preserve cofilteredness), as right adjoints are always initial,
@@ -1011,7 +1028,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {E : Type u₃} [Category.{v₃} E]
 
-open Functor
+open CategoryTheory.Functor
 
 /-- The functor `StructuredArrow.pre X T S` is final if `T` is final. -/
 instance StructuredArrow.final_pre (T : C ⥤ D) [Final T] (S : D ⥤ E) (X : E) :
@@ -1035,8 +1052,9 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable (F : D ⥤ Cat) (G : C ⥤ D)
 
-open Functor
+open CategoryTheory.Functor
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A prefunctor mapping structured arrows on `G` to structured arrows on `pre F G` with their
 action on fibers being the identity. -/
 def Grothendieck.structuredArrowToStructuredArrowPre (d : D) (f : F.obj d) :
@@ -1045,21 +1063,24 @@ def Grothendieck.structuredArrowToStructuredArrowPre (d : D) (f : F.obj d) :
     (Grothendieck.Hom.mk (by exact X.hom) (by dsimp; exact 𝟙 _))
   map := fun g => StructuredArrow.homMk
     (Grothendieck.Hom.mk (by exact g.right)
-      (eqToHom (by dsimp; rw [← StructuredArrow.w g, map_comp, Cat.Hom.comp_obj])))
+      (eqToHom (by
+        dsimp +instances
+        rw [← StructuredArrow.w g, map_comp, Cat.Hom.comp_obj])))
     (by
       simp only [StructuredArrow.mk_right]
       generalize_proofs
       apply Grothendieck.ext <;> simp)
 
+set_option backward.isDefEq.respectTransparency false in
 instance Grothendieck.final_pre [hG : Final G] : (Grothendieck.pre F G).Final := by
   constructor
   rintro ⟨d, f⟩
   let ⟨u, c, g⟩ : Nonempty (StructuredArrow d G) := inferInstance
-  letI : Nonempty (StructuredArrow ⟨d, f⟩ (pre F G)) :=
+  let : Nonempty (StructuredArrow ⟨d, f⟩ (pre F G)) :=
     ⟨u, ⟨c, (F.map g).toFunctor.obj f⟩, ⟨(by exact g), (by exact 𝟙 _)⟩⟩
   apply zigzag_isConnected
   rintro ⟨⟨⟨⟩⟩, ⟨bi, fi⟩, ⟨gbi, gfi⟩⟩ ⟨⟨⟨⟩⟩, ⟨bj, fj⟩, ⟨gbj, gfj⟩⟩
-  dsimp at fj fi gfi gbi gbj gfj
+  dsimp +instances at fj fi gfi gbi gbj gfj
   apply Zigzag.trans (j₂ := StructuredArrow.mk (Y := ⟨bi, ((F.map gbi).toFunctor.obj f)⟩)
       (Grothendieck.Hom.mk gbi (𝟙 _)))
     (.of_zag (.inr ⟨StructuredArrow.homMk (Grothendieck.Hom.mk (by dsimp; exact 𝟙 _)
@@ -1073,6 +1094,8 @@ instance Grothendieck.final_pre [hG : Final G] : (Grothendieck.pre F G).Final :=
 
 open Limits
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- A natural transformation `α : F ⟶ G` between functors `F G : C ⥤ Cat` which is final on each
 fiber `(α.app X)` induces an equivalence of fiberwise colimits of `map α ⋙ H` and `H` for each
 functor `H : Grothendieck G ⥤ Type`. -/
@@ -1089,7 +1112,7 @@ def Grothendieck.fiberwiseColimitMapCompEquivalence {C : Type u₁} [Category.{v
         fiberwiseColimit_map, ιNatTrans, ιCompMap, Iso.trans_hom, Category.assoc, ι_colimMap_assoc,
         NatTrans.comp_app, whiskerRight_app, Functor.comp_map, Cat.Hom₂.eqToHom_toNatTrans,
         eqToHom_app, map_id, Category.comp_id, associator_hom_app, colimit.ι_pre_assoc,
-        HasColimit.isoOfNatIso_ι_hom_assoc, Iso.symm_hom, isoWhiskerRight_hom, associator_inv_app,
+        HasColimit.ι_isoOfNatIso_hom_assoc, Iso.symm_hom, isoWhiskerRight_hom, associator_inv_app,
         NatIso.ofComponents_hom_app, Iso.refl_hom, Final.ι_colimitIso_hom, Category.id_comp,
         Final.ι_colimitIso_hom_assoc, colimit.ι_pre]
       have := Functor.congr_obj congr($(α.naturality f).toFunctor) d
@@ -1097,6 +1120,8 @@ def Grothendieck.fiberwiseColimitMapCompEquivalence {C : Type u₁} [Category.{v
       congr
       apply eqToHom_heq_id_dom)
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- This is the small version of the more general lemma `Grothendieck.final_map` below. -/
 private lemma Grothendieck.final_map_small {C : Type u₁} [SmallCategory C] {F G : C ⥤ Cat.{u₁, u₁}}
     (α : F ⟶ G) [hα : ∀ X, Final (α.app X).toFunctor] : Final (map α) := by
@@ -1154,10 +1179,10 @@ theorem initial_ι {C : Type u₁} [Category.{v₁} C] (P : ObjectProperty C)
     P.ι.Initial := .mk <| fun d => by
   by_cases hd : P d
   · have : Nonempty (CostructuredArrow P.ι d) := ⟨⟨d, hd⟩, ⟨⟨⟩⟩, 𝟙 _⟩
-    refine zigzag_isConnected fun ⟨c₁, ⟨⟨⟩⟩, g₁⟩ ⟨c₂, ⟨⟨⟩⟩, g₂⟩ =>
-      Zigzag.trans (j₂ := ⟨⟨d, hd⟩, ⟨⟨⟩⟩, 𝟙 _⟩) (.of_hom ?_) (.of_inv ?_)
-    · exact CostructuredArrow.homMk (InducedCategory.homMk g₁)
-    · exact CostructuredArrow.homMk (InducedCategory.homMk g₂)
+    refine zigzag_isConnected (fun j₁ j₂ ↦ Zigzag.trans
+      (j₂ := by exact CostructuredArrow.mk (Y := ⟨d, hd⟩) (𝟙 _)) (.of_hom ?_) (.of_inv ?_))
+    · exact CostructuredArrow.homMk (InducedCategory.homMk j₁.hom)
+    · exact CostructuredArrow.homMk (InducedCategory.homMk j₂.hom)
   · exact h d hd
 
 end ObjectProperty
@@ -1178,7 +1203,7 @@ noncomputable def Limits.IsLimit.overPost {c : Cone D} (hc : IsLimit c) (j : J)
     Over.isLimitLiftCone _ _ _ _ _ <| (Functor.Initial.isLimitWhiskerEquiv _ _).symm hc
   refine IsLimit.equivOfNatIsoOfIso ?_ _ _ ?_ hc''
   · exact NatIso.ofComponents (fun k ↦ CategoryTheory.Over.isoMk (Iso.refl _))
-  · exact Cones.ext (Iso.refl _)
+  · exact Cone.ext (Iso.refl _)
 
 /-- If `Over j ⥤ J` is final, restricting a colimit cocone to the diagram below `j`,
 preserves the limit. -/
@@ -1192,7 +1217,7 @@ noncomputable def Limits.IsColimit.underPost {c : Cocone D} (hc : IsColimit c) (
     Under.isColimitLiftCocone _ _ _ _ _ <| (Functor.Final.isColimitWhiskerEquiv _ _).symm hc
   refine IsColimit.equivOfNatIsoOfIso ?_ _ _ ?_ hc''
   · exact NatIso.ofComponents (fun k ↦ CategoryTheory.Under.isoMk (Iso.refl _))
-  · exact Cocones.ext (Iso.refl _)
+  · exact Cocone.ext (Iso.refl _)
 
 end Restriction
 
@@ -1203,5 +1228,33 @@ instance {C₀ C : Type*} [Category* C₀] [Category* C]
     rw [isConnected_iff_of_equivalence
       (CostructuredArrow.costructuredArrowToOverEquivalence F Y)]
     infer_instance
+
+namespace ObjectProperty
+
+variable {C : Type*} [Category* C]
+
+@[simp]
+lemma final_ι_op_iff (P : ObjectProperty C) : P.op.ι.Final ↔ P.ι.Initial :=
+  ⟨fun _ ↦ Functor.initial_of_natIso
+    (show P.opEquivalence.inverse.rightOp ⋙ P.op.ι.leftOp ≅ P.ι from Iso.refl _),
+  fun _ ↦ Functor.final_of_natIso
+    (show P.opEquivalence.functor ⋙ P.ι.op ≅ P.op.ι from Iso.refl _)⟩
+
+@[simp]
+lemma initial_ι_op_iff (P : ObjectProperty C) : P.op.ι.Initial ↔ P.ι.Final :=
+  ⟨fun _ ↦ Functor.final_of_natIso
+    (show P.opEquivalence.inverse.rightOp ⋙ P.op.ι.leftOp ≅ P.ι from Iso.refl _),
+  fun _ ↦ Functor.initial_of_natIso
+    (show P.opEquivalence.functor ⋙ P.ι.op ≅ P.op.ι from Iso.refl _)⟩
+
+@[simp]
+lemma final_ι_unop_iff (P : ObjectProperty Cᵒᵖ) : P.unop.ι.Final ↔ P.ι.Initial :=
+  P.unop.initial_ι_op_iff.symm
+
+@[simp]
+lemma initial_ι_unop_iff (P : ObjectProperty Cᵒᵖ) : P.unop.ι.Initial ↔ P.ι.Final :=
+  P.unop.final_ι_op_iff.symm
+
+end ObjectProperty
 
 end CategoryTheory

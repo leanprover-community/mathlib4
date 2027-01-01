@@ -5,7 +5,7 @@ Authors: Jeremy Avigad, Yury Kudryashov, Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Synonym
+public import Mathlib.Order.OrderDual
 
 /-!
 # Minimal/maximal and bottom/top elements
@@ -15,10 +15,10 @@ saying that there are no such elements.
 
 ## Predicates
 
-* `IsBot`: An element is *bottom* if all elements are greater than it.
-* `IsTop`: An element is *top* if all elements are less than it.
-* `IsMin`: An element is *minimal* if no element is strictly less than it.
-* `IsMax`: An element is *maximal* if no element is strictly greater than it.
+* `IsBot`: An element is _bottom_ if all elements are greater than it.
+* `IsTop`: An element is _top_ if all elements are less than it.
+* `IsMin`: An element is _minimal_ if no element is strictly less than it.
+* `IsMax`: An element is _maximal_ if no element is strictly greater than it.
 
 See also `isBot_iff_isMin` and `isTop_iff_isMax` for the equivalences in a (co)directed order.
 
@@ -32,7 +32,6 @@ See also `isBot_iff_isMin` and `isTop_iff_isMax` for the equivalences in a (co)d
 
 @[expose] public section
 
-
 open OrderDual
 
 universe u v
@@ -40,34 +39,35 @@ universe u v
 variable {α β : Type*}
 
 /-- Order without bottom elements. -/
+@[mk_iff noBotOrder_iff']
 class NoBotOrder (α : Type*) [LE α] : Prop where
   /-- For each term `a`, there is some `b` which is either incomparable or strictly smaller. -/
   exists_not_ge (a : α) : ∃ b, ¬a ≤ b
 
 /-- Order without top elements. -/
-@[to_dual]
+@[to_dual, mk_iff noTopOrder_iff']
 class NoTopOrder (α : Type*) [LE α] : Prop where
   /-- For each term `a`, there is some `b` which is either incomparable or strictly larger. -/
   exists_not_le (a : α) : ∃ b, ¬b ≤ a
 
 /-- Order without minimal elements. Sometimes called coinitial or dense. -/
+@[mk_iff noMinOrder_iff']
 class NoMinOrder (α : Type*) [LT α] : Prop where
   /-- For each term `a`, there is some strictly smaller `b`. -/
   exists_lt (a : α) : ∃ b, b < a
 
 /-- Order without maximal elements. Sometimes called cofinal. -/
-@[to_dual]
+@[to_dual, mk_iff noMaxOrder_iff']
 class NoMaxOrder (α : Type*) [LT α] : Prop where
   /-- For each term `a`, there is some strictly greater `b`. -/
   exists_gt (a : α) : ∃ b, a < b
 
 export NoBotOrder (exists_not_ge)
-
 export NoTopOrder (exists_not_le)
-
 export NoMinOrder (exists_lt)
-
 export NoMaxOrder (exists_gt)
+
+attribute [to_dual existing] noBotOrder_iff' noMinOrder_iff'
 
 @[to_dual nonempty_gt]
 instance nonempty_lt [LT α] [NoMinOrder α] (a : α) : Nonempty { x // x < a } :=
@@ -147,6 +147,10 @@ conversion. -/]
 def IsMin (a : α) : Prop :=
   ∀ ⦃b⦄, b ≤ a → a ≤ b
 
+@[to_dual]
+theorem noBotOrder_iff : NoBotOrder α ↔ ∀ x : α, ¬ IsBot x := by
+  simp_rw [noBotOrder_iff', IsBot, not_forall]
+
 @[to_dual (attr := simp)]
 theorem not_isBot [NoBotOrder α] (a : α) : ¬IsBot a := fun h =>
   let ⟨_, hb⟩ := exists_not_ge a
@@ -193,6 +197,10 @@ end LE
 section Preorder
 
 variable [Preorder α] {a b : α}
+
+@[to_dual]
+theorem noMinOrder_iff : NoMinOrder α ↔ ∀ x : α, ¬ IsMin x := by
+  simp [noMinOrder_iff', IsMin, lt_iff_le_not_ge]
 
 @[to_dual]
 theorem IsBot.mono (ha : IsBot a) (h : b ≤ a) : IsBot b := fun _ => h.trans <| ha _
@@ -270,7 +278,9 @@ end PartialOrder
 
 section Prod
 
-variable [Preorder α] [Preorder β] {a : α} {b : β} {x : α × β}
+section LE
+
+variable [LE α] [LE β] {a : α} {b : β} {x : α × β}
 
 @[to_dual]
 theorem IsBot.prodMk (ha : IsBot a) (hb : IsBot b) : IsBot (a, b) := fun _ => ⟨ha _, hb _⟩
@@ -285,6 +295,16 @@ theorem IsBot.fst (hx : IsBot x) : IsBot x.1 := fun c => (hx (c, x.2)).1
 theorem IsBot.snd (hx : IsBot x) : IsBot x.2 := fun c => (hx (x.1, c)).2
 
 @[to_dual]
+theorem Prod.isBot_iff : IsBot x ↔ IsBot x.1 ∧ IsBot x.2 :=
+  ⟨fun hx => ⟨hx.fst, hx.snd⟩, fun h => h.1.prodMk h.2⟩
+
+end LE
+
+section Preorder
+
+variable [Preorder α] [Preorder β] {x : α × β}
+
+@[to_dual]
 theorem IsMin.fst (hx : IsMin x) : IsMin x.1 :=
   fun c hc => (hx <| show (c, x.2) ≤ x from (and_iff_left le_rfl).2 hc).1
 
@@ -293,11 +313,9 @@ theorem IsMin.snd (hx : IsMin x) : IsMin x.2 :=
   fun c hc => (hx <| show (x.1, c) ≤ x from (and_iff_right le_rfl).2 hc).2
 
 @[to_dual]
-theorem Prod.isBot_iff : IsBot x ↔ IsBot x.1 ∧ IsBot x.2 :=
-  ⟨fun hx => ⟨hx.fst, hx.snd⟩, fun h => h.1.prodMk h.2⟩
-
-@[to_dual]
 theorem Prod.isMin_iff : IsMin x ↔ IsMin x.1 ∧ IsMin x.2 :=
   ⟨fun hx => ⟨hx.fst, hx.snd⟩, fun h => h.1.prodMk h.2⟩
+
+end Preorder
 
 end Prod

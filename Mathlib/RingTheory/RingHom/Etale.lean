@@ -5,8 +5,9 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.RingTheory.RingHom.Unramified
+public import Mathlib.RingTheory.Smooth.Fiber
+public import Mathlib.RingTheory.Smooth.Flat
 
 /-!
 # Étale ring homomorphisms
@@ -79,4 +80,20 @@ lemma Etale.stableUnderComposition : StableUnderComposition Etale := by
   rw [eq_formallyUnramified_and_smooth]
   exact FormallyUnramified.stableUnderComposition.and Smooth.stableUnderComposition
 
+lemma Etale.iff_flat_and_formallyUnramified {f : R →+* S} :
+    f.Etale ↔ f.Flat ∧ f.FormallyUnramified ∧ f.FinitePresentation := by
+  algebraize [f]
+  simp_rw [← f.algebraMap_toAlgebra, RingHom.etale_algebraMap, RingHom.flat_algebraMap_iff,
+    RingHom.formallyUnramified_algebraMap, RingHom.finitePresentation_algebraMap]
+  exact ⟨fun h ↦ ⟨inferInstance, inferInstance, inferInstance⟩,
+    fun ⟨_, _, _⟩ ↦ .of_formallyUnramified_of_flat⟩
+
 end RingHom
+
+open TensorProduct in
+lemma Algebra.Etale.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      Algebra.Etale (Localization.Away r) (Localization.Away r ⊗[R] S)) :
+    Algebra.Etale R S := by
+  simp_rw [← RingHom.etale_algebraMap] at H ⊢
+  exact RingHom.Etale.ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.Etale.respectsIso H

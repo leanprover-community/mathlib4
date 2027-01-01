@@ -6,7 +6,6 @@ Authors: Bhavik Mehta, Daniel Weber
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.Finset.Density
 
 /-!
@@ -14,8 +13,6 @@ public import Mathlib.Data.Finset.Density
 -/
 
 public section
-
-open Fintype
 
 variable {ι K : Type*} [DivisionSemiring K]
 
@@ -33,7 +30,8 @@ variable {α β : Type*} [Fintype β]
 
 @[simp]
 lemma dens_disjiUnion (s : Finset α) (t : α → Finset β) (h) :
-    (s.disjiUnion t h).dens = ∑ a ∈ s, (t a).dens := by simp [dens, sum_div]
+    (s.disjiUnion t h).dens = ∑ a ∈ s, (t a).dens := by
+  simp [dens, sum_div]
 
 variable {s : Finset α} {t : α → Finset β}
 

@@ -6,7 +6,8 @@ Authors: Reid Barton
 module
 
 public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Order.Interval.Set.Basic
+
+import Mathlib.Order.Interval.Set.Basic
 
 /-!
 # Infinitude of intervals
@@ -16,19 +17,9 @@ in orders that are unbounded on the appropriate side. We also prove that an unbo
 preorder is an infinite type.
 -/
 
-@[expose] public section
-
+public section
 
 variable {α : Type*} [Preorder α]
-
-/-- A nonempty preorder with no maximal element is infinite. -/
-instance NoMaxOrder.infinite [Nonempty α] [NoMaxOrder α] : Infinite α :=
-  let ⟨f, hf⟩ := Nat.exists_strictMono α
-  Infinite.of_injective f hf.injective
-
-/-- A nonempty preorder with no minimal element is infinite. -/
-instance NoMinOrder.infinite [Nonempty α] [NoMinOrder α] : Infinite α :=
-  @NoMaxOrder.infinite αᵒᵈ _ _ _
 
 namespace Set
 

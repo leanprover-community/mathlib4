@@ -5,8 +5,8 @@ Authors: Patrick Massot, Floris van Doorn, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Order.Filter.Lift
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.Lift
 
 /-!
 # The filter of small sets
@@ -24,8 +24,6 @@ then saying that `fun i ↦ support (f i)` tendsto `(𝓝 0).smallSets` is a way
 assert_not_exists Set.Finite
 
 @[expose] public section
-
-open Filter
 
 open Set
 
@@ -104,7 +102,7 @@ theorem frequently_smallSets_mem (l : Filter α) : ∃ᶠ s in l.smallSets, s �
 theorem frequently_smallSets' {α : Type*} {l : Filter α} {p : Set α → Prop}
     (hp : ∀ ⦃s t : Set α⦄, s ⊆ t → p s → p t) :
     (∃ᶠ s in l.smallSets, p s) ↔ ∀ t ∈ l, p t := by
-  convert not_iff_not.mpr <| l.eventually_smallSets' (p := (¬ p ·)) (by tauto)
+  convert! not_iff_not.mpr <| l.eventually_smallSets' (p := (¬p ·)) (by tauto)
   simp
 
 theorem HasBasis.frequently_smallSets {α : Type*} {ι : Sort*} {p : ι → Prop} {l : Filter α}
@@ -127,7 +125,7 @@ theorem HasAntitoneBasis.tendsto_smallSets {ι} [Preorder ι] {s : ι → Set α
     (hl : l.HasAntitoneBasis s) : Tendsto s atTop l.smallSets :=
   tendsto_smallSets_iff.2 fun _t ht => hl.eventually_subset ht
 
-@[mono]
+@[gcongr, mono]
 theorem monotone_smallSets : Monotone (@smallSets α) :=
   monotone_lift' monotone_id monotone_const
 
@@ -172,7 +170,7 @@ theorem Tendsto.smallSets_mono {s t : α → Set β} (ht : Tendsto t la lb.small
   rw [tendsto_smallSets_iff] at ht ⊢
   exact fun u hu => (ht u hu).mp (hst.mono fun _ hst ht => hst.trans ht)
 
-/-- Generalized **squeeze theorem** (also known as **sandwich theorem**). If `s : α → Set β` is a
+/-- Generalized *squeeze theorem* (also known as *sandwich theorem*). If `s : α → Set β` is a
 family of sets that tends to `Filter.smallSets lb` along `la` and `f : α → β` is a function such
 that `f x ∈ s x` eventually along `la`, then `f` tends to `lb` along `la`.
 

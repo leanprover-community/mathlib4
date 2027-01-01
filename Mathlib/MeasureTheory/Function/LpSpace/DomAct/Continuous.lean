@@ -6,8 +6,9 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 public import Mathlib.Topology.Algebra.Constructions.DomMulAct
+
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 
 /-!
 # Continuity of the action of `Mᵈᵐᵃ` on `MeasureSpace.Lp E p μ`
@@ -33,16 +34,15 @@ and `μ` is the Haar measure.
 measure theory, group action, domain action, continuous action, Lp space
 -/
 
-@[expose] public section
+public section
 
 open scoped ENNReal
-open DomMulAct
 
 namespace MeasureTheory
 
 variable {X M E : Type*}
   [TopologicalSpace X] [R1Space X] [MeasurableSpace X] [BorelSpace X]
-  [Monoid M] [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
+  [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
   [SMul M X] [ContinuousSMul M X]
   [NormedAddCommGroup E]
   {μ : Measure X} [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]

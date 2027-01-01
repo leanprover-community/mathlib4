@@ -5,9 +5,9 @@ Authors: Daniel Morrison, Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Data.Finite.Card
-public import Mathlib.Data.Set.Card
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+import Mathlib.Data.ENat.Lattice
 
 /-! # Combinations
 
@@ -19,32 +19,33 @@ Combinations in a type are finite subsets of given cardinality.
 
 * `Set.powersetCard.card` proves that the `Nat.card`-cardinality
   of this set is equal to `(Nat.card α).choose n`.
-
 -/
 
 @[expose] public section
 
 variable (α : Type*)
 
-/-- The type of combinations of `n` elements of a type `α`.
+/--
+The type of combinations of `n` elements of a type `α`.
 
-See also `Finset.powersetCard`. -/
+See also `Finset.powersetCard`.
+-/
 def Set.powersetCard (n : ℕ) := {s : Finset α | s.card = n}
 
 variable {α} {n : ℕ}
 
 namespace Set.powersetCard
 
-open Finset Set Function
+open Finset
 
 @[simp]
 theorem mem_iff {s : Finset α} :
     s ∈ powersetCard α n ↔ s.card = n := by
-  rw [powersetCard, Set.mem_setOf_eq]
+  rw [powersetCard, Set.mem_ofPred_eq]
 
 instance : SetLike (powersetCard α n) α := SetLike.instSubtype
 
-instance : PartialOrder (Set.powersetCard α n) := .ofSetLike (Set.powersetCard α n) α
+instance : PartialOrder (Set.powersetCard α n) := .ofSetLike (Set.powersetCard α n)
 
 @[simp]
 theorem coe_coe {s : powersetCard α n} :
@@ -58,6 +59,17 @@ theorem card_eq (s : Set.powersetCard α n) : (s : Finset α).card = n := s.prop
 @[simp]
 theorem ncard_eq (s : Set.powersetCard α n) : (s : Set α).ncard = n := by
   rw [← coe_coe, Set.ncard_coe_finset, s.prop]
+
+@[simp]
+theorem natCard_eq (s : Set.powersetCard α n) : Nat.card s = n := by simp [Nat.card_eq_finsetCard]
+
+theorem nonempty_iff : Nonempty (Set.powersetCard α n) ↔ n ≤ ENat.card α := by
+  refine ⟨fun ⟨s⟩ ↦ ?_, fun h ↦ ?_⟩
+  · rw [← card_eq s, ← encard_coe_eq_coe_finsetCard]
+    exact encard_le_card
+  · obtain ⟨t, -, ht⟩ := exists_subset_encard_eq (s := Set.univ) (k := n) (by simpa)
+    exact ⟨⟨(finite_of_encard_eq_coe ht).toFinset, by
+      rwa [mem_iff, ← ENat.natCast_inj, ← Set.Finite.encard_eq_coe_toFinset_card]⟩⟩
 
 theorem coe_nonempty_iff {s : Set.powersetCard α n} :
     (s : Set α).Nonempty ↔ 1 ≤ n := by
@@ -73,13 +85,13 @@ theorem eq_iff_subset {s t : Set.powersetCard α n} : s = t ↔ (s : Finset α) 
 theorem exists_mem_notMem (hn : 1 ≤ n) (hα : n < ENat.card α) {a b : α} (hab : a ≠ b) :
     ∃ s : powersetCard α n, a ∈ s ∧ b ∉ s := by
   have ha' : n ≤ Set.encard {b}ᶜ := by
-    rwa [← (Set.encard_add_encard_compl {b}).trans (Set.encard_univ α), Set.encard_singleton,
-      add_comm, ENat.lt_add_one_iff' (ENat.coe_ne_top n)] at hα
+    rwa [← encard_add_encard_compl, encard_singleton, add_comm,
+      ENat.lt_add_one_iff' (ENat.natCast_ne_top n)] at hα
   obtain ⟨s, has, has', hs⟩ :=
     Set.exists_superset_subset_encard_eq (s := {a}) (by simp [Ne.symm hab]) (by simpa) ha'
   have : Set.Finite s := Set.finite_of_encard_eq_coe hs
   exact ⟨⟨Set.Finite.toFinset this, by
-    rwa [mem_iff, ← ENat.coe_inj, ← this.encard_eq_coe_toFinset_card]⟩,
+    rwa [mem_iff, ← ENat.natCast_inj, ← this.encard_eq_coe_toFinset_card]⟩,
       by simpa using has, by simpa using has'⟩
 
 theorem exists_mem_notMem_iff_ne (s t : Set.powersetCard α n) : s ≠ t ↔ ∃ a ∈ s, a ∉ t := by
@@ -111,6 +123,15 @@ lemma val_map (f : α ↪ β) (s : powersetCard α n) : Subtype.val (map n f s) 
 end map
 
 section of
+
+/-- The coercion of a finite set to its corresponding element of `Set.powersetCard`. -/
+def ofCard {s : Finset α} (s_card : s.card = n) : powersetCard α n := ⟨s, mem_iff.mpr s_card⟩
+
+@[simp]
+lemma val_ofCard {s : Finset α} (s_card : s.card = n) : Subtype.val (ofCard s_card) = s := rfl
+
+@[simp]
+lemma ofCard_coe {s : powersetCard α n} (h) : ofCard (s := s.val) h = s := rfl
 
 /-- The equivalence sending `a : α` to the singleton `{a}`. -/
 noncomputable def ofSingleton : α ≃ powersetCard α 1 where
@@ -155,8 +176,8 @@ variable [DecidableEq α] [Fintype α] {m : ℕ} (hm : m + n = Fintype.card α)
 
 /-- Complement of `Finset`s as an equivalence on `Set.powersetCard`. -/
 def compl : powersetCard α n ≃ powersetCard α m where
-  toFun s := ⟨(sᶜ : Finset α), by simp [Finset.card_compl, mem_iff.mp s.2]; omega⟩
-  invFun t := ⟨(tᶜ : Finset α), by simp [Finset.card_compl, mem_iff.mp t.2]; omega⟩
+  toFun s := ⟨sᶜ, by lia [mem_iff, card_compl]⟩
+  invFun t := ⟨tᶜ, by lia [mem_iff, card_compl]⟩
   left_inv s := by simp
   right_inv t := by simp
 
@@ -174,7 +195,31 @@ theorem mem_compl {s : powersetCard α n} {a : α} :
 
 theorem compl_symm : (compl hm).symm = compl ((n.add_comm m).trans hm) := rfl
 
+variable (hm) in
+lemma disjoint_iff_eq_compl {s : powersetCard α m} {t : powersetCard α n} :
+    Disjoint s.val t.val ↔ s = powersetCard.compl hm t := by
+  rw [powersetCard.eq_iff_subset, powersetCard.coe_compl, Finset.subset_compl_iff_disjoint_right]
+
 end compl
+
+section disjUnion
+
+variable {m : ℕ} {s : powersetCard α m} {t : powersetCard α n} (hst : Disjoint s.val t.val)
+
+/-- The disjoint union of two `powersetCard`s. -/
+def disjUnion : powersetCard α (m + n) :=
+  ⟨s.val.disjUnion t hst, by rw [mem_iff, Finset.card_disjUnion, card_eq s, card_eq t]⟩
+
+variable {hst}
+
+@[simp]
+theorem coe_disjUnion : (disjUnion hst : Finset α) = s.val.disjUnion t hst := rfl
+
+@[simp]
+theorem mem_disjUnion {a : α} : a ∈ disjUnion hst ↔ a ∈ s ∨ a ∈ t :=
+  Finset.mem_disjUnion (h := hst)
+
+end disjUnion
 
 variable (α n)
 
@@ -212,10 +257,9 @@ instance instInfinite [NeZero n] [Infinite α] : Infinite (powersetCard α n) :=
 
 protected theorem card :
     Nat.card (powersetCard α n) = (Nat.card α).choose n := by
-  classical
   cases fintypeOrInfinite α
-  · simp [coe_finset]
-  · rcases n with _ | n
+  · simp [coe_finset, Nat.card_eq_fintype_card]
+  · rcases n with - | n
     · simp [powersetCard]
     · rw [Nat.card_eq_zero_of_infinite (α := α), Nat.choose_zero_succ]
       exact Nat.card_eq_zero_of_infinite
@@ -248,14 +292,32 @@ theorem nontrivial' (h1 : 0 < n) (h2 : n < Nat.card α) :
   simp [ENat.card_eq_coe_natCard α, h2]
 
 @[simp]
-theorem eq_empty_iff [Finite α] :
-    powersetCard α n = ∅ ↔ Nat.card α < n := by
-  rw [← Set.ncard_eq_zero, ← _root_.Nat.card_coe_set_eq, powersetCard.card, Nat.choose_eq_zero_iff]
+theorem eq_empty_iff : powersetCard α n = ∅ ↔ ENat.card α < n := by
+  rw [← not_nonempty_iff_eq_empty', nonempty_iff, not_le]
 
-theorem nontrivial_iff [Finite α] :
-    Nontrivial (powersetCard α n) ↔ 0 < n ∧ n < Nat.card α := by
-  rw [← Finite.one_lt_card_iff_nontrivial, powersetCard.card, Nat.one_lt_iff_ne_zero_and_ne_one,
-    ne_eq, Nat.choose_eq_zero_iff, ne_eq, Nat.choose_eq_one_iff]
-  grind
+theorem nontrivial_iff : Nontrivial (powersetCard α n) ↔ 0 < n ∧ n < ENat.card α := by
+  cases finite_or_infinite α
+  · rw [ENat.card_eq_coe_natCard, Nat.cast_lt, ← Finite.one_lt_card_iff_nontrivial,
+      powersetCard.card, Nat.one_lt_iff_ne_zero_and_ne_one, ne_eq, Nat.choose_eq_zero_iff, ne_eq,
+      Nat.choose_eq_one_iff]
+    grind
+  · refine ⟨fun h ↦ ⟨Nat.pos_of_ne_zero ?_, by simp⟩, fun h ↦ nontrivial h.1 h.2⟩
+    rintro rfl
+    obtain ⟨s, t, hst⟩ := exists_pair_ne (powersetCard α 0)
+    exact hst <| Subtype.ext <|
+      (Finset.card_eq_zero.mp (card_eq s)).trans (Finset.card_eq_zero.mp (card_eq t)).symm
+
+/-- The bijection between the product of `(n : ℕ)` and the finsets of `α` of cardinality `n` and
+`Finset α`. -/
+def prodEquiv : (n : ℕ) × (powersetCard α n) ≃ Finset α where
+  toFun x := x.2
+  invFun x := ⟨x.card, ⟨x, rfl⟩⟩
+  left_inv x := by ext <;> simp
+
+@[simp]
+lemma prodEquiv_apply (x : (n : ℕ) × (powersetCard α n)) : prodEquiv x = x.2 := rfl
+
+@[simp]
+lemma prodEquiv_symm_apply (s : Finset α) : prodEquiv.symm s = ⟨s.card, ofCard rfl⟩ := rfl
 
 end Set.powersetCard

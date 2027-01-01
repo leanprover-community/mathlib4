@@ -59,12 +59,12 @@ variable [DistribMulAction M A]
 /-- The action on an additive submonoid corresponding to applying the action to every element.
 
 This is available as an instance in the `Pointwise` locale. -/
+@[instance_reducible]
 protected def pointwiseMulAction : MulAction M (AddSubmonoid A) where
   smul a S := S.map (DistribMulAction.toAddMonoidEnd _ A a)
   one_smul S :=
-    (congr_arg (fun f : AddMonoid.End A => S.map f) (map_one _)).trans S.map_id
-  mul_smul _ _ S :=
-    (congr_arg (fun f : AddMonoid.End A => S.map f) (map_mul _ _ _)).trans (S.map_map _ _).symm
+    congr(S.map $(map_one _)).trans S.map_id
+  mul_smul _ _ S := congr(S.map $(map_mul ..)).trans (S.map_map _ _).symm
 
 scoped[Pointwise] attribute [instance] AddSubmonoid.pointwiseMulAction
 
@@ -86,7 +86,7 @@ lemma smul_sup (m : M) (S T : AddSubmonoid A) : m • (S ⊔ T) = m • S ⊔ m 
 
 @[simp]
 lemma smul_closure (m : M) (s : Set A) : m • closure s = closure (m • s) :=
-  AddMonoidHom.map_mclosure _ _
+  map_closure _ _
 
 lemma pointwise_isCentralScalar [DistribMulAction Mᵐᵒᵖ A] [IsCentralScalar M A] :
     IsCentralScalar M (AddSubmonoid A) :=

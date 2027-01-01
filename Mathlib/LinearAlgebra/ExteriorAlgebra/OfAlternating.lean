@@ -21,11 +21,9 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 * `ExteriorAlgebra.lhom_ext`: linear maps from the exterior algebra agree if they agree on the
   exterior powers.
-
 -/
 
 @[expose] public section
-
 
 variable {R M N N' : Type*}
 variable [CommRing R] [AddCommGroup M] [AddCommGroup N] [AddCommGroup N']
@@ -56,12 +54,13 @@ def liftAlternating : (∀ i, M [⋀^Fin i]→ₗ[R] N) →ₗ[R] ExteriorAlgebr
     all_goals
       ext i : 1
       simp only [map_smul, map_add, Pi.add_apply, Pi.smul_apply, AlternatingMap.curryLeft_add,
-        AlternatingMap.curryLeft_smul, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply]
+        AlternatingMap.curryLeft_smul, map_add, map_smul, add_apply, smul_apply]
   · -- when applied twice with the same `m`, this recursive step produces 0
     intro m x
     ext
     simp
 
+set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem liftAlternating_ι (f : ∀ i, M [⋀^Fin i]→ₗ[R] N) (m : M) :
     liftAlternating (R := R) (M := M) (N := N) f (ι R m) = f 1 ![m] := by
@@ -77,6 +76,7 @@ theorem liftAlternating_ι_mul (f : ∀ i, M [⋀^Fin i]→ₗ[R] N) (m : M)
   rw [foldl_mul, foldl_ι]
   rfl
 
+set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem liftAlternating_one (f : ∀ i, M [⋀^Fin i]→ₗ[R] N) :
     liftAlternating (R := R) (M := M) (N := N) f (1 : ExteriorAlgebra R M) = f 0 0 := by
@@ -147,7 +147,7 @@ def liftAlternatingEquiv : (∀ i, M [⋀^Fin i]→ₗ[R] N) ≃ₗ[R] ExteriorA
 /-- To show that two linear maps from the exterior algebra agree, it suffices to show they agree on
 the exterior powers.
 
-See note [partially-applied ext lemmas] -/
+See {library_note}`partially-applied ext lemmas` -/
 @[ext]
 theorem lhom_ext ⦃f g : ExteriorAlgebra R M →ₗ[R] N⦄
     (h : ∀ i, f.compAlternatingMap (ιMulti R i) = g.compAlternatingMap (ιMulti R i)) : f = g :=

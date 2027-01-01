@@ -20,12 +20,12 @@ of `Frac S`. In particular, if `S` is a Dedekind domain, then `T` is also a Dede
 ## Technical notes
 
 * Many instances are proved about the `IntermediateField.normalClosure` of the extension
-`Frac S / Frac R` inside the `AlgebraicClosure` of `Frac S`. However these are only needed for the
-construction of `T` and to prove some results about it. Therefore, these instances are local.
+  `Frac S / Frac R` inside the `AlgebraicClosure` of `Frac S`. However these are only needed for the
+  construction of `T` and to prove some results about it. Therefore, these instances are local.
 * `Ring.NormalClosure` is defined as a type rather than a `Subalgebra` for performance reasons
-(and thus we need to provide explicit instances for it). Although defining it as a `Subalgebra`
-does not cause timeouts in this file, it does slow down considerably its compilation and
-does trigger timeouts in applications.
+  (and thus we need to provide explicit instances for it). Although defining it as a `Subalgebra`
+  does not cause timeouts in this file, it does slow down considerably its compilation and
+  does trigger timeouts in applications.
 -/
 
 @[expose] public section
@@ -48,7 +48,6 @@ local notation3 "K" => FractionRing R
 local notation3 "L" => FractionRing S
 local notation3 "E" => IntermediateField.normalClosure (FractionRing R) (FractionRing S)
     (AlgebraicClosure (FractionRing S))
-
 
 /--
 This is a local instance since it is only used in this file to construct `Ring.NormalClosure`.
@@ -111,7 +110,7 @@ local instance : IsFractionRing T E :=
 instance : IsIntegrallyClosed T :=
   integralClosure.isIntegrallyClosedOfFiniteExtension L
 
-variable [PerfectField (FractionRing R)]
+variable [Algebra.IsSeparable (FractionRing R) (FractionRing S)]
 
 local instance : Algebra.IsSeparable L E :=
   Algebra.isSeparable_tower_top_of_isSeparable K L E
@@ -121,10 +120,12 @@ instance : IsGalois K (FractionRing T) := by
     (f := (FractionRing.algEquiv R K).symm.toRingEquiv)
     (g := (FractionRing.algEquiv T E).symm.toRingEquiv) ?_
   ext
-  simpa using IsFractionRing.algEquiv_commutes (FractionRing.algEquiv R K).symm
+  simpa using! IsFractionRing.algEquiv_commutes (FractionRing.algEquiv R K).symm
     (FractionRing.algEquiv T E).symm _
 
 variable [IsDedekindDomain S]
+
+set_option linter.overlappingInstances false
 
 instance : Module.Finite S T :=
   IsIntegralClosure.finite S L E T

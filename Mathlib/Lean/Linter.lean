@@ -7,6 +7,7 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.Linter.Basic
+
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
@@ -17,7 +18,7 @@ import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 public meta section
 
-open Lean Elab Command Linter
+open Lean Elab Command
 
 namespace Lean.Linter
 

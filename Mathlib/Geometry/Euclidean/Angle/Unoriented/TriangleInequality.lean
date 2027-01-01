@@ -5,7 +5,6 @@ Authors: Ilmārs Cīrulis, Alex Meiburg, Jovan Gerbscheid
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
 import Mathlib.Geometry.Euclidean.Triangle
@@ -16,7 +15,6 @@ import Mathlib.Geometry.Euclidean.Triangle
 This file contains the proof that angles obey the triangle inequality.
 -/
 
-open InnerProductGeometry
 open NormedSpace
 
 open scoped Real NNReal RealInnerProductSpace
@@ -37,8 +35,6 @@ lemma inner_ortho_nonneg {x y : V} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) : 0 ≤
   rw [ortho_eq_sub_inner x hy, inner_sub_right,
     inner_self_eq_one_of_norm_eq_one hx, real_inner_smul_right, real_inner_comm, sub_nonneg]
   grw [← sq, sq_le_one_iff_abs_le_one, abs_real_inner_le_norm, hx, hy, one_mul]
-
-@[deprecated (since := "2025-12-20")] alias inner_ortho_nonneg_of_norm_eq_one := inner_ortho_nonneg
 
 lemma inner_normalize_ortho (x y : V) : ⟪y, normalize (ortho y x)⟫ = 0 := by
   simp only [NormedSpace.normalize, real_inner_smul_right, mul_eq_zero, inv_eq_zero, norm_eq_zero]
@@ -91,10 +87,10 @@ lemma angle_le_angle_add_angle_aux :
   · simp [hxy, real_inner_comm, ← sub_eq_zero]
   rw [NormedSpace.normalize, real_inner_smul_right, inner_sub_right, real_inner_smul_right,
     real_inner_self_eq_norm_sq, hx, real_inner_comm y, ← sq, mul_smul, ← smul_assoc]
-  norm_num
+  simp only [one_pow, smul_eq_mul]
   have H : 1 - ⟪x, y⟫ ^ 2 ≠ 0 := by
     rw [sub_ne_zero, ne_comm, sq_ne_one_iff]
-    constructor <;> contrapose! hxy
+    constructor <;> contrapose hxy
     · rw [inner_eq_one_iff_of_norm_eq_one hx hy] at hxy
       simp [hy, hxy]
     · rw [inner_eq_neg_one_iff_of_norm_eq_one hx hy] at hxy
@@ -123,7 +119,7 @@ lemma angle_le_angle_add_angle_of_norm_eq_one : angle x z ≤ angle x y + angle 
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
     real_inner_comm y (normalize _), real_inner_self_eq_norm_sq, hy, angle_comm z y,
     inner_normalize_ortho] at H1
-  norm_num at H1
+  simp only [one_pow, mul_one, mul_zero, add_zero, zero_add] at H1
   rw [mul_comm (Real.cos (angle y z))] at H1
   rw [Real.cos_add, ← inner_eq_cos_angle_of_norm_eq_one hx hz, H1]
   have H2 : -1 ≤ ⟪normalize (ortho y x), normalize (ortho y z)⟫ := by
@@ -169,7 +165,7 @@ lemma angle_expression_of_angle_eq_angle_sum :
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
              real_inner_comm y (normalize _), real_inner_self_eq_norm_sq, hy, angle_comm z y,
              inner_normalize_ortho] at H6
-  norm_num at H6
+  simp only [one_pow, mul_one, mul_zero, add_zero, zero_add] at H6
   rw [inner_eq_cos_angle_of_norm_eq_one hx hz, H0, Real.cos_add] at H6
   ring_nf at H6
   have Hw : Real.sin (angle x y) * Real.sin (angle y z) ≠ 0 := by
@@ -189,8 +185,7 @@ lemma angle_expression_of_angle_eq_angle_sum :
 
 end UnitVectorAngles
 
-
-/-- **Triangle inequality** for angles between vectors. -/
+/-- *Triangle inequality* for angles between vectors. -/
 public theorem angle_le_angle_add_angle (x y z : V) :
     angle x z ≤ angle x y + angle y z := by
   by_cases hx : x = 0
@@ -208,7 +203,7 @@ public theorem angle_eq_angle_add_add_angle_add_of_mem_span {x y z : V} (hy : y 
     (h_mem : y ∈ Submodule.span ℝ≥0 {x, z}) : angle x z = angle x y + angle y z := by
   rw [Submodule.mem_span_pair] at h_mem
   obtain ⟨kx, kz, rfl⟩ := h_mem
-  rcases (zero_le kx).eq_or_lt with rfl | hkx <;> rcases (zero_le kz).eq_or_lt with rfl | hkz
+  rcases eq_zero_or_pos kx with rfl | hkx <;> rcases eq_zero_or_pos kz with rfl | hkz
   · simp at hy
   · simp_all [NNReal.smul_def]
   · simp_all [NNReal.smul_def]
@@ -238,7 +233,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hxz₂ : angle x z = 0
     · have hxy : angle x y = 0 := by grind [angle_nonneg]
       rw [angle_eq_zero_iff] at hxy hxz₂
-      obtain ⟨_, ⟨r2, ⟨hr2, rfl⟩⟩⟩ := hxy
+      obtain ⟨-, ⟨r2, ⟨hr2, rfl⟩⟩⟩ := hxy
       lift r2 to ℝ≥0 using hr2.le
       exact Submodule.smul_mem _ _ (Submodule.mem_span_of_mem (by simp))
     have h_sin_xz : Real.sin (angle x z) ≠ 0 := by
@@ -246,7 +241,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hx : x = 0
     · subst x; simp only [angle_zero_left, left_eq_add] at h
       rw [angle_eq_zero_iff] at h
-      obtain ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
+      obtain ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
       lift r to ℝ≥0 using hr.le
       rw [← NNReal.smul_def, Submodule.span_insert_zero, Submodule.span_singleton_smul_eq]
       · simp
@@ -255,7 +250,7 @@ public theorem angle_eq_angle_add_angle_iff {x y z : V} (hy : y ≠ 0) :
     by_cases hz : z = 0
     · subst z; simp only [angle_zero_right, right_eq_add] at h
       rw [angle_eq_zero_iff] at h
-      obtain ⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
+      obtain ⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩ := h
       lift r to ℝ≥0 using hr.le
       exact Submodule.smul_mem _ _ (Submodule.mem_span_of_mem (by simp))
     have hnneg₁ : 0 ≤ Real.sin (angle y z) / ‖x‖ := by
@@ -285,7 +280,7 @@ namespace EuclideanGeometry
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Triangle inequality** for angles in Euclidean geometry. -/
+/-- *Triangle inequality* for angles in Euclidean geometry. -/
 public theorem angle_le_angle_add_angle (p p₁ p₂ p₃ : P) : ∠ p₁ p p₃ ≤ ∠ p₁ p p₂ + ∠ p₂ p p₃ :=
   InnerProductGeometry.angle_le_angle_add_angle _ _ _
 

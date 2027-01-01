@@ -12,16 +12,18 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 A diffeological space is a concrete sheaf on the site of cartesian spaces ℝⁿ and smooth maps
 between them, or equivalently a type `X` with a well-behaved notion of smoothness for functions from
-the spaces ℝⁿ to X - see https://ncatlab.org/nlab/show/diffeological+space. In this file we focus on
+the spaces ℝⁿ to X - see {url}`https://ncatlab.org/nlab/show/diffeological+space`. In this file we focus on
 the latter viewpoint and define some of the basic notions of diffeology, like diffeological spaces
 and smooth maps between them.
 
 Concretely, this means that for our purposes a diffeological space is a type `X` together with a set
 `plots n` of maps ℝⁿ → X for each n (called plots), such that the following three properties hold:
+
 * Every constant map is a plot.
 * For every plot p : ℝⁿ → X and smooth map f : ℝᵐ → ℝⁿ, p ∘ f is a plot.
 * Every map p : ℝⁿ → X that is locally smooth is a plot, where by locally smooth we mean that ℝⁿ can
   be covered by open sets U such that p ∘ f is a plot for every smooth f : ℝᵐ → U.
+
 Every normed space, smooth manifold etc. is then naturally a diffeological space by simply taking
 the plots to be those maps ℝⁿ → X that are smooth in the traditional sense. A map `f : X → Y`
 between diffeological spaces is furthermore called smooth if postcomposition with it sends plots of
@@ -66,6 +68,7 @@ implementation details below.
 Instead of defining diffeologies as collections of plots ℝⁿ → X whose domains are the spaces ℝⁿ, we
 could have also defined them in terms of maps from some other collection of test spaces; for
 example:
+
 * all open balls in the spaces ℝⁿ
 * all open subsets of the spaces ℝⁿ
 * all finite-dimensional normed spaces, or open balls therein / open subsets thereof
@@ -76,6 +79,7 @@ this is that the corresponding sites are all dense subsites of the site of finit
 manifolds, and hence give rise to equivalent sheaf topoi. Which of those sites / collections of test
 spaces to use is hence mainly a matter of convenience; we have gone with the cartesian spaces ℝⁿ
 mainly for two reasons:
+
 * They are the simplest to work with for practical purposes: maps between subsets are more annoying
   to deal with formally than maps between types, and e.g. smooth manifolds are extremely annoying
   to quantify over, while the cartesian spaces ℝⁿ are indexed simply by the natural numbers ℕ.
@@ -121,24 +125,26 @@ possible to extend this to all normed spaces though in the future.
 ## TODO
 
 Much of the basic theory of diffeological spaces has already been formalised at
-https://github.com/peabrainiac/lean-orbifolds and just needs to be upstreamed. However, some TODOs
+{url}`https://github.com/peabrainiac/lean-orbifolds` and just needs to be upstreamed. However, some TODOs
 that haven't been formalised at all yet and only depend on the material here are:
+
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this
   is showing that the D-topology of any normed space is just its usual topology, as is needed to
   make that equality definitional. On paper, this is relatively straightforward:
-  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence x_i
+  for a set U ⊆ X that is not open under the standard normed space topology, take a sequence `x_i`
   outside of U that converges to a point in U, a smooth map ℝ → X under which a convergent sequence
-  in ℝ maps to this sequence (x_i), and use it to conclude that U is not D-open either. However,
+  in ℝ maps to this sequence `(x_i)`, and use it to conclude that U is not D-open either. However,
   constructing the needed smooth map explicitly is probably a lot of work.
 * Generalise `dSmooth_iff_contDiff` to infinite-dimensional normed spaces if possible. There should
   be some references at least for the case of Banach spaces in the literature.
 
 ## References
 
-* [Patrick Iglesias-Zemmour, *Diffeology*][zemmour2013diffeology]
-* <https://ncatlab.org/nlab/show/diffeological+space>
+* {cite "zemmour2013diffeology"}[P. Iglesias-Zemmour, _Diffeology_]
+* {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
+
 diffeology, diffeological space, smoothness, smooth function
 -/
 
@@ -150,7 +156,9 @@ assert_not_exists ChartedSpace
 
 local macro:max "𝔼" noWs n:superscript(term) : term => `(EuclideanSpace ℝ (Fin $(⟨n.raw[0]⟩)))
 
-open Topology ContDiff
+open scoped ContDiff
+
+open scoped Topology
 
 /-- A diffeology on `X`, given by the smooth functions (or "plots") from ℝⁿ to `X`. -/
 class DiffeologicalSpace (X : Type*) where
@@ -167,7 +175,7 @@ class DiffeologicalSpace (X : Type*) where
   locality {n : ℕ} {p : 𝔼ⁿ → X} (hp : ∀ x : 𝔼ⁿ, ∃ u : Set 𝔼ⁿ, IsOpen u ∧ x ∈ u ∧
     ∀ {m : ℕ} {f : 𝔼ᵐ → 𝔼ⁿ}, (∀ x, f x ∈ u) → ContDiff ℝ ∞ f → p ∘ f ∈ plots m) : p ∈ plots n
   /-- The D-topology of the diffeology. This is included as part of the data in order to give
-  control over what the D-topology is defeq to. See also note [forgetful inheritance]. -/
+  control over what the D-topology is defeq to. See also {library_note}`forgetful inheritance`. -/
   dTopology : TopologicalSpace X := {
     IsOpen u := ∀ ⦃n : ℕ⦄, ∀ p ∈ plots n, IsOpen (p ⁻¹' u)
     isOpen_univ := fun _ _ _ ↦ isOpen_univ
@@ -205,8 +213,10 @@ protected theorem _root_.DiffeologicalSpace.ext {X : Type*} {d₁ d₂ : Diffeol
     (h : @IsPlot _ d₁ = @IsPlot _ d₂) : d₁ = d₂ := by
   obtain ⟨p₁, _, _, _, t₁, h₁⟩ := d₁
   obtain ⟨p₂, _, _, _, t₂, h₂⟩ := d₂
-  congr 1; ext s
-  exact ((show p₁ = p₂ from h) ▸ @h₁ s).trans (@h₂ s).symm
+  obtain rfl : p₁ = p₂ := by ext n p; exact congr($h p)
+  congr
+  ext s
+  exact (@h₁ s).trans (@h₂ s).symm
 
 @[fun_prop]
 lemma isPlot_const {n : ℕ} {x : X} : IsPlot (fun _ ↦ x : 𝔼ⁿ → X) :=
@@ -265,6 +275,7 @@ namespace DiffeologicalSpace
 
 /-- Replaces the D-topology of a diffeology with another topology equal to it. Useful
 to construct diffeologies with better definitional equalities. -/
+@[instance_reducible]
 def replaceDTopology {X : Type*} (d : DiffeologicalSpace X)
     (t : TopologicalSpace X) (h : @dTopology _ d = t) : DiffeologicalSpace X where
   dTopology := t
@@ -311,6 +322,7 @@ structure CorePlotsOn (X : Type*) where
 organised in the form of the auxiliary `CorePlotsOn` structure.
 This is more involved in most regards, but also often makes it quite a lot easier to prove
 the locality condition. -/
+@[instance_reducible]
 def ofCorePlotsOn {X : Type*} (d : DiffeologicalSpace.CorePlotsOn X) :
     DiffeologicalSpace X where
   plots _ := {p | d.isPlot p}
@@ -333,7 +345,7 @@ def ofCorePlotsOn {X : Type*} (d : DiffeologicalSpace.CorePlotsOn X) :
     refine ⟨_, Metric.isOpen_ball, Metric.mem_ball_self hε, (d.isPlotOn_congr _ ?_).mp h'⟩
     rw [Function.comp_assoc, ← OpenPartialHomeomorph.coe_trans]
     apply Set.EqOn.comp_left
-    convert (OpenPartialHomeomorph.symm_trans_self (OpenPartialHomeomorph.univBall x ε)).2
+    convert! (OpenPartialHomeomorph.symm_trans_self (OpenPartialHomeomorph.univBall x ε)).2
     simp [OpenPartialHomeomorph.univBall_target x hε]
   dTopology := d.dTopology
   isOpen_iff_preimages_plots := d.isOpen_iff_preimages_plots
@@ -369,6 +381,7 @@ class IsContDiffCompatible (X : Type*)
 /-- Diffeology on a finite-dimensional normed space. We make this a definition instead of an
 instance because we also want to have product diffeologies as an instance, and having both would
 cause instance diamonds on spaces like `Fin n → ℝ`. -/
+@[instance_reducible]
 def _root_.NormedSpace.toDiffeology (X : Type*)
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] :
     DiffeologicalSpace X :=
@@ -456,3 +469,163 @@ theorem dSmooth_iff_contDiff [FiniteDimensional ℝ X] {f : X → Y} : DSmooth f
   ⟨DSmooth.contDiff, ContDiff.dSmooth⟩
 
 end Diffeology
+
+section CompleteLattice
+
+namespace DiffeologicalSpace
+
+open Diffeology
+
+variable {X : Type*}
+
+/-- The plots belonging to a diffeology, as a subset of
+`(n : ℕ) × (EuclideanSpace ℝ (Fin n) → X)`. -/
+def toPlots (_ : DiffeologicalSpace X) : Set ((n : ℕ) × (𝔼ⁿ → X)) :=
+  {p | IsPlot p.2}
+
+lemma injective_toPlots : Function.Injective (@toPlots X) := fun d d' h ↦ by
+  ext n p; exact Set.ext_iff.1 h ⟨n, p⟩
+
+/-- The diffeology generated by a set `g` of plots. -/
+@[instance_reducible]
+def generateFrom (g : Set ((n : ℕ) × (𝔼ⁿ → X))) : DiffeologicalSpace X where
+  plots n := {p | ∀ (d : DiffeologicalSpace X), g ⊆ d.toPlots → ⟨n, p⟩ ∈ d.toPlots}
+  constant_plots {n} x := fun _ _ ↦ constant_plots x
+  plot_reparam {n m p f} := fun hp hf d hd ↦ @d.plot_reparam n m p f (hp _ hd) hf
+  locality {n p} := fun hp d hd ↦ @locality X d n p fun x ↦ by
+    let ⟨u, hxu, hu, hu'⟩ := hp x
+    exact ⟨u, hxu, hu, fun {m f} hfu hf ↦ (hu' hfu hf) _ hd⟩
+
+lemma self_subset_toPlots_generateFrom (g : Set ((n : ℕ) × (𝔼ⁿ → X))) :
+    g ⊆ (generateFrom g).toPlots :=
+  fun _ hd _ h ↦ h hd
+
+lemma isPlot_generatedFrom_of_mem {g : Set ((n : ℕ) × (𝔼ⁿ → X))} {n : ℕ} {p : 𝔼ⁿ → X}
+    (hp : ⟨n, p⟩ ∈ g) : (@IsPlot _ (generateFrom g)) p :=
+  self_subset_toPlots_generateFrom g hp
+
+instance : PartialOrder (DiffeologicalSpace X) := PartialOrder.lift _ injective_toPlots
+
+lemma le_def {d₁ d₂ : DiffeologicalSpace X} : d₁ ≤ d₂ ↔ d₁.toPlots ⊆ d₂.toPlots := Iff.rfl
+
+lemma le_iff {d₁ d₂ : DiffeologicalSpace X} : d₁ ≤ d₂ ↔ ∀ n, d₁.plots n ⊆ d₂.plots n :=
+  le_def.trans ⟨fun h n p h' ↦ (h h' : ⟨n, p⟩ ∈ d₂.toPlots), fun h _ hp ↦ h _ hp⟩
+
+lemma le_iff' {d₁ d₂ : DiffeologicalSpace X} : d₁ ≤ d₂ ↔
+    ∀ n (p : 𝔼ⁿ → X), (@IsPlot _ d₁) p → (@IsPlot _ d₂) p := le_iff
+
+lemma generateFrom_le_iff_subset_toPlots {g : Set ((n : ℕ) × (𝔼ⁿ → X))}
+    {d : DiffeologicalSpace X} : generateFrom g ≤ d ↔ g ⊆ d.toPlots :=
+  ⟨fun h ↦ (self_subset_toPlots_generateFrom g).trans h, fun h _ hp ↦ hp _ h⟩
+
+/-- Version of `generateFrom_le_iff_subset_toPlots` that is stated in terms of `IsPlot` instead
+of `toPlots`. -/
+lemma generateFrom_le_iff {g : Set ((n : ℕ) × (𝔼ⁿ → X))} {d : DiffeologicalSpace X} :
+    generateFrom g ≤ d ↔ ∀ n (p : 𝔼ⁿ → X), ⟨n, p⟩ ∈ g → (@IsPlot _ d) p :=
+  generateFrom_le_iff_subset_toPlots.trans ⟨fun h _ _ hp ↦ h hp, fun h _ hp ↦ h _ _ hp⟩
+
+/-- The diffeology defined by `g`. Same as `generateFrom g`, except that its set of plots is
+definitionally equal to `g`. -/
+@[instance_reducible]
+protected def mkOfClosure (g : Set ((n : ℕ) × (𝔼ⁿ → X))) (hg : (generateFrom g).toPlots = g) :
+    DiffeologicalSpace X where
+  plots n := {p | ⟨n, p⟩ ∈ g}
+  constant_plots := hg ▸ (generateFrom g).constant_plots
+  plot_reparam := hg ▸ (generateFrom g).plot_reparam
+  locality := hg ▸ (generateFrom g).locality
+
+@[simp]
+lemma mkOfClosure_eq_generateFrom {g : Set ((n : ℕ) × (𝔼ⁿ → X))}
+    {hg : (generateFrom g).toPlots = g} : DiffeologicalSpace.mkOfClosure g hg = generateFrom g :=
+  injective_toPlots hg.symm
+
+theorem gc_generateFrom (X : Type*) : GaloisConnection generateFrom (@toPlots X) :=
+  @generateFrom_le_iff_subset_toPlots X
+
+/-- The Galois insertion between `DiffeologicalSpace X` and
+`Set ((n : ℕ) × (EuclideanSpace ℝ (Fin n) → X))` whose lower part sends a collection of plots in `X`
+to the diffeology they generate, and whose upper part sends a diffeology to its collection of plots.
+-/
+def giGenerateFrom (X : Type*) : GaloisInsertion generateFrom (@toPlots X) where
+  gc := gc_generateFrom X
+  le_l_u := fun _ ↦ le_def.2 (self_subset_toPlots_generateFrom _)
+  choice g hg := DiffeologicalSpace.mkOfClosure g (hg.antisymm (self_subset_toPlots_generateFrom g))
+  choice_eq _ _ := mkOfClosure_eq_generateFrom
+
+instance : CompleteLattice (DiffeologicalSpace X) := (giGenerateFrom X).liftCompleteLattice
+
+@[gcongr, mono]
+theorem generateFrom_mono {g₁ g₂ : Set ((n : ℕ) × (𝔼ⁿ → X))} (h : g₁ ⊆ g₂) :
+    generateFrom g₁ ≤ generateFrom g₂ :=
+  (gc_generateFrom _).monotone_l h
+
+theorem generateFrom_toPlots (d : DiffeologicalSpace X) :
+    generateFrom d.toPlots = d :=
+  (giGenerateFrom X).l_u_eq d
+
+theorem leftInverse_generateFrom :
+    Function.LeftInverse generateFrom (@toPlots X) :=
+  (giGenerateFrom X).leftInverse_l_u
+
+theorem generateFrom_surjective : Function.Surjective (@generateFrom X) :=
+  (giGenerateFrom X).l_surjective
+
+theorem generateFrom_union (g₁ g₂ : Set ((n : ℕ) × (𝔼ⁿ → X))) :
+    generateFrom (g₁ ∪ g₂) = generateFrom g₁ ⊔ generateFrom g₂ :=
+  (gc_generateFrom X).l_sup
+
+theorem generateFrom_iUnion {ι : Type*} {g : ι → Set ((n : ℕ) × (𝔼ⁿ → X))} :
+    generateFrom (⋃ i, g i) = ⨆ i, generateFrom (g i) :=
+  (gc_generateFrom X).l_iSup
+
+theorem generateFrom_sUnion {G : Set (Set ((n : ℕ) × (𝔼ⁿ → X)))} :
+    generateFrom (⋃₀ G) = ⨆ s ∈ G, generateFrom s :=
+  (gc_generateFrom X).l_sSup
+
+theorem toPlots_inf (d₁ d₂ : DiffeologicalSpace X) :
+    (d₁ ⊓ d₂).toPlots = d₁.toPlots ∩ d₂.toPlots := rfl
+
+theorem toPlots_iInf {ι : Type*} {D : ι → DiffeologicalSpace X} :
+    (⨅ i, D i).toPlots = ⋂ i, (D i).toPlots :=
+  (gc_generateFrom X).u_iInf
+
+theorem toPlots_sInf {D : Set (DiffeologicalSpace X)} : (sInf D).toPlots = ⋂ d ∈ D, d.toPlots :=
+  (gc_generateFrom X).u_sInf
+
+theorem generateFrom_union_toPlots (d₁ d₂ : DiffeologicalSpace X) :
+    generateFrom (d₁.toPlots ∪ d₂.toPlots) = d₁ ⊔ d₂ :=
+  (giGenerateFrom X).l_sup_u _ _
+
+theorem generateFrom_iUnion_toPlots {ι : Type*} (D : ι → DiffeologicalSpace X) :
+    generateFrom (⋃ i, (D i).toPlots) = ⨆ i, D i :=
+  (giGenerateFrom X).l_iSup_u _
+
+theorem generateFrom_inter_toPlots (d₁ d₂ : DiffeologicalSpace X) :
+    generateFrom (d₁.toPlots ∩ d₂.toPlots) = d₁ ⊓ d₂ :=
+  (giGenerateFrom X).l_inf_u _ _
+
+theorem generateFrom_iInter_toPlots {ι : Type*} (D : ι → DiffeologicalSpace X) :
+    generateFrom (⋂ i, (D i).toPlots) = ⨅ i, D i :=
+  (giGenerateFrom X).l_iInf_u _
+
+theorem generateFrom_iInter_of_generateFrom_eq_self {ι : Type*}
+    (G : ι → Set ((n : ℕ) × (𝔼ⁿ → X)))
+    (hG : ∀ i, (generateFrom (G i)).toPlots = G i) :
+    generateFrom (⋂ i, G i) = ⨅ i, generateFrom (G i) :=
+  (giGenerateFrom X).l_iInf_of_u_l_eq_self G hG
+
+theorem isPlot_inf_iff {d₁ d₂ : DiffeologicalSpace X} {n : ℕ} {p : 𝔼ⁿ → X} :
+    (@IsPlot _ (d₁ ⊓ d₂)) p ↔ (@IsPlot _ d₁) p ∧ (@IsPlot _ d₂) p :=
+  Set.ext_iff.1 (toPlots_inf d₁ d₂) ⟨n, p⟩
+
+theorem isPlot_iInf_iff {ι : Type*} {D : ι → DiffeologicalSpace X} {n : ℕ} {p : 𝔼ⁿ → X} :
+    (@IsPlot _ (⨅ i, D i)) p ↔ ∀ i, (@IsPlot _ (D i)) p :=
+  (Set.ext_iff.1 (toPlots_iInf (D := D)) ⟨n, p⟩).trans Set.mem_iInter
+
+theorem isPlot_sInf_iff {D : Set (DiffeologicalSpace X)} {n : ℕ} {p : 𝔼ⁿ → X} :
+    (@IsPlot _ (sInf D)) p ↔ ∀ d ∈ D, (@IsPlot _ d) p :=
+  (Set.ext_iff.1 (toPlots_sInf (D := D)) ⟨n, p⟩).trans Set.mem_iInter₂
+
+end DiffeologicalSpace
+
+end CompleteLattice

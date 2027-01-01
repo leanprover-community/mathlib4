@@ -12,12 +12,12 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
 This provides some results and constructions for adjunctions between functors on
 preadditive categories:
+
 * If one of the adjoint functors is additive, so is the other.
 * If one of the adjoint functors is additive, the equivalence `Adjunction.homEquiv` lifts to
   an additive equivalence `Adjunction.homAddEquiv`.
 * We also give a version of this additive equivalence as an isomorphism of `preadditiveYoneda`
   functors (analogous to `Adjunction.compYonedaIso`), in `Adjunction.compPreadditiveYonedaIso`.
-
 -/
 
 @[expose] public section
@@ -28,12 +28,13 @@ namespace CategoryTheory
 
 namespace Adjunction
 
-open CategoryTheory Category Functor
+open CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] [Preadditive C]
   [Preadditive D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
 include adj
+
 lemma right_adjoint_additive [F.Additive] : G.Additive where
   map_add {X Y} f g := (adj.homEquiv _ _).symm.injective (by simp [homEquiv_counit])
 

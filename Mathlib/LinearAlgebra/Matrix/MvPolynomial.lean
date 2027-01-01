@@ -6,13 +6,12 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Matrices of multivariate polynomials
 
-In this file, we prove results about matrices over an mv_polynomial ring.
+In this file, we prove results about matrices over an `MvPolynomial` ring.
 In particular, we provide `Matrix.mvPolynomialX` which associates every entry of a matrix with a
 unique variable.
 
@@ -22,7 +21,6 @@ matrix determinant, multivariate polynomial
 -/
 
 @[expose] public section
-
 
 variable {m n R S : Type*}
 
@@ -34,7 +32,7 @@ variable (m n R)
 noncomputable def mvPolynomialX [CommSemiring R] : Matrix m n (MvPolynomial (m × n) R) :=
   of fun i j => MvPolynomial.X (i, j)
 
--- TODO: set as an equation lemma for `mv_polynomial_X`, see https://github.com/leanprover-community/mathlib4/pull/3024
+-- TODO: set as an equation lemma for `mvPolynomialX`, see https://github.com/leanprover-community/mathlib4/pull/3024
 @[simp]
 theorem mvPolynomialX_apply [CommSemiring R] (i j) :
     mvPolynomialX m n R i j = MvPolynomial.X (i, j) :=
@@ -42,11 +40,13 @@ theorem mvPolynomialX_apply [CommSemiring R] (i j) :
 
 variable {m n R}
 
-/-- Any matrix `A` can be expressed as the evaluation of `Matrix.mvPolynomialX`.
+/--
+Any matrix `A` can be expressed as the evaluation of `Matrix.mvPolynomialX`.
 
 This is of particular use when `MvPolynomial (m × n) R` is an integral domain but `S` is
 not, as if the `MvPolynomial.eval₂` can be pulled to the outside of a goal, it can be solved in
-under cancellative assumptions. -/
+under cancellative assumptions.
+-/
 theorem mvPolynomialX_map_eval₂ [CommSemiring R] [CommSemiring S] (f : R →+* S) (A : Matrix m n S) :
     (mvPolynomialX m n R).map (MvPolynomial.eval₂ f fun p : m × n => A p.1 p.2) = A :=
   ext fun i j => MvPolynomial.eval₂_X _ (fun p : m × n => A p.1 p.2) (i, j)
@@ -71,8 +71,17 @@ variable (m)
 theorem det_mvPolynomialX_ne_zero [DecidableEq m] [Fintype m] [CommRing R] [Nontrivial R] :
     det (mvPolynomialX m m R) ≠ 0 := by
   intro h_det
-  have := congr_arg Matrix.det (mvPolynomialX_mapMatrix_eval (1 : Matrix m m R))
+  have := congr($(mvPolynomialX_mapMatrix_eval (1 : Matrix m m R)).det)
   rw [det_one, ← RingHom.map_det, h_det, map_zero] at this
   exact zero_ne_one this
+
+/-- Evaluating the generic determinant polynomial `det (mvPolynomialX m m R)` at a point `s`
+gives the determinant of the matrix obtained by substituting `s`. -/
+theorem eval_det_mvPolynomialX [DecidableEq m] [Fintype m] [CommRing R] (s : m × m → R) :
+    MvPolynomial.eval s (det (mvPolynomialX m m R)) = det (Matrix.of fun i j : m => s (i, j)) := by
+  rw [(MvPolynomial.eval s).map_det]
+  congr 1
+  ext i j
+  simp [mvPolynomialX]
 
 end Matrix

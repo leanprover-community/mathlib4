@@ -20,10 +20,8 @@ Remove `Finset.biUnion` in favour of `Finset.sup`.
 
 public section
 
-open Function Multiset OrderDual
-
-variable {F α β γ ι κ : Type*}
-variable {s s₁ s₂ : Finset β} {f g : β → α} {a : α}
+variable {α β γ ι : Type*}
+variable {f : β → α}
 
 namespace Finset
 
@@ -34,7 +32,7 @@ variable [SemilatticeSup α] [OrderBot α]
 @[simp, grind =]
 theorem sup_biUnion [DecidableEq β] (s : Finset γ) (t : γ → Finset β) :
     (s.biUnion t).sup f = s.sup fun x => (t x).sup f :=
-  eq_of_forall_ge_iff fun c => by simp [@forall_swap _ β]
+  eq_of_forall_ge_iff fun c => by simp [@forall_comm _ β]
 
 end Sup
 
@@ -44,7 +42,7 @@ variable [SemilatticeInf α] [OrderTop α]
 
 @[simp, grind =] theorem inf_biUnion [DecidableEq β] (s : Finset γ) (t : γ → Finset β) :
     (s.biUnion t).inf f = s.inf fun x => (t x).inf f :=
-  @sup_biUnion αᵒᵈ _ _ _ _ _ _ _ _
+  @sup_biUnion αᵒᵈ ..
 
 end Inf
 
@@ -52,12 +50,12 @@ section Sup'
 
 variable [SemilatticeSup α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β} (f : β → α)
 
 theorem sup'_biUnion [DecidableEq β] {s : Finset γ} (Hs : s.Nonempty) {t : γ → Finset β}
     (Ht : ∀ b, (t b).Nonempty) :
     (s.biUnion t).sup' (Hs.biUnion fun b _ => Ht b) f = s.sup' Hs (fun b => (t b).sup' (Ht b) f) :=
-  eq_of_forall_ge_iff fun c => by simp [@forall_swap _ β]
+  eq_of_forall_ge_iff fun c => by simp [@forall_comm _ β]
 
 end Sup'
 
@@ -65,7 +63,7 @@ section Inf'
 
 variable [SemilatticeInf α]
 
-variable {s : Finset β} (H : s.Nonempty) (f : β → α)
+variable {s : Finset β} (f : β → α)
 
 theorem inf'_biUnion [DecidableEq β] {s : Finset γ} (Hs : s.Nonempty) {t : γ → Finset β}
     (Ht : ∀ b, (t b).Nonempty) :

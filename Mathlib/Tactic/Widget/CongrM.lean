@@ -5,11 +5,10 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Tactic.Basic
-public meta import Mathlib.Tactic.Basic
+public meta import ProofWidgets.Component.Basic
 public import Mathlib.Tactic.Widget.SelectPanelUtils
-public import ProofWidgets.Component.Basic
-public import ProofWidgets.Component.OfRpcMethod
+
+meta import ProofWidgets.Component.OfRpcMethod
 
 /-! # CongrM widget
 
@@ -19,10 +18,9 @@ a `congrm` call with holes specified by selecting subexpressions in the goal.
 
 public meta section
 
-open Lean Meta Server ProofWidgets
+open Lean ProofWidgets
 
-
-/-! ### CongrM widget -/
+/-! ## CongrM widget -/
 
 /-- Return the link text and inserted text above and below of the congrm widget. -/
 @[nolint unusedArguments]
@@ -45,7 +43,7 @@ def makeCongrMString (pos : Array Lean.SubExpr.GoalsLocation) (goalType : Expr)
 @[server_rpc_method]
 def CongrMSelectionPanel.rpc := mkSelectionPanelRPC makeCongrMString
   "Use shift-click to select sub-expressions in the goal that should become holes in congrm."
-  "CongrM 🔍"
+  "CongrM 🔍️"
 
 /-- The congrm widget. -/
 @[widget_module]

@@ -6,10 +6,11 @@ Authors: Dagur Asgeirsson, Ben Eltschig
 module
 
 public import Mathlib.CategoryTheory.Adjunction.Opposites
-public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Monad.Adjunction
-/-!
 
+import Mathlib.CategoryTheory.Adjunction.Unique
+
+/-!
 # Adjoint triples
 
 This file concerns adjoint triples `F ⊣ G ⊣ H` of functors `F H : C ⥤ D`, `G : D ⥤ C`. We first
@@ -20,6 +21,7 @@ where `G` is fully faithful or `F` and `H` are.
 
 All results are about an adjoint triple `F ⊣ G ⊣ H` where `adj₁ : F ⊣ G` and `adj₂ : G ⊣ H`. We
 bundle the adjunctions in a structure `Triple F G H`.
+
 * `fullyFaithfulEquiv`: `F` is fully faithful iff `H` is.
 * `rightToLeft`: the canonical natural transformation `H ⟶ F` that exists whenever `G` is fully
   faithful. This is defined as the preimage of `adj₂.counit ≫ adj₁.unit` under whiskering with `G`,
@@ -222,7 +224,7 @@ natural transformation `F ⟶ H` at `G` are precisely the components of the natu
 `G ⋙ F ⟶ G ⋙ H` obtained from the units and counits of the adjunctions. -/
 @[simp, reassoc]
 lemma leftToRight_app_obj {X : D} :
-    t.leftToRight.app (G.obj X) = t.adj₁.counit.app X ≫ t.adj₂.unit.app X := by
+    dsimp% t.leftToRight.app (G.obj X) = t.adj₁.counit.app X ≫ t.adj₂.unit.app X := by
   refine (((t.adj₂.homEquiv _ _).apply_symm_apply _).symm.trans ?_).symm
   rw [homEquiv_symm_apply, map_comp, Category.assoc, left_triangle_components,
     homEquiv_apply, leftToRight_app, ← H.map_inv]
@@ -280,7 +282,8 @@ Note that unlike `epi_rightToLeft_app_iff`, this equivalence does not make sense
 on a per-object basis because the components of the two natural transformations are indexed by
 different categories. -/
 lemma mono_leftToRight_app_iff :
-    (∀ X, Mono (t.leftToRight.app X)) ↔ ∀ X, Mono (t.adj₁.counit.app X ≫ t.adj₂.unit.app X) := by
+    dsimp% (∀ X, Mono (t.leftToRight.app X)) ↔
+      ∀ X, Mono (t.adj₁.counit.app X ≫ t.adj₂.unit.app X) := by
   refine ⟨fun h X ↦ by rw [← leftToRight_app_obj]; exact h _, fun h X ↦ ?_⟩
   rw [mono_leftToRight_app_iff_mono_adj₂_unit_app]
   simpa using h (F.obj X)

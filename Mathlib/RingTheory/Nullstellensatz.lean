@@ -5,12 +5,13 @@ Authors: Devon Tuma
 -/
 module
 
-public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.RingTheory.Spectrum.Prime.Basic
+
+import Mathlib.RingTheory.Jacobson.Ring
 
 /-!
 # Nullstellensatz
+
 This file establishes a version of Hilbert's classical Nullstellensatz for `MvPolynomial`s.
 The main statement of the theorem is `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`.
 
@@ -49,7 +50,7 @@ theorem zeroLocus_anti_mono {I J : Ideal (MvPolynomial σ k)} (h : I ≤ J) :
 
 @[simp]
 theorem zeroLocus_bot : zeroLocus K (⊥ : Ideal (MvPolynomial σ k)) = ⊤ :=
-  eq_top_iff.2 fun x _ _ hp => Trans.trans (congr_arg (aeval x) (mem_bot.1 hp)) (eval x).map_zero
+  eq_top_iff.2 fun x _ _ hp => Trans.trans congr(aeval x $(mem_bot.1 hp)) (eval x).map_zero
 
 @[simp]
 theorem zeroLocus_top : zeroLocus K (⊤ : Ideal (MvPolynomial σ k)) = ⊥ :=
@@ -61,9 +62,9 @@ variable (k) in
 def vanishingIdeal (V : Set (σ → K)) : Ideal (MvPolynomial σ k) where
   carrier := {p | ∀ x ∈ V, aeval x p = 0}
   zero_mem' _ _ := map_zero _
-  add_mem' {p q} hp hq x hx := by simp only [hq x hx, hp x hx, add_zero, map_add]
+  add_mem' {p q} hp hq x hx := by simp [hq x hx, hp x hx]
   smul_mem' p q hq x hx := by
-    simp only [hq x hx, smul_eq_mul, mul_zero, map_mul]
+    simp [hq x hx]
 
 @[simp]
 theorem mem_vanishingIdeal_iff {V : Set (σ → K)} {p : MvPolynomial σ k} :
@@ -95,18 +96,18 @@ theorem le_zeroLocus_iff_le_vanishingIdeal {V : Set (σ → K)} {I : Ideal (MvPo
 theorem zeroLocus_span (S : Set (MvPolynomial σ k)) :
     zeroLocus K (Ideal.span S) = { x | ∀ p ∈ S, aeval x p = 0 } :=
   eq_of_forall_le_iff fun _ => le_zeroLocus_iff_le_vanishingIdeal.trans <|
-    Ideal.span_le.trans forall₂_swap
+    Ideal.span_le.trans forall₂_comm
 
 theorem mem_vanishingIdeal_singleton_iff (x : σ → K) (p : MvPolynomial σ k) :
     p ∈ (vanishingIdeal k {x} : Ideal (MvPolynomial σ k)) ↔ aeval x p = 0 :=
   ⟨fun h => h x rfl, fun hpx _ hy => hy.symm ▸ hpx⟩
 
 instance {x : σ → K} : (vanishingIdeal k {x} : Ideal (MvPolynomial σ k)).IsPrime := by
-  convert RingHom.ker_isPrime (aeval (R := k) x)
+  convert (aeval (R := k) x).ker_isPrime
   ext; simp
 
 instance {x : σ → K} : (vanishingIdeal K {x} : Ideal (MvPolynomial σ K)).IsMaximal := by
-  convert RingHom.ker_isMaximal_of_surjective (aeval (R := K) x) ?_
+  convert! (aeval (R := K) x).ker_isMaximal_of_surjective ?_
   · ext; simp
   · intro z; use C z; simp
 
@@ -115,7 +116,7 @@ theorem radical_le_vanishingIdeal_zeroLocus (I : Ideal (MvPolynomial σ k)) :
   intro p hp x hx
   rw [← mem_vanishingIdeal_singleton_iff]
   rw [radical_eq_sInf] at hp
-  refine
+  exact
     (mem_sInf.mp hp)
       ⟨le_trans (le_vanishingIdeal_zeroLocus I)
           (vanishingIdeal_anti_mono fun y hy => hy.symm ▸ hx),

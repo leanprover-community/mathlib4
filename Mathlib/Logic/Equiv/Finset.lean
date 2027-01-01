@@ -56,7 +56,6 @@ def fintypeEquivFin {α} [Fintype α] [Encodable α] : α ≃ Fin (Fintype.card 
 
 end Encodable
 
-
 namespace Denumerable
 variable [Denumerable α]
 
@@ -97,9 +96,6 @@ theorem isChain_cons_raise'_of_lt (l) {m n} (h : m < n) :
     List.IsChain (· < ·) (m :: raise' l n) := by
   unfold raise'; cases l with grind [isChain_cons_raise']
 
-@[deprecated (since := "2025-09-19")]
-alias raise'_chain := isChain_cons_raise'_of_lt
-
 /-- `raise' l n` is a strictly increasing sequence. -/
 theorem raise'_sorted (l n) : List.SortedLT (raise' l n) := (isChain_raise' _ _).sortedLT
 
@@ -107,7 +103,7 @@ theorem raise'_sorted (l n) : List.SortedLT (raise' l n) := (isChain_raise' _ _)
 def raise'Finset (l : List ℕ) (n : ℕ) : Finset ℕ :=
   ⟨raise' l n, (raise'_sorted _ _).nodup⟩
 
-/-- If `α` is denumerable, then so is `Finset α`. Warning: this is *not* the same encoding as used
+/-- If `α` is denumerable, then so is `Finset α`. Warning: this is _not_ the same encoding as used
 in `Finset.encodable`. -/
 instance finset : Denumerable (Finset α) :=
   mk'

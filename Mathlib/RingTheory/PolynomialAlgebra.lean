@@ -46,10 +46,14 @@ theorem toFunBilinear_apply_apply (a : A) (p : R[X]) :
 @[simp] theorem toFunBilinear_apply_eq_smul (a : A) (p : R[X]) :
     toFunBilinear R A a p = a • p.map (algebraMap R A) := rfl
 
-theorem toFunBilinear_apply_eq_sum (a : A) (p : R[X]) :
-    toFunBilinear R A a p = p.sum fun n r ↦ monomial n (a * algebraMap R A r) := by
-  conv_lhs => rw [toFunBilinear_apply_eq_smul, ← p.sum_monomial_eq, sum, Polynomial.map_sum]
-  simp [Finset.smul_sum, sum, ← smul_eq_mul]
+theorem toFunBilinear_apply_eq_sum_coeff (a : A) (p : R[X]) :
+    toFunBilinear R A a p = p.coeff.sum fun n r ↦ monomial n (a * algebraMap R A r) := by
+  conv_lhs =>
+    rw [toFunBilinear_apply_eq_smul, ← p.sum_coeff_monomial, Finsupp.sum, Polynomial.map_sum]
+  simp [Finset.smul_sum, Finsupp.sum, ← smul_eq_mul]
+
+@[deprecated (since := "2026-11-02")]
+alias toFunBilinear_apply_eq_sum := toFunBilinear_apply_eq_sum_coeff
 
 /-- (Implementation detail).
 The function underlying `A ⊗[R] R[X] →ₐ[R] A[X]`,
@@ -66,29 +70,31 @@ theorem toFunLinear_tmul_apply (a : A) (p : R[X]) :
 -- We apparently need to provide the decidable instance here
 -- in order to successfully rewrite by this lemma.
 theorem toFunLinear_mul_tmul_mul_aux_1 (p : R[X]) (k : ℕ) (h : Decidable ¬p.coeff k = 0) (a : A) :
-    ite (¬coeff p k = 0) (a * (algebraMap R A) (coeff p k)) 0 =
-    a * (algebraMap R A) (coeff p k) := by classical split_ifs <;> simp [*]
+    ite (¬p.coeff k = 0) (a * (algebraMap R A) (p.coeff k)) 0 =
+    a * (algebraMap R A) (p.coeff k) := by split_ifs <;> simp [*]
 
 theorem toFunLinear_mul_tmul_mul_aux_2 (k : ℕ) (a₁ a₂ : A) (p₁ p₂ : R[X]) :
     a₁ * a₂ * (algebraMap R A) ((p₁ * p₂).coeff k) =
       (Finset.antidiagonal k).sum fun x =>
-        a₁ * (algebraMap R A) (coeff p₁ x.1) * (a₂ * (algebraMap R A) (coeff p₂ x.2)) := by
+        a₁ * (algebraMap R A) (p₁.coeff x.1) * (a₂ * (algebraMap R A) (p₂.coeff x.2)) := by
   simp_rw [mul_assoc, Algebra.commutes, ← Finset.mul_sum, mul_assoc, ← Finset.mul_sum]
   congr
-  simp_rw [Algebra.commutes (coeff p₂ _), coeff_mul, map_sum, map_mul]
+  simp_rw [Algebra.commutes (p₂.coeff _), coeff_mul, map_sum, map_mul]
 
 theorem toFunLinear_mul_tmul_mul (a₁ a₂ : A) (p₁ p₂ : R[X]) :
     (toFunLinear R A) ((a₁ * a₂) ⊗ₜ[R] (p₁ * p₂)) =
       (toFunLinear R A) (a₁ ⊗ₜ[R] p₁) * (toFunLinear R A) (a₂ ⊗ₜ[R] p₂) := by
   classical
-    simp only [toFunLinear_tmul_apply, toFunBilinear_apply_eq_sum]
+    simp only [toFunLinear_tmul_apply, toFunBilinear_apply_eq_sum_coeff]
     ext k
-    simp_rw [coeff_sum, coeff_monomial, sum_def, Finset.sum_ite_eq', mem_support_iff, Ne]
+    simp_rw [AddMonoidAlgebra.coeff_finsuppSum, Finsupp.sum_apply, coeff_monomial,
+      Finsupp.single_apply, Finsupp.sum, Finset.sum_ite_eq, Finsupp.mem_support_iff, Ne]
     conv_rhs => rw [coeff_mul]
-    simp_rw [finset_sum_coeff, coeff_monomial, Finset.sum_ite_eq', mem_support_iff, Ne, mul_ite,
-      mul_zero, ite_mul, zero_mul]
-    simp_rw [← ite_zero_mul (¬coeff p₁ _ = 0) (a₁ * (algebraMap R A) (coeff p₁ _))]
-    simp_rw [← mul_ite_zero (¬coeff p₂ _ = 0) _ (_ * _)]
+    simp_rw [finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
+      Finsupp.mem_support_iff, Ne, mul_ite, mul_zero,
+      ite_mul, zero_mul]
+    simp_rw [← ite_zero_mul (¬p₁.coeff _ = 0) (a₁ * (algebraMap R A) (p₁.coeff _))]
+    simp_rw [← mul_ite_zero (¬p₂.coeff _ = 0) _ (_ * _)]
     simp_rw [toFunLinear_mul_tmul_mul_aux_1, toFunLinear_mul_tmul_mul_aux_2]
 
 theorem toFunLinear_one_tmul_one :
@@ -106,8 +112,8 @@ def toFunAlgHom : A ⊗[R] R[X] →ₐ[R] A[X] :=
     toFunAlgHom R A (a ⊗ₜ[R] p) = a • p.map (algebraMap R A) := rfl
 
 theorem toFunAlgHom_apply_tmul (a : A) (p : R[X]) :
-    toFunAlgHom R A (a ⊗ₜ[R] p) = p.sum fun n r => monomial n (a * (algebraMap R A) r) :=
-  toFunBilinear_apply_eq_sum R A _ _
+    toFunAlgHom R A (a ⊗ₜ[R] p) = p.coeff.sum fun n r => monomial n (a * (algebraMap R A) r) :=
+  toFunBilinear_apply_eq_sum_coeff R A _ _
 
 /-- (Implementation detail.)
 
@@ -119,35 +125,34 @@ def invFun (p : A[X]) : A ⊗[R] R[X] :=
 
 @[simp]
 theorem invFun_add {p q} : invFun R A (p + q) = invFun R A p + invFun R A q := by
-  simp only [invFun, eval₂_add]
+  simp [invFun]
 
 theorem invFun_monomial (n : ℕ) (a : A) :
     invFun R A (monomial n a) = (a ⊗ₜ[R] 1) * 1 ⊗ₜ[R] X ^ n :=
   eval₂_monomial _ _
 
 theorem left_inv (x : A ⊗ R[X]) : invFun R A ((toFunAlgHom R A) x) = x := by
-  refine TensorProduct.induction_on x ?_ ?_ ?_
-  · simp [invFun]
+  refine TensorProduct.inductionOn x ?_ ?_
   · intro a p
     dsimp only [invFun]
-    rw [toFunAlgHom_apply_tmul, eval₂_sum]
+    rw [toFunAlgHom_apply_tmul, eval₂_finsuppSum]
     simp_rw [eval₂_monomial, AlgHom.coe_toRingHom, Algebra.TensorProduct.tmul_pow, one_pow,
       Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
-      one_mul, ← Algebra.commutes, ← Algebra.smul_def, smul_tmul, sum_def, ← tmul_sum]
-    conv_rhs => rw [← sum_C_mul_X_pow_eq p]
-    simp only [Algebra.smul_def]
+      one_mul, ← Algebra.commutes, ← Algebra.smul_def, smul_tmul, Finsupp.sum, ← tmul_sum]
+    conv_rhs => rw [← sum_coeff_C_mul_X_pow p]
+    simp [Algebra.smul_def]
     rfl
   · intro p q hp hq
-    simp only [map_add, invFun_add, hp, hq]
+    simp [hp, hq]
 
 theorem right_inv (x : A[X]) : (toFunAlgHom R A) (invFun R A x) = x := by
   refine Polynomial.induction_on' x ?_ ?_
   · intro p q hp hq
-    simp only [invFun_add, map_add, hp, hq]
+    simp [hp, hq]
   · intro n a
     rw [invFun_monomial, Algebra.TensorProduct.tmul_pow,
         one_pow, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, toFunAlgHom_apply_tmul,
-        X_pow_eq_monomial, sum_monomial_index] <;>
+        X_pow_eq_monomial, coeff_monomial, Finsupp.sum_single_index] <;>
       simp
 
 /-- (Implementation detail)
@@ -180,7 +185,8 @@ theorem polyEquivTensor_symm_apply_tmul_eq_smul (a : A) (p : R[X]) :
     (polyEquivTensor R A).symm (a ⊗ₜ p) = a • p.map (algebraMap R A) := rfl
 
 theorem polyEquivTensor_symm_apply_tmul (a : A) (p : R[X]) :
-    (polyEquivTensor R A).symm (a ⊗ₜ p) = p.sum fun n r => monomial n (a * algebraMap R A r) :=
+    (polyEquivTensor R A).symm (a ⊗ₜ p) =
+      p.coeff.sum fun n r ↦ monomial n (a * algebraMap R A r) :=
   toFunAlgHom_apply_tmul _ _ _ _
 
 section
@@ -188,9 +194,8 @@ section
 variable (A : Type*) [CommSemiring A] [Algebra R A]
 
 /-- The `A`-algebra isomorphism `A[X] ≃ₐ[A] A ⊗[R] R[X]` (when `A` is commutative). -/
-def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] where
-  __ := polyEquivTensor R A
-  commutes' a := by simp
+def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] :=
+  .ofCommutes (polyEquivTensor R A) (by simp)
 
 /-- `polyEquivTensor' R A` is the same as `polyEquivTensor R A` as a function. -/
 @[simp] theorem coe_polyEquivTensor' : ⇑(polyEquivTensor' R A) = polyEquivTensor R A := rfl

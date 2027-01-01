@@ -13,7 +13,6 @@ public import Mathlib.Data.Multiset.AddSub
 ## Main definitions
 
 * `replicate n a` is the multiset containing only `a` with multiplicity `n`
-
 -/
 
 @[expose] public section
@@ -23,9 +22,9 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List Function
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*}
 
 namespace Multiset
 
@@ -109,7 +108,7 @@ theorem lt_replicate_succ {m : Multiset α} {x : α} {n : ℕ} :
 
 section
 
-variable [DecidableEq α] {s t u : Multiset α}
+variable [DecidableEq α]
 
 @[simp]
 theorem count_replicate_self (a : α) (n : ℕ) : count a (replicate n a) = n := by
@@ -124,7 +123,7 @@ theorem count_replicate (a b : α) (n : ℕ) : count a (replicate n b) = if b = 
 theorem le_count_iff_replicate_le {a : α} {s : Multiset α} {n : ℕ} :
     n ≤ count a s ↔ replicate n a ≤ s :=
   Quot.inductionOn s fun _l => by
-    simp only [quot_mk_to_coe'', coe_count]
+    simp only [quot_mk_to_coe', coe_count]
     exact replicate_sublist_iff.symm.trans replicate_le_coe.symm
 
 end
@@ -132,8 +131,6 @@ end
 /-! ### Lift a relation to `Multiset`s -/
 
 section Rel
-
-variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
 
 theorem rel_replicate_left {m : Multiset α} {a : α} {r : α → α → Prop} {n : ℕ} :
     (replicate n a).Rel r m ↔ card m = n ∧ ∀ x, x ∈ m → r a x :=
@@ -166,7 +163,7 @@ theorem nodup_iff_ne_cons_cons {s : Multiset α} : s.Nodup ↔ ∀ a t, s ≠ a 
       h a t (by rwa [cons_add, cons_add, Multiset.zero_add] at s_eq)⟩
 
 theorem nodup_iff_pairwise {α} {s : Multiset α} : Nodup s ↔ Pairwise (· ≠ ·) s :=
-  Quotient.inductionOn s fun _ => (pairwise_coe_iff_pairwise fun _ _ => Ne.symm).symm
+  Quotient.inductionOn s fun _ ↦ pairwise_coe_iff_pairwise.symm
 
 protected theorem Nodup.pairwise : (∀ a ∈ s, ∀ b ∈ s, a ≠ b → r a b) → Nodup s → Pairwise r s :=
   Quotient.inductionOn s fun l h hl => ⟨l, rfl, hl.imp_of_mem fun {a b} ha hb => h a ha b hb⟩

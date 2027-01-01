@@ -16,7 +16,7 @@ More advanced theorems about these definitions are located in other files in `Ma
 
 ## Main definitions
 
-- `Set.Elem`: coercion of a set to a type; it is reducibly equal to `{x // x ∈ s}`;
+* `Set.Elem`: coercion of a set to a type; it is reducibly equal to `{x // x ∈ s}`;
 -/
 
 @[expose] public section
@@ -25,9 +25,10 @@ namespace Set
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {γ : Type w}
+variable {α : Type u}
 
-/-- Given the set `s`, `Elem s` is the `Type` of element of `s`.
+/--
+Given the set `s`, `Elem s` is the `Type` of element of `s`.
 
 It is currently an abbreviation so that instance coming from `Subtype` are available.
 If you're interested in making it a `def`, as it probably should be,
@@ -39,7 +40,8 @@ See e.g. `Mathlib/Data/Set/Order.lean`.
 /-- Coercion from a set to the corresponding subtype. -/
 instance : CoeSort (Set α) (Type u) := ⟨Elem⟩
 
-@[simp] theorem elem_mem {σ α} [I : Membership σ α] {S} :
-    @Set.Elem σ (@Membership.mem σ α I S) = { x // x ∈ S } := rfl
+@[simp] theorem elem_mem {σ α} [Membership σ α] {S : α} :
+    ↑{x : σ | x ∈ S} = {x // x ∈ S} :=
+  rfl
 
 end Set

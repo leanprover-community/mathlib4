@@ -30,20 +30,22 @@ As a corollary, we prove that the double dual of a proper cone is itself.
 ## Main statements
 
 We prove the following theorems:
+
 * `ProperCone.hyperplane_separation`, `ProperCone.hyperplane_separation_point`: Farkas lemma.
 * `ProperCone.dual_dual_flip`, `ProperCone.dual_flip_dual`: The double dual of a proper cone.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Hyperplane_separation_theorem
-* https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation
+* {url}`https://en.wikipedia.org/wiki/Hyperplane_separation_theorem`
+* {url}`https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation`
 -/
 
 @[expose] public section
 
 assert_not_exists InnerProductSpace
 
-open Set LinearMap Pointwise
+open Set
+open scoped Pointwise
 
 namespace PointedCone
 variable {R M N : Type*} [CommRing R] [PartialOrder R] [TopologicalSpace R] [ClosedIciTopology R]
@@ -84,10 +86,10 @@ def dual (s : Set M) : ProperCone R N where
 
 @[gcongr] lemma dual_le_dual (h : t ⊆ s) : dual p s ≤ dual p t := fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `p x`. -/
 lemma dual_singleton [IsTopologicalRing R] [OrderClosedTopology R] (x : M) :
-    dual p {x} = (positive R R).comap (p.toContPerfPair x) := by ext; simp
+    dual p {x} = (nonneg R R).comap (p.toContPerfPair x) := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
@@ -95,10 +97,10 @@ lemma dual_insert (x : M) (s : Set M) : dual p (insert x s) = dual p {x} ⊓ dua
   rw [insert_eq, dual_union]
 
 lemma dual_iUnion {ι : Sort*} (f : ι → Set M) : dual p (⋃ i, f i) = ⨅ i, dual p (f i) := by
-  ext; simp [forall_swap (α := M)]
+  ext; simp [forall_comm (α := M)]
 
 lemma dual_sUnion (S : Set (Set M)) : dual p (⋃₀ S) = sInf (dual p '' S) := by
-  ext; simp [forall_swap (α := M)]
+  ext; simp [forall_comm (α := M)]
 
 /-- Any set is a subset of its double dual cone. -/
 lemma subset_dual_dual : s ⊆ dual p.flip (dual p s) := fun _x hx _y hy ↦ hy hx
@@ -113,9 +115,8 @@ variable {E F : Type*}
   [Module ℝ F]
   {K : Set E} {x₀ : E}
 
-open ConvexCone in
-/-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem hyperplane_separation (C : ProperCone ℝ E) (hKconv : Convex ℝ K) (hKcomp : IsCompact K)
     (hKC : Disjoint K C) : ∃ f : StrongDual ℝ E, (∀ x ∈ C, 0 ≤ f x) ∧ ∀ x ∈ K, f x < 0 := by
   obtain rfl | ⟨x₀, hx₀⟩ := K.eq_empty_or_nonempty
@@ -126,16 +127,15 @@ theorem hyperplane_separation (C : ProperCone ℝ E) (hKconv : Convex ℝ K) (hK
   refine ⟨f, fun x hx ↦ ?_, fun x hx ↦ (hu x hx).trans_le <| huv.le.trans hv₀.le⟩
   by_contra! hx₀
   simpa [hx₀.ne] using hv ((v * (f x)⁻¹) • x)
-    (C.smul_mem hx <| le_of_lt <| mul_pos_of_neg_of_neg hv₀ <| inv_neg''.2 hx₀)
+    (C.smul_mem hx <| le_of_lt <| mul_pos_of_neg_of_neg hv₀ <| by simpa)
 
-open ConvexCone in
-/-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem hyperplane_separation_point (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
     ∃ f : StrongDual ℝ E, (∀ x ∈ C, 0 ≤ f x) ∧ f x₀ < 0 := by
   simpa [*] using C.hyperplane_separation (convex_singleton x₀)
 
-/-- The **double dual of a proper cone** is itself. -/
+/-- The *double dual of a proper cone* is itself. -/
 @[simp] theorem dual_flip_dual (p : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) [p.IsContPerfPair] (C : ProperCone ℝ E) :
     dual p.flip (dual p (C : Set E)) = C := by
   refine le_antisymm (fun x ↦ ?_) subset_dual_dual
@@ -143,7 +143,7 @@ theorem hyperplane_separation_point (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) 
   contrapose!
   simpa [p.flip.toContPerfPair.surjective.exists] using C.hyperplane_separation_point
 
-/-- The **double dual of a proper cone** is itself. -/
+/-- The *double dual of a proper cone* is itself. -/
 @[simp] theorem dual_dual_flip (p : F →ₗ[ℝ] E →ₗ[ℝ] ℝ) [p.IsContPerfPair] (C : ProperCone ℝ E) :
     dual p (dual p.flip (C : Set E)) = C := C.dual_flip_dual p.flip
 

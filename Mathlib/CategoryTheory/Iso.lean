@@ -5,6 +5,7 @@ Authors: Tim Baumann, Stephen Morgan, Kim Morrison, Floris van Doorn
 -/
 module
 
+public import Mathlib.Tactic.CategoryTheory.Map
 public import Mathlib.Tactic.CategoryTheory.Reassoc
 
 /-!
@@ -14,19 +15,19 @@ This file defines isomorphisms between objects of a category.
 
 ## Main definitions
 
-- `structure Iso` : a bundled isomorphism between two objects of a category;
-- `class IsIso` : an unbundled version of `Iso`;
+* `structure Iso` : a bundled isomorphism between two objects of a category;
+* `class IsIso` : an unbundled version of `Iso`;
   note that `IsIso f` is a `Prop`, and only asserts the existence of an inverse.
   Of course, this inverse is unique, so it doesn't cost us much to use choice to retrieve it.
-- `inv f`, for the inverse of a morphism with `[IsIso f]`
-- `asIso` : convert from `IsIso` to `Iso` (noncomputable);
-- `of_iso` : convert from `Iso` to `IsIso`;
-- standard operations on isomorphisms (composition, inverse etc)
+* `inv f`, for the inverse of a morphism with `[IsIso f]`
+* `asIso` : convert from `IsIso` to `Iso` (noncomputable);
+* `of_iso` : convert from `Iso` to `IsIso`;
+* standard operations on isomorphisms (composition, inverse etc)
 
 ## Notation
 
-- `X ≅ Y` : same as `Iso X Y`;
-- `α ≪≫ β` : composition of two isomorphisms; it is called `Iso.trans`
+* `X ≅ Y` : same as `Iso X Y`;
+* `α ≪≫ β` : composition of two isomorphisms; it is called `Iso.trans`
 
 ## Tags
 
@@ -44,12 +45,14 @@ namespace CategoryTheory
 
 open Category
 
-/-- An isomorphism (a.k.a. an invertible morphism) between two objects of a category.
+/--
+An isomorphism (a.k.a. an invertible morphism) between two objects of a category.
 The inverse morphism is bundled.
 
 See also `CategoryTheory.Core` for the category with the same objects and isomorphisms playing
-the role of morphisms. -/
-@[stacks 0017]
+the role of morphisms.
+-/
+@[stacks 0017, wikidata Q189112]
 structure Iso {C : Type u} [Category.{v} C] (X Y : C) where
   /-- The forward direction of an isomorphism. -/
   hom : X ⟶ Y
@@ -62,7 +65,7 @@ structure Iso {C : Type u} [Category.{v} C] (X Y : C) where
   inv_hom_id : inv ≫ hom = 𝟙 Y := by cat_disch
 
 attribute [to_dual existing inv] Iso.hom
-attribute [to_dual self] Iso.mk
+attribute [to_dual self] Iso.mk Iso.casesOn
 
 attribute [reassoc +to_dual (attr := simp), grind =] Iso.hom_inv_id Iso.inv_hom_id
 
@@ -74,23 +77,16 @@ variable {C : Type u} [Category.{v} C] {X Y Z : C}
 namespace Iso
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-@[ext, grind ext]
+set_option linter.existingAttributeWarning false in
+@[ext, grind ext, to_dual ext_inv]
 theorem ext ⦃α β : X ≅ Y⦄ (w : α.hom = β.hom) : α = β :=
   suffices α.inv = β.inv by grind [Iso]
   calc
     α.inv = α.inv ≫ β.hom ≫ β.inv := by grind
     _     = β.inv                 := by grind
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
-@[to_dual existing ext] -- `existing`, because `to_dual` cannot deal with `Iso.casesOn`.
-theorem ext_inv ⦃α β : X ≅ Y⦄ (w : α.inv = β.inv) : α = β :=
-  suffices α.hom = β.hom by grind [Iso]
-  calc
-    α.hom = α.hom ≫ β.inv ≫ β.hom := by grind
-    _     = β.hom                 := by grind
-
 /-- Inverse isomorphism. -/
-@[symm]
+@[symm, implicit_reducible]
 def symm (I : X ≅ Y) : Y ≅ X where
   hom := I.inv
   inv := I.hom
@@ -119,12 +115,11 @@ theorem nonempty_iso_symm (X Y : C) : Nonempty (X ≅ Y) ↔ Nonempty (Y ≅ X) 
   ⟨fun h => ⟨h.some.symm⟩, fun h => ⟨h.some.symm⟩⟩
 
 /-- Identity isomorphism. -/
-@[refl, simps (attr := grind =)]
+@[refl, simps (attr := grind =), implicit_reducible]
 def refl (X : C) : X ≅ X where
   hom := 𝟙 X
   inv := 𝟙 X
 
-set_option linter.existingAttributeWarning false in
 attribute [to_dual existing refl_inv] refl_hom
 
 instance : Inhabited (X ≅ X) := ⟨Iso.refl X⟩
@@ -135,12 +130,11 @@ theorem nonempty_iso_refl (X : C) : Nonempty (X ≅ X) := ⟨default⟩
 theorem refl_symm (X : C) : (Iso.refl X).symm = Iso.refl X := rfl
 
 /-- Composition of two isomorphisms -/
-@[simps (attr := grind =)]
+@[simps (attr := grind =), implicit_reducible]
 def trans (α : X ≅ Y) (β : Y ≅ Z) : X ≅ Z where
   hom := α.hom ≫ β.hom
   inv := β.inv ≫ α.inv
 
-set_option linter.existingAttributeWarning false in
 attribute [to_dual existing trans_inv] trans_hom
 
 @[simps]
@@ -167,7 +161,7 @@ theorem trans_symm (α : X ≅ Y) (β : Y ≅ Z) : (α ≪≫ β).symm = β.symm
 @[simp, grind _=_]
 theorem trans_assoc {Z' : C} (α : X ≅ Y) (β : Y ≅ Z) (γ : Z ≅ Z') :
     (α ≪≫ β) ≪≫ γ = α ≪≫ β ≪≫ γ := by
-  ext; simp only [trans_hom, Category.assoc]
+  ext; simp
 
 @[simp]
 theorem refl_trans (α : X ≅ Y) : Iso.refl X ≪≫ α = α := by ext; apply Category.id_comp
@@ -228,7 +222,7 @@ theorem hom_eq_inv (α : X ≅ Y) (β : Y ≅ X) : α.hom = β.inv ↔ β.hom = 
 attribute [local grind] Function.LeftInverse Function.RightInverse
 
 /-- The bijection `(Z ⟶ X) ≃ (Z ⟶ Y)` induced by `α : X ≅ Y`. -/
-@[to_dual (attr := simps) homFromEquiv
+@[implicit_reducible, to_dual (attr := simps) homFromEquiv
 /-- The bijection `(X ⟶ Z) ≃ (Y ⟶ Z)` induced by `α : X ≅ Y`. -/]
 def homToEquiv (α : X ≅ Y) {Z : C} : (Z ⟶ X) ≃ (Z ⟶ Y) where
   toFun f := f ≫ α.hom
@@ -238,49 +232,57 @@ def homToEquiv (α : X ≅ Y) {Z : C} : (Z ⟶ X) ≃ (Z ⟶ Y) where
 
 end Iso
 
-/-- The `IsIso` typeclass expresses that a morphism is invertible.
+set_option linter.translate.warnInvalid false in
+/--
+The `IsIso` typeclass expresses that a morphism is invertible.
 
 Given a morphism `f` with `IsIso f`, one can view `f` as an isomorphism via `asIso f` and get
-the inverse using `inv f`. -/
+the inverse using `inv f`.
+-/
 @[to_dual self]
 class IsIso (f : X ⟶ Y) : Prop where
   /-- The existence of an inverse morphism. -/
   out : ∃ inv : Y ⟶ X, f ≫ inv = 𝟙 X ∧ inv ≫ f = 𝟙 Y
 
+to_dual_for IsIso.mk := ⟨by simpa only [and_comm] using out⟩
+
 /-- The inverse of a morphism `f` when we have `[IsIso f]`. -/
 @[to_dual self, no_expose]
 noncomputable def inv (f : X ⟶ Y) [I : IsIso f] : Y ⟶ X :=
-  Classical.choose I.1
+  Classical.choose I.out
+
+attribute [to_dual self] inv.congr_simp
 
 namespace IsIso
 
 theorem hom_inv_id (f : X ⟶ Y) [I : IsIso f] : f ≫ inv f = 𝟙 X :=
-  (Classical.choose_spec I.1).left
+  (Classical.choose_spec I.out).left
 
-@[to_dual existing (attr := reassoc (attr := simp), grind =) hom_inv_id]
+@[to_dual existing (attr := reassoc (attr := simp), map, grind =) hom_inv_id]
 theorem inv_hom_id (f : X ⟶ Y) [I : IsIso f] : inv f ≫ f = 𝟙 Y :=
-  (Classical.choose_spec I.1).right
+  (Classical.choose_spec I.out).right
+
+attribute [reassoc] hom_inv_id_map inv_hom_id_map
 
 end IsIso
 
+@[to_dual isIso_inv]
 instance Iso.isIso_hom (e : X ≅ Y) : IsIso e.hom :=
-  ⟨e.inv, by simp only [hom_inv_id], by simp⟩
-
-@[to_dual existing isIso_hom]
-instance Iso.isIso_inv (e : X ≅ Y) : IsIso e.inv := e.symm.isIso_hom
+  ⟨e.inv, by simp, by simp⟩
 
 open IsIso
 
-/-- Reinterpret a morphism `f` with an `IsIso f` instance as an `Iso`. -/
-@[to_dual none]
+/-- Reinterpret a morphism `f : X ⟶ Y` with an `IsIso f` instance as `X ≅ Y`. -/
+@[to_dual (attr := implicit_reducible) asIso'
+/-- Reinterpret a morphism `f : X ⟶ Y` with an `IsIso f` instance as `Y ≅ X`. -/]
 noncomputable def asIso (f : X ⟶ Y) [IsIso f] : X ≅ Y :=
   ⟨f, inv f, hom_inv_id f, inv_hom_id f⟩
 
-@[simp, to_dual none]
+@[to_dual (attr := simp) asIso'_hom]
 theorem asIso_hom (f : X ⟶ Y) [IsIso f] : (asIso f).hom = f :=
   rfl
 
-@[simp, to_dual none]
+@[to_dual (attr := simp) asIso'_inv]
 theorem asIso_inv (f : X ⟶ Y) [IsIso f] : (asIso f).inv = inv f :=
   rfl
 
@@ -311,12 +313,8 @@ variable {f : X ⟶ Y} {h : Y ⟶ Z}
 instance inv_isIso [IsIso f] : IsIso (inv f) :=
   (asIso f).isIso_inv
 
-/- The following instance has lower priority for the following reason:
-Suppose we are given `f : X ≅ Y` with `X Y : Type u`.
-Without the lower priority, typeclass inference cannot deduce `IsIso f.hom`
-because `f.hom` is defeq to `(fun x ↦ x) ≫ f.hom`, triggering a loop. -/
 @[to_dual self (reorder := X Z, f h, 8 9)]
-instance (priority := 900) comp_isIso [IsIso f] [IsIso h] : IsIso (f ≫ h) :=
+instance comp_isIso [IsIso f] [IsIso h] : IsIso (f ≫ h) :=
   (asIso f ≪≫ asIso h).isIso_hom
 
 /--
@@ -373,8 +371,6 @@ theorem isIso_comp_left_iff {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso f] :
     IsIso (f ≫ g) ↔ IsIso g :=
   ⟨fun _ ↦ IsIso.of_isIso_comp_left f g, fun _ ↦ inferInstance⟩
 
-open IsIso
-
 @[to_dual self]
 theorem eq_of_inv_eq_inv {f g : X ⟶ Y} [IsIso f] [IsIso g] (p : inv f = inv g) : f = g := by
   apply (cancel_epi (inv f)).1
@@ -396,6 +392,9 @@ theorem inv_comp_eq_id (g : X ⟶ Y) [IsIso g] {f : X ⟶ Y} : inv g ≫ f = �
 theorem isIso_of_hom_comp_eq_id (g : X ⟶ Y) [IsIso g] {f : Y ⟶ X} (h : g ≫ f = 𝟙 X) : IsIso f := by
   rw [(hom_comp_eq_id _).mp h]
   infer_instance
+
+lemma isIso_iff_of_thin [Quiver.IsThin C] {X Y : C} (f : X ⟶ Y) : IsIso f ↔ Nonempty (Y ⟶ X) :=
+  ⟨fun _ ↦ ⟨inv f⟩, fun g ↦ ⟨g.some, Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩
 
 namespace Iso
 
@@ -420,16 +419,15 @@ rather than typeclasses, with coercions back to `X ⟶ Y`.
 Presumably we could write `X ↪ Y` and `X ↠ Y`.
 -/
 
-
 @[to_dual (attr := simp) (reorder := f g' g) cancel_iso_inv_right]
 theorem cancel_iso_hom_left {X Y Z : C} (f : X ≅ Y) (g g' : Y ⟶ Z) :
     f.hom ≫ g = f.hom ≫ g' ↔ g = g' := by
-  simp only [cancel_epi]
+  simp [cancel_epi]
 
 @[to_dual (attr := simp) (reorder := f f' g) cancel_iso_inv_left]
 theorem cancel_iso_hom_right {X Y Z : C} (f f' : X ⟶ Y) (g : Y ≅ Z) :
     f ≫ g.hom = f' ≫ g.hom ↔ f = f' := by
-  simp only [cancel_mono]
+  simp [cancel_mono]
 
 /-
 Unfortunately cancelling an isomorphism from the right of a chain of compositions is awkward.
@@ -441,24 +439,32 @@ but then stop.
 @[simp, to_dual none]
 theorem cancel_iso_hom_right_assoc {W X X' Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (f' : W ⟶ X')
     (g' : X' ⟶ Y) (h : Y ≅ Z) : f ≫ g ≫ h.hom = f' ≫ g' ≫ h.hom ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono]
+  simp [← Category.assoc, cancel_mono]
 
 @[simp, to_dual none]
 theorem cancel_iso_inv_right_assoc {W X X' Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (f' : W ⟶ X')
     (g' : X' ⟶ Y) (h : Z ≅ Y) : f ≫ g ≫ h.inv = f' ≫ g' ≫ h.inv ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono]
+  simp [← Category.assoc, cancel_mono]
 
 section
 
 variable {D : Type*} [Category* D] {X Y : C} (e : X ≅ Y)
 
-@[reassoc +to_dual (attr := simp), grind =]
-lemma map_hom_inv_id (F : C ⥤ D) :
-    F.map e.hom ≫ F.map e.inv = 𝟙 _ := by grind
+attribute [map] hom_inv_id inv_hom_id
+attribute [reassoc +to_dual (attr := simp), grind =] hom_inv_id_map inv_hom_id_map
 
-@[reassoc +to_dual (attr := simp), grind =]
+@[reassoc +to_dual, deprecated hom_inv_id_map +typeChanged (since := "2026-09-16")]
+lemma map_hom_inv_id (F : C ⥤ D) :
+    F.map e.hom ≫ F.map e.inv = 𝟙 _ := by simp
+
+@[reassoc +to_dual, deprecated inv_hom_id_map +typeChanged (since := "2026-09-16")]
 lemma map_inv_hom_id (F : C ⥤ D) :
     F.map e.inv ≫ F.map e.hom = 𝟙 _ := by grind
+
+attribute [deprecated hom_inv_id_map_assoc +typeChanged (since := "2026-09-16")]
+  map_hom_inv_id_assoc
+attribute [deprecated inv_hom_id_map_assoc +typeChanged (since := "2026-09-16")]
+  map_inv_hom_id_assoc
 
 end
 
@@ -472,12 +478,11 @@ variable {D : Type u₂}
 variable [Category.{v₂} D]
 
 /-- A functor `F : C ⥤ D` sends isomorphisms `i : X ≅ Y` to isomorphisms `F.obj X ≅ F.obj Y` -/
-@[simps]
+@[simps, implicit_reducible]
 def mapIso (F : C ⥤ D) {X Y : C} (i : X ≅ Y) : F.obj X ≅ F.obj Y where
   hom := F.map i.hom
   inv := F.map i.inv
 
-set_option linter.existingAttributeWarning false in
 attribute [to_dual existing mapIso_inv] mapIso_hom
 
 @[simp]
@@ -500,11 +505,27 @@ instance map_isIso (F : C ⥤ D) (f : X ⟶ Y) [IsIso f] : IsIso (F.map f) :=
 @[simp, push ←, to_dual self]
 theorem map_inv (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) [IsIso f] : F.map (inv f) = inv (F.map f) := by
   apply eq_inv_of_hom_inv_id
-  simp [← F.map_comp]
+  exact IsIso.hom_inv_id_map f F
 
 @[to_dual (attr := reassoc) map_inv_hom]
 theorem map_hom_inv (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) [IsIso f] :
     F.map f ≫ F.map (inv f) = 𝟙 (F.obj X) := by simp
+
+attribute [deprecated IsIso.hom_inv_id_map +typeChanged (since := "2026-09-16")] map_hom_inv
+attribute [deprecated IsIso.inv_hom_id_map +typeChanged (since := "2026-09-16")] map_inv_hom
+attribute [deprecated IsIso.hom_inv_id_map_assoc +typeChanged (since := "2026-09-16")]
+  map_hom_inv_assoc
+attribute [deprecated IsIso.inv_hom_id_map_assoc +typeChanged (since := "2026-09-16")]
+  map_inv_hom_assoc
+
+-- The following two lemmas are needed to generate good elementwise lemmas
+@[reassoc]
+theorem map_hom_inv' (F : C ⥤ D) {X Y : C} (f : X ≅ Y) :
+    F.map f.hom ≫ F.map f.inv = 𝟙 (F.obj X) := by simp
+
+@[reassoc]
+theorem map_inv_hom' (F : C ⥤ D) {X Y : C} (f : X ≅ Y) :
+    F.map f.inv ≫ F.map f.hom = 𝟙 (F.obj Y) := by simp
 
 end Functor
 

@@ -10,10 +10,12 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # Cyclotomic extensions of `ℚ` are totally complex number fields.
+
 We prove that cyclotomic extensions of `ℚ` are totally complex, meaning that
 `NrRealPlaces K = 0` if `IsCyclotomicExtension {n} ℚ K` and `2 < n`.
 
 ## Main results
+
 * `nrRealPlaces_eq_zero`: If `K` is an `n`-th cyclotomic extension of `ℚ`, where `2 < n`,
   then there are no real places of `K`.
 -/
@@ -24,7 +26,7 @@ universe u
 
 namespace IsCyclotomicExtension.Rat
 
-open NumberField InfinitePlace Module Complex Nat Polynomial
+open NumberField InfinitePlace Nat Polynomial
 
 variable {n : ℕ} [NeZero n] (K : Type u) [Field K] [CharZero K]
 

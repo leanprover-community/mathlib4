@@ -5,8 +5,9 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 public import Mathlib.MeasureTheory.Measure.WithDensity
+
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 
 /-! # From equality of integrals to equality of functions
 
@@ -22,55 +23,26 @@ This file is about Lebesgue integrals. See the file `AEEqOfIntegral` for Bochner
 The results listed below apply to two functions `f, g`, under the hypothesis that
 for all measurable sets `s` with finite measure, `∫⁻ x in s, f x ∂μ = ∫⁻ x in s, g x ∂μ`.
 The conclusion is then `f =ᵐ[μ] g`. The main lemmas are:
+
 * `ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite`: case of a sigma-finite measure.
 * `AEMeasurable.ae_eq_of_forall_setLIntegral_eq`: for functions which are `AEMeasurable` and
   have finite integral.
-
 -/
 
 public section
 
-
 open Filter
 
-open scoped ENNReal NNReal MeasureTheory Topology
+open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 
-variable {α : Type*} {m m0 : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
+variable {α : Type*} {m0 : MeasurableSpace α} {μ : Measure α}
 
 theorem ae_const_le_iff_forall_lt_measure_zero {β} [LinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [FirstCountableTopology β] (f : α → β) (c : β) :
     (∀ᵐ x ∂μ, c ≤ f x) ↔ ∀ b < c, μ {x | f x ≤ b} = 0 := by
-  rw [ae_iff]
-  push_neg
-  constructor
-  · intro h b hb
-    exact measure_mono_null (fun y hy => (lt_of_le_of_lt hy hb : _)) h
-  intro hc
-  by_cases! h : ∀ b, c ≤ b
-  · have : {a : α | f a < c} = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.2 fun x hx => ?_
-      exact (lt_irrefl _ (lt_of_lt_of_le hx (h (f x)))).elim
-    simp [this]
-  by_cases! H : ¬IsLUB (Set.Iio c) c
-  · have : c ∈ upperBounds (Set.Iio c) := fun y hy => le_of_lt hy
-    obtain ⟨b, b_up, bc⟩ : ∃ b : β, b ∈ upperBounds (Set.Iio c) ∧ b < c := by
-      simpa [IsLUB, IsLeast, this, lowerBounds] using H
-    exact measure_mono_null (fun x hx => b_up hx) (hc b bc)
-  obtain ⟨u, _, u_lt, u_lim, -⟩ :
-    ∃ u : ℕ → β,
-      StrictMono u ∧ (∀ n : ℕ, u n < c) ∧ Tendsto u atTop (𝓝 c) ∧ ∀ n : ℕ, u n ∈ Set.Iio c :=
-    H.exists_seq_strictMono_tendsto_of_notMem (lt_irrefl c) h
-  have h_Union : {x | f x < c} = ⋃ n : ℕ, {x | f x ≤ u n} := by
-    ext1 x
-    simp_rw [Set.mem_iUnion, Set.mem_setOf_eq]
-    constructor <;> intro h
-    · obtain ⟨n, hn⟩ := ((tendsto_order.1 u_lim).1 _ h).exists; exact ⟨n, hn.le⟩
-    · obtain ⟨n, hn⟩ := h; exact hn.trans_lt (u_lt _)
-  rw [h_Union, measure_iUnion_null_iff]
-  intro n
-  exact hc _ (u_lt n)
+  simp_rw [eventually_const_le_iff_forall_lt_eventually_const_lt, ae_iff, not_lt]
 
 lemma ae_le_const_iff_forall_gt_measure_zero {β} [LinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [FirstCountableTopology β] {μ : Measure α} (f : α → β) (c : β) :
@@ -102,14 +74,14 @@ theorem ae_le_of_forall_setLIntegral_le_of_sigmaFinite₀ [SigmaFinite μ]
       (setLIntegral_lt_top_of_le_nnreal s_lt_top.ne ⟨N, fun _ h ↦ h.1.2⟩).ne
     have : (ε : ℝ≥0∞) * μ s ≤ 0 := ENNReal.le_of_add_le_add_left B A
     simpa only [ENNReal.coe_eq_zero, nonpos_iff_eq_zero, mul_eq_zero, εpos.ne', false_or]
-  obtain ⟨u, _, u_pos, u_lim⟩ :
+  obtain ⟨u, -, u_pos, u_lim⟩ :
     ∃ u : ℕ → ℝ≥0, StrictAnti u ∧ (∀ n, 0 < u n) ∧ Tendsto u atTop (𝓝 0) :=
     exists_seq_strictAnti_tendsto (0 : ℝ≥0)
   let s := fun n : ℕ => {x | g x + u n ≤ f x ∧ g x ≤ (n : ℝ≥0)} ∩ spanningSets μ n
   have μs : ∀ n, μ (s n) = 0 := fun n => A _ _ _ (u_pos n)
   have B : {x | f x ≤ g x}ᶜ ⊆ ⋃ n, s n := by
     intro x hx
-    simp only [Set.mem_compl_iff, Set.mem_setOf, not_le] at hx
+    simp only [Set.mem_compl_iff, Set.mem_ofPred, not_le] at hx
     have L1 : ∀ᶠ n in atTop, g x + u n ≤ f x := by
       have : Tendsto (fun n => g x + u n) atTop (𝓝 (g x + (0 : ℝ≥0))) :=
         tendsto_const_nhds.add (ENNReal.tendsto_coe.2 u_lim)
@@ -221,7 +193,7 @@ lemma ae_eq_of_setLIntegral_prod_eq {β : Type*} {mβ : MeasurableSpace β}
   refine lintegral_eq_lintegral_of_isPiSystem_of_univ_mem generateFrom_prod.symm isPiSystem_prod
     ?_ ?_ hf_int hs
   · exact ⟨Set.univ, .univ, Set.univ, .univ, Set.univ_prod_univ⟩
-  · rintro _ ⟨s, hs, t, ht, rfl⟩
+  · rintro - ⟨s, hs, t, ht, rfl⟩
     exact h hs ht
 
 end PiSystem

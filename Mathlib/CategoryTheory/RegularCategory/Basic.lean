@@ -21,18 +21,20 @@ semantics for regular logic.
 ## Main results
 
 * We show that every regular category has strong epi-mono factorisations, following Theorem 1.11
-  in [Gran2021].
+  in {cite "Gran2021"}[Gran 2021].
 * We show that every regular category satisfies Frobenius reciprocity. That is, that in their
   internal language, we have `∃ x, (P(x) ⊓ Q)` iff `(∃ x, P(x)) ⊓ Q`, for a proposition `Q` not
   depending on `x`.
 
-## Future work
+## TODO
+
 * Show that every topos is regular
 * Show that regular logic has an interpretation in regular categories
 
 ## References
-* [Marino Gran, An Introduction to Regular Categories][Gran2021]
-* <https://ncatlab.org/nlab/show/regular+category>
+
+* {cite "Gran2021"}[M. Gran, _An Introduction to Regular Categories_]
+* {url}`https://ncatlab.org/nlab/show/regular+category`
 -/
 
 @[expose] public section
@@ -169,10 +171,11 @@ open Subobject
 
 variable {A B : C} (f : A ⟶ B) (A' : Subobject A) (B' : Subobject B)
 
+set_option backward.isDefEq.respectTransparency false in
 /--
 Given a morphism `f : A ⟶ B` and subobjects `A' ⟶ A` and `B' ⟶ B`, we have a canonical morphism
 `(A' ⊓ (Subobject.pullback f).obj B') ⟶ ((«exists» f).obj A' ⊓ B')`.
-This morphism is part of a StrongEpiMonoFactorosation of
+This morphism is part of a `StrongEpiMonoFactorisation` of
 `(A' ⊓ (Subobject.pullback f).obj B').arrow ≫ f`, see `frobeniusStrongEpiMonoFactorisation`.
 -/
 noncomputable def frobeniusMorphism :
@@ -183,6 +186,7 @@ noncomputable def frobeniusMorphism :
     ((ofLE _ _ (inf_le_left A' ((Subobject.pullback f).obj B'))) ≫ (imageFactorisation f A').F.e)
     (by simp [← imageFactorisation_F_m, (isPullback _ _).w])
 
+set_option backward.isDefEq.respectTransparency false in
 lemma frobeniusMorphism_isPullback :
     IsPullback (frobeniusMorphism f A' B')
       ((ofLE _ _ (inf_le_left A' ((Subobject.pullback f).obj B'))))
@@ -191,9 +195,10 @@ lemma frobeniusMorphism_isPullback :
   apply IsPullback.of_right (t := (inf_isPullback ((«exists» f).obj A') B').flip)
     (p := by simp [frobeniusMorphism])
   simpa [frobeniusMorphism, IsPullback.lift_fst, ← imageFactorisation_F_m,
-    (isPullback f B').paste_horiz_iff ] using
+    (isPullback f B').paste_horiz_iff] using
     (inf_isPullback A' ((Subobject.pullback f).obj B')).flip
 
+set_option backward.isDefEq.respectTransparency false in
 instance : IsRegularEpi (frobeniusMorphism f A' B') := by
   apply regularEpiIsStableUnderBaseChange.of_isPullback (frobeniusMorphism_isPullback f A' B').flip
   have := strongEpi_of_strongEpiMonoFactorisation (strongEpiMonoFactorisation (A'.arrow ≫ f))
@@ -201,6 +206,7 @@ instance : IsRegularEpi (frobeniusMorphism f A' B') := by
   simp only [MorphismProperty.regularEpi_iff]
   infer_instance
 
+set_option backward.isDefEq.respectTransparency false in
 /--
 Given a morphism `f : A ⟶ B` and subobjects `A' ⟶ A` and `B' ⟶ B`, the `frobeniusMorphism`
 gives a `StrongEpiMonoFactorisation` of `(A' ⊓ (Subobject.pullback f).obj B').arrow ≫ f` through

@@ -15,12 +15,11 @@ public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 This file converts lean expressions representing 2-morphisms in bicategories into `Mor₂Iso`
 or `Mor` terms. The converted expressions are used in the coherence tactics and the string diagram
 widgets.
-
 -/
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean Meta Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory
@@ -112,7 +111,7 @@ variable {B : Type u} [Bicategory.{w, v} B] {a b c : B}
 
 theorem structuralIso_inv {f g : a ⟶ b} (η : f ≅ g) :
     η.symm.hom = η.inv := by
-  simp only [Iso.symm_hom]
+  simp
 
 theorem structuralIsoOfExpr_comp {f g h : a ⟶ b}
     (η : f ⟶ g) (η' : f ≅ g) (ih_η : η'.hom = η)
@@ -136,8 +135,6 @@ theorem StructuralOfExpr_bicategoricalComp {f g h i : a ⟶ b} [BicategoricalCoh
   simp [ih_η, ih_θ, bicategoricalIsoComp, bicategoricalComp]
 
 end
-
-open MonadMor₁
 
 instance : MonadMor₂Iso BicategoryM where
   associatorM f g h := do
@@ -442,6 +439,9 @@ def comp? (e : Expr) : BicategoryM (Option (Mor₁ × Mor₁)) := do
 
 /-- Construct a `Mor₁` expression from a Lean expression. -/
 partial def mor₁OfExpr (e : Expr) : BicategoryM Mor₁ := do
+  let e ← instantiateMVars e
+  if e.hasExprMVar then
+    throwError m!"expression contains metavariables:\n{e}"
   if let some f := (← get).cache.find? e then
     return f
   let f ←
@@ -510,7 +510,10 @@ partial def Mor₂OfExpr (e : Expr) : BicategoryM Mor₂ := do
 instance : BicategoryLike.MkMor₂ BicategoryM where
   ofExpr := Mor₂OfExpr
 
-instance : MonadCoherehnceHom BicategoryM where
+instance : MonadCoherenceHom BicategoryM where
   unfoldM α := Mor₂IsoOfExpr α.unfold
+
+@[deprecated (since := "2026-09-17")]
+alias instMonadCoherehnceHomBicategoryM := instMonadCoherenceHomBicategoryM
 
 end Mathlib.Tactic.Bicategory

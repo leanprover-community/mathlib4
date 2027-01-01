@@ -28,7 +28,7 @@ variable (R : Type u) {A : Type v} {B : Type w}
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
 /-- The minimal subalgebra that includes `s`. -/
-@[simps toSubsemiring]
+@[simps -isSimp toSubsemiring]
 def adjoin (s : Set A) : Subalgebra R A :=
   { Subsemiring.closure (Set.range (algebraMap R A) ∪ s) with
     algebraMap_mem' := fun r => Subsemiring.subset_closure <| Or.inl ⟨r, rfl⟩ }
@@ -44,7 +44,7 @@ protected theorem gc : GaloisConnection (adjoin R : Set A → Subalgebra R A) (�
 protected def gi : GaloisInsertion (adjoin R : Set A → Subalgebra R A) (↑) where
   choice s hs := (adjoin R s).copy s <| le_antisymm (Algebra.gc.le_u_l s) hs
   gc := Algebra.gc
-  le_l_u S := (Algebra.gc (S : Set A) (adjoin R S)).1 <| le_rfl
+  le_l_u S := (Algebra.gc (S : Set A) (adjoin R S)).1 le_rfl
   choice_eq _ _ := Subalgebra.copy_eq _ _ _
 
 instance : CompleteLattice (Subalgebra R A) where
@@ -53,10 +53,10 @@ instance : CompleteLattice (Subalgebra R A) where
   bot_le _S := fun _a ⟨_r, hr⟩ => hr ▸ algebraMap_mem _ _
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(min S₁ S₂) S₁ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_left).toRingHom
+  Algebra ↑(min S₁ S₂) S₁ := (Subalgebra.inclusion inf_le_left).toAlgebra
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(S₁ ⊓ S₂) S₂ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_right).toRingHom
+  Algebra ↑(S₁ ⊓ S₂) S₂ := (Subalgebra.inclusion inf_le_right).toAlgebra
 
 theorem sup_def (S T : Subalgebra R A) : S ⊔ T = adjoin R (S ∪ T : Set A) := rfl
 
@@ -129,7 +129,7 @@ theorem sup_toSubsemiring (S T : Subalgebra R A) :
   simp_rw [sup_def, adjoin_toSubsemiring, Subalgebra.coe_toSubsemiring]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact Set.mem_union_left _ (algebraMap_mem S x)
 
 @[simp, norm_cast]
@@ -154,14 +154,14 @@ open Subalgebra in
 @[simp]
 theorem sSup_toSubsemiring (S : Set (Subalgebra R A)) (hS : S.Nonempty) :
     (sSup S).toSubsemiring = sSup (toSubsemiring '' S) := by
-  have h : toSubsemiring '' S = Subsemiring.closure '' (SetLike.coe '' S) := by
+  have h : toSubsemiring '' S = Subsemiring.closure '' SetLike.coe '' S := by
     rw [Set.image_image]
     congr! with x
     exact x.toSubsemiring.closure_eq.symm
   rw [h, sSup_image, ← Subsemiring.closure_sUnion, sSup_def, adjoin_toSubsemiring]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨y, hy⟩ := hS
   simp only [Set.mem_sUnion, Set.mem_image, exists_exists_and_eq_and, SetLike.mem_coe]
   exact ⟨y, hy, algebraMap_mem y x⟩
@@ -201,8 +201,8 @@ lemma mem_iSup_of_mem {ι : Sort*} {S : ι → Subalgebra R A} (i : ι) {x : A} 
 
 @[elab_as_elim]
 lemma iSup_induction {ι : Sort*} (S : ι → Subalgebra R A) {motive : A → Prop}
-    {x : A} (mem : x ∈ ⨆ i, S i)
-    (basic : ∀ i, ∀ a ∈ S i, motive a)
+    {x : A} (hx : x ∈ ⨆ i, S i)
+    (mem : ∀ i, ∀ a ∈ S i, motive a)
     (add : ∀ a b, motive a → motive b → motive (a + b))
     (mul : ∀ a b, motive a → motive b → motive (a * b))
     (algebraMap : ∀ r, motive (algebraMap R A r)) : motive x := by
@@ -211,28 +211,28 @@ lemma iSup_induction {ι : Sort*} (S : ι → Subalgebra R A) {motive : A → Pr
     mul_mem' {a b} := mul a b
     add_mem' {a b} := add a b
     algebraMap_mem' := algebraMap }
-  suffices iSup S ≤ T from this mem
+  suffices iSup S ≤ T from this hx
   rwa [iSup_le_iff]
 
 /-- A dependent version of `Subalgebra.iSup_induction`. -/
 @[elab_as_elim]
-theorem iSup_induction' {ι : Sort*} (S : ι → Subalgebra R A) {motive : ∀ x, (x ∈ ⨆ i, S i) → Prop}
-    {x : A} (mem : x ∈ ⨆ i, S i)
-    (basic : ∀ (i) (x) (hx : x ∈ S i), motive x (mem_iSup_of_mem i hx))
-    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem ‹_› ‹_›))
-    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem ‹_› ‹_›))
-    (algebraMap : ∀ r, motive (algebraMap R A r) (Subalgebra.algebraMap_mem (⨆ i, S i) ‹_›)) :
-    motive x mem := by
+theorem iSup_induction' {ι : Sort*} (S : ι → Subalgebra R A) {motive : ∀ x, x ∈ ⨆ i, S i → Prop}
+    {x : A} (hx : x ∈ ⨆ i, S i)
+    (mem : ∀ i x hx, motive x (mem_iSup_of_mem i hx))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (algebraMap : ∀ r, motive (algebraMap R A r) (Subalgebra.algebraMap_mem (⨆ i, S i) r)) :
+    motive x hx := by
   refine Exists.elim ?_ fun (hx : x ∈ ⨆ i, S i) (hc : motive x hx) ↦ hc
-  exact iSup_induction S (motive := fun x' ↦ ∃ h, motive x' h) mem
-    (fun _ _ h ↦ ⟨_, basic _ _ h⟩) (fun _ _ h h' ↦ ⟨_, add _ _ _ _ h.2 h'.2⟩)
+  exact iSup_induction S (motive := fun x' ↦ ∃ h, motive x' h) hx
+    (fun _ _ h ↦ ⟨_, mem _ _ h⟩) (fun _ _ h h' ↦ ⟨_, add _ _ _ _ h.2 h'.2⟩)
     (fun _ _ h h' ↦ ⟨_, mul _ _ _ _ h.2 h'.2⟩) fun _ ↦ ⟨_, algebraMap _⟩
 
 instance : Inhabited (Subalgebra R A) := ⟨⊥⟩
 
 theorem mem_bot {x : A} : x ∈ (⊥ : Subalgebra R A) ↔ x ∈ Set.range (algebraMap R A) := Iff.rfl
 
-/-- TODO: change proof to `rfl` when fixing https://github.com/leanprover-community/mathlib4/issues/18110. -/
+/-- TODO: change proof to `rfl` when fixing {url}`https://github.com/leanprover-community/mathlib4/issues/18110`. -/
 theorem toSubmodule_bot : Subalgebra.toSubmodule (⊥ : Subalgebra R A) = 1 :=
   Submodule.one_eq_range.symm
 
@@ -253,11 +253,18 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
   Algebra.eq_top_iff
 
 @[simp]
+theorem _root_.AlgEquiv.range_eq_top (e : A ≃ₐ[R] B) : (e : A →ₐ[R] B).range = ⊤ :=
+  (AlgHom.range_eq_top _).mpr e.surjective
+
+@[simp]
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
-theorem range_id : (AlgHom.id R A).range = ⊤ :=
+theorem _root_.AlgHom.range_id : (AlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.AlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₐ[R] B) : (⊤ : Subalgebra R A).map f = f.range :=
@@ -294,8 +301,11 @@ noncomputable def botEquivOfInjective (h : Function.Injective (algebraMap R A)) 
     (⊥ : Subalgebra R A) ≃ₐ[R] R :=
   AlgEquiv.symm <|
     AlgEquiv.ofBijective (Algebra.ofId R _)
-      ⟨fun _x _y hxy => h (congr_arg Subtype.val hxy :), fun ⟨_y, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
+      ⟨fun _x _y hxy => h congr($(hxy).val), fun ⟨_y, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The bottom subalgebra is isomorphic to the field. -/
 @[simps! symm_apply]
 noncomputable def botEquiv (F R : Type*) [Field F] [Semiring R] [Nontrivial R] [Algebra F R] :
@@ -310,7 +320,6 @@ open Algebra
 
 variable {R : Type u} {A : Type v} {B : Type w}
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
-variable (S : Subalgebra R A)
 
 /-- The top subalgebra is isomorphic to the algebra.
 
@@ -335,7 +344,7 @@ instance _root_.AlgEquiv.subsingleton_right [Subsingleton (Subalgebra R B)] :
   ⟨fun f g => by rw [← f.symm_symm, Subsingleton.elim f.symm g.symm, g.symm_symm]⟩
 
 instance : Unique (Subalgebra R R) :=
-  { inferInstanceAs (Inhabited (Subalgebra R R)) with
+  { (inferInstance : Inhabited (Subalgebra R R)) with
     uniq := by
       intro S
       refine le_antisymm ?_ bot_le
@@ -344,7 +353,7 @@ instance : Unique (Subalgebra R R) :=
 
 section Center
 
-variable (R A)
+variable (R)
 
 @[simp]
 theorem center_eq_top (A : Type*) [CommSemiring A] [Algebra R A] : center R A = ⊤ :=
@@ -369,20 +378,19 @@ section Equalizer
 namespace AlgHom
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
-variable {F : Type*}
-
-variable [FunLike F A B] [AlgHomClass F R A B]
 
 @[simp]
-theorem equalizer_eq_top {φ ψ : F} : equalizer φ ψ = ⊤ ↔ φ = ψ := by
+theorem equalizer_eq_top {φ ψ : A →ₐ[R] B} : equalizer φ ψ = ⊤ ↔ φ = ψ := by
   simp [SetLike.ext_iff, DFunLike.ext_iff]
 
 @[simp]
-theorem equalizer_same (φ : F) : equalizer φ φ = ⊤ := equalizer_eq_top.2 rfl
+theorem equalizer_same (φ : A →ₐ[R] B) : equalizer φ φ = ⊤ := equalizer_eq_top.2 rfl
+
+variable {F : Type*} [FunLike F A B] [AlgHomClass F R A B]
 
 theorem eqOn_sup {φ ψ : F} {S T : Subalgebra R A} (hS : Set.EqOn φ ψ S) (hT : Set.EqOn φ ψ T) :
     Set.EqOn φ ψ ↑(S ⊔ T) := by
-  rw [← le_equalizer] at hS hT ⊢
+  rw [← AlgHom.coe_ofClass φ, ← AlgHom.coe_ofClass ψ, ← le_equalizer] at hS hT ⊢
   exact sup_le hS hT
 
 theorem ext_on_codisjoint {φ ψ : F} {S T : Subalgebra R A} (hST : Codisjoint S T)
@@ -428,7 +436,7 @@ def saturation (s : Subalgebra R S) (M : Submonoid S) (H : M ≤ s.toSubmonoid) 
   carrier := { x | ∃ m ∈ M, m * x ∈ s }
   mul_mem' := by
     intro a b ⟨m, hm, ha⟩ ⟨n, hn, hb⟩
-    refine ⟨_, mul_mem hm hn, mul_mul_mul_comm m n a b ▸ mul_mem ha hb⟩
+    exact ⟨_, mul_mem hm hn, mul_mul_mul_comm m n a b ▸ mul_mem ha hb⟩
   add_mem' := by
     intro a b ⟨m, hm, ha⟩ ⟨n, hn, hb⟩
     refine ⟨_, mul_mem hn hm, ?_⟩
@@ -462,29 +470,91 @@ section Adjoin
 
 universe uR uS uA uB
 
-open Submodule Subsemiring
+open Submodule
 
-variable {R : Type uR} {S : Type uS} {A : Type uA} {B : Type uB}
+variable {R : Type uR} {A : Type uA} {B : Type uB}
 
 namespace Algebra
 
+/--
+If `x₁ x₂ ... xₙ : A` then `R[x₁,x₂,...,xₙ]` is the `Subalgebra R A` generated by these elements. -/
+scoped syntax:max (name := subalgebra_adjoin) term "[" term,* (" : " term)? "]" : term
+
+/--
+If `x₁ x₂ ... xₙ : A` then `R[x₁,x₂,...,xₙ]` is the `Subalgebra R A` generated by these elements. -/
+macro_rules (kind := subalgebra_adjoin)
+  | `($R[$xs,*]) => `(Algebra.adjoin $R {$xs:term,*})
+  | `($R[$xs,* : $A]) => do
+    let xs' ← xs.getElems.mapM fun x => `(($x : $A))
+    `(Algebra.adjoin $R ({$[$xs':term],*} : Set $A))
+
+open Lean PrettyPrinter.Delaborator SubExpr in
+/-- Supporting function for the `R[x₁,x₂,...,xₙ]` adjunction notation. -/
+@[app_delab Algebra.adjoin]
+meta partial def delabAdjoinNotation : Delab := whenPPOption getPPNotation do
+  withOverApp 6 do
+  let F ← withNaryArg 0 delab
+  let xs ← withNaryArg 5 delabInsertArray
+  `($F[$(xs.toArray),*])
+where
+  delabInsertArray : DelabM (List Term) := do
+    let e ← getExpr
+    if e.isAppOfArity ``EmptyCollection.emptyCollection 2 then
+      return []
+    if e.isAppOfArity ``singleton 4 then
+      let x ← withNaryArg 3 delab
+      return [x]
+    if e.isAppOfArity ``insert 5 then
+      let x ← withNaryArg 3 delab
+      let xs ← withNaryArg 4 delabInsertArray
+      return x :: xs
+    failure
+
 section Semiring
 
-variable [CommSemiring R] [CommSemiring S] [Semiring A] [Semiring B]
-variable [Algebra R S] [Algebra R A] [Algebra S A] [Algebra R B] [IsScalarTower R S A]
+variable [CommSemiring R] [Semiring A] [Semiring B]
+variable [Algebra R A] [Algebra R B]
 variable {s t : Set A}
 
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_adjoin : s ⊆ adjoin R s :=
   Algebra.gc.le_u_l s
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s := subset_adjoin hx
+
+/-
+The following set-up allows one to write `xₖ : R[x₁, ..., xₙ]` instead of
+`(⟨xₖ, "membership proof"⟩ : R[x₁, ..., xₙ])`.
+
+The idea is to recurse through the list of `x₁, ..., xₙ` until we find the appropriate `xₖ`.
+By design, it only triggers if the set is of the form `insert x₁ (insert x₂ (...(s)))` or
+`{x₁, ..., xₙ}`.
+-/
+
+variable {α : Type*}
+
+/-- Supporting class for coercions `xₖ : R[x₁, ..., xₙ]`. -/
+class CoeAdjoinAux (x : α) (s : Set α) : Prop where mem : x ∈ s
+
+scoped instance (x : α) : CoeAdjoinAux x {x} := ⟨Set.mem_singleton_self x⟩
+
+scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert_self x s⟩
+
+scoped instance (x y : α) (s : Set α) [CoeAdjoinAux x s] : CoeAdjoinAux x (insert y s) :=
+  ⟨Set.mem_insert_of_mem y CoeAdjoinAux.mem⟩
+
+/-- Enables notation `xₖ : R[x₁, ..., xₙ]` instead of
+`(⟨xₖ, "membership proof"⟩ : R[x₁, ..., xₙ])`. -/
+scoped instance {A B : Type*} [CommSemiring A] [Semiring B] [Algebra A B]
+    (s : Set B) (x : B) [CoeAdjoinAux x s] :
+    CoeDep B x (adjoin A s) where
+  coe := ⟨x, mem_adjoin_of_mem CoeAdjoinAux.mem⟩
 
 theorem adjoin_le {S : Subalgebra R A} (H : s ⊆ S) : adjoin R s ≤ S :=
   Algebra.gc.l_le H
 
-theorem adjoin_singleton_le {S : Subalgebra R A} {a : A} (H : a ∈ S) : adjoin R {a} ≤ S :=
+theorem adjoin_singleton_le {S : Subalgebra R A} {a : A} (H : a ∈ S) : R[a] ≤ S :=
   adjoin_le (Set.singleton_subset_iff.mpr H)
 
 theorem adjoin_eq_sInf : adjoin R s = sInf { p : Subalgebra R A | s ⊆ p } :=
@@ -511,47 +581,52 @@ theorem adjoin_attach_biUnion [DecidableEq A] {α : Type*} {s : Finset α} (f : 
     adjoin R (s.attach.biUnion f : Set A) = ⨆ x, adjoin R (f x) := by simp [adjoin_iUnion]
 
 @[elab_as_elim]
-theorem adjoin_induction {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_adjoin hx))
-    (algebraMap : ∀ r, p (algebraMap R A r) (algebraMap_mem _ r))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    {x : A} (hx : x ∈ adjoin R s) : p x hx :=
+theorem adjoin_induction {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x hx, motive x (subset_adjoin hx))
+    (algebraMap : ∀ r, motive (algebraMap R A r) (algebraMap_mem _ r))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    {x : A} (hx : x ∈ adjoin R s) : motive x hx :=
   let S : Subalgebra R A :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := by rintro _ _ ⟨_, hpx⟩ ⟨_, hpy⟩; exact ⟨_, mul _ _ _ _ hpx hpy⟩
       add_mem' := by rintro _ _ ⟨_, hpx⟩ ⟨_, hpy⟩; exact ⟨_, add _ _ _ _ hpx hpy⟩
       algebraMap_mem' := fun r ↦ ⟨_, algebraMap r⟩ }
   adjoin_le (S := S) (fun y hy ↦ ⟨subset_adjoin hy, mem y hy⟩) hx |>.elim fun _ ↦ _root_.id
 
-/-- Induction principle for the algebra generated by a set `s`: show that `p x y` holds for any
-`x y ∈ adjoin R s` given that it holds for `x y ∈ s` and that it satisfies a number of
-natural properties. -/
+/-- Induction principle for the algebra generated by a set `s`:
+show that `motive x y hx hy` holds for any
+`hx : x ∈ adjoin R s, hy : y ∈ adjoin R s` given that it holds for
+`x y ∈ s` and that it satisfies a number of natural properties. -/
 @[elab_as_elim]
-theorem adjoin_induction₂ {s : Set A} {p : (x y : A) → x ∈ adjoin R s → y ∈ adjoin R s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_adjoin hx) (subset_adjoin hy))
-    (algebraMap_both : ∀ r₁ r₂, p (algebraMap R A r₁) (algebraMap R A r₂) (algebraMap_mem _ r₁)
-      (algebraMap_mem _ r₂))
-    (algebraMap_left : ∀ (r) (x) (hx : x ∈ s), p (algebraMap R A r) x (algebraMap_mem _ r)
-      (subset_adjoin hx))
-    (algebraMap_right : ∀ (r) (x) (hx : x ∈ s), p x (algebraMap R A r) (subset_adjoin hx)
-      (algebraMap_mem _ r))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
+theorem adjoin_induction₂ {s : Set A} {motive : (x y : A) → x ∈ adjoin R s → y ∈ adjoin R s → Prop}
+    (mem_mem : ∀ x y hx hy, motive x y (subset_adjoin hx) (subset_adjoin hy))
+    (algebraMap_algebraMap : ∀ r₁ r₂,
+      motive (algebraMap R A r₁) (algebraMap R A r₂) (algebraMap_mem _ r₁) (algebraMap_mem _ r₂))
+    (algebraMap_mem : ∀ r x hx,
+      motive (algebraMap R A r) x (_root_.algebraMap_mem _ r) (subset_adjoin hx))
+    (mem_algebraMap : ∀ r x hx,
+      motive x (algebraMap R A r) (subset_adjoin hx) (_root_.algebraMap_mem _ r))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
     {x y : A} (hx : x ∈ adjoin R s) (hy : y ∈ adjoin R s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using adjoin_induction with
   | mem z hz => induction hx using adjoin_induction with
     | mem _ h => exact mem_mem _ _ h hz
-    | algebraMap _ => exact algebraMap_left _ _ hz
+    | algebraMap _ => exact algebraMap_mem _ _ hz
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
   | algebraMap r =>
     induction hx using adjoin_induction with
-    | mem _ h => exact algebraMap_right _ _ h
-    | algebraMap _ => exact algebraMap_both _ _
+    | mem _ h => exact mem_algebraMap _ _ h
+    | algebraMap _ => exact algebraMap_algebraMap _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
   | mul _ _ _ _ h₁ h₂ => exact mul_right _ _ _ _ _ _ h₁ h₂
@@ -579,19 +654,19 @@ theorem adjoin_univ : adjoin R (Set.univ : Set A) = ⊤ := Algebra.gi.l_top
 
 variable {R} in
 @[simp]
-theorem adjoin_singleton_algebraMap (x : R) : adjoin R {algebraMap R A x} = ⊥ :=
+theorem adjoin_singleton_algebraMap (x : R) : R[algebraMap R A x] = ⊥ :=
   bot_unique <| adjoin_singleton_le <| Subalgebra.algebraMap_mem _ _
 
 @[simp]
-theorem adjoin_singleton_natCast (n : ℕ) : adjoin R {(n : A)} = ⊥ := by
+theorem adjoin_singleton_natCast (n : ℕ) : R[n : A] = ⊥ := by
   simpa using adjoin_singleton_algebraMap A (n : R)
 
 @[simp]
-theorem adjoin_singleton_zero : adjoin R ({0} : Set A) = ⊥ :=
+theorem adjoin_singleton_zero : R[0 : A] = ⊥ :=
   mod_cast adjoin_singleton_natCast R A 0
 
 @[simp]
-theorem adjoin_singleton_one : adjoin R ({1} : Set A) = ⊥ :=
+theorem adjoin_singleton_one : R[1 : A]= ⊥ :=
   mod_cast adjoin_singleton_natCast R A 1
 
 variable {A} (s)
@@ -664,19 +739,11 @@ theorem adjoin_span {s : Set A} : adjoin R (Submodule.span R s : Set A) = adjoin
   le_antisymm (adjoin_le (span_le_adjoin _ _)) (adjoin_mono Submodule.subset_span)
 
 theorem adjoin_image (f : A →ₐ[R] B) (s : Set A) : adjoin R (f '' s) = (adjoin R s).map f :=
-  le_antisymm (adjoin_le <| Set.image_mono subset_adjoin) <|
-    Subalgebra.map_le.2 <| adjoin_le <| Set.image_subset_iff.1 <| by
-      simp only [Set.image_id', coe_carrier_toSubmonoid, Subalgebra.coe_toSubsemiring,
-        Subalgebra.coe_comap]
-      exact fun x hx => subset_adjoin ⟨x, hx, rfl⟩
+  eq_of_forall_ge_iff fun t ↦ by simp [Subalgebra.map_le, adjoin_le_iff]
 
 @[simp]
 theorem adjoin_insert_adjoin (x : A) : adjoin R (insert x ↑(adjoin R s)) = adjoin R (insert x s) :=
-  le_antisymm
-    (adjoin_le
-      (Set.insert_subset_iff.mpr
-        ⟨subset_adjoin (Set.mem_insert _ _), adjoin_mono (Set.subset_insert _ _)⟩))
-    (Algebra.adjoin_mono (Set.insert_subset_insert Algebra.subset_adjoin))
+  eq_of_forall_ge_iff fun t ↦ by simp [adjoin_le_iff, Set.insert_subset_iff]
 
 theorem mem_adjoin_of_map_mul {s} {x : A} {f : A →ₗ[R] B} (hf : ∀ a₁ a₂, f (a₁ * a₂) = f a₁ * f a₂)
     (h : x ∈ adjoin R s) : f x ∈ adjoin R (f '' (s ∪ {1})) := by
@@ -684,8 +751,8 @@ theorem mem_adjoin_of_map_mul {s} {x : A} {f : A →ₗ[R] B} (hf : ∀ a₁ a�
   | mem a ha => exact subset_adjoin ⟨a, ⟨Set.subset_union_left ha, rfl⟩⟩
   | algebraMap r =>
     have : f 1 ∈ adjoin R (f '' (s ∪ {1})) :=
-      subset_adjoin ⟨1, ⟨Set.subset_union_right <| Set.mem_singleton 1, rfl⟩⟩
-    convert Subalgebra.smul_mem (adjoin R (f '' (s ∪ {1}))) this r
+      subset_adjoin ⟨1, ⟨Set.subset_union_right <| Set.mem_singleton_self 1, rfl⟩⟩
+    convert Subalgebra.smul_mem (adjoin R (f '' (s ∪ { 1 }))) this r
     rw [algebraMap_eq_smul_one]
     exact f.map_smul _ _
   | add y z _ _ hy hz => simpa [hy, hz] using Subalgebra.add_mem _ hy hz
@@ -695,13 +762,20 @@ lemma adjoin_le_centralizer_centralizer (s : Set A) :
     adjoin R s ≤ Subalgebra.centralizer R (Subalgebra.centralizer R s) :=
   adjoin_le Set.subset_centralizer_centralizer
 
-/-- If all elements of `s : Set A` commute pairwise, then `adjoin s` is a commutative semiring. -/
-abbrev adjoinCommSemiringOfComm {s : Set A} (hcomm : ∀ a ∈ s, ∀ b ∈ s, a * b = b * a) :
-    CommSemiring (adjoin R s) :=
-  { (adjoin R s).toSemiring with
-    mul_comm := fun ⟨_, h₁⟩ ⟨_, h₂⟩ ↦
-      have := adjoin_le_centralizer_centralizer R s
-      Subtype.ext <| Set.centralizer_centralizer_comm_of_comm hcomm _ (this h₁) _ (this h₂) }
+/-- If all elements of `s : Set A` commute pairwise, then `adjoin R s` is commutative. -/
+theorem isMulCommutative_adjoin {s : Set A} (hcomm : s.Pairwise Commute) :
+    IsMulCommutative (adjoin R s) :=
+  have := adjoin_le_centralizer_centralizer R s
+  .of_setLike_mul_comm fun _ h₁ _ h₂ ↦
+    Set.centralizer_centralizer_comm_of_comm hcomm _ (this h₁) _ (this h₂)
+
+instance isMulCommutative_adjoin_singleton (x : A) :
+    IsMulCommutative (adjoin R ({x} : Set A)) :=
+  isMulCommutative_adjoin R (by simp)
+
+instance instIsMulCommutative_adjoin {S : Type*} [SetLike S A] [MulMemClass S A] (s : S)
+    [IsMulCommutative s] : IsMulCommutative (adjoin R (s : Set A)) :=
+  isMulCommutative_adjoin R fun _ h₁ _ h₂ _ => setLike_mul_comm h₁ h₂
 
 variable {R}
 
@@ -715,18 +789,18 @@ lemma commute_of_mem_adjoin_of_forall_mem_commute {a b : A} {s : Set A}
   | mul y z _ _ hy hz => exact hy.mul_right hz
 
 lemma commute_of_mem_adjoin_singleton_of_commute {a b c : A}
-    (hc : c ∈ adjoin R {b}) (h : Commute a b) :
+    (hc : c ∈ R[b]) (h : Commute a b) :
     Commute a c :=
   commute_of_mem_adjoin_of_forall_mem_commute hc <| by simpa
 
-lemma commute_of_mem_adjoin_self {a b : A} (hb : b ∈ adjoin R {a}) :
+lemma commute_of_mem_adjoin_self {a b : A} (hb : b ∈ R[a]) :
     Commute a b :=
   commute_of_mem_adjoin_singleton_of_commute hb rfl
 
 variable (R)
 
 @[simp]
-theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
+theorem self_mem_adjoin_singleton (x : A) : x ∈ R[x] :=
   Algebra.subset_adjoin (Set.mem_singleton_iff.mpr rfl)
 
 end Semiring
@@ -748,10 +822,10 @@ end CommSemiring
 section Ring
 
 variable [CommRing R] [Ring A]
-variable [Algebra R A] {s t : Set A}
+variable [Algebra R A]
 
 @[simp]
-theorem adjoin_singleton_intCast (n : ℤ) : adjoin R {(n : A)} = ⊥ := by
+theorem adjoin_singleton_intCast (n : ℤ) : R[n : A] = ⊥ := by
   simpa using adjoin_singleton_algebraMap A (n : R)
 
 @[simp]
@@ -768,14 +842,6 @@ theorem mem_adjoin_iff {s : Set A} {x : A} :
     x ∈ adjoin R s ↔ x ∈ Subring.closure (Set.range (algebraMap R A) ∪ s) := by
   rw [← Subalgebra.mem_toSubring, adjoin_eq_ring_closure]
 
-variable (R)
-
-/-- If all elements of `s : Set A` commute pairwise, then `adjoin R s` is a commutative
-ring. -/
-abbrev adjoinCommRingOfComm {s : Set A} (hcomm : ∀ a ∈ s, ∀ b ∈ s, a * b = b * a) :
-    CommRing (adjoin R s) :=
-  { (adjoin R s).toRing, adjoinCommSemiringOfComm R hcomm with }
-
 end Ring
 
 end Algebra
@@ -786,27 +852,35 @@ namespace AlgHom
 
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-theorem map_adjoin (φ : A →ₐ[R] B) (s : Set A) : (adjoin R s).map φ = adjoin R (φ '' s) :=
+theorem _root_.Algebra.map_adjoin (φ : A →ₐ[R] B) (s : Set A) :
+    (adjoin R s).map φ = adjoin R (φ '' s) :=
   (adjoin_image _ _ _).symm
 
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin := Algebra.map_adjoin
+
 @[simp]
-theorem map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
-    (adjoin R {x}).map e = adjoin R {e x} := by
-  rw [map_adjoin, Set.image_singleton]
+theorem _root_.Algebra.map_adjoin_singleton (e : A →ₐ[R] B) (x : A) :
+    (R[x]).map e = R[e x] := by
+  rw [Algebra.map_adjoin, Set.image_singleton]
+
+@[deprecated (since := "2026-12-27")]
+alias map_adjoin_singleton := Algebra.map_adjoin_singleton
 
 theorem adjoin_le_equalizer (φ₁ φ₂ : A →ₐ[R] B) {s : Set A} (h : s.EqOn φ₁ φ₂) :
     adjoin R s ≤ equalizer φ₁ φ₂ :=
   adjoin_le h
 
 theorem ext_of_adjoin_eq_top {s : Set A} (h : adjoin R s = ⊤) ⦃φ₁ φ₂ : A →ₐ[R] B⦄
-    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ :=
-  ext fun _x => adjoin_le_equalizer φ₁ φ₂ hs <| h.symm ▸ trivial
+    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ := by
+  rw [← equalizer_eq_top, ← top_le_iff, ← h]
+  exact adjoin_le_equalizer φ₁ φ₂ hs
 
 /-- Two algebra morphisms are equal on `Algebra.span s` iff they are equal on `s`. -/
 theorem eqOn_adjoin_iff {φ ψ : A →ₐ[R] B} {s : Set A} :
     Set.EqOn φ ψ (adjoin R s) ↔ Set.EqOn φ ψ s := by
-  have (S : Set A) : S ≤ equalizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
-  simp only [← this, Set.le_eq_subset, SetLike.coe_subset_coe, adjoin_le_iff]
+  rw [← le_equalizer, adjoin_le_iff]
+  rfl
 
 theorem adjoin_ext {s : Set A} ⦃φ₁ φ₂ : adjoin R s →ₐ[R] B⦄
     (h : ∀ x hx, φ₁ ⟨x, subset_adjoin hx⟩ = φ₂ ⟨x, subset_adjoin hx⟩) : φ₁ = φ₂ :=
@@ -875,7 +949,7 @@ theorem Subalgebra.adjoin_eq_span_of_eq_span {S : Set K} (h : toSubmodule L = sp
 end
 
 section CommSemiring
-variable (R) [CommSemiring R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+variable (R) [CommSemiring R] [Ring A] [Algebra R A]
 
 lemma NonUnitalAlgebra.adjoin_le_algebra_adjoin (s : Set A) :
     adjoin R s ≤ (Algebra.adjoin R s).toNonUnitalSubalgebra := adjoin_le Algebra.subset_adjoin
@@ -890,6 +964,25 @@ end CommSemiring
 
 namespace Subalgebra
 
+section toNonUnitalSubalgebra
+
+variable [CommSemiring R] [Semiring A] [Algebra R A]
+
+/-- The forgetful map from subalgebras to non-unital subalgebras, as an order embedding. -/
+def toNonUnitalSubalgebraOrderEmbedding : Subalgebra R A ↪o NonUnitalSubalgebra R A where
+  toFun := toNonUnitalSubalgebra
+  inj' := toNonUnitalSubalgebra_injective
+  map_rel_iff' := by simp [le_iff_mem_imp_mem]
+
+@[simp]
+lemma toNonUnitalSubalgebra_le_toNonUnitalSubalgebra {S T : Subalgebra R A} :
+    S.toNonUnitalSubalgebra ≤ T.toNonUnitalSubalgebra ↔ S ≤ T :=
+  toNonUnitalSubalgebraOrderEmbedding.le_iff_le
+
+alias ⟨_, toNonUnitalSubalgebra_mono⟩ := toNonUnitalSubalgebra_le_toNonUnitalSubalgebra
+
+end toNonUnitalSubalgebra
+
 variable [CommSemiring R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
 
 theorem comap_map_eq (f : A →ₐ[R] B) (S : Subalgebra R A) :
@@ -902,7 +995,7 @@ theorem comap_map_eq (f : A →ₐ[R] B) (S : Subalgebra R A) :
     rw [← Algebra.adjoin_eq S, ← Algebra.adjoin_union, ← add_sub_cancel y x]
     exact Subalgebra.add_mem _
       (Algebra.subset_adjoin <| Or.inl hy) (Algebra.subset_adjoin <| Or.inr hxy)
-  · rw [← map_le, Algebra.map_sup, f.map_adjoin]
+  · rw [← map_le, Algebra.map_sup, map_adjoin]
     apply le_of_eq
     rw [sup_eq_left, Algebra.adjoin_le_iff]
     exact (Set.image_preimage_subset f {0}).trans (Set.singleton_subset_iff.2 (S.map f).zero_mem)

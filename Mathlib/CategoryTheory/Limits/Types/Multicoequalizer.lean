@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Multiequalizer
 public import Mathlib.CategoryTheory.Limits.Shapes.MultiequalizerPullback
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Types.Set
-public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 
 /-!
@@ -24,7 +23,6 @@ conditions for the map `d.multispan.descColimitType c : d.multispan.ColimitType 
 We deduce a definition `Set.isColimitOfMulticoequalizerDiagram` which shows
 that given `X : Type u`, a `MulticoequalizerDiagram` in `Set X` gives
 a multicoequalizer in the category of types.
-
 -/
 
 @[expose] public section
@@ -66,7 +64,7 @@ lemma isMulticoequalizer_iff {J : MultispanShape.{w, w'}} {d : MultispanIndex J 
 
 end CategoryTheory.Functor.CoconeTypes
 
-open CompleteLattice CategoryTheory Limits
+open CompleteLattice
 
 namespace CategoryTheory.Limits.Types
 

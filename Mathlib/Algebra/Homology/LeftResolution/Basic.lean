@@ -5,8 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.Additive
-public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
 /-!
@@ -20,14 +18,13 @@ This is used in order to construct a resolution functor
 `LeftResolution.chainComplexFunctor : A ⥤ ChainComplex C ℕ`.
 
 This shall be used in order to construct functorial flat resolutions.
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Abelian
 
-open Category Limits Preadditive ZeroObject
+open Category Limits
 
 variable {A C : Type*} [Category* C] [Category* A] (ι : C ⥤ A)
 
@@ -101,7 +98,7 @@ lemma exactAt_map_chainComplex_succ (n : ℕ) :
   rw [HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n
     (ComplexShape.prev_eq' _ (by dsimp; lia)) (by simp),
     ShortComplex.exact_iff_epi_kernel_lift]
-  convert epi_comp (ι.map (Λ.chainComplexXIso X n).hom) (Λ.π.app _)
+  convert! epi_comp (ι.map (Λ.chainComplexXIso X n).hom) (Λ.π.app _)
   rw [← cancel_mono (kernel.ι _), kernel.lift_ι]
   simp [map_chainComplex_d]
 
@@ -118,8 +115,7 @@ noncomputable def chainComplexMap : Λ.chainComplex X ⟶ Λ.chainComplex Y :=
     (ι.map_injective (by
         dsimp
         simp only [Category.assoc, Functor.map_comp, map_chainComplex_d_1_0]
-        simp only [← ι.map_comp, ← ι.map_comp_assoc, Iso.inv_hom_id_assoc,
-          Iso.inv_hom_id, comp_id]
+        simp only [← ι.map_comp, ← ι.map_comp_assoc]
         simp))
     (fun n p ↦
       ⟨(Λ.chainComplexXIso X n).hom ≫ (Λ.F.map
@@ -155,7 +151,7 @@ lemma chainComplexMap_id : Λ.chainComplexMap (𝟙 X) = 𝟙 _ := by
   ext n
   induction n with
   | zero => simp
-  | succ n hn => obtain _ | n := n <;> simp [hn]
+  | succ n hn => obtain - | n := n <;> simp [hn]
 
 variable (X Y) in
 @[simp]
@@ -164,7 +160,7 @@ lemma chainComplexMap_zero [Λ.F.PreservesZeroMorphisms] :
   ext n
   induction n with
   | zero => simp
-  | succ n hn => obtain _ | n := n <;> simp [hn]
+  | succ n hn => obtain - | n := n <;> simp [hn]
 
 @[reassoc, simp]
 lemma chainComplexMap_comp :
@@ -173,7 +169,7 @@ lemma chainComplexMap_comp :
   induction n with
   | zero => simp
   | succ n hn =>
-    obtain _ | n := n
+    obtain - | n := n
     all_goals
       dsimp
       simp only [chainComplexMap_f_succ_succ, assoc, Iso.cancel_iso_hom_left,

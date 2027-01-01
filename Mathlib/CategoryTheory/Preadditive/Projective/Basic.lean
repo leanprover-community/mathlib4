@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -14,9 +14,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 /-!
 # Projective objects and categories with enough projectives
 
-An object `P` is called *projective* if every morphism out of `P` factors through every epimorphism.
+An object `P` is called _projective_ if every morphism out of `P` factors through every epimorphism.
 
-A category `C` *has enough projectives* if every object admits an epimorphism from some
+A category `C` _has enough projectives_ if every object admits an epimorphism from some
 projective object.
 
 `CategoryTheory.Projective.over X` picks an arbitrary such projective object, and
@@ -26,11 +26,9 @@ epimorphism.
 Given a morphism `f : X ⟶ Y`, `CategoryTheory.Projective.left f` is a projective object over
 `CategoryTheory.Limits.kernel f`, and `Projective.d f : Projective.left f ⟶ X` is the morphism
 `π (kernel f) ≫ kernel.ι f`.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -43,7 +41,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 /--
-An object `P` is called *projective* if every morphism out of `P` factors through every epimorphism.
+An object `P` is called _projective_ if every morphism out of `P` factors through every epimorphism.
 -/
 class Projective (P : C) : Prop where
   factors : ∀ {E X : C} (f : P ⟶ X) (e : E ⟶ X) [Epi e], ∃ f', f' ≫ e = f
@@ -77,6 +75,8 @@ an epimorphism `P ↠ X`. -/
 class EnoughProjectives : Prop where
   presentation : ∀ X : C, Nonempty (ProjectivePresentation X)
 
+attribute [instance low] EnoughProjectives.presentation
+
 end
 
 namespace Projective
@@ -94,7 +94,7 @@ theorem factorThru_comp {P X E : C} [Projective P] (f : P ⟶ X) (e : E ⟶ X) [
 
 section
 
-open ZeroObject
+open scoped ZeroObject
 
 instance zero_projective [HasZeroObject C] : Projective (0 : C) :=
   (isZero_zero C).projective
@@ -113,7 +113,7 @@ theorem iso_iff {P Q : C} (i : P ≅ Q) : Projective P ↔ Projective Q :=
 instance (X : Type u) : Projective X where
   factors f e _ :=
     have he : Function.Surjective e := surjective_of_epi e
-    ⟨fun x => (he (f x)).choose, funext fun x ↦ (he (f x)).choose_spec⟩
+    ⟨↾fun x => (he (f x)).choose, by ext x; exact (he (f x)).choose_spec⟩
 
 instance Type.enoughProjectives : EnoughProjectives (Type u) where
   presentation X := ⟨⟨X, 𝟙 X⟩⟩
@@ -136,10 +136,9 @@ instance {β : Type v} (g : β → C) [HasZeroMorphisms C] [HasBiproduct g] [∀
 
 theorem projective_iff_preservesEpimorphisms_coyoneda_obj (P : C) :
     Projective P ↔ (coyoneda.obj (op P)).PreservesEpimorphisms :=
-  ⟨fun hP =>
+  ⟨fun _ =>
     ⟨fun f _ =>
       (epi_iff_surjective _).2 fun g =>
-        have : Projective (unop (op P)) := hP
         ⟨factorThru g f, factorThru_comp _ _⟩⟩,
     fun _ =>
     ⟨fun f e _ =>
@@ -178,7 +177,8 @@ def syzygies : C := over (kernel f)
 
 instance : Projective (syzygies f) := inferInstanceAs (Projective (over _))
 
-/-- When `C` has enough projectives,
+/--
+When `C` has enough projectives,
 `Projective.d f : Projective.syzygies f ⟶ X` is the composition
 `π (kernel f) ≫ kernel.ι f`.
 
@@ -208,8 +208,8 @@ theorem map_projective (adj : F ⊣ G) [G.PreservesEpimorphisms] (P : C) (hP : P
 theorem projective_of_map_projective (adj : F ⊣ G) [F.Full] [F.Faithful] (P : C)
     (hP : Projective (F.obj P)) : Projective P where
   factors f g _ := by
-    haveI := Adjunction.leftAdjoint_preservesColimits.{0, 0} adj
-    rcases (@hP).1 (F.map f) (F.map g) with ⟨f', hf'⟩
+    have := Adjunction.leftAdjoint_preservesColimits.{0, 0} adj
+    rcases (@hP).factors (F.map f) (F.map g) with ⟨f', hf'⟩
     use adj.unit.app _ ≫ G.map f' ≫ (inv <| adj.unit.app _)
     exact F.map_injective (by simpa)
 
@@ -261,5 +261,11 @@ theorem enoughProjectives_iff (F : C ≌ D) : EnoughProjectives C ↔ EnoughProj
       (Nonempty.some (H.presentation (F.functor.obj X)))
 
 end Equivalence
+
+lemma Retract.projective {X Y : C} (h : Retract X Y) [p : Projective Y] : Projective X := by
+  refine Projective.mk (fun {A B} f e _ ↦ ?_)
+  rcases p.factors (h.r ≫ f) e with ⟨g, hg⟩
+  use h.i ≫ g
+  simp [hg]
 
 end CategoryTheory

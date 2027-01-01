@@ -19,10 +19,7 @@ In categorical language, it is an endofunctor of the "core" of the category `Typ
 
 @[expose] public section
 
-
 universe u₀ u₁ u₂ v₀ v₁ v₂
-
-open Function
 
 /-- An `EquivFunctor` is only functorial with respect to equivalences.
 
@@ -51,10 +48,10 @@ def mapEquiv : f α ≃ f β where
   toFun := EquivFunctor.map e
   invFun := EquivFunctor.map e.symm
   left_inv x := by
-    convert (congr_fun (EquivFunctor.map_trans' e e.symm) x).symm
+    convert! (congr_fun (EquivFunctor.map_trans' e e.symm) x).symm
     simp
   right_inv y := by
-    convert (congr_fun (EquivFunctor.map_trans' e.symm e) y).symm
+    convert! (congr_fun (EquivFunctor.map_trans' e.symm e) y).symm
     simp
 
 @[simp]

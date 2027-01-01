@@ -5,12 +5,12 @@ Authors: Dagur Asgeirsson, Filippo A. E. Nuccio, Riccardo Brasca
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.Coherent.Basic
-public import Mathlib.CategoryTheory.Sites.Preserves
-/-!
 
+import Mathlib.CategoryTheory.Sites.Preserves
+
+/-!
 # Sheaves for the extensive topology
 
 This file characterises sheaves for the extensive topology.
@@ -21,7 +21,7 @@ This file characterises sheaves for the extensive topology.
   extensive topology are precisely those preserving finite products.
 -/
 
-@[expose] public section
+public section
 
 universe w
 
@@ -33,7 +33,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 
 variable [FinitaryPreExtensive C]
 
-/-- A presieve is *extensive* if it is finite and its arrows induce an isomorphism from the
+/-- A presieve is _extensive_ if it is finite and its arrows induce an isomorphism from the
 coproduct to the target. -/
 class Presieve.Extensive {X : C} (R : Presieve X) : Prop where
   /-- `R` consists of a finite collection of arrows that together induce an isomorphism from the
@@ -101,11 +101,8 @@ theorem Presieve.isSheaf_iff_preservesFiniteProducts (F : Cᵒᵖ ⥤ Type w) :
       refine ⟨Empty, inferInstance, Empty.elim, IsEmpty.elim inferInstance, rfl, ⟨default,?_, ?_⟩⟩
       · ext b
         cases b
-      · simp only [eq_iff_true_of_subsingleton]
-    · refine ⟨Fin n, inferInstance, Z, (fun i ↦ Sigma.ι Z i), rfl, ?_⟩
-      suffices Sigma.desc (fun i ↦ Sigma.ι Z i) = 𝟙 _ by rw [this]; infer_instance
-      ext
-      simp
+      · simp [eq_iff_true_of_subsingleton]
+    · exact ⟨Fin n, inferInstance, Z, (fun i ↦ Sigma.ι Z i), rfl, instIsIsoDescι⟩
   · rw [extensiveTopology, Presieve.isSheaf_coverage]
     intro X R ⟨Y, α, Z, π, hR, hi⟩
     have : IsIso (Sigma.desc (Cofan.inj (Cofan.mk X π))) := hi
@@ -131,7 +128,7 @@ theorem Presheaf.isSheaf_iff_preservesFiniteProducts (F : Cᵒᵖ ⥤ D) :
     rw [Presieve.isSheaf_iff_preservesFiniteProducts]
     exact ⟨inferInstance⟩
 
-instance (F : Sheaf (extensiveTopology C) D) : PreservesFiniteProducts F.val :=
-  (Presheaf.isSheaf_iff_preservesFiniteProducts F.val).mp F.cond
+instance (F : Sheaf (extensiveTopology C) D) : PreservesFiniteProducts F.obj :=
+  (Presheaf.isSheaf_iff_preservesFiniteProducts F.obj).mp F.property
 
 end CategoryTheory

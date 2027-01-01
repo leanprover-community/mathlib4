@@ -22,7 +22,9 @@ variable
   {f f₁ f₂ : E → F}
   {x : E} {s t : Set E} {c : ℝ}
 
-open Topology Laplacian
+open scoped Laplacian
+
+open scoped Topology
 
 namespace InnerProductSpace
 
@@ -45,6 +47,12 @@ Let `E` be a real, finite-dimensional, inner product space and `s` be a subset o
 -/
 def HarmonicOnNhd := ∀ x ∈ s, HarmonicAt f x
 
+/--
+Harmonic functions are two times continuously differentiable.
+-/
+lemma HarmonicOnNhd.contDiffOn (hf : HarmonicOnNhd f s) : ContDiffOn ℝ 2 f s :=
+  fun x hx ↦ (hf x hx).1.contDiffWithinAt
+
 /-!
 ## Elementary Properties
 -/
@@ -66,18 +74,40 @@ theorem HarmonicAt.eventually {f : E → F} {x : E} (h : HarmonicAt f x) :
   filter_upwards [h.1.eventually (by simp), h.2.eventually_nhds] with a h₁a h₂a
   exact ⟨h₁a, h₂a⟩
 
+/--
+Constant functions are harmonic
+-/
+@[simp] theorem harmonicAt_const (c : F) :
+    HarmonicAt (fun _ ↦ c) x := ⟨by fun_prop, by simp⟩
+
+/--
+Constant functions are harmonic
+-/
+@[simp] theorem harmonicOnNhd_const (c : F) :
+    HarmonicOnNhd (fun _ ↦ c) s := fun _ _ ↦ by simp
+
 variable (f) in
 /--
 Harmonicity is an open property.
 -/
-theorem isOpen_setOf_harmonicAt : IsOpen { x : E | HarmonicAt f x } :=
+theorem isOpen_setOfPred_harmonicAt : IsOpen { x : E | HarmonicAt f x } :=
   isOpen_iff_mem_nhds.2 (fun _ hx ↦ hx.eventually)
+
+@[deprecated (since := "2026-07-09")] alias isOpen_setOf_harmonicAt := isOpen_setOfPred_harmonicAt
 
 /--
 If `f` is harmonic in a neighborhood of `s`, it is harmonic in a neighborhood of every subset.
 -/
+@[gcongr]
 lemma HarmonicOnNhd.mono (h : HarmonicOnNhd f s) (hst : t ⊆ s) :
     HarmonicOnNhd f t := fun x hx ↦ h x (hst hx)
+
+/--
+Harmonic functions are continuous.
+-/
+@[fun_prop] theorem HarmonicOnNhd.continuousOn (h : HarmonicOnNhd f s) :
+    ContinuousOn f s :=
+  fun x hx ↦ (h x hx).1.continuousAt.continuousWithinAt (s := s)
 
 /-!
 ## Vector Space Structure
@@ -94,10 +124,42 @@ theorem HarmonicAt.add (h₁ : HarmonicAt f₁ x) (h₂ : HarmonicAt f₂ x) :
     simp_all
 
 /--
+Differences of harmonic functions are harmonic.
+-/
+theorem HarmonicAt.sub (h₁ : HarmonicAt f₁ x) (h₂ : HarmonicAt f₂ x) :
+    HarmonicAt (f₁ - f₂) x := by
+  constructor
+  · exact h₁.1.sub h₂.1
+  · filter_upwards [h₁.1.laplacian_sub_nhds h₂.1, h₁.2, h₂.2]
+    simp_all
+
+/--
 Sums of harmonic functions are harmonic.
 -/
 theorem HarmonicOnNhd.add (h₁ : HarmonicOnNhd f₁ s) (h₂ : HarmonicOnNhd f₂ s) :
     HarmonicOnNhd (f₁ + f₂) s := fun x hx ↦ (h₁ x hx).add (h₂ x hx)
+
+/--
+Differences of harmonic functions are harmonic.
+-/
+theorem HarmonicOnNhd.sub (h₁ : HarmonicOnNhd f₁ s) (h₂ : HarmonicOnNhd f₂ s) :
+    HarmonicOnNhd (f₁ - f₂) s := fun x hx ↦ (h₁ x hx).sub (h₂ x hx)
+
+/--
+The negative of a harmonic function is harmonic.
+-/
+theorem HarmonicAt.neg (h : HarmonicAt f x) :
+    HarmonicAt (-f) x := by
+  constructor
+  · simpa using! h.1.neg
+  · filter_upwards [h.2] with x hx
+    simp_all [laplacian_neg]
+
+/--
+The negative of a harmonic function is harmonic.
+-/
+theorem HarmonicOnNhd.neg (h : HarmonicOnNhd f s) :
+    HarmonicOnNhd (-f) s := fun x hx ↦ (h x hx).neg
 
 /--
 Scalar multiples of harmonic functions are harmonic.
@@ -114,6 +176,40 @@ Scalar multiples of harmonic functions are harmonic.
 -/
 theorem HarmonicOnNhd.const_smul (h : HarmonicOnNhd f s) :
     HarmonicOnNhd (c • f) s := fun x hx ↦ (h x hx).const_smul
+
+/-- Right addition by a constant preserves harmonicity at a point. -/
+theorem harmonicAt_comp_add_const_iff {k : E} :
+    HarmonicAt (fun y ↦ f (y + k)) x ↔ HarmonicAt f (x + k) := by
+  refine ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁.of_comp_add_const, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁.comp_add_const, ?_⟩⟩
+  · have h : (fun y ↦ Δ (fun z ↦ f (z + k)) y) =ᶠ[𝓝 x] (fun y ↦ Δ f (y + k)) :=
+      Filter.univ_mem' (fun _ ↦ laplacian_comp_add_const)
+    rw [← map_add_right_nhds k x, Filter.eventuallyEq_map, Pi.zero_comp]
+    exact h.symm.trans h₂
+  · have h : Δ (fun y ↦ f (y + k)) = fun y ↦ Δ f (y + k) := funext fun _ ↦ laplacian_comp_add_const
+    exact h ▸ h₂.comp_tendsto (Continuous.tendsto (by fun_prop) x)
+
+alias ⟨HarmonicAt.of_comp_add_const, HarmonicAt.comp_add_const⟩ := harmonicAt_comp_add_const_iff
+
+/-- Left addition by a constant preserves harmonicity at a point. -/
+theorem harmonicAt_comp_const_add_iff {k : E} :
+    HarmonicAt (fun y ↦ f (k + y)) x ↔ HarmonicAt f (k + x) := by
+  simpa [add_comm] using harmonicAt_comp_add_const_iff (f := f) (x := x) (k := k)
+
+alias ⟨HarmonicAt.of_comp_const_add, HarmonicAt.comp_const_add⟩ := harmonicAt_comp_const_add_iff
+
+open scoped Pointwise in
+/-- Right addition by a constant preserves harmonicity on a set. -/
+theorem harmonicOnNhd_comp_add_const_iff {k : E} :
+    HarmonicOnNhd (fun y ↦ f (y + k)) s ↔ HarmonicOnNhd f (s + {k}) := by
+  refine ⟨fun h x hx ↦ ?_, fun h x _ ↦ harmonicAt_comp_add_const_iff.mpr (h (x + k) (by simpa))⟩
+  specialize h (x - k) <| by simpa [sub_eq_add_neg] using hx
+  rwa [harmonicAt_comp_add_const_iff, sub_add_cancel] at h
+
+open scoped Pointwise in
+/-- Left addition by a constant preserves harmonicity on a set. -/
+theorem harmonicOnNhd_comp_const_add_iff {k : E} :
+    HarmonicOnNhd (fun y ↦ f (k + y)) s ↔ HarmonicOnNhd f ({k} + s) := by
+  simpa [add_comm] using harmonicOnNhd_comp_add_const_iff (f := f) (s := s) (k := k)
 
 /-!
 ## Compatibility with Linear Maps

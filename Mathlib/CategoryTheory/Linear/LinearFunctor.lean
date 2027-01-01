@@ -5,26 +5,23 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.Algebra.Module.LinearMap.Rat
+public import Mathlib.CategoryTheory.Linear.Basic
 
 /-!
 # Linear Functors
 
-An additive functor between two `R`-linear categories is called *linear*
+An additive functor between two `R`-linear categories is called _linear_
 if the induced map on hom types is a morphism of `R`-modules.
 
-## Implementation details
+## Implementation notes
 
 `Functor.Linear` is a `Prop`-valued class, defined by saying that
 for every two objects `X` and `Y`, the map
 `F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)` is a morphism of `R`-modules.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -117,13 +114,13 @@ instance fullSubcategoryInclusionLinear {C : Type*} [Category* C] [Preadditive C
 
 section
 
-variable {R} [Additive F]
+variable [Additive F]
 
 instance natLinear : F.Linear ℕ where
-  map_smul := F.mapAddHom.map_nsmul
+  map_smul f r := F.mapAddHom.map_nsmul r f
 
 instance intLinear : F.Linear ℤ where
-  map_smul f r := F.mapAddHom.map_zsmul f r
+  map_smul f r := F.mapAddHom.map_zsmul r f
 
 variable [CategoryTheory.Linear ℚ C] [CategoryTheory.Linear ℚ D]
 

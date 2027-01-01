@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2018 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chris Hughes, Bhavik Mehta, Stuart Presnell, Antoine Chambert-Loir, María-Inés de Frutos—Fernández
+Authors: Chris Hughes, Bhavik Mehta, Stuart Presnell, Antoine Chambert-Loir,
+  María-Inés de Frutos—Fernández
 -/
 module
 
@@ -46,18 +47,20 @@ namespace Nat
 /-- `choose n k` is the number of `k`-element subsets in an `n`-element set. Also known as binomial
 coefficients. For the fact that this is the number of `k`-element-subsets of an `n`-element
 set, see `Finset.card_powersetCard`. -/
+@[oeis A007318]
 def choose : ℕ → ℕ → ℕ
   | _, 0 => 1
   | 0, _ + 1 => 0
   | n + 1, k + 1 => choose n k + choose n (k + 1)
 
-@[simp]
+@[simp, grind =]
 theorem choose_zero_right (n : ℕ) : choose n 0 = 1 := by cases n <;> rfl
 
-@[simp]
+@[simp, grind =]
 theorem choose_zero_succ (k : ℕ) : choose 0 (succ k) = 0 :=
   rfl
 
+@[grind =]
 theorem choose_succ_succ (n k : ℕ) : choose (succ n) (succ k) = choose n k + choose n (succ k) :=
   rfl
 
@@ -79,6 +82,7 @@ theorem choose_eq_choose_pred_add {n k : ℕ} (hn : 0 < n) (hk : 0 < k) :
   obtain ⟨l, rfl⟩ : ∃ l, k = l + 1 := Nat.exists_eq_add_of_le' hk
   rw [choose_succ_right _ _ hn, Nat.add_one_sub_one]
 
+@[grind <=]
 theorem choose_eq_zero_of_lt : ∀ {n k}, n < k → choose n k = 0
   | _, 0, hk => absurd hk (Nat.not_lt_zero _)
   | 0, _ + 1, _ => choose_zero_succ _
@@ -89,7 +93,7 @@ theorem choose_eq_zero_of_lt : ∀ {n k}, n < k → choose n k = 0
 
 @[simp]
 theorem choose_self (n : ℕ) : choose n n = 1 := by
-  induction n <;> simp [*, choose, choose_eq_zero_of_lt (lt_succ_self _)]
+  induction n <;> grind
 
 @[simp]
 theorem choose_succ_self (n : ℕ) : choose n (succ n) = 0 :=
@@ -101,7 +105,8 @@ lemma choose_one_right (n : ℕ) : choose n 1 = n := by induction n <;> simp [*,
 -- The `n + 1`-st triangle number is `n` more than the `n`-th triangle number
 theorem triangle_succ (n : ℕ) : (n + 1) * (n + 1 - 1) / 2 = n * (n - 1) / 2 + n := by
   rw [← add_mul_div_left, Nat.mul_comm 2 n, ← Nat.mul_add, Nat.add_sub_cancel, Nat.mul_comm]
-  cases n <;> rfl; apply zero_lt_succ
+  · cases n <;> rfl
+  · apply zero_lt_succ
 
 /-- `choose n 2` is the `n`-th triangle number. -/
 theorem choose_two_right (n : ℕ) : choose n 2 = n * (n - 1) / 2 := by
@@ -134,10 +139,6 @@ theorem add_one_mul_choose_eq : ∀ n k, (n + 1) * choose n k = choose (n + 1) (
       mul_add_one, ← add_one_mul_choose_eq n, Nat.add_right_comm _ _ (_ * _), ← Nat.mul_add,
       ← choose_succ_succ', ← add_one_mul]
 
-@[deprecated add_one_mul_choose_eq (since := "2025-12-09")]
-theorem succ_mul_choose_eq : ∀ n k, succ n * choose n k = choose (succ n) (succ k) * succ k :=
-  add_one_mul_choose_eq
-
 theorem choose_mul_factorial_mul_factorial : ∀ {n k}, k ≤ n → choose n k * k ! * (n - k)! = n !
   | 0, _, hk => by simp [Nat.eq_zero_of_le_zero hk]
   | n + 1, 0, _ => by simp
@@ -160,7 +161,7 @@ theorem choose_mul_factorial_mul_factorial : ∀ {n k}, k ≤ n → choose n k *
 theorem choose_mul {n k s : ℕ} (hsk : s ≤ k) :
     n.choose k * k.choose s = n.choose s * (n - s).choose (k - s) := by
   obtain hnk | hkn := lt_or_ge n k
-  · grind [Nat.choose_eq_zero_of_lt]
+  · grind
   have h : 0 < (n - k)! * (k - s)! * s ! := by apply_rules [factorial_pos, Nat.mul_pos]
   apply Nat.mul_right_cancel h
   calc
@@ -213,7 +214,7 @@ theorem choose_succ_right_eq (n k : ℕ) : choose n (k + 1) * (k + 1) = choose n
     rw [← Nat.add_mul, Nat.add_comm (choose _ _), ← choose_succ_succ, add_one_mul_choose_eq]
   rw [← Nat.sub_eq_of_eq_add e, Nat.mul_comm, ← Nat.mul_sub_left_distrib, Nat.add_sub_add_right]
 
-@[simp]
+@[simp, grind =]
 theorem choose_succ_self_right : ∀ n : ℕ, (n + 1).choose n = n + 1
   | 0 => rfl
   | n + 1 => by rw [choose_succ_succ, choose_succ_self_right n, choose_self]
@@ -271,7 +272,7 @@ theorem ascFactorial_eq_factorial_mul_choose' (n k : ℕ) :
     · simp only [zero_ascFactorial, Nat.zero_add, succ_sub_succ_eq_sub,
         Nat.sub_zero, choose_succ_self, Nat.mul_zero]
   rw [ascFactorial_eq_factorial_mul_choose]
-  simp only [succ_add_sub_one]
+  simp
 
 theorem factorial_dvd_ascFactorial (n k : ℕ) : k ! ∣ n.ascFactorial k :=
   ⟨(n + k - 1).choose k, ascFactorial_eq_factorial_mul_choose' _ _⟩
@@ -299,16 +300,23 @@ theorem factorial_dvd_descFactorial (n k : ℕ) : k ! ∣ n.descFactorial k :=
 theorem choose_eq_descFactorial_div_factorial (n k : ℕ) : n.choose k = n.descFactorial k / k ! :=
   Nat.eq_div_of_mul_eq_right k.factorial_ne_zero (descFactorial_eq_factorial_mul_choose _ _).symm
 
+lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
+  simpa [Nat.mul_comm] using (descFactorial_eq_factorial_mul_choose n 2).symm
+
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
-def fast_choose n k := Nat.descFactorial n k / Nat.factorial k
+def fastChoose n k := Nat.descFactorial n k / Nat.factorial k
 
-@[csimp] lemma choose_eq_fast_choose : Nat.choose = fast_choose :=
+@[deprecated (since := "2026-12-21")]
+alias fast_choose := fastChoose
+
+@[csimp] lemma choose_eq_fastChoose : Nat.choose = fastChoose :=
   funext (fun _ => funext (Nat.choose_eq_descFactorial_div_factorial _))
 
+@[deprecated (since := "2026-12-21")]
+alias choose_eq_fast_choose := choose_eq_fastChoose
 
 /-! ### Inequalities -/
-
 
 /-- Show that `Nat.choose` is increasing for small values of the right argument. -/
 theorem choose_le_succ_of_lt_half_left {r n : ℕ} (h : r < n / 2) :
@@ -339,9 +347,8 @@ theorem choose_le_middle (r n : ℕ) : choose n r ≤ choose n (n / 2) := by
 
 /-! #### Inequalities about increasing the first argument -/
 
-
 theorem choose_le_succ (a c : ℕ) : choose a c ≤ choose a.succ c := by
-  cases c <;> simp [Nat.choose_succ_succ]
+  cases c <;> grind
 
 theorem choose_le_add (a b c : ℕ) : choose a c ≤ choose (a + b) c := by
   induction b with
@@ -356,11 +363,9 @@ theorem choose_mono (b : ℕ) : Monotone fun a => choose a b := fun _ _ => choos
 
 theorem choose_eq_one_iff {n k : ℕ} : n.choose k = 1 ↔ k = 0 ∨ n = k := by
   rcases lt_trichotomy k n with hk | rfl | hk
-  · have := k.choose_succ_self_right.symm.trans_le (k.choose_mono hk)
-    have := n.choose_zero_right
-    grind
+  · grind [k.choose_mono hk]
   · simp
-  · simp [choose_eq_zero_of_lt hk, hk.ne, Nat.ne_zero_of_lt hk]
+  · grind
 
 /-! #### Multichoose
 
@@ -372,13 +377,13 @@ i.e. ways to select `k` items (up to permutation) from `n` items without replace
 `multichoose n k` counts the number of multicombinations,
 i.e. ways to select `k` items (up to permutation) from `n` items with replacement.
 
-Note that `multichoose` is *not* the multinomial coefficient, although it can be computed
-in terms of multinomial coefficients. For details see https://mathworld.wolfram.com/Multichoose.html
-
+Note that `multichoose` is _not_ the multinomial coefficient, although it can be computed
+in terms of multinomial coefficients. For details see {url}`https://mathworld.wolfram.com/Multichoose.html`
 -/
 
 /--
 `multichoose n k` is the number of multisets of cardinality `k` from a type of cardinality `n`. -/
+@[oeis A059481]
 def multichoose : ℕ → ℕ → ℕ
   | _, 0 => 1
   | 0, _ + 1 => 0

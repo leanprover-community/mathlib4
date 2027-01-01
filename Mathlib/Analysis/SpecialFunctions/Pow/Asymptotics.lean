@@ -18,19 +18,18 @@ located here.
 
 public section
 
+open Filter
+open scoped Real NNReal ENNReal
 
-noncomputable section
-
-open Real Topology NNReal ENNReal Filter ComplexConjugate Finset Set
+open scoped Topology
 
 /-!
 ## Limits at `+∞`
 -/
 
-
 section Limits
 
-open Real Filter
+open Real
 
 /-- The function `x ^ y` tends to `+∞` at `+∞` for any positive real `y`. -/
 theorem tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) : Tendsto (fun x : ℝ => x ^ y) atTop atTop := by
@@ -81,14 +80,17 @@ lemma tendsto_rpow_atBot_of_base_lt_one (b : ℝ) (hb₀ : 0 < b) (hb₁ : b < 1
   refine tendsto_exp_atTop.comp <| (tendsto_const_mul_atTop_iff_neg <| tendsto_id (α := ℝ)).mpr ?_
   exact (log_neg_iff hb₀).mpr hb₁
 
+lemma tendsto_rpow_atTop_of_base_gt_one (b : ℝ) (hb : 1 < b) :
+    Tendsto (b ^ · : ℝ → ℝ) atTop atTop := by
+  simp_rw [Real.rpow_def_of_pos (by positivity : 0 < b)]
+  refine tendsto_exp_atTop.comp <| (tendsto_const_mul_atTop_iff_pos <| tendsto_id (α := ℝ)).mpr ?_
+  exact log_pos hb
+
 lemma tendsto_rpow_atBot_of_base_gt_one (b : ℝ) (hb : 1 < b) :
     Tendsto (b ^ · : ℝ → ℝ) atBot (𝓝 0) := by
   simp_rw [Real.rpow_def_of_pos (by positivity : 0 < b)]
   refine tendsto_exp_atBot.comp <| (tendsto_const_mul_atBot_of_pos ?_).mpr tendsto_id
   exact (log_pos_iff (by positivity)).mpr <| by aesop
-
-@[deprecated (since := "2025-08-24")]
-alias tendsto_rpow_atTop_of_base_gt_one := tendsto_rpow_atBot_of_base_gt_one
 
 /-- The function `x ^ (a / (b * x + c))` tends to `1` at `+∞`, for any real numbers `a`, `b`, and
 `c` such that `b` is nonzero. -/
@@ -110,12 +112,12 @@ theorem tendsto_rpow_div_mul_add (a b c : ℝ) (hb : 0 ≠ b) :
 
 /-- The function `x ^ (1 / x)` tends to `1` at `+∞`. -/
 theorem tendsto_rpow_div : Tendsto (fun x => x ^ ((1 : ℝ) / x)) atTop (𝓝 1) := by
-  convert tendsto_rpow_div_mul_add (1 : ℝ) _ (0 : ℝ) zero_ne_one
+  convert! tendsto_rpow_div_mul_add (1 : ℝ) _ (0 : ℝ) zero_ne_one
   ring
 
 /-- The function `x ^ (-1 / x)` tends to `1` at `+∞`. -/
 theorem tendsto_rpow_neg_div : Tendsto (fun x => x ^ (-(1 : ℝ) / x)) atTop (𝓝 1) := by
-  convert tendsto_rpow_div_mul_add (-(1 : ℝ)) _ (0 : ℝ) zero_ne_one
+  convert! tendsto_rpow_div_mul_add (-(1 : ℝ)) _ (0 : ℝ) zero_ne_one
   ring
 
 /-- The function `exp(x) / x ^ s` tends to `+∞` at `+∞`, for any real number `s`. -/
@@ -150,26 +152,17 @@ nonrec theorem NNReal.tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) :
   exact mod_cast hc a (Real.toNNReal_le_iff_le_coe.mp ha)
 
 theorem ENNReal.tendsto_rpow_at_top {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ => x ^ y) (𝓝 ⊤) (𝓝 ⊤) := by
-  rw [ENNReal.tendsto_nhds_top_iff_nnreal]
-  intro x
-  obtain ⟨c, _, hc⟩ :=
-    (atTop_basis_Ioi.tendsto_iff atTop_basis_Ioi).mp (NNReal.tendsto_rpow_atTop hy) x trivial
-  have hc' : Set.Ioi ↑c ∈ 𝓝 (⊤ : ℝ≥0∞) := Ioi_mem_nhds ENNReal.coe_lt_top
-  filter_upwards [hc'] with a ha
-  by_cases ha' : a = ⊤
-  · simp [ha', hy]
-  lift a to ℝ≥0 using ha'
-  simp only [Set.mem_Ioi, coe_lt_coe] at ha hc
-  rw [← ENNReal.coe_rpow_of_nonneg _ hy.le]
-  exact mod_cast hc a ha
+    Tendsto (fun x : ℝ≥0∞ ↦ x ^ y) (𝓝 ∞) (𝓝 ∞) := by
+  rw [nhds_top_basis_Ici.tendsto_iff nhds_top_basis_Ici]
+  intro x hx
+  refine ⟨x ^ y⁻¹, (rpow_lt_top_of_nonneg (inv_nonneg.2 hy.le) hx.ne), ?_⟩
+  exact fun _ ↦ (rpow_inv_le_iff hy).1
 
 end Limits
 
 /-!
 ## Asymptotic results: `IsBigO`, `IsLittleO` and `IsTheta`
 -/
-
 
 namespace Complex
 
@@ -183,10 +176,10 @@ theorem isTheta_exp_arg_mul_im (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x
     (fun x => Real.exp (arg (f x) * im (g x))) =Θ[l] fun _ => (1 : ℝ) := by
   rcases hl with ⟨b, hb⟩
   refine Real.isTheta_exp_comp_one.2 ⟨π * b, ?_⟩
-  rw [eventually_map] at hb ⊢
-  refine hb.mono fun x hx => ?_
-  rw [abs_mul]
-  exact mul_le_mul (abs_arg_le_pi _) hx (abs_nonneg _) Real.pi_pos.le
+  simp only [eventually_map, abs_mul] at hb ⊢
+  filter_upwards [hb] with x hx
+  gcongr
+  apply abs_arg_le_pi
 
 theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|) :
     (fun x => f x ^ g x) =O[l] fun x => ‖f x‖ ^ (g x).re :=
@@ -197,7 +190,7 @@ theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|)
     _ =Θ[l] (show α → ℝ from fun x => ‖f x‖ ^ (g x).re / (1 : ℝ)) :=
       ((isTheta_refl _ _).div (isTheta_exp_arg_mul_im hl))
     _ =ᶠ[l] (show α → ℝ from fun x => ‖f x‖ ^ (g x).re) := by
-      simp only [div_one, EventuallyEq.rfl]
+      simp
 
 theorem isTheta_cpow_rpow (hl_im : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|)
     (hl : ∀ᶠ x in l, f x = 0 → re (g x) = 0 → g x = 0) :
@@ -209,7 +202,7 @@ theorem isTheta_cpow_rpow (hl_im : IsBoundedUnder (· ≤ ·) l fun x => |(g x).
     _ =Θ[l] fun x => ‖f x‖ ^ (g x).re / (1 : ℝ) :=
       (isTheta_refl _ _).div (isTheta_exp_arg_mul_im hl_im)
     _ =ᶠ[l] (fun x => ‖f x‖ ^ (g x).re) := by
-      simp only [div_one, EventuallyEq.rfl]
+      simp
 
 theorem isTheta_cpow_const_rpow {b : ℂ} (hl : b.re = 0 → b ≠ 0 → ∀ᶠ x in l, f x ≠ 0) :
     (fun x => f x ^ b) =Θ[l] fun x => ‖f x‖ ^ b.re :=
@@ -240,9 +233,14 @@ theorem IsBigO.rpow (hr : 0 ≤ r) (hg : 0 ≤ᶠ[l] g) (h : f =O[l] g) :
   let ⟨_, hc, h'⟩ := h.exists_nonneg
   (h'.rpow hc hr hg).isBigO
 
-theorem IsTheta.rpow (hr : 0 ≤ r) (hf : 0 ≤ᶠ[l] f) (hg : 0 ≤ᶠ[l] g) (h : f =Θ[l] g) :
-    (fun x => f x ^ r) =Θ[l] fun x => g x ^ r :=
-  ⟨h.1.rpow hr hg, h.2.rpow hr hf⟩
+theorem IsTheta.rpow (hf : 0 ≤ᶠ[l] f) (hg : 0 ≤ᶠ[l] g) (h : f =Θ[l] g) :
+    (fun x => f x ^ r) =Θ[l] fun x => g x ^ r := by
+  wlog hr : r ≥ 0 with rpow_pos
+  · rw [← isTheta_inv]
+    grw [← EventuallyEq.isTheta <| hf.mono fun x hfx ↦ Real.rpow_neg hfx r]
+    grw [← EventuallyEq.isTheta <| hg.mono fun x hgx ↦ Real.rpow_neg hgx r]
+    exact rpow_pos hf hg h <| by linarith
+  exact ⟨h.1.rpow hr hg, h.2.rpow hr hf⟩
 
 theorem IsLittleO.rpow (hr : 0 < r) (hg : 0 ≤ᶠ[l] g) (h : f =o[l] g) :
     (fun x => f x ^ r) =o[l] fun x => g x ^ r := by
@@ -308,7 +306,7 @@ theorem IsBigO.rpow_rpow_nhdsGE_zero_of_le {a b : ℝ} (h : a ≤ b) (hb : b ≠
 /-- If `a ≤ 1`, then `x = O(x ^ a)` as `x → 0`, `x ≥ 0`. -/
 theorem IsBigO.id_rpow_of_le_one {a : ℝ} (ha : a ≤ 1) :
     (id : ℝ → ℝ) =O[𝓝[≥] 0] (· ^ a) := by
-  simpa using rpow_rpow_nhdsGE_zero_of_le ha (by simp)
+  simpa using! rpow_rpow_nhdsGE_zero_of_le ha (by simp)
 
 end Asymptotics
 
@@ -371,12 +369,12 @@ theorem isLittleO_log_rpow_rpow_atTop {s : ℝ} (r : ℝ) (hs : 0 < s) :
         filter_upwards [tendsto_log_atTop.eventually_ge_atTop 1] with x hx
         rw [Real.norm_of_nonneg (by positivity)]
         gcongr
-        exacts [hx, le_max_left _ _]
+        exact le_max_left _ _
     _ =o[atTop] fun x => (x ^ (s / r')) ^ r' :=
       ((isLittleO_log_rpow_atTop H).rpow hr <|
         (_root_.tendsto_rpow_atTop H).eventually <| eventually_ge_atTop 0)
     _ =ᶠ[atTop] fun x => x ^ s :=
-      (eventually_ge_atTop 0).mono fun x hx ↦ by simp only [← rpow_mul hx, div_mul_cancel₀ _ hr.ne']
+      (eventually_ge_atTop 0).mono fun x hx ↦ by simp [← rpow_mul hx, div_mul_cancel₀ _ hr.ne']
 
 theorem isLittleO_abs_log_rpow_rpow_nhdsGT_zero {s : ℝ} (r : ℝ) (hs : s < 0) :
     (fun x => |log x| ^ r) =o[𝓝[>] 0] fun x => x ^ s :=
@@ -396,21 +394,40 @@ theorem tendsto_log_div_rpow_nhdsGT_zero {r : ℝ} (hr : r < 0) :
     Tendsto (fun x => log x / x ^ r) (𝓝[>] 0) (𝓝 0) :=
   (isLittleO_log_rpow_nhdsGT_zero hr).tendsto_div_nhds_zero
 
+/-- A version of `tendsto_log_div_rpow_nhdsGT_zero` for the full neighborhood of zero.
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `Real.continuous_log_div_rPow` for continuity on the whole real line. -/
+theorem tendsto_log_div_rPow_nhds_zero {r : ℝ} (hr : r < 0) :
+    Tendsto (fun x => log x / x ^ r) (𝓝 0) (𝓝 0) := by
+  suffices Tendsto (fun x => log x / x ^ r) (𝓝[<] 0 ⊔ 𝓝[>] 0 ⊔ pure 0) (𝓝 0) by
+    rwa [nhdsLT_sup_nhdsGT, nhdsNE_sup_pure] at this
+  refine .sup (.sup ?_ (tendsto_log_div_rpow_nhdsGT_zero hr)) ?_
+  · have : Tendsto (fun x ↦ log |x| / |x| ^ r / cos (r * π)) (𝓝[<] 0) (𝓝 (0 / cos (r * π))) :=
+        tendsto_log_div_rpow_nhdsGT_zero hr |>.comp tendsto_abs_nhdsNE_zero
+          |>.mono_left (nhdsLT_le_nhdsNE 0) |>.div_const (cos (r * π))
+    rw [zero_div] at this
+    refine this.congr' <| eventually_mem_nhdsWithin.mono fun x hx ↦ ?_
+    simp_all [Real.rpow_def_of_neg, Real.rpow_def_of_pos (abs_pos_of_neg hx), div_div]
+  · simpa using tendsto_pure_nhds (fun x => log x / x ^ r) 0
+
+/-- A version of `tendsto_log_mul_rpow_nhdsGT_zero` for the full neighborhood of zero.
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `Real.continuous_log_mul_rPow` for continuity on the whole real line. -/
+theorem tendsto_log_mul_rPow_nhds_zero {r : ℝ} (hr : 0 < r) :
+    Tendsto (fun x => log x * x ^ r) (𝓝 0) (𝓝 0) := by
+  refine IsBigO.trans_tendsto (.of_bound 1 (.of_forall fun x ↦ ?_)) <|
+    (tendsto_log_div_rPow_nhds_zero (neg_lt_zero.2 hr)).comp (continuous_abs.tendsto' 0 0 abs_zero)
+  simpa [Real.rpow_neg, abs_rpow_of_nonneg] using
+    mul_le_mul_of_nonneg_left (abs_rpow_le_abs_rpow x r) (abs_nonneg (log x))
+
 theorem tendsto_log_mul_rpow_nhdsGT_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝[>] 0) (𝓝 0) :=
-  (tendsto_log_div_rpow_nhdsGT_zero <| neg_lt_zero.2 hr).congr' <|
-    eventually_mem_nhdsWithin.mono fun x hx => by rw [rpow_neg hx.out.le, div_inv_eq_mul]
+  tendsto_log_mul_rPow_nhds_zero hr |>.mono_left nhdsWithin_le_nhds
 
-lemma tendsto_log_mul_self_nhdsLT_zero : Filter.Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) := by
-  have h := tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one
-  simp only [Real.rpow_one] at h
-  have h_eq : ∀ x ∈ Set.Iio 0, (-(fun x ↦ log x * x) ∘ (fun x ↦ |x|)) x = log x * x := by
-    simp only [Set.mem_Iio, Pi.neg_apply, Function.comp_apply, log_abs]
-    intro x hx
-    simp only [abs_of_nonpos hx.le, mul_neg, neg_neg]
-  refine tendsto_nhdsWithin_congr h_eq ?_
-  nth_rewrite 3 [← neg_zero]
-  refine (h.comp (tendsto_abs_nhdsNE_zero.mono_left ?_)).neg
-  refine nhdsWithin_mono 0 (fun x hx ↦ ?_)
-  push _ ∈ _ at hx
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hx.ne, not_false_eq_true]
+/-- See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole real line. -/
+lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
+  simpa using tendsto_log_mul_rPow_nhds_zero one_pos
+
+@[deprecated tendsto_log_mul_self_nhds_zero +typeChanged (since := "2026-12-30")]
+lemma tendsto_log_mul_self_nhdsLT_zero : Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) :=
+  tendsto_log_mul_self_nhds_zero.mono_left nhdsWithin_le_nhds
