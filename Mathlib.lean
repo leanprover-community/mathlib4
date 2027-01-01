@@ -5284,6 +5284,7 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
+public import Mathlib.LinearAlgebra.CliffordAlgebra.GradeProjections
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
