@@ -130,9 +130,9 @@ theorem PositiveLinearMap.GNSvec_exists :
   have : ‖f‖ - (ε ^ 2 / 8) < (f (b * α)).re := calc
     _ < - ε ^ 2 / 16 + (f α).re := by field_simp; nlinarith
     _ ≤ (f (b * α)).re := by grw [lower_bound_aux]; simp
-  simp only [dist_eq_norm, ← coe_sub, norm_coe, preGNS_norm_sq_re, map_sub, f.ofPreGNS_toPreGNS,
-    star_sub, unitInterval.star_eq b, unitInterval.star_eq α]
   calc
+    _ ≤ (f ((b - α) * (b - α))).re := by simp [dist_eq_norm, ← coe_sub, preGNS_norm_sq_re, star_sub,
+      unitInterval.star_eq b, unitInterval.star_eq α]
     _ ≤ (f b).re - (f (α * b)).re - (f (b * α)).re + (f α).re := by
       noncomm_ring; repeat grw [mul_self_le_of_nonneg_of_norm_le_one (e := _) (by grind) (by grind)]
       simp
