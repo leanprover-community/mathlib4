@@ -750,6 +750,7 @@ theorem induction_on_adjoin_finset (S : Finset E)
   · rw [Finset.coe_insert, Set.insert_eq, Set.union_comm, ← adjoin_adjoin_left]
     exact adjoin_simple (adjoin F _) _ ha h
 
+@[elab_as_elim]
 theorem induction_on_adjoin_fg {motive : (K : IntermediateField F E) → K.FG → Prop}
     (bot : motive ⊥ fg_bot)
     (adjoin_simple : ∀ (K : IntermediateField F E) (fg : K.FG) (x : E),
