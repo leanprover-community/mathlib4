@@ -419,7 +419,7 @@ theorem star_div₀ [CommGroupWithZero R] [Star R] [StarMul R] (x y : R) :
   rw [division_def, op_div, mul_comm, star_mul, star_inv₀, op_mul, op_inv]
 
 /-- Any commutative semiring admits the trivial \*-structure. -/
-lemma starRing_trivialStar_of_comm {R : Type*} [CommSemiring R] :
+lemma starRing_trivialStar_of_comm {R : Type*} [NonUnitalNonAssocCommSemiring R] :
     letI : Star R := trivialStar; StarRing R :=
   letI : Star R := trivialStar
   { star_mul := mul_comm
