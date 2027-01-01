@@ -120,8 +120,10 @@ theorem mapsTo_iff_subset_preimage : MapsTo f s t ↔ s ⊆ f ⁻¹' t := Iff.rf
 
 alias ⟨MapsTo.subset_preimage, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
 
-theorem mapsTo_prodMap_diagonal : MapsTo (Prod.map f f) (diagonal α) (diagonal β) :=
-  .of_subset_preimage <| diagonal_subset_iff.2 fun _ => rfl
+theorem mapsTo_prodMap_diagonalUniv : MapsTo (Prod.map f f) (diagonalUniv α) (diagonalUniv β) :=
+  .of_subset_preimage <| diagonalUniv_subset_iff.2 fun _ => rfl
+
+@[deprecated (since := "2026-11-18")] alias mapsTo_prodMap_diagonal := mapsTo_prodMap_diagonalUniv
 
 @[simp]
 theorem mapsTo_singleton {x : α} : MapsTo f {x} t ↔ f x ∈ t :=

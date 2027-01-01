@@ -173,7 +173,7 @@ theorem lebesgue_number_of_compact_open {K U : Set X} (hK : IsCompact K)
 
 /-- On a compact uniform space, the topology determines the uniform structure, entourages are
 exactly the neighborhoods of the diagonal. -/
-theorem nhdsSet_diagonal_eq_uniformity [CompactSpace X] : 𝓝ˢ (diagonal X) = 𝓤 X := by
+theorem nhdsSet_diagonal_eq_uniformity [CompactSpace X] : 𝓝ˢ (diagonalUniv X) = 𝓤 X := by
   refine nhdsSet_diagonal_le_uniformity.antisymm ?_
   have :
     (𝓤 (X × X)).HasBasis (fun U => U ∈ 𝓤 X) fun U =>

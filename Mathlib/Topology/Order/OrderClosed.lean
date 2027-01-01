@@ -563,7 +563,7 @@ instance (priority := 90) ClosedIicTopology.to_t0Space [ClosedIicTopology X] : T
 -- see Note [lower instance priority]
 instance (priority := 90) OrderClosedTopology.to_t2Space [t : OrderClosedTopology X] : T2Space X :=
   t2_iff_isClosed_diagonal.2 <| by
-    simpa only [diagonal, le_antisymm_iff] using!
+    simpa only [diagonalUniv, le_antisymm_iff] using!
       t.isClosed_le'.inter (isClosed_le continuous_snd continuous_fst)
 
 end PartialOrder

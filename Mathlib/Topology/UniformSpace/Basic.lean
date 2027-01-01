@@ -175,7 +175,7 @@ theorem iSup_nhds_le_uniformity : ⨆ x : X, 𝓝 (x, x) ≤ 𝓤 X :=
   iSup_le nhds_le_uniformity
 
 /-- Entourages are neighborhoods of the diagonal. -/
-theorem nhdsSet_diagonal_le_uniformity : 𝓝ˢ (diagonal X) ≤ 𝓤 X :=
+theorem nhdsSet_diagonal_le_uniformity : 𝓝ˢ (diagonalUniv X) ≤ 𝓤 X :=
   (nhdsSet_diagonal X).trans_le iSup_nhds_le_uniformity
 
 section
@@ -474,7 +474,7 @@ instance inhabitedUniformSpaceCore : Inhabited (UniformSpace.Core X) :=
 
 instance [Subsingleton X] : Unique (UniformSpace X) where
   uniq u := bot_unique <| le_principal_iff.2 <| by
-    rw [SetRel.id, ← diagonal, diagonal_eq_univ]; exact univ_mem
+    rw [SetRel.id, ← diagonalUniv, diagonalUniv_eq_univ]; exact univ_mem
 
 /-- Given `f : X → Y` and a uniformity `u` on `Y`, the inverse image of `u` under `f`
   is the inverse image in the filter sense of the induced function `X × X → Y × Y`.
