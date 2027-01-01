@@ -27,7 +27,7 @@ We establish Gelfand's formula even for non-unital algebras.
 
 * `hasDerivAt_resolvent_const_left`: the resolvent function is differentiable on the
   resolvent set.
-* `eNorm_rPow_tendsto_nhds_spectralRadius`: Gelfand's formula for the
+* `eNorm_pow_rPow_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in Banach algebras over `ℂ`.
 * `eNorm_mul_left_iterate_rPow_tendsto_nhds_spectralRadius`,
   `norm_mul_left_iterate_rPow_tendsto_nhds_spectralRadius`: Gelfand's formula for the
@@ -116,7 +116,7 @@ variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 open ContinuousMultilinearMap in
 /-- The `limsup` relationship for the spectral radius used to prove `gelfand_formula`. -/
-theorem limsup_norm_rPow_le_spectralRadius (a : A) :
+theorem limsup_norm_pow_rPow_le_spectralRadius (a : A) :
     limsup (fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ)) atTop ≤ spectralRadius ℂ a := by
   refine ENNReal.inv_le_inv.mp (le_of_forall_pos_nnreal_lt fun r r_pos r_lt ↦ ?_)
   simp_rw [inv_limsup, ← one_div]
@@ -132,14 +132,14 @@ theorem limsup_norm_rPow_le_spectralRadius (a : A) :
 
 @[deprecated (since := "2026-12-28")]
 alias limsup_pow_eNorm_pow_one_div_le_spectralRadius :=
-  limsup_norm_rPow_le_spectralRadius
+  limsup_norm_pow_rPow_le_spectralRadius
 
-@[deprecated limsup_norm_rPow_le_spectralRadius +typeChanged (since := "2026-12-17")]
+@[deprecated limsup_norm_pow_rPow_le_spectralRadius +typeChanged (since := "2026-12-17")]
 theorem spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius (a : A) :
     limsup (fun n : ℕ => (‖a ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) atTop ≤ spectralRadius ℂ a :=
-  limsup_norm_rPow_le_spectralRadius a
+  limsup_norm_pow_rPow_le_spectralRadius a
 
-@[deprecated limsup_norm_rPow_le_spectralRadius +typeChanged (since := "2026-10-31")]
+@[deprecated limsup_norm_pow_rPow_le_spectralRadius +typeChanged (since := "2026-10-31")]
 alias spectrum.limsup_pow_nnnorm_pow_one_div_le_spectralRadius :=
   spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius
 
@@ -154,7 +154,7 @@ open WithLp Unitization in
 theorem limsup_norm_mul_left_iterate_rPow_le_spectralRadius (a : A) :
     limsup (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop ≤ spectralRadius ℂ a := by
   let (eq := he) e := (unitizationAlgEquiv ℂ).symm.toNonUnitalAlgHom.comp (inrNonUnitalAlgHom ℂ A)
-  convert limsup_nat_add (_ : ℕ → ℝ≥0∞) 1 ▸ limsup_norm_rPow_le_spectralRadius (e a)
+  convert limsup_nat_add (_ : ℕ → ℝ≥0∞) 1 ▸ limsup_norm_pow_rPow_le_spectralRadius (e a)
     using 3
   · rw [he, ← mul_left_iterate_apply_self, ← map_mul_left_iterate]
     simp [unitization_eNorm_inr]
@@ -185,7 +185,7 @@ variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ₑ ^ (1 / n)`. -/
-theorem eNorm_rPow_tendsto_nhds_spectralRadius (a : A) :
+theorem eNorm_pow_rPow_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) := by
   rw [← tendsto_add_atTop_iff_nat 1]
   simpa only [mul_left_iterate_apply_self, Nat.cast_add, Nat.cast_one] using
@@ -193,18 +193,18 @@ theorem eNorm_rPow_tendsto_nhds_spectralRadius (a : A) :
 
 @[deprecated (since := "2026-12-28")]
 alias pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius :=
-  eNorm_rPow_tendsto_nhds_spectralRadius
+  eNorm_pow_rPow_tendsto_nhds_spectralRadius
 
-@[deprecated eNorm_rPow_tendsto_nhds_spectralRadius +typeChanged (since := "2026-12-17")]
+@[deprecated eNorm_pow_rPow_tendsto_nhds_spectralRadius +typeChanged (since := "2026-12-17")]
 theorem spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => (‖a ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) :=
-  eNorm_rPow_tendsto_nhds_spectralRadius a
+  eNorm_pow_rPow_tendsto_nhds_spectralRadius a
 
-@[deprecated eNorm_rPow_tendsto_nhds_spectralRadius +typeChanged (since := "2026-10-31")]
+@[deprecated eNorm_pow_rPow_tendsto_nhds_spectralRadius +typeChanged (since := "2026-10-31")]
 alias spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius :=
   spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
 
-alias gelfand_formula := eNorm_rPow_tendsto_nhds_spectralRadius
+alias gelfand_formula := eNorm_pow_rPow_tendsto_nhds_spectralRadius
 
 @[deprecated gelfand_formula +typeChanged (since := "2026-12-17")]
 protected alias spectrum.gelfand_formula :=
@@ -213,28 +213,28 @@ protected alias spectrum.gelfand_formula :=
 /-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`.
 
-This is the same as `eNorm_rPow_tendsto_nhds_spectralRadius` but for `norm`
+This is the same as `eNorm_pow_rPow_tendsto_nhds_spectralRadius` but for `norm`
 instead of `eNorm`. -/
-theorem norm_rPow_tendsto_nhds_spectralRadius (a : A) :
+theorem norm_pow_rPow_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ENNReal.ofReal (‖a ^ n‖ ^ (1 / n : ℝ))) atTop
       (𝓝 (spectralRadius ℂ a)) := by
-  convert eNorm_rPow_tendsto_nhds_spectralRadius a using 2
+  convert eNorm_pow_rPow_tendsto_nhds_spectralRadius a using 2
   rw [← ofReal_rpow_of_nonneg (by positivity) (by positivity)]
   simp
 
 @[deprecated (since := "2026-12-28")]
 alias pow_norm_pow_one_div_tendsto_nhds_spectralRadius :=
-  norm_rPow_tendsto_nhds_spectralRadius
+  norm_pow_rPow_tendsto_nhds_spectralRadius
 
 @[deprecated (since := "2026-12-17")]
 protected alias spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius :=
-  norm_rPow_tendsto_nhds_spectralRadius
+  norm_pow_rPow_tendsto_nhds_spectralRadius
 
 /-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
 theorem spectralRadius_eq_gelfandRadius (a : A) :
     spectralRadius ℂ a = ENNReal.ofReal (gelfandRadius a) :=
-  tendsto_nhds_unique (by simpa using norm_rPow_tendsto_nhds_spectralRadius a)
+  tendsto_nhds_unique (by simpa using norm_pow_rPow_tendsto_nhds_spectralRadius a)
     (tendsto_ofReal (tendsto_gelfandRadius a))
 
 @[deprecated (since := "2026-12-17")]
