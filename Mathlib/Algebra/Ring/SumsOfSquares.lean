@@ -252,3 +252,16 @@ theorem isSumSq_iff_eq_multisetSum_map_mul_self [AddCommMonoid R] [Mul R] {a : R
 theorem isSumSq_iff_eq_multisetSum_map_sq [AddCommMonoid R] [Monoid R] {a : R} :
     IsSumSq a ↔ ∃ s : Multiset R, a = (s.map fun x ↦ x ^ 2).sum := by
   simpa [sq] using isSumSq_iff_eq_multisetSum_map_mul_self
+
+theorem isSumSq_iff_eq_listSum_map_mul_self [AddCommMonoid R] [Mul R] {a : R} :
+    IsSumSq a ↔ ∃ s : List R, a = (s.map fun x ↦ x * x).sum := by
+  constructor
+  · intro h
+    obtain ⟨s, rfl⟩ := isSumSq_iff_eq_multisetSum_map_mul_self.mp h
+    exact ⟨s.toList, (s.sum_map_toList _).symm⟩
+  · rintro ⟨s, rfl⟩
+    exact isSumSq_iff_eq_multisetSum_map_mul_self.mpr ⟨Multiset.ofList s, by simp⟩
+
+theorem isSumSq_iff_eq_listSum_map_sq [AddCommMonoid R] [Monoid R] {a : R} :
+    IsSumSq a ↔ ∃ s : List R, a = (s.map fun x ↦ x ^ 2).sum := by
+  simpa [sq] using isSumSq_iff_eq_listSum_map_mul_self
