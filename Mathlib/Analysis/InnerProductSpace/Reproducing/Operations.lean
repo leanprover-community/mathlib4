@@ -85,7 +85,7 @@ lemma kerFun_apply_eq_mk (x : X) (v : V) :
   intro f
   rw [(generator H H').ker.quotientEquivOrthogonal.inner_map_eq_flip,
     (generator H H').ker.quotientEquivOrthogonal_symm_eq_mk, kerFun_inner]
-  simp [coe_inner, WithLp.prod_inner_apply, WithLp.ofLp_fst, kerFun_inner, WithLp.ofLp_snd, mk_eq]
+  simp [mk_eq]
   simp [generator, inner_add_right]
 
 theorem kernel_sum_eq_sum_of_kernel : kernel (H + H') = kernel H + kernel H' := by
@@ -103,7 +103,7 @@ scoped instance : Fact (K + K').PosSemidef :=
 /-- The RKHSs constructed from the sum of two kernels is linearly isometrically isomorphic to the
 sum of the RKHSs created by the constituent kernels. -/
 def OfKernelAddEquiv : OfKernel (K + K') ≃ₗᵢ[𝕜] OfKernel K + OfKernel K' := equiv
-  (by simp [OfKernel.kernel_ofKernel, kernel_sum_eq_sum_of_kernel])
+  (by simp [kernel_sum_eq_sum_of_kernel])
 
 end OfKernel
 

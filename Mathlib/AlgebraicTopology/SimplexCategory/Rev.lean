@@ -45,13 +45,13 @@ lemma rev_map_apply {n m : SimplexCategory} (f : n ⟶ m) (i : Fin (n.len + 1)) 
 lemma rev_map_δ {n : ℕ} (i : Fin (n + 2)) :
     rev.map (δ i) = δ i.rev := by
   ext j : 3
-  simp [δ, Fin.succAbove_rev_right, Fin.rev_rev, rev_map_apply]
+  simp [δ, Fin.succAbove_rev_right]
 
 @[simp]
 lemma rev_map_σ {n : ℕ} (i : Fin (n + 1)) :
     rev.map (σ i) = σ i.rev := by
   ext j : 3
-  simp [σ, Fin.predAbove_rev_right, Fin.rev_rev, rev_map_apply]
+  simp [σ, Fin.predAbove_rev_right]
 
 /-- The functor `SimplexCategory.rev : SimplexCategory ⥤ SimplexCategory`
 is a covariant involution. -/

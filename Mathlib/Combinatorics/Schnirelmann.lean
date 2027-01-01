@@ -312,7 +312,7 @@ theorem add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity {A B : 
   let sB := {b ∈ Ioc 0 n | b ∈ B}
   have hc : #(image f (disjSum sA sB)) < #(disjSum sA sB) := calc
     #(image f (disjSum sA sB)) ≤ #(Ioo 0 n) := by gcongr; grind [mem_disjSum]
-    _ < n := by simp [Nat.card_Ioo, n]
+    _ < n := by simp [n]
     _ ≤ #(disjSum sA sB) := by
       rw [card_disjSum]
       rify

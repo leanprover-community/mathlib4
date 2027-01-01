@@ -87,7 +87,7 @@ because of the lack of universe polymorphism. -/
 theorem image₂_def {α β γ : Type u} (f : α → β → γ) (s : Finset α) (t : Finset β) :
     image₂ f s t = f <$> s <*> t := by
   ext
-  simp [mem_sup]
+  simp
 
 instance lawfulApplicative : LawfulApplicative Finset :=
   { Finset.lawfulFunctor with

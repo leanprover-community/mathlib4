@@ -278,7 +278,7 @@ theorem bernoulli_spec' (n : ℕ) :
   cases n with | zero => simp | succ n =>
   rw [ite_eq_right (succ_ne_zero _)]
   -- algebra facts
-  have h₁ : (1, n) ∈ antidiagonal n.succ := by simp [mem_antidiagonal, add_comm]
+  have h₁ : (1, n) ∈ antidiagonal n.succ := by simp [add_comm]
   have h₃ : (1 + n).choose n = n + 1 := by simp [add_comm]
   -- key equation: the corresponding fact for `bernoulli'`
   have H := bernoulli'_spec' n.succ

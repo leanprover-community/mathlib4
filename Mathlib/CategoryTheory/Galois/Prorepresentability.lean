@@ -390,7 +390,7 @@ noncomputable def autMulEquivAutGalois : Aut F ≃* (AutGalois F)ᵐᵒᵖ where
   right_inv t := by
     simp only [MonoidHom.coe_comp, MonoidHom.coe_ofClass]
     exact (MulEquiv.eq_symm_apply (endMulEquivAutGalois F)).mp rfl
-  map_mul' := by simp [map_mul]
+  map_mul' := by simp
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

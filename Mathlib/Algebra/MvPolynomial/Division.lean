@@ -367,7 +367,7 @@ theorem dvd_monomial_mul_iff_exists [IsCancelMulZero R] {n : σ →₀ ℕ} :
       · obtain ⟨p', rfl⟩ := hp.1
         obtain ⟨m, r, hm, hr, hp⟩ := (hd n' hd' _ _).mp hp.2
         use m + Finsupp.single i 1, r, ?_, hr
-        · simp [monomial_add_single, pow_one, mul_comm _ (X i), mul_assoc, ← hp]
+        · simp [monomial_add_single, mul_comm _ (X i), mul_assoc, ← hp]
         · simpa [← hn'] using hm
     · rw [hp, ← add_tsub_cancel_of_le hmn, ← mul_one 1, ← monomial_mul_monomial, mul_one, mul_assoc]
       apply mul_dvd_mul dvd_rfl

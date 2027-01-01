@@ -49,7 +49,7 @@ def sigmaAntidiagonalEquivProd : (Σ n : ℕ+, Nat.divisorsAntidiagonal n) ≃ �
   toFun x := divisorsAntidiagonalFactors x.1 x.2
   invFun x :=
     ⟨⟨x.fst.val * x.snd.val, mul_pos x.fst.pos x.snd.pos⟩, ⟨x.fst, x.snd⟩,
-      by simp [Nat.mem_divisorsAntidiagonal]⟩
+      by simp⟩
   left_inv := by
     rintro ⟨n, ⟨k, l⟩, h⟩
     rw [Nat.mem_divisorsAntidiagonal] at h

@@ -255,7 +255,7 @@ theorem le_factorial_stirling (n : ℕ) : √(2 * π * n) * (n / exp 1) ^ n ≤ 
   obtain rfl | hn := eq_or_ne n 0
   · simp
   have : √(2 * π * n) * (n / exp 1) ^ n = √π * (√(2 * n) * (n / exp 1) ^ n) := by
-    simp [sqrt_mul']; ring
+    simp; ring
   rw [this, ← le_div_iff₀ (by positivity)]
   exact sqrt_pi_le_stirlingSeq hn
 

@@ -60,7 +60,7 @@ lemma shiftShortComplexFunctorIso_zero_add_hom_app (a : ℤ) (K : CochainComplex
     (shiftShortComplexFunctorIso C 0 a a (zero_add a)).hom.app K =
       (shortComplexFunctor C (ComplexShape.up ℤ) a).map
         ((shiftFunctorZero (CochainComplex C ℤ) ℤ).hom.app K) := by
-  ext <;> simp [one_smul, shiftFunctorZero_hom_app_f]
+  ext <;> simp [shiftFunctorZero_hom_app_f]
 
 lemma shiftShortComplexFunctorIso_add'_hom_app
     (n m mn : ℤ) (hmn : m + n = mn) (a a' a'' : ℤ) (ha' : n + a = a') (ha'' : m + a' = a'')

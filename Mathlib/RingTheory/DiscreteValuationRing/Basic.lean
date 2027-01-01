@@ -166,7 +166,7 @@ theorem unique_irreducible (hR : HasUnitMulPowIrreducibleFactorization R)
       clear hn this
       revert H n
       decide
-    simp [not_irreducible_one, pow_zero] at this
+    simp at this
   · simpa only [pow_one] using hn.symm
   · obtain ⟨n, rfl⟩ : ∃ k, n = 1 + k + 1 := Nat.exists_eq_add_of_lt H
     rw [pow_succ'] at this

@@ -146,7 +146,7 @@ lemma covarianceBilin_apply_basisFun {ι Ω : Type*} [Fintype ι] {mΩ : Measura
       (basisFun ι ℝ i) (basisFun ι ℝ j) = cov[X i, X j; μ] := by
   have (i : ι) := (hX i).aemeasurable
   rw [covarianceBilin_apply_eq_cov, covariance_map]
-  · simp [basisFun_inner]; rfl
+  · simp; rfl
   · exact Measurable.aestronglyMeasurable (by fun_prop)
   · exact Measurable.aestronglyMeasurable (by fun_prop)
   · fun_prop

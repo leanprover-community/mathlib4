@@ -205,7 +205,7 @@ def qExpansionFormalMultilinearSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
 @[simp]
 lemma qExpansionFormalMultilinearSeries_coeff (m : ℕ) :
     (qExpansionFormalMultilinearSeries h f).coeff m = (qExpansion h f).coeff m := by
-  simp [qExpansionFormalMultilinearSeries, FormalMultilinearSeries.coeff_ofScalars]
+  simp [qExpansionFormalMultilinearSeries]
 
 lemma qExpansionFormalMultilinearSeries_apply_norm (m : ℕ) :
     ‖qExpansionFormalMultilinearSeries h f m‖ = ‖(qExpansion h f).coeff m‖ := by

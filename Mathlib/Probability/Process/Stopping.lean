@@ -559,7 +559,7 @@ protected theorem measurableSet_le' (hτ : IsStoppingTime f τ) (i : ι) :
   refine ⟨le_iSup f i _ (hτ i), fun j ↦ ?_⟩
   have : {ω : Ω | τ ω ≤ i} ∩ {ω : Ω | τ ω ≤ j} = {ω : Ω | τ ω ≤ min i j} := by
     ext1 ω
-    simp [Set.mem_inter_iff, Set.mem_ofPred_eq]
+    simp
   rw [this]
   exact f.mono (min_le_right i j) _ (hτ _)
 

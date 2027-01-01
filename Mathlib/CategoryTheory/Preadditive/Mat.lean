@@ -388,7 +388,7 @@ theorem additiveObjIsoBiproduct_naturality (F : Mat_ C ⥤ D) [Functor.Additive 
     biproduct.ι_desc, ← F.map_comp]
   congr 1
   funext ⟨⟩ ⟨⟩
-  simp [comp_apply, dite_comp, comp_dite]
+  simp [dite_comp, comp_dite]
 
 @[reassoc]
 theorem additiveObjIsoBiproduct_naturality' (F : Mat_ C ⥤ D) [Functor.Additive F] {M N : Mat_ C}

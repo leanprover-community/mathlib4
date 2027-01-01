@@ -606,7 +606,7 @@ theorem toFinset_cons : toFinset (a :: l) = insert a (toFinset l) :=
 theorem toFinset_replicate_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     (List.replicate n a).toFinset = {a} := by
   ext x
-  simp [hn, List.mem_replicate]
+  simp [hn]
 
 @[simp]
 theorem toFinset_eq_empty_iff (l : List α) : l.toFinset = ∅ ↔ l = nil := by

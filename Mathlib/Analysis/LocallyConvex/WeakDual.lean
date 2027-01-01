@@ -119,7 +119,7 @@ theorem mem_span_iff_continuous {f : ι → E →ₗ[𝕜] 𝕜} (φ : E →ₗ[
   by_contra hφx
   have key : Filter.Tendsto (fun c : 𝕜 ↦ c • x) ⊤ (⨅ i ∈ s, @nhds E (induced (f i) t𝕜) 0) := by
     refine Filter.tendsto_iInf.2 fun i ↦ Filter.tendsto_iInf.2 fun hi ↦ ?_
-    simp [nhds_induced, Filter.tendsto_comap_iff, Function.comp_def, hx ⟨i, hi⟩]
+    simp [nhds_induced, Function.comp_def, hx ⟨i, hi⟩]
   exact key hs ((φ x)⁻¹) (by simp [inv_mul_cancel₀ hφx])
 
 @[deprecated (since := "2026-12-07")]

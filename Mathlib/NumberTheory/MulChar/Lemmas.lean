@@ -52,10 +52,10 @@ instance instStarMul [StarRing R'] : StarMul (MulChar R R') where
   star := starComp
   star_involutive χ := by
     ext1
-    simp [starComp_apply]
+    simp
   star_mul χ χ' := by
     ext1
-    simp [starComp_apply, mul_comm]
+    simp [mul_comm]
 
 @[simp]
 lemma star_apply [StarRing R'] (χ : MulChar R R') (a : R) : (star χ) a = star (χ a) :=

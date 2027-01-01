@@ -57,7 +57,7 @@ lemma AlgHom.mulLeftRightMatrix.comp_inv :
   simp only [LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply, map_sum,
     map_smul, stdBasis_eq_single, sum_apply, smul_apply, LinearMap.id_coe, id_eq]
   ext k l
-  simp [Matrix.sum_apply, Matrix.mul_apply, single, Fintype.sum_prod_type, ite_and]
+  simp [Matrix.mul_apply, single, Fintype.sum_prod_type, ite_and]
 
 namespace IsAzumaya
 

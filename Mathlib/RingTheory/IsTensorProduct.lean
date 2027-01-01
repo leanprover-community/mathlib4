@@ -400,7 +400,7 @@ noncomputable nonrec def IsBaseChange.equiv : S ⊗[R] M ≃ₗ[S] N :=
       change h.equiv (r • x) = r • h.equiv x
       refine TensorProduct.inductionOn x ?_ ?_
       · intro x y
-        simp [smul_tmul', Algebra.linearMap_apply, smul_comm r x]
+        simp [smul_tmul', smul_comm r x]
       · intro x y hx hy
         rw [map_add, smul_add, map_add, smul_add, hx, hy] }
 
@@ -459,7 +459,7 @@ lemma isBaseChange_tensorProduct_map {f : M →ₗ[S] N} (hf : IsBaseChange A f)
     (AlgebraTensorModule.congr hf.equiv (LinearEquiv.refl R P))
   refine IsBaseChange.of_equiv e (fun x ↦ ?_)
   induction x with
-  | tmul => simp [e, IsBaseChange.equiv_tmul]
+  | tmul => simp [e]
   | add _ _ h1 h2 => simp [tmul_add, h1, h2]
 
 end
@@ -625,8 +625,8 @@ def Algebra.IsPushout.equiv [h : Algebra.IsPushout R S R' S'] : S ⊗[R] R' ≃�
         | tmul a b =>
           induction y with
           | add x y _ _ => simp [*, mul_add]
-          | tmul x y => simp [IsBaseChange.equiv_tmul, Algebra.smul_def, mul_mul_mul_comm] }
-    fun _ ↦ by simp [IsBaseChange.equiv_tmul, Algebra.smul_def]
+          | tmul x y => simp [Algebra.smul_def, mul_mul_mul_comm] }
+    fun _ ↦ by simp [Algebra.smul_def]
 
 lemma Algebra.IsPushout.equiv_tmul [h : Algebra.IsPushout R S R' S'] (a : S) (b : R') :
     equiv R S R' S' (a ⊗ₜ b) = algebraMap _ _ a * algebraMap _ _ b :=

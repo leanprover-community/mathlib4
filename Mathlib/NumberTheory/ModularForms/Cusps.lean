@@ -122,10 +122,10 @@ lemma isCusp_SL2Z_iff {c : OnePoint ℝ} : IsCusp c 𝒮ℒ ↔ c ∈ Set.range 
     refine ⟨_, ⟨a * ModularGroup.T * a⁻¹, rfl⟩, ?_, ?_⟩
     · suffices (mapGL ℝ ModularGroup.T).IsParabolic by simpa
       refine ⟨fun ⟨a, ha⟩ ↦ zero_ne_one' ℝ (by simpa [ModularGroup.coe_T] using congr($ha 0 1)), ?_⟩
-      simp [discr_fin_two, trace_fin_two, det_fin_two, ModularGroup.coe_T]
+      simp [discr_fin_two, trace_fin_two, det_fin_two]
       norm_num
     · rw [← Rat.coe_castHom, ← (Rat.castHom ℝ).algebraMap_toAlgebra]
-      simp [OnePoint.map_smul, mul_smul, smul_infty_eq_self_iff, ModularGroup.coe_T]
+      simp [OnePoint.map_smul, mul_smul, smul_infty_eq_self_iff]
 
 /-- The cusps of `SL(2, ℤ)` are precisely the `SL(2, ℤ)` orbit of `∞`. -/
 lemma isCusp_SL2Z_iff' {c : OnePoint ℝ} : IsCusp c 𝒮ℒ ↔ ∃ g : SL(2, ℤ), c = mapGL ℝ g • ∞ := by
@@ -409,7 +409,7 @@ lemma strictPeriods_eq_zmultiples_one_of_T_mem {Γ : Subgroup SL(2, ℤ)} (hΓ :
   refine ⟨fun ⟨g, _, hg⟩ ↦ ⟨g 0 1, by simpa using congr($hg 0 1)⟩, ?_⟩
   rintro ⟨m, rfl⟩
   refine ⟨ModularGroup.T ^ m, zpow_mem hΓ m, ?_⟩
-  simp [-map_zpow, ModularGroup.coe_T_zpow, ← Matrix.ext_iff, Fin.forall_fin_two]
+  simp [-map_zpow, ModularGroup.coe_T_zpow, ← Matrix.ext_iff]
 
 @[simp] lemma strictPeriods_SL2Z : strictPeriods 𝒮ℒ = AddSubgroup.zmultiples 1 := by
   simpa [MonoidHom.range_eq_map] using strictPeriods_eq_zmultiples_one_of_T_mem (mem_top _)
@@ -619,19 +619,19 @@ namespace CongruenceSubgroup
 
 @[simp] lemma strictPeriods_Gamma0 (N : ℕ) :
     strictPeriods (Gamma0 N : Subgroup (GL (Fin 2) ℝ)) = AddSubgroup.zmultiples 1 :=
-  strictPeriods_eq_zmultiples_one_of_T_mem <| by simp [ModularGroup.coe_T]
+  strictPeriods_eq_zmultiples_one_of_T_mem <| by simp
 
 @[simp] lemma strictPeriods_Gamma1 (N : ℕ) :
     strictPeriods (Gamma1 N : Subgroup (GL (Fin 2) ℝ)) = AddSubgroup.zmultiples 1 :=
-  strictPeriods_eq_zmultiples_one_of_T_mem <| by simp [ModularGroup.coe_T]
+  strictPeriods_eq_zmultiples_one_of_T_mem <| by simp
 
 @[simp] lemma strictWidthInfty_Gamma0 (N : ℕ) :
     strictWidthInfty (Gamma0 N : Subgroup (GL (Fin 2) ℝ)) = 1 :=
-  strictWidthInfty_eq_one_of_T_mem <| by simp [ModularGroup.coe_T]
+  strictWidthInfty_eq_one_of_T_mem <| by simp
 
 @[simp] lemma strictWidthInfty_Gamma1 (N : ℕ) :
     strictWidthInfty (Gamma1 N : Subgroup (GL (Fin 2) ℝ)) = 1 :=
-  strictWidthInfty_eq_one_of_T_mem <| by simp [ModularGroup.coe_T]
+  strictWidthInfty_eq_one_of_T_mem <| by simp
 
 @[simp] lemma strictPeriods_Gamma (N : ℕ) :
     strictPeriods (Gamma N : Subgroup (GL (Fin 2) ℝ)) = AddSubgroup.zmultiples ↑N := by

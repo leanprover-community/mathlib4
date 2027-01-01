@@ -43,7 +43,7 @@ include i in
 protected theorem isCentralScalar [SMul M F] [SMul Mᵐᵒᵖ F] [∀ a, SMul M (β a)]
     [∀ a, SMul Mᵐᵒᵖ (β a)] [∀ a, IsCentralScalar M (β a)] [IsSMulApply M F] [IsSMulApply Mᵐᵒᵖ F] :
     IsCentralScalar M F where
-  op_smul_eq_smul a b := by apply DFunLike.ext; simp [op_smul_eq_smul]
+  op_smul_eq_smul a b := by apply DFunLike.ext; simp
 
 /-- A `FunLike` type with scalar multiplication that satisfies `(m • f) x = m • f x`
 is a `MulAction` if `β` is a `MulAction`. -/

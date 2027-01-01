@@ -42,7 +42,7 @@ theorem List.exists_pw_disjoint_with_card {α : Type*} [Fintype α]
     intro a ha
     conv_rhs => rw [← List.map_id a]
     rw [List.map_pmap]
-    simp [klift, Fin.valEmbedding_apply, List.pmap_eq_map, List.map_id']
+    simp [klift, List.map_id']
   use l.map (List.map (Fintype.equivFin α).symm)
   constructor
   · -- length

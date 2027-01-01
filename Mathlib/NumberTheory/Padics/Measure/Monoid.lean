@@ -44,7 +44,7 @@ def convolveFunRight : D(G, R) →ₗ[R] C(G, R) →ₗ[R] C(G, R) :=
 
 lemma convolveFunRight_apply (μ : D(G, R)) (f : C(G, R)) (x : G) :
     μ.convolveFunRight f x = μ ⟨fun y ↦ f (x * y), by fun_prop⟩ := by
-  simp [convolveFunRight, ContinuousMap.compCLM_apply]
+  simp [convolveFunRight]
 
 @[simp]
 lemma convolveFunRight_dirac_apply (x : G) (f : C(G, R)) (y : G) :
@@ -101,7 +101,7 @@ instance : NonUnitalNonAssocRing D(G, R) where
   left_distrib μ ν ν' := by simp [mul_def]
 
 lemma mul_apply (μ ν : D(G, R)) (f : C(G, R)) : (μ * ν) f = μ (convolveFunRight ν f) := by
-  simp [mul_def, map_apply, prodMk'_apply, convolveFunRight]
+  simp [mul_def, convolveFunRight]
 
 /-- Convolution of Dirac measures corresponds to addition in the group. -/
 lemma dirac_mul_dirac (x y : G) : dirac R x * dirac R y = dirac R (x * y) :=  by

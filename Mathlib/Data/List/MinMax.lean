@@ -238,7 +238,7 @@ theorem maximum_concat (a : α) (l : List α) : maximum (l ++ [a]) = max (maximu
   simp only [maximum, argmax_concat, id]
   cases argmax id l
   · exact (max_eq_right bot_le).symm
-  · simp [WithBot.optionSome_eq_some, max_def_lt, WithBot.coe_lt_coe]
+  · simp [WithBot.optionSome_eq_some, max_def_lt]
 
 @[to_dual minimum_le_of_mem]
 theorem le_maximum_of_mem : a ∈ l → (maximum l : WithBot α) = m → a ≤ m :=

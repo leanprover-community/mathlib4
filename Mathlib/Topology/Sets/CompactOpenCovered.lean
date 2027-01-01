@@ -138,7 +138,7 @@ lemma exists_mem_of_isBasis {B : ∀ i, Set (Opens (X i))} (hB : ∀ i, IsBasis 
     obtain ⟨κ, _, a, V, hB, hc, hU⟩ := h
     cases nonempty_fintype κ
     refine ⟨Fintype.card κ, a ∘ (Fintype.equivFin κ).symm, fun i ↦ V _, fun i ↦ hB _, ?_⟩
-    simp [← hU, ← (Fintype.equivFin κ).symm.surjective.iUnion_comp, Function.comp_apply]
+    simp [← hU, ← (Fintype.equivFin κ).symm.surjective.iUnion_comp]
   obtain ⟨s, hs, V, hc, hunion⟩ := hU
   choose Us UsB hUsf hUs using fun i : s ↦ (hB i.val).exists_finite_of_isCompact (hc i i.property)
   let σ := Σ i : s, Us i

@@ -532,7 +532,7 @@ theorem AffineMap.map_vectorSpan {s : Set P₁} :
 
 theorem AffineMap.vectorSpan_preimage_le (s : Set P₂) :
     vectorSpan k (f ⁻¹' s) ≤ (vectorSpan k s).comap f.linear := by
-  simp [← Submodule.map_le_iff_le_comap, map_vectorSpan, vectorSpan_mono]
+  simp [← Submodule.map_le_iff_le_comap, vectorSpan_mono]
 
 namespace AffineSubspace
 
@@ -585,7 +585,7 @@ theorem map_map (s : AffineSubspace k P₁) (f : P₁ →ᵃ[k] P₂) (g : P₂ 
 @[simp]
 theorem map_direction (s : AffineSubspace k P₁) :
     (s.map f).direction = s.direction.map f.linear := by
-  simp [direction_eq_vectorSpan, AffineMap.map_vectorSpan]
+  simp [direction_eq_vectorSpan]
 
 theorem map_span (s : Set P₁) : (affineSpan k s).map f = affineSpan k (f '' s) := by
   rcases s.eq_empty_or_nonempty with (rfl | ⟨p, hp⟩)

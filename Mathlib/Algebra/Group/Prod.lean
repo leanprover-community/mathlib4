@@ -478,15 +478,15 @@ theorem coprod_apply (p : M × N) : f.coprod g p = f p.1 * g p.2 :=
 
 @[to_additive (attr := simp)]
 theorem coprod_comp_inl : (f.coprod g).comp (inl M N) = f :=
-  ext fun x => by simp [coprod_apply]
+  ext fun x => by simp
 
 @[to_additive (attr := simp)]
 theorem coprod_comp_inr : (f.coprod g).comp (inr M N) = g :=
-  ext fun x => by simp [coprod_apply]
+  ext fun x => by simp
 
 @[to_additive (attr := simp)]
 theorem coprod_unique (f : M × N →* P) : (f.comp (inl M N)).coprod (f.comp (inr M N)) = f :=
-  ext fun x => by simp [coprod_apply, inl_apply, inr_apply, ← map_mul]
+  ext fun x => by simp [← map_mul]
 
 @[to_additive (attr := simp)]
 theorem coprod_inl_inr {M N : Type*} [CommMonoid M] [CommMonoid N] :

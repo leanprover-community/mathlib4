@@ -133,7 +133,7 @@ variable [CommRing R] [Field F] {W' : Projective R} {W : Projective F} {S : Type
   {A : Type u} [CommRing A] {B : Type v} [CommRing B] {K : Type v} [Field K]
 
 lemma smul_fin3 (P : Fin 3 → R) (u : R) : u • P = ![u * P x, u * P y, u * P z] := by
-  simp [← List.ofFn_inj, List.ofFn_succ]
+  simp [← List.ofFn_inj]
 
 lemma smul_fin3_ext (P : Fin 3 → R) (u : R) :
     (u • P) x = u * P x ∧ (u • P) y = u * P y ∧ (u • P) z = u * P z :=

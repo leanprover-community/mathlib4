@@ -98,7 +98,7 @@ theorem extDerivWithin_univ (ω : E → E [⋀^Fin n]→L[𝕜] F) :
 theorem extDerivWithin_add (hsx : UniqueDiffWithinAt 𝕜 s x)
     (hω₁ : DifferentiableWithinAt 𝕜 ω₁ s x) (hω₂ : DifferentiableWithinAt 𝕜 ω₂ s x) :
     extDerivWithin (ω₁ + ω₂) s x = extDerivWithin ω₁ s x + extDerivWithin ω₂ s x := by
-  simp [extDerivWithin, fderivWithin_add hsx hω₁ hω₂, alternatizeUncurryFin_add]
+  simp [extDerivWithin, fderivWithin_add hsx hω₁ hω₂]
 
 theorem extDerivWithin_fun_add (hsx : UniqueDiffWithinAt 𝕜 s x)
     (hω₁ : DifferentiableWithinAt 𝕜 ω₁ s x) (hω₂ : DifferentiableWithinAt 𝕜 ω₂ s x) :
@@ -115,7 +115,7 @@ theorem extDeriv_fun_add (hω₁ : DifferentiableAt 𝕜 ω₁ x) (hω₂ : Diff
 
 theorem extDerivWithin_smul (c : 𝕜) (ω : E → E [⋀^Fin n]→L[𝕜] F) (hsx : UniqueDiffWithinAt 𝕜 s x) :
     extDerivWithin (c • ω) s x = c • extDerivWithin ω s x := by
-  simp [extDerivWithin, fderivWithin_const_smul_field, hsx, alternatizeUncurryFin_smul]
+  simp [extDerivWithin, fderivWithin_const_smul_field, hsx]
 
 theorem extDerivWithin_fun_smul (c : 𝕜) (ω : E → E [⋀^Fin n]→L[𝕜] F)
     (hsx : UniqueDiffWithinAt 𝕜 s x) :
@@ -144,7 +144,7 @@ is the 1-form given by the derivative of `f`. -/
 theorem extDeriv_constOfIsEmpty (f : E → F) (x : E) :
     extDeriv (fun x ↦ constOfIsEmpty 𝕜 E (Fin 0) (f x)) x =
       .ofSubsingleton _ _ _ (0 : Fin 1) (fderiv 𝕜 f x) := by
-  simp [← extDerivWithin_univ, extDerivWithin_constOfIsEmpty, fderivWithin_univ]
+  simp [← extDerivWithin_univ, extDerivWithin_constOfIsEmpty]
 
 theorem Filter.EventuallyEq.extDerivWithin_eq (hs : ω₁ =ᶠ[𝓝[s] x] ω₂) (hx : ω₁ x = ω₂ x) :
     extDerivWithin ω₁ s x = extDerivWithin ω₂ s x := by

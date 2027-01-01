@@ -545,7 +545,7 @@ theorem aleph0_categorical_dlo : (ℵ₀).Categorical Language.order.dlo := fun 
 set_option backward.isDefEq.respectTransparency false in
 /-- The theory of dense linear orders is `ℵ₀`-complete. -/
 theorem dlo_isComplete : Language.order.dlo.IsComplete :=
-  aleph0_categorical_dlo.{0}.isComplete ℵ₀ _ le_rfl (by simp [one_le_aleph0])
+  aleph0_categorical_dlo.{0}.isComplete ℵ₀ _ le_rfl (by simp)
     ⟨by
       letI : Language.order.Structure ℚ := orderStructure ℚ
       exact Theory.ModelType.of _ ℚ⟩

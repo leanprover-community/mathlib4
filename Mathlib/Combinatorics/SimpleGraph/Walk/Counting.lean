@@ -34,7 +34,7 @@ namespace SimpleGraph
 variable {V : Type u} (G : SimpleGraph V)
 
 theorem Walk.setOfPred_length_eq_zero (u : V) : {p : G.Walk u u | p.length = 0} = {.nil} := by
-  simp [Walk.length_eq_zero_iff, ← Walk.eq_nil_iff_nil]
+  simp [← Walk.eq_nil_iff_nil]
 
 @[deprecated (since := "2026-07-09")]
 alias Walk.setOf_length_eq_zero := Walk.setOfPred_length_eq_zero

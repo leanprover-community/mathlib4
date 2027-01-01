@@ -222,12 +222,12 @@ lemma ValueGroup₀.restrict₀_range_eq_top : range (ValueGroup₀.restrict₀ 
     rw [← valueMonoid_eq_valueGroup'] at hu
     obtain ⟨v, hv⟩ := hu
     use v
-    simp [restrict₀_apply, hv, Units.ne_zero, WithZero.coe]
+    simp [restrict₀_apply, hv, WithZero.coe]
 
 open Function
 
 lemma ValueGroup₀.restrict₀_surjective : Surjective (ValueGroup₀.restrict₀ f) :=
-  fun _ ↦ mem_range.mp (by simp [ValueGroup₀.restrict₀_range_eq_top])
+  fun _ ↦ mem_range.mp (by simp)
 
 end GroupWithZero
 section CommGroupWithZero

@@ -128,7 +128,7 @@ theorem Submartingale.eLpNorm_stoppedAbove_le' [IsFiniteMeasure μ]
     eLpNorm (stoppedAbove f r i) 1 μ
       ≤ ENNReal.toNNReal (2 * μ Set.univ * ENNReal.ofReal (r + R)) := by
   refine (hf.eLpNorm_stoppedAbove_le hr hf0 hbdd i).trans ?_
-  simp [ENNReal.coe_toNNReal (measure_ne_top μ _), ENNReal.coe_toNNReal]
+  simp [ENNReal.coe_toNNReal (measure_ne_top μ _)]
 
 /-- This lemma is superseded by `Submartingale.bddAbove_iff_exists_tendsto`. -/
 theorem Submartingale.exists_tendsto_of_abs_bddAbove_aux [IsFiniteMeasure μ]

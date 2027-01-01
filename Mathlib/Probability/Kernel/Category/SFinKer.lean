@@ -236,7 +236,7 @@ instance : CopyDiscardCategory SFinKer.{u} where
     rw [Kernel.id_map (by fun_prop), Kernel.deterministic_comp_eq_map]
     ext
     rw [Kernel.map_apply _ (by fun_prop), Kernel.parallelComp_apply]
-    simp [Kernel.discard_apply]
+    simp
   copy_unit := by
     ext : 1; dsimp
     ext

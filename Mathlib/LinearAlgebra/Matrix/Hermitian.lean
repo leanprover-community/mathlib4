@@ -189,7 +189,7 @@ theorem isHermitian_diagonal_of_self_adjoint [DecidableEq n] (v : n → α) (h :
 /-- A diagonal matrix is Hermitian if each diagonal entry is self-adjoint -/
 lemma isHermitian_diagonal_iff [DecidableEq n] {d : n → α} :
     IsHermitian (diagonal d) ↔ (∀ i : n, IsSelfAdjoint (d i)) := by
-  simp [isSelfAdjoint_iff, IsHermitian, conjTranspose, diagonal_transpose, diagonal_map]
+  simp [isSelfAdjoint_iff, IsHermitian, conjTranspose]
 
 /-- A block diagonal matrix is Hermitian if and only if each block is Hermitian. -/
 theorem isHermitian_blockDiagonal'_iff [DecidableEq n] {p : n → Type*}

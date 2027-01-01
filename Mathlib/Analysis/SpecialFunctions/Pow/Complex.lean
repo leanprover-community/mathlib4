@@ -46,7 +46,7 @@ theorem cpow_zero (x : ℂ) : x ^ (0 : ℂ) = 1 := by simp [cpow_def]
 @[simp]
 theorem cpow_eq_zero_iff (x y : ℂ) : x ^ y = 0 ↔ x = 0 ∧ y ≠ 0 := by
   simp only [cpow_def]
-  split_ifs <;> simp [*, exp_ne_zero]
+  split_ifs <;> simp [*]
 
 theorem cpow_ne_zero_iff {x y : ℂ} :
     x ^ y ≠ 0 ↔ x ≠ 0 ∨ y = 0 := by

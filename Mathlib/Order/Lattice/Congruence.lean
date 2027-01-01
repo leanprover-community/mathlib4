@@ -65,10 +65,10 @@ private lemma transitive {r : α → α → Prop}
     (h₄ : ∀ ⦃x y t : α⦄, x ≤ y → r x y → r (x ⊓ t) (y ⊓ t) ∧ r (x ⊔ t) (y ⊔ t)) :
     ∀ {x y z : α}, r x y → r y z → r x z := by
   intro x y z hxy hyz
-  exact closed_interval h₂ h₄ (x ⊓ y ⊓ z) _ _ (x ⊔ y ⊔ z) (by simp [inf_assoc, inf_le_left])
-    (by simp [sup_assoc, le_sup_left]) inf_le_right le_sup_right
+  exact closed_interval h₂ h₄ (x ⊓ y ⊓ z) _ _ (x ⊔ y ⊔ z) (by simp [inf_assoc])
+    (by simp [sup_assoc]) inf_le_right le_sup_right
     (h₃ (by simpa [inf_assoc] using inf_le_of_right_le inf_le_sup)
-    (by simp [sup_assoc, le_sup_right]) (h₃
+    (by simp [sup_assoc]) (h₃
     (by simp [inf_assoc]) inf_le_sup (by
       suffices r (x ⊓ y ⊓ (y ⊓ z)) ((x ⊔ y) ⊓ (y ⊓ z)) by
         rw [inf_comm x, inf_assoc]

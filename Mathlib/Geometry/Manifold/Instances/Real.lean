@@ -507,11 +507,11 @@ lemma Icc_chartedSpaceChartAt {z : Set.Icc x y} :
 
 lemma Icc_chartedSpaceChartAt_of_le_top {z : Set.Icc x y} (h : z.val < y) :
     chartAt _ z = IccLeftChart x y := by
-  simp [Icc_chartedSpaceChartAt, h]
+  simp [h]
 
 lemma Icc_chartedSpaceChartAt_of_top_le {z : Set.Icc x y} (h : y ≤ z.val) :
     chartAt _ z = IccRightChart x y := by
-  simp [Icc_chartedSpaceChartAt, reduceIte, not_lt.mpr h]
+  simp [not_lt.mpr h]
 
 lemma Icc_isBoundaryPoint_bot : (𝓡∂ 1).IsBoundaryPoint (⊥ : Set.Icc x y) := by
   rw [ModelWithCorners.isBoundaryPoint_iff, extChartAt,

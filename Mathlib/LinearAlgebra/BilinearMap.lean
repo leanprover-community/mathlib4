@@ -152,7 +152,7 @@ form a bilinear map `M → Q → P`. -/
 def compl₂ (h : M →ₛₗ[σ₁₅] N →ₛₗ[σ₂₃] P) (g : Q →ₛₗ[σ₄₂] N) : M →ₛₗ[σ₁₅] Q →ₛₗ[σ₄₃] P where
   toFun a := (lcompₛₗ R₅ P σ₂₃ g) (h a)
   map_add' _ _ := by
-    simp [map_add]
+    simp
   map_smul' _ _ := by
     simp [map_smulₛₗ, lcompₛₗ]
 

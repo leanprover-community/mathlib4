@@ -98,7 +98,7 @@ instance [SFinite μ] : IsFiniteMeasure μ.toFinite := by
 
 instance [SFinite μ] [NeZero μ] : IsProbabilityMeasure μ.toFinite := by
   apply ProbabilityTheory.cond_isProbabilityMeasure
-  simp [ne_eq, ← compl_mem_ae_iff, ae_toFiniteAux]
+  simp [← compl_mem_ae_iff, ae_toFiniteAux]
 
 lemma absolutelyContinuous_toFinite (μ : Measure α) [SFinite μ] : μ ≪ μ.toFinite :=
   Measure.ae_le_iff_absolutelyContinuous.mp ae_toFinite.ge

@@ -785,7 +785,7 @@ theorem hasMFDerivWithinAt_inl :
       =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ Set.range I] (extChartAt I q q)] id :=
     writtenInExtChartAt_sumInl_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q q) _).congr_of_eventuallyEq this
-    (by simp [writtenInExtChartAt, extChartAt])
+    (by simp)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem hasMFDerivAt_inl :
@@ -799,7 +799,7 @@ theorem hasMFDerivWithinAt_inr {t : Set M'} :
       =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ Set.range I] (extChartAt I q' q')] id :=
     writtenInExtChartAt_sumInr_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q' q') _).congr_of_eventuallyEq this
-    (by simp [writtenInExtChartAt, extChartAt])
+    (by simp)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem hasMFDerivAt_inr :

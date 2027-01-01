@@ -163,11 +163,11 @@ variable [CommGroup α] (e : α) (x : Finset α × Finset α)
 
 @[to_additive (attr := simp)]
 theorem mulETransformLeft_inv : mulETransformLeft e⁻¹ x = (mulETransformRight e x.swap).swap := by
-  simp [-op_inv, op_smul_eq_smul, mulETransformLeft, mulETransformRight]
+  simp [-op_inv, mulETransformLeft, mulETransformRight]
 
 @[to_additive (attr := simp)]
 theorem mulETransformRight_inv : mulETransformRight e⁻¹ x = (mulETransformLeft e x.swap).swap := by
-  simp [-op_inv, op_smul_eq_smul, mulETransformLeft, mulETransformRight]
+  simp [-op_inv, mulETransformLeft, mulETransformRight]
 
 end CommGroup
 

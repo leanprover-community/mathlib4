@@ -95,12 +95,12 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
   intro g
   rcases Int.units_eq_one_or (sign g) with hsg | hsg
   · use! Equiv.Perm.ofSubtype g
-    · simp [mem_alternatingGroup, hsg]
+    · simp [hsg]
     · rw [mem_stabilizer_iff, Submonoid.mk_smul]
       exact ofSubtype_mem_stabilizer g
     · aesop
   · use! Equiv.Perm.ofSubtype g * k
-    · simp [mem_alternatingGroup, hk_swap.sign_eq, hsg]
+    · simp [hk_swap.sign_eq, hsg]
     · rw [mem_stabilizer_iff, Submonoid.mk_smul, mul_smul, hks, ofSubtype_mem_stabilizer]
     · ext x
       suffices k x = x by simp [this]

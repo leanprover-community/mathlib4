@@ -40,14 +40,14 @@ theorem coeff_divX : (divX p).coeff n = p.coeff (n + 1) := by
   rw [add_comm]; cases p; rfl
 
 theorem divX_mul_X_add (p : R[X]) : divX p * X + C (p.coeff 0) = p := by
-  ext (_ | _) <;> simp [coeff_C, coeff_mul_X]
+  ext (_ | _) <;> simp [coeff_C]
 
 @[simp]
 theorem X_mul_divX_add (p : R[X]) : X * divX p + C (p.coeff 0) = p := by
   ext (_ | _) <;> simp [coeff_C]
 
 @[simp]
-theorem divX_C (a : R) : divX (C a) = 0 := by ext; simp [coeff_divX]
+theorem divX_C (a : R) : divX (C a) = 0 := by ext; simp
 
 theorem divX_eq_zero_iff : divX p = 0 ↔ p = C (p.coeff 0) :=
   ⟨fun h => by simpa [eq_comm, h] using divX_mul_X_add p, fun h => by rw [h, divX_C]⟩
@@ -71,7 +71,7 @@ theorem divX_X_pow : divX (X ^ n : R[X]) = if (n = 0) then 0 else X ^ (n - 1) :=
   cases n
   · simp
   · ext n
-    simp [coeff_X_pow]
+    simp
 
 /-- `divX` as an additive homomorphism. -/
 noncomputable

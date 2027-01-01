@@ -188,7 +188,7 @@ instance instLinearOrder (α β : Type*) [LinearOrder α] [LinearOrder β] : Lin
   compare_eq_compareOfLessAndEq := fun a b => by
     have : DecidableLT (α ×ₗ β) := Prod.Lex.decidable _ _
     have : Std.LawfulBEqOrd (α ×ₗ β) := ⟨by
-      simp [compare_def, compareLex, compareOn, Ordering.then_eq_eq]⟩
+      simp [compare_def, compareLex, compareOn]⟩
     have : Std.LawfulLTOrd (α ×ₗ β) := ⟨by
       simp [compare_def, compareLex, compareOn, Ordering.then_eq_lt, toLex_lt_toLex,
         compare_lt_iff_lt]⟩

@@ -379,7 +379,7 @@ theorem mul_inv {z : ℤ_[p]} (h : ‖z‖ = 1) : z * z.inv = 1 := by
   rw [← norm_coe] at h
   rw [ne_eq, ← coe_inj] at hz
   ext
-  simp [PadicInt.inv, h, coe_mul, mul_inv_cancel₀ hz]
+  simp [PadicInt.inv, h, mul_inv_cancel₀ hz]
 
 theorem inv_mul {z : ℤ_[p]} (hz : ‖z‖ = 1) : z.inv * z = 1 := by rw [mul_comm, mul_inv hz]
 

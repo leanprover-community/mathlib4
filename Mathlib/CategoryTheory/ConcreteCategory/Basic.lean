@@ -179,7 +179,7 @@ instance InducedCategory.concreteCategory {C : Type u} {D : Type u'} [Category.{
   hom f := hom f.hom
   ofHom g := homMk (ofHom g)
   hom_ofHom _ := hom_ofHom _
-  ofHom_hom _ := by ext; simp [ofHom_hom]
+  ofHom_hom _ := by ext; simp
   comp_apply _ _ _ := ConcreteCategory.comp_apply _ _ _
   id_apply _ := ConcreteCategory.id_apply _
 
@@ -190,7 +190,7 @@ instance ObjectProperty.FullSubcategory.concreteCategory {C : Type u} [Category.
   hom f := hom f.hom
   ofHom g := homMk (ofHom g)
   hom_ofHom _ := hom_ofHom _
-  ofHom_hom _ := by ext; simp [ofHom_hom]
+  ofHom_hom _ := by ext; simp
   comp_apply _ _ _ := ConcreteCategory.comp_apply _ _ _
   id_apply _ := ConcreteCategory.id_apply _
 

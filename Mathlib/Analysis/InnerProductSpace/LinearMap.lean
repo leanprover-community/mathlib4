@@ -342,7 +342,7 @@ lemma rankOne_comp_rankOne (x : E) (y z : F) (w : G) :
 
 lemma inner_left_rankOne_apply (x : F) (y z : G) (w : F) :
     inner 𝕜 (rankOne 𝕜 x y z) w = inner 𝕜 z y * inner 𝕜 x w := by
-  simp [inner_smul_left, inner_conj_symm]
+  simp [inner_smul_left]
 
 lemma inner_right_rankOne_apply (x y : F) (z w : G) :
     inner 𝕜 x (rankOne 𝕜 y z w) = inner 𝕜 x y * inner 𝕜 z w := by

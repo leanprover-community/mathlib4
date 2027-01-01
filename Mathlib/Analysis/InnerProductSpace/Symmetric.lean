@@ -303,7 +303,7 @@ open Submodule in
 theorem _root_.Submodule.isSymmetricProjection_projection_iff
     {U V : Submodule 𝕜 E} (hUV : IsCompl U V) :
     (U.projection V hUV).IsSymmetricProjection ↔ U ⟂ V := by
-  simp [isSymmetricProjection_iff, isSymmetric_projection_iff, isIdempotentElem_projection]
+  simp [isSymmetricProjection_iff, isSymmetric_projection_iff]
 
 alias ⟨_, _root_.Submodule.isSymmetricProjection_projection_of_isOrtho⟩ :=
   _root_.Submodule.isSymmetricProjection_projection_iff

@@ -321,7 +321,7 @@ theorem node4L_size {l x m y r} (hm : Sized m) :
 
 theorem Sized.dual : ∀ {t : Ordnode α}, Sized t → Sized (dual t)
   | nil, _ => ⟨⟩
-  | node _ l _ r, ⟨rfl, sl, sr⟩ => ⟨by simp [size_dual, add_comm], Sized.dual sr, Sized.dual sl⟩
+  | node _ l _ r, ⟨rfl, sl, sr⟩ => ⟨by simp [add_comm], Sized.dual sr, Sized.dual sl⟩
 
 theorem Sized.dual_iff {t : Ordnode α} : Sized (.dual t) ↔ Sized t :=
   ⟨fun h => by rw [← dual_dual t]; exact h.dual, Sized.dual⟩

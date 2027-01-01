@@ -84,7 +84,7 @@ theorem HarmonicOnNhd.circleAverage_eq (hf : HarmonicOnNhd f (closedBall c |R|))
   rw [← circleAverage_congr_sphere h₄F, Complex.reCLM.circleAverage_comp_comm,
     h₃F.diffContOnCl.circleAverage]
   · apply h₂F
-    simp [mem_ball, dist_self, add_pos_of_pos_of_nonneg h₁e (abs_nonneg R)]
+    simp [add_pos_of_pos_of_nonneg h₁e (abs_nonneg R)]
   · apply (h₁F.continuousOn.mono (fun _ _ ↦ by simp_all [dist_eq_norm])).circleIntegrable'
 
 /--

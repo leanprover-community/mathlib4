@@ -114,7 +114,7 @@ theorem finDim_eq_finrank_of_not_finite [Module.Free R s.direction] [StrongRankC
 theorem dim_lt_aleph0 [StrongRankCondition R] (s : AffineSubspace R A)
     [Module.Finite R s.direction] : dim s < ℵ₀ := by
   dsimp [dim]
-  split_ifs <;> simp [Module.rank_lt_aleph0]
+  split_ifs <;> simp
 
 theorem finite_iff_dim_lt_aleph0 [StrongRankCondition R] (s : AffineSubspace R A)
     [Module.Free R s.direction] : Module.Finite R s.direction ↔ dim s < ℵ₀ := by

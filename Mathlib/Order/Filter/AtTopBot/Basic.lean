@@ -139,7 +139,7 @@ theorem extraction_forall_of_eventually {P : ℕ → ℕ → Prop} (h : ∀ n, �
 
 theorem extraction_forall_of_eventually' {P : ℕ → ℕ → Prop} (h : ∀ n, ∃ N, ∀ k ≥ N, P n k) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, P n (φ n) :=
-  extraction_forall_of_eventually (by simp [eventually_atTop, h])
+  extraction_forall_of_eventually (by simp [h])
 
 section IsDirected
 variable [Preorder α] [IsDirectedOrder α] {F : Filter β} {u : α → β}
@@ -357,13 +357,13 @@ theorem tendsto_inf_atTop {α β : Type*} [SemilatticeInf α]
     {f g : β → α} (F : Filter β) (hf : Tendsto f F atTop) (hg : Tendsto g F atTop) :
     Tendsto (fun x ↦ f x ⊓ g x) F atTop := by
   rw [Filter.tendsto_atTop] at *
-  simp [eventually_and, hf, hg]
+  simp [hf, hg]
 
 theorem tendsto_sup_atBot {α β : Type*} [SemilatticeSup α]
     {f g : β → α} (F : Filter β) (hf : Tendsto f F atBot) (hg : Tendsto g F atBot) :
     Tendsto (fun x ↦ f x ⊔ g x) F atBot := by
   rw [Filter.tendsto_atBot] at *
-  simp [eventually_and, hf, hg]
+  simp [hf, hg]
 
 section NeBot
 variable [Preorder β] {l : Filter α} [NeBot l] {f : α → β}

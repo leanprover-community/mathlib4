@@ -219,7 +219,7 @@ theorem IsIrreducible.transpose (hA : IsIrreducible A) : IsIrreducible Aᵀ := b
   | @cons b _ q e =>
     let qT := transposePath (A := A) (q.cons e)
     use qT
-    simp [qT, transposePath, Quiver.Path.length_comp, Quiver.Path.length_toPath]
+    simp [qT, transposePath]
 
 @[simp]
 theorem isIrreducible_transpose_iff :

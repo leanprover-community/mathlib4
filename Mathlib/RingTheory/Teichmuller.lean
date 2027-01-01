@@ -38,7 +38,7 @@ theorem teichmullerAux_sModEq (x : Perfection (R ⧸ I) p) (m : ℕ) :
   symm
   rw [teichmullerAux, pow_succ' p, pow_mul]
   exact .pow_pow_add_one (I.natCast_mem_of_charP_quotient p) (m := m) <| by
-    simp [SModEq.idealQuotientMk, coeff_pow_p']
+    simp [SModEq.idealQuotientMk]
 
 /-- `teichmullerAux` as an adic Cauchy sequence. -/
 noncomputable def teichmullerCauchy (x : Perfection (R ⧸ I) p) :

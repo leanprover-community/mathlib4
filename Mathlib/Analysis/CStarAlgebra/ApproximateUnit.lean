@@ -121,7 +121,7 @@ lemma CStarAlgebra.directedOn_nonneg_ball :
       exact (Set.InvOn.one_sub_one_add_inv.1 <|
         lt_of_le_of_lt (le_nnNorm_of_mem_quasispectrum hx) ha₂).symm
     _ = cfcₙ f (cfcₙ g a) := by
-      rw [cfcₙ_comp f g a ?_ (by simp [f, tsub_self]) ?_ (by simp [g]) ha₁]
+      rw [cfcₙ_comp f g a ?_ (by simp [f]) ?_ (by simp [g]) ha₁]
       · fun_prop (disch := intro _ _; positivity)
       · have (x) (hx : x ∈ σₙ ℝ≥0 a) : 1 - x ≠ 0 := by
           refine tsub_pos_of_lt ?_ |>.ne'
@@ -282,7 +282,7 @@ private lemma tendsto_mul_right_approximateUnit (m : A) :
   simp only [mem_closedBall, dist_eq_norm', zero_sub, norm_neg] at hx₂ ⊢
   rw [← coe_nnNorm, coe_le_coe]
   have hx₀ : 0 ≤ x := cfcₙ_nonneg_of_predicate.trans hx₁
-  rw [← inr_le_inr_iff ℂ, nnreal_cfcₙ_eq_cfc_inr _ _ (by simp [tsub_self]), inr_smul] at hx₁
+  rw [← inr_le_inr_iff ℂ, nnreal_cfcₙ_eq_cfc_inr _ _ (by simp), inr_smul] at hx₁
   rw [← norm_inr (𝕜 := ℂ)] at hm₂ hx₂
   rw [← inr_nonneg_iff ℂ] at hx₀ hm₁
   rw [← nnNorm_inr (𝕜 := ℂ), inr_sub, inr_mul]

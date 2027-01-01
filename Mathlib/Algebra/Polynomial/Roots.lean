@@ -395,7 +395,7 @@ theorem card_nthRoots (n : ℕ) (a : R) : Multiset.card (nthRoots n a) ≤ n := 
   classical exact
   (if hn : n = 0 then
     if h : (X : R[X]) ^ n - C a = 0 then by
-      simp [nthRoots, roots, h, empty_eq_zero, Multiset.card_zero]
+      simp [nthRoots, roots, h]
     else
       WithBot.coe_le_coe.1
         (le_trans (card_roots h)

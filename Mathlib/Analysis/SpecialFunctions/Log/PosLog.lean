@@ -236,7 +236,7 @@ theorem posLog_sum {α : Type*} (s : Finset α) (f : α → ℝ) :
     apply posLog_le_posLog (neg_one_lt_zero.le.trans (Finset.sum_nonneg fun _ _ ↦ abs_nonneg _))
     apply Finset.sum_le_sum (fun i ih ↦ ht_max.2 i ih)
   _ = log⁺ (#s * |f t_max|) := by
-    simp [Finset.sum_const]
+    simp
   _ ≤ log #s + log⁺ |f t_max| := posLog_nat_mul
   _ ≤ log #s + ∑ t ∈ s, log⁺ (f t) := by
     gcongr

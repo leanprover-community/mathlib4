@@ -331,7 +331,7 @@ theorem setToSimpleFunc_eq_sum_of_subset [DecidablePred fun x : F => x ≠ 0]
   rcases hx.symm with (rfl | hx)
   · simp
   rw [SimpleFunc.mem_range] at hx
-  rw [preimage_eq_empty] <;> simp [Set.disjoint_singleton_left, hx, hT]
+  rw [preimage_eq_empty] <;> simp [hx, hT]
 
 theorem map_setToSimpleFunc (T : Set α → F →L[ℝ] F') (h_add : FinMeasAdditive μ T) {f : α →ₛ G}
     (hf : Integrable f μ) {g : G → F} (hg : g 0 = 0) :

@@ -38,12 +38,12 @@ theorem product_cons (a : α) (l₁ : List α) (l₂ : List β) :
 @[simp]
 theorem product_nil : ∀ l : List α, l ×ˢ (@nil β) = []
   | [] => rfl
-  | _ :: l => by simp [product_cons, product_nil l]
+  | _ :: l => by simp [product_nil l]
 
 @[simp]
 theorem mem_product {l₁ : List α} {l₂ : List β} {a : α} {b : β} :
     (a, b) ∈ l₁ ×ˢ l₂ ↔ a ∈ l₁ ∧ b ∈ l₂ := by
-  simp [SProd.sprod, product, mem_flatMap, mem_map, Prod.ext_iff, and_left_comm]
+  simp [SProd.sprod, product, Prod.ext_iff, and_left_comm]
 
 theorem length_product (l₁ : List α) (l₂ : List β) :
     length (l₁ ×ˢ l₂) = length l₁ * length l₂ := by
@@ -69,7 +69,7 @@ theorem sigma_cons (a : α) (l₁ : List α) (l₂ : ∀ a, List (σ a)) :
 @[simp]
 theorem sigma_nil : ∀ l : List α, (l.sigma fun a => @nil (σ a)) = []
   | [] => rfl
-  | _ :: l => by simp [sigma_cons, sigma_nil l]
+  | _ :: l => by simp [sigma_nil l]
 
 @[simp]
 theorem mem_sigma {l₁ : List α} {l₂ : ∀ a, List (σ a)} {a : α} {b : σ a} :

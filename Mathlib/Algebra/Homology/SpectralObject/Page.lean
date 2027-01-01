@@ -119,7 +119,7 @@ noncomputable def map (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n�
 lemma map_id (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.map f₁ f₂ f₃ f₁ f₂ f₃ (𝟙 _) n₀ n₁ n₂ hn₁ hn₂ = 𝟙 _ := by
   dsimp only [map]
-  simp [shortComplexMap_id, ShortComplex.homologyMap_id]
+  simp
   rfl
 
 @[reassoc, simp]
@@ -128,7 +128,7 @@ lemma map_comp (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := b
     X.map f₁ f₂ f₃ f₁' f₂' f₃' α n₀ n₁ n₂ hn₁ hn₂ ≫
       X.map f₁' f₂' f₃' f₁'' f₂'' f₃'' β n₀ n₁ n₂ hn₁ hn₂ := by
   dsimp only [map]
-  simp [shortComplexMap_comp, ShortComplex.homologyMap_comp]
+  simp
 
 lemma isIso_map
     (h₀ : IsIso ((X.H n₀).map ((functorArrows ι 2 3 3).map α)))

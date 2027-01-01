@@ -59,13 +59,13 @@ def OpenPartialHomeomorph.univUnitBall : OpenPartialHomeomorph E E where
     match_scalars
     simp [norm_smul]
     field_simp
-    simp [sq_abs, Real.sq_sqrt (zero_lt_one_add_norm_sq x).le]
+    simp [Real.sq_sqrt (zero_lt_one_add_norm_sq x).le]
   right_inv' y hy := by
     have : 0 < 1 - ‖y‖ ^ 2 := by nlinarith [norm_nonneg y, mem_ball_zero_iff.1 hy]
     match_scalars
     simp [norm_smul]
     field_simp
-    simp [field, sq_abs, Real.sq_sqrt this.le]
+    simp [field, Real.sq_sqrt this.le]
   open_source := isOpen_univ
   open_target := isOpen_ball
   continuousOn_toFun := by

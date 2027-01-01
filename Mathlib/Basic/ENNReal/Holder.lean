@@ -88,11 +88,11 @@ lemma inv_inv_add_inv : (p⁻¹ + q⁻¹)⁻¹ = r := by
 
 include q in
 lemma le : r ≤ p := by
-  simp [← ENNReal.inv_le_inv, ← @inv_inv_add_inv p q r, inv_inv]
+  simp [← ENNReal.inv_le_inv, ← @inv_inv_add_inv p q r]
 
 include q in
 protected lemma inv_le_inv : p⁻¹ ≤ r⁻¹ := by
-  simp [ENNReal.inv_le_inv, le p q r]
+  simp [le p q r]
 
 variable {r} in
 lemma inv_sub_inv_eq_inv (hr : r ≠ 0) : r⁻¹ - q⁻¹ = p⁻¹ := by

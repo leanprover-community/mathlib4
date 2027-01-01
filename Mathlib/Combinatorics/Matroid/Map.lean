@@ -196,7 +196,7 @@ lemma comap_indep_iff_of_injOn (hf : InjOn f (f ⁻¹' N.E)) :
       hinj, mem_image, not_exists, not_and, true_and, not_forall, not_not] at h
     exact h (fun _ ↦ he)
   refine Indep.isBasis_of_forall_insert ?_ h.2.2 fun e ⟨heX, heI⟩ ↦ ?_
-  · simp [comap_indep_iff, h.1.indep, h.2]
+  · simp [h.1.indep, h.2]
   have hIE : insert e I ⊆ (N.comap f).E := by
       simp_rw [comap_ground_eq, ← image_subset_iff]
       exact (image_mono (insert_subset heX h.2.2)).trans h.1.subset_ground
@@ -295,7 +295,7 @@ def mapSetEmbedding (M : Matroid α) (f : M.E ↪ β) : Matroid β := Matroid.of
     obtain (rfl | ⟨⟨e, he⟩⟩) := eq_emptyOn_or_nonempty M
     · refine ⟨emptyOn β, ?_⟩
       simp only [emptyOn_ground] at f
-      simp [range_eq_empty f, subset_empty_iff]
+      simp [range_eq_empty f]
     have _ : Nonempty M.E := ⟨⟨e,he⟩⟩
     have _ : Nonempty α := ⟨e⟩
     refine ⟨M.comapOn (range f) (fun x ↦ ↑(invFunOn f univ x)), rfl, ?_⟩

@@ -53,10 +53,10 @@ under binary `Sup` since this follows from the stronger `sSup` condition. Likewi
   sInfClosed' := sInfClosed'
   supClosed' := fun x hx y hy ↦ by
     suffices x ⊔ y = sSup {x, y} by exact this ▸ sSupClosed' (fun z hz ↦ by aesop)
-    simp [sSup_singleton]
+    simp
   infClosed' := fun x hx y hy ↦ by
     suffices x ⊓ y = sInf {x, y} by exact this ▸ sInfClosed' (fun z hz ↦ by aesop)
-    simp [sInf_singleton]
+    simp
 
 variable {L : CompleteSublattice α}
 

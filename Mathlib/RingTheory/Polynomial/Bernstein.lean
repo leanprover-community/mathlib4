@@ -201,7 +201,7 @@ theorem iterate_derivative_at_1_eq_zero_of_lt (n : ℕ) {ν k : ℕ} :
     k < n - ν → (Polynomial.derivative^[k] (bernsteinPolynomial R n ν)).eval 1 = 0 := by
   intro w
   rw [flip' _ _ _ (tsub_pos_iff_lt.mp (pos_of_gt w)).le]
-  simp [Polynomial.eval_comp, iterate_derivative_at_0_eq_zero_of_lt R n w]
+  simp [iterate_derivative_at_0_eq_zero_of_lt R n w]
 
 @[simp]
 theorem iterate_derivative_at_1 (n ν : ℕ) (h : ν ≤ n) :

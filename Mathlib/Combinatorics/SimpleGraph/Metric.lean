@@ -235,7 +235,7 @@ theorem natCast_dist_le_edist : G.dist u v ≤ G.edist u v :=
 
 @[simp]
 theorem dist_eq_zero_iff_eq_or_not_reachable :
-    G.dist u v = 0 ↔ u = v ∨ ¬G.Reachable u v := by simp [dist_eq_sInf, Nat.sInf_eq_zero, Reachable]
+    G.dist u v = 0 ↔ u = v ∨ ¬G.Reachable u v := by simp [dist_eq_sInf, Reachable]
 
 @[simp, grind =]
 theorem dist_self : dist G v v = 0 := by simp

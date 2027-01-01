@@ -221,7 +221,7 @@ theorem convMul_id_eq_one_of_adjoin_eq_top (hX : adjoin R X = ⊤)
   ext t
   induction (hX.ge ⟨⟩ : t ∈ adjoin R X) using adjoin_induction with
   | mem x hx => exact h x hx
-  | algebraMap r => simp [comul_algebraMap, Algebra.TensorProduct.algebraMap_apply]
+  | algebraMap r => simp
   | add x y _ _ hx hy => simp [map_add, hx, hy]
   | mul x y _ _ hx hy =>
     simp only [id_coe, id_eq, convOne_apply, (ℛ R x).convMul_apply, (ℛ R y).convMul_apply] at hx hy
@@ -245,7 +245,7 @@ theorem id_convMul_eq_one_of_adjoin_eq_top (hX : adjoin R X = ⊤)
   ext t
   induction (hX.ge ⟨⟩ : t ∈ adjoin R X) using adjoin_induction with
   | mem x hx => exact h x hx
-  | algebraMap r => simp [comul_algebraMap, Algebra.TensorProduct.algebraMap_apply]
+  | algebraMap r => simp
   | add x y _ _ hx hy => simp [map_add, hx, hy]
   | mul x y _ _ hx hy =>
     simp only [id_coe, id_eq, convOne_apply, (ℛ R x).convMul_apply, (ℛ R y).convMul_apply] at hx hy

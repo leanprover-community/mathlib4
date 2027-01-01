@@ -739,7 +739,7 @@ theorem ncard_singleton_inter (a : α) (s : Set α) : ({a} ∩ s).ncard ≤ 1 :=
 
 @[simp]
 theorem ncard_prod {s : Set α} {t : Set β} : (s ×ˢ t).ncard = s.ncard * t.ncard := by
-  simp [ncard, ENat.toNat_mul]
+  simp [ncard]
 
 @[simp]
 theorem ncard_powerset (s : Set α) (hs : s.Finite := by toFinite_tac) :
@@ -875,7 +875,7 @@ theorem fiber_ncard_ne_zero_iff_mem_image {y : β} (hs : s.Finite := by toFinite
     { x : Subtype P | (x : α) ∈ s }.ncard = (s ∩ Set.ofPred P).ncard := by
   convert (ncard_image_of_injective _ (@Subtype.coe_injective _ P)).symm
   ext x
-  simp [← and_assoc, exists_eq_right]
+  simp [← and_assoc]
 
 theorem ncard_inter_le_ncard_left (s t : Set α) (hs : s.Finite := by toFinite_tac) :
     (s ∩ t).ncard ≤ s.ncard :=

@@ -215,9 +215,9 @@ theorem monomial_smul_apply (i : ℕ) (r : R) (g : PolynomialModule R M) (n : �
     (monomial i r • g).coeff n = ite (i ≤ n) (r • g.coeff (n - i)) 0 := by
   induction g using PolynomialModule.induction_linear with
   | zero => simp
-  | add p q hp hq => simp [smul_add, hp, hq, ite_add_ite]
+  | add p q hp hq => simp [hp, hq, ite_add_ite]
   | single =>
-    simp [monomial_smul_single, Finsupp.single_apply]
+    simp [Finsupp.single_apply]
     grind
 
 @[simp]

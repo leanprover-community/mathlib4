@@ -211,7 +211,7 @@ theorem ndinter_cons_of_notMem {a : α} (s : Multiset α) {t : Multiset α} (h :
 
 @[simp]
 theorem mem_ndinter {s t : Multiset α} {a : α} : a ∈ ndinter s t ↔ a ∈ s ∧ a ∈ t := by
-  simp [ndinter, mem_filter]
+  simp [ndinter]
 
 -- simp can prove this once we have `ndinter_eq_inter` and `Nodup.inter` a few lines down.
 theorem Nodup.ndinter {s : Multiset α} (t : Multiset α) : Nodup s → Nodup (ndinter s t) :=

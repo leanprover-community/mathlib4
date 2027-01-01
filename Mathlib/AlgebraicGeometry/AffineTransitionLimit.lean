@@ -1313,7 +1313,7 @@ lemma Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     simpa [← Scheme.Hom.resLE_eq_morphismRestrict, Scheme.Hom.resLE_comp_resLE_assoc] using!
       congr(Scheme.homOfLE _ h ≫ $(hak' j))
   · refine 𝒲.hom_ext _ _ fun j ↦ ?_
-    simp [F, Cover.ι_glueMorphisms_assoc, hak]; rfl
+    simp [F, hak]; rfl
 
 /-- `Hom_S(-, X)` sends a cofiltered limit of qcqs `S`-schemes with affine transition maps
 to a filtered colimit if `X` is locally of finite presentation over `X`. -/

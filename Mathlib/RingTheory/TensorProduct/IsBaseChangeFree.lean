@@ -38,8 +38,8 @@ theorem basis_apply (i) : ibc.basis b i = ε (b i) := by
     LinearEquiv.symm_symm, LinearEquiv.trans_apply]
   generalize_proofs _ _ _ _ ibcRA
   have : ibcRA.equiv.symm (Finsupp.single i 1) = 1 ⊗ₜ (Finsupp.single i 1) := by
-    simp [LinearEquiv.symm_apply_eq, IsBaseChange.equiv_tmul]
-  simp [this, IsBaseChange.equiv_tmul]
+    simp [LinearEquiv.symm_apply_eq]
+  simp [this]
 
 theorem basis_repr_comp_apply (v i) :
     (ibc.basis b).repr (ε v) i = algebraMap R S (b.repr v i) := by
@@ -49,7 +49,7 @@ theorem basis_repr_comp_apply (v i) :
   rw [Finsupp.sum_eq_single i]
   · rw [← IsScalarTower.algebraMap_smul S (b.repr v i) (ε (b i)),
       map_smul, ← ibc.basis_apply]
-    simp [Finsupp.single_eq_same, Algebra.algebraMap_eq_smul_one]
+    simp [Algebra.algebraMap_eq_smul_one]
   · intro i' _ h
     rw [← IsScalarTower.algebraMap_smul S (b.repr v i') (ε (b i')), map_smul,
       ← ibc.basis_apply]

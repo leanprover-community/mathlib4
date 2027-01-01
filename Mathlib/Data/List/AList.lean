@@ -427,7 +427,7 @@ theorem insert_union {a} {b : β a} {s₁ s₂ : AList β} :
 
 theorem union_assoc {s₁ s₂ s₃ : AList β} : (s₁ ∪ s₂ ∪ s₃).entries ~ (s₁ ∪ (s₂ ∪ s₃)).entries :=
   lookup_ext (AList.nodupKeys _) (AList.nodupKeys _)
-    (by simp [not_or, or_assoc, and_or_left, and_assoc])
+    (by simp [or_assoc, and_or_left, and_assoc])
 
 end
 

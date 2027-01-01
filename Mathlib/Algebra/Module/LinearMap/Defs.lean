@@ -741,7 +741,7 @@ instance : SMul S (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun a f ↦
     { toFun := a • (f : M → M₂)
       map_add' := fun x y ↦ by simp [f.map_add]
-      map_smul' := fun c x ↦ by simp [Pi.smul_apply, smul_comm] }⟩
+      map_smul' := fun c x ↦ by simp [smul_comm] }⟩
 
 instance : IsSMulApply S (M →ₛₗ[σ₁₂] M₂) where
 
@@ -828,7 +828,7 @@ instance : Add (M →ₛₗ[σ₁₂] M₂) :=
   ⟨fun f g ↦
     { toFun := f + g
       map_add' := by simp [add_comm, add_left_comm]
-      map_smul' := by simp [smul_add] }⟩
+      map_smul' := by simp }⟩
 
 instance : IsAddApply (M →ₛₗ[σ₁₂] M₂) where
 
@@ -882,7 +882,7 @@ instance : Sub (M →ₛₗ[σ₁₂] N₂) :=
   ⟨fun f g ↦
     { toFun := f - g
       map_add' := fun x y ↦ by simp [add_sub_add_comm]
-      map_smul' := fun r x ↦ by simp [Pi.sub_apply, smul_sub] }⟩
+      map_smul' := fun r x ↦ by simp [smul_sub] }⟩
 
 instance : IsSubApply (M →ₛₗ[σ₁₂] N₂) where
 

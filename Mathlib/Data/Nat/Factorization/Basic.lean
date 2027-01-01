@@ -44,7 +44,7 @@ theorem factorization_eq_zero_iff_remainder {p r : ℕ} (i : ℕ) (pp : p.Prime)
 /-- The only numbers with empty prime factorization are `0` and `1` -/
 theorem factorization_eq_zero_iff' (n : ℕ) : n.factorization = 0 ↔ n = 0 ∨ n = 1 := by
   rw [factorization_eq_primeFactorsList_multiset n]
-  simp [Multiset.coe_eq_zero]
+  simp
 
 /-! ## Lemmas about factorizations of products and powers -/
 
@@ -68,7 +68,7 @@ lemma prod_primeFactors_prod_factorization {β : Type*} [CommMonoid β] (f : ℕ
 theorem Prime.factorization_self {p : ℕ} (hp : Prime p) : p.factorization p = 1 := by simp [hp]
 
 theorem factorization_pow_self {p n : ℕ} (hp : p.Prime) : (p ^ n).factorization p = n := by
-  simp [factorization_pow, Prime.factorization_self hp]
+  simp [Prime.factorization_self hp]
 
 /-- If the factorization of `n` contains just one number `p` then `n` is a power of `p` -/
 theorem eq_pow_of_factorization_eq_single {n p k : ℕ} (hn : n ≠ 0)
@@ -460,8 +460,8 @@ theorem eq_iff_prime_multiplicity_eq (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
   · intro h
     refine eq_of_factorization_eq ha hb fun p => ?_
     by_cases pp : p.Prime
-    · simp [factorization_def, pp, h p pp]
-    · simp [factorization_eq_zero_of_not_prime, pp]
+    · simp [pp, h p pp]
+    · simp [pp]
 
 @[deprecated (since := "2026-10-28")] alias eq_iff_prime_padicValNat_eq :=
   eq_iff_prime_multiplicity_eq

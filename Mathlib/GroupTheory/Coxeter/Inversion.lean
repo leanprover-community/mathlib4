@@ -229,7 +229,7 @@ private theorem leftInvSeq_eq_reverse_rightInvSeq_reverse (ω : List B) :
   | nil => simp
   | cons i ω ih =>
     rw [leftInvSeq, reverse_cons, ← concat_eq_append, rightInvSeq_concat, ih]
-    simp [map_reverse]
+    simp
 
 theorem leftInvSeq_concat (ω : List B) (i : B) :
     lis (ω.concat i) = (lis ω).concat ((π ω) * (s i) * (π ω)⁻¹) := by

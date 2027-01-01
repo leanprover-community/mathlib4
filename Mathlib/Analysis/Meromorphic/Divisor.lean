@@ -403,7 +403,7 @@ theorem divisor_inv {f : 𝕜 → 𝕜} :
     divisor f⁻¹ U = -divisor f U := by
   ext z
   by_cases h : MeromorphicOn f U ∧ z ∈ U
-  · simp [divisor_apply, h, meromorphicOrderAt_inv]
+  · simp [h, meromorphicOrderAt_inv]
   · simp [divisor_def, h]
 
 /--
@@ -416,7 +416,7 @@ theorem divisor_pow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f U) (n : ℕ) :
   by_cases hn : n = 0
   · simp [hn]
   by_cases hz : z ∈ U
-  · simp [hf.pow, divisor_apply, meromorphicOrderAt_pow (hf z hz), hf, hz]
+  · simp [hf.pow, meromorphicOrderAt_pow (hf z hz), hf, hz]
   · simp [hz]
 
 /--
@@ -429,7 +429,7 @@ theorem divisor_zpow {f : 𝕜 → 𝕜} (hf : MeromorphicOn f U) (n : ℤ) :
   by_cases hn : n = 0
   · simp [hn]
   by_cases hz : z ∈ U
-  · simp [hf.zpow, divisor_apply, meromorphicOrderAt_zpow (hf z hz), hf, hz]
+  · simp [hf.zpow, meromorphicOrderAt_zpow (hf z hz), hf, hz]
   · simp [hz]
 
 /--

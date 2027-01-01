@@ -306,7 +306,7 @@ lemma coe_span_singleton_eq_setOfPred_le_v_algebraMap (hv : IsIntegers v O) (x :
   rcases eq_or_ne x 0 with rfl | hx
   · simp [Set.singleton_zero, map_eq_zero_iff _ hv.hom_inj]
   ext
-  simp [SetLike.mem_coe, Ideal.mem_span_singleton, hv.dvd_iff_le]
+  simp [Ideal.mem_span_singleton, hv.dvd_iff_le]
 
 @[deprecated IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap +typeChanged
   (since := "2026-12-17")]

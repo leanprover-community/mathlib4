@@ -91,7 +91,7 @@ def ofLieDerivation : (LieDerivation R L L) →ₗ⁅R⁆ (LieDerivation R (A �
         · intros _ _
           refine y.inductionOn ?_ ?_
           · intros _ _
-            simp [LieAlgebra.ExtendScalars.bracket_tmul, tmul_sub, mul_comm]
+            simp [tmul_sub, mul_comm]
           · intros _ _ h1 h2
             simp [h1, h2]
             abel_nf

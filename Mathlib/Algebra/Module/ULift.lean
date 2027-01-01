@@ -91,7 +91,7 @@ instance smulZeroClass [Zero M] [SMulZeroClass R M] : SMulZeroClass (ULift R) M 
   { ULift.smulLeft with smul_zero := fun _ => smul_zero _ }
 
 instance smulZeroClass' [Zero M] [SMulZeroClass R M] : SMulZeroClass R (ULift M) where
-  smul_zero c := by { ext; simp [smul_zero] }
+  smul_zero c := by { ext; simp }
 
 instance distribSMul [AddZeroClass M] [DistribSMul R M] : DistribSMul (ULift R) M where
   smul_add _ := smul_add _
@@ -99,7 +99,7 @@ instance distribSMul [AddZeroClass M] [DistribSMul R M] : DistribSMul (ULift R) 
 instance distribSMul' [AddZeroClass M] [DistribSMul R M] : DistribSMul R (ULift M) where
   smul_add c f g := by
     ext
-    simp [smul_add]
+    simp
 
 instance distribMulAction [Monoid R] [AddMonoid M] [DistribMulAction R M] :
     DistribMulAction (ULift R) M :=
@@ -119,10 +119,10 @@ instance mulDistribMulAction' [Monoid R] [Monoid M] [MulDistribMulAction R M] :
   { ULift.mulAction' with
     smul_one := fun _ => by
       ext
-      simp [smul_one]
+      simp
     smul_mul := fun _ _ _ => by
       ext
-      simp [smul_mul'] }
+      simp }
 
 instance smulWithZero [Zero R] [Zero M] [SMulWithZero R M] : SMulWithZero (ULift R) M :=
   { ULift.smulLeft with

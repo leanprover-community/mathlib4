@@ -224,7 +224,7 @@ instance [IsIdempotentComplete C] : (toKaroubi C).EssSurj :=
     exact
       Nonempty.intro
         { hom := ⟨i, by simp [← Category.assoc, h₁, ← h₂]⟩
-          inv := ⟨e, by simp [Category.assoc, h₁, ← h₂]⟩ }⟩
+          inv := ⟨e, by simp [h₁, ← h₂]⟩ }⟩
 
 /-- If `C` is idempotent complete, the functor `toKaroubi : C ⥤ Karoubi C` is an equivalence. -/
 instance toKaroubi_isEquivalence [IsIdempotentComplete C] : (toKaroubi C).IsEquivalence where

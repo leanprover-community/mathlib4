@@ -69,7 +69,7 @@ theorem coe_smul {n : ℕ} {g : G} {s : powersetCard α n} :
 theorem stabilizer_coe {n : ℕ} (s : powersetCard α n) :
     stabilizer G s = stabilizer G (s : Set α) := by
   ext g
-  simp [mem_stabilizer_iff, ← Subtype.coe_inj, ← coe_inj]
+  simp [← Subtype.coe_inj, ← coe_inj]
 
 @[to_additive]
 theorem mulAction_faithful (hn : 1 ≤ n) (hα : n < ENat.card α) {g : G} :
@@ -184,7 +184,7 @@ theorem mulActionHomCompl_mulActionHomCompl :
     (mulActionHomCompl G α hm) = .id G := by
   ext s a
   change a ∈ (mulActionHomCompl G α _).comp (mulActionHomCompl G α hm) s ↔ a ∈ s
-  simp [MulActionHom.comp_apply, mem_mulActionHomCompl]
+  simp [mem_mulActionHomCompl]
 
 @[deprecated (since := "2026-12-21")]
 alias mulActionHom_compl_mulActionHom_compl := mulActionHomCompl_mulActionHomCompl

@@ -224,7 +224,7 @@ theorem smeval_X_pow_assoc (m n : ℕ) :
 
 theorem smeval_X_pow_mul : ∀ (n : ℕ), (X ^ n * p).smeval x = x ^ n * p.smeval x
   | 0 => by
-    simp [npow_zero, one_mul]
+    simp
   | n + 1 => by
     rw [add_comm, npow_add, mul_assoc, npow_one, smeval_X_mul, smeval_X_pow_mul n, npow_add,
       smeval_X_pow_assoc, npow_one]
@@ -279,8 +279,8 @@ theorem smeval_pow : ∀ (n : ℕ), (p ^ n).smeval x = (p.smeval x) ^ n
 
 theorem smeval_comp : (p.comp q).smeval x = p.smeval (q.smeval x) := by
   induction p using Polynomial.induction_on' with
-  | add r s hr hs => simp [add_comp, hr, hs, smeval_add]
-  | monomial n a => simp [smeval_monomial, smeval_C_mul, smeval_pow]
+  | add r s hr hs => simp [hr, hs]
+  | monomial n a => simp [smeval_C_mul, smeval_pow]
 
 end NatPowAssoc
 

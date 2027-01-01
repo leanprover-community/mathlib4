@@ -423,14 +423,14 @@ private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux_indep [Fact (finrank
       (left_mem_affineSpan_pair _ _ _) (right_mem_affineSpan_pair _ _ _) ?_
     convert (t.excenterExists signs).excenter_notMem_affineSpan_faceOpposite i₃
     have hc : ({i₃}ᶜ : Set (Fin 3)) = {i₁, i₂} := by grind
-    simp [A, B, hc, Set.image_insert_eq]
+    simp [A, B, hc]
   have hA : X ∈ line[ℝ, A, I] := t.circumsphere.secondInter_vsub_mem_affineSpan _ _
   have hB : X ∈ line[ℝ, B, I] :=
     h.mem_affineSpan_of_mem_of_ne (by grind) (by grind) (by grind) I_ne_B.symm
   have hAB : affineSpan ℝ {A, I} ⊓ affineSpan ℝ {B, I} = affineSpan ℝ {I} := by
     have h0 : ({0, 2} ∩ {1, 2} : Set (Fin 3)) = {2} := by grind
     convert ha.inf_affineSpan_eq_affineSpan_inter {0, 2} {1, 2} <;>
-      simp [Set.image_insert_eq, h0]
+      simp [h0]
   have hX : X ∈ affineSpan ℝ {I} := by
     rw [← hAB]
     exact ⟨hA, hB⟩

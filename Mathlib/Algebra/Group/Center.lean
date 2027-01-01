@@ -103,8 +103,8 @@ protected theorem map {F} [FunLike F M N] [MulHomClass F M N] {f : F} (h : IsMul
 protected theorem of_map {F} [FunLike F M N] [MulHomClass F M N] {f : F} (h : IsMulCentral (f a))
     (hf : Function.Injective f) : IsMulCentral a where
   comm _ := hf <| by rw [map_mul, map_mul, h.comm]
-  left_assoc _ _ := hf <| by simp [map_mul, h.left_assoc]
-  right_assoc _ _ := hf <| by simp [map_mul, h.right_assoc]
+  left_assoc _ _ := hf <| by simp [h.left_assoc]
+  right_assoc _ _ := hf <| by simp [h.right_assoc]
 
 end IsMulCentral
 

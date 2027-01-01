@@ -134,7 +134,7 @@ theorem SemicontinuousWithinAt.congr_of_eventuallyEq {a : X}
 
 theorem semicontinuousWithinAt_univ_iff :
     SemicontinuousWithinAt r univ x ↔ SemicontinuousAt r x := by
-  simp [SemicontinuousWithinAt, SemicontinuousAt, nhdsWithin_univ]
+  simp [SemicontinuousWithinAt, SemicontinuousAt]
 
 theorem SemicontinuousAt.semicontinuousWithinAt (s : Set X)
     (h : SemicontinuousAt r x) : SemicontinuousWithinAt r s x := fun y hy =>

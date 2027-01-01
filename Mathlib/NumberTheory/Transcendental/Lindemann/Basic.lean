@@ -222,7 +222,7 @@ theorem algebraicIndependent_exp (u : ι → integralClosure ℚ ℂ) (hu : Line
   norm_cast at hp
   apply AddMonoidAlgebra.ext
   apply linearIndependent_iff.mp (linearIndependent_exp (fun e ↦ ↑(e.linearCombination _ u))
-    (by simp [isAlgebraic_iff_isIntegral, ← mem_integralClosure_iff, SetLike.coe_mem]) _)
+    (by simp [isAlgebraic_iff_isIntegral, ← mem_integralClosure_iff]) _)
   exacts [hp, Subtype.val_injective.comp hu]
 
 theorem transcendental_exp {a : ℂ} (a0 : a ≠ 0) (ha : IsAlgebraic ℤ a) :
@@ -251,6 +251,6 @@ theorem Real.transcendental_pi : Transcendental ℤ Real.pi := by
   intro h
   have hpi : IsAlgebraic ℤ (Real.pi : ℂ) := by
     simpa only [coe_algebraMap] using h.algebraMap (A := ℂ)
-  have hexp := transcendental_exp (a := Real.pi * I) (by simp [Real.pi_ne_zero])
+  have hexp := transcendental_exp (a := Real.pi * I) (by simp)
     (hpi.mul (Complex.isIntegral_I ℤ).isAlgebraic)
   simp [Transcendental, isAlgebraic_one.neg] at hexp

@@ -107,7 +107,7 @@ Also see `choose_mul_mul_modEq_choose_nat` for the version with `MOD`. -/
 theorem choose_mul_mul_modEq_choose :
     choose (p * a) (p * b) ≡ choose a b [ZMOD p] := by
   grw [choose_modEq_choose_mod_mul_choose_div]
-  simp [NeZero.pos, Int.ModEq.refl]
+  simp [NeZero.pos]
 
 /-- For primes `p`, `choose (p * a) (p * b)` is congruent to `choose a b` modulo `p`.
 Also see `choose_mul_mul_modEq_choose` for the version with `ZMOD`. -/
@@ -121,7 +121,7 @@ Also see `choose_pow_mul_pow_mul_modEq_choose_nat` for the version with `MOD`. -
 theorem choose_pow_mul_pow_mul_modEq_choose :
     choose (p ^ k * a) (p ^ k * b) ≡ choose a b [ZMOD p] := by
   induction k with
-  | zero => simp [Int.ModEq.refl]
+  | zero => simp
   | succ k ih =>
     grw [Nat.pow_succ', mul_assoc, mul_assoc, choose_mul_mul_modEq_choose, ih]
 

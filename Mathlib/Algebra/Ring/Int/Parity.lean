@@ -58,7 +58,7 @@ lemma not_even_two_mul_add_one (n : ℤ) : ¬ Even (2 * n + 1) := by grind
 
 lemma even_sub' : Even (m - n) ↔ (Odd m ↔ Odd n) := by grind
 
-lemma odd_mul : Odd (m * n) ↔ Odd m ∧ Odd n := by simp [← not_even_iff_odd, not_or, parity_simps]
+lemma odd_mul : Odd (m * n) ↔ Odd m ∧ Odd n := by simp [← not_even_iff_odd, parity_simps]
 
 lemma Odd.of_mul_left (h : Odd (m * n)) : Odd m := (odd_mul.mp h).1
 

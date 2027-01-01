@@ -232,7 +232,7 @@ lemma isRadical_radical : IsRadical (radical a) := by
 
 lemma squarefree_radical : Squarefree (radical a) := by
   nontriviality M
-  exact isRadical_radical.squarefree (by simp [radical_ne_zero])
+  exact isRadical_radical.squarefree (by simp)
 
 @[simp] lemma primeFactors_radical : primeFactors (radical a) = primeFactors a := by
   obtain rfl | ha₀ := eq_or_ne a 0

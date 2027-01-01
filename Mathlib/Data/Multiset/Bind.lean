@@ -131,7 +131,7 @@ theorem singleton_bind : bind {a} f = f a := by simp [bind]
 theorem add_bind : (s + t).bind f = s.bind f + t.bind f := by simp [bind]
 
 @[simp]
-theorem bind_zero : s.bind (fun _ => 0 : α → Multiset β) = 0 := by simp [bind, join, nsmul_zero]
+theorem bind_zero : s.bind (fun _ => 0 : α → Multiset β) = 0 := by simp [bind, join]
 
 @[simp]
 theorem bind_add : (s.bind fun a => f a + g a) = s.bind f + s.bind g := by simp [bind, join]
@@ -144,7 +144,7 @@ theorem bind_cons (f : α → β) (g : α → Multiset β) :
 
 @[simp]
 theorem bind_singleton (f : α → β) : (s.bind fun x => ({f x} : Multiset β)) = map f s :=
-  Multiset.induction_on s (by rw [zero_bind, map_zero]) (by simp [singleton_add])
+  Multiset.induction_on s (by rw [zero_bind, map_zero]) (by simp)
 
 @[simp]
 theorem mem_bind {b s} {f : α → Multiset β} : b ∈ bind s f ↔ ∃ a ∈ s, b ∈ f a := by

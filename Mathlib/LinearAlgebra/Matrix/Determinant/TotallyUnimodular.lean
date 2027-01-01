@@ -149,7 +149,7 @@ lemma IsTotallyUnimodular.fromRows_unitlike [DecidableEq n] {A : Matrix m n R} {
           · exact ih _ _
               (hf.comp Fin.succAbove_right_injective)
               (hg.comp Fin.succAbove_right_injective)
-        · simp [Pi.single_eq_of_ne, hg.ne_iff.mpr hxy]
+        · simp [hg.ne_iff.mpr hxy]
       · rw [not_exists] at hj''
         use 0
         simpa [hj''] using hAB.symm

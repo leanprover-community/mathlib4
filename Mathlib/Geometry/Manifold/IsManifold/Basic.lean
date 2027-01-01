@@ -352,7 +352,7 @@ protected theorem uniqueDiffOn : UniqueDiffOn 𝕜 (range I) := by
     let := NormedSpace.restrictScalars ℝ 𝕜 E
     apply uniqueDiffOn_convex_of_isRCLikeNormedField _ I.nonempty_interior
     simpa [h] using I.convex_range
-  · simp [range_eq_univ_of_not_isRCLikeNormedField I h, uniqueDiffOn_univ]
+  · simp [range_eq_univ_of_not_isRCLikeNormedField I h]
 
 theorem range_subset_closure_interior : range I ⊆ closure (interior (range I)) := by
   by_cases h : IsRCLikeNormedField 𝕜

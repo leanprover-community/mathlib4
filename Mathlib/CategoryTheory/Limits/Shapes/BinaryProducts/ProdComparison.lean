@@ -101,11 +101,11 @@ def prodComparisonNatTrans [HasBinaryProducts C] [HasBinaryProducts D] (F : C �
 
 @[to_dual (attr := reassoc) map_inl_inv_coprodComparison]
 theorem inv_prodComparison_map_fst [IsIso (prodComparison F A B)] :
-    inv (prodComparison F A B) ≫ F.map prod.fst = prod.fst := by simp [IsIso.inv_comp_eq]
+    inv (prodComparison F A B) ≫ F.map prod.fst = prod.fst := by simp
 
 @[to_dual (attr := reassoc) map_inr_inv_coprodComparison]
 theorem inv_prodComparison_map_snd [IsIso (prodComparison F A B)] :
-    inv (prodComparison F A B) ≫ F.map prod.snd = prod.snd := by simp [IsIso.inv_comp_eq]
+    inv (prodComparison F A B) ≫ F.map prod.snd = prod.snd := by simp
 
 /-- If the product comparison morphism is an iso, its inverse is natural. -/
 @[to_dual (attr := reassoc)

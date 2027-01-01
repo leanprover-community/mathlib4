@@ -201,7 +201,7 @@ theorem coeff_ofCoeffList (l : List R) (i : ℕ) : (ofCoeffList l).coeff i = l.g
   | cons c p ih =>
     cases i with
     | zero => simp [ofCoeffList_cons]
-    | succ i => simp [ofCoeffList_cons, coeff_X_mul, ih]
+    | succ i => simp [ofCoeffList_cons, ih]
 
 theorem natDegree_ofCoeffList_le (l : List R) : (ofCoeffList l).natDegree ≤ l.length - 1 := by
   rw [natDegree_le_iff_coeff_eq_zero]

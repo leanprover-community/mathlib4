@@ -28,7 +28,7 @@ variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
 /-- The length of a module, defined as the krull dimension of its submodule lattice. -/
 noncomputable
 def Module.length : ℕ∞ :=
-  (Order.krullDim (Submodule R M)).unbot (by simp [Order.krullDim_eq_bot_iff])
+  (Order.krullDim (Submodule R M)).unbot (by simp)
 
 lemma Module.coe_length :
     (Module.length R M : WithBot ℕ∞) = Order.krullDim (Submodule R M) :=
@@ -219,7 +219,7 @@ lemma Module.length_pi_of_fintype : ∀ {ι : Type*} [Fintype ι]
     let _ : Fintype α := .ofEquiv β e.symm
     rw [← (LinearEquiv.piCongrLeft R M e).length_eq, IH, e.sum_comp (length R <| M ·)]
   · intro M _ _
-    simp [Module.length_eq_zero]
+    simp
   · intro ι _ IH M _ _
     rw [(LinearEquiv.piOptionEquivProd _).length_eq, Module.length_prod, IH, add_comm,
       Fintype.sum_option, add_comm]

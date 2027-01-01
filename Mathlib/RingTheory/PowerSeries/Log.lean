@@ -63,7 +63,7 @@ theorem constantCoeff_log : constantCoeff (log A) = 0 := by
 @[simp]
 theorem map_log {A' : Type*} [CommRing A'] [Algebra ℚ A'] (f : A →+* A') :
     map f (log A) = log A' := by
-  ext n; simp only [coeff_map, coeff_log]; split_ifs <;> simp [RingHom.map_rat_algebraMap]
+  ext n; simp only [coeff_map, coeff_log]; split_ifs <;> simp
 
 theorem coeff_one_log : coeff 1 (log A) = 1 := by simp
 
@@ -89,7 +89,7 @@ theorem HasSubst.log : HasSubst (log A) :=
   HasSubst.of_constantCoeff_zero' constantCoeff_log
 
 theorem HasSubst.exp_sub_one : HasSubst (exp A - 1) :=
-  HasSubst.of_constantCoeff_zero' (by simp [constantCoeff_exp])
+  HasSubst.of_constantCoeff_zero' (by simp)
 
 /-- `logOf f` is `log(1+X)` substituted at `f - 1`, i.e., `(f-1) - (f-1)²/2 + (f-1)³/3 - ⋯`. -/
 noncomputable def logOf (f : A⟦X⟧) : A⟦X⟧ :=
@@ -146,8 +146,8 @@ theorem subst_exp_log : (exp A).subst (log A) = 1 + X := by
 variable (A) in
 theorem subst_log_exp_sub_one : (log A).subst (exp A - 1) = X := by
   apply subst_eq_X_of_subst_eq_X (P := exp A - 1)
-  · simp [constantCoeff_exp]
-  · simp [coeff_exp]
+  · simp
+  · simp
   · exact HasSubst.log
   · rw [subst_sub HasSubst.log, subst_exp_log A, ← coe_substAlgHom HasSubst.log (R := A), map_one]
     ring

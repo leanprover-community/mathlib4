@@ -49,7 +49,7 @@ lemma Scheme.isLocallyDirected_of_equifibered_of_injective {J : Type*} [Category
         ConcreteCategory.hom_ofHom, TypeCat.Fun.coe_mk, ← Scheme.Hom.comp_apply,
         Category.assoc, ← Functor.map_comp, show flj ≫ fj = fli ≫ fi by subsingleton]
       dsimp at heq
-      simp [e, Functor.map_comp, ← heq, h1]
+      simp [e, ← heq, h1]
 
 namespace Scheme.Cover
 

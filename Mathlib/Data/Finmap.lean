@@ -549,13 +549,13 @@ theorem union_assoc {s₁ s₂ s₃ : Finmap β} : s₁ ∪ s₂ ∪ s₃ = s₁
 theorem empty_union {s₁ : Finmap β} : ∅ ∪ s₁ = s₁ :=
   induction_on s₁ fun s₁ => by
     rw [← empty_toFinmap]
-    simp [-empty_toFinmap, union_toFinmap]
+    simp [-empty_toFinmap]
 
 @[simp]
 theorem union_empty {s₁ : Finmap β} : s₁ ∪ ∅ = s₁ :=
   induction_on s₁ fun s₁ => by
     rw [← empty_toFinmap]
-    simp [-empty_toFinmap, union_toFinmap]
+    simp [-empty_toFinmap]
 
 theorem erase_union_singleton (a : α) (b : β a) (s : Finmap β) (h : s.lookup a = some b) :
     s.erase a ∪ singleton a b = s :=
@@ -592,7 +592,7 @@ instance : DecidableRel (@Disjoint α β) :=
 
 theorem disjoint_union_left (x y z : Finmap β) :
     Disjoint (x ∪ y) z ↔ Disjoint x z ∧ Disjoint y z := by
-  simp [Disjoint, Finmap.mem_union, or_imp, forall_and]
+  simp [Disjoint, or_imp, forall_and]
 
 theorem disjoint_union_right (x y z : Finmap β) :
     Disjoint x (y ∪ z) ↔ Disjoint x y ∧ Disjoint x z := by

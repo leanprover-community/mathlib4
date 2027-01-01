@@ -175,7 +175,7 @@ lemma subset_closure_iff_forall_subset_isFlat (X : Set α) (hX : X ⊆ M.E := by
 
 lemma subset_closure (M : Matroid α) (X : Set α) (hX : X ⊆ M.E := by aesop_mat) :
     X ⊆ M.closure X := by
-  simp [M.closure_def' X, subset_sInter_iff]
+  simp [M.closure_def' X]
 
 lemma IsFlat.closure (hF : M.IsFlat F) : M.closure F = F :=
   (sInter_subset_of_mem (by simpa)).antisymm (M.subset_closure F)
@@ -995,7 +995,7 @@ lemma restrict_closure_eq (M : Matroid α) (hXR : X ⊆ R) (hR : R ⊆ M.E := by
   (closure_subset_ground ..).antisymm <| empty_subset _
 
 @[simp] lemma loopyOn_closure_eq (E X : Set α) : (loopyOn E).closure X = E := by
-  simp [loopyOn, restrict_closure_eq']
+  simp [loopyOn]
 
 @[simp] lemma loopyOn_spanning_iff {E : Set α} : (loopyOn E).Spanning X ↔ X ⊆ E := by
   rw [spanning_iff, loopyOn_closure_eq, loopyOn_ground, and_iff_right rfl]

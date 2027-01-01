@@ -157,7 +157,7 @@ lemma transpose_add :
 
 lemma transpose_smul (c : ℝ) :
     (c • μ).transpose B = c • μ.transpose B := by
-  simp [transpose, mapRange_smul]
+  simp [transpose]
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma transpose_dirac (x : X) (v : F) :
@@ -319,7 +319,7 @@ theorem transpose_finsetSum_vectorMeasure (μ : ι → VectorMeasure X F) (B : E
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert i s his ih => simp [Finset.sum_insert, his, ih]
+  | insert i s his ih => simp [his, ih]
 
 @[simp]
 theorem transpose_finsetSum_cbm (μ : VectorMeasure X F) (B : ι → E →L[ℝ] F →L[ℝ] G) (s : Finset ι) :
@@ -327,7 +327,7 @@ theorem transpose_finsetSum_cbm (μ : VectorMeasure X F) (B : ι → E →L[ℝ]
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert i s his ih => simp [Finset.sum_insert, his, ih]
+  | insert i s his ih => simp [his, ih]
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
@@ -508,7 +508,7 @@ lemma Integrable.restrict (hf : μ.Integrable f) {s : Set X} :
 
 @[simp]
 theorem integral_zero_vectorMeasure :
-    ∫ᵛ x, f x ∂[B; (0 : VectorMeasure X F)] = 0 := by simp [integral, FunLike.coe_zero]
+    ∫ᵛ x, f x ∂[B; (0 : VectorMeasure X F)] = 0 := by simp [integral]
 
 lemma integral_of_isEmpty [IsEmpty X] : ∫ᵛ x, f x ∂[B; μ] = 0 := by simp [eq_zero_of_isEmpty]
 
@@ -552,7 +552,7 @@ theorem integral_finsetSum_vectorMeasure {μ : ι → VectorMeasure X F}
 @[integral_simps]
 theorem integral_neg_vectorMeasure :
     ∫ᵛ x, f x ∂[B; -μ] = -∫ᵛ x, f x ∂[B; μ] := by
-  simp [integral, ← setToFun_neg', FunLike.coe_neg]
+  simp [integral, ← setToFun_neg']
 
 theorem integral_sub_vectorMeasure (hμ : μ.Integrable f) (hν : ν.Integrable f) :
     ∫ᵛ x, f x ∂[B; μ - ν] = ∫ᵛ x, f x ∂[B; μ] - ∫ᵛ x, f x ∂[B; ν] := by
@@ -567,7 +567,7 @@ variable (f μ) in
 @[simp]
 theorem integral_zero_cbm :
     ∫ᵛ x, f x ∂[(0 : E →L[ℝ] F →L[ℝ] G); μ] = 0 := by
-  simp [integral, FunLike.coe_zero]
+  simp [integral]
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem integral_add_cbm (hB : μ.Integrable f) :
@@ -591,7 +591,7 @@ theorem integral_finsetSum_cbm {B : ι → E →L[ℝ] F →L[ℝ] G}
 @[integral_simps]
 theorem integral_neg_cbm :
     ∫ᵛ x, f x ∂[-B; μ] = -∫ᵛ x, f x ∂[B; μ] := by
-  simp [integral, ← setToFun_neg', FunLike.coe_neg]
+  simp [integral, ← setToFun_neg']
 
 theorem integral_sub_cbm (hB : μ.Integrable f) :
     ∫ᵛ x, f x ∂[B - C; μ] = ∫ᵛ x, f x ∂[B; μ] - ∫ᵛ x, f x ∂[C; μ] := by

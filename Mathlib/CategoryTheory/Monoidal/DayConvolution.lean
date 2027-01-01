@@ -397,7 +397,7 @@ lemma pentagon (H K : C ⥤ V)
     NatTrans.naturality_assoc, NatTrans.naturality, associator_hom_unit_unit_assoc,
     externalProductBifunctor_obj_obj, unit_app_map_app_assoc, NatTrans.id_app, id_tensorHom,
     Iso.inv_hom_id_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, associator_hom_unit_unit]
-  simp [← Functor.map_comp, pentagon_inv, pentagon_assoc]
+  simp [← Functor.map_comp]
 
 end pentagon
 

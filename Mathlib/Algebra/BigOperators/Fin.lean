@@ -419,7 +419,7 @@ theorem prod_Ioi_succ (f : Fin (n + 1) → M) (a : Fin n) :
 @[to_additive]
 theorem prod_Ioi_zero (f : Fin (n + 1) → M) :
     ∏ i > 0, f i = ∏ j : Fin n, f j.succ := by
-  simp [Ioi_zero_eq_map]
+  simp
 
 end succ
 

@@ -91,7 +91,7 @@ theorem exists_ball_forall_le_norm_circleMap_sub {R : ℝ} {c w : ℂ} (hw : w �
 
 @[simp]
 theorem circleMap_eq_center_iff {c : ℂ} {R : ℝ} {θ : ℝ} : circleMap c R θ = c ↔ R = 0 := by
-  simp [circleMap, Complex.exp_ne_zero]
+  simp [circleMap]
 
 @[simp]
 theorem circleMap_zero_radius (c : ℂ) : circleMap c 0 = const ℝ c :=
@@ -283,7 +283,7 @@ theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) �
 
 theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
     deriv (circleMap c R) θ = 0 ↔ R = 0 := by
-  simp [I_ne_zero]
+  simp
 
 theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
     deriv (circleMap c R) θ ≠ 0 :=
