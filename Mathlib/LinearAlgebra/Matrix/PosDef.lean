@@ -568,6 +568,10 @@ lemma mulVec_injective {M : Matrix n n R} (hM : M.PosDef) : Function.Injective M
   intro _ _ hxy; by_contra h
   simpa [mulVec_sub, hxy] using hM.dotProduct_mulVec_pos (sub_ne_zero_of_ne h)
 
+protected lemma isRegular {M : Matrix n n R} (hM : M.PosDef) : IsRegular M := by
+  simp [isRegular_iff, ← isLeftRegular_star_iff, isLeftRegular_iff_mulVec_injective,
+    hM.mulVec_injective, star_eq_conjTranspose, hM.conjTranspose.mulVec_injective]
+
 lemma _root_.Matrix.posDef_iff_posSemidef_and_mulVec_injective [StarOrderedRing R']
     [IsProperStar R'] {A : Matrix n n R'} :
     PosDef A ↔ A.PosSemidef ∧ Function.Injective A.mulVec := by
@@ -636,20 +640,19 @@ theorem det_pos [DecidableEq n] [Nontrivial R'] [IsOrderedRing R'] [PosMulReflec
     have hM_det : star M.det = M.det := by rw [← det_conjTranspose, hM.1]
     simpa [hNv, dotProduct, hvM, hM_det] using hN.dotProduct_mulVec_pos hv₀
 
-section Field
-variable {K : Type*} [Field K] [PartialOrder K] [StarRing K]
+protected theorem isUnit [IsArtinianRing R] [DecidableEq n] {M : Matrix n n R} (hM : M.PosDef) :
+    IsUnit M :=
+  IsArtinianRing.isUnit_iff_isRegular.mpr hM.isRegular
 
-theorem isUnit [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : IsUnit M :=
-  mulVec_injective_iff_isUnit.mp hM.mulVec_injective
-
-protected theorem inv [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : M⁻¹.PosDef := by
+protected theorem inv [IsArtinianRing R'] [DecidableEq n] {M : Matrix n n R'} (hM : M.PosDef) :
+    M⁻¹.PosDef := by
   have := hM.mul_mul_conjTranspose_same (B := M⁻¹) ?_
   · let _ := hM.isUnit.invertible
     simpa using this.conjTranspose
   · simp [Matrix.vecMul_injective_iff_isUnit, hM.isUnit]
 
 @[simp]
-theorem _root_.Matrix.posDef_inv_iff [DecidableEq n] {M : Matrix n n K} :
+theorem _root_.Matrix.posDef_inv_iff [IsArtinianRing R'] [DecidableEq n] {M : Matrix n n R'} :
     M⁻¹.PosDef ↔ M.PosDef :=
   ⟨fun h =>
     letI := (Matrix.isUnit_nonsing_inv_iff.1 h.isUnit).invertible
@@ -657,15 +660,15 @@ theorem _root_.Matrix.posDef_inv_iff [DecidableEq n] {M : Matrix n n K} :
 
 /-- A positive semi-definite matrix is positive definite if and only if it is invertible. -/
 @[grind =]
-theorem _root_.Matrix.PosSemidef.posDef_iff_isUnit [DecidableEq n] [StarOrderedRing K]
-    {A : Matrix n n K} (hA : A.PosSemidef) : A.PosDef ↔ IsUnit A := by
+theorem _root_.Matrix.PosSemidef.posDef_iff_isUnit [IsArtinianRing R'] [DecidableEq n]
+    [StarOrderedRing R'] [IsProperStar R'] {A : Matrix n n R'} (hA : A.PosSemidef) :
+    A.PosDef ↔ IsUnit A := by
   rw [hA.posDef_iff_mulVec_injective, mulVec_injective_iff_isUnit]
 
-lemma _root_.Matrix.PosSemidef.posDef_iff_det_ne_zero [DecidableEq n] [StarOrderedRing K]
-    {A : Matrix n n K} (hA : A.PosSemidef) : A.PosDef ↔ A.det ≠ 0 := by
+lemma _root_.Matrix.PosSemidef.posDef_iff_det_ne_zero {K : Type*} [Field K] [DecidableEq n]
+    [StarRing K] [PartialOrder K] [StarOrderedRing K] {A : Matrix n n K} (hA : A.PosSemidef) :
+    A.PosDef ↔ A.det ≠ 0 := by
   simp [hA.posDef_iff_isUnit, isUnit_iff_isUnit_det]
-
-end Field
 
 section conjugate
 variable [DecidableEq n] {x U : Matrix n n R}
