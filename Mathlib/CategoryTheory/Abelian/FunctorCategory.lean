@@ -15,8 +15,6 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
 @[expose] public section
 
-noncomputable section
-
 namespace CategoryTheory
 
 open CategoryTheory.Limits
@@ -36,7 +34,7 @@ variable {F G : C ⥤ D} (α : F ⟶ G) (X : C)
 
 /-- The abelian coimage in a functor category can be calculated componentwise. -/
 @[simps!]
-def coimageObjIso : (Abelian.coimage α).obj X ≅ Abelian.coimage (α.app X) :=
+noncomputable def coimageObjIso : (Abelian.coimage α).obj X ≅ Abelian.coimage (α.app X) :=
   PreservesCokernel.iso ((evaluation C D).obj X) _ ≪≫
     cokernel.mapIso _ _ (PreservesKernel.iso ((evaluation C D).obj X) _) (Iso.refl _)
       (by
@@ -46,7 +44,7 @@ def coimageObjIso : (Abelian.coimage α).obj X ≅ Abelian.coimage (α.app X) :=
 
 /-- The abelian image in a functor category can be calculated componentwise. -/
 @[simps!]
-def imageObjIso : (Abelian.image α).obj X ≅ Abelian.image (α.app X) :=
+noncomputable def imageObjIso : (Abelian.image α).obj X ≅ Abelian.image (α.app X) :=
   PreservesKernel.iso ((evaluation C D).obj X) _ ≪≫
     kernel.mapIso _ _ (Iso.refl _) (PreservesCokernel.iso ((evaluation C D).obj X) _)
       (by

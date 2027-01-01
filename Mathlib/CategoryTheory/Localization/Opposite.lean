@@ -16,8 +16,6 @@ is shown in this file that `L.op : Cᵒᵖ ⥤ Dᵒᵖ` is also a localization f
 
 @[expose] public section
 
-noncomputable section
-
 namespace CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D] {L : C ⥤ D} {W : MorphismProperty C}

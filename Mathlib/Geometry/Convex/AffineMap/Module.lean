@@ -23,7 +23,7 @@ module, and that the convex space structure this induces is the pointwise one.
   on the affine maps into a module is given by weighted sums.
 -/
 
-public noncomputable section
+public section
 
 namespace Convexity
 variable {R S X M : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]

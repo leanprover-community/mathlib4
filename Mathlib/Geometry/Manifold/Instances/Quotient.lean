@@ -35,7 +35,7 @@ This file contains results about quotients of manifolds by group actions.
 smooth manifold, smooth action, quotient manifold
 -/
 
-public noncomputable section
+public section
 
 open scoped ContDiff
 
@@ -65,7 +65,7 @@ variable [ProperlyDiscontinuousSMul G M] [ContinuousConstSMul G M] [IsCancelSMul
 /-- The charted space structure induced on the quotient of a charted space by a free, properly
 discontinuous group action. -/
 @[to_additive]
-instance instChartedSpaceQuotient : ChartedSpace H (orbitRel.Quotient G M) :=
+noncomputable instance instChartedSpaceQuotient : ChartedSpace H (orbitRel.Quotient G M) :=
   isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.chartedSpaceOfRightInverse
     Quotient.out_eq
 

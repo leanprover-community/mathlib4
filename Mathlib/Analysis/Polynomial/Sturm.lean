@@ -46,7 +46,7 @@ fields.
 open List RatFunc Set SignType
 open scoped Finset Topology
 
-public noncomputable section
+public section
 
 namespace Polynomial
 

@@ -38,8 +38,6 @@ the 0th component of which must be nonzero.
 
 @[expose] public section
 
-noncomputable section
-
 namespace WittVector
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]

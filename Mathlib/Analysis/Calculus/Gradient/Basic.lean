@@ -48,8 +48,6 @@ open InnerProductSpace Function Set
 
 open scoped ComplexConjugate Topology
 
-noncomputable section
-
 variable {𝕜 F : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 variable {f : F → 𝕜} {f' x y : F}
@@ -75,7 +73,7 @@ Gradient of `f` at the point `x` within the set `s`, if it exists.  Zero otherwi
 If the derivative exists (i.e., `∃ f', HasGradientWithinAt f f' s x`), then
 `f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x` inside `s`.
 -/
-def gradientWithin (f : F → 𝕜) (s : Set F) (x : F) : F :=
+noncomputable def gradientWithin (f : F → 𝕜) (s : Set F) (x : F) : F :=
   (toDual 𝕜 F).symm (fderivWithin 𝕜 f s x)
 
 /--
@@ -85,7 +83,7 @@ Denoted as `∇` within the Gradient namespace.
 If the derivative exists (i.e., `∃ f', HasGradientAt f f' x`), then
 `f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x`.
 -/
-def gradient (f : F → 𝕜) (x : F) : F :=
+noncomputable def gradient (f : F → 𝕜) (x : F) : F :=
   (toDual 𝕜 F).symm (fderiv 𝕜 f x)
 
 @[inherit_doc]

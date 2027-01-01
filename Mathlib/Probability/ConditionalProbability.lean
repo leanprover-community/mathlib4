@@ -58,8 +58,6 @@ conditional, conditioned, bayes
 
 @[expose] public section
 
-noncomputable section
-
 open MeasureTheory MeasureTheory.Measure Set
 open scoped ENNReal
 
@@ -73,7 +71,7 @@ variable (μ) in
 and scaled by the inverse of `μ s` (to make it a probability measure):
 `(μ s)⁻¹ • μ.restrict s`. -/
 @[wikidata Q327069]
-def cond (s : Set Ω) : Measure Ω :=
+noncomputable def cond (s : Set Ω) : Measure Ω :=
   (μ s)⁻¹ • μ.restrict s
 
 @[inherit_doc ProbabilityTheory.cond]

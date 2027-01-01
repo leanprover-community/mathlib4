@@ -48,8 +48,6 @@ weak-star, weak dual, duality
 
 @[expose] public section
 
-noncomputable section
-
 open Filter
 
 open Topology
@@ -123,7 +121,7 @@ variable [AddCommMonoid E] [Module 𝕜 E]
 variable [AddCommMonoid F] [Module 𝕜 F]
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
-instance instTopologicalSpace : TopologicalSpace (WeakBilin B) :=
+noncomputable instance instTopologicalSpace : TopologicalSpace (WeakBilin B) :=
   TopologicalSpace.induced (pairing B · ·) Pi.topologicalSpace
 
 instance isWeak : (pairing B).IsWeak where eq_induced := rfl
@@ -168,7 +166,7 @@ instance instContinuousSMul [ContinuousSMul 𝕜 𝕜] : ContinuousSMul 𝕜 (We
 Map `F` into the topological dual of `E` with the weak topology induced by `F`
 -/
 @[deprecated IsWeak.eval +typeChanged (since := "2026-10-30")]
-def eval [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] :
+noncomputable def eval [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] :
     F →ₗ[𝕜] StrongDual 𝕜 (WeakBilin B) :=
   IsWeak.eval (pairing B)
 

@@ -31,7 +31,7 @@ open Limits
 
 variable {C : Type*} [Category* C]
 
-noncomputable section Equivalence
+section Equivalence
 
 variable {D : Type*} [Category* D] (e : C ≌ D) {B : C}
 
@@ -50,7 +50,8 @@ theorem effectiveEpiFamilyStructOfEquivalence_aux {W : D} (ε : (a : α) → e.f
 variable [EffectiveEpiFamily X π]
 
 /-- Equivalences preserve effective epimorphic families -/
-def effectiveEpiFamilyStructOfEquivalence : EffectiveEpiFamilyStruct (fun a ↦ e.functor.obj (X a))
+noncomputable def effectiveEpiFamilyStructOfEquivalence :
+    EffectiveEpiFamilyStruct (fun a ↦ e.functor.obj (X a))
     (fun a ↦ e.functor.map (π a)) where
   desc ε h := (e.toAdjunction.homEquiv _ _).symm
       (EffectiveEpiFamily.desc X π (fun a ↦ e.unit.app _ ≫ e.inverse.map (ε a))

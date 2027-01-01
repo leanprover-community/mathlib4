@@ -44,8 +44,6 @@ public section
 
 open scoped TensorProduct
 
-noncomputable section
-
 namespace Algebra
 
 variable {k A : Type*} [Field k] [Ring A] [Algebra k A]

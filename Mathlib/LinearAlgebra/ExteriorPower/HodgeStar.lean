@@ -30,8 +30,6 @@ This file contains a definition of the Hodge star on exterior powers.
 * Develop further theory in the common case `B.discr vol = 1`.
 -/
 
-noncomputable section
-
 namespace exteriorPower
 
 open Function Module Set
@@ -44,7 +42,7 @@ variable {R M : Type*}
 
 /-- The Hodge star associated to `B` and `vol`. -/
 @[expose, simps!]
-public def hodgeStar :
+public noncomputable def hodgeStar :
     ⋀[R]^k M ≃ₗ[R] ⋀[R]^l M :=
   letI e : ⋀[R]^l M ≃ₗ[R] Dual R (⋀[R]^l M) := .ofBijective _ (B.bijective_exteriorPower l hB)
   (wedgePairing vol hkl).toPerfPair.trans e.symm
@@ -101,7 +99,7 @@ public lemma hodgeStar_basis_exteriorPower [Nontrivial R] {ι : Type*} [LinearOr
 variable [LinearOrder R] [IsStrictOrderedRing R] [Module.Oriented R M (Fin (finrank R M))]
 
 /-- The Hodge star associated to a bijective bilinear form on an oriented module. -/
-abbrev hodgeStarOfOrientation :
+noncomputable abbrev hodgeStarOfOrientation :
     ⋀[R]^k M ≃ₗ[R] ⋀[R]^l M :=
   hodgeStar B hB volOfOrientation hkl
 

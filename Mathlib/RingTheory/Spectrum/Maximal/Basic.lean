@@ -17,8 +17,6 @@ Basic properties the maximal spectrum of a ring.
 
 @[expose] public section
 
-noncomputable section
-
 variable (R : Type*) [CommSemiring R]
 
 namespace MaximalSpectrum

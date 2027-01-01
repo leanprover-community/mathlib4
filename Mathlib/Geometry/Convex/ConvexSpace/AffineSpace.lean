@@ -23,7 +23,7 @@ This file shows that every affine space is a convex space.
   over linearly ordered scalars is a cancellative convex space.
 -/
 
-public noncomputable section
+public section
 
 open AddTorsor Convexity
 open scoped Affine
@@ -36,7 +36,7 @@ namespace AddTorsor
 
 /-- The convex combination of points in an affine space, given a probability distribution. -/
 @[expose]
-def convexCombination (s : StdSimplex R P) : P :=
+noncomputable def convexCombination (s : StdSimplex R P) : P :=
   s.weights.support.affineCombination R id s.weights
 
 theorem convexCombination_single (x : P) :
@@ -106,7 +106,7 @@ This is not an instance because its convex combination operation is defined thro
 arbitrary basepoint, which makes it very diamond-prone.
 -/
 @[implicit_reducible]
-def ConvexSpace.ofAddTorsor : ConvexSpace R P where
+noncomputable def ConvexSpace.ofAddTorsor : ConvexSpace R P where
   sConvexComb := AddTorsor.convexCombination
   sConvexComb_single := AddTorsor.convexCombination_single
   assoc := AddTorsor.convexCombination_assoc

@@ -40,7 +40,7 @@ open scoped NNReal BoundedContinuousFunction
 
 open scoped Topology
 
-noncomputable section thickenedIndicator
+section thickenedIndicator
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
@@ -52,7 +52,7 @@ these values using `infEDist _ E`.
 `thickenedIndicatorAux` is the unbundled `ℝ≥0∞`-valued function. See `thickenedIndicator`
 for the (bundled) bounded continuous function with `ℝ≥0`-values.
 -/
-def thickenedIndicatorAux (δ : ℝ) (E : Set X) : X → ℝ≥0∞ :=
+noncomputable def thickenedIndicatorAux (δ : ℝ) (E : Set X) : X → ℝ≥0∞ :=
   fun x : X => (1 : ℝ≥0∞) - infEDist x E / ENNReal.ofReal δ
 
 theorem continuous_thickenedIndicatorAux {δ : ℝ} (δ_pos : 0 < δ) (E : Set X) :
@@ -164,7 +164,7 @@ these values using `infEDist _ E`.
 See `thickenedIndicatorAux` for the unbundled `ℝ≥0∞`-valued function.
 -/
 @[simps]
-def thickenedIndicator {δ : ℝ} (δ_pos : 0 < δ) (E : Set X) : X →ᵇ ℝ≥0 where
+noncomputable def thickenedIndicator {δ : ℝ} (δ_pos : 0 < δ) (E : Set X) : X →ᵇ ℝ≥0 where
   toFun := fun x : X => (thickenedIndicatorAux δ E x).toNNReal
   continuous_toFun := by
     apply ContinuousOn.comp_continuous continuousOn_toNNReal

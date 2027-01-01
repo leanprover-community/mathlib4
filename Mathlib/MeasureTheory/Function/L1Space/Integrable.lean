@@ -36,8 +36,6 @@ integrable
 
 @[expose] public section
 
-noncomputable section
-
 open ENNReal Filter MeasureTheory Set TopologicalSpace
 open scoped NNReal
 

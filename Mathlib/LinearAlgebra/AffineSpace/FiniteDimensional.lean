@@ -28,8 +28,6 @@ subspaces of affine spaces.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped Finset Affine
 
 section AffineSpace'

@@ -19,8 +19,6 @@ dominated by an integrable function.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped Topology
 
 open Set Filter TopologicalSpace ENNReal

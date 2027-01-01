@@ -22,7 +22,7 @@ is a scalar-valued bilinear map. We construct this here and prove that it is a p
   perfect.
 -/
 
-public noncomputable section
+public section
 
 open Function Module Set
 
@@ -75,7 +75,7 @@ lemma wedge_apply_of_disjoint (hkl : k + l = Fintype.card ι)
 variable [Nontrivial R]
 
 /-- The wedge product of all the elements of the basis `b`, in increasing order. -/
-def _root_.Module.Basis.topVector : ⋀[R]^(finrank R M) M :=
+noncomputable def _root_.Module.Basis.topVector : ⋀[R]^(finrank R M) M :=
   b.exteriorPower (finrank R M) ⟨Finset.univ, by simp [finrank_eq_card_basis b]⟩
 
 @[simp]

@@ -80,7 +80,7 @@ theorem aeval_continuousMap_apply (g : R[X]) (f : C(Y, R)) (x : Y) :
 
 end
 
-noncomputable section
+section
 
 variable [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R]
 

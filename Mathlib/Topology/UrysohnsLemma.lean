@@ -82,7 +82,7 @@ lemmas about `midpoint`.
 Urysohn's lemma, normal topological space, locally compact topological space
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -122,7 +122,7 @@ variable {P : Set X → Set X → Prop}
 /-- By assumption, for each `c : CU P` there exists an open set `u`
 such that `c.C ⊆ u` and `closure u ⊆ c.U`. `c.left` is the pair `(c.C, u)`. -/
 @[simps C]
-def left (c : CU P) : CU P where
+noncomputable def left (c : CU P) : CU P where
   C := c.C
   U := (c.hP c.closed_C c.P_C_U c.open_U c.subset).choose
   closed_C := c.closed_C
@@ -134,7 +134,7 @@ def left (c : CU P) : CU P where
 /-- By assumption, for each `c : CU P` there exists an open set `u`
 such that `c.C ⊆ u` and `closure u ⊆ c.U`. `c.right` is the pair `(closure u, c.U)`. -/
 @[simps U]
-def right (c : CU P) : CU P where
+noncomputable def right (c : CU P) : CU P where
   C := closure (c.hP c.closed_C c.P_C_U c.open_U c.subset).choose
   U := c.U
   closed_C := isClosed_closure
@@ -154,7 +154,7 @@ theorem subset_right_C (c : CU P) : c.C ⊆ c.right.C :=
 
 /-- `n`-th approximation to a continuous function `f : X → ℝ` such that `f = 0` on `c.C` and `f = 1`
 outside of `c.U`. -/
-def approx : ℕ → CU P → X → ℝ
+noncomputable def approx : ℕ → CU P → X → ℝ
   | 0, c, x => indicator c.Uᶜ 1 x
   | n + 1, c, x => midpoint ℝ (approx n c.left x) (approx n c.right x)
 
@@ -237,7 +237,7 @@ A continuous function `f : X → ℝ` such that
 * `0 ≤ f x ≤ 1` for all `x`;
 * `f` equals zero on `c.C` and equals one outside of `c.U`;
 -/
-protected def lim (c : CU P) (x : X) : ℝ :=
+protected noncomputable def lim (c : CU P) (x : X) : ℝ :=
   ⨆ n, c.approx n x
 
 theorem tendsto_approx_atTop (c : CU P) (x : X) :

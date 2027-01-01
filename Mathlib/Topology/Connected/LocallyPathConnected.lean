@@ -48,8 +48,6 @@ a theorem in `isOpen_isPathConnected_basis`.
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set Function
 open scoped Topology
 

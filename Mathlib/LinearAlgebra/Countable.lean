@@ -17,8 +17,6 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 public section
 
-noncomputable section
-
 variable {M : Type*} {R : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 /-- If `R` is countable, then any `R`-submodule spanned by a countable family of vectors is

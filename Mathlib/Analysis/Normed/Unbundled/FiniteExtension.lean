@@ -45,8 +45,6 @@ Basis.norm, nonarchimedean
 
 @[expose] public section
 
-noncomputable section
-
 open Finset Module
 
 section Ring

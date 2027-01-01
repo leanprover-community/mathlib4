@@ -32,7 +32,7 @@ on the singular homology complex of topological spaces, which shall be used in t
 proof of the excision theorem (TODO @joelriou).
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe w u
 
@@ -46,7 +46,7 @@ variable (R) in
 /-- Given a convex space `Y`, this is the simplicial set whose `n`-simplices are
 affine maps from the `n`-dimensional standard simplex to `Y`. -/
 @[simps -isSimp]
-abbrev toSSet (Y : Type w) [ConvexSpace R Y] : SSet.{max u w} where
+noncomputable abbrev toSSet (Y : Type w) [ConvexSpace R Y] : SSet.{max u w} where
   obj n := ConvexSpace.AffineMap R (StdSimplex R (Fin (n.unop.len + 1))) Y
   map f := ↾fun g ↦ g.comp (StdSimplex.affineMap f.unop)
 
@@ -55,7 +55,7 @@ variable {Y Z} in
 affine simplices that is induced by an affine map `φ` from `Y` to `Z`:
 on simplices, it is induced by the postcomposition with `φ`. -/
 @[simps]
-def AffineMap.toSSetMap
+noncomputable def AffineMap.toSSetMap
     {Y Z : Type w} [ConvexSpace R Y] [ConvexSpace R Z]
     (φ : ConvexSpace.AffineMap R Y Z) :
     toSSet R Y ⟶ toSSet R Z where
@@ -97,7 +97,7 @@ from the standard `n`-simplex to `Y` are identified to tuples `[y₀, ..., yₙ]
 by the images of the vertices. (Note that this data implies that the simplicial set
 `ConvexSpace.toSSet R Y` is contractible, see the example below.) -/
 @[simps]
-def toSSet.extraDegeneracy {Y : Type w} [ConvexSpace R Y] (y : Y) :
+noncomputable def toSSet.extraDegeneracy {Y : Type w} [ConvexSpace R Y] (y : Y) :
     (toSSet R Y).toAugmented.ExtraDegeneracy where
   s' := ↾fun _ ↦ .const y
   s n := ↾fun f ↦ f.cone y
@@ -106,7 +106,7 @@ def toSSet.extraDegeneracy {Y : Type w} [ConvexSpace R Y] (y : Y) :
   s_comp_σ _ _ := by ext _ j; obtain rfl | ⟨j, rfl⟩ := j.eq_zero_or_eq_succ <;> simp
   s_comp_δ₀ n := by ext; simp
 
-example {Y : Type w} [ConvexSpace R Y] (y : Y) :
+noncomputable example {Y : Type w} [ConvexSpace R Y] (y : Y) :
     SimplicialObject.Homotopy (SSet.const (AffineMap.const y)) (𝟙 (toSSet R Y)) :=
   (toSSet.extraDegeneracy y).homotopy
 
@@ -117,7 +117,7 @@ variable {Y Z : Type w} [ConvexSpace R Y] [ConvexSpace R Z]
 affine `n`-chains (with coefficients in `M`) to affine `n + 1`-chains which
 sends a simplex `[y₀, ..., yₙ]` to `[y, y₀, ..., yₙ]`, i.e. it is induced by
 `ConvexSpace.AffineMap.cone`. -/
-def toSSet.cone (y : Y) (M : C) (n : ℕ) :
+noncomputable def toSSet.cone (y : Y) (M : C) (n : ℕ) :
     ((toSSet R Y).chainComplex M).X n ⟶ ((toSSet R Y).chainComplex M).X (n + 1) :=
   ((extraDegeneracy y).map (sigmaConst.obj M)).s n
 

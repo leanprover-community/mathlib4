@@ -41,8 +41,6 @@ open CategoryTheory
 
 universe v u w
 
-noncomputable section
-
 namespace TopCat
 
 section TopologicalKonig

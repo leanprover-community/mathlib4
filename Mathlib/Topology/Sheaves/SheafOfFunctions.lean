@@ -36,8 +36,6 @@ Obviously there's more to do:
 
 open TopologicalSpace
 
-noncomputable section
-
 variable (X : TopCat)
 
 namespace TopCat.Presheaf

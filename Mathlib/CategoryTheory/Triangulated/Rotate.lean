@@ -16,8 +16,6 @@ It also shows that rotation gives an equivalence on the category of triangles.
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory.Preadditive
 
 universe v v₀ v₁ v₂ u u₀ u₁ u₂

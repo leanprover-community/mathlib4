@@ -34,8 +34,6 @@ In this file, we show that an `AddMonoidAlgebra` has an internal direct sum stru
 
 @[expose] public section
 
-noncomputable section
-
 namespace AddMonoidAlgebra
 
 variable {M : Type*} {ι : Type*} {R : Type*}
@@ -106,7 +104,7 @@ variable [AddMonoid M] [DecidableEq ι] [AddMonoid ι] [CommSemiring R] (f : M �
 set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition; the canonical grade decomposition, used to provide
 `DirectSum.decompose`. -/
-def decomposeAux : R[M] →ₐ[R] ⨁ i : ι, gradeBy R f i :=
+noncomputable def decomposeAux : R[M] →ₐ[R] ⨁ i : ι, gradeBy R f i :=
   lift R _ M {
     toFun m := .of (fun i ↦ gradeBy R f i) (f m.toAdd) ⟨single m.toAdd 1, single_mem_gradeBy _ _ _⟩
     map_one' := of_eq_of_gradedMonoid_eq (by congr 2 <;> simp)
@@ -152,7 +150,7 @@ theorem decomposeAux_coe {i : ι} (x : gradeBy R f i) :
     apply DirectSum.of_eq_of_gradedMonoid_eq
     congr 2
 
-instance gradeBy.gradedAlgebra : GradedAlgebra (gradeBy R f) :=
+noncomputable instance gradeBy.gradedAlgebra : GradedAlgebra (gradeBy R f) :=
   .ofAlgHom _ (decomposeAux f) (by ext; simp [decomposeAux_single]) <| by simp [decomposeAux_coe]
 
 @[simp]
@@ -166,7 +164,7 @@ theorem GradesBy.decompose_single (m : M) (r : R) :
       .of (fun i ↦ gradeBy R f i) (f m) ⟨single m r, single_mem_gradeBy _ _ _⟩ :=
   decomposeAux_single _ _ _
 
-instance grade.gradedAlgebra : GradedAlgebra (grade R : ι → Submodule _ _) :=
+noncomputable instance grade.gradedAlgebra : GradedAlgebra (grade R : ι → Submodule _ _) :=
   inferInstanceAs <| GradedAlgebra (gradeBy R (AddMonoidHom.id ι))
 
 theorem grade.decompose_single (i : ι) (r : R) :

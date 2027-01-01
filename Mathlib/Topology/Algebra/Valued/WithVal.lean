@@ -36,8 +36,6 @@ fractions of a Dedekind domain with respect to a height-one prime ideal of the d
 
 @[expose] public section
 
-noncomputable section
-
 variable {R Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
 /-- Type synonym for a ring equipped with the topology coming from a valuation. -/
@@ -200,7 +198,7 @@ lemma valuation_toVal (x : R) : valuation v (toVal v x) = v x := rfl
 
 @[simp] lemma valuation_apply_eq_ofVal (x : WithVal v) : valuation v x = v x.ofVal := rfl
 
-instance : Valued (WithVal v) Γ₀ := Valued.mk' (valuation v)
+noncomputable instance : Valued (WithVal v) Γ₀ := Valued.mk' (valuation v)
 
 theorem apply_ofVal (r : WithVal v) : v r.ofVal = Valued.v r := rfl
 
@@ -405,7 +403,7 @@ theorem valueGroup_eq : (Valued.v (R := WithVal v)).valueGroup = v.valueGroup :=
 /-- The multiplicative equivalence between the `valueGroup` of the valuation on `WithVal v`
 and the valuation `v`. -/
 @[simps! apply symm_apply]
-def valueGroupEquiv : (Valued.v (R := WithVal v)).valueGroup ≃* v.valueGroup where
+noncomputable def valueGroupEquiv : (Valued.v (R := WithVal v)).valueGroup ≃* v.valueGroup where
   __ := Set.equivOfEq (by simp [valueGroup_eq v])
   map_mul' := by simp [Set.equivOfEq, Equiv.subtypeEquivProp]
 
@@ -419,7 +417,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The order-preserving, multiplicative equivalence between the `ValueGroup₀` of the valuation
 on `WithVal v` and the valuation `v`. -/
 @[simps!]
-def valueGroupOrderIso₀ : (Valued.v (R := WithVal v)).ValueGroup₀ ≃*o v.ValueGroup₀ where
+noncomputable def valueGroupOrderIso₀ :
+    (Valued.v (R := WithVal v)).ValueGroup₀ ≃*o v.ValueGroup₀ where
   toFun := WithZero.map' (valueGroupEquiv v)
   invFun := WithZero.map' (valueGroupEquiv v).symm
   left_inv x := by
@@ -473,7 +472,7 @@ variable {R : Type*} [Ring R] (v : Valuation R Γ₀)
 abbrev Completion := UniformSpace.Completion (WithVal v)
 
 -- lower priority so that `Coe (WithVal v) v.Completion` uses `UniformSpace.Completion.instCoe`
-instance (priority := 99) : Coe R v.Completion where
+noncomputable instance (priority := 99) : Coe R v.Completion where
   coe r := toVal v r
 
 section Equivalence
@@ -649,7 +648,7 @@ instance (R : Type*) [CommRing R] [Algebra R K] [IsIntegralClosure R ℤ K] :
 /-- The ring equivalence between `𝓞 (WithVal v)` and an integral closure of
 `ℤ` in `K`. -/
 @[simps!]
-def withValEquiv (R : Type*) [CommRing R] [Algebra R K] [IsIntegralClosure R ℤ K] :
+noncomputable def withValEquiv (R : Type*) [CommRing R] [Algebra R K] [IsIntegralClosure R ℤ K] :
     𝓞 (WithVal v) ≃+* R := NumberField.RingOfIntegers.equiv R
 
 end NumberField.RingOfIntegers
@@ -661,5 +660,5 @@ open scoped NumberField in
 /-- The ring of integers of `WithVal v`, when `v` is a valuation on `ℚ`, is
 equivalent to `ℤ`. -/
 @[simps! apply]
-def Rat.ringOfIntegersWithValEquiv (v : Valuation ℚ Γ₀) : 𝓞 (WithVal v) ≃+* ℤ :=
+noncomputable def Rat.ringOfIntegersWithValEquiv (v : Valuation ℚ Γ₀) : 𝓞 (WithVal v) ≃+* ℤ :=
   NumberField.RingOfIntegers.withValEquiv v ℤ

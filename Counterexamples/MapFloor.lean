@@ -38,7 +38,7 @@ But it does not preserve floors (nor ceils) as `⌊-ε⌋ = -1` while `⌊f (-ε
 (`IntWithEpsilon.forgetEpsilons_floor_lt`, `IntWithEpsilon.lt_forgetEpsilons_ceil`).
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace Counterexample
 
@@ -54,7 +54,7 @@ local notation "ε" => (X : ℤ[ε])
 
 namespace IntWithEpsilon
 
-instance linearOrder : LinearOrder ℤ[ε] :=
+noncomputable instance linearOrder : LinearOrder ℤ[ε] :=
   LinearOrder.lift' (fun x ↦ toLex ⇑x.coeff) <|
     DFunLike.coe_injective.comp AddMonoidAlgebra.coeff_injective
 
@@ -78,7 +78,7 @@ instance : ZeroLEOneClass ℤ[ε] :=
 instance : IsStrictOrderedRing ℤ[X] :=
   .of_mul_pos fun p q => by simp_rw [pos_iff]; rw [trailingCoeff_mul]; exact mul_pos
 
-instance : FloorRing ℤ[ε] :=
+noncomputable instance : FloorRing ℤ[ε] :=
   FloorRing.ofFloor _ (fun p => if (p.coeff 0 : ℤ[ε]) ≤ p then p.coeff 0 else p.coeff 0 - 1)
     fun p q => by
     simp_rw [← not_lt, not_iff_not]

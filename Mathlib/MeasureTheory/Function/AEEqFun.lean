@@ -71,8 +71,6 @@ function space, almost everywhere equal, `L⁰`, `ae_eq_fun`
 -- Guard against import creep
 assert_not_exists InnerProductSpace
 
-noncomputable section
-
 open Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology
@@ -123,13 +121,13 @@ open scoped Classical in
 functions to functions. We ensure that if `f` has a constant representative,
 then we choose that one. -/
 @[coe]
-def cast (f : α →ₘ[μ] β) : α → β :=
+noncomputable def cast (f : α →ₘ[μ] β) : α → β :=
   if h : ∃ (b : β), f = mk (const α b) aestronglyMeasurable_const then
     const α <| Classical.choose h else
     AEStronglyMeasurable.mk _ (Quotient.out f : { f : α → β // AEStronglyMeasurable f μ }).property
 
 /-- A measurable representative of `[f] : α →ₘ[μ] β` -/
-instance instCoeFun : CoeFun (α →ₘ[μ] β) fun _ => α → β := ⟨cast⟩
+noncomputable instance instCoeFun : CoeFun (α →ₘ[μ] β) fun _ => α → β := ⟨cast⟩
 
 @[fun_prop]
 protected theorem stronglyMeasurable (f : α →ₘ[μ] β) : StronglyMeasurable f := by
@@ -909,7 +907,7 @@ end Module
 open scoped ENNReal
 
 /-- For `f : α → ℝ≥0∞`, define `∫ [f]` to be `∫ f` -/
-def lintegral (f : α →ₘ[μ] ℝ≥0∞) : ℝ≥0∞ :=
+noncomputable def lintegral (f : α →ₘ[μ] ℝ≥0∞) : ℝ≥0∞ :=
   Quotient.liftOn' f (fun f => ∫⁻ a, (f : α → ℝ≥0∞) a ∂μ) fun _ _ => lintegral_congr_ae
 
 @[simp]

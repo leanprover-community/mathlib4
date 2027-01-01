@@ -33,8 +33,6 @@ that index type is a `Fintype` and there exists a basis of the same cardinality.
 
 @[expose] public section
 
-noncomputable section
-
 open Module
 
 section OrderedCommSemiring
@@ -197,7 +195,7 @@ end Module.Basis
 namespace Module.Oriented.Arbitrary
 
 /-- An arbitrary choice of orientation. -/
-scoped instance (priority := 100) {n : ℕ} [Module.Finite R M] [Module.Free R M]
+noncomputable scoped instance (priority := 100) {n : ℕ} [Module.Finite R M] [Module.Free R M]
     [Fact (finrank R M = n)] : Module.Oriented R M (Fin n) :=
   ⟨(finBasisOfFinrankEq _ _ Fact.out).orientation⟩
 
@@ -287,7 +285,7 @@ theorem orientation_neg_single (e : Basis ι R M) (i : ι) :
 
 /-- Given a basis and an orientation, return a basis giving that orientation: either the original
 basis, or one constructed by negating a single (arbitrary) basis vector. -/
-def adjustToOrientation [Nonempty ι] (e : Basis ι R M) (x : Orientation R M ι) :
+noncomputable def adjustToOrientation [Nonempty ι] (e : Basis ι R M) (x : Orientation R M ι) :
     Basis ι R M :=
   haveI := Classical.decEq (Orientation R M ι)
   if e.orientation = x then e else e.unitsSMul (Function.update 1 (Classical.arbitrary ι) (-1))
@@ -405,7 +403,8 @@ theorem map_eq_neg_iff_det_neg (x : Orientation R M ι) (f : M ≃ₗ[R] M)
 
 /-- If the index type has cardinality equal to the finite dimension, a basis with the given
 orientation. -/
-def someBasis [Nonempty ι] [DecidableEq ι] [FiniteDimensional R M] (x : Orientation R M ι)
+noncomputable def someBasis [Nonempty ι] [DecidableEq ι] [FiniteDimensional R M]
+    (x : Orientation R M ι)
     (h : Fintype.card ι = finrank R M) : Basis ι R M :=
   ((finBasis R M).reindex (Fintype.equivFinOfCardEq h).symm).adjustToOrientation x
 

@@ -32,7 +32,6 @@ This file equips a smooth manifold with the structure of a locally ringed space.
 
 @[expose] public section
 
-noncomputable section
 universe u
 
 open scoped ContDiff
@@ -130,7 +129,7 @@ variable (M)
 
 /-- A smooth manifold can be considered as a locally ringed space. -/
 @[implicit_reducible]
-def ChartedSpace.locallyRingedSpace : LocallyRingedSpace where
+noncomputable def ChartedSpace.locallyRingedSpace : LocallyRingedSpace where
   carrier := ↧M
   presheaf := smoothPresheafCommRing IM 𝓘(𝕜) M 𝕜
   IsSheaf := (smoothSheafCommRing IM 𝓘(𝕜) M 𝕜).property
@@ -141,7 +140,7 @@ open CategoryTheory
 variable {M IM IN}
 
 /-- (Implementation): Use `ChartedSpace.locallyRingedSpaceMap`. -/
-def ChartedSpace.locallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN ∞ f) :
+noncomputable def ChartedSpace.locallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN ∞ f) :
     (locallyRingedSpace IM M).toPresheafedSpace ⟶
       (locallyRingedSpace IN N).toPresheafedSpace where
   base := TopCat.ofHom ⟨f, hf.continuous⟩
@@ -162,7 +161,7 @@ lemma ChartedSpace.stalkMap_locallyRingedSpaceMapAux (f : M → N) (hf : ContMDi
 
 /-- A smooth function of manifolds `f : M → N` induces a morphism of locally ringed spaces. -/
 @[simps! base]
-def ChartedSpace.locallyRingedSpaceMap (f : M → N) (hf : ContMDiff IM IN ∞ f) :
+noncomputable def ChartedSpace.locallyRingedSpaceMap (f : M → N) (hf : ContMDiff IM IN ∞ f) :
     locallyRingedSpace IM M ⟶ locallyRingedSpace IN N where
   __ := locallyRingedSpaceMapAux f hf
   prop x := by
@@ -218,7 +217,7 @@ instance (U : Opens M) :
 
 /-- Viewing a manifold as a locally ringed space commutes with restriction to open subsets. -/
 @[simps]
-def ChartedSpace.restrictLocallyRingedSpaceIso (U : Opens M) :
+noncomputable def ChartedSpace.restrictLocallyRingedSpaceIso (U : Opens M) :
     (locallyRingedSpace IM M).restrict U.isOpenEmbedding ≅
       locallyRingedSpace IM U where
   hom := LocallyRingedSpace.IsOpenImmersion.lift

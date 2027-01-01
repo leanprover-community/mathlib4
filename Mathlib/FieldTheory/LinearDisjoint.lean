@@ -138,8 +138,6 @@ open scoped TensorProduct
 
 open Module
 
-noncomputable section
-
 universe u v w
 
 namespace IntermediateField

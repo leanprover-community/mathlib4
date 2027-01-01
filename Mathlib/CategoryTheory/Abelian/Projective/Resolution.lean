@@ -34,8 +34,6 @@ When the underlying category is abelian:
 
 suppress_compilation
 
-noncomputable section
-
 universe v u
 
 namespace CategoryTheory

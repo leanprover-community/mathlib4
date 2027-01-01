@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Polynomial.Basic
 # Basis of a polynomial ring
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Module
 
@@ -23,7 +23,7 @@ namespace Polynomial
 
 /-- The monomials form a basis on `R[X]`. To get the rank of a polynomial ring,
 use this and `Basis.mk_eq_rank`. -/
-def basisMonomials : Basis ℕ R R[X] :=
+noncomputable def basisMonomials : Basis ℕ R R[X] :=
   .ofRepr <| AddMonoidAlgebra.coeffLinearEquiv _
 
 @[simp]

@@ -29,8 +29,6 @@ finite integral
 
 @[expose] public section
 
-noncomputable section
-
 open NNReal
 
 open scoped Topology

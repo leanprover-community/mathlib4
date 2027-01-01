@@ -28,7 +28,7 @@ These are mostly just carried over from the polynomial ring `R[X]`.
   `R`, a unique factorization monoid, `R[s]` is a unique factorization monoid as well.
 -/
 
-public noncomputable section
+public section
 
 variable {R S : Type*}
 
@@ -43,7 +43,7 @@ namespace Polynomial
 variable (R) in
 /-- Given a transcendental element `s : S` over `R`, the `R`-algebra equivalence
 between `R[X]` and `R[s]` given by sending `X` to `s`. -/
-@[expose] def algEquivOfTranscendental (h : Transcendental R s) :
+@[expose] noncomputable def algEquivOfTranscendental (h : Transcendental R s) :
     R[X] ≃ₐ[R] R[s] :=
   AlgEquiv.ofBijective (aeval (s : R[s])) <| by
     refine ⟨transcendental_iff_injective.mp ?_, ?_⟩
@@ -94,7 +94,7 @@ evaluation at some element `c`.
 
 For the more general case where `s` is not nec. transcendental see `Algebra.adjoin.liftSingleton`.
 -/
-def adjoin.evalOfTranscendental (ht : Transcendental R s) (c : T) : R[s] →ₐ[R] T :=
+noncomputable def adjoin.evalOfTranscendental (ht : Transcendental R s) (c : T) : R[s] →ₐ[R] T :=
   (aeval c).comp (algEquivOfTranscendental R s ht).symm
 
 @[simp]
@@ -123,11 +123,11 @@ open Polynomial
 variable {s}
 
 /-- Given a transcendental element `s : S` over `F`, `F[s]` is a euclidean domain. -/
-abbrev Transcendental.euclideanDomainAdjoin {F : Type*} [Field F] [Algebra F S]
+noncomputable abbrev Transcendental.euclideanDomainAdjoin {F : Type*} [Field F] [Algebra F S]
     (h : Transcendental F s) : EuclideanDomain F[s] :=
   (algEquivOfTranscendental F s h).symm.euclideanDomain
 
-instance {F : Type*} [Field F] [Algebra F S] [h : Fact (Transcendental F s)] :
+noncomputable instance {F : Type*} [Field F] [Algebra F S] [h : Fact (Transcendental F s)] :
     EuclideanDomain F[s] :=
   h.out.euclideanDomainAdjoin
 

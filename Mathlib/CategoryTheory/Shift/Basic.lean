@@ -44,7 +44,7 @@ namespace CategoryTheory
 
 open CategoryTheory.Functor
 
-noncomputable section
+section
 
 universe v u
 

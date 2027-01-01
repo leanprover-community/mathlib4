@@ -45,8 +45,6 @@ public section
 
 universe v v₂ u u₂
 
-noncomputable section
-
 namespace CategoryTheory
 
 open Limits CartesianMonoidalCategory

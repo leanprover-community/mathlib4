@@ -20,21 +20,19 @@ open CategoryTheory
 
 universe u
 
-noncomputable section
-
 namespace AddCommGrpCat
 
 variable {X Y : AddCommGrpCat.{u}} (f : X ⟶ Y)
 
 /-- In the category of abelian groups, every monomorphism is normal. -/
 @[instance_reducible]
-def normalMono (_ : Mono f) : NormalMono f :=
+noncomputable def normalMono (_ : Mono f) : NormalMono f :=
   equivalenceReflectsNormalMono (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat.{u}).inv <|
     ModuleCat.normalMono _ inferInstance
 
 /-- In the category of abelian groups, every epimorphism is normal. -/
 @[instance_reducible]
-def normalEpi (_ : Epi f) : NormalEpi f :=
+noncomputable def normalEpi (_ : Epi f) : NormalEpi f :=
   equivalenceReflectsNormalEpi (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat.{u}).inv <|
     ModuleCat.normalEpi _ inferInstance
 

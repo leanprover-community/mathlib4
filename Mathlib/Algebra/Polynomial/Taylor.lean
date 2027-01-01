@@ -24,8 +24,6 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 
 @[expose] public section
 
-noncomputable section
-
 namespace Polynomial
 
 section Semiring
@@ -33,7 +31,7 @@ section Semiring
 variable {R : Type*} [Semiring R] (r : R) (f : R[X])
 
 /-- The Taylor expansion of a polynomial `f` at `r`. -/
-def taylor (r : R) : R[X] →ₗ[R] R[X] where
+noncomputable def taylor (r : R) : R[X] →ₗ[R] R[X] where
   toFun f := f.comp (X + C r)
   map_add' _ _ := add_comp
   map_smul' c f := by simp [smul_eq_C_mul]
@@ -155,7 +153,7 @@ theorem taylor_mul (p q : R[X]) : taylor r (p * q) = taylor r p * taylor r q := 
 
 /-- `Polynomial.taylor` as an `AlgHom` for commutative semirings -/
 @[simps!]
-def taylorAlgHom (r : R) : R[X] →ₐ[R] R[X] :=
+noncomputable def taylorAlgHom (r : R) : R[X] →ₐ[R] R[X] :=
   AlgHom.ofLinearMap (taylor r) (taylor_one r) (taylor_mul r)
 
 @[simp]

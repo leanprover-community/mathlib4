@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Ring.Opposite
 
 assert_not_exists NonUnitalAlgHom AlgEquiv
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Finsupp MulOpposite
 

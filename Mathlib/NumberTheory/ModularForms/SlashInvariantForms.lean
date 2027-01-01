@@ -24,8 +24,6 @@ open UpperHalfPlane ModularForm
 
 open scoped MatrixGroups
 
-noncomputable section
-
 section SlashInvariantForms
 
 variable (F : Type*) (Γ : outParam <| Subgroup (GL (Fin 2) ℝ)) (k : outParam ℤ)

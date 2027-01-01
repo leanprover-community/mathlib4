@@ -54,8 +54,6 @@ universe u v
 open Finset
 open scoped NNReal
 
-noncomputable section
-
 variable {ι : Type u} (s : Finset ι)
 
 namespace Real

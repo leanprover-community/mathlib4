@@ -40,7 +40,7 @@ Note that the homogenization is isomorphic to `V × R`, where `V` is the vector 
 * {cite "Gracia2008"}[X. Gràcia, R. Martín, _Vector Hulls of Affine Spaces and Affine Bundles_]
 -/
 
-public noncomputable section
+public section
 
 /-- Given an affine space `P` over `R`, `Homogenization R P` is a vector space containing `P` as a
 hyperplane that does not pass through the origin.
@@ -68,11 +68,12 @@ namespace Homogenization
 /- The `[IsScalarTower S R V]` assumption implies that this instance does not depend on the
 arbitrary choice made in the definition of `Homogenization`. -/
 @[nolint unusedArguments]
-instance instSMul {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V] :
+noncomputable instance instSMul {S : Type*} [Semiring S] [Module S R] [Module S V]
+    [IsScalarTower S R V] :
     SMul S (Homogenization R P) :=
   inferInstanceAs (SMul S (V × R))
 
-instance : AddCommGroup (Homogenization R P) :=
+noncomputable instance : AddCommGroup (Homogenization R P) :=
   inferInstanceAs (AddCommGroup (V × R))
 
 section SMul
@@ -81,7 +82,7 @@ variable
   {S : Type*} [Semiring S] [Module S R] [Module S V] [IsScalarTower S R V]
   {T : Type*} [Semiring T] [Module T R] [Module T V] [IsScalarTower T R V]
 
-instance : Module S (Homogenization R P) :=
+noncomputable instance : Module S (Homogenization R P) :=
   inferInstanceAs (Module S (V × R))
 
 instance [SMul S T] [IsScalarTower S T R] [IsScalarTower S T V] :
@@ -95,12 +96,12 @@ instance [SMulCommClass S T R] [SMulCommClass S T V] :
 end SMul
 
 /-- The embedding of the affine space into the homogenization. -/
-def ofPoint : P →ᵃ[R] Homogenization R P :=
+noncomputable def ofPoint : P →ᵃ[R] Homogenization R P :=
   .prod (AffineEquiv.vaddConst R (Classical.arbitrary P)).symm (.const R P (1 : R))
 
 /-- The embedding of the vector space into the homogenization. -/
 @[expose]
-def ofVector : V →ₗ[R] Homogenization R P :=
+noncomputable def ofVector : V →ₗ[R] Homogenization R P :=
   ofPoint.linear
 
 @[simp]
@@ -177,7 +178,7 @@ theorem hom_ext_iff {f g : F} : f = g ↔ ∀ x, f (ofPoint x) = g (ofPoint x) :
 end
 
 /-- Auxiliary definition used for defining `Homogenization.lift`. -/
-private def liftAux (f : P →ᵃ[R] W) : Homogenization R P →ₗ[R] W :=
+private noncomputable def liftAux (f : P →ᵃ[R] W) : Homogenization R P →ₗ[R] W :=
   f.linear.coprod <| LinearMap.id.smulRight (f (Classical.arbitrary P))
 
 @[simp]
@@ -192,7 +193,7 @@ An affine map on `P` taking values in a vector space extends uniquely to a linea
 See also `Homogenization.liftₗ` for a version that is linear over some semiring.
 -/
 @[expose]
-def lift : (P →ᵃ[R] W) ≃+ (Homogenization R P →ₗ[R] W) where
+noncomputable def lift : (P →ᵃ[R] W) ≃+ (Homogenization R P →ₗ[R] W) where
   toFun := private liftAux
   invFun f := f.toAffineMap.comp ofPoint
   left_inv f := by
@@ -247,7 +248,7 @@ theorem lift_symm_smul (c : S) (f : Homogenization R P →ₗ[R] W) :
 variable (S) in
 /-- Linear version of `Homogenization.lift`. -/
 @[expose]
-def liftₗ : (P →ᵃ[R] W) ≃ₗ[S] (Homogenization R P →ₗ[R] W) :=
+noncomputable def liftₗ : (P →ᵃ[R] W) ≃ₗ[S] (Homogenization R P →ₗ[R] W) :=
   lift.toLinearEquiv fun _ _ => lift_smul ..
 
 @[simp]
@@ -262,7 +263,7 @@ end SMul
 
 /-- The linear map that is constantly `1` when restricted to `P`. -/
 @[expose]
-def weight : Homogenization R P →ₗ[R] R :=
+noncomputable def weight : Homogenization R P →ₗ[R] R :=
   lift (.const R P 1)
 
 @[simp]
@@ -295,7 +296,7 @@ theorem weight_surjective : Function.Surjective (weight (R := R) (P := P)) :=
 /-- An affine map between two affine spaces extends to a linear map between their homogenizations.
 -/
 @[expose]
-def map (f : P₁ →ᵃ[R] P₂) : Homogenization R P₁ →ₗ[R] Homogenization R P₂ :=
+noncomputable def map (f : P₁ →ᵃ[R] P₂) : Homogenization R P₁ →ₗ[R] Homogenization R P₂ :=
   lift (ofPoint.comp f)
 
 @[simp]
@@ -364,7 +365,7 @@ theorem map_surjective {f : P₁ →ᵃ[R] P₂} : Function.Surjective (map f) �
 /-- An affine isomorphism between two affine spaces extends to a linear isomorphism between their
 homogenizations. -/
 @[expose]
-def congr (f : P₁ ≃ᵃ[R] P₂) : Homogenization R P₁ ≃ₗ[R] Homogenization R P₂ :=
+noncomputable def congr (f : P₁ ≃ᵃ[R] P₂) : Homogenization R P₁ ≃ₗ[R] Homogenization R P₂ :=
   .ofLinearMap (map f) (map f.symm) (hom_ext <| by simp) (hom_ext <| by simp)
 
 @[simp]
@@ -393,7 +394,7 @@ theorem congr_trans (f : P₁ ≃ᵃ[R] P₂) (g : P₂ ≃ᵃ[R] P₃) :
 
 /-- The homogenization of a vector space `V` over `R` is canonically isomorphic to `V × R` -/
 @[expose, simps! -isSimp]
-def toProd : Homogenization R V ≃ₗ[R] V × R where
+noncomputable def toProd : Homogenization R V ≃ₗ[R] V × R where
   __ := (lift (.id ..)).prod weight
   invFun x := ofVector x.1 + x.2 • ofPoint 0
   left_inv x := by

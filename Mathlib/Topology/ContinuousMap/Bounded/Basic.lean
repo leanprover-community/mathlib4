@@ -19,8 +19,6 @@ The type of bounded continuous functions taking values in a metric space, with t
 
 assert_not_exists CStarRing
 
-noncomputable section
-
 open Topology Bornology NNReal
 
 open scoped UniformConvergence
@@ -150,7 +148,7 @@ def mkOfDiscrete [DiscreteTopology X] (f : X → β) (C : ℝ) (h : ∀ x y : X,
   ⟨⟨f, continuous_of_discreteTopology⟩, ⟨C, h⟩⟩
 
 /-- The uniform distance between two bounded continuous functions. -/
-instance instDist : Dist (X →ᵇ β) :=
+noncomputable instance instDist : Dist (X →ᵇ β) :=
   ⟨fun f g => sInf { C | 0 ≤ C ∧ ∀ x : X, dist (f x) (g x) ≤ C }⟩
 
 theorem dist_eq : dist f g = sInf { C | 0 ≤ C ∧ ∀ x : X, dist (f x) (g x) ≤ C } := rfl
@@ -205,14 +203,14 @@ theorem dist_lt_iff_of_nonempty_compact [Nonempty X] [CompactSpace X] :
   ⟨fun w x => lt_of_le_of_lt (dist_coe_le_dist x) w, dist_lt_of_nonempty_compact⟩
 
 /-- The type of bounded continuous functions, with the uniform distance, is a pseudometric space. -/
-instance instPseudoMetricSpace : PseudoMetricSpace (X →ᵇ β) where
+noncomputable instance instPseudoMetricSpace : PseudoMetricSpace (X →ᵇ β) where
   dist_self f := private le_antisymm ((dist_le le_rfl).2 fun x => by simp) dist_nonneg'
   dist_comm f g := by simp [dist_eq, dist_comm]
   dist_triangle _ _ _ := private (dist_le (add_nonneg dist_nonneg' dist_nonneg')).2
     fun _ => le_trans (dist_triangle _ _ _) (add_le_add (dist_coe_le_dist _) (dist_coe_le_dist _))
 
 /-- The type of bounded continuous functions, with the uniform distance, is a metric space. -/
-instance instMetricSpace {β} [MetricSpace β] : MetricSpace (X →ᵇ β) where
+noncomputable instance instMetricSpace {β} [MetricSpace β] : MetricSpace (X →ᵇ β) where
   eq_of_dist_eq_zero hfg := by
     ext x
     exact eq_of_dist_eq_zero (le_antisymm (hfg ▸ dist_coe_le_dist _) dist_nonneg)
@@ -429,7 +427,7 @@ variable {Y : Type*} [TopologicalSpace Y] [DiscreteTopology Y]
 
 /-- A version of `Function.extend` for bounded continuous maps. We assume that the domain has
 discrete topology, so we only need to verify boundedness. -/
-nonrec def extend (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : Y →ᵇ β where
+noncomputable nonrec def extend (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : Y →ᵇ β where
   toFun := extend f g h
   continuous_toFun := continuous_of_discreteTopology
   map_bounded' := by

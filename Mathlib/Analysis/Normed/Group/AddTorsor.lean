@@ -21,8 +21,6 @@ spaces.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal
 
 /-- A `NormedAddTorsor V P` is a torsor of an additive seminormed group

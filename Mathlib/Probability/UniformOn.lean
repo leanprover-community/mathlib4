@@ -37,8 +37,6 @@ predicates.
 
 @[expose] public section
 
-noncomputable section
-
 open MeasureTheory Finset
 
 namespace ProbabilityTheory
@@ -51,7 +49,7 @@ in `t`.
 
 This is a probability measure when `s` is finite and nonempty and is given by
 `ProbabilityTheory.uniformOn_isProbabilityMeasure`. -/
-def uniformOn (s : Set Ω) : Measure Ω :=
+noncomputable def uniformOn (s : Set Ω) : Measure Ω :=
   Measure.count[|s]
 deriving IsZeroOrProbabilityMeasure
 

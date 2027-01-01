@@ -20,8 +20,6 @@ intersection with compact sets is finite.
 
 public section
 
-noncomputable section
-
 open Filter
 
 universe u v w

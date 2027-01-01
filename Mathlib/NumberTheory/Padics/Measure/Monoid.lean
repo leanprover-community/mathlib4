@@ -18,7 +18,7 @@ and that if `G` is locally compact, this makes `D(G, R)` into a ring (and `C(G, 
 over it). Moreover, if `G` is abelian and compact, then `D(G, R)` is a commutative ring.
 -/
 
-public noncomputable section
+public section
 
 variable {G R : Type*} [TopologicalSpace G] [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
@@ -140,7 +140,7 @@ noncomputable instance : Algebra R D(G, R) := Algebra.ofModule
   (by intros; ext; simp [mul_apply]) (by intros; ext; simp [mul_apply])
 
 /-- The canonical homomorphism from the monoid algebra `R[G]` to `D(G, R)`. -/
-def monoidAlgebraHom : MonoidAlgebra R G →ₐ[R] D(G, R) :=
+noncomputable def monoidAlgebraHom : MonoidAlgebra R G →ₐ[R] D(G, R) :=
   MonoidAlgebra.lift R _ G diracHom
 
 @[simp] lemma monoidAlgebraHom_single (g : G) :

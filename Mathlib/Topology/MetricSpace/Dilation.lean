@@ -51,8 +51,6 @@ needed.
 
 @[expose] public section
 
-noncomputable section
-
 open Bornology Function Set Topology Metric
 open scoped ENNReal NNReal
 
@@ -133,7 +131,7 @@ variable [FunLike F X Y]
 open scoped Classical in
 /-- The ratio of a dilation `f`. If the ratio is undefined (i.e., the distance between any two
 points in `X` is either zero or infinity), then we choose one as the ratio. -/
-def ratio [DilationClass F X Y] (f : F) : ℝ≥0 :=
+noncomputable def ratio [DilationClass F X Y] (f : F) : ℝ≥0 :=
   if ∀ x y : X, edist x y = 0 ∨ edist x y = ⊤ then 1 else (DilationClass.edist_eq' f).choose
 
 theorem ratio_of_trivial [DilationClass F X Y] (f : F)
@@ -372,7 +370,7 @@ theorem ratio_mul (f g : X →ᵈ X) : ratio (f * g) = ratio f * ratio g := by
 
 /-- `Dilation.ratio` as a monoid homomorphism from `X →ᵈ X` to `ℝ≥0`. -/
 @[simps]
-def ratioHom : (X →ᵈ X) →* ℝ≥0 := ⟨⟨ratio, ratio_one⟩, ratio_mul⟩
+noncomputable def ratioHom : (X →ᵈ X) →* ℝ≥0 := ⟨⟨ratio, ratio_one⟩, ratio_mul⟩
 
 @[simp]
 theorem ratio_pow (f : X →ᵈ X) (n : ℕ) : ratio (f ^ n) = ratio f ^ n :=

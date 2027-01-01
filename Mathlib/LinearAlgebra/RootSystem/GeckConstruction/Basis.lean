@@ -28,8 +28,6 @@ this construction yields all finite-dimensional simple Lie algebras up to isomor
 
 @[expose] public section
 
-noncomputable section
-
 open Set
 
 namespace RootPairing.GeckConstruction
@@ -46,7 +44,7 @@ variable {ι M N : Type*} [Fintype ι] [DecidableEq ι]
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The Geck construction yields a basis of the Lie algebra it constructs. -/
-def basis :
+noncomputable def basis :
     LieAlgebra.Basis b.support (cartanSubalgebra' b) where
   A := b.cartanMatrix
   h i := ⟨h i, h_mem_lieAlgebra i⟩
@@ -100,7 +98,7 @@ open LieAlgebra LieAlgebra.IsKilling
 
 /-- Up to equivalence, `LieAlgebra.IsKilling.rootSystem` is left inverse to
 `RootPairing.GeckConstruction.lieAlgebra`. -/
-def equivRootSystem :
+noncomputable def equivRootSystem :
     P.Equiv (rootSystem (cartanSubalgebra' b)) :=
   b.equivOfCartanMatrixEq _ (basis b).baseSupportEquiv <| by simp [(basis b).cartanMatrix_base_eq]
 
@@ -120,7 +118,8 @@ variable [IsAlgClosed K]
 open scoped Classical in
 /-- `LieAlgebra.IsKilling.rootSystem` is right inverse to `RootPairing.GeckConstruction.lieAlgebra`.
 -/
-def equivLieAlgebra (H : LieSubalgebra K L) [H.IsCartanSubalgebra] (b : (rootSystem H).Base) :
+noncomputable def equivLieAlgebra (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
+    (b : (rootSystem H).Base) :
     L ≃ₗ⁅K⁆ lieAlgebra b :=
   equivOfRootSystemEquiv <| equivRootSystem b
 

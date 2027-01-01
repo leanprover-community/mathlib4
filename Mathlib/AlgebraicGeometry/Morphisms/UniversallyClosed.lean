@@ -22,8 +22,6 @@ base changes.
 
 public section
 
-noncomputable section
-
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v u

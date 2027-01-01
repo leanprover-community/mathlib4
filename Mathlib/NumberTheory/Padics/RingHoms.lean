@@ -44,8 +44,6 @@ The constructions of the ring homomorphisms go through an auxiliary constructor
 
 @[expose] public section
 
-noncomputable section
-
 open Nat IsLocalRing Padic
 
 namespace PadicInt
@@ -173,7 +171,7 @@ theorem existsUnique_mem_range : ∃! n : ℕ, n < p ∧ x - n ∈ maximalIdeal 
 /-- `zmodRepr x` is the unique natural number smaller than `p`
 satisfying `‖(x - zmodRepr x : ℤ_[p])‖ < 1`.
 -/
-def zmodRepr : ℕ :=
+noncomputable def zmodRepr : ℕ :=
   Classical.choose (existsUnique_mem_range x).exists
 
 theorem zmodRepr_spec : zmodRepr x < p ∧ x - zmodRepr x ∈ maximalIdeal ℤ_[p] :=
@@ -296,7 +294,7 @@ def toZModHom (v : ℕ) (f : ℤ_[p] → ℕ) (f_spec : ∀ x, x - f x ∈ (Idea
 /-- `toZMod` is a ring hom from `ℤ_[p]` to `ZMod p`,
 with the equality `toZMod x = (zmodRepr x : ZMod p)`.
 -/
-def toZMod : ℤ_[p] →+* ZMod p :=
+noncomputable def toZMod : ℤ_[p] →+* ZMod p :=
   toZModHom p zmodRepr
     (by
       rw [← maximalIdeal_eq_span_p]
@@ -346,7 +344,7 @@ lemma zmodRepr_mul (x y : ℤ_[p]) : (x * y).zmodRepr = x.zmodRepr * y.zmodRepr 
   simp [← val_toZMod_eq_zmodRepr, ZMod.val_mul]
 
 /-- The equivalence between the residue field of the `p`-adic integers and `ℤ/pℤ` -/
-def residueField : IsLocalRing.ResidueField ℤ_[p] ≃+* ZMod p :=
+noncomputable def residueField : IsLocalRing.ResidueField ℤ_[p] ≃+* ZMod p :=
   (Ideal.quotEquivOfEq PadicInt.ker_toZMod.symm).trans <|
     RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective PadicInt.toZMod)
 
@@ -444,7 +442,7 @@ lemma toZMod_eq_residueField_comp_residue :
   rfl
 
 /-- A ring hom from `ℤ_[p]` to `ZMod (p^n)`, with underlying function `PadicInt.appr n`. -/
-def toZModPow (n : ℕ) : ℤ_[p] →+* ZMod (p ^ n) :=
+noncomputable def toZModPow (n : ℕ) : ℤ_[p] →+* ZMod (p ^ n) :=
   toZModHom (p ^ n) (fun x => appr x n)
     (by
       intros
@@ -571,7 +569,7 @@ theorem isCauSeq_nthHom (r : R) : IsCauSeq (padicNorm p) fun n => nthHom f r n :
 as a Cauchy sequence of rationals with respect to the `p`-adic norm.
 The `n`th value of the sequence is `((f n r).val : ℚ)`.
 -/
-def nthHomSeq (r : R) : PadicSeq p :=
+noncomputable def nthHomSeq (r : R) : PadicSeq p :=
   CauSeq.mk (nthHom f r ·) (isCauSeq_nthHom f_compat r)
 
 theorem nthHomSeq_one : nthHomSeq f_compat 1 ≈ 1 := by
@@ -616,7 +614,7 @@ theorem nthHomSeq_mul (r s : R) :
 `limNthHom f_compat r` is the limit of a sequence `f` of compatible ring homs `R →+* ZMod (p^k)`.
 This is itself a ring hom: see `PadicInt.lift`.
 -/
-def limNthHom (r : R) : ℤ_[p] :=
+noncomputable def limNthHom (r : R) : ℤ_[p] :=
   ofIntSeq (nthHom f r) (isCauSeq_nthHom f_compat r)
 
 theorem limNthHom_spec (r : R) :
@@ -649,7 +647,7 @@ theorem limNthHom_mul (r s : R) :
 /-- `lift f_compat` is the limit of a sequence `f` of compatible ring homs `R →+* ZMod (p^k)`,
 with the equality `lift f_compat r = PadicInt.limNthHom f_compat r`.
 -/
-def lift : R →+* ℤ_[p] where
+noncomputable def lift : R →+* ℤ_[p] where
   toFun := limNthHom f_compat
   map_one' := limNthHom_one f_compat
   map_mul' := limNthHom_mul f_compat

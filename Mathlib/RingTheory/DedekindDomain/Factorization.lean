@@ -64,8 +64,6 @@ dedekind domain, fractional ideal, ideal, factorization
 
 @[expose] public section
 
-noncomputable section
-
 open scoped nonZeroDivisors
 
 open Set Function UniqueFactorizationMonoid IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
@@ -123,7 +121,7 @@ lemma factorization_eq_multiplicity {I : Ideal R} (_hI : I ≠ ⊥) (p : HeightO
 
 /-- Given a maximal ideal `v` and an ideal `I` of `R`, `maxPowDividing` returns the maximal
   power of `v` dividing `I`. -/
-def maxPowDividing (I : Ideal R) : Ideal R :=
+noncomputable def maxPowDividing (I : Ideal R) : Ideal R :=
   v.asIdeal ^ multiplicity v.asIdeal I
 
 omit [IsDedekindDomain R] in
@@ -415,7 +413,7 @@ variable (K)
 open Classical in
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that `I = a⁻¹J`,
 then we define `val_v(I)` as `(val_v(J) - val_v(a))`. If `I = 0`, we set `val_v(I) = 0`. -/
-def count (I : FractionalIdeal R⁰ K) : ℤ :=
+noncomputable def count (I : FractionalIdeal R⁰ K) : ℤ :=
   dite (I = 0) (fun _ : I = 0 => 0) fun _ : ¬I = 0 =>
     let a := choose (exists_eq_spanSingleton_mul I)
     let J := choose (choose_spec (exists_eq_spanSingleton_mul I))

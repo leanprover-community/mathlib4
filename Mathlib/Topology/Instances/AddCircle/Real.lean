@@ -17,8 +17,6 @@ Results specific to the additive circle over `ℝ`.
 
 @[expose] public section
 
-noncomputable section
-
 open AddSubgroup
 
 namespace AddCircle

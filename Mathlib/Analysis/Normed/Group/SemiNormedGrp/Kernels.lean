@@ -32,11 +32,11 @@ universe u
 
 namespace SemiNormedGrp₁
 
-noncomputable section
+section
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary definition for `HasCokernels SemiNormedGrp₁`. -/
-def cokernelCocone {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) : Cofork f 0 :=
+noncomputable def cokernelCocone {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) : Cofork f 0 :=
   Cofork.ofπ
     (@SemiNormedGrp₁.mkHom _ (Y ⧸ NormedAddGroupHom.range f.hom') _ _
       f.hom.val.range.normedMk (NormedAddGroupHom.isQuotientQuotient _).norm_le)
@@ -48,7 +48,7 @@ def cokernelCocone {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) : Cofork f 0 :=
       use x)
 
 /-- Auxiliary definition for `HasCokernels SemiNormedGrp₁`. -/
-def cokernelLift {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) (s : CokernelCofork f) :
+noncomputable def cokernelLift {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) (s : CokernelCofork f) :
     (cokernelCocone f).pt ⟶ s.pt := by
   fconstructor
   -- The lift itself:

@@ -27,12 +27,12 @@ characteristic zero is finite-dimensional and simple if and only if it is isomor
 * `LieAlgebra.hasDynkinType_iff`: the classification.
 -/
 
-public noncomputable section
+public section
 
 variable (k : Type*) [Field k] [CharZero k]
 
 /-- The Lie algebra of a Dynkin type. -/
-abbrev DynkinType.lieAlgebra (t : DynkinType) :=
+noncomputable abbrev DynkinType.lieAlgebra (t : DynkinType) :=
   RootPairing.GeckConstruction.lieAlgebra <| t.rootSystemBase k
 
 namespace LieAlgebra

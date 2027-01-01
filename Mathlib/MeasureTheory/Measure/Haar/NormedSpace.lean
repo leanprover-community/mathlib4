@@ -16,8 +16,6 @@ import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
 
 public section
 
-noncomputable section
-
 open MeasureTheory.Measure Module Set TopologicalSpace
 open scoped Pointwise Topology
 

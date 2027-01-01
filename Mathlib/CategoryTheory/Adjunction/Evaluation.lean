@@ -23,7 +23,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {C : Type u₁} [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D]
 
-noncomputable section
+section
 
 section
 
@@ -31,7 +31,7 @@ variable [∀ a b : C, HasCoproductsOfShape (a ⟶ b) D]
 
 /-- The left adjoint of evaluation. -/
 @[simps]
-def evaluationLeftAdjoint (c : C) : D ⥤ C ⥤ D where
+noncomputable def evaluationLeftAdjoint (c : C) : D ⥤ C ⥤ D where
   obj d :=
     { obj := fun t => ∐ fun _ : c ⟶ t => d
       map := fun f => Sigma.desc fun g => (Sigma.ι fun _ => d) <| g ≫ f }
@@ -47,7 +47,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction showing that evaluation is a right adjoint. -/
 @[simps! unit_app counit_app_app]
-def evaluationAdjunctionRight (c : C) : evaluationLeftAdjoint D c ⊣ (evaluation _ _).obj c :=
+noncomputable def evaluationAdjunctionRight (c : C) :
+    evaluationLeftAdjoint D c ⊣ (evaluation _ _).obj c :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun d F =>
         { toFun := fun f => Sigma.ι (fun _ => d) (𝟙 _) ≫ f.app c
@@ -82,7 +83,7 @@ variable [∀ a b : C, HasProductsOfShape (a ⟶ b) D]
 
 /-- The right adjoint of evaluation. -/
 @[simps]
-def evaluationRightAdjoint (c : C) : D ⥤ C ⥤ D where
+noncomputable def evaluationRightAdjoint (c : C) : D ⥤ C ⥤ D where
   obj d :=
     { obj := fun t => ∏ᶜ fun _ : t ⟶ c => d
       map := fun f => Pi.lift fun g => Pi.π _ <| f ≫ g }
@@ -92,7 +93,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction showing that evaluation is a left adjoint. -/
 @[simps! unit_app_app counit_app]
-def evaluationAdjunctionLeft (c : C) : (evaluation _ _).obj c ⊣ evaluationRightAdjoint D c :=
+noncomputable def evaluationAdjunctionLeft (c : C) :
+    (evaluation _ _).obj c ⊣ evaluationRightAdjoint D c :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun F d =>
         { toFun := fun f => { app := fun _ => Pi.lift fun g => F.map g ≫ f }

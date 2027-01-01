@@ -24,8 +24,6 @@ In this file, we define the L-function of a Hecke character.
 
 @[expose] public section
 
-noncomputable section
-
 namespace NumberField
 
 open IsDedekindDomain
@@ -43,7 +41,7 @@ namespace HeckeCharacter
 
 /-- The restriction `χᵥ` of a Hecke character `χ` to the completion `Kᵥˣ` at a finite place `v`. -/
 @[simps!]
-def restrict (v : HeightOneSpectrum R) : MulChar (v.adicCompletion K) ℂ :=
+noncomputable def restrict (v : HeightOneSpectrum R) : MulChar (v.adicCompletion K) ℂ :=
   .ofUnitHom <| χ.toMonoidHom.toHomUnits.comp <| IdeleClassGroup.ofAdicCompletion R K v
 
 /-- A Hecke character `χ` is said to be unramified at a finite place `v` when the restriction `χᵥ`
@@ -93,7 +91,7 @@ end IsUnramifiedAt
 variable (χ)
 
 /-- The value `χᵥ(ϖᵥ)` of a Hecke character `χ` at the uniformizer `ϖᵥ` of finite place `v`. -/
-def localValue (v : HeightOneSpectrum R) : ℂ :=
+noncomputable def localValue (v : HeightOneSpectrum R) : ℂ :=
   letI val : Valuation (v.adicCompletion K) (WithZero (Multiplicative ℤ)) := Valued.v
   χ.restrict v val.exists_isUniformizer_of_isCyclic_of_nontrivial.choose
 
@@ -107,25 +105,25 @@ theorem IsUnramifiedAt.localValue_eq {v : HeightOneSpectrum R}
 open Classical Polynomial in
 /-- The local polynomial associated to a Hecke character `χ` at a finite place `v` is `1 - χᵥ(ϖᵥ)X`
 if `χ` is unramified at `v` and `1` otherwise. -/
-def localPolynomial (v : HeightOneSpectrum R) : ℂ[X] :=
+noncomputable def localPolynomial (v : HeightOneSpectrum R) : ℂ[X] :=
   if χ.IsUnramifiedAt v then 1 - C (χ.localValue v) * X else 1
 
 /-- The local power series associated to a Hecke character. -/
-def localPowerSeries (v : HeightOneSpectrum R) : PowerSeries ℂ :=
+noncomputable def localPowerSeries (v : HeightOneSpectrum R) : PowerSeries ℂ :=
   .invOfUnit (χ.localPolynomial v) 1
 
 /-- The local Euler factor associated to a Hecke character. -/
-def localEulerFactor (v : HeightOneSpectrum R) : ArithmeticFunction ℂ :=
+noncomputable def localEulerFactor (v : HeightOneSpectrum R) : ArithmeticFunction ℂ :=
   .ofPowerSeries (.card (IsLocalRing.ResidueField (v.adicCompletionIntegers K)))
     (χ.localPowerSeries v)
 
 /-- The L-function of a Hecke character `χ` is the product of `1 / (1 - χᵥ(ϖᵥ)‖v‖⁻ˢ)` as `v` ranges
 over all finite places at which `χ` is unramified. -/
-def LFunction : ArithmeticFunction ℂ :=
+noncomputable def LFunction : ArithmeticFunction ℂ :=
   .eulerProduct fun v : HeightOneSpectrum R ↦ χ.localEulerFactor v
 
 /-- The L-series of a Hecke character. -/
-protected def LSeries (s : ℂ) :=
+protected noncomputable def LSeries (s : ℂ) :=
   LSeries χ.LFunction s
 
 end HeckeCharacter

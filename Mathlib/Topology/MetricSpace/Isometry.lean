@@ -24,8 +24,6 @@ theory for `PseudoMetricSpace` and we specialize to `MetricSpace` when needed.
 
 open Topology
 
-noncomputable section
-
 universe u v w
 
 variable {F ι : Type*} {X : Type u} {Y : Type v} {Z : Type w}
@@ -735,7 +733,7 @@ end IsometryEquiv
 /-- An isometry induces an isometric isomorphism between the source space and the
 range of the isometry. -/
 @[simps! +simpRhs toEquiv apply]
-def Isometry.isometryEquivOnRange [EMetricSpace X] [PseudoEMetricSpace Y] {f : X → Y}
+noncomputable def Isometry.isometryEquivOnRange [EMetricSpace X] [PseudoEMetricSpace Y] {f : X → Y}
     (h : Isometry f) : X ≃ᵢ range f where
   isometry_toFun := h
   toEquiv := Equiv.ofInjective f h.injective

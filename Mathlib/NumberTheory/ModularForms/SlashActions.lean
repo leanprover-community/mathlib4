@@ -82,7 +82,7 @@ lemma SlashAction.slash_eq_zero_iff {β G α : Type*} [Group G] [AddGroup α] [S
 
 namespace ModularForm
 
-noncomputable section
+section
 
 variable {k : ℤ} (f : ℍ → ℂ)
 
@@ -90,7 +90,7 @@ section privateSlash
 
 /-- The weight `k` action of `GL (Fin 2) ℝ` on functions `f : ℍ → ℂ`. Invoking this directly is
 deprecated; it should always be used via the `SlashAction` instance. -/
-private def privateSlash (k : ℤ) (γ : GL (Fin 2) ℝ) (f : ℍ → ℂ) (x : ℍ) : ℂ :=
+private noncomputable def privateSlash (k : ℤ) (γ : GL (Fin 2) ℝ) (f : ℍ → ℂ) (x : ℍ) : ℂ :=
   σ γ (f (γ • x)) * |γ.det.val| ^ (k - 1) * UpperHalfPlane.denom γ x ^ (-k)
 
 -- temporary notation until the instance is built
@@ -124,7 +124,7 @@ private theorem zero_slash (k : ℤ) (A : GL (Fin 2) ℝ) : (0 : ℍ → ℂ) �
 end privateSlash
 
 /-- The weight `k` action of `GL (Fin 2) ℝ` on functions `f : ℍ → ℂ`. -/
-@[no_expose] instance : SlashAction ℤ (GL (Fin 2) ℝ) (ℍ → ℂ) where
+@[no_expose] noncomputable instance : SlashAction ℤ (GL (Fin 2) ℝ) (ℍ → ℂ) where
   map := privateSlash
   zero_slash := zero_slash
   slash_one := slash_one
@@ -154,7 +154,7 @@ theorem slash_neg (f : ℍ → ℂ) (k : ℤ) (g : GL (Fin 2) ℝ) :
     f ∣[k] (-g) = (-1) ^ k * f ∣[k] g := by
   rw [← mul_neg_one g, SlashAction.slash_mul, slash_neg_one]
 
-instance SLAction : SlashAction ℤ SL(2, ℤ) (ℍ → ℂ) :=
+noncomputable instance SLAction : SlashAction ℤ SL(2, ℤ) (ℍ → ℂ) :=
   monoidHomSlashAction (Matrix.SpecialLinearGroup.mapGL ℝ)
 
 theorem SL_slash (γ : SL(2, ℤ)) : f ∣[k] γ = f ∣[k] (γ : GL (Fin 2) ℝ) :=

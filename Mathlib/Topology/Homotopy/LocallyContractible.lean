@@ -72,8 +72,6 @@ be open is potentially strictly stronger than SLC.
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set ContinuousMap
 open scoped Topology
 

@@ -19,8 +19,6 @@ public section
 
 universe v₁ v₂ u₁ u₂
 
-noncomputable section
-
 namespace CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C]

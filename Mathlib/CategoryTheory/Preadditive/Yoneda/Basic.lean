@@ -29,8 +29,6 @@ universe v u u₁
 
 open CategoryTheory.Preadditive Opposite CategoryTheory.Functor
 
-noncomputable section
-
 namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]

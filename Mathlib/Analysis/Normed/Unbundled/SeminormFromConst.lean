@@ -39,8 +39,6 @@ SeminormFromConst, Seminorm, Nonarchimedean
 
 @[expose] public section
 
-noncomputable section
-
 open Filter
 
 open scoped Topology
@@ -50,7 +48,7 @@ section Ring
 variable {R : Type*} [CommRing R] (c : R) (f : RingSeminorm R)
 
 /-- For a ring seminorm `f` on `R` and `c ∈ R`, the sequence `n ↦ f (x * c ^ n) / (f c) ^ n`. -/
-def seminormFromConst_seq (x : R) : ℕ → ℝ := fun n ↦ f (x * c ^ n) / f c ^ n
+noncomputable def seminormFromConst_seq (x : R) : ℕ → ℝ := fun n ↦ f (x * c ^ n) / f c ^ n
 
 lemma seminormFromConst_seq_def (x : R) :
     seminormFromConst_seq c f x = fun n ↦ f (x * c ^ n) / f c ^ n := rfl
@@ -89,7 +87,7 @@ theorem seminormFromConst_le (x : R) (n : ℕ) : seminormFromConst_seq c f x n �
 
 /-- The real-valued function sending `x ∈ R` to the limit of `(f (x * c^n))/((f c)^n)`. -/
 @[deprecated "Use `seminormFromConst` directly." (since := "2026-11-18")]
-def seminormFromConst' (c : R) (f : RingSeminorm R) (x : R) : ℝ :=
+noncomputable def seminormFromConst' (c : R) (f : RingSeminorm R) (x : R) : ℝ :=
   iInf (seminormFromConst_seq c f x)
 
 /-- We prove that `seminormFromConst' c f x` is the limit of the sequence
@@ -107,7 +105,7 @@ For a ring seminorm `f` on `R` and `c ∈ R`, the ring seminorm on `R` defined a
 We leave this definition unexposed. Use the limit `tendsto_seminormFromConst` instead.
 -/
 @[no_expose]
-def seminormFromConst : RingSeminorm R :=
+noncomputable def seminormFromConst : RingSeminorm R :=
   let g x : ℝ := iInf (seminormFromConst_seq c f x)
   have hg x : Tendsto (seminormFromConst_seq c f x) atTop (𝓝 (g x)) :=
      tendsto_atTop_ciInf (seminormFromConst_seq_antitone c f x) (seminormFromConst_bddBelow c f x)
@@ -208,7 +206,7 @@ section Field
 variable {F K : Type*} [NormedField F] [Field K] [Algebra F K]
 
 /-- If `K` is a field, the function `seminormFromConst` is a `RingNorm` on `K`. -/
-def normFromConst {k : K} {g : RingSeminorm K} (hg_k : g k ≠ 0)
+noncomputable def normFromConst {k : K} {g : RingSeminorm K} (hg_k : g k ≠ 0)
     (hg_pm : IsPowMul g) : RingNorm K :=
   (seminormFromConst k g).toRingNorm (RingSeminorm.ne_zero_iff.mpr
     ⟨k, by rwa [seminormFromConst_apply_c hg_k hg_pm]⟩)
@@ -227,7 +225,8 @@ theorem normFromConst_def {k : K} {g : RingSeminorm K}
 alias seminormFromConstRingNormOfField_def := normFromConst_def
 
 /-- If `K` is a field, `seminormFromConst` applied to an `AlgebraNorm` is an `AlgebraNorm`. -/
-def algNormFromConst {k : K} {g : AlgebraNorm F K} (hg_k : g k ≠ 0) (hg_pm : IsPowMul g) :
+noncomputable def algNormFromConst {k : K} {g : AlgebraNorm F K} (hg_k : g k ≠ 0)
+    (hg_pm : IsPowMul g) :
     AlgebraNorm F K where
   __ := normFromConst hg_k hg_pm
   smul' x y := by

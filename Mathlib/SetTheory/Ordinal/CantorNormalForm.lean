@@ -34,7 +34,7 @@ For the Cantor normal form as a finitely supported function, use `Ordinal.cantor
 * Prove the basic results relating the CNF to the arithmetic operations on ordinals.
 -/
 
-public noncomputable section
+public section
 
 universe u
 
@@ -46,7 +46,7 @@ namespace Ordinal
 
 /-- Inducts on the base `b` expansion of an ordinal. -/
 @[elab_as_elim]
-def cantorRec (b : Ordinal) {motive : Ordinal → Sort*} (zero : motive 0)
+noncomputable def cantorRec (b : Ordinal) {motive : Ordinal → Sort*} (zero : motive 0)
     (ne_zero : ∀ o, o ≠ 0 → motive (o % b ^ log b o) → motive o) (o : Ordinal) : motive o :=
   if h : o = 0 then h ▸ zero else ne_zero o h (cantorRec b zero ne_zero (o % b ^ log b o))
 termination_by o
@@ -80,7 +80,7 @@ base-`b` expansion of `o`. As an example,
 We have the junk values `cantorNF 0 o = cantorNF 1 o = [(0, o)]` for `o ≠ 0`.
 -/
 @[pp_nodot]
-def cantorNF (b o : Ordinal) : List (Ordinal × Ordinal) :=
+noncomputable def cantorNF (b o : Ordinal) : List (Ordinal × Ordinal) :=
   cantorRec b [] (fun o _ ↦ ((log b o, o / b ^ log b o) :: ·)) o
 
 @[deprecated (since := "2026-11-12")]
@@ -225,7 +225,7 @@ open AList Finsupp
 /-- `cantorCoeff b o` is the finitely supported function returning the coefficient of `b ^ e` in the
 Cantor normal form of `o`, for each `e`. -/
 @[pp_nodot]
-def cantorCoeff (b o : Ordinal) : Ordinal →₀ Ordinal :=
+noncomputable def cantorCoeff (b o : Ordinal) : Ordinal →₀ Ordinal :=
   lookupFinsupp ⟨_, nodupKeys b o⟩
 
 @[deprecated (since := "2026-11-12")]
@@ -349,7 +349,7 @@ alias CNF.coeff_opow_mul_add := cantorCoeff_opow_mul_add
 `cantorEval f` evaluates a Finsupp `f : Ordinal →₀ Ordinal`, interpreted as a
 base `b` expansion on ordinals.
 -/
-def cantorEval (b : Ordinal) (f : Ordinal →₀ Ordinal) : Ordinal :=
+noncomputable def cantorEval (b : Ordinal) (f : Ordinal →₀ Ordinal) : Ordinal :=
   (f.support.sort (· ≥ ·)).foldr (fun p r ↦ b ^ p * f p + r) 0
 
 @[deprecated (since := "2026-11-12")]

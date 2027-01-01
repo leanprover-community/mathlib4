@@ -43,8 +43,6 @@ From a slightly different perspective in order to reuse material in `Topology.Un
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set
 open scoped SetRel Uniformity Topology
 
@@ -222,7 +220,7 @@ section Extend
 open scoped Classical in
 /-- Extend a uniformly continuous function `X → Y` to a function `CauchyFilter X → Y`.
 Outputs junk when `f` is not uniformly continuous. -/
-def extend (f : X → Y) : CauchyFilter X → Y :=
+noncomputable def extend (f : X → Y) : CauchyFilter X → Y :=
   if UniformContinuous f then isDenseInducing_pureCauchy.extend f
   else fun x => f (nonempty_cauchyFilter_iff.1 ⟨x⟩).some
 
@@ -369,7 +367,8 @@ theorem isDenseInducing_coe : IsDenseInducing ((↑) : X → Completion X) :=
   { (isUniformInducing_coe X).isInducing with dense := denseRange_coe }
 
 /-- The uniform bijection between a complete space and its uniform completion. -/
-def UniformCompletion.completeEquivSelf [CompleteSpace X] [T0Space X] : Completion X ≃ᵤ X :=
+noncomputable def UniformCompletion.completeEquivSelf [CompleteSpace X] [T0Space X] :
+    Completion X ≃ᵤ X :=
   AbstractCompletion.compareEquiv Completion.cPkg AbstractCompletion.ofComplete
 
 open TopologicalSpace
@@ -426,7 +425,7 @@ variable {f : X → Y}
 
 /-- "Extension" to the completion. It is defined for any map `f` but
 returns an arbitrary constant value if `f` is not uniformly continuous -/
-protected def extension (f : X → Y) : Completion X → Y :=
+protected noncomputable def extension (f : X → Y) : Completion X → Y :=
   cPkg.extend f
 
 section CompleteSpace
@@ -474,7 +473,7 @@ section Map
 variable {f : X → Y}
 
 /-- Completion functor acting on morphisms -/
-protected def map (f : X → Y) : Completion X → Completion Y :=
+protected noncomputable def map (f : X → Y) : Completion X → Completion Y :=
   cPkg.map cPkg f
 
 @[fun_prop]
@@ -508,7 +507,7 @@ theorem map_comp {g : Y → Z} {f : X → Y} (hg : UniformContinuous g) (hf : Un
   extension_map ((uniformContinuous_coe _).comp hg) hf
 
 /-- The uniform isomorphism between two completions of isomorphic uniform spaces. -/
-def mapEquiv (e : X ≃ᵤ Y) : Completion X ≃ᵤ Completion Y := cPkg.mapEquiv cPkg e
+noncomputable def mapEquiv (e : X ≃ᵤ Y) : Completion X ≃ᵤ Completion Y := cPkg.mapEquiv cPkg e
 
 @[simp]
 theorem mapEquiv_symm (e : X ≃ᵤ Y) : (mapEquiv e).symm = mapEquiv e.symm :=
@@ -526,7 +525,7 @@ section SeparationQuotientCompletion
 open SeparationQuotient in
 /-- The isomorphism between the completion of a uniform space and the completion of its separation
 quotient. -/
-def completionSeparationQuotientEquiv (X : Type u) [UniformSpace X] :
+noncomputable def completionSeparationQuotientEquiv (X : Type u) [UniformSpace X] :
     Completion (SeparationQuotient X) ≃ Completion X := by
   refine ⟨Completion.extension (lift' ((↑) : X → Completion X)),
     Completion.map SeparationQuotient.mk, fun a ↦ ?_, fun a ↦ ?_⟩
@@ -556,7 +555,7 @@ section Extension₂
 variable (f : X → Y → Z)
 
 /-- Extend a two variable map to the Hausdorff completions. -/
-protected def extension₂ (f : X → Y → Z) : Completion X → Completion Y → Z :=
+protected noncomputable def extension₂ (f : X → Y → Z) : Completion X → Completion Y → Z :=
   cPkg.extend₂ cPkg f
 
 section T0Space
@@ -580,7 +579,7 @@ end Extension₂
 section Map₂
 
 /-- Lift a two variable map to the Hausdorff completions. -/
-protected def map₂ (f : X → Y → Z) : Completion X → Completion Y → Completion Z :=
+protected noncomputable def map₂ (f : X → Y → Z) : Completion X → Completion Y → Completion Z :=
   cPkg.map₂ cPkg cPkg f
 
 @[fun_prop]

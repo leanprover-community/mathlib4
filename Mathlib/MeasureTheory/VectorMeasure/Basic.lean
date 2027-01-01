@@ -28,8 +28,6 @@ vector measures with their natural algebraic structures, and defines Dirac vecto
 
 @[expose] public section
 
-noncomputable section
-
 open Filter
 
 open scoped Topology Function -- required for scoped `on` notation
@@ -373,7 +371,7 @@ variable {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [MeasurableSpace β]
 open scoped Classical in
 /-- The Dirac vector measure with mass `v` at a point `x`. It gives mass `v` to measurable sets
 containing `x`, and `0` otherwise. -/
-def dirac (x : β) (v : M) : VectorMeasure β M where
+noncomputable def dirac (x : β) (v : M) : VectorMeasure β M where
   measureOf' s := if MeasurableSet s ∧ x ∈ s then v else 0
   empty' := by simp
   not_measurable' := by simp +contextual

@@ -31,8 +31,6 @@ Carathéodory-measurable, Carathéodory's criterion
 
 @[expose] public section
 
-noncomputable section
-
 open Set
 open scoped ENNReal Function
 

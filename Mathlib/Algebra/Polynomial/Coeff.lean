@@ -21,8 +21,6 @@ The theorems include formulas for computing coefficients, such as
 
 @[expose] public section
 
-noncomputable section
-
 open Finset AddMonoidAlgebra
 
 namespace Polynomial

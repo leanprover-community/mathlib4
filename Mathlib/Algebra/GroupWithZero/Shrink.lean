@@ -15,19 +15,18 @@ public import Mathlib.Algebra.GroupWithZero.TransferInstance
 
 public section
 
-noncomputable section
-
 universe v
 variable {M α : Type*} [Small.{v} α]
 
-instance [SemigroupWithZero α] : SemigroupWithZero (Shrink α) :=
+noncomputable instance [SemigroupWithZero α] : SemigroupWithZero (Shrink α) :=
   fast_instance% (equivShrink _).symm.semigroupWithZero
 
-instance [MulZeroClass α] : MulZeroClass (Shrink α) :=
+noncomputable instance [MulZeroClass α] : MulZeroClass (Shrink α) :=
   fast_instance% (equivShrink _).symm.mulZeroClass
 
-instance [MulZeroOneClass α] : MulZeroOneClass (Shrink α) :=
+noncomputable instance [MulZeroOneClass α] : MulZeroOneClass (Shrink α) :=
   fast_instance% (equivShrink _).symm.mulZeroOneClass
 
-instance [Monoid M] [AddCommMonoid α] [DistribMulAction M α] : DistribMulAction M (Shrink.{v} α) :=
+noncomputable instance [Monoid M] [AddCommMonoid α] [DistribMulAction M α] :
+    DistribMulAction M (Shrink.{v} α) :=
   fast_instance% Shrink.addEquiv.distribMulAction M

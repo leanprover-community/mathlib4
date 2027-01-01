@@ -91,8 +91,8 @@ deriving instance
   Archimedean, MulArchimedean, IsOrderedRing, IsStrictOrderedRing
   for NNReal
 
-noncomputable section
-deriving instance LinearOrder for NNReal
+section
+deriving noncomputable instance LinearOrder for NNReal
 end
 
 example : (0 : ℝ≥0) = ⊥ := by with_reducible_and_instances rfl

@@ -18,7 +18,7 @@ We define a Laplacian based on the sum of second derivatives formula and prove t
 thus defined is independent of the choice of basis.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe u' u v w
 
@@ -342,7 +342,7 @@ variable [CommRing R]
 
 variable (R E V₁) in
 /-- The Laplacian defined by iterated `lineDerivOp` as a continuous linear map. -/
-def laplacianCLM : V₁ →L[R] V₃ :=
+noncomputable def laplacianCLM : V₁ →L[R] V₃ :=
   ∑ i, lineDerivOpCLM R V₂ (stdOrthonormalBasis ℝ E i) ∘L
     lineDerivOpCLM R V₁ (stdOrthonormalBasis ℝ E i)
 

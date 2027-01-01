@@ -22,8 +22,6 @@ This file contains theorems relevant to big operators in finitely supported func
 
 assert_not_exists Field
 
-noncomputable section
-
 open Finset
 
 variable {α ι γ A B : Type*} [AddCommMonoid A] [AddCommMonoid B]
@@ -385,7 +383,8 @@ theorem prod_hom_add_index [AddZeroClass M] [CommMonoid N] {f g : α →₀ M}
 
 /-- The canonical isomorphism between families of additive monoid homomorphisms `α → (M →+ N)`
 and monoid homomorphisms `(α →₀ M) →+ N`. -/
-def liftAddHom [AddZeroClass M] [AddCommMonoid N] : (α → M →+ N) ≃+ ((α →₀ M) →+ N) where
+noncomputable def liftAddHom [AddZeroClass M] [AddCommMonoid N] :
+    (α → M →+ N) ≃+ ((α →₀ M) →+ N) where
   toFun F :=
     { toFun f := f.sum (F ·)
       map_zero' := Finsupp.sum_zero_index

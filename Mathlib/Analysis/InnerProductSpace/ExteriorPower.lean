@@ -35,7 +35,7 @@ via the Gram determinant formula: on decomposable elements,
   `⋀[𝕜]^n F` for a finite-dimensional subspace `F ≤ E`.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace exteriorPower
 
@@ -48,7 +48,7 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- The inner product on `⋀[ℝ]^n E` as a bilinear map. This is an implementation detail
 for constructing the `InnerProductSpace` instance and should not be used directly.
 Use `⟪·, ·⟫` instead. -/
-private def innerProductForm : ⋀[ℝ]^n E →ₗ[ℝ] ⋀[ℝ]^n E →ₗ[ℝ] ℝ :=
+private noncomputable def innerProductForm : ⋀[ℝ]^n E →ₗ[ℝ] ⋀[ℝ]^n E →ₗ[ℝ] ℝ :=
   pairingDual ℝ E n ∘ₗ map n (innerₗ E)
 
 private lemma innerProductForm_ιMulti_ιMulti (x y : Fin n → E) :
@@ -103,7 +103,8 @@ private lemma innerProductForm_self (x : ⋀[ℝ]^n E) {ι : Type*} [Fintype ι]
     innerProductForm x x = ∑ s, (b.toBasis.exteriorPower n).repr x s ^ 2 := by
   simp_rw [innerProductForm_eq_sum b, pow_two]
 
-@[no_expose] instance [FiniteDimensional ℝ E] : InnerProductSpace.Core ℝ (⋀[ℝ]^n E) where
+@[no_expose] noncomputable instance [FiniteDimensional ℝ E] :
+    InnerProductSpace.Core ℝ (⋀[ℝ]^n E) where
   inner x y := innerProductForm x y
   conj_inner_symm := innerProductForm_symm
   add_left := by simp
@@ -117,10 +118,10 @@ private lemma innerProductForm_self (x : ⋀[ℝ]^n E) {ι : Type*} [Fintype ι]
     apply Module.Basis.ext_elem ((stdOrthonormalBasis ℝ E).toBasis.exteriorPower n)
     simpa using h
 
-instance [FiniteDimensional ℝ E] : NormedAddCommGroup (⋀[ℝ]^n E) :=
+noncomputable instance [FiniteDimensional ℝ E] : NormedAddCommGroup (⋀[ℝ]^n E) :=
   InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
 
-instance [FiniteDimensional ℝ E] : InnerProductSpace ℝ (⋀[ℝ]^n E) :=
+noncomputable instance [FiniteDimensional ℝ E] : InnerProductSpace ℝ (⋀[ℝ]^n E) :=
   InnerProductSpace.ofCore _
 
 lemma inner_ιMulti_ιMulti [FiniteDimensional ℝ E] (x y : Fin n → E) :
@@ -140,7 +141,7 @@ variable {I : Type*} [Fintype I] [LinearOrder I]
 
 /-- An orthonormal basis of a finite-dimensional real inner product space `E` induces an
 orthonormal basis of `⋀[ℝ]^n E`, indexed by `n`-element subsets of the index type. -/
-def OrthonormalBasis.exteriorPower (b : OrthonormalBasis I ℝ E) (n : ℕ) :
+noncomputable def OrthonormalBasis.exteriorPower (b : OrthonormalBasis I ℝ E) (n : ℕ) :
     OrthonormalBasis (Set.powersetCard I n) ℝ (⋀[ℝ]^n E) :=
   (b.toBasis.exteriorPower n).toOrthonormalBasis <| by
     rw [orthonormal_iff_ite]

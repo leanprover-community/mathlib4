@@ -34,7 +34,7 @@ number field, units
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Units
 open scoped NumberField
@@ -171,7 +171,7 @@ instance : Finite (torsion K) := by
 instance : IsCyclic (torsion K) := isCyclic_subgroup_units _
 
 /-- The order of the torsion subgroup. -/
-def torsionOrder : ℕ := Nat.card (torsion K)
+noncomputable def torsionOrder : ℕ := Nat.card (torsion K)
 
 theorem torsionOrder_pos : 0 < torsionOrder K :=
   Nat.card_pos

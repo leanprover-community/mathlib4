@@ -88,7 +88,7 @@ open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-noncomputable section TVS
+section TVS
 /-!
 ## Definitions valid in an arbitrary topological vector space
 -/
@@ -148,7 +148,7 @@ def DifferentiableAt (f : E → F) (x : E) :=
 open scoped Classical in
 /-- If `f` has a derivative at `x` within `s`, then `fderivWithin 𝕜 f s x` is such a derivative.
 Otherwise, it is set to `0`. We also set it to be zero, if zero is one of possible derivatives. -/
-@[no_expose] def fderivWithin (f : E → F) (s : Set E) (x : E) : E →L[𝕜] F :=
+@[no_expose] noncomputable def fderivWithin (f : E → F) (s : Set E) (x : E) : E →L[𝕜] F :=
   if HasFDerivWithinAt f (0 : E →L[𝕜] F) s x
     then 0
   else if h : DifferentiableWithinAt 𝕜 f s x
@@ -159,7 +159,7 @@ alias fderivWithin_def := fderivWithin.eq_def
 
 /-- If `f` has a derivative at `x`, then `fderiv 𝕜 f x` is such a derivative. Otherwise, it is
 set to `0`. -/
-@[no_expose] def fderiv (f : E → F) (x : E) : E →L[𝕜] F :=
+@[no_expose] noncomputable def fderiv (f : E → F) (x : E) : E →L[𝕜] F :=
   fderivWithin 𝕜 f univ x
 
 /-- `DifferentiableOn 𝕜 f s` means that `f` is differentiable within `s` at any point of `s`. -/

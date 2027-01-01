@@ -36,8 +36,6 @@ mainly used in the definition of linearly disjointness.
 
 open scoped TensorProduct
 
-noncomputable section
-
 variable {R S T : Type*}
 
 section Semiring

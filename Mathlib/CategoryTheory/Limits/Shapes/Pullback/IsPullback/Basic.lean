@@ -18,8 +18,6 @@ among which the pasting lemmas
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂

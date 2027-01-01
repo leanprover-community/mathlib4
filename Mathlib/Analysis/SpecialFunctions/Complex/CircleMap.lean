@@ -24,7 +24,7 @@ This file defines the circle map $`θ ↦ c + R e^{θi}`, a parametrization of a
 -/
 
 @[expose] public section
-noncomputable section circleMap
+section circleMap
 
 open Complex Function Metric Real Set Filter
 
@@ -32,7 +32,7 @@ open scoped ComplexConjugate
 
 /-- The exponential map $`θ ↦ c + R e^{θi}`. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/
-def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
+noncomputable def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
 
 theorem circleMap_def (c : ℂ) (R : ℝ) : circleMap c R = fun (θ : ℝ) => c + R * exp (θ * I) :=
   rfl

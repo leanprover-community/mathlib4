@@ -165,8 +165,6 @@ open Metric Set Filter
 
 open scoped BoundedContinuousFunction
 
-noncomputable section
-
 namespace BoundedContinuousFunction
 
 /-- One step in the proof of the Tietze extension theorem. If `e : C(X, Y)` is a closed embedding

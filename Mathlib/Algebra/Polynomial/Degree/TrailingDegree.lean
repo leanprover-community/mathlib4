@@ -23,8 +23,6 @@ end of a polynomial
 
 @[expose] public section
 
-noncomputable section
-
 open AddMonoidAlgebra Finset
 
 namespace Polynomial

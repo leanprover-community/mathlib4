@@ -24,14 +24,14 @@ whole arc length.
 open scoped ENNReal
 open Set
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {α E : Type*} [LinearOrder α] [TopologicalSpace E] [WeakPseudoEMetricSpace E]
   (f : α → E) {a b c : α}
 
 /-- The arc length of `f` on `[a, b]` is the variation of `f` on the interval `Set.Icc a b`.
 This quantity is zero when `b ≤ a`. -/
-def arcLength (a b : α) : ℝ≥0∞ :=
+noncomputable def arcLength (a b : α) : ℝ≥0∞ :=
   eVariationOn f (Icc a b)
 
 /-- The arc length on `[a, b]` vanishes when `b ≤ a`. -/

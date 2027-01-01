@@ -20,8 +20,6 @@ In this file we define the index of a linear map and provide some basic API.
 * `LinearMap.index_comp`: the index is additive under composition.
 -/
 
-noncomputable section
-
 namespace LinearMap
 
 open Function Module
@@ -37,7 +35,7 @@ The index of a linear map with sign convention `index = dim ker - dim coker`.
 
 In the case that either the kernel or cokernel has infinite rank, the value is junk.
 -/
-public def index : ℤ := finrank R f.ker - finrank R (N ⧸ f.range)
+public noncomputable def index : ℤ := finrank R f.ker - finrank R (N ⧸ f.range)
 
 variable {f}
 

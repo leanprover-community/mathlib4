@@ -38,8 +38,6 @@ composition of partial equivs with `≫`.
 
 @[expose] public section
 
-noncomputable section
-
 variable {H : Type*}
 
 /- Notational shortcut for the composition of open partial homeomorphisms and partial equivs, i.e.,

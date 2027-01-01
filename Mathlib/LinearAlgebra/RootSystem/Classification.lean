@@ -26,17 +26,18 @@ crystallographic root system if and only if it is equivalent to one of them.
 * `RootPairing.hasDynkinType_iff`: the classification.
 -/
 
-public noncomputable section
+public section
 
 namespace DynkinType
 
 variable (t : DynkinType) (k : Type*) [Field k] [CharZero k]
 
 /-- The root system of a Dynkin type. -/
-abbrev rootSystem := t.isFiniteCartan_cartanMatrix.toRootPairing k
+noncomputable abbrev rootSystem := t.isFiniteCartan_cartanMatrix.toRootPairing k
 
 /-- The standard base of the root system of a Dynkin type. -/
-abbrev rootSystemBase : (t.rootSystem k).Base := t.isFiniteCartan_cartanMatrix.rootPairingBase k
+noncomputable abbrev rootSystemBase : (t.rootSystem k).Base :=
+  t.isFiniteCartan_cartanMatrix.rootPairingBase k
 
 instance : (t.rootSystem k).IsIrreducible :=
   t.isFiniteCartan_cartanMatrix.isIrreducible_toRootPairing k t.isIndecomposable_cartanMatrix

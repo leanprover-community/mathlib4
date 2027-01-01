@@ -60,7 +60,7 @@ cohomological definition will be provided when possible.
 class group, selmer group, unit group
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 local notation K "/" n => Units.ModPow K n
 
@@ -95,7 +95,7 @@ namespace selmerGroup
 theorem monotone (hS : S ≤ S') : K⟮S, n⟯ ≤ K⟮S', n⟯ := fun _ hx v => hx v ∘ mt (@hS v)
 
 /-- The multiplicative `v`-adic valuations on `K⟮S, n⟯` for all `v ∈ S`. -/
-def valuation : K⟮S, n⟯ →* S → Multiplicative (ZMod n) where
+noncomputable def valuation : K⟮S, n⟯ →* S → Multiplicative (ZMod n) where
   toFun x v := (v : HeightOneSpectrum R).unitValuationMod n (x : K/n)
   map_one' := funext fun _ => map_one _
   map_mul' x y := by simp only [Subgroup.coe_mul, map_mul]; rfl

@@ -49,7 +49,7 @@ This file shows that, for this structure, if `f` satisfies a certain condition
 smooth manifold, local homeomorphism, charted space
 -/
 
-public noncomputable section
+public section
 
 open scoped ContDiff Manifold Topology
 

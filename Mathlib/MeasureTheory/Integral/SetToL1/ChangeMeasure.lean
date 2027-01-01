@@ -18,8 +18,6 @@ measures.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped Topology NNReal
 
 open Set Filter TopologicalSpace ENNReal

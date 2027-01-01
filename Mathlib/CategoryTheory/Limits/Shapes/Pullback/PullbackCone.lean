@@ -78,7 +78,7 @@ Interaction with `CommSq`:
 
 @[expose] public section
 
-noncomputable section
+section
 
 universe w v₁ v₂ v u u₂
 

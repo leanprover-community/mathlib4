@@ -60,8 +60,6 @@ The following gist contains some code sketches in that direction.
 
 public section
 
-noncomputable section
-
 universe u v
 
 open Polynomial IsLocalRing Function List
