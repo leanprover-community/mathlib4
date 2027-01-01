@@ -228,7 +228,7 @@ lemma MeasureTheory.MemLp.memLp_liftIoc {T : ℝ} [hT : Fact (0 < T)] {t : ℝ} 
       MemLp (AddCircle.liftIoc T t f) p := by
   simp only [AddCircle.liftIoc, Set.domRestrict_def, Function.comp_def]
   apply hLp.comp_measurePreserving
-  refine .comp (measurePreserving_subtypeVal measurableSet_Ioc) ?_
+  refine .comp (measurePreserving_subtypeVal measurableSet_Ioc.nullMeasurableSet) ?_
   exact AddCircle.measurePreserving_equivIoc T
 
 namespace UnitAddCircle

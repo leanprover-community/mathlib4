@@ -43,7 +43,7 @@ lemma volume_apply {s : Set I} : volume s = volume (Subtype.val '' s) :=
   measurableEmbedding_subtypeVal.comap_apply ..
 
 lemma measurePreserving_subtypeVal : MeasurePreserving ((↑) : I → ℝ) volume (volume.restrict I) :=
-  MeasureTheory.measurePreserving_subtypeVal measurableSet_Icc
+  MeasureTheory.measurePreserving_subtypeVal measurableSet_Icc.nullMeasurableSet
 
 @[deprecated (since := "2026-11-10")] alias measurePreserving_coe := measurePreserving_subtypeVal
 
