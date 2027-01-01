@@ -643,6 +643,10 @@ instance Bool.instLocallyFiniteOrder : LocallyFiniteOrder Bool where
   finset_mem_Ioc a b x := by decide +revert
   finset_mem_Ioo a b x := by decide +revert
 
+@[to_dual]
+instance Bool.instLocallyFiniteOrderTop : LocallyFiniteOrderTop Bool :=
+  inferInstance
+
 instance : Subsingleton (LocallyFiniteOrder α) :=
   Subsingleton.intro fun h₀ h₁ => by
     obtain ⟨h₀_finset_Icc, h₀_finset_Ico, h₀_finset_Ioc, h₀_finset_Ioo,
