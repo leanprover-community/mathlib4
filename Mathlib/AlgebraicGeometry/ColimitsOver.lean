@@ -49,7 +49,6 @@ namespace ColimitGluingData
 
 variable {D} {𝒰} (d : ColimitGluingData D 𝒰)
 
-include d in
 lemma hom_ext {i : 𝒰.I₀} {T : Scheme.{u}} {Y : P.Over ⊤ T} (t : 𝒰.X i ⟶ T)
     {g h : (d.cocone i).pt.left ⟶ Y.left} (hg : g ≫ Y.hom = (d.cocone i).pt.hom ≫ t)
     (hh : h ≫ Y.hom = (d.cocone i).pt.hom ≫ t)
