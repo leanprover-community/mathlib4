@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 
 import Mathlib.LinearAlgebra.Matrix.Determinant.Misc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regulator of a number field
 
@@ -38,16 +35,13 @@ number field, units, regulator
 
 @[expose] public section
 
-open scoped NumberField
-
 noncomputable section
 
 namespace NumberField.Units
 
 variable (K : Type*) [Field K]
 
-open MeasureTheory NumberField.InfinitePlace Module Submodule
-  NumberField NumberField.Units.dirichletUnitTheorem
+open MeasureTheory NumberField.InfinitePlace Module Submodule NumberField.Units.dirichletUnitTheorem
 
 variable [NumberField K]
 
@@ -92,7 +86,7 @@ theorem basisOfIsMaxRank_apply {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank
 theorem span_basisOfIsMaxRank {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u) :
     (span ℤ (Set.range (basisOfIsMaxRank hu))).toAddSubgroup =
       AddSubgroup.map (logEmbedding K) (Subgroup.closure (Set.range u)).toAddSubgroup := by
-  rw [Subgroup.toAddSubgroup_closure, AddMonoidHom.map_closure, ← span_int_eq_addSubgroupClosure]
+  rw [Subgroup.toAddSubgroup_closure, AddSubgroup.map_closure, ← span_int_eq_addSubgroupClosure]
   congr; ext; simp
 
 theorem finiteIndex_iff_sup_torsion_finiteIndex (s : Subgroup (𝓞 K)ˣ) :
@@ -122,7 +116,7 @@ theorem isMaxRank_iff_closure_finiteIndex {u : Fin (rank K) → (𝓞 K)ˣ} :
         _ (logEmbeddingEquiv K).toAddEquiv, Set.range_comp, ← LinearEquiv.coe_toLinearMap,
       ← map_span (logEmbeddingEquiv K).toLinearMap,
       map_toAddSubgroup, span_int_eq_addSubgroupClosure,
-      MonoidHom.map_closure, toAddSubgroup_closure, Set.range_comp, Set.range_comp,
+      map_closure, toAddSubgroup_closure, Set.range_comp, Set.range_comp,
       QuotientGroup.coe_mk', ← Equiv.image_symm_eq_preimage]
     rfl
   have h₂ : DiscreteTopology
@@ -130,7 +124,7 @@ theorem isMaxRank_iff_closure_finiteIndex {u : Fin (rank K) → (𝓞 K)ˣ} :
     rw [← SetLike.isDiscrete_iff_discreteTopology]
     refine (inferInstance : DiscreteTopology (unitLattice K)).isDiscrete.mono ?_
     rw [SetLike.coe_subset_coe, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     exact ⟨Additive.ofMul (u i), mem_top, rfl⟩
   rw [finiteIndex_iff_sup_torsion_finiteIndex, finiteIndex_iff, h₁, finiteQuotient_iff,
     unitLattice_rank, ← Set.finrank, IsMaxRank, linearIndependent_iff_card_eq_finrank_span,

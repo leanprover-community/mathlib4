@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Localization.NumDen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rational root theorem and integral root theorem
 
@@ -30,8 +27,6 @@ Finally, we use this to show unique factorization domains are integrally closed.
 -/
 
 public section
-
-open scoped Polynomial
 
 section ScaleRoots
 
@@ -64,13 +59,12 @@ variable [Algebra A K] [IsFractionRing A K]
 
 open IsFractionRing IsLocalization Polynomial UniqueFactorizationMonoid
 
-/-- **Rational root theorem** part 1:
+/-- *Rational root theorem* part 1:
 if `r : f.codomain` is a root of a polynomial over the ufd `A`,
 then the numerator of `r` divides the constant coefficient -/
 theorem num_dvd_of_is_root {p : A[X]} {r : K} (hr : aeval r p = 0) : num A r ∣ p.coeff 0 := by
   suffices num A r ∣ (scaleRoots p (den A r)).coeff 0 by
     simp only [coeff_scaleRoots] at this
-    have inst := Classical.propDecidable
     by_cases hr : num A r = 0
     · simp_all [nonZeroDivisors.coe_ne_zero]
     · refine dvd_of_dvd_mul_left_of_no_prime_factors hr ?_ this
@@ -109,7 +103,7 @@ theorem den_dvd_of_is_root {p : A[X]} {r : K} (hr : aeval r p = 0) :
     zero_mul]
   exact dvd_zero _
 
-/-- **Integral root theorem**:
+/-- *Integral root theorem*:
 if `r : f.codomain` is a root of a monic polynomial over the ufd `A`,
 then `r` is an integer -/
 theorem isInteger_of_is_root_of_monic {p : A[X]} (hp : Monic p) {r : K} (hr : aeval r p = 0) :

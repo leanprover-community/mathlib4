@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Long exact sequence for sheaf cohomology
 
@@ -76,8 +73,6 @@ noncomputable abbrev longSequence (h : n₀ + 1 = n₁ := by lia) :
     ComposableArrows AddCommGrpCat.{w'} 5 := ComposableArrows.mk₅
   (ofHom (map S.f n₀)) (ofHom (map S.g n₀)) (ofHom (δ hS n₀ n₁ h))
   (ofHom (map S.f n₁)) (ofHom (map S.g n₁))
-
-open ComposableArrows
 
 theorem longSequence_exact : (longSequence hS n₀ n₁ h).Exact :=
   Ext.covariantSequence_exact _ hS n₀ n₁ h

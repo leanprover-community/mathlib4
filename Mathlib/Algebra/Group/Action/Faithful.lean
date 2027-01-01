@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Faithful group actions
 
@@ -34,7 +31,7 @@ public section
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
+open Function (Injective)
 
 variable {M G α : Type*}
 

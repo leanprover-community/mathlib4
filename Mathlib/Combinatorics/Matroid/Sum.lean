@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Map
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums of matroids
 
@@ -64,7 +61,7 @@ protected def sigma (M : (i : ι) → Matroid (α i)) : Matroid ((i : ι) × α 
     choose Bs hBs using fun i ↦ (h i).exists_isBase_superset
     refine ⟨univ.sigma Bs, fun i ↦ by simpa using (hBs i).1, ?_⟩
     rw [← univ_sigma_preimage_mk I]
-    refine sigma_mono rfl.subset fun i ↦ (hBs i).2
+    exact sigma_mono subset_rfl fun i ↦ (hBs i).2
 
   exists_isBase := by
     choose B hB using fun i ↦ (M i).exists_isBase
@@ -127,7 +124,7 @@ protected def sigma (M : (i : ι) → Matroid (α i)) : Matroid ((i : ι) × α 
     intro j
     obtain (rfl | hij) := eq_or_ne i j
     · rwa [sigma_mk_preimage_image_eq_self, union_eq_self_of_subset_left hII₀]
-    rw [sigma_mk_preimage_image' hij, union_empty]
+    rw [sigma_mk_preimage_image hij, union_empty]
     apply hI
   · exact fun i ↦ by simpa using preimage_mono (f := Sigma.mk i) h'
   · exact fun ⟨i, x⟩ hx ↦ by simpa using hIX i hx
@@ -222,11 +219,12 @@ end disjointSigma
 
 section Sum
 
-variable {α : Type u} {β : Type v} {M N : Matroid α}
+variable {α : Type u} {β : Type v}
 
 /-- The sum of two matroids as a matroid on the sum type. -/
 protected def sum (M : Matroid α) (N : Matroid β) : Matroid (α ⊕ β) :=
-  let S := Matroid.sigma (Bool.rec (M.mapEquiv Equiv.ulift.symm) (N.mapEquiv Equiv.ulift.symm))
+  let S := Matroid.sigma fun b ↦
+    Bool.casesOn b (M.mapEquiv Equiv.ulift.symm) (N.mapEquiv Equiv.ulift.symm)
   let e := Equiv.sumEquivSigmaBool (ULift.{v} α) (ULift.{u} β)
   (S.mapEquiv e.symm).mapEquiv (Equiv.sumCongr Equiv.ulift Equiv.ulift)
 

@@ -11,9 +11,6 @@ public import Mathlib.Data.Fin.Rev
 public import Mathlib.Order.Heyting.Basic
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Fin n` forms a bounded linear order
 
@@ -44,7 +41,7 @@ This file expands on the development in the core library.
 
 assert_not_exists Monoid
 
-open Function Nat Set
+open Function Nat
 
 namespace Fin
 variable {m n : ℕ}

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 public import Mathlib.Tactic.CategoryTheory.BicategoryCoherence
 public import Mathlib.Tactic.CategoryTheory.MonoidalComp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A `coherence` tactic for monoidal categories
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Tactic.Positivity.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered algebras
 
@@ -94,7 +91,7 @@ end Nontrivial
 end ZeroLEOneClass
 
 namespace Mathlib.Meta.Positivity
-open Lean Qq
+open Qq
 
 /-- Extension for `algebraMap`. -/
 @[positivity algebraMap _ _ _]

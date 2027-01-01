@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Tactic.Measurability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of the complex `log` function
 -/
@@ -21,10 +18,6 @@ set_option doc.verso.suggestions false
 public section
 
 assert_not_exists IsConformalMap Conformal
-
-open Set
-
-open scoped Real Topology
 
 namespace Complex
 
@@ -60,8 +53,6 @@ end Complex
 section LogDeriv
 
 open Complex
-
-open scoped Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 

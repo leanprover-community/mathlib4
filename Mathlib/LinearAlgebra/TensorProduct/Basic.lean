@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Defs
 public import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Universal property of the tensor product
 
@@ -29,16 +26,15 @@ bilinear, tensor, tensor product
 
 section Semiring
 
-variable {R R₂ R₃ R' : Type*}
-variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃] [Monoid R']
+variable {R R₂ R₃ : Type*}
+variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃]
 variable {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
-variable {A M N P Q S : Type*}
+variable {M N P Q : Type*}
 variable {P₂ P₃ : Type*}
-variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q] [AddCommMonoid S]
+variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q]
 variable [AddCommMonoid P₂]
 variable [AddCommMonoid P₃]
-variable [DistribMulAction R' M]
-variable [Module R M] [Module R N] [Module R S]
+variable [Module R M] [Module R N]
 variable [Module R₂ P₂]
 variable [Module R₃ P₃]
 
@@ -65,12 +61,11 @@ def liftAddHom (f : M →+ N →+ P)
       match x, y, hxy with
       | _, _, .of_zero_left n =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero,
-          AddMonoidHom.zero_apply]
+          zero_apply]
       | _, _, .of_zero_right m =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero]
       | _, _, .of_add_left m₁ m₂ n =>
-        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add,
-          AddMonoidHom.add_apply]
+        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add, add_apply]
       | _, _, .of_add_right m n₁ n₂ =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add]
       | _, _, .of_smul s m n =>
@@ -260,10 +255,9 @@ theorem ext_fourfold'' {φ ψ : M ⊗[R] (N ⊗[R] P) ⊗[R] Q →ₛₗ[σ₁�
 
 end UniversalProperty
 
-variable {M N}
 section
 
-variable (R M N)
+variable (R)
 
 /-- The tensor product of modules is commutative, up to linear equivalence. -/
 protected def comm : M ⊗[R] N ≃ₗ[R] N ⊗[R] M :=
@@ -374,15 +368,11 @@ end Semiring
 section Ring
 
 variable {R : Type*} [CommSemiring R]
-variable {M : Type*} {N : Type*} {P : Type*} {S : Type*}
+variable {M : Type*} {N : Type*} {P : Type*}
 variable [AddCommGroup M] [AddCommMonoid N] [AddCommGroup P]
 variable [Module R M] [Module R N] [Module R P]
 
 namespace TensorProduct
-
-open TensorProduct
-
-open LinearMap
 
 variable (R) in
 /-- Auxiliary function to defining negation multiplication on tensor product. -/

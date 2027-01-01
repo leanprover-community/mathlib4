@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Internal hom in functor categories
 
@@ -19,14 +16,15 @@ which is a proxy for the "internal hom" functor Hom(F ⊗ coyoneda(-), G). This 
 that the functor category `C ⥤ D` is enriched over `C ⥤ Type max v' v u`. This is also useful
 for showing that `C ⥤ Type max w v u` is monoidal closed.
 
-See `Mathlib/CategoryTheory/Closed/FunctorToTypes.lean`.
+See `Mathlib/CategoryTheory/Monoidal/Closed/FunctorToTypes.lean`.
 -/
 
 @[expose] public section
 
 universe w v' v u u'
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
+open scoped MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
@@ -101,7 +99,7 @@ def homObjFunctor : (C ⥤ Type w)ᵒᵖ ⥤ Type (max w v' u) where
 
 /-- Composition of `homObjFunctor` with the co-Yoneda embedding, i.e. Hom(F ⊗ coyoneda(-), G).
 When `F G : C ⥤ Type max v' v u`, this is the internal hom of `F` and `G`: see
-`Mathlib/CategoryTheory/Closed/FunctorToTypes.lean`. -/
+`Mathlib/CategoryTheory/Monoidal/Closed/FunctorToTypes.lean`. -/
 abbrev functorHom (F G : C ⥤ D) : C ⥤ Type (max v' v u) :=
   coyoneda.rightOp ⋙ homObjFunctor.{v} F G
 

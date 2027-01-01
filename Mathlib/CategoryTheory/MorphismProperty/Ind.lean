@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.ObjectProperty.Ind
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Limits.Preserves.Over
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ind and pro-properties
 
@@ -45,7 +42,7 @@ universe w v u
 
 namespace CategoryTheory.MorphismProperty
 
-open Limits Opposite
+open Limits
 
 variable {C : Type u} [Category.{v} C] (P : MorphismProperty C)
 

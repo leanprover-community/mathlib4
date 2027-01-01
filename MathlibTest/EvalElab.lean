@@ -5,6 +5,9 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Tactic.Eval
 public import Mathlib.Util.Qq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 #guard_expr eval% 2^10 =ₛ 1024
 
 #guard_expr (eval% 2^10 : Int) =ₛ (1024 : Int)

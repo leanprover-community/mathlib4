@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct limit of rings, and fields
 
@@ -124,8 +121,6 @@ theorem induction_on [Nonempty ι] [IsDirectedOrder ι] {C : DirectLimit G f →
 
 variable (P : Type*) [CommRing P]
 
-open FreeCommRing
-
 variable (G f) in
 /-- The universal property of the direct limit: maps from the components to another ring
 that respect the directed system structure (i.e. make some diagram commute) give rise
@@ -177,7 +172,7 @@ section OfZeroExact
 
 variable (f' : ∀ i j, i ≤ j → G i →+* G j)
 variable [DirectedSystem G fun i j h ↦ f' i j h] [IsDirectedOrder ι]
-variable (G f)
+variable (G)
 
 open _root_.DirectLimit in
 /-- The direct limit constructed as a quotient of the free commutative ring is isomorphic to
@@ -264,25 +259,25 @@ family of equivalences `eᵢ : Gᵢ ≅ G'ᵢ` such that `e ∘ f = f' ∘ e` in
 `lim G ⟶ lim G'`.
 -/
 def congr (e : (i : ι) → G i ≃+* G' i)
-    (he : ∀ i j h, (e j : G j →+* G' j).comp (f i j h) = (f' i j h).comp (e i)) :
+    (he : ∀ i j h, (e j).toRingHom.comp (f i j h) = (f' i j h).comp (e i).toRingHom) :
     DirectLimit G (fun _ _ h ↦ f _ _ h) ≃+* DirectLimit G' fun _ _ h ↦ f' _ _ h :=
   RingEquiv.ofRingHom
-    (map (fun i ↦ e i) he)
-    (map (fun i ↦ (e i).symm) fun i j h ↦ DFunLike.ext _ _ fun x ↦ by
+    (map (fun i ↦ (e i).toRingHom) he)
+    (map (fun i ↦ (e i).symm.toRingHom) fun i j h ↦ DFunLike.ext _ _ fun x ↦ by
       have eq1 := congr($(he i j h) ((e i).symm x))
-      simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply,
+      simp only [RingHom.coe_comp, RingEquiv.coe_toRingHom, Function.comp_apply,
         RingEquiv.apply_symm_apply] at eq1 ⊢
       simp [← eq1])
     (by simp [map_comp]) (by simp [map_comp])
 
 lemma congr_apply_of (e : (i : ι) → G i ≃+* G' i)
-    (he : ∀ i j h, (e j : G j →+* G' j).comp (f i j h) = (f' i j h).comp (e i))
+    (he : ∀ i j h, (e j).toRingHom.comp (f i j h) = (f' i j h).comp (e i).toRingHom)
     {i : ι} (g : G i) :
     congr e he (of G _ i g) = of G' (fun _ _ h ↦ f' _ _ h) i (e i g) :=
   map_apply_of _ he _
 
 lemma congr_symm_apply_of (e : (i : ι) → G i ≃+* G' i)
-    (he : ∀ i j h, (e j : G j →+* G' j).comp (f i j h) = (f' i j h).comp (e i))
+    (he : ∀ i j h, (e j).toRingHom.comp (f i j h) = (f' i j h).comp (e i).toRingHom)
     {i : ι} (g : G' i) :
     (congr e he).symm (of G' _ i g) = of G (fun _ _ h ↦ f _ _ h) i ((e i).symm g) := by
   simp [congr]

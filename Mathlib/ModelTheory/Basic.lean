@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.SetTheory.Cardinal.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basics on First-Order Structures
 
@@ -39,9 +36,9 @@ structures.
 
 For the Flypitch project:
 
-- {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+* {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
   hypothesis_]
-- {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+* {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
   the continuum hypothesis_]
 -/
 
@@ -803,7 +800,7 @@ end FirstOrder
 
 namespace Equiv
 
-open FirstOrder FirstOrder.Language FirstOrder.Language.Structure
+open FirstOrder FirstOrder.Language.Structure
 
 variable {L : Language} {M : Type*} {N : Type*} [L.Structure M]
 

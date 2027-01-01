@@ -10,9 +10,6 @@ public import Mathlib.SetTheory.ZFC.Cardinal
 public import Mathlib.SetTheory.ZFC.Class
 public import Mathlib.SetTheory.ZFC.Rank
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Von Neumann ordinals
 
@@ -32,7 +29,7 @@ under `∈`.
 
 universe u
 
-variable {x y z w : ZFSet.{u}}
+variable {x y z : ZFSet.{u}}
 
 open Set
 
@@ -400,7 +397,7 @@ noncomputable def _root_.Ordinal.toZFSetIso : Ordinal ≃o {x // ZFSet.IsOrdinal
   map_rel_iff' {a b} := by simp
 
 open scoped ZFClass in
-/-- The **Burali-Forti paradox**: ordinals form a proper class. -/
+/-- The *Burali-Forti paradox*: ordinals form a proper class. -/
 theorem isOrdinal_notCMem_univ : {x | IsOrdinal x} ᶜ∉ univ := by
   rintro ⟨x, hx, -⟩
   suffices IsOrdinal x by

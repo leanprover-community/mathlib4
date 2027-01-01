@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Tactic.Polynomial.Core
 
-import Mathlib.Algebra.Polynomial.EraseLead
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A list of coefficients of a polynomial
 
@@ -119,7 +114,7 @@ theorem coeffList_monomial {x : R} (hx : x ≠ 0) (n : ℕ) :
     (monomial n x).coeffList = x :: List.replicate n 0 := by
   have h := mt (Polynomial.monomial_eq_zero_iff x n).mp hx
   apply List.ext_get (by classical simp [hx])
-  rintro (_ | k) _ h₁
+  rintro (- | k) - h₁
   · exact (coeffList_eq_cons_leadingCoeff h).rec (by simp_all)
   · rw [List.length_cons, List.length_replicate] at h₁
     have : ((monomial n) x).natDegree.succ = n + 1 := by
@@ -150,7 +145,7 @@ theorem coeffList_eraseLead (h : P ≠ 0) :
     lia
   rw [← hn2]; clear hn2
   apply List.ext_getElem?
-  rintro (_ | k)
+  rintro (- | k)
   · obtain ⟨w, h⟩ := (coeffList_eq_cons_leadingCoeff h)
     simp_all
   simp only [coeffList, List.map_reverse]

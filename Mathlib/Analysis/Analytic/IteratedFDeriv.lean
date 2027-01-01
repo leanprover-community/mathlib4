@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The iterated derivative of an analytic function
 
@@ -51,7 +48,7 @@ analyticity, for ease of use.
 
 @[expose] public section
 
-open scoped ENNReal Topology ContDiff
+open scoped ENNReal ContDiff
 open Equiv Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

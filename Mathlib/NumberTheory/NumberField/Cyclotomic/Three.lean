@@ -25,13 +25,17 @@ and `λ = η - 1`.
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called _Kummer's lemma_ (see for example [washington_cyclotomic],
-Theorem 5.36).
+This is a special case of the so-called _Kummer's lemma_ (see for example
+{cite "washington_cyclotomic"}[Washington 1997], Theorem 5.36).
+
+## References
+
+* {cite "washington_cyclotomic"}[L. C. Washington, _Introduction to cyclotomic fields_]
 -/
 
 public section
 
-open NumberField Units InfinitePlace nonZeroDivisors Polynomial
+open NumberField Units InfinitePlace
 
 namespace IsCyclotomicExtension.Rat.Three
 
@@ -180,7 +184,7 @@ lemma lambda_dvd_mul_sub_one_mul_sub_eta_add_one : λ ∣ x * (x - 1) * (x - (η
 lemma lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one {x : 𝓞 K} (h : λ ∣ x - 1) :
     λ ^ 4 ∣ x ^ 3 - 1 := by
   obtain ⟨y, hy⟩ := h
-  have : x ^ 3 - 1 = λ ^ 3 * (y * (y - 1) * (y - (η + 1))) := by
+  have : x ^ 3 - 1 = λ ^ 3 * (y * (y - 1) * (y - (η + 1))) :=
     calc _ = (x - 1) * (x - 1 - λ) * (x - 1 - λ * (η + 1)) := by
           simp only [coe_eta, cube_sub_one_eq_mul hζ x]; ring
     _ = _ := by rw [hy]; ring

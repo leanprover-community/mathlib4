@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.SemidirectProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Actions as functors and as categories
 
@@ -26,7 +23,7 @@ where M is a group, this category is a groupoid -- the _action groupoid_.
 
 @[expose] public section
 
-open MulAction SemidirectProduct
+open MulAction
 
 namespace CategoryTheory
 

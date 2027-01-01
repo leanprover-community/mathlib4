@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The convolution monoid.
 
@@ -21,7 +18,7 @@ When `M : Comon C` and `N : Mon C`, the morphisms `M.X ⟶ N.X` form a monoid (i
 universe v₁ u₁
 namespace CategoryTheory
 open MonoidalCategory
-open MonObj ComonObj
+open scoped MonObj ComonObj
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
 /-- A morphism equipped with the convolution operations when its source is a comonoid and its

@@ -7,9 +7,6 @@ module
 
 public meta import Mathlib.Tactic.Inclusion.Core.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `inclusion` tactic
 
@@ -281,7 +278,7 @@ The rules for `HypothesisOp`s are:
 
 public meta section
 
-open Lean Meta Elab Tactic
+open Lean Elab Tactic
 open Lean.Parser.Tactic
 
 namespace Inclusion

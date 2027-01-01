@@ -10,9 +10,6 @@ public meta import Std.Time.Format
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `#deprecate to` -- a deprecation tool
 
@@ -47,7 +44,7 @@ public meta section
 
 namespace Mathlib.Tactic.DeprecateTo
 
-open Lean Elab Term Command
+open Lean Elab Command
 
 /-- Produce the syntax for the command `@[deprecated (since := "YYYY-MM-DD")] alias n := id`. -/
 def mkDeprecationStx (id : TSyntax `ident) (n : Name) (date : Option String := none) :

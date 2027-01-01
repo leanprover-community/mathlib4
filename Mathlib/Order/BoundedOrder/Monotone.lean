@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Monotone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monotone functions on bounded orders
 -/
@@ -18,8 +15,6 @@ set_option doc.verso.suggestions false
 public section
 
 assert_not_exists SemilatticeSup
-
-open Function OrderDual
 
 universe u v
 

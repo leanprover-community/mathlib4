@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.BialgCat.Monoidal
 public import Mathlib.Algebra.Category.HopfAlgCat.Basic
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal structure on the category of Hopf algebras
 
@@ -27,7 +24,8 @@ the existing monoidal structure on `BialgCat`.
 universe u
 
 namespace HopfAlgCat
-open CategoryTheory TensorProduct
+open CategoryTheory
+open scoped TensorProduct
 
 variable (R : Type u) [CommRing R]
 

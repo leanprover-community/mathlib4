@@ -12,9 +12,6 @@ public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
 public import Mathlib.Tactic.DeclarationNames
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linters for Mathlib
 
@@ -86,7 +83,7 @@ public register_option linter.dupNamespace : Bool := {
 
 namespace DupNamespaceLinter
 
-open Lean Parser Elab Command Meta Linter
+open Lean Linter
 
 @[inherit_doc linter.dupNamespace]
 def dupNamespace : Linter where run := withSetOptionIn fun stx ↦ do

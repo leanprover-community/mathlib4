@@ -11,9 +11,6 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators and `Fin`
 
@@ -164,7 +161,7 @@ theorem prod_univ_add {a b : ℕ} (f : Fin (a + b) → M) :
   rw [Fintype.prod_equiv finSumFinEquiv.symm f fun i => f (finSumFinEquiv.toFun i)]
   · apply Fintype.prod_sum_type
   · intro x
-    simp only [Equiv.toFun_as_coe, Equiv.apply_symm_apply]
+    simp
 
 @[to_additive]
 theorem prod_trunc {a b : ℕ} (f : Fin (a + b) → M) (hf : ∀ j : Fin b, f (natAdd a j) = 1) :
@@ -459,7 +456,7 @@ theorem prod_prod_eq_prod_triangle_mul (f : Fin (n + 1) → Fin n → M) :
     apply Finset.prod_comm'
     simp
   _ = ∏ i : Fin n, ∏ j ≥ i, (f i.castSucc j * f j.succ i) := by
-    simp only [Finset.prod_mul_distrib]
+    simp [Finset.prod_mul_distrib]
 
 end CommMonoid
 
@@ -629,7 +626,7 @@ def finPiFinEquiv {m : ℕ} {n : Fin m → ℕ} : (∀ i : Fin m, Fin (n i)) ≃
       rw [Fin.prod_univ_castSucc, Fin.sum_univ_castSucc]
       suffices
         ∀ (n : Fin m → ℕ) (nn : ℕ) (f : ∀ i : Fin m, Fin (n i)) (fn : Fin nn),
-          ((∑ i : Fin m, ↑(f i) * ∏ j : Fin i, n (Fin.castLE i.prop.le j)) + ↑fn * ∏ j, n j) <
+          ((∑ i : Fin m, ↑(f i) * ∏ j : Fin i, n (Fin.castLE i.isLt.le j)) + ↑fn * ∏ j, n j) <
             (∏ i : Fin m, n i) * nn by
         solve_by_elim
       intro n nn f fn

@@ -9,9 +9,6 @@ public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
 
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gaussian processes
 
@@ -38,7 +35,7 @@ open MeasureTheory Finset
 
 namespace ProbabilityTheory.IsGaussianProcess
 
-variable {S T Ω E F : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : T → Ω → E}
+variable {S T Ω E : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : T → Ω → E}
 
 section Basic
 

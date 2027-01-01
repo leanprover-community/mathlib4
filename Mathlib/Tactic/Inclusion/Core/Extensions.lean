@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.Inclusion.Core.DiscrTreeExt
 public meta import Mathlib.Tactic.Inclusion.Core.Types
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Environment extensions for the `inclusion` tactic
 
@@ -19,7 +16,7 @@ This file defines the environment extensions used in the `inclusion` tactic.
 
 public meta section
 
-open Lean Meta DiscrTreeExt
+open Lean DiscrTreeExt
 
 namespace Inclusion
 

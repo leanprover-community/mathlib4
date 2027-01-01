@@ -11,9 +11,6 @@ public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Abelian varieties
 
@@ -31,9 +28,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-variable {K : Type u} [Field K] {X : Scheme.{u}}
+variable {K : Type u} [Field K]
 
-open MonoidalCategory CartesianMonoidalCategory MonObj
+open CartesianMonoidalCategory MonObj
+open scoped MonoidalCategory
 
 instance (G : Over (Spec (.of K))) [GrpObj G] : IsClosedImmersion η[G].left :=
   isClosedImmersion_of_comp_eq_id (Y := Spec (.of K)) G.hom η[G].left (by simp)
@@ -48,7 +46,6 @@ theorem isCommMonObj_of_isProper_of_isIntegral_tensorObj_of_isAlgClosed [IsAlgCl
   have : Nonempty G.left := ⟨η[G].left point⟩
   have : IsProper (G ⊗ G).hom := by dsimp; infer_instance
   have : JacobsonSpace (G ⊗ G).left := LocallyOfFiniteType.jacobsonSpace (Y := Spec _) (G ⊗ G).hom
-  have : Surjective G.hom := ⟨Function.surjective_to_subsingleton (α := G.left) (β := Spec _) _⟩
   have : IsProper (fst G G).left := by dsimp; infer_instance
   have : Surjective (fst G G).left := by dsimp; infer_instance
   have : IsProper ((GrpObj.commutator G).left ≫ G.hom) := by rw [Over.w]; infer_instance
@@ -65,7 +62,7 @@ theorem isCommMonObj_of_isProper_of_isIntegral_tensorObj_of_isAlgClosed [IsAlgCl
     rw [Set.image_subset_iff, ← Set.sdiff_eq_empty, ← Set.not_nonempty_iff_eq_empty]
     intro H
     obtain ⟨c₀, ⟨hc₁, hc₂⟩, hc₃⟩ := nonempty_inter_closedPoints H <| by
-      rw [Set.sdiff_eq_compl_inter, ← Set.image_singleton, ← Set.image_singleton];
+      rw [Set.sdiff_eq_compl_inter, ← Set.image_singleton, ← Set.image_singleton]
       refine (IsOpen.isLocallyClosed ?_).inter (IsClosed.isLocallyClosed ?_)
       · exact (((lift η[G] η[G]).left.isClosedMap _ hpoint).preimage γ.left.continuous).isOpen_compl
       · exact (η[G].left.isClosedMap _ hpoint).preimage (fst G G).left.continuous

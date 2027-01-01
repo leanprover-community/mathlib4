@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Fourier multiplier on Schwartz functions and tempered distributions
 
 We define a Fourier multiplier as continuous linear maps on Schwartz functions and tempered
@@ -39,8 +36,6 @@ variable {ι 𝕜 E F : Type*}
 namespace SchwartzMap
 
 /-! ## Schwartz functions -/
-
-open scoped SchwartzMap
 
 variable [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedAddCommGroup F]
@@ -99,14 +94,14 @@ theorem fourierMultiplierCLM_compL_fourierMultiplierCLM {g₁ g₂ : E → 𝕜}
   ext1 f
   simp [fourierMultiplierCLM_fourierMultiplierCLM_apply hg₁ hg₂]
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (‖·‖ ^ 2) f := by
@@ -200,14 +195,14 @@ theorem fourierMultiplierCLM_toTemperedDistributionCLM_eq {g : E → ℂ}
 
 end embedding
 
-open LineDeriv Real
+open scoped LineDeriv Real
 
 theorem lineDeriv_eq_fourierMultiplierCLM (m : E) (f : 𝓢'(E, F)) :
     ∂_{m} f = (2 * π * Complex.I) • fourierMultiplierCLM F (inner ℝ · m) f := by
   rw [fourierMultiplierCLM_apply, ← FourierTransform.fourierInv_smul, ← fourier_lineDerivOp_eq,
     FourierTransform.fourierInv_fourier_eq]
 
-open Laplacian
+open scoped Laplacian
 
 theorem laplacian_eq_fourierMultiplierCLM (f : 𝓢'(E, F)) :
     Δ f = -(2 * π) ^ 2 • fourierMultiplierCLM F (fun x ↦ Complex.ofReal (‖x‖ ^ 2)) f := by

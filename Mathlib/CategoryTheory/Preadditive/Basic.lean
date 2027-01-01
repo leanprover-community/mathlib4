@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Jakob von Raumer
+Authors: Julia Himmel, Jakob von Raumer
 -/
 module
 
@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Preadditive categories
@@ -140,7 +137,7 @@ instance fullSubcategory (Z : ObjectProperty C) : Preadditive Z.FullSubcategory 
 def leftComp {P Q : C} (R : C) (f : P ⟶ Q) : (Q ⟶ R) →+ (P ⟶ R) :=
   mk' (fun g => f ≫ g) fun g g' => by simp
 
-variable {P Q R : C} (f f' : P ⟶ Q) (g g' : Q ⟶ R)
+variable {P Q R : C} (f f' : P ⟶ Q) (g : Q ⟶ R)
 
 /-- Composition as a bilinear group homomorphism -/
 def compHom : (P ⟶ Q) →+ (Q ⟶ R) →+ (P ⟶ R) :=
@@ -262,7 +259,7 @@ theorem comp_left_eq_zero [IsIso f] : f ≫ g = 0 ↔ g = 0 := by
 
 end IsIso
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroObject C]
 

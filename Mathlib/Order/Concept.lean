@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal concept analysis
 
@@ -29,8 +26,8 @@ of `r` determines `α` and `β` already, so we do not define contexts as a separ
 
 ## References
 
-* {cite "davey_priestley"}[Davey, Priestley _Introduction to Lattices and Order_]
-* {cite "birkhoff1940"}[Birkhoff, Garrett _Lattice Theory_]
+* {cite "davey_priestley"}[B. A. Davey, H. A. Priestley, _Introduction to Lattices and Order_]
+* {cite "birkhoff1940"}[G. Birkhoff, _Lattice Theory_]
 
 ## Tags
 
@@ -546,7 +543,7 @@ instance : InfSet (Concept α β r) where
 instance : SupSet (Concept α β r) where
   sSup S := ofIsIntent _ _ (.iInter₂ _ fun c (_ : c ∈ S) ↦ c.isIntent_intent)
 
-/-- One half of the **fundamental theorem of concept lattices**: every concept lattice is a complete
+/-- One half of the *fundamental theorem of concept lattices*: every concept lattice is a complete
 lattice.
 
 See `DedekindCut.principalIso` for the second half. -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Vector.Basic
 public import Mathlib.Order.Interval.Finset.Fin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The structure of `Fintype (Fin n)`
 
@@ -26,7 +23,7 @@ open Finset
 
 namespace Fin
 
-variable {α β : Type*} {n : ℕ}
+variable {α : Type*} {n : ℕ}
 
 @[simp] theorem map_valEmbedding_univ :
     (Finset.univ : Finset (Fin n)).map Fin.valEmbedding = Iio n := by

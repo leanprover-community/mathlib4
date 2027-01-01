@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear maps on products and Pi types
 
@@ -64,7 +61,7 @@ Indexed products:
 
 assert_not_exists TrivialStar
 
-open LinearMap (ker range)
+open LinearMap (ker)
 
 universe u v w u'
 

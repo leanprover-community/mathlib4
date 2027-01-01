@@ -10,9 +10,6 @@ public import Mathlib.Control.Basic
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.FreeGroup.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free abelian groups
 
@@ -135,8 +132,6 @@ instance [IsEmpty α] : Unique (FreeCommGroup α) :=
 section lift
 
 variable {β : Type v} [CommGroup β] (f : α → β)
-
-open FreeCommGroup
 
 @[to_additive (attr := simp)]
 theorem lift_apply_of (x : α) : lift f (of x) = f x :=
@@ -754,8 +749,8 @@ FreeAddCommGroup.lift
   FreeAbelianGroup.lift_neg := FreeAddCommGroup.lift_neg
 @[deprecated (since := "2026-11-11")] alias
   FreeAbelianGroup.lift_neg_apply := FreeAddCommGroup.lift_neg_apply
-set_option linter.deprecated.deprecatedTarget false in
 section
+set_option linter.deprecated.deprecatedTarget false
 @[deprecated (since := "2026-11-11")] protected alias FreeAbelianGroup.induction_on' :=
   FreeAddCommGroup.induction_on'
 @[deprecated (since := "2026-11-11")] alias FreeAbelianGroup.map_pure :=

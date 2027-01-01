@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.Bernoulli
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bernoulli polynomials
 
@@ -38,8 +35,6 @@ Bernoulli polynomials are defined using `bernoulli`, the Bernoulli numbers.
 @[expose] public section
 
 noncomputable section
-
-open Nat Polynomial
 
 open Nat Finset
 
@@ -122,7 +117,7 @@ theorem derivative_bernoulli (k : ℕ) :
   | succ k => exact mod_cast derivative_bernoulli_add_one k
 
 @[simp]
-nonrec theorem sum_bernoulli (n : ℕ) :
+theorem sum_bernoulli (n : ℕ) :
     (∑ k ∈ range (n + 1), ((n + 1).choose k : ℚ) • bernoulli k) = monomial n (n + 1 : ℚ) := by
   simp_rw [bernoulli_def, Finset.smul_sum, Finset.range_eq_Ico, ← Finset.sum_Ico_Ico_comm,
     Finset.sum_Ico_eq_sum_range]

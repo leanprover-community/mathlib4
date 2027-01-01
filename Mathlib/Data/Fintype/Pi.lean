@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Pi
 public import Mathlib.Data.Set.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fintype instances for pi types
 -/
@@ -169,7 +166,7 @@ theorem Finset.univ_pi_univ {α : Type*} {β : α → Type*} [DecidableEq α] [F
 /-! ## Diagonal -/
 
 namespace Finset
-variable {ι : Type*} [DecidableEq (ι → α)] {s : Finset α} {f : ι → α}
+variable {ι : Type*} [DecidableEq (ι → α)] {s : Finset α}
 
 lemma piFinset_filter_const [DecidableEq ι] [Fintype ι] :
     {f ∈ Fintype.piFinset fun _ : ι ↦ s | ∃ a ∈ s, const ι a = f} = s.piDiag ι := by aesop

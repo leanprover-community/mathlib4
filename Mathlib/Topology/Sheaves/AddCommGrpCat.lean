@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Topology.Sheaves.Abelian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves of abelian groups.
 
@@ -23,7 +20,7 @@ public section
 
 universe u
 
-open TopologicalSpace Opposite CategoryTheory TopCat
+open TopologicalSpace Opposite CategoryTheory
 open scoped AlgebraicGeometry
 
 variable {X : TopCat.{u}} {U : Opens X}

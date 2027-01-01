@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.RingTheory.Extension.Presentation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submersive presentations
 
@@ -55,7 +52,8 @@ in June 2024.
 
 universe t t' w w' u v
 
-open TensorProduct Module MvPolynomial
+open Module MvPolynomial
+open scoped TensorProduct
 
 namespace Algebra
 
@@ -369,7 +367,7 @@ private lemma jacobiMatrix_comp_₂₂_det :
   generalize P.jacobiMatrix i j = p
   induction p using MvPolynomial.induction_on with
   | C a =>
-    simp only [algHom_C, algebraMap_eq, eval₂_C]
+    simp
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp =>
     simp only [map_mul, eval₂_mul, hp]
@@ -393,7 +391,7 @@ lemma comp_jacobian_eq_jacobian_smul_jacobian [Finite σ] [Finite σ'] :
     (aeval (Q.comp P).val) (Q.comp P).jacobiMatrix.toBlocks₂₂.det = P.jacobian • Q.jacobian
   · simp only [Generators.algebraMap_apply, ← map_mul]
     congr
-    convert
+    exact
       Matrix.det_fromBlocks_zero₁₂ (Q.comp P).jacobiMatrix.toBlocks₁₁
         (Q.comp P).jacobiMatrix.toBlocks₂₁ (Q.comp P).jacobiMatrix.toBlocks₂₂
   · rw [jacobiMatrix_comp_₁₁_det, jacobiMatrix_comp_₂₂_det, mul_comm, Algebra.smul_def]

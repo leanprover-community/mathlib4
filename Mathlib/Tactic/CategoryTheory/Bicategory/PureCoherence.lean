@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coherence tactic for bicategories
 
@@ -23,7 +20,8 @@ are equal.
 
 public meta section
 
-open Lean Meta Elab Qq
+open Lean
+open scoped Qq
 open CategoryTheory Mathlib.Tactic.BicategoryLike Bicategory
 
 namespace Mathlib.Tactic.Bicategory

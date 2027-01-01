@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The layer cake formula / Cavalieri's principle / tail probability formula
 
@@ -63,7 +60,7 @@ layer cake representation, Cavalieri's principle, tail probability formula
 
 public section
 
-open scoped ENNReal MeasureTheory Topology
+open scoped ENNReal Topology
 
 open Set MeasureTheory Filter Measure
 

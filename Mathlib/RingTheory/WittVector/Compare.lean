@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.WittVector.Truncated
 
 import Mathlib.RingTheory.WittVector.Identities
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison isomorphism between `WittVector p (ZMod p)` and `ℤ_[p]`
 
@@ -56,8 +53,6 @@ theorem eq_of_le_of_cast_pow_eq_zero [CharP R p] (i : ℕ) (hin : i ≤ n)
   exact one_ne_zero
 
 section Iso
-
-variable {R}
 
 theorem card_zmod : Fintype.card (TruncatedWittVector p n (ZMod p)) = p ^ n := by
   rw [card, ZMod.card]

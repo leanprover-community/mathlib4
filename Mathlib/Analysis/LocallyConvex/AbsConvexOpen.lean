@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.LocallyConvex.AbsConvex
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolutely convex open sets
 
@@ -35,7 +32,7 @@ convex open neighborhoods of zero.
 
 @[expose] public section
 
-open NormedField Set
+open Set
 
 open scoped Topology
 

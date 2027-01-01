@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal category structure on presheaves of modules
 
@@ -27,7 +24,7 @@ This contribution was created as part of the AIM workshop
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory BraidedCategory Category Limits
+open CategoryTheory MonoidalCategory Limits
 
 universe v u v₁ u₁
 
@@ -41,7 +38,7 @@ variable (M₁ M₂ M₃ M₄ : PresheafOfModulesOfCommRing.{u} R)
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

@@ -10,9 +10,6 @@ public import Mathlib.Order.Grade
 
 import Mathlib.Data.Fintype.Pigeonhole
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kőnig's infinity lemma
 
@@ -58,7 +55,7 @@ section Sequence
 
 variable {α : Type*} [PartialOrder α] [IsStronglyAtomic α] {b : α}
 
-/-- **Kőnig's infinity lemma** : if each element in a strongly atomic order
+/-- *Kőnig's infinity lemma* : if each element in a strongly atomic order
 is covered by only finitely many others, and `b` is an element with infinitely many things above it,
 then there is a sequence starting with `b` in which each element is covered by the next. -/
 theorem exists_seq_covby_of_forall_covby_finite (hfin : ∀ (a : α), {x | a ⋖ x}.Finite)
@@ -151,7 +148,9 @@ theorem exists_seq_forall_proj_of_forall_finite {α : ℕ → Type*} [Finite (α
   have hr : ∀ i, (f i).1 = i :=
     Nat.rec (by rw [hf0, ha₀]) (fun i ih ↦ by rw [← (hcovby.1 (hf i)).2, ih])
   refine ⟨fun i ↦ by rw [← hr i]; exact (f i).2, fun i j hij ↦ ?_⟩
-  convert! (f.monotone hij).2 <;>
-  simp [hr]
+  convert! (f.monotone hij).2
+  generalize_proofs h₁ h₂
+  simp only [eq_mpr_eq_cast]
+  grind
 
 end Graded

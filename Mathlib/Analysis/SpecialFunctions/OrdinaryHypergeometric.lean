@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinary hypergeometric function in a Banach algebra
 
@@ -58,7 +55,8 @@ hypergeometric, gaussian, ordinary
 
 @[expose] public section
 
-open Nat FormalMultilinearSeries
+open FormalMultilinearSeries
+open scoped Nat
 
 section Field
 
@@ -145,7 +143,7 @@ end Field
 
 section RCLike
 
-open Filter Real Nat
+open Filter Nat
 
 open scoped Topology
 

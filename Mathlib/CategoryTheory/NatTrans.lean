@@ -8,9 +8,6 @@ module
 public import Mathlib.Tactic.CategoryTheory.Map
 public import Mathlib.Tactic.CategoryTheory.Reassoc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Natural transformations
 
@@ -85,8 +82,6 @@ protected def id (F : C ⥤ D) : NatTrans F F where app X := 𝟙 (F.obj X)
 theorem id_app' (F : C ⥤ D) (X : C) : (NatTrans.id F).app X = 𝟙 (F.obj X) := rfl
 
 instance (F : C ⥤ D) : Inhabited (NatTrans F F) := ⟨NatTrans.id F⟩
-
-open CategoryTheory.Functor
 
 section
 

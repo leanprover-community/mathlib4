@@ -10,9 +10,6 @@ public import Mathlib.Tactic.ClickSuggestions.SectionState
 
 import all Lean.Meta.Tactic.Apply
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Support for `apply` suggestions in `#click_suggestions`
 -/
@@ -21,7 +18,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta ProofWidgets
+open Lean Meta
 
 /-- The structure for `apply` lemmas stored in the `RefinedDiscrTree`. -/
 structure ApplyLemma where

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Derives
 
 import Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTriangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangulated derived functors using derivability structures
 
@@ -25,7 +22,7 @@ public section
 
 namespace CategoryTheory
 
-open Limits Category Pretriangulated
+open Limits Pretriangulated
 
 variable {C₁ C₂ H D₂ : Type*}
   [Category* C₁] [Category* C₂] [Category* H] [Category* D₂]

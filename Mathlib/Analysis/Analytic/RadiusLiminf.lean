@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representation of `FormalMultilinearSeries.radius` as a `liminf`
 
@@ -25,9 +22,9 @@ public section
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-open scoped Topology NNReal ENNReal
+open scoped NNReal ENNReal
 
-open Filter Asymptotics
+open Filter
 
 namespace FormalMultilinearSeries
 

@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Field and action structures on the nonnegative rationals
 
@@ -22,8 +19,6 @@ cycles.
 -/
 
 @[expose] public section
-
-open scoped NNRat
 
 namespace NNRat
 variable {α : Type*}
@@ -58,8 +53,6 @@ end Rat
 /-! ## Numerator and denominator -/
 
 namespace NNRat
-
-variable {q : ℚ≥0}
 
 /-- A recursor for nonnegative rationals in terms of numerators and denominators. -/
 protected def rec {α : ℚ≥0 → Sort*} (h : ∀ m n : ℕ, α (m / n)) (q : ℚ≥0) : α q := by

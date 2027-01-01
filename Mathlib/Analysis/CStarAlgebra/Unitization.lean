@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Normed.Algebra.Unitization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The minimal unitization of a C⋆-algebra
 
 This file shows that when `E` is a C⋆-algebra (over a densely normed field `𝕜`), that the minimal
@@ -119,7 +116,7 @@ theorem Unitization.norm_splitMul_snd_sq (x : Unitization 𝕜 E) :
     _ ≤ sSup (_ '' Metric.closedBall 0 1) := le_csSup ?_ ⟨b, hb, ?_⟩
   -- now we just check the side conditions for `le_csSup`. There is nothing of interest here.
   · refine ⟨‖(star x * x).fst‖ + ‖(star x * x).snd‖, ?_⟩
-    rintro _ ⟨y, hy, rfl⟩
+    rintro - ⟨y, hy, rfl⟩
     refine (norm_add_le _ _).trans ?_
     gcongr
     · rw [Algebra.algebraMap_eq_smul_one]

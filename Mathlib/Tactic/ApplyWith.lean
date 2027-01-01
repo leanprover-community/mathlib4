@@ -10,9 +10,6 @@ public meta import Lean.Elab.Eval
 public meta import Lean.Elab.Tactic.ElabTerm
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `applyWith` tactic
 
@@ -23,7 +20,7 @@ The `applyWith` tactic is like `apply`, but allows passing a custom configuratio
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Parser Meta Elab Tactic Term
+open Lean Parser Meta Elab Tactic
 
 /--
 A configuration with at least one configuration option.

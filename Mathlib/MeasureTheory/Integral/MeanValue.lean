@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Average
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # First mean value theorem for set integrals
 
@@ -31,10 +28,10 @@ public section
 
 open MeasureTheory
 
-variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
-  {s : Set α} {f g : α → ℝ} {μ : Measure α}
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+  {s : Set X} {f g : X → ℝ} {μ : Measure X}
 
-/-- **First mean value theorem for set integrals (a.e. nonnegativity).**
+/-- *First mean value theorem for set integrals (a.e. nonnegativity).*
 Let `s` be a connected measurable set. If `f` is continuous on `s`, `g` is integrable on `s`,
 `f * g` is integrable on `s`, and `g` is nonnegative a.e. on `s` w.r.t. `μ.restrict s`, then
 `∃ c ∈ s, (∫ x in s, f x * g x ∂μ) = f c * (∫ x in s, g x ∂μ)`. -/
@@ -53,7 +50,7 @@ theorem exists_eq_const_mul_setIntegral_of_ae_nonneg
     apply hg0.mono
     intro x hx
     simpa [ρ]
-  have heq : ∫ x in s, f x * g x ∂μ = ∫ x in s, f x ∂ν := by
+  have heq : ∫ x in s, f x * g x ∂μ = ∫ x in s, f x ∂ν :=
     calc
       _ = ∫ x in s, (ρ x).toReal * f x ∂μ := by
         apply MeasureTheory.integral_congr_ae
@@ -112,7 +109,7 @@ theorem exists_eq_const_mul_setIntegral_of_ae_nonneg
         field_simp
       _ = _ := by simp [hg1]
 
-/-- **First mean value theorem for set integrals (pointwise nonnegativity).**
+/-- *First mean value theorem for set integrals (pointwise nonnegativity).*
 Let `s` be a connected measurable set. If `f` is continuous on `s`, `g` is integrable on `s`,
 `f * g` is integrable on `s`, and `g` is nonnegative on `s`, then
 `∃ c ∈ s, (∫ x in s, f x * g x ∂μ) = f c * (∫ x in s, g x ∂μ)` -/

@@ -7,15 +7,16 @@ module
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `bdsimp` tactic
 
 `bdsimp` is a backward compatibility macro for `dsimp` that allows dependent rewrites inside
 depended-on positions.
 -/
+
+deprecated_module "Support for `bdsimp` has been dropped: manually enable
+`set_option backward.defeqAttrib.useBackward true` if you need this functionality."
+(since := "2026-12-25")
 
 public meta section
 
@@ -41,6 +42,8 @@ example (x : Fin two) : x * 0 = 0 := by
 
 This tactic supports all options supported by `dsimp`.
 -/
+@[deprecated "Use `set_option backward.defeqAttrib.useBackward true in dsimp` instead."
+  (since := "2026-12-25")]
 syntax (name := bdsimp) "bdsimp" optConfig (discharger)? (&" only")?
   (" [" withoutPosition((simpErase <|> simpLemma),*,?) "]")? (location)? : tactic
 

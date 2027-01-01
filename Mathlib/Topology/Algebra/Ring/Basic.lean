@@ -15,9 +15,6 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 
 import Mathlib.Topology.Algebra.Group.Neighborhood
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological (semi)rings
 
@@ -38,7 +35,8 @@ of topological (semi)rings.
 
 assert_not_exists Cardinal
 
-open Set Filter TopologicalSpace Function Topology Filter
+open Set Function Filter
+open scoped Topology
 
 section IsTopologicalSemiring
 

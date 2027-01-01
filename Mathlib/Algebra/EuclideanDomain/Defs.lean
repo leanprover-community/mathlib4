@@ -50,10 +50,10 @@ value of `j`.
 
 ## References
 
-* [Th. Motzkin, _The Euclidean algorithm_][MR32592]
-* [J.-J. Hiblot, _Des anneaux euclidiens dont le plus petit algorithme n'est pas à valeurs
-  finies_][MR399081]
-* [M. Nagata, _On Euclid algorithm_][MR541021]
+* {cite "motzkin1949"}[Th. Motzkin, _The Euclidean algorithm_]
+* {cite "hiblot1975"}[J.-J. Hiblot, _Des anneaux euclidiens dont le plus petit algorithme
+  n'est pas à valeurs finies_]
+* {cite "nagata1978"}[M. Nagata, _On Euclid algorithm_]
 
 ## Tags
 
@@ -148,7 +148,6 @@ theorem mul_right_not_lt {a : R} (b) (h : a ≠ 0) : ¬a * b ≺ b := by
 theorem mod_zero (a : R) : a % 0 = a := by simpa only [zero_mul, zero_add] using div_add_mod a 0
 
 theorem lt_one (a : R) : a ≺ (1 : R) → a = 0 :=
-  haveI := Classical.dec
   not_imp_not.1 fun h => by simpa only [one_mul] using mul_left_not_lt 1 h
 
 @[simp]

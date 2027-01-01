@@ -7,12 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Under.Limits
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Properties of `P.Under ⊤ R` for `R : CommRingCat`
@@ -135,11 +132,16 @@ lemma Under.hasFiniteLimits (hQi : RingHom.RespectsIso Q)
   have := hQe.hasEqualizers hQi
   hasFiniteLimits_of_hasEqualizers_and_finite_products
 
+lemma Under.isClosedUnderFiniteLimits (hQi : RingHom.RespectsIso Q)
+    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) (R : CommRingCat.{u}) :
+    (RingHom.toMorphismProperty Q).underObj (X := R).IsClosedUnderFiniteLimits :=
+  have := hQp.isClosedUnderLimitsOfShape hQi R
+  have := hQe.isClosedUnderLimitsOfShape hQi R
+  .of_finiteProducts_of_equalizers _
+
 end CommRingCat
 
 variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop)
-
-open RingHom
 
 variable {P}
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution
 
@@ -21,11 +18,11 @@ well as under the left and right actions on `A`, `B`, and the function argument.
 
 @[expose] public section
 
-open MulOpposite MulAction
+open MulOpposite
 open scoped Pointwise RightActions
 
 namespace Finset
-variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {s x y : G}
+variable {G : Type*} [Group G] [DecidableEq G] {A B : Finset G} {x : G}
 
 /-- Given finite subsets `A` and `B` of a group `G`, convolution of `A` and `B` is a map `G → ℕ`
 that maps `x ∈ G` to the number of distinct representations of `x` in the form `x = ab`, where

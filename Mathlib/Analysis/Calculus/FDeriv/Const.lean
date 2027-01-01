@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fréchet derivative of constant functions
 
@@ -26,7 +23,7 @@ derivative, differentiable, Fréchet, calculus
 public section
 
 open Asymptotics Function Filter Set
-open scoped Topology NNReal ENNReal
+open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]

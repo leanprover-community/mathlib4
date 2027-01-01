@@ -15,9 +15,6 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 meta import ProofWidgets.Component.OfRpcMethod
 import Mathlib.Tactic.NthRewrite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Point & click library rewriting
 

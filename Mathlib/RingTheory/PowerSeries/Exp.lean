@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Nat.Cast.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exponential Power Series
 
@@ -118,7 +115,7 @@ theorem order_exp (A : Type*) [Ring A] [Algebra ℚ A] [Nontrivial A] : (exp A).
 
 open RingHom
 
-open Finset Nat
+open Finset
 
 variable {A : Type*} [CommRing A]
 

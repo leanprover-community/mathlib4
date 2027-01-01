@@ -13,9 +13,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integration of specific interval integrals
 
@@ -42,13 +39,11 @@ public section
 
 open Real Set Finset
 
-open scoped Real Interval
+open scoped Interval
 
 variable {a b : ℝ} (n : ℕ)
 
 namespace intervalIntegral
-
-open MeasureTheory
 
 variable {f : ℝ → ℝ} (c d : ℝ)
 

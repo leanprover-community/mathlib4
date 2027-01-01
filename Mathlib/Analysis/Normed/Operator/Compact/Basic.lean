@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact operators
 
@@ -50,7 +47,7 @@ coercing from continuous linear maps to linear maps often needs type ascriptions
 
 ## References
 
-* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre 3]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre 3
 
 ## Tags
 
@@ -59,7 +56,8 @@ Compact operator
 
 @[expose] public section
 
-open Function Set Filter Bornology Metric Pointwise Topology
+open Set Filter Bornology Metric
+open scoped Pointwise Topology
 
 /--
 A compact operator between two topological vector spaces. This definition is usually

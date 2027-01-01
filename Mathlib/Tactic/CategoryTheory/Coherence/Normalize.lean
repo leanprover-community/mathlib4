@@ -9,9 +9,6 @@ public meta import Lean.Meta.AppBuilder
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normalization of 2-morphisms in bicategories
 
@@ -265,8 +262,6 @@ structure Eval.Result where
   /-- The proof that the normalized expression is equal to the original expression. -/
   proof : Expr
   deriving Inhabited
-
-variable {m : Type → Type}
 
 /-- Evaluate the expression `α ≫ β`. -/
 class MkEvalComp (m : Type → Type) where

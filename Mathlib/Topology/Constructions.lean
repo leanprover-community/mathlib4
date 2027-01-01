@@ -9,13 +9,11 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Finset.Piecewise
 public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Order.Filter.Curry
 import Mathlib.Topology.WithTopology
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Constructions of new topological spaces from old ones
@@ -64,6 +62,7 @@ instance instTopologicalSpaceSigma {ι : Type*} {X : ι → Type v} [t₂ : ∀ 
     TopologicalSpace (Sigma X) :=
   ⨆ i, coinduced (Sigma.mk i) (t₂ i)
 
+@[wikidata Q1070472]
 instance Pi.topologicalSpace {ι : Type*} {Y : ι → Type v} [t₂ : (i : ι) → TopologicalSpace (Y i)] :
     TopologicalSpace ((i : ι) → Y i) :=
   ⨅ i, induced (fun f => f i) (t₂ i)
@@ -198,13 +197,16 @@ theorem DenseRange.quotient [Setoid X] [TopologicalSpace X] {f : Y → X} (hf : 
     DenseRange (Quotient.mk' ∘ f) :=
   Quotient.mk''_surjective.denseRange.comp hf continuous_coinduced_rng
 
-theorem continuous_map_of_le {α : Type*} [TopologicalSpace α]
-    {s t : Setoid α} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
+theorem continuous_map_of_le {X : Type*} [TopologicalSpace X]
+    {s t : Setoid X} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
   continuous_coinduced_rng
 
-theorem continuous_map_sInf {α : Type*} [TopologicalSpace α]
-    {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) : Continuous (Setoid.map_sInf h) :=
+theorem continuous_mapSInf {X : Type*} [TopologicalSpace X]
+    {S : Set (Setoid X)} {s : Setoid X} (h : s ∈ S) : Continuous (Setoid.mapSInf h) :=
   continuous_coinduced_rng
+
+@[deprecated (since := "2026-12-21")]
+alias continuous_map_sInf := continuous_mapSInf
 
 instance {p : X → Prop} [TopologicalSpace X] [DiscreteTopology X] : DiscreteTopology (Subtype p) :=
   ⟨bot_unique fun s _ => ⟨(↑) '' s, isOpen_discrete _, preimage_image_eq _ Subtype.val_injective⟩⟩
@@ -266,7 +268,7 @@ section IsDiscrete
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X}
 
-/-- A subset `s` is **discrete** if the corresponding subtype (with the subspace topology) is a
+/-- A subset `s` is *discrete* if the corresponding subtype (with the subspace topology) is a
 discrete space. -/
 structure IsDiscrete (s : Set X) : Prop where
   to_subtype : DiscreteTopology ↥s
@@ -663,7 +665,7 @@ a continuous injective map is also discrete. -/
 theorem DiscreteTopology.preimage_of_continuous_injective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (s : Set Y) [DiscreteTopology s] {f : X → Y} (hc : Continuous f)
     (hinj : Function.Injective f) : DiscreteTopology (f ⁻¹' s) :=
-  DiscreteTopology.of_continuous_injective (β := s) (Continuous.restrict
+  DiscreteTopology.of_continuous_injective (Y := s) (Continuous.restrict
     (by exact fun _ x ↦ x) hc) ((MapsTo.restrict_inj _).mpr hinj.injOn)
 
 lemma Topology.IsCoinducing.restrictPreimage_of_isOpen {f : X → Y} (hf : IsCoinducing f)
@@ -696,8 +698,6 @@ theorem frontier_inter_open_inter {s t : Set X} (ht : IsOpen t) :
     Subtype.preimage_coe_self_inter]
 
 section SetNotation
-
-open scoped Set.Notation
 
 lemma IsOpen.preimage_val {s t : Set X} (ht : IsOpen t) : IsOpen (s ↓∩ t) :=
   ht.preimage continuous_subtypeVal
@@ -1191,7 +1191,7 @@ theorem pi_generateFrom_eq {A : ι → Type*} {g : ∀ a, Set (Set (A a))} :
         { t | ∃ (s : ∀ a, Set (A a)) (i : Finset ι), (∀ a ∈ i, s a ∈ g a) ∧ t = pi (↑i) s } := by
   refine le_antisymm ?_ ?_
   · apply le_generateFrom
-    rintro _ ⟨s, i, hi, rfl⟩
+    rintro - ⟨s, i, hi, rfl⟩
     let := fun a => generateFrom (g a)
     exact isOpen_set_pi i.finite_toSet (fun a ha => GenerateOpen.basic _ (hi a ha))
   · classical

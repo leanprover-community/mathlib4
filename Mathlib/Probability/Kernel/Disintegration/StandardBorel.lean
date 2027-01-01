@@ -10,9 +10,6 @@ public import Mathlib.Probability.Kernel.Disintegration.Basic
 public import Mathlib.Probability.Kernel.Disintegration.CondCDF
 public import Mathlib.Probability.Kernel.Disintegration.Density
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of disintegration of measures and kernels for standard Borel spaces
 
@@ -70,8 +67,6 @@ The conditional kernel is unique (almost everywhere w.r.t. `fst κ`): this is pr
 @[expose] public section
 
 open MeasureTheory Set Filter MeasurableSpace
-
-open scoped ENNReal MeasureTheory Topology ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 
@@ -311,8 +306,6 @@ lemma compProd_fst_borelMarkovFromReal (κ : Kernel α (β × Ω)) [IsSFiniteKer
 end BorelSnd
 
 section CountablyGenerated
-
-open ProbabilityTheory.Kernel
 
 /-- Auxiliary definition for `ProbabilityTheory.Kernel.condKernel`.
 A conditional kernel for `κ : Kernel α (γ × Ω)` where `γ` is countably generated and `Ω` is

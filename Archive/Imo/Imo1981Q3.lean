@@ -10,9 +10,6 @@ public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1981 Q3
 
@@ -75,7 +72,7 @@ theorem reduction {m n : ℤ} (h1 : ProblemPredicate N m n) (h2 : 1 < n) :
     { n_range := h1.m_range
       m_range := by
         have h5 : 0 < n - m := sub_pos.mpr h3
-        have h6 : n - m < N := by
+        have h6 : n - m < N :=
           calc
             _ < n := sub_lt_self n h1.m_range.left
             _ ≤ N := h1.n_range.right

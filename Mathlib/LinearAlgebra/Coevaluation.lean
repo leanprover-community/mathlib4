@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Contraction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The coevaluation map on finite-dimensional vector spaces
 
@@ -31,9 +28,9 @@ noncomputable section
 
 section coevaluation
 
-open TensorProduct Module
+open Module
 
-open TensorProduct
+open scoped TensorProduct
 
 universe u v
 

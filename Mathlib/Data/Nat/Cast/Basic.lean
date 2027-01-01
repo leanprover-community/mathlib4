@@ -11,11 +11,6 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.Nat
 
-import Mathlib.Data.Nat.Cast.Pi
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cast of natural numbers (additional theorems)
 
@@ -35,7 +30,7 @@ assert_not_exists IsOrderedMonoid Commute.zero_right Commute.add_right abs_eq_ma
 -- TODO: `MulOpposite.op_natCast` was not intended to be imported
 -- assert_not_exists MulOpposite.op_natCast
 
-variable {α β : Type*}
+variable {α : Type*}
 
 namespace Nat
 
@@ -121,7 +116,7 @@ variable {A F : Type*} [MulZeroOneClass A] [FunLike F ℕ A]
 theorem ext_nat'' [ZeroHomClass F ℕ A] (f g : F) (h_pos : ∀ {n : ℕ}, 0 < n → f n = g n) :
     f = g := by
   apply DFunLike.ext
-  rintro (_ | n)
+  rintro (- | n)
   · simp
   · exact h_pos n.succ_pos
 
@@ -145,7 +140,7 @@ theorem map_natCast [FunLike F R S] [RingHomClass F R S] (f : F) : ∀ n : ℕ, 
 
 /--
 This lemma is not marked `@[simp]` lemma because its `#discr_tree_key` (for the LHS) would just
-be `DFunLike.coe _ _`, due to the `ofNat` that https://github.com/leanprover/lean4/issues/2867
+be `DFunLike.coe _ _`, due to the `ofNat` that {url}`https://github.com/leanprover/lean4/issues/2867`
 forces us to include, and therefore it would negatively impact performance.
 
 If that issue is resolved, this can be marked `@[simp]`.
@@ -160,7 +155,7 @@ theorem ext_nat [FunLike F ℕ R] [RingHomClass F ℕ R] (f g : F) : f = g :=
 theorem NeZero.nat_of_neZero {R S} [NonAssocSemiring R] [NonAssocSemiring S]
     {F} [FunLike F R S] [RingHomClass F R S] (f : F)
     {n : ℕ} [hn : NeZero (n : S)] : NeZero (n : R) :=
-  .of_map (f := f) (neZero := by simp only [map_natCast, hn])
+  .of_map (f := f) (neZero := by simp [hn])
 
 end RingHomClass
 

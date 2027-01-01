@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators indexed by intervals
 
@@ -61,8 +58,6 @@ lemma mul_prod_Ioo_eq_prod_Ioc (h : a < b) : f b * ∏ x ∈ Ioo a b, f x = ∏ 
 @[to_additive]
 lemma prod_Ioo_mul_eq_prod_Ioc (h : a < b) : (∏ x ∈ Ioo a b, f x) * f b = ∏ x ∈ Ioc a b, f x := by
   rw [mul_comm, mul_prod_Ioo_eq_prod_Ioc h]
-
-variable [AddMonoidWithOne α] [SuccAddOrder α]
 
 @[to_additive]
 theorem prod_eq_prod_Ico_succ_bot {a b : ℕ} (hab : a < b) (f : ℕ → M) :

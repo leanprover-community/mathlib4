@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # 2-truncated quasicategories and homotopy relations
 
@@ -38,7 +35,8 @@ edges and triangles in a 2-truncated simplicial set.
 
 @[expose] public section
 
-open CategoryTheory SimplicialObject.Truncated
+open CategoryTheory
+open scoped SimplicialObject.Truncated
 
 namespace SSet.Truncated
 open Edge CompStruct

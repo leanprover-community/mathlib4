@@ -10,9 +10,6 @@ public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Combinatorics.Quiver.Path.Vertices
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility and primitivity of nonnegative matrices
 
@@ -71,7 +68,7 @@ matrix, nonnegative, positive, power, quiver, graph, irreducible, primitive, per
 @[expose] public section
 namespace Matrix
 
-open Quiver Quiver.Path
+open Quiver
 
 variable {n R : Type*} [Ring R] [LinearOrder R]
 
@@ -95,16 +92,15 @@ and some positive power has all entries strictly positive. -/
 
 variable {A : Matrix n n R}
 
-/-- If `A` is irreducible and `n` is non-trivial then every row has a positive entry. -/
-lemma IsIrreducible.exists_pos [Nontrivial n]
+/-- If `A` is irreducible, then every row has a positive entry. -/
+lemma IsIrreducible.exists_pos
     (h_irr : IsIrreducible A) (i : n) :
     ∃ j, 0 < A i j := by
   let : Quiver n := toQuiver A
   by_contra h_row
   have no_out : ∀ j : n, IsEmpty (i ⟶ j) :=
     fun j => ⟨fun e => h_row ⟨j, e.down⟩⟩
-  obtain ⟨j, hij⟩ := exists_pair_ne n
-  obtain ⟨p, hp_pos⟩ := h_irr.connected i j
+  obtain ⟨p, hp_pos⟩ := h_irr.connected i i
   have h_le : 1 ≤ p.length := Nat.succ_le_of_lt hp_pos
   have ⟨v, p₁, p₂, _hp_eq, hp₁_len⟩ := p.exists_eq_comp_of_le_length (n := 1) h_le
   have hlen_ne : p₁.length ≠ 0 := by simp [hp₁_len]
@@ -161,12 +157,14 @@ theorem pow_apply_pos_iff_nonempty_path
 power: between any two indices `i, j` there exists a positive integer `k` such that the
 `(i, j)`-entry of `A ^ k` is strictly positive. -/
 theorem isIrreducible_iff_exists_pow_pos
-    [Fintype n] [IsOrderedRing R] [PosMulStrictMono R] [Nontrivial R] [DecidableEq n]
+    [Fintype n] [IsOrderedRing R] [PosMulStrictMono R] [DecidableEq n]
     (hA : ∀ i j, 0 ≤ A i j) :
     IsIrreducible A ↔ ∀ i j, ∃ k > 0, 0 < (A ^ k) i j := by
   let : Quiver n := toQuiver A
   constructor
   · intro h_irr i j
+    have ⟨_, hi⟩ := h_irr.exists_pos i
+    have : Nontrivial R := nontrivial_of_lt _ _ hi
     obtain ⟨p, hp_len⟩ := h_irr.connected i j
     refine ⟨p.length, hp_len, ?_⟩
     have : Nonempty {q : Path i j // q.length = p.length} := ⟨⟨p, rfl⟩⟩
@@ -178,13 +176,14 @@ theorem isIrreducible_iff_exists_pow_pos
     · exact hA
     · intro i j
       obtain ⟨k, hk_pos, hk_entry⟩ := h_exists i j
+      have : Nontrivial R := nontrivial_of_lt _ _ hk_entry
       obtain ⟨⟨p, rfl⟩⟩ :=
         (pow_apply_pos_iff_nonempty_path (A := A) hA k i j).mp hk_entry
       exact ⟨p, hk_pos⟩
 
 /-- If a nonnegative square matrix `A` is primitive, then `A` is irreducible. -/
 theorem IsPrimitive.isIrreducible
-    [Fintype n] [IsOrderedRing R] [PosMulStrictMono R] [Nontrivial R] [DecidableEq n]
+    [Fintype n] [IsOrderedRing R] [PosMulStrictMono R] [DecidableEq n]
     (h_prim : IsPrimitive A) : IsIrreducible A := by
   obtain ⟨h_nonneg, k, hk_pos, hk_all⟩ := h_prim
   rw [isIrreducible_iff_exists_pow_pos h_nonneg]
@@ -219,7 +218,6 @@ theorem IsIrreducible.transpose (hA : IsIrreducible A) : IsIrreducible Aᵀ := b
     simp at hp_pos
   | @cons b _ q e =>
     let qT := transposePath (A := A) (q.cons e)
-    let : Quiver n := toQuiver Aᵀ
     use qT
     simp [qT, transposePath, Quiver.Path.length_comp, Quiver.Path.length_toPath]
 

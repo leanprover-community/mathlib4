@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally integrable functions
 
@@ -146,7 +143,7 @@ theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopolo
   choose u u_open xu hu using this
   obtain ⟨T, T_count, hT⟩ : ∃ T : Set s, T.Countable ∧ s ⊆ ⋃ i ∈ T, u i := by
     have : s ⊆ ⋃ x : s, u x := fun y hy => mem_iUnion_of_mem ⟨y, hy⟩ (xu ⟨y, hy⟩)
-    obtain ⟨T, hT_count, hT_un⟩ := isOpen_iUnion_countable u u_open
+    obtain ⟨T, hT_count, hT_un⟩ := exists_countable_biUnion_eq_iUnion_of_isOpen u_open
     exact ⟨T, hT_count, by rwa [hT_un]⟩
   refine ⟨u '' T, T_count.image _, ?_, by rwa [biUnion_image], ?_⟩
   · rintro v ⟨w, -, rfl⟩
@@ -163,7 +160,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
   rcases hf.exists_countable_integrableOn with ⟨T, T_count, T_open, sT, hT⟩
   let T' : Set (Set X) := insert ∅ T
   have T'_count : T'.Countable := Countable.insert ∅ T_count
-  have T'_ne : T'.Nonempty := by simp only [T', insert_nonempty]
+  have T'_ne : T'.Nonempty := by simp [T']
   rcases T'_count.exists_eq_range T'_ne with ⟨u, hu⟩
   refine ⟨u, ?_, ?_, ?_⟩
   · intro n
@@ -180,7 +177,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
   · intro n
     have : u n ∈ T' := by rw [hu]; exact mem_range_self n
     rcases mem_insert_iff.1 this with h | h
-    · simp only [h, empty_inter, integrableOn_empty]
+    · simp [h]
     · exact hT _ h
 
 theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]
@@ -244,6 +241,7 @@ end LocallyIntegrableOn
 /-- A function `f : X → ε` is _locally integrable_ if it is integrable on a neighborhood of every
 point. In particular, it is integrable on all compact sets,
 see `LocallyIntegrable.integrableOn_isCompact`. -/
+@[fun_prop]
 def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, IntegrableAtFilter f (𝓝 x) μ
 
@@ -258,8 +256,15 @@ theorem locallyIntegrableOn_univ : LocallyIntegrableOn f univ μ ↔ LocallyInte
 theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s : Set X) :
     LocallyIntegrableOn f s μ := fun x _ => (hf x).filter_mono nhdsWithin_le_nhds
 
+@[fun_prop]
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
+
+protected theorem LocallyIntegrable.eNorm (hf : LocallyIntegrable f μ) :
+    LocallyIntegrable (fun x ↦ ‖f x‖ₑ) μ := fun x ↦ (hf x).eNorm
+
+protected theorem LocallyIntegrable.norm {f : X → E} (hf : LocallyIntegrable f μ) :
+    LocallyIntegrable (fun x ↦ ‖f x‖) μ := fun x ↦ (hf x).norm
 
 theorem LocallyIntegrable.mono_eNorm (hf : LocallyIntegrable f μ) {g : X → ε'}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ ‖f x‖ₑ) :
@@ -320,9 +325,20 @@ theorem locallyIntegrableOn_iff_locallyIntegrable_restrict [OpensMeasurableSpace
     exacts [integrableOn_empty, hs.measurableSet]
 
 /-- If a function is locally integrable, then it is integrable on any compact set. -/
+@[fun_prop]
 theorem LocallyIntegrable.integrableOn_isCompact [PseudoMetrizableSpace ε]
     {k : Set X} (hf : LocallyIntegrable f μ) (hk : IsCompact k) : IntegrableOn f k μ :=
   (hf.locallyIntegrableOn k).integrableOn_isCompact hk
+
+lemma LocallyIntegrable.integrableOn_of_isBounded {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {s : Set X} (hs : Bornology.IsBounded s) : IntegrableOn f s μ :=
+  hf.integrableOn_isCompact hs.isCompact_closure |>.mono_set subset_closure
+
+lemma LocallyIntegrable.integrableOn_ball {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {x : X} {r : ℝ} : IntegrableOn f (Metric.ball x r) μ :=
+  hf.integrableOn_of_isBounded Metric.isBounded_ball
 
 /-- If a function is locally integrable, then it is integrable on an open neighborhood of any
 compact set. -/
@@ -342,10 +358,11 @@ theorem LocallyIntegrable.integrableOn_nhds_isCompact [PseudoMetrizableSpace ε]
 
 theorem locallyIntegrable_iff [PseudoMetrizableSpace ε] [LocallyCompactSpace X] :
     LocallyIntegrable f μ ↔ ∀ k : Set X, IsCompact k → IntegrableOn f k μ :=
-  ⟨fun hf _k hk => hf.integrableOn_isCompact hk, fun hf x =>
+  ⟨by fun_prop, fun hf x =>
     let ⟨K, hK, h2K⟩ := exists_compact_mem_nhds x
     ⟨K, h2K, hf K hK⟩⟩
 
+@[fun_prop]
 theorem LocallyIntegrable.aestronglyMeasurable [PseudoMetrizableSpace ε] [SecondCountableTopology X]
     (hf : LocallyIntegrable f μ) : AEStronglyMeasurable f μ := by
   simpa only [restrict_univ] using (locallyIntegrableOn_univ.mpr hf).aestronglyMeasurable
@@ -375,6 +392,7 @@ theorem locallyIntegrable_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc :
 @[deprecated (since := "2026-11-06")]
 alias locallyIntegrable_const_enorm := locallyIntegrable_const_eNorm
 
+@[fun_prop]
 theorem locallyIntegrable_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrable (fun _ => c) μ :=
   locallyIntegrable_const_eNorm eNorm_ne_top
@@ -390,12 +408,12 @@ theorem locallyIntegrableOn_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrableOn (fun _ => c) s μ :=
   locallyIntegrableOn_const_eNorm eNorm_ne_top
 
-theorem locallyIntegrable_zero : LocallyIntegrable (fun _ ↦ (0 : ε'')) μ :=
-  (integrable_zero X ε'' μ).locallyIntegrable
+theorem locallyIntegrable_zero : LocallyIntegrable (fun _ ↦ (0 : ε'')) μ := by fun_prop
 
 theorem locallyIntegrableOn_zero : LocallyIntegrableOn (fun _ ↦ (0 : ε'')) s μ :=
   locallyIntegrable_zero.locallyIntegrableOn s
 
+@[fun_prop]
 theorem LocallyIntegrable.indicator {f : X → ε''} (hf : LocallyIntegrable f μ) {s : Set X}
     (hs : MeasurableSet s) : LocallyIntegrable (s.indicator f) μ := by
   intro x
@@ -414,16 +432,19 @@ theorem locallyIntegrable_map_homeomorph [BorelSpace X] [BorelSpace Y] (e : X �
     simp only [Homeomorph.toMeasurableEquiv_coe]
     convert h'U
     ext x
-    simp only [mem_preimage, Homeomorph.symm_apply_apply]
+    simp
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrable.add [ContinuousAdd ε''] {f g : X → ε''}
     (hf : LocallyIntegrable f μ) (hg : LocallyIntegrable g μ) : LocallyIntegrable (f + g) μ :=
   fun x ↦ (hf x).add (hg x)
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrable.sub {f g : X → E}
     (hf : LocallyIntegrable f μ) (hg : LocallyIntegrable g μ) : LocallyIntegrable (f - g) μ :=
   fun x ↦ (hf x).sub (hg x)
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrable.neg {f : X → E} (hf : LocallyIntegrable f μ) :
     LocallyIntegrable (-f) μ := fun x ↦ (hf x).neg
 
@@ -431,6 +452,7 @@ protected theorem LocallyIntegrable.neg {f : X → E} (hf : LocallyIntegrable f 
     LocallyIntegrable (-f) μ ↔ LocallyIntegrable f μ := by
   simp [← locallyIntegrableOn_univ]
 
+@[to_fun (attr := fun_prop)]
 protected theorem LocallyIntegrable.smul {f : X → E} {𝕜 : Type*} [NormedAddCommGroup 𝕜]
     [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E] (hf : LocallyIntegrable f μ) (c : 𝕜) :
     LocallyIntegrable (c • f) μ := fun x ↦ (hf x).smul c
@@ -443,13 +465,14 @@ protected theorem LocallyIntegrable.smul {f : X → E} {𝕜 : Type*} [NormedAdd
 
 variable {ε''' : Type*} [TopologicalSpace ε'''] [ESeminormedAddCommMonoid ε''']
   [ContinuousAdd ε'''] in
+@[fun_prop]
 theorem locallyIntegrable_finsetSum' {ι} (s : Finset ι) {f : ι → X → ε'''}
     (hf : ∀ i ∈ s, LocallyIntegrable (f i) μ) : LocallyIntegrable (∑ i ∈ s, f i) μ :=
-  Finset.sum_induction f (fun g => LocallyIntegrable g μ) (fun _ _ => LocallyIntegrable.add)
-    locallyIntegrable_zero hf
+  Finset.sum_induction f (LocallyIntegrable · μ) (by fun_prop) (by fun_prop) hf
 
 variable {ε''' : Type*} [TopologicalSpace ε'''] [ESeminormedAddCommMonoid ε''']
   [ContinuousAdd ε'''] in
+@[fun_prop]
 theorem locallyIntegrable_finsetSum {ι} (s : Finset ι) {f : ι → X → ε'''}
     (hf : ∀ i ∈ s, LocallyIntegrable (f i) μ) : LocallyIntegrable (fun a ↦ ∑ i ∈ s, f i a) μ := by
   simpa only [← Finset.sum_apply] using locallyIntegrable_finsetSum' s hf
@@ -471,7 +494,7 @@ theorem LocallyIntegrable.integrable_smul_left_of_hasCompactSupport
   rw [← this, indicator_smul]
   apply Integrable.smul_of_top_right
   · rw [integrable_indicator_iff hK.measurableSet]
-    exact hf.integrableOn_isCompact hK
+    fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
 
 /-- If `f` is locally integrable and `g` is continuous with compact support,
@@ -491,10 +514,8 @@ theorem LocallyIntegrable.integrable_smul_right_of_hasCompactSupport
   rw [← this, indicator_smul_left]
   apply Integrable.smul_of_top_left
   · rw [integrable_indicator_iff hK.measurableSet]
-    exact hf.integrableOn_isCompact hK
+    fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
-
-open Filter
 
 variable [PseudoMetrizableSpace ε]
 
@@ -561,14 +582,13 @@ theorem integrableOn_Ioi_iff_integrableAtFilter_atTop_nhdsWithin
 
 end MeasureTheory
 
-open MeasureTheory
-
 section borel
 
 variable [OpensMeasurableSpace X]
 variable {K : Set X} {f : X → E} {a b : X}
 
 /-- A continuous function `f` is locally integrable with respect to any locally finite measure. -/
+@[fun_prop]
 theorem Continuous.locallyIntegrable [IsLocallyFiniteMeasure μ] [SecondCountableTopologyEither X E]
     (hf : Continuous f) : LocallyIntegrable f μ :=
   hf.integrableAt_nhds
@@ -605,27 +625,33 @@ theorem ContinuousOn.integrableOn_compact [T2Space X]
     (hK : IsCompact K) (hf : ContinuousOn f K) : IntegrableOn f K μ :=
   hf.integrableOn_compact' hK hK.measurableSet
 
+@[fun_prop]
 theorem ContinuousOn.integrableOn_Icc [Preorder X] [CompactIccSpace X] [T2Space X]
     (hf : ContinuousOn f (Icc a b)) : IntegrableOn f (Icc a b) μ :=
   hf.integrableOn_compact isCompact_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_Icc [Preorder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Icc a b) μ :=
   hf.continuousOn.integrableOn_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_Ioc [Preorder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Ioc a b) μ :=
   hf.integrableOn_Icc.mono_set Ioc_subset_Icc_self
 
+@[fun_prop]
 theorem ContinuousOn.integrableOn_uIcc [LinearOrder X] [CompactIccSpace X] [T2Space X]
     (hf : ContinuousOn f [[a, b]]) : IntegrableOn f [[a, b]] μ :=
   hf.integrableOn_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_uIcc [LinearOrder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f [[a, b]] μ :=
   hf.integrableOn_Icc
 
 open scoped Interval in
+@[fun_prop]
 theorem Continuous.integrableOn_uIoc [LinearOrder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Ι a b) μ :=
   hf.integrableOn_Ioc
@@ -638,13 +664,11 @@ theorem Continuous.integrable_of_hasCompactSupport (hf : Continuous f) (hcf : Ha
 
 end borel
 
-open scoped ENNReal
-
 section Monotone
 
-variable [BorelSpace X] [ConditionallyCompleteLinearOrder X] [ConditionallyCompleteLinearOrder E]
-  [OrderTopology X] [OrderTopology E] [SecondCountableTopology E] {p : ℝ≥0∞}
-  {f : X → E}
+variable [OpensMeasurableSpace X] [ConditionallyCompleteLinearOrder X]
+  [ConditionallyCompleteLinearOrder E] [OrderTopology X] [OrderTopology E]
+  [SecondCountableTopology E] {p : ℝ≥0∞} {f : X → E}
 
 theorem MonotoneOn.memLp_top (hmono : MonotoneOn f s) {a b : X}
     (ha : IsLeast s a) (hb : IsGreatest s b) (h's : MeasurableSet s) :
@@ -738,6 +762,7 @@ theorem IntegrableOn.mul_continuousOn_of_subset (hg : IntegrableOn g A μ) (hg' 
   exact hg.mul_bdd ((hg'.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
+@[fun_prop]
 theorem IntegrableOn.mul_continuousOn [T2Space X] (hg : IntegrableOn g K μ)
     (hg' : ContinuousOn g' K) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
   hg.mul_continuousOn_of_subset hg' hK.measurableSet hK (Subset.refl _)
@@ -749,8 +774,9 @@ theorem IntegrableOn.continuousOn_mul_of_subset (hg : ContinuousOn g K) (hg' : I
   exact hg'.bdd_mul ((hg.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
-theorem IntegrableOn.continuousOn_mul [T2Space X] (hg : ContinuousOn g K)
-    (hg' : IntegrableOn g' K μ) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
+@[fun_prop]
+theorem IntegrableOn.continuousOn_mul [T2Space X] (hg' : IntegrableOn g' K μ)
+    (hg : ContinuousOn g K) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
   hg'.continuousOn_mul_of_subset hg hK hK.measurableSet Subset.rfl
 
 end Mul
@@ -767,6 +793,7 @@ theorem IntegrableOn.continuousOn_smul_of_subset [SecondCountableTopologyEither 
   exact hg.bdd_smul C ((hf.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
+@[fun_prop]
 theorem IntegrableOn.continuousOn_smul [T2Space X] [SecondCountableTopologyEither X 𝕜] {g : X → E}
     (hg : IntegrableOn g K μ) {f : X → 𝕜} (hf : ContinuousOn f K) (hK : IsCompact K) :
     IntegrableOn (fun x => f x • g x) K μ :=
@@ -780,6 +807,7 @@ theorem IntegrableOn.smul_continuousOn_of_subset [SecondCountableTopologyEither 
   exact hf.smul_bdd C ((hg.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
+@[fun_prop]
 theorem IntegrableOn.smul_continuousOn [T2Space X] [SecondCountableTopologyEither X E] {f : X → 𝕜}
     (hf : IntegrableOn f K μ) {g : X → E} (hg : ContinuousOn g K) (hK : IsCompact K) :
     IntegrableOn (fun x => f x • g x) K μ :=
@@ -824,23 +852,27 @@ namespace LocallyIntegrable
 variable [LocallyCompactSpace X] [T2Space X] [NormedRing R] [SecondCountableTopologyEither X R]
   {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 E] [NormSMulClass 𝕜 E]
 
+@[to_fun (attr := fun_prop) continuous_fun_mul]
 theorem continuous_mul {f g : X → R} (hg : Continuous g)
-    (hf : LocallyIntegrable f μ) : LocallyIntegrable (fun x => g x * f x) μ :=
+    (hf : LocallyIntegrable f μ) : LocallyIntegrable (g * f) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).continuousOn_mul
     hg.continuousOn isOpen_univ.isLocallyClosed)
 
+@[to_fun (attr := fun_prop)]
 theorem mul_continuous {f g : X → R} (hg : Continuous g)
-    (hf : LocallyIntegrable f μ) : LocallyIntegrable (fun x => f x * g x) μ :=
+    (hf : LocallyIntegrable f μ) : LocallyIntegrable (f * g) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).mul_continuousOn
     hg.continuousOn isOpen_univ.isLocallyClosed)
 
+@[to_fun (attr := fun_prop) continuous_fun_smul]
 theorem continuous_smul [SecondCountableTopologyEither X 𝕜] {f : X → E} {g : X → 𝕜}
-    (hg : Continuous g) (hf : LocallyIntegrable f μ) : LocallyIntegrable (fun x => g x • f x) μ :=
+    (hg : Continuous g) (hf : LocallyIntegrable f μ) : LocallyIntegrable (g • f) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).continuousOn_smul
     isOpen_univ.isLocallyClosed hg.continuousOn)
 
+@[to_fun (attr := fun_prop)]
 theorem smul_continuous [SecondCountableTopologyEither X E] {f : X → 𝕜} {g : X → E}
-    (hg : Continuous g) (hf : LocallyIntegrable f μ) : LocallyIntegrable (fun x => f x • g x) μ :=
+    (hg : Continuous g) (hf : LocallyIntegrable f μ) : LocallyIntegrable (f • g) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).smul_continuousOn
     isOpen_univ.isLocallyClosed hg.continuousOn)
 

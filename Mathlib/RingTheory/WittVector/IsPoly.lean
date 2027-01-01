@@ -9,9 +9,6 @@ public meta import Mathlib.Lean.Elab.Tactic.Basic
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.RingTheory.WittVector.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `IsPoly` predicate
 

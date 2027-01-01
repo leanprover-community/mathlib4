@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group generators as data
 
@@ -108,7 +105,7 @@ def ofFreeGroupHom (φ : FreeGroup ι →* G) (hφ : Function.Surjective φ) :
     Generators G ι where
   val := φ ∘ FreeGroup.of
   closure_eq_top := by
-    rw [Set.range_comp, ← MonoidHom.map_closure, FreeGroup.closure_range_of,
+    rw [Set.range_comp, ← Subgroup.map_closure, FreeGroup.closure_range_of,
       Subgroup.map_top_of_surjective φ hφ]
 
 @[to_additive (attr := simp)]
@@ -129,7 +126,7 @@ homomorphism. -/]
 protected def map (f : G →* H) (hf : Function.Surjective f) : Generators H ι where
   val := f ∘ P.val
   closure_eq_top := by
-    rw [Set.range_comp, ← MonoidHom.map_closure, P.closure_eq_top,
+    rw [Set.range_comp, ← Subgroup.map_closure, P.closure_eq_top,
       Subgroup.map_top_of_surjective f hf]
 
 @[to_additive (attr := simp)]

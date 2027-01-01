@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
 public import Mathlib.Probability.Independence.Process.Basic
 public import Mathlib.Probability.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characterizing independence via bounded continuous functions
 
@@ -67,7 +64,7 @@ independence, bounded continuous functions
 
 public section
 
-open MeasureTheory Measure ProbabilityTheory ENNReal
+open MeasureTheory Measure ProbabilityTheory
 open scoped BoundedContinuousFunction
 
 variable {Ω S T : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω}

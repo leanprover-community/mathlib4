@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Congruence.Hom
 
 import Mathlib.Tactic.NormNum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor product of modules over commutative semirings
 
@@ -41,11 +38,11 @@ section Semiring
 
 variable {R R' R'' : Type*}
 variable [CommSemiring R] [Monoid R'] [Semiring R'']
-variable {A M N P S : Type*}
-variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid S]
+variable {M N : Type*}
+variable [AddCommMonoid M] [AddCommMonoid N]
 variable [DistribMulAction R' M]
 variable [Module R'' M]
-variable [Module R M] [Module R N] [Module R S]
+variable [Module R M] [Module R N]
 
 variable (M N)
 

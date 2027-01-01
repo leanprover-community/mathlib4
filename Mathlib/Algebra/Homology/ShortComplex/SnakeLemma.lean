@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ExactSequence
 
 import Mathlib.CategoryTheory.Abelian.Refinements
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The snake lemma
 

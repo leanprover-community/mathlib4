@@ -11,9 +11,6 @@ public import Mathlib.Control.Functor
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `applicative` instances
 
@@ -31,8 +28,6 @@ universe u v w
 
 section Lemmas
 
-open Function
-
 variable {F : Type u → Type v}
 variable [Applicative F] [LawfulApplicative F]
 variable {α β γ σ : Type u}
@@ -41,8 +36,11 @@ theorem Applicative.map_seq_map (f : α → β → γ) (g : σ → β) (x : F α
     f <$> x <*> g <$> y = ((· ∘ g) ∘ f) <$> x <*> y := by
   simp [functor_norm, Function.comp_def]
 
-theorem Applicative.pure_seq_eq_map' (f : α → β) : ((pure f : F (α → β)) <*> ·) = (f <$> ·) := by
+theorem Applicative.pure_seq_eq_map (f : α → β) : ((pure f : F (α → β)) <*> ·) = (f <$> ·) := by
   simp [functor_norm]
+
+@[deprecated (since := "2026-11-23")]
+alias Applicative.pure_seq_eq_map' := Applicative.pure_seq_eq_map
 
 set_option linter.overlappingInstances false in
 theorem Applicative.ext {F} :
@@ -82,8 +80,6 @@ namespace Functor
 namespace Comp
 
 open Function hiding comp
-
-open Functor
 
 variable {F : Type u → Type w} {G : Type v → Type u}
 variable [Applicative F] [Applicative G]

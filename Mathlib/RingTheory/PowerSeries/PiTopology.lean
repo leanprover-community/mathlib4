@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Trunc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Product topology on power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`
@@ -284,8 +281,6 @@ variable [TopologicalSpace R]
 
 namespace WithPiTopology
 
-open MvPowerSeries.WithPiTopology
-
 theorem continuous_C [Semiring R] : Continuous (C (R := R)) :=
   MvPowerSeries.WithPiTopology.continuous_C
 
@@ -315,8 +310,6 @@ end
 section Summable
 
 variable [Semiring R] [TopologicalSpace R]
-
-open MvPowerSeries.WithPiTopology
 
 variable {R}
 

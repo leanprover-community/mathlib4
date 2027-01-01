@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.BooleanAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closure operators between preorders
 
@@ -183,7 +180,7 @@ end Preorder
 
 section PartialOrder
 
-variable {α} [PartialOrder α] {c : ClosureOperator α} {x y : α}
+variable {α} [PartialOrder α] {c : ClosureOperator α} {x : α}
 
 /-- Constructor for a closure operator using the weaker idempotency axiom: `f (f x) ≤ f x`. -/
 @[simps]

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Group.PiLex
 public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Algebra.Polynomial.Reverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Floors and ceils aren't preserved under ordered ring homomorphisms
 
@@ -45,7 +42,7 @@ But it does not preserve floors (nor ceils) as `⌊-ε⌋ = -1` while `⌊f (-ε
 
 namespace Counterexample
 
-open Function Int Polynomial
+open Int Polynomial
 
 /-- The integers with infinitesimals adjoined. Higher powers of `ε` are smaller than lower
 powers. -/

@@ -14,9 +14,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 import Mathlib.Data.ZMod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Arithmetic modulo a prime and a polynomial
 
@@ -82,7 +79,8 @@ end
 
 public meta section
 
-open Lean Qq Mathlib.Tactic.Polynomial
+open Lean Mathlib.Tactic.Polynomial
+open scoped Qq
 
 namespace Mathlib.Tactic.PolynomialIrred
 

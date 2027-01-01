@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Decompositions of additive monoids, groups, and modules into direct sums
 
@@ -34,8 +31,6 @@ bundled homs, but means we don't have to repeat statements for different types o
 @[expose] public section
 
 variable {ι R M σ : Type*}
-
-open DirectSum
 
 namespace DirectSum
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Pairing
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Helper structure in order to construct pairings
 
@@ -25,8 +22,6 @@ their dimensions are respectively `dim s` or `dim s + 1` for `s : ι`.
 @[expose] public section
 
 universe v u
-
-open CategoryTheory
 
 open scoped Simplicial
 

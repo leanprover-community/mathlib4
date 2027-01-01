@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!  # Derivatives of parametric circle integrals
 
 In this file we restate theorems about derivatives of integrals depending on parameters for circle
@@ -27,9 +24,9 @@ worst case, users can always fall back to interval integrals.
 
 public section
 
-open MeasureTheory Metric Set Filter
+open MeasureTheory Metric
 
-open scoped Real Topology Interval NNReal
+open scoped Real Topology Interval
 
 variable {𝕜 E H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℂ E] [SMulCommClass 𝕜 ℂ E]
@@ -48,8 +45,8 @@ private theorem aestronglyMeasurable_deriv_circleMap_smul {f : ℂ → E}
   have : Continuous (deriv (circleMap c R) ·) := by simp only [deriv_circleMap]; fun_prop
   exact this.aestronglyMeasurable.smul hf
 
-private theorem lipschitzOnWith_deriv_circleMap_smul {α : Type*} [PseudoEMetricSpace α]
-    {t : Set α} {g : α → E} {θ b : ℝ} (hg : LipschitzOnWith ‖b‖₊ g t) :
+private theorem lipschitzOnWith_deriv_circleMap_smul {X : Type*} [PseudoEMetricSpace X]
+    {t : Set X} {g : X → E} {θ b : ℝ} (hg : LipschitzOnWith ‖b‖₊ g t) :
     LipschitzOnWith ‖|R| * b‖₊ (fun x ↦ deriv (circleMap c R) θ • g x) t := by
   have := (lipschitzWith_smul (deriv (circleMap c R) θ)).comp_lipschitzOnWith hg
   simpa
