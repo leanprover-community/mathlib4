@@ -31,7 +31,7 @@ namespace Subsemiring
 theorem mem_support {x : R} : x ∈ S.support ↔ x ∈ S ∧ -x ∈ S := by simp
 
 theorem isPointed_def : S.IsPointed ↔ ∀ {x}, x ∈ S → -x ∈ S → x = 0 := by
-  simp [AddSubmonoid.IsPointed]
+  simp [AddSubmonoid.isPointed_iff_neg]
 
 theorem isSpanning_def : S.IsSpanning ↔ ∀ a, a ∈ S ∨ -a ∈ S := by simp [AddSubmonoid.IsSpanning]
 

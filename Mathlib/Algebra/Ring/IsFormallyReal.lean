@@ -130,7 +130,7 @@ instance [Ring R] [LinearOrder R] [IsStrictOrderedRing R] : IsFormallyReal R :=
     fun hs₁ hs₂ h ↦ ((add_eq_zero_iff_of_nonneg_left (IsSumSq.nonneg hs₁)
       (IsSumSq.nonneg hs₂)).mp h).1
 
-instance [Ring R] [IsFormallyReal R] : IsReduced R := by
+instance [Semiring R] [IsFormallyReal R] : IsReduced R := by
   rw [isReduced_iff_pow_one_lt 2 (by lia)]
   intro x hx
   by_contra! hc
@@ -158,18 +158,18 @@ alias eq_zero_of_isSumSq_of_neg_isSumSq := eq_zero_of_isSumSq_of_isSumSq_neg
 end IsFormallyReal
 
 variable (R) in
-protected theorem AddSubmonoid.IsPointed.sumSq [NonUnitalNonAssocRing R] [IsFormallyReal R] :
-    (AddSubmonoid.sumSq R).IsPointed := fun _ ↦ by
-  simpa using IsFormallyReal.eq_zero_of_isSumSq_of_isSumSq_neg
+@[simp]
+protected theorem AddSubmonoid.IsPointed.sumSq [NonUnitalNonAssocSemiring R] [IsFormallyReal R] :
+    (AddSubmonoid.sumSq R).IsPointed :=
+  fun _ hx _ hy ↦ IsFormallyReal.eq_zero_of_add_right hx hy
 
 variable (R) in
-theorem Subsemiring.isPointed_sumSq [CommRing R] [IsFormallyReal R] :
+theorem Subsemiring.isPointed_sumSq [CommSemiring R] [IsFormallyReal R] :
     (Subsemiring.sumSq R).IsPointed := by
-  simpa using AddSubmonoid.IsPointed.sumSq R
+  simp
 
-lemma isFormallyReal_iff_isReduced_and_isPointed_sumSq [Ring R] :
+lemma isFormallyReal_iff_isReduced_and_isPointed_sumSq [Semiring R] :
     IsFormallyReal R ↔ IsReduced R ∧ (AddSubmonoid.sumSq R).IsPointed where
   mp _ := ⟨inferInstance, .sumSq R⟩
   mpr := fun ⟨_, h⟩ ↦ .of_eq_zero_of_mul_self_of_eq_zero_of_add
-    eq_zero_of_mul_self_eq_zero
-    fun {x y} hx _ _ ↦ h.eq_zero_of_mem_of_neg_mem hx (by simp_all [show y = -x by grind])
+    eq_zero_of_mul_self_eq_zero fun hx hy hxy ↦ h hx hy hxy
