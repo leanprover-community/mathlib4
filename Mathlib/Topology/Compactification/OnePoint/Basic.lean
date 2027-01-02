@@ -544,14 +544,18 @@ instance [PreconnectedSpace X] [NoncompactSpace X] : ConnectedSpace (OnePoint X)
   toNonempty := inferInstance
 
 /-- If `X` is an infinite type with discrete topology (e.g., `ℕ`), then the identity map from
-`CofiniteTopology (OnePoint X)` to `OnePoint X` is not continuous. -/
-theorem not_continuous_cofiniteTopology_of_symm [Infinite X] [DiscreteTopology X] :
-    ¬Continuous (@CofiniteTopology.of (OnePoint X)).symm := by
+`WithCofiniteTopology (OnePoint X)` to `OnePoint X` is not continuous. -/
+theorem not_continuous_withCofiniteTopology_of_symm [Infinite X] [DiscreteTopology X] :
+    ¬Continuous (@WithCofiniteTopology.of (OnePoint X)).symm := by
   inhabit X
   simp only [continuous_iff_continuousAt, ContinuousAt, not_forall]
-  use CofiniteTopology.of ↑(default : X)
-  simpa [nhds_coe_eq, nhds_discrete, CofiniteTopology.nhds_eq, Equiv.symm_apply_eq,
+  use WithCofiniteTopology.of ↑(default : X)
+  simpa [nhds_coe_eq, nhds_discrete, HasCofiniteTopology.nhds_eq, Equiv.symm_apply_eq,
     Set.compl_def, Set.mem_singleton_iff] using (finite_singleton _).infinite_compl
+
+@[deprecated (since := "2026-12-29")]
+alias not_continuous_cofiniteTopology_of_symm :=
+  not_continuous_withCofiniteTopology_of_symm
 
 instance (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
     TotallySeparatedSpace (OnePoint X) where
@@ -645,6 +649,6 @@ Let `X = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `Y` b
 theorem Continuous.homeoOfEquivCompactToT2.t1_counterexample :
     ∃ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
       CompactSpace X ∧ T1Space Y ∧ ∃ f : X ≃ Y, Continuous f ∧ ¬Continuous f.symm :=
-  ⟨OnePoint ℕ, CofiniteTopology (OnePoint ℕ), inferInstance, inferInstance, inferInstance,
-    inferInstance, CofiniteTopology.of, CofiniteTopology.continuous_of,
-    OnePoint.not_continuous_cofiniteTopology_of_symm⟩
+  ⟨OnePoint ℕ, WithCofiniteTopology (OnePoint ℕ), inferInstance, inferInstance, inferInstance,
+    inferInstance, WithCofiniteTopology.of, WithCofiniteTopology.continuous_of,
+    OnePoint.not_continuous_withCofiniteTopology_of_symm⟩

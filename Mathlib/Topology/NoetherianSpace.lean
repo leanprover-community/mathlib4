@@ -99,9 +99,9 @@ theorem noetherianSpace_iff_isCompact : NoetherianSpace X ↔ ∀ s : Set X, IsC
 instance [NoetherianSpace X] : WellFoundedLT (Closeds X) :=
   Iff.mp ((noetherianSpace_tfae X).out 1 2) ‹_›
 
-instance {X} : NoetherianSpace (CofiniteTopology X) := by
+instance [HasCofiniteTopology X] : NoetherianSpace X := by
   simp only [noetherianSpace_iff_isCompact, isCompact_iff_ultrafilter_le_nhds,
-    CofiniteTopology.nhds_eq, Ultrafilter.le_sup_iff, Filter.le_principal_iff]
+    HasCofiniteTopology.nhds_eq, Ultrafilter.le_sup_iff, Filter.le_principal_iff]
   intro s f hs
   rcases f.le_cofinite_or_eq_pure with (hf | ⟨a, rfl⟩)
   · rcases Filter.nonempty_of_mem hs with ⟨a, ha⟩
@@ -152,8 +152,8 @@ instance (priority := 100) Finite.to_noetherianSpace [Finite X] : NoetherianSpac
   Finite.wellFounded_of_trans_of_irrefl _
 
 instance (priority := 100) [IndiscreteTopology X] : NoetherianSpace X :=
-  noetherianSpace_of_surjective CofiniteTopology.of.symm continuous_of_indiscreteTopology
-    CofiniteTopology.of.symm.surjective
+  noetherianSpace_of_surjective WithCofiniteTopology.of.symm continuous_of_indiscreteTopology
+    WithCofiniteTopology.of.symm.surjective
 
 /-- In a Noetherian space, every closed set is a finite union of irreducible closed sets. -/
 theorem NoetherianSpace.exists_finite_set_closeds_irreducible [NoetherianSpace X] (s : Closeds X) :
