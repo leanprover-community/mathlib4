@@ -33,11 +33,11 @@ instance pi : Category.{max w₀ v₁} (∀ i, C i) where
 
 namespace Pi
 
-@[simp]
+@[simp, cat_nf]
 theorem id_apply (X : ∀ i, C i) (i) : (𝟙 X : ∀ i, X i ⟶ X i) i = 𝟙 (X i) :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 theorem comp_apply {X Y Z : ∀ i, C i} (f : X ⟶ Y) (g : Y ⟶ Z) (i) :
     (f ≫ g : ∀ i, X i ⟶ Z i) i = f i ≫ g i :=
   rfl
@@ -49,7 +49,7 @@ lemma ext {X Y : ∀ i, C i} {f g : X ⟶ Y} (w : ∀ i, f i = g i) : f = g :=
 /--
 The evaluation functor at `i : I`, sending an `I`-indexed family of objects to the object over `i`.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def eval (i : I) : (∀ i, C i) ⥤ C i where
   obj f := f i
   map α := α i
@@ -63,7 +63,7 @@ instance (f : J → I) : (j : J) → Category ((C ∘ f) j) :=
 
 /-- Pull back an `I`-indexed family of objects to a `J`-indexed family, along a function `J → I`.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def comap (h : J → I) : (∀ i, C i) ⥤ (∀ j, C (h j)) where
   obj f i := f (h i)
   map α i := α (h i)
@@ -73,7 +73,7 @@ variable (I)
 /-- The natural isomorphism between
 pulling back a grading along the identity function,
 and the identity functor. -/
-@[simps]
+@[cat_nfs]
 def comapId : comap C (id : I → I) ≅ 𝟭 (∀ i, C i) where
   hom := { app := fun X => 𝟙 X }
   inv := { app := fun X => 𝟙 X }
@@ -87,7 +87,7 @@ variable {K : Type w₂}
 pulling back along two successive functions, and
 pulling back along their composition
 -/
-@[simps!]
+@[cat_nfs!]
 def comapComp (f : K → J) (g : J → I) : comap C g ⋙ comap (C ∘ g) f ≅ comap C (g ∘ f) where
   hom :=
   { app := fun X b => 𝟙 (X (g (f b)))
@@ -97,7 +97,7 @@ def comapComp (f : K → J) (g : J → I) : comap C g ⋙ comap (C ∘ g) f ≅ 
     naturality := fun X Y f' => by simp only [comap, Function.comp]; funext; simp }
 
 /-- The natural isomorphism between pulling back then evaluating, and just evaluating. -/
-@[simps!]
+@[cat_nfs!]
 def comapEvalIsoEval (h : J → I) (j : J) : comap C h ⋙ eval (C ∘ h) j ≅ eval C (h j) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by simp)
 
@@ -137,7 +137,7 @@ end
 variable {C}
 
 /-- A family of isomorphisms gives rise to an isomorphism of families. -/
-@[simps]
+@[cat_nfs]
 def isoMk {X Y : ∀ i, C i} (iso : ∀ i, X i ≅ Y i) :
     X ≅ Y where
   hom := fun i => (iso i).hom
@@ -145,10 +145,12 @@ def isoMk {X Y : ∀ i, C i} (iso : ∀ i, X i ≅ Y i) :
 
 /-- An isomorphism between `I`-indexed objects gives an isomorphism between each
 pair of corresponding components. -/
-@[simps]
-def isoApp {X Y : ∀ i, C i} (f : X ≅ Y) (i : I) : X i ≅ Y i :=
-  ⟨f.hom i, f.inv i,
-    by rw [← comp_apply, Iso.hom_inv_id, id_apply], by rw [← comp_apply, Iso.inv_hom_id, id_apply]⟩
+@[cat_nfs]
+def isoApp {X Y : ∀ i, C i} (f : X ≅ Y) (i : I) : X i ≅ Y i where
+  hom := f.hom i
+  inv := f.inv i
+  hom_inv_id := by rw [← comp_apply, Iso.hom_inv_id, id_apply]
+  inv_hom_id := by rw [← comp_apply, Iso.inv_hom_id, id_apply]
 
 @[simp]
 theorem isoApp_refl (X : ∀ i, C i) (i : I) : isoApp (Iso.refl X) i = Iso.refl (X i) :=
@@ -172,20 +174,20 @@ variable {D : I → Type u₂} [∀ i, Category.{v₂} (D i)] {A : Type u₃} [C
 
 /-- Assemble an `I`-indexed family of functors into a functor between the pi types.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def pi (F : ∀ i, C i ⥤ D i) : (∀ i, C i) ⥤ ∀ i, D i where
   obj f i := (F i).obj (f i)
   map α i := (F i).map (α i)
 
 /-- Similar to `pi`, but all functors come from the same category `A`
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def pi' (f : ∀ i, A ⥤ C i) : A ⥤ ∀ i, C i where
   obj a i := (f i).obj a
   map h i := (f i).map h
 
 /-- The projections of `Functor.pi' F` are isomorphic to the functors of the family `F` -/
-@[simps!]
+@[cat_nfs!]
 def pi'CompEval {A : Type*} [Category* A] (F : ∀ i, A ⥤ C i) (i : I) :
     pi' F ⋙ Pi.eval C i ≅ F i :=
   Iso.refl _
@@ -202,7 +204,7 @@ end EqToHom
 
 -- One could add some natural isomorphisms showing
 -- how `Functor.pi` commutes with `Pi.eval` and `Pi.comap`.
-@[simp]
+@[simp, cat_nf]
 theorem pi'_eval (f : ∀ i, A ⥤ C i) (i : I) : pi' f ⋙ Pi.eval C i = f i :=
   rfl
 
@@ -231,13 +233,13 @@ variable {F G : ∀ i, C i ⥤ D i}
 
 /-- Assemble an `I`-indexed family of natural transformations into a single natural transformation.
 -/
-@[simps!]
+@[cat_nfs!]
 def pi (α : ∀ i, F i ⟶ G i) : Functor.pi F ⟶ Functor.pi G where
   app f i := (α i).app (f i)
 
 /-- Assemble an `I`-indexed family of natural transformations into a single natural transformation.
 -/
-@[simps]
+@[cat_nfs]
 def pi' {E : Type*} [Category* E] {F G : E ⥤ ∀ i, C i}
     (τ : ∀ i, F ⋙ Pi.eval C i ⟶ G ⋙ Pi.eval C i) : F ⟶ G where
   app := fun X i => (τ i).app X
@@ -255,14 +257,14 @@ variable {F G : ∀ i, C i ⥤ D i}
 
 /-- Assemble an `I`-indexed family of natural isomorphisms into a single natural isomorphism.
 -/
-@[simps]
+@[cat_nfs]
 def pi (e : ∀ i, F i ≅ G i) : Functor.pi F ≅ Functor.pi G where
   hom := NatTrans.pi (fun i => (e i).hom)
   inv := NatTrans.pi (fun i => (e i).inv)
 
 /-- Assemble an `I`-indexed family of natural isomorphisms into a single natural isomorphism.
 -/
-@[simps]
+@[cat_nfs]
 def pi' {E : Type*} [Category* E] {F G : E ⥤ ∀ i, C i}
     (e : ∀ i, F ⋙ Pi.eval C i ≅ G ⋙ Pi.eval C i) : F ≅ G where
   hom := NatTrans.pi' (fun i => (e i).hom)
@@ -341,7 +343,7 @@ variable {D : I → Type u₂} [∀ i, Category.{v₂} (D i)]
 
 /-- Assemble an `I`-indexed family of equivalences of categories
 into a single equivalence. -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def pi (E : ∀ i, C i ≌ D i) : (∀ i, C i) ≌ (∀ i, D i) where
   functor := Functor.pi (fun i => (E i).functor)
   inverse := Functor.pi (fun i => (E i).inverse)

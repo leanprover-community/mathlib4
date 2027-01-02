@@ -46,7 +46,7 @@ theorem Quiver.Hom.unop_inj {X Y : Cᵒᵖ} :
     Function.Injective (Quiver.Hom.unop : (X ⟶ Y) → (Opposite.unop Y ⟶ Opposite.unop X)) :=
   fun _ _ H => congr($(H).op)
 
-@[simp, to_dual self]
+@[simp, cat_nf, to_dual self]
 theorem Quiver.Hom.unop_op {X Y : C} (f : X ⟶ Y) : f.op.unop = f :=
   rfl
 
@@ -54,7 +54,7 @@ theorem Quiver.Hom.unop_op {X Y : C} (f : X ⟶ Y) : f.op.unop = f :=
 theorem Quiver.Hom.unop_op' {X Y : Cᵒᵖ} {x} :
     @Quiver.Hom.unop C _ X Y no_index (Opposite.op (unop := x)) = x := rfl
 
-@[simp, to_dual self]
+@[simp, cat_nf, to_dual self]
 theorem Quiver.Hom.op_unop {X Y : Cᵒᵖ} (f : X ⟶ Y) : f.unop.op = f :=
   rfl
 
@@ -75,19 +75,19 @@ instance CategoryStruct.opposite : CategoryStruct.{v₁} Cᵒᵖ where
   comp f g := (g.unop ≫ f.unop).op
   id X := (𝟙 (unop X)).op
 
-@[simp]
+@[simp, cat_nf]
 theorem unop_id {X : Cᵒᵖ} : (𝟙 X).unop = 𝟙 (unop X) :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 theorem op_id_unop {X : Cᵒᵖ} : (𝟙 (unop X)).op = 𝟙 X :=
   rfl
 
-@[simp, grind _=_, to_dual self]
+@[simp, grind _=_, cat_nf, to_dual self]
 theorem op_comp {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g).op = g.op ≫ f.op :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 theorem op_id {X : C} : (𝟙 X).op = 𝟙 (op X) :=
   rfl
 
@@ -95,7 +95,7 @@ theorem op_id {X : C} : (𝟙 X).op = 𝟙 (op X) :=
 theorem unop_comp {X Y Z : Cᵒᵖ} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g).unop = g.unop ≫ f.unop :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 theorem unop_id_op {X : C} : (𝟙 (op X)).unop = 𝟙 X :=
   rfl
 
@@ -135,19 +135,19 @@ section
 variable (C)
 
 /-- The functor from the double-opposite of a category to the underlying category. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def unopUnop : Cᵒᵖᵒᵖ ⥤ C where
   obj X := unop (unop X)
   map f := f.unop.unop
 
 /-- The functor from a category to its double-opposite. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def opOp : C ⥤ Cᵒᵖᵒᵖ where
   obj X := op (op X)
   map f := f.op.op
 
 /-- The double opposite category is equivalent to the original. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def opOpEquivalence : Cᵒᵖᵒᵖ ≌ C where
   functor := unopUnop C
   inverse := opOp C
@@ -186,12 +186,12 @@ theorem isIso_unop_iff {X Y : Cᵒᵖ} (f : X ⟶ Y) : IsIso f.unop ↔ IsIso f 
 instance isIso_unop {X Y : Cᵒᵖ} (f : X ⟶ Y) [IsIso f] : IsIso f.unop :=
   (isIso_unop_iff _).2 inferInstance
 
-@[simp, push ←, to_dual self]
+@[simp, cat_nf, push ←, to_dual self]
 theorem op_inv {X Y : C} (f : X ⟶ Y) [IsIso f] : (inv f).op = inv f.op := by
   apply IsIso.eq_inv_of_hom_inv_id
   rw [← op_comp, IsIso.inv_hom_id, op_id]
 
-@[simp, push ←, to_dual self]
+@[simp, cat_nf, push ←, to_dual self]
 theorem unop_inv {X Y : Cᵒᵖ} (f : X ⟶ Y) [IsIso f] : (inv f).unop = inv f.unop := by
   apply IsIso.eq_inv_of_hom_inv_id
   rw [← unop_comp, IsIso.inv_hom_id, unop_id]
@@ -204,7 +204,7 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 /-- The opposite of a functor, i.e. considering a functor `F : C ⥤ D` as a functor `Cᵒᵖ ⥤ Dᵒᵖ`.
 In informal mathematics no distinction is made between these. -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 protected def op (F : C ⥤ D) : Cᵒᵖ ⥤ Dᵒᵖ where
   obj X := op (F.obj (unop X))
   map f := (F.map f.unop).op
@@ -212,18 +212,18 @@ protected def op (F : C ⥤ D) : Cᵒᵖ ⥤ Dᵒᵖ where
 /-- Given a functor `F : Cᵒᵖ ⥤ Dᵒᵖ` we can take the "unopposite" functor `F : C ⥤ D`.
 In informal mathematics no distinction is made between these.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 protected def unop (F : Cᵒᵖ ⥤ Dᵒᵖ) : C ⥤ D where
   obj X := unop (F.obj (op X))
   map f := (F.map f.op).unop
 
 /-- The isomorphism between `F.op.unop` and `F`. -/
-@[simps!]
+@[cat_nfs!]
 def opUnopIso (F : C ⥤ D) : F.op.unop ≅ F :=
   NatIso.ofComponents fun _ => Iso.refl _
 
 /-- The isomorphism between `F.unop.op` and `F`. -/
-@[simps!]
+@[cat_nfs!]
 def unopOpIso (F : Cᵒᵖ ⥤ Dᵒᵖ) : F.unop.op ≅ F :=
   NatIso.ofComponents fun _ => Iso.refl _
 
@@ -231,7 +231,7 @@ variable (C D)
 
 /-- Taking the opposite of a functor is functorial.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def opHom : (C ⥤ D)ᵒᵖ ⥤ Cᵒᵖ ⥤ Dᵒᵖ where
   obj F := (unop F).op
   map α :=
@@ -240,7 +240,7 @@ def opHom : (C ⥤ D)ᵒᵖ ⥤ Cᵒᵖ ⥤ Dᵒᵖ where
 
 /-- Take the "unopposite" of a functor is functorial.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def opInv : (Cᵒᵖ ⥤ Dᵒᵖ) ⥤ (C ⥤ D)ᵒᵖ where
   obj F := op F.unop
   map α :=
@@ -255,21 +255,21 @@ section Compositions
 variable {E : Type*} [Category* E]
 
 /-- Compatibility of `Functor.op` with respect to functor composition. -/
-@[simps!]
+@[cat_nfs!]
 def opComp (F : C ⥤ D) (G : D ⥤ E) : (F ⋙ G).op ≅ F.op ⋙ G.op := Iso.refl _
 
 /-- Compatibility of `Functor.unop` with respect to functor composition. -/
-@[simps!]
+@[cat_nfs!]
 def unopComp (F : Cᵒᵖ ⥤ Dᵒᵖ) (G : Dᵒᵖ ⥤ Eᵒᵖ) : (F ⋙ G).unop ≅ F.unop ⋙ G.unop := Iso.refl _
 
 variable (C) in
 /-- `Functor.op` transforms identity functors to identity functors. -/
-@[simps!]
+@[cat_nfs!]
 def opId : (𝟭 C).op ≅ 𝟭 (Cᵒᵖ) := Iso.refl _
 
 variable (C) in
 /-- `Functor.unop` transforms identity functors to identity functors. -/
-@[simps!]
+@[cat_nfs!]
 def unopId : (𝟭 Cᵒᵖ).unop ≅ 𝟭 C := Iso.refl _
 
 end Compositions
@@ -278,7 +278,7 @@ end Compositions
 Another variant of the opposite of functor, turning a functor `C ⥤ Dᵒᵖ` into a functor `Cᵒᵖ ⥤ D`.
 In informal mathematics no distinction is made.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 protected def leftOp (F : C ⥤ Dᵒᵖ) : Cᵒᵖ ⥤ D where
   obj X := unop (F.obj (unop X))
   map f := (F.map f.unop).unop
@@ -287,7 +287,7 @@ protected def leftOp (F : C ⥤ Dᵒᵖ) : Cᵒᵖ ⥤ D where
 Another variant of the opposite of functor, turning a functor `Cᵒᵖ ⥤ D` into a functor `C ⥤ Dᵒᵖ`.
 In informal mathematics no distinction is made.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 protected def rightOp (F : Cᵒᵖ ⥤ D) : C ⥤ Dᵒᵖ where
   obj X := op (F.obj (op X))
   map f := (F.map f.op).op
@@ -335,27 +335,27 @@ protected def FullyFaithful.rightOp {F : Cᵒᵖ ⥤ D} (hF : F.FullyFaithful) :
   preimage {X Y} f := .unop <| hF.preimage f.unop
 
 /-- Compatibility of `Functor.rightOp` with respect to functor composition. -/
-@[simps!]
+@[cat_nfs!]
 def rightOpComp {E : Type*} [Category* E] (F : Cᵒᵖ ⥤ D) (G : D ⥤ E) :
     (F ⋙ G).rightOp ≅ F.rightOp ⋙ G.op :=
   Iso.refl _
 
 /-- Compatibility of `Functor.leftOp` with respect to functor composition. -/
-@[simps!]
+@[cat_nfs!]
 def leftOpComp {E : Type*} [Category* E] (F : C ⥤ D) (G : D ⥤ Eᵒᵖ) :
     (F ⋙ G).leftOp ≅ F.op ⋙ G.leftOp :=
   Iso.refl _
 
 /-- Compatibility of `Functor.leftOp` with respect to composition with the opposite of a
 functor. -/
-@[simps!]
+@[cat_nfs!]
 def leftOpCompOp {E : Type*} [Category* E] (F : C ⥤ Dᵒᵖ) (G : D ⥤ E) :
     (F ⋙ G.op).leftOp ≅ F.leftOp ⋙ G :=
   Iso.refl _
 
 /-- Compatibility of `Functor.rightOp` with respect to composition with the opposite of a
 functor. -/
-@[simps!]
+@[cat_nfs!]
 def rightOpCompOp {E : Type*} [Category* E] (F : C ⥤ D) (G : Dᵒᵖ ⥤ E) :
     (F.op ⋙ G).rightOp ≅ F ⋙ G.rightOp :=
   Iso.refl _
@@ -364,22 +364,22 @@ section
 variable (C)
 
 /-- `Functor.rightOp` sends identity functors to the canonical isomorphism `opOp`. -/
-@[simps!]
+@[cat_nfs!]
 def rightOpId : (𝟭 Cᵒᵖ).rightOp ≅ opOp C := Iso.refl _
 
 /-- `Functor.leftOp` sends identity functors to the canonical isomorphism `unopUnop`. -/
-@[simps!]
+@[cat_nfs!]
 def leftOpId : (𝟭 Cᵒᵖ).leftOp ≅ unopUnop C := Iso.refl _
 
 end
 
 /-- The isomorphism between `F.leftOp.rightOp` and `F`. -/
-@[simps!]
+@[cat_nfs!]
 def leftOpRightOpIso (F : C ⥤ Dᵒᵖ) : F.leftOp.rightOp ≅ F :=
   NatIso.ofComponents fun _ => Iso.refl _
 
 /-- The isomorphism between `F.rightOp.leftOp` and `F`. -/
-@[simps!]
+@[cat_nfs!]
 def rightOpLeftOpIso (F : Cᵒᵖ ⥤ D) : F.rightOp.leftOp ≅ F :=
   NatIso.ofComponents fun _ => Iso.refl _
 
@@ -402,7 +402,7 @@ section
 variable {F G : C ⥤ D}
 
 /-- The opposite of a natural transformation. -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def op (α : F ⟶ G) : G.op ⟶ F.op where
   app X := (α.app (unop X)).op
   naturality X Y f := Quiver.Hom.unop_inj (by simp)
@@ -429,7 +429,7 @@ lemma op_whiskerLeft {E : Type*} [Category* E] {H : E ⥤ C} (α : F ⟶ G) :
   cat_disch
 
 /-- The "unopposite" of a natural transformation. -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def unop {F G : Cᵒᵖ ⥤ Dᵒᵖ} (α : F ⟶ G) : G.unop ⟶ F.unop where
   app X := (α.app (op X)).unop
   naturality X Y f := Quiver.Hom.op_inj (by simp)
@@ -460,7 +460,7 @@ lemma unop_whiskerLeft {F G : Cᵒᵖ ⥤ Dᵒᵖ} {E : Type*} [Category* E] {H 
 /-- Given a natural transformation `α : F.op ⟶ G.op`,
 we can take the "unopposite" of each component obtaining a natural transformation `G ⟶ F`.
 -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def removeOp (α : F.op ⟶ G.op) : G ⟶ F where
   app X := (α.app (op X)).unop
   naturality X Y f :=
@@ -472,7 +472,7 @@ theorem removeOp_id (F : C ⥤ D) : NatTrans.removeOp (𝟙 F.op) = 𝟙 F :=
 
 /-- Given a natural transformation `α : F.unop ⟶ G.unop`, we can take the opposite of each
 component obtaining a natural transformation `G ⟶ F`. -/
-@[implicit_reducible, simps, to_dual self]
+@[implicit_reducible, cat_nfs, to_dual self]
 protected def removeUnop {F G : Cᵒᵖ ⥤ Dᵒᵖ} (α : F.unop ⟶ G.unop) : G ⟶ F where
   app X := (α.app (unop X)).op
   naturality X Y f :=
@@ -491,7 +491,7 @@ variable {F G H : C ⥤ Dᵒᵖ}
 /-- Given a natural transformation `α : F ⟶ G`, for `F G : C ⥤ Dᵒᵖ`,
 taking `unop` of each component gives a natural transformation `G.leftOp ⟶ F.leftOp`.
 -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def leftOp (α : F ⟶ G) : G.leftOp ⟶ F.leftOp where
   app X := (α.app (unop X)).unop
   naturality X Y f := Quiver.Hom.op_inj (by simp)
@@ -514,7 +514,7 @@ lemma leftOpWhiskerRight {E : Type*} [Category* E] {H : E ⥤ C} (α : F ⟶ G) 
 /-- Given a natural transformation `α : F.leftOp ⟶ G.leftOp`, for `F G : C ⥤ Dᵒᵖ`,
 taking `op` of each component gives a natural transformation `G ⟶ F`.
 -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def removeLeftOp (α : F.leftOp ⟶ G.leftOp) : G ⟶ F where
   app X := (α.app (op X)).op
   naturality X Y f :=
@@ -533,7 +533,7 @@ variable {F G H : Cᵒᵖ ⥤ D}
 /-- Given a natural transformation `α : F ⟶ G`, for `F G : Cᵒᵖ ⥤ D`,
 taking `op` of each component gives a natural transformation `G.rightOp ⟶ F.rightOp`.
 -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def rightOp (α : F ⟶ G) : G.rightOp ⟶ F.rightOp where
   app _ := (α.app _).op
   naturality X Y f := Quiver.Hom.unop_inj (by simp)
@@ -556,7 +556,7 @@ lemma rightOpWhiskerRight {E : Type*} [Category* E] {H : D ⥤ E} (α : F ⟶ G)
 /-- Given a natural transformation `α : F.rightOp ⟶ G.rightOp`, for `F G : Cᵒᵖ ⥤ D`,
 taking `unop` of each component gives a natural transformation `G ⟶ F`.
 -/
-@[implicit_reducible, to_dual self, simps (attr := to_dual self)]
+@[implicit_reducible, to_dual self, cat_nfs (attr := to_dual self)]
 protected def removeRightOp (α : F.rightOp ⟶ G.rightOp) : G ⟶ F where
   app X := (α.app X.unop).unop
   naturality X Y f :=
@@ -576,7 +576,7 @@ variable {X Y : C}
 
 /-- The opposite isomorphism.
 -/
-@[simps]
+@[cat_nfs]
 protected def op (α : X ≅ Y) : op Y ≅ op X where
   hom := α.hom.op
   inv := α.inv.op
@@ -586,7 +586,7 @@ protected def op (α : X ≅ Y) : op Y ≅ op X where
 attribute [to_dual existing op_inv] op_hom
 
 /-- The isomorphism obtained from an isomorphism in the opposite category. -/
-@[simps]
+@[cat_nfs]
 def unop {X Y : Cᵒᵖ} (f : X ≅ Y) : Y.unop ≅ X.unop where
   hom := f.hom.unop
   inv := f.inv.unop
@@ -628,11 +628,11 @@ section
 
 variable {D : Type*} [Category* D] {F G : C ⥤ Dᵒᵖ} (e : F ≅ G) (X : C)
 
-@[reassoc +to_dual (attr := simp)]
+@[reassoc +to_dual (attr := simp, cat_nf)]
 lemma unop_hom_inv_id_app : (e.hom.app X).unop ≫ (e.inv.app X).unop = 𝟙 _ := by
   rw [← unop_comp, inv_hom_id_app, unop_id]
 
-@[reassoc +to_dual (attr := simp)]
+@[reassoc +to_dual (attr := simp, cat_nf)]
 lemma unop_inv_hom_id_app : (e.inv.app X).unop ≫ (e.hom.app X).unop = 𝟙 _ := by
   rw [← unop_comp, hom_inv_id_app, unop_id]
 
@@ -647,7 +647,7 @@ variable {F G : C ⥤ D}
 
 /-- The natural isomorphism between opposite functors `G.op ≅ F.op` induced by a natural
 isomorphism between the original functors `F ≅ G`. -/
-@[simps]
+@[cat_nfs]
 protected def op (α : F ≅ G) : G.op ≅ F.op where
   hom := NatTrans.op α.hom
   inv := NatTrans.op α.inv
@@ -665,14 +665,14 @@ theorem op_symm (α : F ≅ G) : NatIso.op α.symm = (NatIso.op α).symm := rfl
 
 /-- The natural isomorphism between functors `G ≅ F` induced by a natural isomorphism
 between the opposite functors `F.op ≅ G.op`. -/
-@[simps]
+@[cat_nfs]
 protected def removeOp (α : F.op ≅ G.op) : G ≅ F where
   hom := NatTrans.removeOp α.hom
   inv := NatTrans.removeOp α.inv
 
 /-- The natural isomorphism between functors `G.unop ≅ F.unop` induced by a natural isomorphism
 between the original functors `F ≅ G`. -/
-@[simps]
+@[cat_nfs]
 protected def unop {F G : Cᵒᵖ ⥤ Dᵒᵖ} (α : F ≅ G) : G.unop ≅ F.unop where
   hom := NatTrans.unop α.hom
   inv := NatTrans.unop α.inv
@@ -777,7 +777,7 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 /-- An equivalence between categories gives an equivalence between the opposite categories.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def op (e : C ≌ D) : Cᵒᵖ ≌ Dᵒᵖ where
   functor := e.functor.op
   inverse := e.inverse.op
@@ -789,7 +789,7 @@ def op (e : C ≌ D) : Cᵒᵖ ≌ Dᵒᵖ where
 
 /-- An equivalence between opposite categories gives an equivalence between the original categories.
 -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def unop (e : Cᵒᵖ ≌ Dᵒᵖ) : C ≌ D where
   functor := e.functor.unop
   inverse := e.inverse.unop
@@ -874,7 +874,7 @@ def opUnopEquiv : (C ⥤ D)ᵒᵖ ≌ Cᵒᵖ ⥤ Dᵒᵖ where
 set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence of functor categories induced by `leftOp` and `rightOp`.
 -/
-@[simps!]
+@[cat_nfs!]
 def leftOpRightOpEquiv : (Cᵒᵖ ⥤ D)ᵒᵖ ≌ C ⥤ Dᵒᵖ where
   functor :=
     { obj := fun F => F.unop.rightOp
