@@ -285,6 +285,12 @@ lemma tendsto_cofinite_pure_iff {f : α → β} [Zero β] :
     Tendsto f cofinite (pure 0) ↔ f.HasFiniteSupport := by
   simp [Function.HasFiniteSupport, Function.support]
 
+@[to_dual]
+theorem countable_of_tendsto_cofinite_atTop [Preorder β] [NoTopOrder β]
+    [(atTop : Filter β).IsCountablyGenerated] {f : α → β}
+    (h : Tendsto f cofinite atTop) : Countable α := by
+  simpa [Set.countable_univ_iff] using h.countable_compl_preimage_ker
+
 variable {f : Filter α}
 
 /-- A filter is free iff it is smaller than the cofinite filter. -/
