@@ -85,6 +85,27 @@ where
   | .refoldFun, .forallE n body lhs bi => return .forallE n body (← .mk <| unfoldDefinition? lhs) bi
   | _, _ => .fail
 
+/-- Translate the equation lemmas of `declName` in the same way as the unfolding theorem `cast`.
+
+Tactics such as `grind [foo]` and `rw [foo]` don't unfold `foo` by definitional unfolding,
+but use the equation lemmas `foo.eq_1` or `foo.eq_def`. These can't be translated automatically,
+because the translation of `foo` doesn't unfold to the translation of its value.
+However, they state the same as `cast`, which does have a translation. -/
+def translateEqnsLike (declName cast : Name) (t : TranslateData) : MetaM Unit := do
+  let some info := findTranslation? (← getEnv) t cast | return
+  let castInfo ← getConstInfo cast
+  let eqns := (← getEqnsFor? declName).getD #[] ++
+    (← getUnfoldEqnFor? declName (nonRec := true)).toArray
+  for eqn in eqns do
+    if (findTranslation? (← getEnv) t eqn).isSome then continue
+    let eqnInfo ← getConstInfo eqn
+    -- Skip equation lemmas that state something else, e.g. for definitions by pattern matching.
+    unless eqnInfo.levelParams.length == castInfo.levelParams.length do continue
+    let eqnType := eqnInfo.instantiateTypeLevelParams (castInfo.levelParams.map mkLevelParam)
+    if ← withReducible <| isDefEq eqnType castInfo.type then
+      -- We only add this direction, because the translation of `cast` translates back to `cast`.
+      modifyEnv (t.translations.addEntry · (eqn, info))
+
 /--
 The `insert_cast foo := ...` command should be used when the translation of some
 definition `foo` is not definitionally equal to the translation of its value.
@@ -101,6 +122,9 @@ When type checking a term requires the definition `foo` to be unfolded, then in 
 that term, a `cast` is first inserted into the term using this unfolding theorem.
 As a result, type checking the term won't anymore require unfolding `foo`, so the term
 can be safely translated.
+
+The equation lemmas `foo.eq_1` and `foo.eq_def` are translated in the same way as this unfolding
+theorem, so that proofs using e.g. `grind [foo]` or `rw [foo]` can be translated as well.
 -/
 public def elabInsertCast (declName : Ident) (valStx : Term) (t : TranslateData) :
     CommandElabM Unit := do
@@ -108,6 +132,7 @@ public def elabInsertCast (declName : Ident) (valStx : Term) (t : TranslateData)
   let (name, _) ← elabInsertCastAux declName .eq valStx t
   let some ext := t.unfoldBoundaries? | throwError "{t.attrName} doesn't support unfold boundaries"
   modifyEnv (ext.addEntry · (.unfold declName name))
+  Command.liftTermElabM <| translateEqnsLike declName name t
 
 /--
 The `insert_cast_fun foo := ..., ...` command should be used when the translation of some

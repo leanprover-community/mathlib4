@@ -345,6 +345,27 @@ def nonemptyIcc {a b : α} (_ : a ≤ b) := fun x ↦ a ≤ x ∧ x ≤ b
 
 to_dual_insert_cast nonemptyIcc := by grind
 
+-- Test that the equation lemmas can be translated when using `to_dual_insert_cast`
+def IsMonotone {α β : Type} [PartialOrder α] [PartialOrder β] (f : α → β) : Prop :=
+  ∀ ⦃a b⦄, a ≤ b → f a ≤ f b
+
+to_dual_insert_cast IsMonotone := by grind only
+
+@[to_dual le_of_isMonotone_grind']
+theorem le_of_isMonotone_grind {α β : Type} [PartialOrder α] [PartialOrder β] {f : α → β} {a b : α}
+    (hf : IsMonotone f) (h : a ≤ b) : f a ≤ f b := by
+  grind [IsMonotone]
+
+@[to_dual le_of_isMonotone_rw']
+theorem le_of_isMonotone_rw {α β : Type} [PartialOrder α] [PartialOrder β] {f : α → β} {a b : α}
+    (hf : IsMonotone f) (h : a ≤ b) : f a ≤ f b := by
+  rw [IsMonotone] at hf
+  exact hf h
+
+example {α β : Type} [PartialOrder α] [PartialOrder β] {f : α → β} {a b : α}
+    (hf : IsMonotone f) (h : b ≤ a) : f b ≤ f a :=
+  le_of_isMonotone_grind' hf h
+
 -- Test that we can translate `LE` instances correctly
 inductive WithBot (α : Type u) where
   | bot : WithBot α

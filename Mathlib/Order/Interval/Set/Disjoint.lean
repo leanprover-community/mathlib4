@@ -44,11 +44,11 @@ theorem Iic_disjoint_Ioi (h : a ≤ b) : Disjoint (Iic a) (Ioi b) :=
 theorem Iio_disjoint_Ici (h : a ≤ b) : Disjoint (Iio a) (Ici b) :=
   disjoint_left.mpr fun _ ha hb => (h.trans_lt' ha).not_ge hb
 
-@[simp]
+@[to_dual (attr := simp) (reorder := b c) (rename := b ↔ c)]
 theorem Iic_disjoint_Ioc (h : a ≤ b) : Disjoint (Iic a) (Ioc b c) :=
   (Iic_disjoint_Ioi h).mono le_rfl Ioc_subset_Ioi_self
 
-@[simp]
+@[to_dual (attr := simp) (reorder := a b, c d) (rename := a ↔ b, c ↔ d)]
 theorem Ioc_disjoint_Ioc_of_le {d : α} (h : b ≤ c) : Disjoint (Ioc a b) (Ioc c d) :=
   (Iic_disjoint_Ioc h).mono Ioc_subset_Iic_self le_rfl
 
@@ -119,7 +119,7 @@ variable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}
 theorem Ico_disjoint_Ico : Disjoint (Ico a₁ a₂) (Ico b₁ b₂) ↔ min a₂ b₂ ≤ max a₁ b₁ := by
   simp_rw [Set.disjoint_iff_inter_eq_empty, Ico_inter_Ico, Ico_eq_empty_iff, not_lt]
 
-@[simp]
+@[simp, to_dual existing]
 theorem Ioc_disjoint_Ioc : Disjoint (Ioc a₁ a₂) (Ioc b₁ b₂) ↔ min a₂ b₂ ≤ max a₁ b₁ := by
   have h : _ ↔ min (toDual a₁) (toDual b₁) ≤ max (toDual a₂) (toDual b₂) := Ico_disjoint_Ico
   simpa only [Ico_toDual] using! h
