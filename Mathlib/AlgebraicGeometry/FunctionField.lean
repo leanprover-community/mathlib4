@@ -85,17 +85,13 @@ theorem genericPoint_eq_of_isOpenImmersion {X Y : Scheme} (f : X ⟶ Y) [IsOpenI
   · exact ⟨_, trivial, Set.mem_range_self hX.toNonempty.some⟩
 
 noncomputable instance stalkFunctionFieldAlgebra [IrreducibleSpace X] (x : X) :
-    Algebra (X.presheaf.stalk x) X.functionField := by
-  -- TODO: can we write this normally after the refactor finishes?
-  apply RingHom.toAlgebra
-  exact (X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)).hom
+    Algebra (X.presheaf.stalk x) X.functionField :=
+  (X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)).hom.toAlgebra
 
 instance functionField_isScalarTower [IrreducibleSpace X] (U : X.Opens) (x : U)
     [Nonempty U] : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField := by
   apply IsScalarTower.of_algebraMap_eq'
-  simp_rw [RingHom.algebraMap_toAlgebra]
-  change _ = (X.presheaf.germ U x x.property ≫ _).hom
-  rw [X.presheaf.germ_stalkSpecializes]
+  simp [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp]
 
 @[simp]
 lemma Scheme.algebraMap_germ_eq_germToFunctionField [IrreducibleSpace X]
@@ -106,50 +102,35 @@ lemma Scheme.algebraMap_germ_eq_germToFunctionField [IrreducibleSpace X]
 
 noncomputable instance (R : CommRingCat.{u}) [IsDomain R] :
     Algebra R (Spec R).functionField :=
-  -- TODO: can we write this normally after the refactor finishes?
-  RingHom.toAlgebra <| by apply CommRingCat.Hom.hom; apply StructureSheaf.toStalk
+  (StructureSheaf.toStalk R _).hom.toAlgebra
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem genericPoint_eq_bot_of_affine (R : CommRingCat) [IsDomain R] :
     genericPoint (Spec R) = (⊥ : PrimeSpectrum R) := by
-  apply (genericPoint_spec (Spec R)).eq
-  rw [isGenericPoint_def]
-  rw [← PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, PrimeSpectrum.vanishingIdeal_singleton]
-  rw [← PrimeSpectrum.zeroLocus_singleton_zero]
-  rfl
+  have h : IsGenericPoint (⊥ : PrimeSpectrum R) Set.univ := by
+    simp [isGenericPoint_def, PrimeSpectrum.closure_singleton]
+  exact (genericPoint_spec (Spec R)).eq h
 
 instance functionField_isFractionRing_of_affine (R : CommRingCat.{u}) [IsDomain R] :
     IsFractionRing R (Spec R).functionField := by
   convert StructureSheaf.IsLocalization.to_stalk R (genericPoint (Spec R))
   delta IsFractionRing IsLocalization.AtPrime
-  -- Porting note: `congr` does not work for `Iff`
-  apply Eq.to_iff
-  congr 1
-  rw [genericPoint_eq_bot_of_affine]
-  ext
-  exact mem_nonZeroDivisors_iff_ne_zero
+  congr! 1
+  simp [Ideal.primeCompl_bot]
 
 instance {X : Scheme} [IsIntegral X] {U : X.Opens} [Nonempty U] :
     IsIntegral U :=
   isIntegral_of_isOpenImmersion U.ι
 
-set_option backward.isDefEq.respectTransparency false in
 theorem IsAffineOpen.primeIdealOf_genericPoint {X : Scheme} [IsIntegral X] {U : X.Opens}
     (hU : IsAffineOpen U) [h : Nonempty U] :
     hU.primeIdealOf
         ⟨genericPoint X,
           ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using h)⟩ =
       genericPoint (Spec Γ(X, U)) := by
-  delta IsAffineOpen.primeIdealOf
-  convert!
-    genericPoint_eq_of_isOpenImmersion
-      (U.toScheme.isoSpec.hom ≫ Spec.map (X.presheaf.map (eqToHom U.isOpenEmbedding_obj_top).op))
-        -- Porting note: this was `ext1`
-
-  -- Porting note: this was `ext1`
-  apply Subtype.ext
-  exact (genericPoint_eq_of_isOpenImmersion U.ι).symm
+  rw [IsAffineOpen.primeIdealOf, ← genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom]
+  congr 1
+  exact U.ι.isOpenEmbedding.injective (genericPoint_eq_of_isOpenImmersion U.ι).symm
 
 theorem functionField_isFractionRing_of_isAffineOpen [IsIntegral X] (U : X.Opens)
     (hU : IsAffineOpen U) [Nonempty U] :
@@ -160,8 +141,7 @@ theorem functionField_isFractionRing_of_isAffineOpen [IsIntegral X] (U : X.Opens
       ⟨genericPoint X,
         (((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›))⟩
     using 1
-  rw [hU.primeIdealOf_genericPoint, genericPoint_eq_bot_of_affine]
-  ext; exact mem_nonZeroDivisors_iff_ne_zero
+  simp [hU.primeIdealOf_genericPoint, Ideal.primeCompl_bot]
 
 instance (x : X) : IsAffine (X.affineCover.X x) :=
   AlgebraicGeometry.isAffine_Spec _
