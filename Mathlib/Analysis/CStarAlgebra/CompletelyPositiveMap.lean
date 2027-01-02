@@ -45,7 +45,7 @@ A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ 
 positive for every `k ∈ ℕ`.
 
 Note that `Fin k` here is hardcoded to avoid having to quantify over types and introduce a new
-universe parameter. See `CompletelyPositiveMap.map_cstarMatrix_nonneg` for a version of the
+universe parameter. See `CStarMatrix.map_nonneg` for a version of the
 property that holds for matrices indexed by any finite type.
 -/
 structure CompletelyPositiveMap (A₁ : Type*) (A₂ : Type*) [NonUnitalCStarAlgebra A₁]
@@ -60,7 +60,7 @@ A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ 
 positive for every `k ∈ ℕ`.
 
 Note that `Fin k` here is hardcoded to avoid having to quantify over types and introduce a new
-universe parameter. See `CompletelyPositiveMap.map_cstarMatrix_nonneg` for a version of the
+universe parameter. See `CStarMatrix.map_nonneg` for a version of the
 property that holds for matrices indexed by any finite type.
 -/
 class CompletelyPositiveMapClass (F : Type*) (A₁ : Type*) (A₂ : Type*)
@@ -149,9 +149,7 @@ instance : CompletelyPositiveMapClass (A₁ →CP A₂) A₁ A₂ where
   map_cstarMatrix_nonneg' f := f.map_cstarMatrix_nonneg'
 
 @[simp]
-protected lemma coe_ofClass {F : Type*} [FunLike F A₁ A₂] [LinearMapClass F ℂ A₁ A₂]
-    [CompletelyPositiveMapClass F A₁ A₂] (f : F) :
-    ⇑(CompletelyPositiveMap.ofClass f) = f := rfl
+protected lemma coe_toLinearMap (f : A₁ →CP A₂) : ⇑f.toLinearMap = f := rfl
 
 @[simp]
 lemma coe_toLinearMap (f : A₁ →CP A₂) : (f.toLinearMap : A₁ → A₂) = f := rfl
