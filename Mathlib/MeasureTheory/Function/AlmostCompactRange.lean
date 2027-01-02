@@ -35,7 +35,8 @@ lemma StronglyMeasurable.exists_isCompact_measure_preimage_compl_le {g : X → Y
   let := TopologicalSpace.upgradeIsCompletelyPseudoMetrizable Y
   borelize Y
   let T : Set Y := closure (Set.range g)
-  have hTclosed : IsClosed T := isClosed_closure
+  have : TopologicalSpace.IsCompletelyPseudoMetrizableSpace T :=
+    isClosed_closure.isCompletelyPseudoMetrizableSpace
   have hTsep : TopologicalSpace.IsSeparable T := hg.isSeparable_range.closure
   have hgT : ∀ x, g x ∈ T := fun x => subset_closure (Set.mem_range_self x)
   let gT : X → T := fun x => ⟨g x, hgT x⟩

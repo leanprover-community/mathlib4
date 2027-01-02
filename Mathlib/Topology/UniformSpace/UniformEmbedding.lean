@@ -319,7 +319,7 @@ theorem completeSpace_coe_iff_isComplete {s : Set X} : CompleteSpace s ↔ IsCom
 
 alias ⟨_, IsComplete.completeSpace_coe⟩ := completeSpace_coe_iff_isComplete
 
-instance IsClosed.completeSpace_coe [CompleteSpace X] {s : Set X} [hs : IsClosed s] :
+theorem IsClosed.completeSpace_coe [CompleteSpace X] {s : Set X} (hs : IsClosed s) :
     CompleteSpace s := hs.isComplete.completeSpace_coe
 
 theorem completeSpace_ulift_iff : CompleteSpace (ULift X) ↔ CompleteSpace X :=
