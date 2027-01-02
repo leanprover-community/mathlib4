@@ -134,6 +134,12 @@ theorem linearMap_ext ⦃ψ ψ' : (⨁ i, M i) →ₗ[R] N⦄
     (H : ∀ i, ψ.comp (lof R ι M i) = ψ'.comp (lof R ι M i)) : ψ = ψ' :=
   DFinsupp.lhom_ext' H
 
+theorem range_toModule :
+    LinearMap.range (toModule R ι N φ) = ⨆ i, LinearMap.range (φ i) := by
+  rw [LinearMap.range_eq_map, ← DFinsupp.iSup_range_lsingle (R := R), Submodule.map_iSup]
+  exact iSup_congr fun i ↦ (LinearMap.range_comp _ _).symm.trans <|
+    congrArg _ (LinearMap.ext (toModule_lof R i))
+
 /-- The inclusion of a subset of the direct summands
 into a larger subset of the direct summands, as a linear map. -/
 def lsetToSet (S T : Set ι) (H : S ⊆ T) : (⨁ i : S, M i) →ₗ[R] ⨁ i : T, M i :=
@@ -371,6 +377,30 @@ def sigmaLcurryEquiv : (⨁ i : Σ _, _, δ i.1 i.2) ≃ₗ[R] ⨁ (i) (j), δ i
 
 end Sigma
 
+section SigmaFiber
+
+variable {κ : Type*} [DecidableEq κ] (f : ι → κ)
+
+/-- Regroup a direct sum along the fibres of `f`, as a linear equivalence. -/
+def sigmaFiberLEquiv : (⨁ i, M i) ≃ₗ[R] ⨁ (j : κ) (i : {i : ι // f i = j}), M i :=
+  (sigmaFiberAddEquiv f).toLinearEquiv fun _ _ ↦ by ext; rfl
+
+variable [DecidableEq ι]
+
+@[simp]
+theorem sigmaFiberLEquiv_lof (i : ι) (x : M i) :
+    sigmaFiberLEquiv R f (lof R ι M i x) = lof R κ _ (f i) (lof R _ _ ⟨i, rfl⟩ x) :=
+  sigmaFiberAddEquiv_of f i x
+
+theorem sigmaFiberLEquiv_symm_comp_lof (j : κ) :
+    (sigmaFiberLEquiv R f).symm.toLinearMap ∘ₗ
+        lof R κ (fun j ↦ ⨁ (i : {i : ι // f i = j}), M i) j =
+      toModule R {i : ι // f i = j} _ fun i ↦ lof R ι M i :=
+  linearMap_ext _ fun ⟨i, hi⟩ ↦ LinearMap.ext fun x ↦ by
+    subst hi; simp [LinearEquiv.symm_apply_eq]
+
+end SigmaFiber
+
 section Option
 
 variable {α : Option ι → Type w} [∀ i, AddCommMonoid (α i)] [∀ i, Module R (α i)]
@@ -599,5 +629,60 @@ theorem congrLinearEquiv_toLinearMap (u : (i : ι) → N i ≃ₗ[R] P i) :
   rfl
 
 end Congr
+
+section IsInternal
+
+variable {R : Type*} [Semiring R] {ι : Type*} [DecidableEq ι] {M N : Type*} [AddCommMonoid M]
+  [Module R M] [AddCommMonoid N] [Module R N] {A : ι → Submodule R M}
+
+variable {P : ι → Type*} [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)]
+
+/-- If the direct sum of the modules `P i` maps bijectively onto `M`, then `M` is the internal
+direct sum of the images of the `P i`. -/
+theorem isInternal_range_of_bijective (φ : ∀ i, P i →ₗ[R] M)
+    (h : Function.Bijective (toModule R ι M φ)) : IsInternal fun i ↦ LinearMap.range (φ i) := by
+  have hφ (i) : Function.Injective (φ i) := fun x y hxy ↦
+    of_injective (β := P) i <| h.injective <| by simpa [← lof_eq_of R] using hxy
+  have key : coeLinearMap (fun i ↦ LinearMap.range (φ i)) ∘ₗ
+      (congrLinearEquiv fun i ↦ LinearEquiv.ofInjective (φ i) (hφ i)).toLinearMap =
+      toModule R ι M φ := by
+    ext i x; simp [coe_congrLinearEquiv]
+  rw [← key, LinearMap.coe_comp] at h
+  exact (Function.Bijective.of_comp_iff _ (LinearEquiv.bijective _)).1 h
+
+variable (R P) in
+/-- A direct sum is the internal direct sum of the images of its summands. -/
+theorem isInternal_range_lof : IsInternal fun i ↦ LinearMap.range (lof R ι P i) := by
+  refine isInternal_range_of_bijective _ ?_
+  have : toModule R ι _ (lof R ι P) = .id := by ext; simp
+  rw [this]
+  exact Function.bijective_id
+
+/-- An internal direct sum is carried to an internal direct sum by a linear equivalence. -/
+theorem IsInternal.submodule_map (h : IsInternal A) (e : M ≃ₗ[R] N) :
+    IsInternal fun i ↦ (A i).map (e : M →ₗ[R] N) := by
+  have key : toModule R ι N (fun i ↦ e.toLinearMap ∘ₗ (A i).subtype) =
+      e.toLinearMap ∘ₗ coeLinearMap A := by
+    ext; simp
+  convert isInternal_range_of_bijective (fun i ↦ e.toLinearMap ∘ₗ (A i).subtype) ?_ using 2
+  · simp [LinearMap.range_comp]
+  · rw [key]
+    exact e.bijective.comp h
+
+/-- An internal direct sum regrouped along the fibres of `f` is still an internal direct sum. -/
+theorem IsInternal.submodule_iSup_fiberwise {κ : Type*} [DecidableEq κ] (h : IsInternal A)
+    (f : ι → κ) : IsInternal fun j ↦ ⨆ (i) (_ : f i = j), A i := by
+  have key : toModule R κ M (fun j ↦ toModule R {i // f i = j} M fun i ↦ (A i).subtype) =
+      coeLinearMap A ∘ₗ (sigmaFiberLEquiv R f (M := fun i ↦ A i)).symm.toLinearMap := by
+    refine linearMap_ext _ fun j ↦ ?_
+    rw [LinearMap.comp_assoc, sigmaFiberLEquiv_symm_comp_lof]
+    ext i x; simp
+  convert isInternal_range_of_bijective
+    (fun j ↦ toModule R {i // f i = j} M fun i ↦ (A i).subtype) ?_ using 2
+  · simp [range_toModule, iSup_subtype]
+  · rw [key]
+    exact h.comp (LinearEquiv.bijective _)
+
+end IsInternal
 
 end DirectSum
