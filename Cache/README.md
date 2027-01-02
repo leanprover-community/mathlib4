@@ -221,14 +221,13 @@ The pre-built outputs of mathlib reach a project only through `lake exe cache ge
 
 ### File Hashing
 
-Each Lean file's cache is identified by a hash computed from:
+Each Lean file's cache is identified by a hash. The hash is a SHA-256 digest when `Cache/config.json` of the checkout has the field `"hash": "sha256"`. Otherwise it has 64 bits. It is computed from:
 
 1. **Root hash**: A combination of:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The Lean compiler's git hash
-   - A generation counter (bumped to invalidate all caches)
+   - A generation counter, `rootHashGeneration` in `Cache/config.json` (bumped to invalidate all caches)
 
 2. **File hash**: Mixing:
    - The root hash
