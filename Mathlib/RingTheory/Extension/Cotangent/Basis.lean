@@ -195,11 +195,14 @@ def pres : Presentation R S (Unit ⊕ ι) (Unit ⊕ σ) :=
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-lemma map_ofComp_mk [Nontrivial S] :
+lemma map_ofComp_mk :
     (Extension.Cotangent.map
       ((localizationAway S D.gbar).ofComp D.presLeft.toGenerators).toExtensionHom)
       (Extension.Cotangent.mk ⟨D.pres.relation (Sum.inl ()), D.pres.relation_mem_ker _⟩) =
       Generators.cMulXSubOneCotangent S D.gbar := by
+  cases subsingleton_or_nontrivial S
+  · have := Module.subsingleton S (localizationAway S D.gbar).toExtension.Cotangent
+    exact Subsingleton.elim _ _
   simp_rw [Extension.Cotangent.map_mk, Generators.Hom.toExtensionHom_toAlgHom_apply]
   congr 2
   have : Nontrivial D.T := inferInstance
@@ -214,13 +217,13 @@ lemma map_ofComp_mk [Nontrivial S] :
 set_option backward.isDefEq.respectTransparency false in
 /-- The cotangent space of the constructed presentation is isomorphic
 to `(g X - 1)/(g X - 1)² × S ⊗[T] J/J²`. -/
-def cotangentEquivProd [Nontrivial S] : D.pres.toExtension.Cotangent ≃ₗ[S]
+def cotangentEquivProd : D.pres.toExtension.Cotangent ≃ₗ[S]
     D.presRight.toExtension.Cotangent × S ⊗[D.T] D.presLeft.toExtension.Cotangent :=
   (D.presLeft.cotangentCompLocalizationAwayEquiv (T := S) D.gbar D.map_ofComp_mk) ≪≫ₗ
     LinearEquiv.prodComm _ _ _
 
 set_option backward.isDefEq.respectTransparency false in
-lemma cotangentEquivProd_symm_apply [Nontrivial S] (x : D.presRight.toExtension.Cotangent)
+lemma cotangentEquivProd_symm_apply (x : D.presRight.toExtension.Cotangent)
       (y : S ⊗[D.T] D.presLeft.toExtension.Cotangent) :
     D.cotangentEquivProd.symm (x, y) =
       (D.presLeft.cotangentCompLocalizationAwayEquiv (T := S) D.gbar D.map_ofComp_mk).symm (y, x) :=
@@ -266,11 +269,11 @@ Then both backward compatibility options can go.
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
 /-- The basis on the cotangent space of the constructed presentation. -/
-def basis [Nontrivial S] : Module.Basis (Unit ⊕ σ) S D.pres.toExtension.Cotangent :=
+def basis : Module.Basis (Unit ⊕ σ) S D.pres.toExtension.Cotangent :=
   (Module.Basis.prod D.basisRight D.basisLeft).map D.cotangentEquivProd.symm
 
 set_option backward.isDefEq.respectTransparency false in
-lemma basis_inl [Nontrivial S] :
+lemma basis_inl :
     D.basis (.inl ()) =
       D.cotangentEquivProd.symm (Generators.cMulXSubOneCotangent S D.gbar, 0) := by
   simpa [basis] using! Generators.basisCotangentAway_apply _ _
@@ -299,7 +302,7 @@ Then both backward compatibility options can go.
 -/
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
-lemma basis_inr [Nontrivial S] (i : σ) :
+lemma basis_inr (i : σ) :
     D.basis (.inr i) = D.cotangentEquivProd.symm (0, D.basisLeft i) := by
   simp [basis]
 
@@ -307,7 +310,7 @@ lemma pres_val_comp_inr : D.pres.val ∘ Sum.inr = P.val := funext (aeval_X _)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The constructed basis indeed is given by the images of the relations. -/
-lemma basis_apply [Nontrivial S] (r : Unit ⊕ σ) :
+lemma basis_apply (r : Unit ⊕ σ) :
     D.basis r = Extension.Cotangent.mk ⟨D.pres.relation r, D.pres.relation_mem_ker r⟩ := by
   obtain (r | r) := r
   · rw [basis_inl, cotangentEquivProd_symm_apply]
@@ -367,13 +370,6 @@ public lemma exists_presentation_of_basis_cotangent [Algebra.FinitePresentation 
       (b : Module.Basis (Unit ⊕ σ) S P'.toExtension.Cotangent),
       P'.val ∘ Sum.inr = P.val ∧
       ∀ r, b r = Extension.Cotangent.mk ⟨P'.relation r, P'.relation_mem_ker r⟩ := by
-  cases subsingleton_or_nontrivial S
-  · let P' : Presentation R S (Unit ⊕ α) (Unit ⊕ σ) :=
-      { toGenerators := .ofSurjective (fun i : Unit ⊕ α ↦ 0) (Function.surjective_to_subsingleton _)
-        relation _ := 1
-        span_range_relation_eq_ker := by simpa using (RingHom.ker_eq_top_of_subsingleton _).symm }
-    have : Subsingleton P'.toExtension.Cotangent := Module.subsingleton S _
-    exact ⟨P', default, by subsingleton, by subsingleton⟩
   choose f hf using Extension.Cotangent.mk_surjective (P := P.toExtension)
   let v (i : σ) : P.ker := f (b₀ i)
   let J : Ideal P.Ring := Ideal.span (Set.range <| Subtype.val ∘ v)

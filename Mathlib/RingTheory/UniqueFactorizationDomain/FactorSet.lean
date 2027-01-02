@@ -431,13 +431,17 @@ theorem coprime_iff_inf_one {a b : α} (ha0 : a ≠ 0) (hb0 : b ≠ 0) :
     obtain ⟨p, hp, hpa, hpb⟩ := exists_prime_dvd_of_not_inf_one ha0 hb0 hg
     exact hc hpa hpb hp
 
-theorem factors_self [Nontrivial α] {p : Associates α} (hp : Irreducible p) :
+theorem factors_self {p : Associates α} (hp : Irreducible p) :
     p.factors = WithTop.some {⟨p, hp⟩} :=
+  have : Nontrivial α := (subsingleton_or_nontrivial α).resolve_left fun _ ↦
+    hp.ne_zero (Subsingleton.elim _ _)
   FactorSet.unique
     (by rw [factors_prod, FactorSet.prod.eq_def]; dsimp; rw [prod_singleton])
 
-theorem factors_prime_pow [Nontrivial α] {p : Associates α} (hp : Irreducible p) (k : ℕ) :
+theorem factors_prime_pow {p : Associates α} (hp : Irreducible p) (k : ℕ) :
     factors (p ^ k) = WithTop.some (Multiset.replicate k ⟨p, hp⟩) :=
+  have : Nontrivial α := (subsingleton_or_nontrivial α).resolve_left fun _ ↦
+    hp.ne_zero (Subsingleton.elim _ _)
   FactorSet.unique
     (by
       rw [Associates.factors_prod, FactorSet.prod.eq_def]
@@ -446,7 +450,6 @@ theorem factors_prime_pow [Nontrivial α] {p : Associates α} (hp : Irreducible 
 theorem prime_pow_le_iff_le_bcount [DecidableEq (Associates α)] {m p : Associates α}
     (h₁ : m ≠ 0) (h₂ : Irreducible p) {k : ℕ} : p ^ k ≤ m ↔ k ≤ bcount ⟨p, h₂⟩ m.factors := by
   rcases Associates.exists_non_zero_rep h₁ with ⟨m, hm, rfl⟩
-  have := nontrivial_of_ne _ _ hm
   rw [bcount.eq_def, factors_mk, Multiset.le_count_iff_replicate_le, ← factors_le,
     factors_prime_pow, factors_mk, WithTop.coe_le_coe] <;> assumption
 
@@ -493,7 +496,7 @@ theorem count_ne_zero_iff_dvd {a p : α} (ha0 : a ≠ 0) (hp : Irreducible p) :
       (Associates.irreducible_mk.mpr hp)] at h
   exact (zero_lt_one.trans_le h).ne'
 
-theorem count_self [Nontrivial α] {p : Associates α}
+theorem count_self {p : Associates α}
     (hp : Irreducible p) : p.count p.factors = 1 := by
   simp [factors_self hp, Associates.count_some hp]
 
@@ -552,14 +555,16 @@ theorem dvd_count_of_dvd_count_mul {a b : Associates α} (hb : b ≠ 0)
   · rw [count_mul ha hb hp, h] at habk
     exact habk
 
-theorem count_pow [Nontrivial α] {a : Associates α} (ha : a ≠ 0)
+theorem count_pow {a : Associates α} (ha : a ≠ 0)
     {p : Associates α} (hp : Irreducible p) (k : ℕ) :
     count p (a ^ k).factors = k * count p a.factors := by
+  have : Nontrivial α := (subsingleton_or_nontrivial α).resolve_left fun _ ↦
+    ha (Subsingleton.elim _ _)
   induction k with
   | zero => rw [pow_zero, factors_one, zero_mul, count_zero hp]
   | succ n h => rw [pow_succ', count_mul ha (pow_ne_zero _ ha) hp, h]; ring
 
-theorem dvd_count_pow [Nontrivial α] {a : Associates α} (ha : a ≠ 0)
+theorem dvd_count_pow {a : Associates α} (ha : a ≠ 0)
     {p : Associates α} (hp : Irreducible p) (k : ℕ) : k ∣ count p (a ^ k).factors := by
   rw [count_pow ha hp]
   apply dvd_mul_right

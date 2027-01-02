@@ -459,9 +459,10 @@ theorem eq_iff [CommRing K] [IsReduced K] (p : ℕ) [Fact p.Prime] [CharP K p] (
     ⟨fun ⟨z, H⟩ => (frobenius_inj K p).iterate z <| by simpa only [add_comm, iterate_add] using! H,
       fun H => ⟨0, H⟩⟩
 
-instance [CommRing K] [IsReduced K] (p : ℕ) [Fact p.Prime] [CharP K p] [Nontrivial K] :
-    Nontrivial (PerfectClosure K p) where
-  exists_pair_ne := ⟨0, 1, fun H => zero_ne_one ((eq_iff _ _ _ _).1 H)⟩
+instance [CommRing K] [IsReduced K] (p : ℕ) [Fact p.Prime] [CharP K p] :
+    Nontrivial (PerfectClosure K p) :=
+  have : Nontrivial K := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).ne_one
+  ⟨⟨0, 1, fun H => zero_ne_one ((eq_iff _ _ _ _).1 H)⟩⟩
 
 section Field
 

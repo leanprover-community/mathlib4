@@ -300,8 +300,12 @@ theorem unique' {p q : Multiset (Associates α)} :
   have eq' : (Quot.mk Setoid.r : α → Associates α) = Associates.mk := funext quot_mk_eq_mk
   rwa [eq', prod_mk, prod_mk, mk_eq_mk_iff_associated] at eq
 
-theorem prod_le_prod_iff_le [Nontrivial α] {p q : Multiset (Associates α)}
+theorem prod_le_prod_iff_le {p q : Multiset (Associates α)}
     (hp : ∀ a ∈ p, Irreducible a) (hq : ∀ a ∈ q, Irreducible a) : p.prod ≤ q.prod ↔ p ≤ q := by
+  cases subsingleton_or_nontrivial α
+  · have h0 {s : Multiset (Associates α)} (hs : ∀ a ∈ s, Irreducible a) : s = 0 :=
+      eq_zero_of_forall_notMem fun a ha ↦ (hs a ha).ne_zero (Subsingleton.elim _ _)
+    simp [h0 hp, h0 hq]
   refine ⟨?_, prod_le_prod⟩
   rintro ⟨c, eqc⟩
   refine Multiset.le_iff_exists_add.2 ⟨factors c, unique' hq (fun x hx ↦ ?_) ?_⟩

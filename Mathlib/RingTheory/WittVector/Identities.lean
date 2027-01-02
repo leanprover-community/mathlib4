@@ -83,13 +83,14 @@ theorem coeff_p_zero [CharP R p] : (p : 𝕎 R).coeff 0 = 0 := by
 @[simp]
 theorem coeff_p_one [CharP R p] : (p : 𝕎 R).coeff 1 = 1 := by rw [coeff_p, ite_eq_left rfl]
 
-theorem p_ne_zero [Nontrivial R] [CharP R p] : (p : 𝕎 R) ≠ 0 := by
+theorem p_ne_zero [CharP R p] : (p : 𝕎 R) ≠ 0 := by
+  have : Nontrivial R := CharP.nontrivial_of_char_ne_one hp.out.ne_one
   intro h
   simpa only [h, zero_coeff, zero_ne_one] using coeff_p_one p R
 
 @[deprecated (since := "2026-10-13")] alias p_nonzero := p_ne_zero
 
-theorem FractionRing.p_ne_zero [Nontrivial R] [CharP R p] : (p : FractionRing (𝕎 R)) ≠ 0 := by
+theorem FractionRing.p_ne_zero [CharP R p] : (p : FractionRing (𝕎 R)) ≠ 0 := by
   simpa using (IsFractionRing.injective (𝕎 R) (FractionRing (𝕎 R))).ne (WittVector.p_ne_zero _ _)
 
 @[deprecated (since := "2026-10-13")] alias FractionRing.p_nonzero := FractionRing.p_ne_zero

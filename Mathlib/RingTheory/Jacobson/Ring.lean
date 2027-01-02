@@ -445,7 +445,7 @@ section
 variable {R : Type*} [CommRing R]
 variable (P : Ideal R[X]) [hP : P.IsMaximal]
 
-theorem isMaximal_comap_C_of_isMaximal [IsJacobsonRing R] [Nontrivial R]
+theorem isMaximal_comap_C_of_isMaximal [IsJacobsonRing R]
     (hP' : ∀ x : R, C x ∈ P → x = 0) :
     IsMaximal (comap (C : R →+* R[X]) P : Ideal R) := by
   let P' := comap (C : R →+* R[X]) P
@@ -489,7 +489,7 @@ theorem isMaximal_comap_C_of_isMaximal [IsJacobsonRing R] [Nontrivial R]
   rwa [← Quotient.maximal_ideal_iff_isField_quotient, ← bot_quotient_isMaximal_iff]
 
 /-- Used to bootstrap the more general `quotient_mk_comp_C_isIntegral_of_jacobson` -/
-private theorem quotient_mk_comp_C_isIntegral_of_jacobson' [Nontrivial R] (hR : IsJacobsonRing R)
+private theorem quotient_mk_comp_C_isIntegral_of_jacobson' (hR : IsJacobsonRing R)
     (hP' : ∀ x : R, C x ∈ P → x = 0) :
     ((Ideal.Quotient.mk P).comp C : R →+* R[X] ⧸ P).IsIntegral := by
   refine (isIntegral_quotientMap_iff _).mp ?_

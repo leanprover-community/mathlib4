@@ -147,6 +147,7 @@ theorem AlgHom.algebraicIndependent_iff (f : A →ₐ[R] A') (hf : Injective f) 
 theorem AlgebraicIndependent.of_subsingleton [Subsingleton R] : AlgebraicIndependent R x :=
   algebraicIndependent_iff.2 fun _ _ => Subsingleton.elim _ _
 
+@[nontriviality]
 theorem isTranscendenceBasis_iff_of_subsingleton [Subsingleton R] (x : ι → A) :
     IsTranscendenceBasis R x ↔ Nonempty ι := by
   have := Module.subsingleton R A
@@ -156,7 +157,10 @@ theorem isTranscendenceBasis_iff_of_subsingleton [Subsingleton R] (x : ι → A)
   have := h.2 {0} .of_subsingleton
   simp [range_eq_empty, eq_comm (a := ∅)] at this
 
-@[nontriviality] theorem IsTranscendenceBasis.of_subsingleton [Subsingleton R] [Nonempty ι] :
+-- High priority: `simp` does not use the `Nonempty ι` instance to close the goal
+-- produced by `isTranscendenceBasis_iff_of_subsingleton`.
+@[nontriviality high]
+theorem IsTranscendenceBasis.of_subsingleton [Subsingleton R] [Nonempty ι] :
     IsTranscendenceBasis R x :=
   (isTranscendenceBasis_iff_of_subsingleton x).mpr ‹_›
 
@@ -282,7 +286,7 @@ theorem AlgebraicIndependent.to_subtype_range' (hx : AlgebraicIndependent R x) {
 theorem IsTranscendenceBasis.to_subtype_range (hx : IsTranscendenceBasis R x) :
     IsTranscendenceBasis R ((↑) : range x → A) := by
   cases subsingleton_or_nontrivial R
-  · rw [isTranscendenceBasis_iff_of_subsingleton] at hx ⊢; infer_instance
+  · simp_all [nontriviality]
   · rwa [isTranscendenceBasis_subtype_range hx.1.injective]
 
 theorem IsTranscendenceBasis.to_subtype_range' (hx : IsTranscendenceBasis R x) {t}

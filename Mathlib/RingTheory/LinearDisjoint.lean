@@ -731,8 +731,9 @@ include H in
 /-- If `A` and `B` are linearly disjoint, if `A` is free and `B` is flat,
 then `[B[A] : B] = [A : R]`. See also `Subalgebra.adjoin_rank_le`. -/
 theorem adjoin_rank_eq_rank_left [Module.Free R A] [Module.Flat R B]
-    [Nontrivial R] [Nontrivial S] :
+    [Nontrivial S] :
     Module.rank B (Algebra.adjoin B (A : Set S)) = Module.rank R A := by
+  have := (algebraMap R S).domain_nontrivial
   rw [← rank_toSubmodule, Module.Free.rank_eq_card_chooseBasisIndex R A,
     A.adjoin_eq_span_basis B (Module.Free.chooseBasis R A)]
   change Module.rank B (Submodule.span B (Set.range (A.val ∘ Module.Free.chooseBasis R A))) = _
@@ -743,7 +744,7 @@ include H in
 /-- If `A` and `B` are linearly disjoint, if `B` is free and `A` is flat,
 then `[A[B] : A] = [B : R]`. See also `Subalgebra.adjoin_rank_le`. -/
 theorem adjoin_rank_eq_rank_right [Module.Free R B] [Module.Flat R A]
-    [Nontrivial R] [Nontrivial S] :
+    [Nontrivial S] :
     Module.rank A (Algebra.adjoin A (B : Set S)) = Module.rank R B :=
   H.symm.adjoin_rank_eq_rank_left
 

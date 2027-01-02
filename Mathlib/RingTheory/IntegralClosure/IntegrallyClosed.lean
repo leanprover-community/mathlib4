@@ -205,9 +205,8 @@ theorem integralClosure_eq_bot_iff (hRA : Function.Injective (algebraMap R A)) :
 variable (R)
 
 @[simp]
-theorem integralClosure_eq_bot [IsIntegrallyClosedIn R A] [IsDomain R] [Module.IsTorsionFree R A]
-    [Nontrivial A] : integralClosure R A = ⊥ :=
-  (integralClosure_eq_bot_iff A (FaithfulSMul.algebraMap_injective _ _)).mpr ‹_›
+theorem integralClosure_eq_bot [IsIntegrallyClosedIn R A] : integralClosure R A = ⊥ :=
+  (integralClosure_eq_bot_iff A (IsIntegralClosure.algebraMap_injective R R A)).mpr ‹_›
 
 variable {A} {B : Type*} [CommRing B]
 
