@@ -463,27 +463,27 @@ theorem map_comp {f : X → Y} {g : Y → Z} (hf : UniformContinuous f) (hg : Un
 
 end SeparationQuotient
 
-namespace IndiscreteTopology
+namespace HasIndiscreteTopology
 
 variable {X : Type*} [u : UniformSpace X]
 
-theorem of_uniformity_eq_top (h : uniformity X = ⊤) : IndiscreteTopology X :=
+theorem of_uniformity_eq_top (h : uniformity X = ⊤) : HasIndiscreteTopology X :=
   ⟨(UniformSpace.ext h.symm : ⊤ = u) ▸ rfl⟩
 
-lemma eq_top_uniformSpace [IndiscreteTopology X] : u = ⊤ := by
+lemma eq_top_uniformSpace [HasIndiscreteTopology X] : u = ⊤ := by
   refine UniformSpace.ext ?_
   rw [top_uniformity, ← Filter.ker_eq_univ]
   ext x
   rw [← inseparable_iff_ker_uniformity]
   simp
 
-lemma eq_top_iff_indiscrete : u = ⊤ ↔ IndiscreteTopology X :=
-  ⟨fun h ↦ IndiscreteTopology.mk <| h ▸ UniformSpace.toTopologicalSpace_top (X := X),
+lemma eq_top_iff_indiscrete : u = ⊤ ↔ HasIndiscreteTopology X :=
+  ⟨fun h ↦ HasIndiscreteTopology.mk <| h ▸ UniformSpace.toTopologicalSpace_top (X := X),
   fun _ ↦ eq_top_uniformSpace⟩
 
 @[fun_prop]
-lemma uniformContinuous [IndiscreteTopology Y] {f : X → Y} : UniformContinuous f := by
+lemma uniformContinuous [HasIndiscreteTopology Y] {f : X → Y} : UniformContinuous f := by
   rw [UniformContinuous, eq_top_uniformSpace (X := Y), top_uniformity]
   exact Filter.tendsto_top
 
-end IndiscreteTopology
+end HasIndiscreteTopology

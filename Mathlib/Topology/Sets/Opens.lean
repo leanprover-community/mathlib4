@@ -308,12 +308,12 @@ theorem not_nonempty_iff_eq_bot (U : Opens X) : ¬Set.Nonempty (U : Set X) ↔ U
 theorem ne_bot_iff_nonempty (U : Opens X) : U ≠ ⊥ ↔ Set.Nonempty (U : Set X) := by
   rw [Ne, ← not_nonempty_iff_eq_bot, not_not]
 
-theorem eq_bot_or_top [IndiscreteTopology X] (U : Opens X) :
+theorem eq_bot_or_top [HasIndiscreteTopology X] (U : Opens X) :
     U = ⊥ ∨ U = ⊤ := by
-  rw [← coe_eq_empty, ← coe_eq_univ, ← IndiscreteTopology.isOpen_iff]
+  rw [← coe_eq_empty, ← coe_eq_univ, ← HasIndiscreteTopology.isOpen_iff]
   exact U.is_open'
 
-instance [Nonempty X] [IndiscreteTopology X] : IsSimpleOrder (Opens X) where
+instance [Nonempty X] [HasIndiscreteTopology X] : IsSimpleOrder (Opens X) where
   eq_bot_or_eq_top := eq_bot_or_top
 
 /-- A set of `opens X` is a basis if the set of corresponding sets is a topological basis. -/

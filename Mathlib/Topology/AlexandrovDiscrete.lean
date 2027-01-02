@@ -48,7 +48,8 @@ lemma alexandrovDiscrete_iff_isClosed :
     simp_rw +singlePass [alexandrovDiscrete_iff, compl_surjective.image_surjective.forall,
       forall_mem_image, ← compl_sUnion, isOpen_compl_iff]
 
-instance IndiscreteTopology.toAlexandrovDiscrete [IndiscreteTopology X] : AlexandrovDiscrete X where
+instance HasIndiscreteTopology.toAlexandrovDiscrete [HasIndiscreteTopology X] :
+    AlexandrovDiscrete X where
   isOpen_sInter := by grind [isOpen_iff]
 
 instance DiscreteTopology.toAlexandrovDiscrete [DiscreteTopology X] : AlexandrovDiscrete X where
