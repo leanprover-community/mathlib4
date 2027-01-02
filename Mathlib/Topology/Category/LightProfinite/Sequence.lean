@@ -5,6 +5,7 @@ Authors: Dagur Asgeirsson
 -/
 module
 
+public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Category.LightProfinite.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 

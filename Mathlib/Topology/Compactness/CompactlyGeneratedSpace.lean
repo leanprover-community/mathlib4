@@ -6,8 +6,11 @@ Authors: Dagur Asgeirsson, Etienne Marion
 module
 
 public import Mathlib.Topology.Category.CompHaus.Basic
+public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
 
+import Mathlib.Topology.AlexandrovDiscrete
 import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # Compactly generated topological spaces
