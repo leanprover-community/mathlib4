@@ -334,12 +334,23 @@ lemma meromorphicOrderAt_zero : meromorphicOrderAt (0 : 𝕜 → E) x = ⊤ :=
 /--
 The order of a constant function is `⊤` if the constant is zero and `0` otherwise.
 -/
-@[simp]
 theorem meromorphicOrderAt_const (z₀ : 𝕜) (e : E) [Decidable (e = 0)] :
     meromorphicOrderAt (fun _ ↦ e) z₀ = if e = 0 then ⊤ else (0 : WithTop ℤ) := by
   split_ifs with he
   · simp [he]
   · exact (meromorphicOrderAt_eq_int_iff (.const e z₀)).2 ⟨fun _ ↦ e, by fun_prop, by simpa⟩
+
+/-- The order of a constant function is `⊤` iff the constant is zero. -/
+@[simp]
+theorem meromorphicOrderAt_const_eq_top_iff {z₀ : 𝕜} {e : E} :
+    meromorphicOrderAt (fun _ ↦ e) z₀ = ⊤ ↔ e = 0 := by
+  classical simp [meromorphicOrderAt_const]
+
+/-- The order of a nonzero constant function is `0`. -/
+@[simp]
+theorem meromorphicOrderAt_const_of_ne_zero (z₀ : 𝕜) {e : E} (he : e ≠ 0) :
+    meromorphicOrderAt (fun _ ↦ e) z₀ = 0 := by
+  classical simp [meromorphicOrderAt_const, he]
 
 @[simp]
 lemma meromorphicOrderAt_id : meromorphicOrderAt (𝕜 := 𝕜) id 0 = 1 := by
@@ -440,7 +451,7 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
   classical
   induction s using Finset.cons_induction with
   | empty =>
-    simp [Pi.one_def, meromorphicOrderAt_const]
+    simp [Pi.one_def]
   | cons a s ha hs =>
     simp_all [meromorphicOrderAt_mul _ (.prod _)]
 
@@ -625,7 +636,7 @@ theorem meromorphicOrderAt_sub_const_eq_zero_of_ne {a b : E} (hab : b ≠ a)
     meromorphicOrderAt (f · - b) x = 0 := by
   classical
   have hconst : meromorphicOrderAt (fun _ : 𝕜 ↦ a - b) x = 0 := by
-    simp [meromorphicOrderAt_const, sub_ne_zero.mpr hab.symm]
+    simp [sub_ne_zero.mpr hab.symm]
   have hsplit : (f · - b) = (fun _ : 𝕜 ↦ a - b) + (f · - a) := by
     ext z; simp
   rw [hsplit, meromorphicOrderAt_add_eq_left_of_lt
