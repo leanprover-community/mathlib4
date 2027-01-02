@@ -198,14 +198,14 @@ function `f : α → β` as an explicit argument to lift a preorder on `β` to a
 
 If these definitions are used to define instances of this class _and_ this class is an argument to
 some other type-class so that type-class inference will have to unfold these instances to check
-for definitional equality, then these definitions should be marked `@[reducible]`.
+for definitional equality, then these definitions should be marked `@[instance_reducible]`.
 
 For example, `Preorder.lift` is used to define `Units.Preorder` and `PartialOrder.lift` is used
 to define `Units.PartialOrder`. In some cases it is important that type-class inference can
 recognize that `Units.Preorder` and `Units.PartialOrder` give rise to the same `LE` instance.
 For example, you might have another class that takes `[LE α]` as an argument, and this argument
 sometimes comes from `Units.Preorder` and sometimes from `Units.PartialOrder`.
-Therefore, `Preorder.lift` and `PartialOrder.lift` are marked `@[reducible]`.
+Therefore, `Preorder.lift` and `PartialOrder.lift` are marked `@[instance_reducible]`.
 -/
 
 library_note «implicit instance arguments» /--
