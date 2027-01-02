@@ -134,6 +134,7 @@ instance {α : Type v} [Finite α] : Finite (ULift.{u} α) :=
 
 /-- A type is said to be infinite if it is not finite. Note that `Infinite α` is equivalent to
 `IsEmpty (Fintype α)` or `IsEmpty (Finite α)`. -/
+@[pibase +not topology P000078]
 class Infinite (α : Sort*) : Prop where
   /-- assertion that `α` is `¬Finite` -/
   not_finite : ¬Finite α

@@ -99,7 +99,7 @@ variable (X)
 A topological space `X` is said to be perfect if its universe is a perfect set.
 Equivalently, this means that `𝓝[≠] x ≠ ⊥` for every point `x : X`.
 -/
-@[mk_iff perfectSpace_def]
+@[mk_iff perfectSpace_def, pibase +not topology P000139]
 class PerfectSpace : Prop where
   univ_preperfect : Preperfect (Set.univ : Set X)
 

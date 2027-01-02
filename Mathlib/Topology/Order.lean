@@ -252,7 +252,7 @@ class IndiscreteTopology (X) [TopologicalSpace X] where
 instance : @IndiscreteTopology X ⊤ := @IndiscreteTopology.mk _ ⊤ rfl
 
 /-- A topological space is nontrivial if it is not the indiscrete topology. -/
-@[mk_iff]
+@[mk_iff, pibase +not topology P000129]
 class NontrivialTopology (X) [TopologicalSpace X] where
   ne_top (X) : ‹TopologicalSpace X› ≠ ⊤
 

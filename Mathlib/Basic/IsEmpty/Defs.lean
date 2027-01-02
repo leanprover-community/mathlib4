@@ -30,6 +30,8 @@ variable {α : Sort u} {β : Sort v}
 class IsEmpty (α : Sort u) : Prop where
   protected false : α → False
 
+attribute [pibase +not topology P000137] Nonempty
+
 instance Empty.instIsEmpty : IsEmpty Empty :=
   ⟨Empty.elim⟩
 

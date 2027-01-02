@@ -247,6 +247,7 @@ to module `Foo.Bar` (no `srcDir` indirection).
 - `export_crossrefs.lean`
   Exports a JSON dictionary of every declaration with a `CrossRef.Tag` attribute (e.g.: `@[stacks]`)
   with declaration name, source file, line number, cross-reference ids and resolved url(s).
+  References added with `@[pibase +not ...]` also have `"negated": true`.
   It runs as a Lean command over the fully-imported `Mathlib` environment (like `#stacks_tags`),
   so it is invoked with `lake env lean scripts/export_crossrefs.lean` rather than `lake exe`.
   The output path defaults to `crossrefs.json` (override with `CROSSREFS_OUT`); the embedded
