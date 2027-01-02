@@ -15,7 +15,7 @@ This file defines instances for `Star`, `InvolutiveStar`, `TrivialStar`, `StarMu
 `StarAddMonoid`, `StarRing`, `StarModule`, and `IsProperStar` on `ULift` types.
 -/
 
-@[expose] public section
+public section
 
 universe u v w
 

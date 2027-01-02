@@ -21,7 +21,7 @@ import Mathlib.RingTheory.Ideal.BigOperators
 * `MvPowerSeries.ker_mapAlgHom`
 -/
 
-@[expose] public section
+public section
 
 namespace MvPowerSeries
 

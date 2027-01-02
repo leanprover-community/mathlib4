@@ -15,7 +15,7 @@ This file endows `Nonneg M` with the `ConditionallyCompleteLinearOrderBot` struc
 `M`. The order and lattice structures are set up in `Mathlib/Algebra/Order/Nonneg/Basic.lean`.
 -/
 
-@[expose] public section
+public section
 assert_not_exists IsOrderedMonoid
 
 open Set

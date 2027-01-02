@@ -26,7 +26,7 @@ for all `n : ℕ`.
 * {url}`https://ncatlab.org/nlab/show/Delta-generated+topological+space`
 -/
 
-@[expose] public section
+public section
 
 universe u
 

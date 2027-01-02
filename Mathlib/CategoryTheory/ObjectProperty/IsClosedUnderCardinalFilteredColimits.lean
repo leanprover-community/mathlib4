@@ -28,7 +28,7 @@ that the subcategory `P.FullSubcategory` is accessibly embedded in `C`.
   _Locally presentable and accessible categories_]
 -/
 
-@[expose] public section
+public section
 
 universe w
 

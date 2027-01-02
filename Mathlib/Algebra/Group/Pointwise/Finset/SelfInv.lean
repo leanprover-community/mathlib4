@@ -17,7 +17,7 @@ This file specialises `IsSelfInv` to finsets equipped with the pointwise inversi
 See also `Algebra/Group/Pointwise/Set/SelfInv.lean` for the set version.
 -/
 
-@[expose] public section
+public section
 
 open scoped Pointwise
 

@@ -23,7 +23,7 @@ which preserves `κ`-presentable objects.
   _Locally presentable and accessible categories_]
 -/
 
-@[expose] public section
+public section
 
 universe w
 

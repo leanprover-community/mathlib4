@@ -34,7 +34,7 @@ variables (e.g. the tensor product as a bifunctor).
 * {cite "riou-2025"}[J. Riou, _Formalization of derived categories in Lean/mathlib_]
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 

@@ -24,7 +24,7 @@ In this file we formulate two notions for what it means for
 We prove that these are equivalent.
 -/
 
-@[expose] public section
+public section
 
 universe v u
 

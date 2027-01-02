@@ -30,7 +30,7 @@ easy direction is assembled from the closure instances in
 * {cite "dickson1966"}[S. E. Dickson, _A torsion theory for Abelian categories_]
 -/
 
-@[expose] public section
+public section
 
 universe w v v' u u'
 

@@ -17,7 +17,7 @@ This file provides an `ℝ≥0∞`-module structure on the space of measures.
 measure, module
 -/
 
-@[expose] public section
+public section
 
 open Set
 open scoped NNReal ENNReal

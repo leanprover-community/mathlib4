@@ -27,7 +27,7 @@ This file gives upper and lower bounds for the cardinality of a direct limit of 
   the corresponding bound and injectivity assumptions, so does the direct limit.
 -/
 
-@[expose] public section
+public section
 
 open Cardinal Function
 
