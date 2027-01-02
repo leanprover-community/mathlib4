@@ -159,15 +159,15 @@ instance (priority := 100) CompleteLattice.toPartialOrder' [CompleteLattice α] 
 /-- Create a `CompleteLattice` from a `PartialOrder` and `InfSet`
 that returns the greatest lower bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
-provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
+provided; for example, if `min` is known explicitly, construct the `CompleteLattice`
 instance as
 ```
 instance : CompleteLattice my_T where
-  inf := better_inf
+  min := better_inf
   le_inf := ...
   inf_le_right := ...
   inf_le_left := ...
-  -- don't care to fix sup, sSup, bot, top
+  -- don't care to fix max, sSup, bot, top
   __ := completeLatticeOfInf my_T _
 ```
 -/
@@ -175,15 +175,15 @@ instance : CompleteLattice my_T where
 /-- Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
 that returns the least upper bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
-provided; for example, if `inf` is known explicitly, construct the `CompleteLattice`
+provided; for example, if `min` is known explicitly, construct the `CompleteLattice`
 instance as
 ```
 instance : CompleteLattice my_T where
-  inf := better_inf
+  min := better_inf
   le_inf := ...
   inf_le_right := ...
   inf_le_left := ...
-  -- don't care to fix sup, sInf, bot, top
+  -- don't care to fix max, sInf, bot, top
   __ := completeLatticeOfSup my_T _
 ```
 -/]
@@ -194,8 +194,8 @@ def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
   bot_le _ := (isGLB_sInf univ).1 trivial
   top := sInf ∅
   le_top a := (isGLB_sInf ∅).2 <| by simp
-  sup a b := sInf { x : α | a ≤ x ∧ b ≤ x }
-  inf a b := sInf {a, b}
+  max a b := sInf { x : α | a ≤ x ∧ b ≤ x }
+  min a b := sInf {a, b}
   le_inf a b c hab hac := by
     apply (isGLB_sInf _).2
     simp [*]
