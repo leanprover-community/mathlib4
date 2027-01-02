@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
+public import Mathlib.CategoryTheory.HomOfElement
 public import Mathlib.Topology.ContinuousMap.Basic
 
 /-!
@@ -253,5 +254,11 @@ def const {X Y : TopCat.{u}} (y : Y) : X ⟶ Y :=
 @[simp]
 lemma const_apply {X Y : TopCat.{u}} (y : Y) (x : X) :
     const y x = y := rfl
+
+end TopCat
+
+namespace TopCat
+
+lemma Hom.continuous {X Y : TopCat} (f : X ⟶ Y) : Continuous f := f.hom.continuous
 
 end TopCat
