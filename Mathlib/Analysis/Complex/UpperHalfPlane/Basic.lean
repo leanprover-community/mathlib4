@@ -180,6 +180,23 @@ lemma ne_intCast (z : ℍ) (n : ℤ) : (z : ℂ) ≠ n := mod_cast ne_ofReal z n
 
 lemma ne_natCast (z : ℍ) (n : ℕ) : (z : ℂ) ≠ n := mod_cast ne_intCast z n
 
+instance : Add ℍ where
+  add z w := .mk (z + w) <| add_pos z.im_pos w.im_pos
+
+@[simp, norm_cast] theorem coe_add (z w : ℍ) : ↑(z + w) = (z + w : ℂ) := rfl
+@[simp] theorem re_add (z w : ℍ) : (z + w).re = z.re + w.re := rfl
+@[simp] theorem im_add (z w : ℍ) : (z + w).im = z.im + w.im := rfl
+
+/-- A point in an upper half-plane is closer to another point in the upper half-plane
+than to its conjugate in the lower half-plane. -/
+theorem norm_sub_lt_norm_sub_conj (z w : ℍ) :
+    ‖(z - w : ℂ)‖ < ‖z - starRingEnd ℂ (w : ℂ)‖ := by
+  suffices √((z.re - w.re) ^ 2 + (z.im - w.im) ^ 2) < √((z.re - w.re) ^ 2 + (z.im + w.im) ^ 2) by
+    simpa [Complex.norm_eq_sqrt_sq_add_sq]
+  gcongr √(_ + ?_)
+  have : 0 < z.im * w.im := by positivity
+  linear_combination 4 * this
+
 section PosRealAction
 
 instance posRealAction : MulAction (Pos ℝ) ℍ where
