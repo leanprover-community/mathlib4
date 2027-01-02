@@ -335,6 +335,23 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
 
 end
 
+@[to_additive]
+theorem bijOn_pow_Iio_orderOf_zpowers (h : IsOfFinOrder a) :
+    Set.BijOn (a ^ ·) (.Iio (orderOf a)) (zpowers a) :=
+  ⟨fun n _ ↦ ⟨n, zpow_natCast a n⟩, pow_injOn_Iio_orderOf, fun _ hx ↦ by
+    obtain ⟨n, rfl⟩ := h.mem_powers_iff_mem_zpowers.2 hx
+    exact ⟨n % orderOf a, Nat.mod_lt n h.orderOf_pos, pow_mod_orderOf a n⟩⟩
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_zpowers (h : IsOfFinOrder a) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card (zpowers a))) (zpowers a) :=
+  Nat.card_zpowers a ▸ bijOn_pow_Iio_orderOf_zpowers h
+
+@[to_additive]
+theorem bijOn_pow_Iio_card_of_zpowers_eq_top [Finite α] (ha : zpowers a = ⊤) :
+    Set.BijOn (a ^ ·) (.Iio (Nat.card α)) .univ := by
+  simpa [ha, Subgroup.card_top] using bijOn_pow_Iio_card_zpowers (isOfFinOrder_of_finite a)
+
 end Cyclic
 
 end
