@@ -198,6 +198,12 @@ theorem of_continuous_id [ContinuousAdd A] [ContinuousSMul R A]
 instance instSubsingleton [Subsingleton A] : IsModuleTopology R A where
   eq_moduleTopology' := Subsingleton.elim _ _
 
+/-- The zero module has the module topology. -/
+instance [DiscreteTopology R] [DiscreteTopology A] : IsModuleTopology R A where
+  eq_moduleTopology' :=
+    have : ContinuousSMul R A := { continuous_smul := continuous_of_discreteTopology }
+    le_antisymm (DiscreteTopology.eq_bot (X := A) ▸ bot_le) (moduleTopology_le _ _)
+
 end basics
 
 section iso

@@ -5,19 +5,20 @@ Authors: Sébastien Gouëzel, Anatole Dedecker
 -/
 module
 
-public meta import Lean.Meta.Tactic.Rfl
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.RingTheory.Finiteness.Cofinite
-public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Maps.Strict.Basic
 
+import Mathlib.Analysis.Normed.Group.Quotient
+import Mathlib.Analysis.Normed.Module.Span
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
+import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 
 /-!
@@ -504,6 +505,34 @@ theorem _root_.Matrix.toLin_finTwoProd_toContinuousLinearMap (a b c d : 𝕜) :
 end ContinuousLinearMap
 
 end NormedField
+
+theorem discreteTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [DiscreteTopology 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
+    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : DiscreteTopology E := by
+  nontriviality E
+  let : NormedAddCommGroup E := IsNormableSpace.toNormedAddCommGroup 𝕜 E
+  let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E
+  obtain ⟨x, hx⟩ := exists_ne (0 : E)
+  let S : Submodule 𝕜 E := 𝕜 ∙ x
+  have : Module.finrank 𝕜 (E ⧸ S) < Module.finrank 𝕜 E := by
+    rw [S.finrank_quotient, finrank_span_singleton hx]
+    exact tsub_lt_self Module.finrank_pos one_pos
+  have hS : DiscreteTopology S :=
+    (ContinuousLinearEquiv.toSpanNonzeroSingleton 𝕜 x hx).toHomeomorph.discreteTopology
+  have : IsClosed (S : Set E) := S.toAddSubgroup.isClosed_of_discreteTopology
+  have : DiscreteTopology (E ⧸ S) := discreteTopology_of_isNormableSpace 𝕜 (E ⧸ S)
+  rw [discreteTopology_iff_isOpen_singleton_zero] at hS ⊢
+  simpa using hS.trans (QuotientAddGroup.discreteTopology_iff.mp ‹_›)
+termination_by Module.finrank 𝕜 E
+
+theorem isModuleTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [CompleteSpace 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
+    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : IsModuleTopology 𝕜 E := by
+  rcases NormedField.discreteTopology_or_nontriviallyNormedField 𝕜 with h | ⟨_, rfl⟩
+  · have : DiscreteTopology E := discreteTopology_of_isNormableSpace 𝕜 E
+    infer_instance
+  · let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
+    exact isModuleTopologyOfFiniteDimensional
 
 section IsModuleTopology
 
