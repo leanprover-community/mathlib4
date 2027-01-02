@@ -752,10 +752,6 @@ theorem induction_on_adjoin_fg {motive : IntermediateField F E → Prop} (bot : 
 
 end Induction
 
-end IntermediateField
-
-namespace IntermediateField
-
 variable {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
 
 theorem map_comap_eq (f : L →ₐ[K] L') (S : IntermediateField K L') :

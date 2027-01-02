@@ -91,7 +91,4 @@ def BDeRham : Type u :=
     AdicCompletion.of ((RingHom.ker (fontaineThetaInvertP R p))) _ ''
       {a | (RingHom.ker (fontaineThetaInvertP R p)) = Ideal.span {a}}
 
-local notation "𝔹_dR^+(" R ")" => BDeRhamPlus R p
-local notation "𝔹_dR(" R ")" => BDeRham R p
-
 end

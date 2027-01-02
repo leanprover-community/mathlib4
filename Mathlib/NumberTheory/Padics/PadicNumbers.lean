@@ -326,8 +326,6 @@ theorem val_eq_iff_norm_eq {f g : PadicSeq p} (hf : ¬f ≈ 0) (hg : ¬g ≈ 0) 
 
 end Valuation
 
-end PadicSeq
-
 -- Porting note: Commented out `padic_index_simp` tactic
 
 /-
@@ -355,8 +353,6 @@ unsafe def tactic.interactive.padic_index_simp (l : interactive.parse interactiv
 
 end
 -/
-
-namespace PadicSeq
 
 section Embedding
 
@@ -829,10 +825,6 @@ lemma denseRange_ratCast : DenseRange ((↑) : ℚ → ℚ_[p]) := by
   exact fun _ ↦ Padic.rat_dense _ x
 
 end NormedSpace
-
-end Padic
-
-namespace Padic
 
 variable {p : ℕ} [hp : Fact p.Prime]
 

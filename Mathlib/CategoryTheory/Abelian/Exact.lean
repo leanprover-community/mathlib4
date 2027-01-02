@@ -219,10 +219,6 @@ lemma reflects_exact_of_faithful [F.Faithful] (S : ShortComplex C) (hS : (S.map 
 
 end
 
-end Functor
-
-namespace Functor
-
 open Abelian
 
 variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B]

@@ -52,10 +52,6 @@ theorem toAddSubmonoid_strictMono :
 theorem toAddSubmonoid_mono : Monotone (toAddSubmonoid : NonUnitalSubsemiring R → AddSubmonoid R) :=
   toAddSubmonoid_strictMono.monotone
 
-end NonUnitalSubsemiring
-
-namespace NonUnitalSubsemiring
-
 variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
 variable (s : NonUnitalSubsemiring R)
 

@@ -111,10 +111,6 @@ namespace MonoidalCategory
 export MonoidalCategoryStruct
   (tensorObj whiskerLeft whiskerRight tensorHom tensorUnit associator leftUnitor rightUnitor)
 
-end MonoidalCategory
-
-namespace MonoidalCategory
-
 /-- Notation for `tensorObj`, the tensor product of objects in a monoidal category -/
 scoped infixr:70 " ⊗ " => MonoidalCategoryStruct.tensorObj
 

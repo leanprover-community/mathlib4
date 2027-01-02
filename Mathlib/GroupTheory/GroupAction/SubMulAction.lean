@@ -514,10 +514,6 @@ theorem val_neg (x : p) : ((-x : p) : M) = -x :=
 
 end AddCommGroup
 
-end SubMulAction
-
-namespace SubMulAction
-
 variable [GroupWithZero S] [Monoid R] [MulAction R M]
 variable [SMul S R] [MulAction S M] [IsScalarTower S R M]
 variable (p : SubMulAction R M) {s : S} {x : M}
