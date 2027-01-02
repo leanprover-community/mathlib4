@@ -76,6 +76,13 @@ lemma coe_monotone [Preorder ι] :
     Monotone (WithBotTop.coe : ι → _) :=
   fun _ _ _ ↦ by simpa
 
+lemma eq_coe_of_ne_bot_of_ne_top {x : WithBotTop ι} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
+    ∃ n : ι, x = n := by
+  induction x using WithBotTop.rec <;> simp_all
+
+lemma ne_bot_and_ne_top_iff_exists {x : WithBotTop ι} : x ≠ ⊥ ∧ x ≠ ⊤ ↔ ∃ a : ι, ↑a = x := by
+  induction x using WithBotTop.rec <;> simp
+
 end WithBotTop
 
 /-- The type of extended integers `[-∞, ∞]`, constructed as `WithBot (WithTop ℤ)`. -/
