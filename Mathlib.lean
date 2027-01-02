@@ -2036,6 +2036,7 @@ public import Mathlib.Analysis.Complex.ValueDistribution.SecondMainTheorem
 public import Mathlib.Analysis.ConstantSpeed
 public import Mathlib.Analysis.Convex.AmpleSet
 public import Mathlib.Analysis.Convex.Approximation
+public import Mathlib.Analysis.Convex.Asplund
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Convex.BetweenList
@@ -2091,6 +2092,7 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Analysis.Convex.Star
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.StoneSeparation
+public import Mathlib.Analysis.Convex.Straszewicz
 public import Mathlib.Analysis.Convex.Strict
 public import Mathlib.Analysis.Convex.Strict.Extreme
 public import Mathlib.Analysis.Convex.StrictCombination
