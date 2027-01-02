@@ -154,11 +154,11 @@ theorem subsingleton_iff_isEmpty_or_unique (α : Sort u) :
 
 variable {α : Sort*}
 
-@[simp, push]
+@[push]
 theorem Prod.default_def {α β} [Unique α] [Unique β] : (default : (α × β)) = ⟨default, default⟩ :=
   rfl
 
-@[simp, push]
+@[push]
 theorem PProd.default_def {α β} [Unique α] [Unique β] : (default : (α ×' β)) = ⟨default, default⟩ :=
   rfl
 
