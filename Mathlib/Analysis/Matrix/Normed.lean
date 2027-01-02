@@ -596,6 +596,17 @@ lemma linfty_opNorm_le_card_nsmul_norm [SeminormedAddCommGroup R] (A : Matrix m 
       Fintype.card n • (open scoped Norms.Elementwise in ‖A‖) :=
   linfty_opNNNorm_le_card_nsmul_nnNorm _
 
+open scoped Norms.Operator in
+lemma linfty_opNNNorm_transpose_le [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    ‖Aᵀ‖₊ ≤ Fintype.card m * ‖A‖₊ := by
+  grw [linfty_opNNNorm_le_card_nsmul_nnNorm, nnNorm_transpose, nnNorm_le_linfty_opNNNorm,
+    nsmul_eq_mul]
+
+open scoped Norms.Operator in
+lemma linfty_opNorm_transpose_le [SeminormedAddCommGroup R] (A : Matrix m n R) :
+    ‖Aᵀ‖ ≤ Fintype.card m * ‖A‖ :=
+  mod_cast linfty_opNNNorm_transpose_le A
+
 /-! ## The Frobenius norm
 
 This is defined as $`\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}`.
