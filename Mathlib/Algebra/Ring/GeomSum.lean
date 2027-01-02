@@ -215,6 +215,25 @@ theorem dvd_pow_sub_one_of_dvd {r : R} {a b : ℕ} (h : a ∣ b) :
   obtain ⟨n, rfl⟩ := h
   exact pow_one_sub_dvd_pow_mul_sub_one r a n
 
+/-- The common divisors of `a ^ m - 1` and `a ^ n - 1` are exactly the divisors of
+`a ^ (m.gcd n) - 1`. This holds in any ring, with `d ∣ x` meaning `x = d * c` for some `c`. -/
+theorem dvd_pow_gcd_sub_one_iff (d a : R) (m n : ℕ) :
+    d ∣ a ^ (m.gcd n) - 1 ↔ d ∣ a ^ m - 1 ∧ d ∣ a ^ n - 1 := by
+  constructor
+  · intro h
+    exact ⟨h.trans (dvd_pow_sub_one_of_dvd (Nat.gcd_dvd_left m n)),
+      h.trans (dvd_pow_sub_one_of_dvd (Nat.gcd_dvd_right m n))⟩
+  · rintro ⟨hm, hn⟩
+    induction m, n using Nat.gcd.induction with
+    | H0 n => simpa using hn
+    | H1 m n _ ih =>
+      rw [Nat.gcd_rec]
+      refine ih ?_ hm
+      have hmul := hm.trans (pow_one_sub_dvd_pow_mul_sub_one a m (n / m))
+      -- Multiply on the right so that subtracting leaves the power at the remainder.
+      simpa only [sub_mul, one_mul, ← pow_add, Nat.div_add_mod, sub_sub_sub_cancel_left] using
+        hn.sub (dvd_mul_of_dvd_left hmul (a ^ (n % m)))
+
 theorem dvd_pow_pow_sub_self_of_dvd {r : R} {p a b : ℕ} (h : a ∣ b) :
     r ^ p ^ a - r ∣ r ^ p ^ b - r := by
   by_cases hp₀ : p = 0
