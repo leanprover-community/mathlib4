@@ -151,13 +151,13 @@ omit [IsOrderedMonoid α] in
 @[to_additive]
 theorem tprod_le_of_prod_le' (ha₂ : 1 ≤ a₂) (h : ∀ s, ∏ i ∈ s, f i ≤ a₂) :
     ∏'[L] i, f i ≤ a₂ := by
-  by_cases hL : L.NeBot
+  rcases L.eq_or_neBot with rfl | hL
+  · by_cases hf : f.mulSupport.Finite
+    · simpa [finprod_eq_prod _ hf] using h _
+    · rwa [tprod_bot, finprod_of_infinite_mulSupport hf]
   · by_cases hf : Multipliable f L
     · exact hf.tprod_le_of_prod_le h
     · rwa [tprod_eq_one_of_not_multipliable hf]
-  · by_cases hf : f.mulSupport.Finite
-    · simpa [tprod_bot hL, finprod_eq_prod _ hf] using h _
-    · rwa [tprod_bot hL, finprod_of_infinite_mulSupport hf]
 
 @[to_additive]
 theorem HasProd.one_le [L.NeBot] (h : ∀ i, 1 ≤ g i) (ha : HasProd g a L) : 1 ≤ a :=
@@ -170,18 +170,18 @@ theorem HasProd.le_one [L.NeBot] (h : ∀ i, g i ≤ 1) (ha : HasProd g a L) : a
 @[to_additive tsum_nonneg]
 theorem one_le_tprod (h : ∀ i, 1 ≤ g i) : 1 ≤ ∏'[L] i, g i := by
   by_cases hg : Multipliable g L
-  · by_cases hL : L.NeBot
+  · rcases L.eq_or_neBot with rfl | hL
+    · simpa using one_le_finprod' h
     · exact hg.hasProd.one_le h
-    · simpa [tprod_bot hL] using one_le_finprod' h
   · rw [tprod_eq_one_of_not_multipliable hg]
 
 @[to_additive]
 theorem tprod_le_one (h : ∀ i, f i ≤ 1) : ∏'[L] i, f i ≤ 1 := by
   by_cases hf : Multipliable f L
-  · by_cases hL : L.NeBot
-    · exact hf.hasProd.le_one h
-    · simp only [tprod_bot hL]
+  · rcases L.eq_or_neBot with rfl | hL
+    · simp only [tprod_bot]
       exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one) h
+    · exact hf.hasProd.le_one h
   · rw [tprod_eq_one_of_not_multipliable hf]
 
 @[to_additive]
@@ -249,9 +249,9 @@ theorem HasProd.nonneg [L.NeBot] {f : ι → α} (hf : ∀ i, 0 ≤ f i) {a : α
 theorem tprod_nonneg {f : ι → α} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ ∏'[L] x, f x := by
   by_cases h : Multipliable f L
-  · by_cases hbot : L.NeBot
+  · rcases L.eq_or_neBot with rfl | hbot
+    · simpa using finprod_nonneg hf
     · exact h.hasProd.nonneg hf
-    · simpa [tprod_bot hbot] using finprod_nonneg hf
   · simp [tprod_eq_one_of_not_multipliable h]
 
 theorem prod_le_hasProd_of_nonneg [L.NeBot] [L.LeAtTop] {f : ι → α} {a : α} {s : Finset ι}

@@ -152,12 +152,12 @@ theorem ContinuousLinearEquiv.tsum_eq_iff [T2Space M] [T2Space M₂]
     {f : ι → M} (e : M ≃SL[σ] M₂) {y : M₂} :
     (∑'[L] z, e (f z)) = y ↔ ∑'[L] z, f z = e.symm y := by
   by_cases hf : Summable f L
-  · by_cases hL : L.NeBot
-    · exact ⟨fun h ↦ (e.hasSum.mp ((e.summable.mpr hf).hasSum_iff.mpr h)).tsum_eq, fun h ↦
-        (e.hasSum.mpr (hf.hasSum_iff.mpr h)).tsum_eq⟩
-    · simp only [tsum_bot hL, eq_symm_apply]
+  · rcases L.eq_or_neBot with rfl | hL
+    · simp only [tsum_bot, eq_symm_apply]
       constructor <;> rintro rfl
       exacts [e.map_finsum f, (e.map_finsum f).symm]
+    · exact ⟨fun h ↦ (e.hasSum.mp ((e.summable.mpr hf).hasSum_iff.mpr h)).tsum_eq, fun h ↦
+        (e.hasSum.mpr (hf.hasSum_iff.mpr h)).tsum_eq⟩
   · have hf' : ¬Summable (fun z ↦ e (f z)) L := fun h ↦ hf (e.summable.mp h)
     rw [tsum_eq_zero_of_not_summable hf, tsum_eq_zero_of_not_summable hf']
     refine ⟨?_, fun H ↦ ?_⟩

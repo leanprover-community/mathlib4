@@ -249,7 +249,9 @@ lemma Topology.IsClosedEmbedding.map_tprod {ι α α' G : Type*}
     (f : ι → α) {L : SummationFilter ι} {g : G} [FunLike G α α'] [MonoidHomClass G α α']
     (hge : Topology.IsClosedEmbedding g) :
     g (∏'[L] i, f i) = ∏'[L] i, g (f i) := by
-  by_cases hL : L.NeBot
+  rcases L.eq_or_neBot with rfl | hL
+  · simpa using
+      (MonoidHom.ofClass g).map_finprod_of_injective hge.injective _
   · by_cases h : Multipliable f L
     · exact h.map_tprod g hge.continuous
     · rw [tprod_eq_one_of_not_multipliable h, tprod_eq_one_of_not_multipliable, map_one]
@@ -261,8 +263,6 @@ lemma Topology.IsClosedEmbedding.map_tprod {ι α α' G : Type*}
         hge.isClosed_range.mem_of_tendsto hb (.of_forall <| by simp [← _root_.map_prod])
       use a
       simp [hge.tendsto_nhds_iff, Function.comp_def, ha, hb]
-  · simpa [tprod_bot hL] using
-      (MonoidHom.ofClass g).map_finprod_of_injective hge.injective _
 
 /-- Special case of `Topology.IsClosedEmbedding.map_tprod`, logically weaker but possibly easier
 to apply in practice. -/
@@ -282,11 +282,11 @@ lemma Topology.IsInducing.multipliable_iff_tprod_comp_mem_range [CommMonoid γ] 
   · intro hf
     constructor
     · exact hf.map g hg.continuous
-    · by_cases hL : L.NeBot
-      · exact ⟨_, hf.map_tprod g hg.continuous⟩
+    · rcases L.eq_or_neBot with rfl | hL
       · by_cases hfs : (mulSupport fun x ↦ g (f x)).Finite
-        · simp [tprod_bot hL, finprod_eq_prod _ hfs, ← _root_.map_prod]
-        · exact ⟨1, by simp [tprod_bot hL, finprod_of_infinite_mulSupport hfs]⟩
+        · simp [finprod_eq_prod _ hfs, ← _root_.map_prod]
+        · exact ⟨1, by simp [finprod_of_infinite_mulSupport hfs]⟩
+      · exact ⟨_, hf.map_tprod g hg.continuous⟩
   · rintro ⟨hgf, a, ha⟩
     use a
     have := hgf.hasProd
@@ -573,12 +573,12 @@ theorem HasProd.mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
 theorem tprod_mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
     (h_closed : IsClosed (s : Set α)) {f : ι → α} (h : ∀ i, f i ∈ s) (L := unconditional ι) :
     ∏'[L] i, f i ∈ s := by
-  by_cases hL : L.NeBot
+  rcases L.eq_or_neBot with rfl | hL
+  · rw [tprod_bot]
+    exact finprod_induction _ (one_mem _) (fun _ _ => mul_mem) h
   · by_cases hf : Multipliable f L
     · exact hf.hasProd.mem h_closed h
     · simp [tprod_eq_one_of_not_multipliable hf, one_mem]
-  · rw [tprod_bot hL]
-    exact finprod_induction _ (one_mem _) (fun _ _ => mul_mem) h
 
 /-! ## `tprod` on subsets - part 1 -/
 
