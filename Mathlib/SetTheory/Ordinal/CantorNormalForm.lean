@@ -6,6 +6,7 @@ Authors: Mario Carneiro, Violeta Hernández Palacios
 module
 
 public import Mathlib.Algebra.Group.Finsupp
+public import Mathlib.Data.Finsupp.Order
 public import Mathlib.SetTheory.Ordinal.Exponential
 
 import Mathlib.Data.Finset.Sort
@@ -142,13 +143,20 @@ theorem cantorNF_of_lt {b o : Ordinal} (ho : o ≠ 0) (hb : o < b) : cantorNF b 
 alias CNF.of_lt := cantorNF_of_lt
 
 /-- Evaluating the Cantor normal form of an ordinal returns the ordinal. -/
+theorem sum_cantorNF (b o : Ordinal) :
+    ((cantorNF b o).map fun p ↦ b ^ p.1 * p.2).sum = o := by
+  induction o using cantorRec b with
+  | zero => simp
+  | ne_zero o ho IH => rw [cantorNF_of_ne_zero b ho, map_cons, sum_cons, IH, div_add_mod]
+
+@[deprecated sum_cantorNF +typeChanged (since := "2026-12-31")]
 theorem foldr_cantorNF (b o : Ordinal) :
     (cantorNF b o).foldr (fun p r ↦ b ^ p.1 * p.2 + r) 0 = o := by
   induction o using cantorRec b with
   | zero => simp
   | ne_zero o ho IH => rw [cantorNF_of_ne_zero b ho, foldr_cons, IH, div_add_mod]
 
-@[deprecated (since := "2026-11-12")]
+@[deprecated sum_cantorNF +typeChanged (since := "2026-11-12")]
 alias CNF.foldr := foldr_cantorNF
 
 /-- Every exponent in the Cantor normal form `CNF b o` is less or equal to `log b o`. -/
@@ -350,7 +358,7 @@ alias CNF.coeff_opow_mul_add := cantorCoeff_opow_mul_add
 base `b` expansion on ordinals.
 -/
 def cantorEval (b : Ordinal) (f : Ordinal →₀ Ordinal) : Ordinal :=
-  (f.support.sort (· ≥ ·)).foldr (fun p r ↦ b ^ p * f p + r) 0
+  ((f.support.sort (· ≥ ·)).map fun p ↦ b ^ p * f p).sum
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.eval := cantorEval
@@ -370,12 +378,9 @@ private theorem cantorEval_single_add' (b : Ordinal) {e x : Ordinal} {f : Ordina
     rw [← notMem_support_iff]
     exact fun he ↦ (h e he).false
   rw [cantorEval, support_single_add (by simpa) hx, Finset.sort_cons]
-  · simp only [add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
-    apply foldr_ext
-    intro e' he' _
-    congr
-    rw [single_eq_of_ne, zero_add]
-    aesop
+  · simp only [add_apply, map_cons, sum_cons, single_eq_same, hf, add_zero, add_right_inj]
+    refine congrArg _ <| List.map_congr_left ?_
+    aesop (add simp [single_apply])
   · exact fun e' he' ↦ (h e' he').le
 
 @[simp]
@@ -388,7 +393,7 @@ alias CNF.eval_single := cantorEval_single
 theorem cantorEval_single_add (b : Ordinal) {e x : Ordinal} {f : Ordinal →₀ Ordinal}
     (h : ∀ e' ∈ f.support, e' ≤ e) :
     cantorEval b (.single e x + f) = b ^ e * x + cantorEval b f := by
-  cases f using Finsupp.induction_on_max with
+  cases f using induction_on_max with
   | zero => simp
   | single_add e' y f hf hy =>
     obtain rfl | he' := (h e' (by simp [hy])).eq_or_lt
@@ -407,7 +412,7 @@ alias CNF.eval_single_add' := cantorEval_single_add
 theorem cantorEval_add (b : Ordinal) {f₁ f₂ : Ordinal →₀ Ordinal}
     (h : ∀ e₁ ∈ f₁.support, ∀ e₂ ∈ f₂.support, e₂ ≤ e₁) :
     cantorEval b (f₁ + f₂) = cantorEval b f₁ + cantorEval b f₂ := by
-  induction f₁ using Finsupp.induction_on_max with
+  induction f₁ using induction_on_max with
   | zero => simp
   | single_add e₁ x f₁ hf₁ hx IH =>
     rw [add_assoc, cantorEval_single_add, cantorEval_single_add' _ hf₁, IH, add_assoc]
@@ -421,9 +426,19 @@ theorem cantorEval_add (b : Ordinal) {f₁ f₂ : Ordinal →₀ Ordinal}
 @[deprecated (since := "2026-11-12")]
 alias CNF.eval_add := cantorEval_add
 
+@[simp]
+theorem cantorEval_zero_left (f : Ordinal →₀ Ordinal) : cantorEval 0 f = f 0 := by
+  induction f using induction_on_max with
+  | zero => simp
+  | single_add e x f hf hx IH =>
+    rw [cantorEval_single_add' 0 hf]
+    obtain rfl | he := eq_or_ne e 0
+    · simpa
+    · rwa [zero_opow he, zero_mul, zero_add, add_apply, single_eq_of_ne he.symm, zero_add]
+
 theorem cantorEval_lt {b e : Ordinal} {f : Ordinal →₀ Ordinal}
     (hb : ∀ e', f e' < b) (he : ∀ e' ∈ f.support, e' < e) : cantorEval b f < b ^ e := by
-  induction f using Finsupp.induction_on_max generalizing e with
+  induction f using induction_on_max generalizing e with
   | zero =>
     rw [cantorEval_zero_right]
     exact opow_pos _ (hb 0)
@@ -450,10 +465,11 @@ alias CNF.eval_lt := cantorEval_lt
 
 @[simp]
 theorem cantorEval_cantorCoeff (b o : Ordinal) : cantorEval b (cantorCoeff b o) = o := by
-  conv_rhs => rw [← foldr_cantorNF b o]
-  rw [cantorEval, support_cantorCoeff, (sortedGT_cantorNF b o).sort_toFinset, foldr_map]
-  apply foldr_ext
-  intro a ha x
+  conv_rhs => rw [← sum_cantorNF b o]
+  rw [cantorEval, support_cantorCoeff, (sortedGT_cantorNF b o).sort_toFinset, map_map]
+  refine congrArg _ <| List.map_congr_left ?_
+  intro a ha
+  dsimp
   rw [cantorCoeff_of_mem ha]
 
 @[deprecated (since := "2026-11-12")]
@@ -461,7 +477,7 @@ alias CNF.eval_coeff := cantorEval_cantorCoeff
 
 theorem cantorCoeff_cantorEval {b : Ordinal} {f : Ordinal →₀ Ordinal} (hf : ∀ e, f e < b) :
     cantorCoeff b (cantorEval b f) = f := by
-  induction f using Finsupp.induction_on_max with
+  induction f using induction_on_max with
   | zero => simp
   | single_add e x f hf' _ IH =>
     have IH' (e') : f e' < b := by
@@ -492,5 +508,56 @@ theorem cantorCoeff_inj {b x y : Ordinal} : cantorCoeff b x = cantorCoeff b y �
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_inj := cantorCoeff_inj
+
+theorem cantorEval_injOn (b : Ordinal) : Set.InjOn (cantorEval b) {f | ∀ e, f e < b} := by
+  intro f hf g hg h
+  rw [← cantorCoeff_cantorEval hf, h, cantorCoeff_cantorEval hg]
+
+theorem cantorEval_monotone (b : Ordinal) : Monotone (cantorEval b) := by
+  intro f g h
+  induction f using induction_on_max generalizing g with
+  | zero => simp
+  | single_add e x f hf hx IH =>
+    rw [cantorEval_single_add' b hf]
+    induction g using induction_on_max with
+    | zero =>
+      rw [nonpos_iff_eq_zero, Finsupp.add_eq_zero_iff, single_eq_zero] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp
+    | single_add e' y g hg hy IH' =>
+      rw [cantorEval_single_add' b hg]
+      simp_rw [mem_support_iff] at hf hg
+      obtain hee | rfl | hee := lt_trichotomy e' e
+      · suffices g e = 0 by simpa [hee.ne, this, hx] using h e
+        contrapose! hg
+        exact ⟨e, hg, hee.le⟩
+      · apply add_le_add
+        · apply mul_le_mul_right
+          suffices f e' = 0 ∧ g e' = 0 by simpa [this.1, this.2] using h e'
+          constructor
+          · contrapose! hf
+            exact ⟨e', hf, le_rfl⟩
+          · contrapose! hg
+            exact ⟨e', hg, le_rfl⟩
+        · apply IH
+          intro i
+          by_cases hi : f i = 0
+          · simp [hi]
+          · simpa [(hf _ hi).ne] using h i
+      · grw [← self_le_add_left]
+        apply IH'
+        intro i
+        obtain rfl | hi := eq_or_ne i e'
+        · suffices f i = 0 by simp [this, hee.ne]
+          contrapose! hf
+          exact ⟨i, hf, hee.le⟩
+        · simpa [hi] using h i
+
+theorem cantorEval_strictMonoOn (b : Ordinal) : StrictMonoOn (cantorEval b) {f | ∀ e, f e < b} :=
+  fun _f hf _g hg h ↦ (cantorEval_monotone b h.le).lt_of_ne <| (cantorEval_injOn b).ne hf hg h.ne
+
+theorem opow_mul_le_cantorEval (b e : Ordinal) (f : Ordinal →₀ Ordinal) :
+    b ^ e * f e ≤ cantorEval b f := by
+  simpa using cantorEval_monotone b (single_apply_le f e)
 
 end Ordinal
