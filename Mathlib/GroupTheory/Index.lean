@@ -22,6 +22,7 @@ Several theorems proved in this file are known as Lagrange's theorem.
 
 ## Main definitions
 
+* `H.cIndex` : the index of `H : Subgroup G` as a cardinal.
 * `H.index` : the index of `H : Subgroup G` as a natural number,
   and returns 0 if the index is infinite.
 * `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
@@ -35,6 +36,8 @@ Several theorems proved in this file are known as Lagrange's theorem.
 * `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
 * `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
 * `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
+* `cIndex_iInf_le` : the index of an intersection of subgroups is at most the product of the
+  indices, as cardinals
 * `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
 -/
 
@@ -46,15 +49,28 @@ open scoped Pointwise
 
 namespace Subgroup
 
-open Function
+open Cardinal Function
 
-variable {G G' : Type*} [Group G] [Group G'] (H K L : Subgroup G)
+universe u v
+
+variable {G : Type u} {G' : Type v} [Group G] [Group G'] (H K L : Subgroup G)
+
+/-- The index of a subgroup as a cardinal.
+
+See `Subgroup.index` for the index as a natural number. -/
+@[to_additive /-- The index of an additive subgroup as a cardinal.
+
+See `AddSubgroup.index` for the index as a natural number. -/]
+noncomputable def cIndex : Cardinal.{u} := #(G ⧸ H)
 
 /-- The index of a subgroup as a natural number. Returns `0` if the index is infinite. -/
 @[to_additive (attr := wikidata Q1464168) /-- The index of an additive subgroup as a natural number.
 Returns 0 if the index is infinite. -/]
-noncomputable def index : ℕ :=
-  Nat.card (G ⧸ H)
+noncomputable def index : ℕ := H.cIndex.toNat
+
+@[to_additive (attr := simp)] lemma toNat_cIndex : H.cIndex.toNat = H.index := rfl
+
+@[to_additive] lemma index_eq_card : H.index = Nat.card (G ⧸ H) := rfl
 
 /-- If `H` and `K` are subgroups of a group `G`, then `relIndex H K : ℕ` is the index
 of `H ∩ K` in `K`. The function returns `0` if the index is infinite. -/
@@ -64,13 +80,13 @@ noncomputable def relIndex : ℕ :=
   (H.subgroupOf K).index
 
 @[to_additive]
-theorem index_comap_of_surjective {f : G' →* G} (hf : Function.Surjective f) :
-    (H.comap f).index = H.index := by
+theorem lift_cIndex_comap_of_surjective {f : G' →* G} (hf : Function.Surjective f) :
+    lift.{u} (H.comap f).cIndex = lift.{v} H.cIndex := by
   have key : ∀ x y : G',
       QuotientGroup.leftRel (H.comap f) x y ↔ QuotientGroup.leftRel H (f x) (f y) := by
     simp only [QuotientGroup.leftRel_apply]
     exact fun x y => iff_of_eq congr($(by rw [f.map_mul, f.map_inv]) ∈ H)
-  refine Nat.card_congr (Equiv.ofBijective (Quotient.map' f fun x y => (key x y).mp) ⟨?_, ?_⟩)
+  refine mk_congr_lift <| .ofBijective (Quotient.map' f fun x y => (key x y).mp) ⟨?_, ?_⟩
   · simp_rw [← Quotient.eq''] at key
     refine Quotient.ind fun x => ?_
     refine Quotient.ind fun y => ?_
@@ -80,10 +96,20 @@ theorem index_comap_of_surjective {f : G' →* G} (hf : Function.Surjective f) :
     exact ⟨y, (Quotient.map'_mk'' f _ y).trans congr(Quotient.mk'' $hy)⟩
 
 @[to_additive]
+lemma index_comap_of_surjective {f : G' →* G} (hf : Function.Surjective f) :
+    (H.comap f).index = H.index := by
+  simpa using congr(toNat $(H.lift_cIndex_comap_of_surjective hf))
+
+@[to_additive]
+lemma lift_cIndex_comap (f : G' →* G) :
+    lift.{u} (H.comap f).cIndex = lift.{v} (H.subgroupOf f.range).cIndex :=
+  .trans congr(lift.{u} (cIndex $(by rfl)))
+    ((H.subgroupOf f.range).lift_cIndex_comap_of_surjective f.rangeRestrict_surjective)
+
+@[to_additive]
 theorem index_comap (f : G' →* G) :
-    (H.comap f).index = H.relIndex f.range :=
-  .trans congr(index $(by rfl))
-    ((H.subgroupOf f.range).index_comap_of_surjective f.rangeRestrict_surjective)
+    (H.comap f).index = H.relIndex f.range := by
+  simpa using! congr(toNat $(H.lift_cIndex_comap f))
 
 @[to_additive]
 theorem relIndex_comap (f : G' →* G) (K : Subgroup G') :
@@ -102,10 +128,18 @@ theorem relIndex_map_map (f : G →* G') (H K : Subgroup G) :
 
 variable {H K L}
 
+@[to_additive cIndex_addSubgroupOf_mul_cIndex]
+lemma cIndex_subgroupOf_mul_cIndex (h : H ≤ K) :
+    (H.subgroupOf K).cIndex * K.cIndex = H.cIndex := by
+  rw [mul_comm, cIndex, cIndex, cIndex, mul_def, mk_congr (quotientEquivProdOfLE h)]
+
+@[to_additive (attr := gcongr)]
+lemma cIndex_anti (h : H ≤ K) : K.cIndex ≤ H.cIndex :=
+  mk_le_of_surjective (f := quotientMapOfLE h) <| Quotient.ind fun g ↦ ⟨g, rfl⟩
+
 @[to_additive relIndex_mul_index]
 theorem relIndex_mul_index (h : H ≤ K) : H.relIndex K * K.index = H.index := by
-  rw [mul_comm]
-  simp_rw [relIndex, index, ← Nat.card_prod, Nat.card_congr <| quotientEquivProdOfLE h]
+  simpa using! congr(toNat $(cIndex_subgroupOf_mul_cIndex h))
 
 @[to_additive]
 theorem index_dvd_of_le (h : H ≤ K) : K.index ∣ H.index :=
@@ -142,8 +176,13 @@ theorem relIndex_inf_mul_relIndex : H.relIndex (K ⊓ L) * K.relIndex L = (H ⊓
     inf_assoc, relIndex_mul_relIndex (H ⊓ (K ⊓ L)) (K ⊓ L) L inf_le_right inf_le_right]
 
 @[to_additive (attr := simp)]
+lemma cIndex_subgroupOf_sup_right [K.Normal] :
+    (K.subgroupOf (H ⊔ K)).cIndex = (K.subgroupOf H).cIndex :=
+  mk_congr (QuotientGroup.quotientInfEquivProdNormalQuotient H K).toEquiv.symm
+
+@[to_additive (attr := simp)]
 theorem relIndex_sup_right [K.Normal] : K.relIndex (H ⊔ K) = K.relIndex H :=
-  Nat.card_congr (QuotientGroup.quotientInfEquivProdNormalQuotient H K).toEquiv.symm
+  congr(toNat $(cIndex_subgroupOf_sup_right H K))
 
 @[to_additive (attr := simp)]
 theorem relIndex_sup_left [K.Normal] : K.relIndex (K ⊔ H) = K.relIndex H := by
@@ -163,8 +202,8 @@ theorem relIndex_dvd_of_le_left (hHK : H ≤ K) : K.relIndex L ∣ H.relIndex L 
 of `b * a` and `b` belong to `H`. -/
 @[to_additive /-- An additive subgroup has index two if and only if there exists `a` such that
 for all `b`, exactly one of `b + a` and `b` belong to `H`. -/]
-theorem index_eq_two_iff : H.index = 2 ↔ ∃ a, ∀ b, Xor (b * a ∈ H) (b ∈ H) := by
-  simp only [index, Nat.card_eq_two_iff' ((1 : G) : G ⧸ H), ExistsUnique, inv_mem_iff,
+lemma cIndex_eq_two_iff : H.cIndex = 2 ↔ ∃ a, ∀ b, Xor (b * a ∈ H) (b ∈ H) := by
+  simp only [cIndex, mk_eq_two_iff' ((1 : G) : G ⧸ H), ExistsUnique, inv_mem_iff,
     QuotientGroup.exists_mk, QuotientGroup.forall_mk, Ne, QuotientGroup.eq, mul_one,
     xor_iff_iff_not]
   refine exists_congr fun a =>
@@ -174,6 +213,13 @@ theorem index_eq_two_iff : H.index = 2 ↔ ∃ a, ∀ b, Xor (b * a ∈ H) (b �
   · rw [← inv_mem_iff (x := a), ← ha, inv_mul_cancel]
     exact one_mem _
   · rwa [ha, inv_mem_iff (x := b)]
+
+/-- A subgroup has index two if and only if there exists `a` such that for all `b`, exactly one
+of `b * a` and `b` belong to `H`. -/
+@[to_additive /-- An additive subgroup has index two if and only if there exists `a` such that
+for all `b`, exactly one of `b + a` and `b` belong to `H`. -/]
+theorem index_eq_two_iff : H.index = 2 ↔ ∃ a, ∀ b, Xor (b * a ∈ H) (b ∈ H) :=
+  toNat_eq_ofNat.trans cIndex_eq_two_iff
 
 /-- A subgroup has index two if and only if there exists `a` such that for all `b`, exactly one
 of `a * b` and `b` belong to `H`. -/
@@ -257,12 +303,18 @@ theorem sq_mem_of_index_two (h : H.index = 2) (a : G) : a ^ 2 ∈ H :=
 variable (H K) {f : G →* G'}
 
 @[to_additive (attr := simp)]
-theorem index_top : (⊤ : Subgroup G).index = 1 :=
-  Nat.card_eq_one_iff_unique.mpr ⟨QuotientGroup.subsingleton_quotient_top, ⟨1⟩⟩
+lemma cIndex_top : (⊤ : Subgroup G).cIndex = 1 :=
+  eq_one_iff_unique.2 ⟨QuotientGroup.subsingleton_quotient_top, ⟨1⟩⟩
 
 @[to_additive (attr := simp)]
-theorem index_bot : (⊥ : Subgroup G).index = Nat.card G :=
-  Nat.card_congr QuotientGroup.quotientBot.toEquiv
+lemma index_top : (⊤ : Subgroup G).index = 1 := by simp [← toNat_cIndex]
+
+@[to_additive (attr := simp)]
+lemma cIndex_bot : (⊥ : Subgroup G).cIndex = #G :=
+  mk_congr QuotientGroup.quotientBot.toEquiv
+
+@[to_additive (attr := simp)]
+theorem index_bot : (⊥ : Subgroup G).index = Nat.card G := by simp [← toNat_cIndex]
 
 @[to_additive (attr := simp)]
 theorem relIndex_top_left : (⊤ : Subgroup G).relIndex H = 1 :=
@@ -290,10 +342,13 @@ theorem index_ker (f : G →* G') : f.ker.index = Nat.card f.range := by
 theorem relIndex_ker (f : G →* G') : f.ker.relIndex K = Nat.card (K.map f) := by
   rw [← MonoidHom.comap_bot, relIndex_comap, relIndex_bot_left]
 
+@[to_additive (attr := simp) mk_mul_cIndex]
+lemma mk_mul_cIndex : #H * H.cIndex = #G := by
+  rw [mul_comm, cIndex, mul_def, mk_congr (groupEquivQuotientProdSubgroup (s := H))]
+
 @[to_additive (attr := simp) card_mul_index]
 theorem card_mul_index : Nat.card H * H.index = Nat.card G := by
-  rw [← relIndex_bot_left, ← index_bot]
-  exact relIndex_mul_index bot_le
+  rw [← toNat_cIndex, ← toNat_mk, ← toNat_mul, mk_mul_cIndex, toNat_mk]
 
 @[to_additive card_ker_mul_card_range]
 theorem card_ker_mul_card_range (f : G →* G') : Nat.card f.ker * Nat.card f.range = Nat.card G := by
@@ -353,10 +408,6 @@ theorem index_map_subtype {H : Subgroup G} (K : Subgroup H) :
     (K.map H.subtype).index = K.index * H.index := by
   rw [K.index_map_of_injective H.subtype_injective, H.range_subtype]
 
-@[to_additive]
-theorem index_eq_card : H.index = Nat.card (G ⧸ H) :=
-  rfl
-
 @[to_additive index_mul_card]
 theorem index_mul_card : H.index * Nat.card H = Nat.card G := by
   rw [mul_comm, card_mul_index]
@@ -378,15 +429,30 @@ theorem index_dvd_card : H.index ∣ Nat.card G :=
 theorem relIndex_dvd_card : H.relIndex K ∣ Nat.card K :=
   (H.subgroupOf K).index_dvd_card
 
+@[to_additive] lemma cIndex_ne_zero : H.cIndex ≠ 0 := mk_ne_zero _
+
 variable {H K L}
+
+@[to_additive] lemma index_ne_zero_iff_cIndex_lt_aleph0 : H.index ≠ 0 ↔ H.cIndex < ℵ₀ := by
+  simp [← toNat_cIndex, cIndex_ne_zero]
+
+@[to_additive] lemma index_eq_zero_iff_aleph0_le_cIndex : H.index = 0 ↔ ℵ₀ ≤ H.cIndex := by
+  simp [← toNat_cIndex, cIndex_ne_zero]
 
 @[to_additive]
 theorem relIndex_eq_zero_of_le_left (hHK : H ≤ K) (hKL : K.relIndex L = 0) : H.relIndex L = 0 :=
   eq_zero_of_zero_dvd (hKL ▸ relIndex_dvd_of_le_left L hHK)
 
 @[to_additive]
-theorem relIndex_eq_zero_of_le_right (hKL : K ≤ L) (hHK : H.relIndex K = 0) : H.relIndex L = 0 :=
-  Finite.card_eq_zero_of_embedding (quotientSubgroupOfEmbeddingOfLE H hKL) hHK
+lemma cIndex_subgroupOf_le_of_le_right (hKL : K ≤ L) :
+    (H.subgroupOf K).cIndex ≤ (H.subgroupOf L).cIndex :=
+  (quotientSubgroupOfEmbeddingOfLE H hKL).cardinal_le
+
+@[to_additive]
+theorem relIndex_eq_zero_of_le_right (hKL : K ≤ L) (hHK : H.relIndex K = 0) :
+    H.relIndex L = 0 := by
+  rw [relIndex, index_eq_zero_iff_aleph0_le_cIndex] at *
+  exact hHK.trans (cIndex_subgroupOf_le_of_le_right hKL)
 
 /-- If `J` has finite index in `K`, then the same holds for their comaps under any group hom. -/
 @[to_additive /-- If `J` has finite index in `K`, then the same holds for their comaps under any
@@ -408,7 +474,7 @@ theorem relIndex_le_of_le_left (hHK : H ≤ K) (hHL : H.relIndex L ≠ 0) :
 @[to_additive]
 theorem relIndex_le_of_le_right (hKL : K ≤ L) (hHL : H.relIndex L ≠ 0) :
     H.relIndex K ≤ H.relIndex L :=
-  Finite.card_le_of_embedding' (quotientSubgroupOfEmbeddingOfLE H hKL) fun h => (hHL h).elim
+  toNat_le_toNat (cIndex_subgroupOf_le_of_le_right hKL) (index_ne_zero_iff_cIndex_lt_aleph0.1 hHL)
 
 @[to_additive]
 theorem relIndex_ne_zero_trans (hHK : H.relIndex K ≠ 0) (hKL : K.relIndex L ≠ 0) :
@@ -450,38 +516,60 @@ theorem index_inf : (H ⊓ K).index = H.relIndex K * K.index := by
 theorem index_inf_le : (H ⊓ K).index ≤ H.index * K.index := by
   simp_rw [← relIndex_top_right, relIndex_inf_le]
 
-@[to_additive]
-theorem relIndex_iInf_ne_zero {ι : Type*} [_hι : Finite ι] {f : ι → Subgroup G}
-    (hf : ∀ i, (f i).relIndex L ≠ 0) : (⨅ i, f i).relIndex L ≠ 0 :=
-  haveI := Fintype.ofFinite ι
-  (Finset.prod_ne_zero_iff.mpr fun i _hi => hf i) ∘
-    Nat.card_pi.symm.trans ∘
-      Finite.card_eq_zero_of_embedding (quotientiInfSubgroupOfEmbedding f L)
+/-- The index of an intersection of subgroups is at most the product of the indices.
+
+See `Subgroup.index_iInf_le` for the version with natural-valued indices. -/
+@[to_additive
+/-- The index of an intersection of additive subgroups is at most the product of the indices.
+
+See `AddSubgroup.index_iInf_le` for the version with natural-valued indices. -/]
+lemma cIndex_iInf_le {ι : Type v} (H : ι → Subgroup G) :
+    lift.{v} (⨅ i, H i).cIndex ≤ Cardinal.prod fun i ↦ (H i).cIndex := by
+  simp_rw [cIndex]
+  rw [← mk_pi, ← lift_umax.{u, v}, ← lift_id'.{u, max u v} #(∀ i, G ⧸ H i)]
+  exact lift_mk_le_lift_mk_of_injective (quotientiInfEmbedding H).injective
 
 @[to_additive]
-theorem relIndex_iInf_le {ι : Type*} [Fintype ι] (f : ι → Subgroup G) :
-    (⨅ i, f i).relIndex L ≤ ∏ i, (f i).relIndex L :=
-  le_of_le_of_eq
-    (Finite.card_le_of_embedding' (quotientiInfSubgroupOfEmbedding f L) fun h =>
-      let ⟨i, _hi, h⟩ := Finset.prod_eq_zero_iff.mp (Nat.card_pi.symm.trans h)
-      relIndex_eq_zero_of_le_left (iInf_le f i) h)
-    Nat.card_pi
-
-@[to_additive]
-theorem index_iInf_ne_zero {ι : Type*} [Finite ι] {f : ι → Subgroup G}
+lemma index_iInf_ne_zero {ι : Type*} [Finite ι] {f : ι → Subgroup G}
     (hf : ∀ i, (f i).index ≠ 0) : (⨅ i, f i).index ≠ 0 := by
-  simp_rw [← relIndex_top_right] at hf ⊢
-  exact relIndex_iInf_ne_zero hf
+  have := Fintype.ofFinite ι
+  have h : toNat (Cardinal.prod fun i ↦ (f i).cIndex) ≠ 0 := by
+    simpa [prod_eq_of_fintype, Finset.prod_ne_zero_iff] using hf
+  rw [index_ne_zero_iff_cIndex_lt_aleph0, ← lift_lt_aleph0]
+  exact (cIndex_iInf_le f).trans_lt (toNat_ne_zero.1 h).2
 
 @[to_additive]
-theorem index_iInf_le {ι : Type*} [Fintype ι] (f : ι → Subgroup G) :
-    (⨅ i, f i).index ≤ ∏ i, (f i).index := by simp_rw [← relIndex_top_right, relIndex_iInf_le]
+lemma index_iInf_le {ι : Type*} [Fintype ι] (f : ι → Subgroup G) :
+    (⨅ i, f i).index ≤ ∏ i, (f i).index := by
+  have h : toNat (Cardinal.prod fun i ↦ (f i).cIndex) = ∏ i, (f i).index := by
+    simp [prod_eq_of_fintype]
+  by_cases hf : ∏ i, (f i).index = 0
+  · obtain ⟨i, -, hi⟩ := Finset.prod_eq_zero_iff.1 hf
+    have hi' : (⨅ i, f i).index = 0 := eq_zero_of_zero_dvd (hi ▸ index_dvd_of_le (iInf_le f i))
+    simp [hi']
+  · rw [← h] at hf ⊢
+    simpa using toNat_le_toNat (cIndex_iInf_le f) (toNat_ne_zero.1 hf).2
+
+@[to_additive]
+lemma relIndex_iInf_ne_zero {ι : Type*} [_hι : Finite ι] {f : ι → Subgroup G}
+    (hf : ∀ i, (f i).relIndex L ≠ 0) : (⨅ i, f i).relIndex L ≠ 0 := by
+  rw [relIndex, subgroupOf, comap_iInf]
+  exact index_iInf_ne_zero hf
+
+@[to_additive]
+lemma relIndex_iInf_le {ι : Type*} [Fintype ι] (f : ι → Subgroup G) :
+    (⨅ i, f i).relIndex L ≤ ∏ i, (f i).relIndex L := by
+  rw [relIndex, subgroupOf, comap_iInf]
+  exact index_iInf_le _
+
+@[to_additive (attr := simp) cIndex_eq_one]
+lemma cIndex_eq_one : H.cIndex = 1 ↔ H = ⊤ :=
+  ⟨fun h ↦ QuotientGroup.subgroup_eq_top_of_subsingleton H (eq_one_iff_unique.1 h).1,
+    fun h ↦ congr(cIndex $h).trans cIndex_top⟩
 
 @[to_additive (attr := simp) index_eq_one]
 theorem index_eq_one : H.index = 1 ↔ H = ⊤ :=
-  ⟨fun h =>
-    QuotientGroup.subgroup_eq_top_of_subsingleton H (Nat.card_eq_one_iff_unique.mp h).1,
-    fun h => congr(index $h).trans index_top⟩
+  toNat_eq_one.trans cIndex_eq_one
 
 @[to_additive (attr := simp) relIndex_eq_one]
 theorem relIndex_eq_one : H.relIndex K = 1 ↔ K ≤ H :=
@@ -544,23 +632,27 @@ lemma disjoint_of_coprime_natCard (h : Nat.card H |>.Coprime <| Nat.card K) : Di
     (card_dvd_of_le inf_le_left) (card_dvd_of_le inf_le_right)
 
 @[to_additive]
-theorem index_ne_zero_of_finite [hH : Finite (G ⧸ H)] : H.index ≠ 0 := by
-  cases nonempty_fintype (G ⧸ H)
-  rw [index_eq_card]
-  exact Nat.card_pos.ne'
+lemma cIndex_lt_aleph0_iff_finite : H.cIndex < ℵ₀ ↔ Finite (G ⧸ H) := mk_lt_aleph0_iff
+
+@[to_additive]
+lemma aleph0_le_cIndex_iff_infinite : ℵ₀ ≤ H.cIndex ↔ Infinite (G ⧸ H) := aleph0_le_mk_iff
+
+@[to_additive]
+lemma index_eq_zero_iff_infinite : H.index = 0 ↔ Infinite (G ⧸ H) :=
+  index_eq_zero_iff_aleph0_le_cIndex.trans aleph0_le_cIndex_iff_infinite
+
+@[to_additive]
+lemma index_ne_zero_iff_finite : H.index ≠ 0 ↔ Finite (G ⧸ H) :=
+  index_ne_zero_iff_cIndex_lt_aleph0.trans cIndex_lt_aleph0_iff_finite
+
+@[to_additive]
+theorem index_ne_zero_of_finite [hH : Finite (G ⧸ H)] : H.index ≠ 0 :=
+  index_ne_zero_iff_finite.2 hH
 
 /-- Finite index implies finite quotient. -/
 @[to_additive (attr := instance_reducible) /-- Finite index implies finite quotient. -/]
 noncomputable def fintypeOfIndexNeZero (hH : H.index ≠ 0) : Fintype (G ⧸ H) :=
-  @Fintype.ofFinite _ (Nat.finite_of_card_ne_zero hH)
-
-@[to_additive]
-lemma index_eq_zero_iff_infinite : H.index = 0 ↔ Infinite (G ⧸ H) := by
-  simp [index_eq_card, Nat.card_eq_zero]
-
-@[to_additive]
-lemma index_ne_zero_iff_finite : H.index ≠ 0 ↔ Finite (G ⧸ H) := by
-  simp [index_eq_zero_iff_infinite]
+  @Fintype.ofFinite _ (index_ne_zero_iff_finite.1 hH)
 
 @[to_additive one_lt_index_of_ne_top]
 theorem one_lt_index_of_ne_top [Finite (G ⧸ H)] (hH : H ≠ ⊤) : 1 < H.index :=
@@ -630,18 +722,36 @@ lemma pow_mem_of_relIndex_ne_zero_of_dvd (h : H.relIndex K ≠ 0) {a : G} (ha : 
   convert pow_mem_of_index_ne_zero_of_dvd h ⟨a, ha⟩ hn
   simp [pow_mem ha, mem_subgroupOf]
 
+@[to_additive (attr := simp) cIndex_prod]
+lemma cIndex_prod (H : Subgroup G) (K : Subgroup G') :
+    (H.prod K).cIndex = lift.{v} H.cIndex * lift.{u} K.cIndex :=
+  (mk_congr (QuotientGroup.prodEquiv H K)).trans (mk_prod _ _)
+
 @[to_additive (attr := simp) index_prod]
 lemma index_prod (H : Subgroup G) (K : Subgroup G') : (H.prod K).index = H.index * K.index := by
-  simp_rw [index, ← Nat.card_prod]
-  exact Nat.card_congr (QuotientGroup.prodEquiv H K)
+  simp [← toNat_cIndex]
+
+@[to_additive (attr := simp)]
+lemma cIndex_pi {ι : Type v} (H : ι → Subgroup G) :
+    (Subgroup.pi Set.univ H).cIndex = Cardinal.prod fun i ↦ (H i).cIndex := by
+  simp_rw [cIndex, ← mk_pi]
+  refine mk_congr
+    ((Quotient.congrRight (fun x y ↦ ?_)).trans (Setoid.piQuotientEquiv _).symm)
+  rw [QuotientGroup.leftRel_pi]
 
 @[to_additive (attr := simp)]
 lemma index_pi {ι : Type*} [Fintype ι] (H : ι → Subgroup G) :
     (Subgroup.pi Set.univ H).index = ∏ i, (H i).index := by
-  simp_rw [index, ← Nat.card_pi]
-  refine Nat.card_congr
-    ((Quotient.congrRight (fun x y ↦ ?_)).trans (Setoid.piQuotientEquiv _).symm)
-  rw [QuotientGroup.leftRel_pi]
+  simp [← toNat_cIndex, prod_eq_of_fintype]
+
+@[simp]
+lemma cIndex_toAddSubgroup : (Subgroup.toAddSubgroup H).cIndex = H.cIndex :=
+  rfl
+
+@[simp]
+lemma _root_.AddSubgroup.cIndex_toSubgroup {G : Type*} [AddGroup G] (H : AddSubgroup G) :
+    (AddSubgroup.toSubgroup H).cIndex = H.cIndex :=
+  rfl
 
 @[simp]
 lemma index_toAddSubgroup : (Subgroup.toAddSubgroup H).index = H.index :=
@@ -935,12 +1045,23 @@ end Pointwise
 
 namespace MulAction
 
-variable (G : Type*) {X : Type*} [Group G] [MulAction G X] (x : X)
+universe u v
+
+open Cardinal
+
+variable (G : Type u) {X : Type v} [Group G] [MulAction G X] (x : X)
+
+@[to_additive] lemma lift_cIndex_stabilizer :
+    lift.{v} (stabilizer G x).cIndex = lift.{u} #(orbit G x) :=
+  (mk_congr_lift (MulAction.orbitEquivQuotientStabilizer G x)).symm
 
 @[to_additive] theorem index_stabilizer :
-    (stabilizer G x).index = (orbit G x).ncard :=
-  (Nat.card_congr (MulAction.orbitEquivQuotientStabilizer G x)).symm.trans
-    (Nat.card_coe_set_eq (orbit G x))
+    (stabilizer G x).index = (orbit G x).ncard := by
+  simpa using congr(toNat $(lift_cIndex_stabilizer G x))
+
+@[to_additive] lemma lift_cIndex_stabilizer_of_transitive [IsPretransitive G X] :
+    lift.{v} (stabilizer G x).cIndex = lift.{u} #X := by
+  rw [lift_cIndex_stabilizer, orbit_eq_univ, mk_univ]
 
 @[to_additive] theorem index_stabilizer_of_transitive [IsPretransitive G X] :
     (stabilizer G x).index = Nat.card X := by

@@ -69,7 +69,7 @@ lemma Ideal.natCast_mem_of_charP_quotient (p : ℕ) (I : Ideal R) [CharP (R ⧸ 
   Ideal.Quotient.eq_zero_iff_mem.mp <| by simp
 
 theorem Ideal.Quotient.index_eq_zero (I : Ideal R) : (↑I.toAddSubgroup.index : R ⧸ I) = 0 := by
-  rw [AddSubgroup.index, Nat.card_eq]
+  rw [AddSubgroup.index_eq_card, Nat.card_eq]
   split_ifs with hq; swap
   · simp
   let : Fintype (R ⧸ I) := @Fintype.ofFinite _ hq
