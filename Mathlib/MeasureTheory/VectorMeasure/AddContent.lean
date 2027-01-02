@@ -336,8 +336,8 @@ theorem exists_extension_of_isSetSemiring_of_le_measure [NormedSpace ℝ E]
     apply exists_extension_of_isSetSemiring_of_le_measure_of_generateFrom hC (fun s hs ↦ ?_) rfl
     apply (hm s hs).trans_eq
     exact (MeasureTheory.trim_measurableSet_eq Mle (measurableSet_generateFrom hs)).symm
-  have m'_le : m'.variation ≤ μ' := by
-    exact variation_le_of_forall_eNorm_le (fun s hs ↦ hm' _)
+  have m'_le : m'.variation ≤ μ' :=
+    variation_le_of_forall_eNorm_le (fun s hs ↦ hm' _)
   -- next line is to make sure that the default instance is picked below when defining `m''`.
   let : MeasurableSpace α := hα
   let m'' : VectorMeasure α E :=

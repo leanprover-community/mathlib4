@@ -85,8 +85,8 @@ noncomputable def determinantalIdeal : Ideal (MvPolynomial (m × n) R) :=
 
 /-- Every generic minor indexed by `t` belongs to the corresponding determinantal ideal. -/
 theorem mvPolynomialMinor_mem_determinantalIdeal (row : t → m) (col : t → n) :
-    Matrix.mvPolynomialMinor R row col ∈ determinantalIdeal R m n t := by
-  exact Ideal.subset_span (mem_determinantalMinors.2 ⟨row, col, rfl⟩)
+    Matrix.mvPolynomialMinor R row col ∈ determinantalIdeal R m n t :=
+  Ideal.subset_span (mem_determinantalMinors.2 ⟨row, col, rfl⟩)
 
 /-- A determinantal ideal is contained in `J` iff every generating minor belongs to `J`. -/
 theorem determinantalIdeal_le_iff {J : Ideal (MvPolynomial (m × n) R)} :

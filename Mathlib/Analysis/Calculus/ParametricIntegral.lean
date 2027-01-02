@@ -489,7 +489,7 @@ lemma ContDiffOn.parametric_integral
   obtain ⟨u', u'_mem, k', k'_mem, u'_open,  k'meas, k'k, hk'v, hk'_bound⟩ :
       ∃ u' ∈ 𝓝 x, ∃ k' ∈ 𝓝[k] y, IsOpen u' ∧ MeasurableSet k' ∧ k' ⊆ k ∧ u' ×ˢ k' ⊆ v
       ∧ ∀ N ≤ m, ∀ z ∈ u' ×ˢ k', ‖p z N‖ < 1 + ‖p (x, y) N‖ := by
-    rw [show insert (x, y) (u ×ˢ k) = u ×ˢ k from insert_eq_of_mem (by exact ⟨hx, hy⟩)] at v_mem
+    rw [show insert (x, y) (u ×ˢ k) = u ×ˢ k from insert_eq_of_mem (⟨hx, hy⟩)] at v_mem
     let v'' := ⋂ N ∈ Finset.Iic m, {z | ‖p z N‖ < 1 + ‖p (x, y) N‖}
     have : v'' ∈ 𝓝[u ×ˢ k] (x, y) := by
       apply (Filter.biInter_finset_mem _).2 (fun i hi ↦ ?_)
