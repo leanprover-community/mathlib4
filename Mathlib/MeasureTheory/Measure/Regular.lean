@@ -8,7 +8,7 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Group.MeasurableEquiv
 
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Regular measures
@@ -676,7 +676,6 @@ theorem weaklyRegular_of_finite [BorelSpace X] (μ : Measure X) [IsFiniteMeasure
 inside by closed sets. -/
 theorem of_pseudoMetrizableSpace {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
     [MeasurableSpace X] (μ : Measure X) : InnerRegularWRT μ IsClosed IsOpen := by
-  let A : PseudoMetricSpace X := TopologicalSpace.pseudoMetrizableSpacePseudoMetric X
   intro U hU r hr
   rcases hU.exists_iUnion_isClosed with ⟨F, F_closed, -, rfl, F_mono⟩
   rw [F_mono.measure_iUnion] at hr
@@ -1187,7 +1186,6 @@ instance Regular.domSMul {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAct
 instance (priority := 100) Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure {X : Type*}
     [TopologicalSpace X] [PseudoMetrizableSpace X] [SigmaCompactSpace X] [MeasurableSpace X]
     [BorelSpace X] (μ : Measure X) [IsLocallyFiniteMeasure μ] : Regular μ := by
-  let A : PseudoMetricSpace X := TopologicalSpace.pseudoMetrizableSpacePseudoMetric X
   exact ⟨(InnerRegularWRT.isCompact_isClosed μ).trans (InnerRegularWRT.of_pseudoMetrizableSpace μ)⟩
 
 /-- Any sigma finite measure on a `σ`-compact pseudometrizable space is inner regular. -/

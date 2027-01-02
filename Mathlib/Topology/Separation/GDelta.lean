@@ -14,7 +14,7 @@ public import Mathlib.Topology.Separation.Regular
 ## Main definitions
 
 * `PerfectlyNormalSpace`: A perfectly normal space is a normal space such that
-  closed sets are Gδ.
+  closed sets are Gδ, i.e., a normal `GDeltaSpace`.
 * `T6Space`: A T₆ space is a perfectly normal T₀ space. T₆ implies T₅.
 
 Note that `mathlib` adopts the modern convention that `m ≤ n` if and only if `T_m → T_n`, but
@@ -62,8 +62,8 @@ section PerfectlyNormal
 /-- A topological space `X` is a _perfectly normal space_ provided it is normal and
 closed sets are Gδ. -/
 @[pibase topology P000015]
-class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop extends NormalSpace X where
-    closed_gdelta : ∀ ⦃h : Set X⦄, IsClosed h → IsGδ h
+class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop
+    extends NormalSpace X, GDeltaSpace X
 
 /-- Lemma that allows the easy conclusion that perfectly normal spaces are completely normal. -/
 theorem Disjoint.hasSeparatingCover_closed_gdelta_right {s t : Set X} [NormalSpace X]
@@ -98,16 +98,12 @@ instance (priority := 100) PerfectlyNormalSpace.toCompletelyNormalSpace
     [PerfectlyNormalSpace X] : CompletelyNormalSpace X where
   completely_normal _ _ hd₁ hd₂ := separatedNhds_iff_disjoint.mp <|
     hasSeparatingCovers_iff_separatedNhds.mp
-      ⟨(hd₂.hasSeparatingCover_closed_gdelta_right isClosed_closure <|
-         closed_gdelta isClosed_closure).mono (fun ⦃_⦄ a ↦ a) subset_closure,
-       ((Disjoint.symm hd₁).hasSeparatingCover_closed_gdelta_right isClosed_closure <|
-         closed_gdelta isClosed_closure).mono (fun ⦃_⦄ a ↦ a) subset_closure⟩
+      ⟨(hd₂.hasSeparatingCover_closed_gdelta_right isClosed_closure
+          isClosed_closure.isGδ).mono (fun ⦃_⦄ a ↦ a) subset_closure,
+       ((Disjoint.symm hd₁).hasSeparatingCover_closed_gdelta_right isClosed_closure
+          isClosed_closure.isGδ).mono (fun ⦃_⦄ a ↦ a) subset_closure⟩
 
-/-- In a perfectly normal space, all closed sets are Gδ. -/
-theorem IsClosed.isGδ [PerfectlyNormalSpace X] {s : Set X} (hs : IsClosed s) : IsGδ s :=
-  PerfectlyNormalSpace.closed_gdelta hs
-
-instance (priority := 100) [PerfectlyNormalSpace X] : R0Space X where
+instance (priority := 100) [GDeltaSpace X] : R0Space X where
   specializes_symm.symm x y hxy := by
     rw [specializes_iff_forall_closed]
     intro K hK hyK
@@ -120,8 +116,7 @@ instance (priority := 100) [PerfectlyNormalSpace X] : R0Space X where
 theorem Topology.IsInducing.perfectlyNormalSpace [PerfectlyNormalSpace Y] {e : X → Y}
     (he : IsInducing e) : PerfectlyNormalSpace X where
   toNormalSpace := he.completelyNormalSpace.toNormalSpace
-  closed_gdelta _ hs := (he.isClosed_iff.1 hs).elim fun _ ht =>
-    ht.2 ▸ ht.1.isGδ.preimage he.continuous
+  toGDeltaSpace := he.gDeltaSpace
 
 instance {s : Set X} [PerfectlyNormalSpace X] : PerfectlyNormalSpace s :=
   IsEmbedding.subtypeVal.perfectlyNormalSpace
