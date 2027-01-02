@@ -16,8 +16,8 @@ public import ProofWidgets.Component.OfRpcMethod
 /-!
 # Point & click suggestions
 
-This file defines `#click_suggestions`, a command that enables an interactive interface that
-gives lemma/tactic suggestions for any expression selected by the user.
+This file defines `click_suggestions`, a widget that gives lemma/tactic suggestions for an
+expression selected by the user.
 
 The library search uses a (lazy) `RefinedDiscrTree` to lookup a list of candidate rewrite lemmas.
 It excludes lemmas that are automatically generated.
@@ -113,26 +113,58 @@ public def generateSuggestions (loc : SubExpr.GoalsLocation) (parentDecl? : Opti
 
   librarySearchSuggestions rootExpr subExpr lctx rwKind parentDecl? token'
 
-/-- Rpc function for the `#click_suggestions` widget. -/
+/-- Enable suggestions for shift-clicks in the tactic state. -/
+register_option click_suggestions : Bool := {
+  defValue := true
+  descr := "enable suggestions for shift-clicks in the tactic state"
+}
+
+/-- Rpc function for the `click_suggestions` widget. -/
 @[server_rpc_method]
-public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.Html) :=
-  RequestM.asTask do
-  if props.goals.isEmpty then return .text ""
+public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.Html) := do
+  let some firstGoal := props.goals[0]? | return .pure <| .text ""
+  unless click_suggestions.get firstGoal.ctx.val.options do
+    return .pure <| .text ""
   let some loc := props.selectedLocations.back? |
-    return .text "Shift-click an expression in the tactic state to get suggestions."
+    return .pure <| jsx%{<details>
+      <summary className="mv2 pointer">
+        Shift-click a term in the tactic state to get suggestions.
+      </summary>
+      <div className="ml1">
+        <p>
+        The <code>click_suggestions</code> widget gives tactic suggestions for
+        the (most recently) selected expression in the tactic state.
+        To select an expression, use <code>shift</code>+click in VS Code,
+        and <code>ctrl</code>+click or <code>gK</code> in Neovim.
+        Each suggestion has a button for pasting the suggested tactic into the source code.
+        </p>
+        <p>
+        Theorems are suggested for
+        the <code>apply</code>, <code>apply at</code>, <code>rw</code> and <code>grw</code> tactics.
+        These suggestions are grouped and sorted by the pattern that the theorems match with.
+        Rewrites that don't change the goal and rewrites that create the same goal as another
+        rewrite are filtered out, as well as suggestions that create new goal(s) with metavariables
+        in them. To see all suggestions, click on the filter button (▼) on the right.
+        </p>
+        <p>
+        Note: This widget can be disabled with <code>set_option click_suggestions false</code>
+        </p>
+      </div>
+    </details>}
+  RequestM.asTask do
   let doc ← RequestM.readDoc
   if loc.loc matches .hypValue .. then
-    return .text "#click_suggestions cannot suggest anything about the value of a let variable."
+    return .text "click_suggestions cannot suggest anything about the value of a let variable."
   let some onGoal := props.goals.findFinIdx? (·.mvarId == loc.mvarId) |
-    return .text "#click_suggestions: please reload the tactic state"
+    return .text "click_suggestions: please reload the tactic state"
   let goal := props.goals[onGoal]
   let some goalsAt := (FileWorker.findGoalsAt? doc (doc.meta.text.lspPosToUtf8Pos props.pos)).get |
-    return .text "Internal #click_suggestions error: could not find any goal at the cursor position"
+    return .text "Internal click_suggestions error: could not find any goal at the cursor position"
   let some goalsAt :=
     goalsAt.find? fun { useAfter, tacticInfo, .. } ↦
       let goals := if useAfter then tacticInfo.goalsAfter else tacticInfo.goalsBefore
       goals.contains loc.mvarId
-    | return .text "#click_suggestions: Please reload the tactic state"
+    | return .text "click_suggestions: Please reload the tactic state"
   goal.ctx.val.runMetaM {} do withConfig Elab.Term.setElabConfig do loc.mvarId.withContext do
     let (statusHtml, statusToken) ← mkRefreshComponent
     let (solvedHtml, solvedToken) ← mkRefreshComponent
@@ -142,7 +174,7 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
       else
         Meta.viewSubexpr (fun _ e ↦ exprToHtml e) loc.pos (← loc.rootExpr)
     let html ← mkRefreshComponentM
-      (.text "#click_suggestions has started searching.") fun masterToken ↦ do
+      (.text "click_suggestions has started searching.") fun masterToken ↦ do
       (generateSuggestions loc goalsAt.ctxInfo.parentDecl? masterToken).run {
         onGoal, masterToken, statusToken, solvedToken, goalsAt
         fileMap := doc.meta.text
@@ -161,10 +193,18 @@ public def rpc (props : PanelWidgetProps) : RequestM (RequestTask ProofWidgets.H
       {html}
     </details>}
 
-/-- The component called by the `#click_suggestions` command. -/
+/-- The component called by the `click_suggestions` widget. -/
 @[widget_module]
 public def clickSuggestionsComponent : Component PanelWidgetProps :=
   mk_rpc_widget% rpc
+
+/-- The `WidgetInstance` called by `click_suggestions`. -/
+public def clickSuggestionsWidget : WidgetInstance where
+  id := ``clickSuggestionsComponent
+  javascriptHash := clickSuggestionsComponent.javascriptHash
+  props := return json% {}
+
+run_cmd addPanelWidgetGlobal clickSuggestionsComponent.javascriptHash ``clickSuggestionsWidget
 
 /--
 `#click_suggestions` enables a widget in the infoview that gives tactic suggestions for
@@ -180,6 +220,8 @@ are filtered out, as well as suggestions that create new goal(s) with metavariab
 To see all suggestions, click on the filter button (▼) in the top right.
 -/
 elab "#click_suggestions" : command => do
+  logWarning "The `#click_suggestions` command has been deprecated: \
+    it is now active by default."
   let widget ← Elab.Command.liftCoreM <|
     WidgetInstance.ofHash clickSuggestionsComponent.javascriptHash (return json% {})
   addPanelWidgetLocal widget

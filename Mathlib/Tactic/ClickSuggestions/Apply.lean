@@ -11,7 +11,7 @@ public import Mathlib.Tactic.ClickSuggestions.SectionState
 import all Lean.Meta.Tactic.Apply
 
 /-!
-# Support for `apply` suggestions in `#click_suggestions`
+# Support for `apply` suggestions in `click_suggestions`
 -/
 
 public meta section

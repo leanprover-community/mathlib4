@@ -10,7 +10,7 @@ public meta import Mathlib.Tactic.ClickSuggestions.Util
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
 /-!
-# Support for `grw` suggestions in `#click_suggestions`
+# Support for `grw` suggestions in `click_suggestions`
 -/
 
 public meta section

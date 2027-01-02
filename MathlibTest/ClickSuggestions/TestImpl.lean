@@ -12,11 +12,11 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Testing of `#click_suggestions`
+# Testing of `click_suggestions`
 
-It is hard to test `#click_suggestions` directly, because it emits HTML that the user interacts with.
+It is hard to test `click_suggestions` directly, because it emits HTML that the user interacts with.
 Instead, we define a (scoped) command `click_test {pos} => "{tac}"`, which verifies that
-if you do a `#click_suggestions` at position `pos`, `tac` will be one of the suggestions.
+if you do a `click_suggestions` at position `pos`, `tac` will be one of the suggestions.
 -/
 
 meta section

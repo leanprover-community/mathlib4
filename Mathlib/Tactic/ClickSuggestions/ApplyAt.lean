@@ -10,7 +10,7 @@ public import Mathlib.Tactic.ApplyAt
 public import Mathlib.Tactic.ClickSuggestions.SectionState
 
 /-!
-# Support for `apply at` suggestions in `#click_suggestions`
+# Support for `apply at` suggestions in `click_suggestions`
 -/
 
 public meta section
