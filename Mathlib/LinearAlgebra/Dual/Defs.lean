@@ -71,8 +71,22 @@ def eval : M →ₗ[R] Dual R (Dual R M) :=
 theorem eval_apply (v : M) (a : Dual R M) : eval R M v a = a v :=
   rfl
 
-variable {R M} {M' : Type*}
-variable [AddCommMonoid M'] [Module R M']
+/-- A linear equivalence `Dual R R ≃ₗ[R] R` (viewing `R` as a module over itself) whose underlying
+linear map is `LinearMap.applyₗ 1` with inverse given by `LinearMap.mulRight R` -/
+@[simps! apply toLinearMap]
+def dualSelfLinearEquiv : Dual R R ≃ₗ[R] R where
+  __ := LinearMap.applyₗ 1
+  invFun := LinearMap.mulRight R
+  left_inv := by intro; ext; simp
+  right_inv := by intro; simp
+
+variable {R}
+
+@[simp]
+theorem dualSelfLinearEquiv_symm_apply (x : R) :
+    (dualSelfLinearEquiv R).symm x = LinearMap.mulRight R x := rfl
+
+variable {M} {M' : Type*} [AddCommMonoid M'] [Module R M']
 
 /-- The transposition of linear maps, as a linear map from `M →ₗ[R] M'` to
 `Dual R M' →ₗ[R] Dual R M`. -/
