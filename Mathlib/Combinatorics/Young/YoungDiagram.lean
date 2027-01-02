@@ -478,4 +478,13 @@ def equivListRowLens : YoungDiagram ≃ { w : List ℕ // w.SortedGE ∧ ∀ x �
 
 end EquivListRowLens
 
+/-- Remove the first `q` rows of a Young diagram. -/
+def dropRows (μ : YoungDiagram) (q : ℕ) : YoungDiagram :=
+  ofRowLens (μ.rowLens.drop q) μ.rowLens_sorted.pairwise.drop.sortedGE
+
+@[simp]
+theorem rowLens_dropRows (μ : YoungDiagram) (q : ℕ) :
+    (μ.dropRows q).rowLens = μ.rowLens.drop q :=
+  rowLens_ofRowLens_eq_self fun x hx ↦ μ.pos_of_mem_rowLens x (List.mem_of_mem_drop hx)
+
 end YoungDiagram
