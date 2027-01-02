@@ -734,11 +734,34 @@ def functorCategory (W : MorphismProperty C) (J : Type*) [Category* J] :
     MorphismProperty (J ⥤ C) :=
   fun _ _ f => ∀ (j : J), W (f.app j)
 
+@[simp]
+lemma functorCategory_iff (W : MorphismProperty C) {J : Type*} [Category* J]
+    {F₁ F₂ : J ⥤ C} (f : F₁ ⟶ F₂) :
+    W.functorCategory J f ↔ ∀ j, W (f.app j) := Iff.rfl
+
+lemma functorCategory_inf (W₁ W₂ : MorphismProperty C) (J : Type*) [Category* J] :
+    (W₁ ⊓ W₂).functorCategory J = W₁.functorCategory J ⊓ W₂.functorCategory J := by
+  cat_disch
+
+instance (W : MorphismProperty C) (J : Type*) [Category* J] [W.RespectsIso] :
+    (W.functorCategory J).RespectsIso :=
+  RespectsIso.of_respects_arrow_iso _
+    (fun _ _ e h j ↦ (W.arrow_mk_iso_iff (Arrow.isoMk ((Arrow.leftFunc.mapIso e).app j)
+      ((Arrow.rightFunc.mapIso e).app j) congr($(e.hom.w).app j))).1 (h j))
+
 /-- Given `W : MorphismProperty C`, this is the morphism property on `Arrow C` of morphisms
 whose left and right parts are in `W`. -/
 def arrow (W : MorphismProperty C) :
     MorphismProperty (Arrow C) :=
   fun _ _ f => W f.left ∧ W f.right
+
+@[simp]
+lemma arrow_iff (W : MorphismProperty C) {X Y : Arrow C} (f : X ⟶ Y) :
+    W.arrow f ↔ W f.left ∧ W f.right := by rfl
+
+lemma arrow_inf (W₁ W₂ : MorphismProperty C) :
+    (W₁ ⊓ W₂).arrow = W₁.arrow ⊓ W₂.arrow := by
+  cat_disch
 
 instance (W : MorphismProperty C) [W.RespectsIso] : W.arrow.RespectsIso where
   precomp f (_ : IsIso f) _ h :=

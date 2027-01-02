@@ -283,6 +283,14 @@ lemma postcomp [ModelCategory C] {f g : X ⟶ Y} [IsCofibrant X] (h : RightHomot
         simp [this]
     }⟩⟩
 
+lemma weakEquivalence_iff [CategoryWithWeakEquivalences C]
+    [(weakEquivalences C).ContainsIdentities]
+    [(weakEquivalences C).HasTwoOutOfThreeProperty]
+    {f g : X ⟶ Y} (h : RightHomotopyRel f g) :
+    WeakEquivalence f ↔ WeakEquivalence g := by
+  obtain ⟨_, ⟨h⟩⟩ := h
+  rw [h.weakEquivalence_iff]
+
 end RightHomotopyRel
 
 variable (X Y Z : C)

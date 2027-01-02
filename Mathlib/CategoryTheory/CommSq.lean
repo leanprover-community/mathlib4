@@ -277,6 +277,11 @@ noncomputable def lift [hsq : HasLift sq] : B ⟶ X :=
 theorem fac_left [hsq : HasLift sq] : i ≫ sq.lift = f :=
   hsq.exists_lift.some.fac_left
 
+@[to_dual exists_lift']
+lemma exists_lift [HasLift sq] :
+    ∃ (l : B ⟶ X), i ≫ l = f ∧ l ≫ p = g :=
+  ⟨sq.lift, by simp⟩
+
 end CommSq
 
 end CategoryTheory

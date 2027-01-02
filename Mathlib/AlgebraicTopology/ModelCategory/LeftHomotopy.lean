@@ -280,6 +280,14 @@ lemma precomp [ModelCategory C] {f g : X ⟶ Y} [IsFibrant Y] (h : LeftHomotopyR
         simp only [Q.inr_i_assoc, coprod.inr_desc] at this
         simp [reassoc_of% this] }⟩⟩
 
+lemma weakEquivalence_iff [CategoryWithWeakEquivalences C]
+    [(weakEquivalences C).ContainsIdentities]
+    [(weakEquivalences C).HasTwoOutOfThreeProperty]
+    {f g : X ⟶ Y} (h : LeftHomotopyRel f g) :
+    WeakEquivalence f ↔ WeakEquivalence g := by
+  obtain ⟨_, ⟨h⟩⟩ := h
+  rw [h.weakEquivalence_iff]
+
 end LeftHomotopyRel
 
 variable (X Y Z : C)

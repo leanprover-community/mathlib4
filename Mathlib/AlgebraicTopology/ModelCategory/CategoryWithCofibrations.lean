@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
+public import Mathlib.CategoryTheory.MorphismProperty.Retract
 
 /-!
 # Categories with classes of fibrations, cofibrations, weak equivalences
@@ -290,3 +291,35 @@ instance {X Y : P.FullSubcategory} (f : X ⟶ Y) [WeakEquivalence f] :
 end ObjectProperty
 
 end HomotopicalAlgebra
+
+namespace CategoryTheory.RetractArrow
+
+open HomotopicalAlgebra
+
+variable {C : Type*} [Category* C] {X Y X' Y' : C} {f : X ⟶ Y} {f' : X' ⟶ Y'}
+
+lemma weakEquivalence
+    [CategoryWithWeakEquivalences C] [(weakEquivalences C).IsStableUnderRetracts]
+    (r : RetractArrow f f')
+    (hf' : WeakEquivalence f' := by infer_instance) :
+    WeakEquivalence f := by
+  simp only [weakEquivalence_iff] at hf' ⊢
+  exact MorphismProperty.of_retract r hf'
+
+lemma cofibration
+    [CategoryWithCofibrations C] [(cofibrations C).IsStableUnderRetracts]
+    (r : RetractArrow f f')
+    (hf' : Cofibration f' := by infer_instance) :
+    Cofibration f := by
+  simp only [cofibration_iff] at hf' ⊢
+  exact MorphismProperty.of_retract r hf'
+
+lemma fibration
+    [CategoryWithFibrations C] [(fibrations C).IsStableUnderRetracts]
+    (r : RetractArrow f f')
+    (hf' : Fibration f' := by infer_instance) :
+    Fibration f := by
+  simp only [fibration_iff] at hf' ⊢
+  exact MorphismProperty.of_retract r hf'
+
+end CategoryTheory.RetractArrow

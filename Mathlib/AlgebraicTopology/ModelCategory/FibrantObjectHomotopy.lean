@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Bifibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
+public import Mathlib.AlgebraicTopology.ModelCategory.HomotopyCategory
 public import Mathlib.CategoryTheory.MorphismProperty.Quotient
 
 /-!
@@ -121,10 +122,9 @@ instance : (toHoCatLocalizerMorphism C).IsLocalizedEquivalence := by
   apply (factorsThroughLocalization C).isLocalizedEquivalence
   apply MorphismProperty.eq_inverseImage_quotientFunctor
 
-instance {D : Type*} [Category* D] (L : FibrantObject.HoCat C ⥤ D)
-    [L.IsLocalization (weakEquivalences _)] :
-    (toHoCat ⋙ L).IsLocalization (weakEquivalences _) :=
-  inferInstanceAs (((toHoCatLocalizerMorphism C).functor ⋙ L).IsLocalization _)
+instance {D : Type*} [Category* D] (L : FibrantObject.HoCat C ⥤ D) [L.IsHomotopyCategory] :
+    (toHoCat ⋙ L).IsHomotopyCategory :=
+  inferInstanceAs ((toHoCatLocalizerMorphism C).functor ⋙ L).IsHomotopyCategory
 
 lemma HoCat.exists_resolution (X : C) :
     ∃ (X' : C) (_ : IsFibrant X') (i : X ⟶ X'), Cofibration i ∧ WeakEquivalence i := by
@@ -232,8 +232,7 @@ instance (X : FibrantObject C) :
   rw [weakEquivalence_toHoCat_map_iff, weakEquivalence_iff_of_objectProperty]
   infer_instance
 
-instance {D : Type*} [Category* D] (L : FibrantObject.HoCat C ⥤ D)
-    [L.IsLocalization (weakEquivalences _)] :
+instance {D : Type*} [Category* D] (L : FibrantObject.HoCat C ⥤ D) [L.IsHomotopyCategory] :
     IsIso (Functor.whiskerRight HoCat.ιCompResolutionNatTrans L) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro X
@@ -243,7 +242,7 @@ instance {D : Type*} [Category* D] (L : FibrantObject.HoCat C ⥤ D)
 
 section
 
-variable {D : Type*} [Category* D] (L : C ⥤ D) [L.IsLocalization (weakEquivalences C)]
+variable {D : Type*} [Category* D] (L : C ⥤ D) [L.IsHomotopyCategory]
 
 /-- The induced functor `FibrantObject.HoCat C ⥤ D`, when `D` is a localization
 of `C` with respect to weak equivalences. -/
@@ -278,7 +277,7 @@ end
 
 variable (C) in
 /-- The inclusion `FibrantObject C ⥤ C`, as a localizer morphism. -/
-@[simps]
+@[simps, implicit_reducible]
 def localizerMorphism : LocalizerMorphism (weakEquivalences (FibrantObject C))
     (weakEquivalences C) where
   functor := ι
@@ -321,10 +320,9 @@ instance (X : FibrantObject C) :
     IsFibrant ((localizerMorphism C).functor.obj X) := by
   dsimp; infer_instance
 
-instance {D : Type*} [Category* D] (L : C ⥤ D)
-    [L.IsLocalization (weakEquivalences C)] :
-    (ι ⋙ L).IsLocalization (weakEquivalences (FibrantObject C)) :=
-  inferInstanceAs (((localizerMorphism C).functor ⋙ L).IsLocalization _)
+instance {D : Type*} [Category* D] (L : C ⥤ D) [L.IsHomotopyCategory] :
+    (ι ⋙ L).IsHomotopyCategory :=
+  inferInstanceAs ((localizerMorphism C).functor ⋙ L).IsHomotopyCategory
 
 end FibrantObject
 

@@ -310,6 +310,12 @@ instance isIso_limMap {F G : J ⥤ C} [HasLimit F] [HasLimit G] (α : F ⟶ G) [
     IsIso (limMap α) :=
   ⟨limMap (inv α), by cat_disch , by cat_disch⟩
 
+@[to_dual]
+lemma limit.isIso_lift_iff {F : J ⥤ C} [HasLimit F] (c : Cone F) :
+    IsIso (limit.lift F c) ↔ Nonempty (IsLimit c) :=
+  ⟨fun _ ↦ ⟨IsLimit.ofIsoLimit (limit.isLimit F) (Cone.ext (asIso (lift F c)).symm)⟩,
+    fun ⟨h⟩ ↦ (h.conePointUniqueUpToIso (limit.isLimit F)).isIso_hom⟩
+
 @[to_dual (attr := reassoc (attr := simp)) map_desc]
 theorem limit.lift_map {F G : J ⥤ C} [HasLimit F] [HasLimit G] (c : Cone F) (α : F ⟶ G) :
     limit.lift F c ≫ limMap α = limit.lift G ((Cone.postcompose α).obj c) := by
@@ -580,6 +586,15 @@ theorem limit.map_pre' [HasLimitsOfShape K C] (F : J ⥤ C) {E₁ E₂ : K ⥤ J
 @[to_dual]
 theorem limit.pre_id (F : J ⥤ C) : limit.pre F (𝟭 _) = lim.map (Functor.leftUnitor F).inv := by
   cat_disch
+
+/-- When `E : K ⥤ J`, this is `limit.pre`, as a natural transformation
+`lim ⟶ (Functor.whiskeringLeft K J C).obj E ⋙ lim`. -/
+@[to_dual (attr := simps)
+/-- When `E : K ⥤ J`, this is `colimit.pre`, as a natural transformation
+`(whiskeringLeft K J C).obj E ⋙ colim ⟶ colim`. -/]
+def lim.pre [HasLimitsOfShape K C] (E : K ⥤ J) :
+    lim ⟶ (Functor.whiskeringLeft K J C).obj E ⋙ lim where
+  app _ := limit.pre _ _
 
 @[deprecated (since := "2026-08-17")] alias limit.id_pre := limit.pre_id
 

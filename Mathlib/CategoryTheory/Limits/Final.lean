@@ -328,6 +328,11 @@ instance colimit_pre_isIso [HasColimit G] : IsIso (colimit.pre G F) := by
     colimitCoconeComp_cocone, IsColimit.desc_self]
   infer_instance
 
+instance [HasColimitsOfShape C E] [HasColimitsOfShape D E] :
+    IsIso (colim.pre (C := E) F) := by
+  simp only [NatTrans.isIso_iff_isIso_app, colim.pre_app]
+  infer_instance
+
 section
 
 variable (G)
@@ -672,6 +677,11 @@ instance limit_pre_isIso [HasLimit G] : IsIso (limit.pre G F) := by
   rw [limit.pre_eq (limitConeComp F (getLimitCone G)) (getLimitCone G)]
   simp only [limitConeComp_cone, Cone.whisker_pt, limitConeComp_isLimit, IsLimit.lift_self,
     Category.id_comp, isIso_comp_left_iff]
+  infer_instance
+
+instance [HasLimitsOfShape C E] [HasLimitsOfShape D E] :
+    IsIso (lim.pre (C := E) F) := by
+  simp only [NatTrans.isIso_iff_isIso_app, lim.pre_app]
   infer_instance
 
 section
