@@ -192,6 +192,22 @@ lemma pderiv_sumAlgEquiv {R S₁ S₂ : Type*} [CommSemiring R]
     pderiv b (sumAlgEquiv R S₁ S₂ p) = sumAlgEquiv R S₁ S₂ (pderiv (Sum.inl b) p) :=
   pderiv_sumRingEquiv ..
 
+theorem derivation_aeval {A M : Type*} [CommSemiring A] [Algebra R A] [AddCommMonoid M]
+    [Module A M] [Module R M] [IsScalarTower R A M] (D : Derivation R A M) (a : σ → A)
+    (p : MvPolynomial σ R) :
+    D (p.aeval a) = ∑ j ∈ p.vars, (p.pderiv j).aeval a • D (a j) := by
+  classical
+  let : Module (MvPolynomial σ R) M := .compHom M (aeval (R := R) a).toRingHom
+  have smul_def (q : MvPolynomial σ R) (m : M) : q • m = q.aeval a • m := rfl
+  have : IsScalarTower R (MvPolynomial σ R) M := ⟨by simp [smul_def]⟩
+  let D' : Derivation R (MvPolynomial σ R) M :=
+    { toLinearMap := D.toLinearMap ∘ₗ (aeval a).toLinearMap
+      map_one_eq_zero' := by simp
+      leibniz' := by simp [smul_def] }
+  have h : D' p = (∑ j ∈ p.vars, (LinearMap.toSpanSingleton _ M (D (a j))).compDer (pderiv j)) p :=
+    derivation_eq_of_forall_mem_vars fun i hi ↦ by simp [D', pderiv_X, Pi.single_apply, hi]
+  simpa [D', smul_def] using h
+
 end PDeriv
 
 end MvPolynomial
