@@ -29,6 +29,13 @@ example : (0 : ℝ) ^ (0 : ℝ) = 1 := by norm_num1
 example : (0 : ℝ) ^ (1 / 3 : ℝ) = 0 := by norm_num1
 example : (0 : ℝ) ^ (-1 / 3 : ℝ) = 0 := by norm_num1
 
+-- `Nat.nthRoot` needs a good initial guess here.
+example : (10 ^ 200 : ℝ) ^ (1 / 100 : ℝ) = 100 := by norm_num1
+-- The power is irrational. `norm_num1` should find this out quickly and leave it as it is.
+example (h : (1000 : ℝ) ^ (1 / 1000000 : ℝ) < 1 + 1) : (1000 : ℝ) ^ (1 / 1000000 : ℝ) < 2 := by
+  norm_num1 at h ⊢
+  exact h
+
 -- The following example is incorrect with the current Mathlib definition.
 /--
 error: unsolved goals

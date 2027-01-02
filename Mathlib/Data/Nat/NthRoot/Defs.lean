@@ -18,13 +18,18 @@ The function is defined in terms of natural numbers with no dependencies outside
 
 /-- `Nat.nthRoot n a = ⌊(a : ℝ) ^ (1 / n : ℝ)⌋₊` defined in terms of natural numbers.
 
-We use Newton's method to find a root of $`x^n = a`,
-so it converges superexponentially fast. -/
+For `n ≥ 2`, if `a < 2 ^ n`, then the root is `min a 1`.
+Otherwise, we use Newton's method to find a root of $`x^n = a`,
+starting from a power of two that is greater than the root and at most twice as large. -/
 def Nat.nthRoot : Nat → Nat → Nat
   | 0, _ => 1
   | 1, a => a
   | n + 2, a =>
-    go n a a a
+    if a.log2 < n + 2 then min a 1 else
+      -- `a < 2 ^ (a.log2 + 1) ≤ guess ^ (n + 2)`,
+      -- since `a.log2 < (a.log2 / (n + 2) + 1) * (n + 2)`
+      let guess := 2 ^ (a.log2 / (n + 2) + 1)
+      go n a guess guess
     where
       /-- Auxiliary definition for `Nat.nthRoot`.
 
