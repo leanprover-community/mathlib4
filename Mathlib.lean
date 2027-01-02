@@ -6473,6 +6473,7 @@ public import Mathlib.Order.Heyting.Basic
 public import Mathlib.Order.Heyting.Boundary
 public import Mathlib.Order.Heyting.Hom
 public import Mathlib.Order.Heyting.Regular
+public import Mathlib.Order.Heyting.WithBot
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Hom.Bounded
 public import Mathlib.Order.Hom.BoundedLattice
