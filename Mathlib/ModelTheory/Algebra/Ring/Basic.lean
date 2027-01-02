@@ -149,7 +149,7 @@ A Type `R` is a `CompatibleRing` if it is a structure for the language of rings 
 structure is the same as the structure already given on `R` by the classes `Add`, `Mul` etc.
 
 It is recommended to use this type class as a hypothesis to any theorem whose statement
-requires a type to have be both a `Ring` (or `Field` etc.) and a
+requires a type to be both a `Ring` (or `Field` etc.) and a
 `Language.ring.Structure`
 -/
 /- This class does not extend `Add` etc, because this way it can be used in
