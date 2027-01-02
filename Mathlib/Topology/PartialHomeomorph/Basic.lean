@@ -27,9 +27,15 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 namespace PartialHomeomorph
 
 /-- The identity on the whole space as a partial homeomorphism. -/
-@[simps! -fullyApplied apply, simps! -isSimp source target]
-protected def refl (X : Type*) [TopologicalSpace X] : PartialHomeomorph X X :=
-  (Homeomorph.refl X).toPartialHomeomorph
+@[simps! -isSimp source target, instance_reducible]
+protected def refl (X : Type*) [TopologicalSpace X] : PartialHomeomorph X X where
+  toPartialEquiv := .refl X
+  continuousOn_toFun := continuousOn_id
+  continuousOn_invFun := continuousOn_id
+
+@[simp]
+theorem refl_apply (X : Type*) [TopologicalSpace X] : ⇑(PartialHomeomorph.refl X) = id :=
+  rfl
 
 @[simp]
 theorem refl_partialEquiv : (PartialHomeomorph.refl X).toPartialEquiv = PartialEquiv.refl X :=
