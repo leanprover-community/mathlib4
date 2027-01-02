@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
+public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Tactic.Ring
 
 /-!
@@ -108,6 +109,33 @@ theorem PNat.val_prod {ι : Type*} (f : ι → ℕ+) (s : Finset ι) :
   map_prod PNat.valMonoidHom _ _
 
 @[deprecated (since := "2026-12-27")] alias PNat.coe_prod := PNat.val_prod
+
+section LinearOrderedCommRing
+
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+  {s : Finset ι} {f : ι → R}
+
+/-- A product of nonzero factors is negative if and only if
+the number of negative factors is odd. -/
+lemma prod_neg_iff_odd_card_neg (hf : ∀ i ∈ s, f i ≠ 0) :
+    ∏ i ∈ s, f i < 0 ↔ Odd #{i ∈ s | f i < 0} := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hfa := hf a (mem_insert_self a s)
+    have hfs : ∀ i ∈ s, f i ≠ 0 := fun i hi ↦ hf i (mem_insert_of_mem hi)
+    have hprod : (∏ i ∈ s, f i) ≠ 0 := prod_ne_zero_iff.mpr hfs
+    grind [prod_insert ha, mul_neg_iff, filter_insert]
+
+/-- A product of nonzero factors is positive if and only if
+the number of negative factors is even. -/
+lemma prod_pos_iff_even_card_neg (hf : ∀ i ∈ s, f i ≠ 0) :
+    0 < ∏ i ∈ s, f i ↔ Even #{i ∈ s | f i < 0} := by
+  rw [← Nat.not_odd_iff_even, ← prod_neg_iff_odd_card_neg hf, not_lt]
+  exact ⟨le_of_lt, fun h ↦ lt_of_le_of_ne h (prod_ne_zero_iff.mpr hf).symm⟩
+
+end LinearOrderedCommRing
 
 section CanonicallyOrderedAdd
 variable [CommSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
