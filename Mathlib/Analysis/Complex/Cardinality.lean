@@ -16,8 +16,6 @@ This file shows that the complex numbers have cardinality continuum, i.e. `#ℂ 
 
 public section
 
-open Cardinal
-
 namespace Cardinal
 
 /-- The cardinality of the complex numbers, as a type. -/
@@ -28,13 +26,16 @@ theorem mk_complex : #ℂ = 𝔠 := by
 /-- The cardinality of the complex numbers, as a set. -/
 theorem mk_univ_complex : #(Set.univ : Set ℂ) = 𝔠 := by rw [mk_univ, mk_complex]
 
+/-- The complex numbers are not countable. -/
 instance : Uncountable ℂ := by
   rw [← aleph0_lt_mk_iff, mk_complex]
   exact aleph0_lt_continuum
 
 end Cardinal
 
+open Cardinal in
 /-- The complex numbers are not countable. -/
+@[deprecated Cardinal.instUncountableComplex +typeChanged (since := "2027-01-02")]
 theorem not_countable_complex : ¬(Set.univ : Set ℂ).Countable := by
   rw [← le_aleph0_iff_set_countable, not_le, Cardinal.mk_univ_complex]
   apply cantor
