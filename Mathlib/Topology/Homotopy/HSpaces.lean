@@ -255,3 +255,67 @@ instance (x : X) : HSpace (Path x x) where
       prop' := by rintro t _ rfl; exact refl_trans_refl.symm }
 
 end Path
+
+namespace Homeomorph
+
+/-- Transport an `HSpace` structure along a homeomorphism `e : X ≃ₜ Y`. -/
+@[instance_reducible]
+protected def hSpace {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) [h : HSpace X] : HSpace Y where
+  hmul :=
+    ⟨fun p ↦ e (h.hmul (e.symm p.1, e.symm p.2)),
+      e.continuous.comp <| h.hmul.continuous.comp <|
+        (e.symm.continuous.comp continuous_fst).prodMk
+          (e.symm.continuous.comp continuous_snd)⟩
+  e := e h.e
+  hmul_e_e := by simp [h.hmul_e_e]
+  eHmul :=
+    { toHomotopy :=
+        ⟨⟨fun p : I × Y ↦ e (h.eHmul (p.1, e.symm p.2)), by fun_prop⟩,
+          fun y ↦ by
+            change e (h.eHmul.toFun (0, e.symm y)) = _
+            rw [h.eHmul.toHomotopy.map_zero_left]
+            simp,
+          fun y ↦ by
+            change e (h.eHmul.toFun (1, e.symm y)) = y
+            rw [h.eHmul.toHomotopy.map_one_left]
+            simp⟩
+      prop' := by
+        rintro t y rfl
+        have hp : h.eHmul.toFun (t, h.e) = h.hmul (h.e, h.e) :=
+          h.eHmul.prop' t h.e (Set.mem_singleton h.e)
+        change e (h.eHmul.toFun (t, e.symm (e h.e))) = _
+        rw [e.symm_apply_apply, hp]
+        simp }
+  hmulE :=
+    { toHomotopy :=
+        ⟨⟨fun p : I × Y ↦ e (h.hmulE (p.1, e.symm p.2)), by fun_prop⟩,
+          fun y ↦ by
+            change e (h.hmulE.toFun (0, e.symm y)) = _
+            rw [h.hmulE.toHomotopy.map_zero_left]
+            simp,
+          fun y ↦ by
+            change e (h.hmulE.toFun (1, e.symm y)) = y
+            rw [h.hmulE.toHomotopy.map_one_left]
+            simp⟩
+      prop' := by
+        rintro t y rfl
+        have hp : h.hmulE.toFun (t, h.e) = h.hmul (h.e, h.e) :=
+          h.hmulE.prop' t h.e (Set.mem_singleton h.e)
+        change e (h.hmulE.toFun (t, e.symm (e h.e))) = _
+        rw [e.symm_apply_apply, hp]
+        simp }
+
+@[simp]
+theorem hSpace_e {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) [h : HSpace X] :
+    (e.hSpace).e = e h.e :=
+  rfl
+
+@[simp]
+theorem hSpace_hmul {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) [h : HSpace X] (y₁ y₂ : Y) :
+    (e.hSpace).hmul (y₁, y₂) = e (h.hmul (e.symm y₁, e.symm y₂)) :=
+  rfl
+
+end Homeomorph
