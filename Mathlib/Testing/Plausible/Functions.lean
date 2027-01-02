@@ -98,11 +98,8 @@ def zeroDefaultSupp : TotalFunction α β → Finset α
 
 /-- Create a finitely supported function from a total function by taking the default value to
 zero. -/
-def applyFinsupp (tf : TotalFunction α β) : α →₀ β where
-  support := zeroDefaultSupp tf
-  toFun := tf.zeroDefault.apply
-  mem_support_toFun := by
-    intro a
+def applyFinsupp (tf : TotalFunction α β) : α →₀ β :=
+  .mk (zeroDefaultSupp tf) tf.zeroDefault.apply fun a => by
     rcases tf with ⟨A, y⟩
     simp only [zeroDefaultSupp, List.mem_map, List.mem_filter, exists_and_right,
       List.mem_toFinset, exists_eq_right, Sigma.exists, Ne, zeroDefault]

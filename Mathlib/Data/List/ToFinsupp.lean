@@ -46,10 +46,8 @@ that index to a non-zero value. Indices beyond the end of the list are sent to 0
 
 This is a computable version of the `Finsupp.onFinset` construction.
 -/
-def toFinsupp : ℕ →₀ M where
-  toFun i := getD l i 0
-  support := {i ∈ Finset.range l.length | getD l i 0 ≠ 0}
-  mem_support_toFun n := by
+def toFinsupp : ℕ →₀ M :=
+  .mk {i ∈ Finset.range l.length | getD l i 0 ≠ 0} (getD l · 0) fun n => by
     simp only [Ne, Finset.mem_filter, Finset.mem_range, and_iff_right_iff_imp]
     contrapose!
     exact getD_eq_default _ _
@@ -64,7 +62,7 @@ theorem toFinsupp_apply (i : ℕ) : (l.toFinsupp : ℕ → M) i = l.getD i 0 :=
 
 theorem toFinsupp_support :
     l.toFinsupp.support = {i ∈ Finset.range l.length | getD l i 0 ≠ 0} :=
-  rfl
+  Finsupp.support_mk ..
 
 lemma toFinsupp_support_subset :
     l.toFinsupp.support ⊆ Finset.range l.length := by

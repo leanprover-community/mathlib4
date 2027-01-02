@@ -90,8 +90,9 @@ theorem WfDvdMonoid.max_power_factor_of_finsupp' {b : α} (hbI : Irreducible b) 
       (∀ i, f i = b ^ n * f' i) ∧ ∃ j, ¬b ∣ f' j := by
   obtain ⟨n, h1, j, hj⟩ := max_power_factor_of_finsupp hbI h0
   choose! f' hf using h1
-  let F : ι →₀ α := ⟨f.support, f', by aesop⟩
-  refine ⟨n, F, rfl, ?_, j, ?_⟩ <;> aesop (add norm [Finsupp.ext_iff, pow_succ, dvd_def, mul_assoc])
+  let F : ι →₀ α := .mk f.support f' (by aesop)
+  refine ⟨n, F, Finsupp.support_mk .., ?_, j, ?_⟩ <;>
+    aesop (add norm [Finsupp.ext_iff, pow_succ, dvd_def, mul_assoc])
 
 end
 

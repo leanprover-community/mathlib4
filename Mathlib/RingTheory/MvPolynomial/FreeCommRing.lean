@@ -54,13 +54,12 @@ noncomputable def mvPolynomialSupportLEEquiv
       ((Σ i, monoms i) → R) :=
   { toFun := fun p i => (p.val i.1).coeff i.2,
     invFun p := ⟨fun i => .ofCoeff
-      { toFun := fun m => if hm : m ∈ monoms i then p ⟨i, ⟨m, hm⟩⟩ else 0
-        support := {m ∈ monoms i | ∃ hm : m ∈ monoms i, p ⟨i, ⟨m, hm⟩⟩ ≠ 0},
-        mem_support_toFun := by simp },
-      fun i => Finset.filter_subset _ _⟩,
+      (.onFinset (monoms i) (fun m => if hm : m ∈ monoms i then p ⟨i, ⟨m, hm⟩⟩ else 0)
+        (by simp +contextual)),
+      fun i => Finsupp.support_onFinset_subset (hf := by simp +contextual)⟩,
     left_inv := fun p => by
       ext i m
-      simp only [ne_eq, exists_prop, dite_eq_ite, Finsupp.coe_mk, ite_eq_left_iff]
+      simp only [dite_eq_ite, Finsupp.coe_onFinset, ite_eq_left_iff]
       intro hm
       have : m ∉ (p.val i).support := fun h => hm (p.property i h)
       simpa [eq_comm, MvPolynomial.mem_support_iff] using this
@@ -82,15 +81,12 @@ theorem lift_genericPolyMap [DecidableEq κ] [CommRing R]
       MvPolynomial.eval (f ∘ Sum.inr)
         (((mvPolynomialSupportLEEquiv monoms).symm
           (f ∘ Sum.inl)).val i) := by
-  simp only [genericPolyMap, map_sum, map_mul, lift_of, support,
-    mvPolynomialSupportLEEquiv, Finset.sum_filter, MvPolynomial.eval_eq,
-    ne_eq, Function.comp, Equiv.coe_fn_symm_mk, Finsupp.coe_mk]
-  conv_rhs => rw [← Finset.sum_attach]
-  refine Finset.sum_congr rfl ?_
-  intro m _
-  simp only [Finsupp.prod, map_prod, map_pow, lift_of, Subtype.coe_eta, Finset.coe_mem,
-    exists_prop, true_and, dite_eq_ite, ite_true, ite_not]
-  split_ifs with h0 <;> simp_all
+  rw [MvPolynomial.eval_eq, Finset.sum_subset
+    (((mvPolynomialSupportLEEquiv monoms).symm (f ∘ Sum.inl)).property i)
+    fun m _ hm => by rw [MvPolynomial.notMem_support_iff.1 hm, zero_mul], ← Finset.sum_attach]
+  simp only [genericPolyMap, map_sum]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  simp [mvPolynomialSupportLEEquiv, Finsupp.prod]
 
 end Ring
 

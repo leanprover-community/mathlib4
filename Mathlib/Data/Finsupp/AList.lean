@@ -56,29 +56,25 @@ open List
 
 /-- Converts an association list into a finitely supported function via `AList.lookup`, sending
 absent keys to zero. -/
-noncomputable def lookupFinsupp (l : AList fun _x : α => M) : α →₀ M where
-  support := by
-    haveI := Classical.decEq α; haveI := Classical.decEq M
-    exact (l.entries.filter fun x => Sigma.snd x ≠ 0).keys.toFinset
-  toFun a :=
-    haveI := Classical.decEq α
-    (l.lookup a).getD 0
-  mem_support_toFun a := by
-    classical
-      simp_rw [mem_toFinset, List.mem_keys, List.mem_filter, ← mem_lookup_iff]
-      cases lookup a l <;> simp
+noncomputable def lookupFinsupp (l : AList fun _x : α => M) : α →₀ M :=
+  haveI := Classical.decEq α
+  .onFinset l.keys.toFinset (fun a => (l.lookup a).getD 0) fun a ha => by
+    rw [mem_toFinset, ← AList.mem_keys, ← lookup_isSome]
+    cases h : lookup a l <;> simp_all
 
 @[simp]
 theorem lookupFinsupp_apply [DecidableEq α] (l : AList fun _x : α => M) (a : α) :
     l.lookupFinsupp a = (l.lookup a).getD 0 := by
-  simp only [lookupFinsupp, ne_eq, Finsupp.coe_mk]
+  simp only [lookupFinsupp, Finsupp.onFinset_apply]
   congr
 
 @[simp]
 theorem lookupFinsupp_support [DecidableEq α] [DecidableEq M] (l : AList fun _x : α => M) :
     l.lookupFinsupp.support = (l.entries.filter fun x => Sigma.snd x ≠ 0).keys.toFinset := by
-  dsimp only [lookupFinsupp]
-  congr!
+  ext a
+  simp_rw [Finsupp.mem_support_iff, lookupFinsupp_apply, mem_toFinset, List.mem_keys,
+    List.mem_filter, ← mem_lookup_iff]
+  cases lookup a l <;> simp
 
 theorem lookupFinsupp_eq_iff_of_ne_zero [DecidableEq α] {l : AList fun _x : α => M} {a : α} {x : M}
     (hx : x ≠ 0) : l.lookupFinsupp a = x ↔ x ∈ l.lookup a := by
@@ -91,7 +87,8 @@ theorem lookupFinsupp_eq_zero_iff [DecidableEq α] {l : AList fun _x : α => M} 
   rcases lookup a l with - | m <;> simp
 
 @[simp]
-theorem empty_lookupFinsupp : lookupFinsupp (∅ : AList fun _x : α => M) = 0 := rfl
+theorem empty_lookupFinsupp : lookupFinsupp (∅ : AList fun _x : α => M) = 0 := by
+  classical ext; simp
 
 @[simp]
 theorem insert_lookupFinsupp [DecidableEq α] (l : AList fun _x : α => M) (a : α) (m : M) :
