@@ -142,11 +142,8 @@ theorem exists_locallyConstant_finite_aux {α : Type*} [Finite α] (hC : IsLimit
   congr 1
   ext1 a
   change ff a = _
-  rw [h]
-  dsimp
-  ext1 x
-  change _ = (g a) ((C.π.app j0 ≫ F.map (fs a)) x)
-  rw [C.w]; rfl
+  rw [h, ← C.w (fs a)]
+  rfl
 
 theorem exists_locallyConstant_finite_nonempty {α : Type*} [Finite α] [Nonempty α]
     (hC : IsLimit C) (f : LocallyConstant C.pt α) :

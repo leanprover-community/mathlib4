@@ -126,6 +126,15 @@ meta def delabOf : Delab := CategoryTheory.delabOf
 theorem coe_of : (CompHausLike.of P X : Type _) = X := rfl
 
 @[simp]
+theorem id_hom (X : CompHausLike P) : (𝟙 X : X ⟶ X).hom = 𝟙 X.toTop :=
+  rfl
+
+@[simp]
+theorem comp_hom {X Y Z : CompHausLike P} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    (f ≫ g).hom = f.hom ≫ g.hom :=
+  rfl
+
+@[simp]
 theorem coe_id (X : CompHausLike P) : (𝟙 X : X → X) = id :=
   rfl
 

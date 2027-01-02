@@ -36,11 +36,6 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {F : I ⥤ FintypeCat.{u
 abbrev locallyConstantPresheaf : Profinite.{u}ᵒᵖ ⥤ Type (u + 1) :=
   CompHausLike.LocallyConstant.functorToPresheaves.{u, u + 1}.obj X
 
-#adaptation_note
-/--
-In this declaration and `isColimitLocallyConstantPresheaf`, `coe_comp` interferes with rewriting via
-`Cone.w`, so we needed to manually exclude it.
--/
 set_option backward.defeqAttrib.useBackward true in
 /--
 The functor `locallyConstantPresheaf` takes cofiltered limits of finite sets with surjective
@@ -56,15 +51,9 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
       (h : fi.comap (c.π.app i).hom.hom = fj.comap (c.π.app j).hom.hom)
     obtain ⟨k, ki, kj, _⟩ := IsCofilteredOrEmpty.cone_objs i j
     refine ⟨⟨k⟩, ki.op, kj.op, ?_⟩
-    dsimp
-    ext x
-    obtain ⟨x, hx⟩ := ((Profinite.epi_iff_surjective (c.π.app k)).mp inferInstance) x
-    rw [← hx]
-    change fi ((c.π.app k ≫ (F ⋙ toProfinite).map _) x) =
-      fj ((c.π.app k ≫ (F ⋙ toProfinite).map _) x)
-    have h := congr($h x)
-    dsimp [- CompHausLike.coe_comp] -- `coe_comp` prevents rewriting with `c.w`
-    rwa [dsimp% c.w, dsimp% c.w]
+    apply LocallyConstant.comap_injective (c.π.app k).hom.hom
+      ((Profinite.epi_iff_surjective _).mp inferInstance)
+    simpa [LocallyConstant.comap_comap, ← c.w ki, ← c.w kj] using h
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
@@ -340,15 +329,9 @@ noncomputable def isColimitLocallyConstantPresheaf (hc : IsLimit c) [∀ i, Epi 
       (h : fi.comap (c.π.app i).hom.hom = fj.comap (c.π.app j).hom.hom)
     obtain ⟨k, ki, kj, _⟩ := IsCofilteredOrEmpty.cone_objs i j
     refine ⟨⟨k⟩, ki.op, kj.op, ?_⟩
-    dsimp
-    ext x
-    obtain ⟨x, hx⟩ := ((LightProfinite.epi_iff_surjective (c.π.app k)).mp inferInstance) x
-    rw [← hx]
-    change fi ((c.π.app k ≫ (F ⋙ toLightProfinite).map _) x) =
-      fj ((c.π.app k ≫ (F ⋙ toLightProfinite).map _) x)
-    have h := congr($h x)
-    dsimp [- CompHausLike.coe_comp] -- `coe_comp` prevents rewriting with `c.w`
-    rwa [dsimp% c.w, dsimp% c.w]
+    apply LocallyConstant.comap_injective (c.π.app k).hom.hom
+      ((LightProfinite.epi_iff_surjective _).mp inferInstance)
+    simpa [LocallyConstant.comap_comap, ← c.w ki, ← c.w kj] using h
 
 @[simp]
 lemma isColimitLocallyConstantPresheaf_desc_apply (hc : IsLimit c) [∀ i, Epi (c.π.app i)]
