@@ -1047,6 +1047,27 @@ theorem normSq_add (a b : ℍ[R]) : normSq (a + b) = normSq a + normSq b + 2 * (
     _ = normSq a + normSq b + 2 * (a * star b).re := by
       rw [← re_add, ← star_mul_star a b, self_add_star', re_coe]
 
+theorem coe_normSq_sub : normSq (a - b) = normSq a - a * star b - b * star a + normSq b := by
+  simp only [sub_eq_add_neg, coe_normSq_add, star_neg, mul_neg, neg_mul, normSq_neg]
+
+theorem normSq_sub (a b : ℍ[R]) : normSq (a - b) = normSq a + normSq b - 2 * (a * star b).re := by
+  rw [sub_eq_add_neg, normSq_add, normSq_neg, star_neg, mul_neg, re_neg, mul_neg, sub_eq_add_neg]
+
+theorem normSq_add_normSq_sub (a b : ℍ[R]) :
+    normSq (a + b) + normSq (a - b) = 2 * (normSq a + normSq b) := by
+  rw [normSq_add, normSq_sub, mul_add, two_mul (normSq a), two_mul (normSq b)]
+  abel
+
+theorem normSq_add_sub_normSq_sub (a b : ℍ[R]) :
+    normSq (a + b) - normSq (a - b) = 4 * (a * star b).re := by
+  rw [normSq_add, normSq_sub, show (4 : R) = 2 + 2 by norm_num, add_mul]
+  abel
+
+theorem isUnit_iff_isUnit_normSq {a : ℍ[R]} : IsUnit a ↔ IsUnit (normSq a) := by
+  refine ⟨fun h => h.map normSq, fun ⟨u, hu⟩ => isUnit_iff_exists.2 ⟨u⁻¹.val • star a, ?_, ?_⟩⟩
+  · rw [Algebra.mul_smul_comm, self_mul_star, smul_coe, ← hu, Units.inv_mul, coe_one]
+  · rw [Algebra.smul_mul_assoc, star_mul_self, smul_coe, ← hu, Units.inv_mul, coe_one]
+
 end Quaternion
 
 namespace Quaternion
