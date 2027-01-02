@@ -107,9 +107,9 @@ theorem cantorNF_opow_mul_add {b e x y : Ordinal} (hx : x ≠ 0) (hxb : x < b) (
   · grw [hb, Order.lt_one_iff] at hxb
     contradiction
   · have hb' := hb.ne_zero
-    rw [cantorNF_of_ne_zero b (by simp_all), log_opow_mul_add hb hx hy, log_eq_zero hxb, add_zero,
-      mul_add_div _ (opow_ne_zero _ hb'), div_eq_zero_of_lt hy, add_zero, mul_add_mod_self,
-      mod_eq_of_lt hy]
+    rw [cantorNF_of_ne_zero b (by simp_all), log_opow_mul_add hb hx hy, log_eq_zero_of_right hxb,
+      add_zero, mul_add_div _ (opow_ne_zero _ hb'), div_eq_zero_of_lt hy, add_zero,
+      mul_add_mod_self, mod_eq_of_lt hy]
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.opow_mul_add := cantorNF_opow_mul_add
@@ -118,7 +118,7 @@ alias CNF.opow_mul_add := cantorNF_opow_mul_add
 
 theorem cantorNF_of_le_one {b o : Ordinal} (hb : b ≤ 1) (ho : o ≠ 0) :
     cantorNF b o = [(0, o)] := by
-  simpa [log_of_left_le_one hb] using cantorNF_of_ne_zero b ho
+  simpa [log_eq_zero_of_left hb] using cantorNF_of_ne_zero b ho
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.of_le_one := cantorNF_of_le_one
@@ -136,7 +136,8 @@ theorem cantorNF_one_left {o : Ordinal} (ho : o ≠ 0) : cantorNF 1 o = [(0, o)]
 alias CNF.one_left := cantorNF_one_left
 
 theorem cantorNF_of_lt {b o : Ordinal} (ho : o ≠ 0) (hb : o < b) : cantorNF b o = [(0, o)] := by
-  rw [cantorNF_of_ne_zero b ho, log_eq_zero hb, opow_zero, div_one, mod_one, cantorNF_zero_right]
+  rw [cantorNF_of_ne_zero b ho, log_eq_zero_of_right hb, opow_zero, div_one, mod_one,
+    cantorNF_zero_right]
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.of_lt := cantorNF_of_lt
