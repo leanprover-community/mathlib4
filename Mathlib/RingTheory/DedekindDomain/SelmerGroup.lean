@@ -81,7 +81,7 @@ def selmerGroup : Subgroup <| K/n where
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
 
 @[inherit_doc selmerGroup]
-scoped notation3:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
+scoped notation!:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
 
 theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, v.unitValuationMod n x = 1 :=
   .rfl

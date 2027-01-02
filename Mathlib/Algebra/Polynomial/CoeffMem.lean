@@ -26,9 +26,9 @@ open AddMonoidAlgebra
 namespace Polynomial
 variable {ι R S : Type*} [CommRing R] [Ring S] [Algebra R S]
 
-local notation3 "deg("p")" => natDegree p
-local notation3 "coeffs("p")" => Set.range (coeff p)
-local notation3 "spanCoeffs("p")" => 1 ⊔ Submodule.span R coeffs(p)
+local notation! "deg("p")" => natDegree p
+local notation! "coeffs("p")" => Set.range (coeff p)
+local notation! "spanCoeffs("p")" => 1 ⊔ Submodule.span R coeffs(p)
 
 open Submodule Set in
 lemma coeff_divModByMonicAux_mem_span_pow_mul_span : ∀ (p q : S[X]) (hq : q.Monic) (i),

@@ -507,7 +507,7 @@ def isoCycle' : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s
 -- mutes `'decide' tactic does nothing [linter.unusedTactic]`
 set_option linter.unusedTactic false in
 @[inherit_doc Cycle.formPerm]
-notation3 "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
+notation! "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
   Cycle.formPerm (Cycle.ofList l) (by decide)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised

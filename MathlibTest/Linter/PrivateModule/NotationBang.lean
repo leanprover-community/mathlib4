@@ -1,25 +1,25 @@
 module
 
 import all Mathlib.Tactic.Linter.PrivateModule
-import Mathlib.Util.Notation3
+import Mathlib.Util.NotationBang
 
 open Lean
 
-local notation3 "MyList[" (x", "* => foldr (a b => List.cons a b) List.nil) "]" => x
+local notation! "MyList[" (x", "* => foldr (a b => List.cons a b) List.nil) "]" => x
 
 /- Check that we have indeed created declarations, and aren't not linting just due to being an
 empty file: -/
 /--
-info: [_private.MathlibTest.Linter.PrivateModule.Notation3.0.«termMyList[_,]»,
- _private.MathlibTest.Linter.PrivateModule.Notation3.0.«_aux_MathlibTest_Linter_PrivateModule_Notation3___macroRules__private_MathlibTest_Linter_PrivateModule_Notation3_0_termMyList[_,]_1»,
- _private.MathlibTest.Linter.PrivateModule.Notation3.0.«_aux_MathlibTest_Linter_PrivateModule_Notation3___delab_app__private_MathlibTest_Linter_PrivateModule_Notation3_0_termMyList[_,]_2»,
- _private.MathlibTest.Linter.PrivateModule.Notation3.0.«_aux_MathlibTest_Linter_PrivateModule_Notation3___delab_app__private_MathlibTest_Linter_PrivateModule_Notation3_0_termMyList[_,]_1»]
+info: [_private.MathlibTest.Linter.PrivateModule.NotationBang.0.«_aux_MathlibTest_Linter_PrivateModule_NotationBang___delab_app__private_MathlibTest_Linter_PrivateModule_NotationBang_0_termMyList[_,]_2»,
+ _private.MathlibTest.Linter.PrivateModule.NotationBang.0.«_aux_MathlibTest_Linter_PrivateModule_NotationBang___delab_app__private_MathlibTest_Linter_PrivateModule_NotationBang_0_termMyList[_,]_1»,
+ _private.MathlibTest.Linter.PrivateModule.NotationBang.0.«termMyList[_,]»,
+ _private.MathlibTest.Linter.PrivateModule.NotationBang.0.«_aux_MathlibTest_Linter_PrivateModule_NotationBang___macroRules__private_MathlibTest_Linter_PrivateModule_NotationBang_0_termMyList[_,]_1»]
 -/
 #guard_msgs in
 run_cmd do
   logInfo m!"{(← getEnv).constants.map₂.toArray.map (·.1)}"
 
--- The linter should fire since the `notation3` is local
+-- The linter should fire since the `notation!` is local
 set_option linter.mathlibStandardSet true in
 open Mathlib.Linter Parser in
 /--
