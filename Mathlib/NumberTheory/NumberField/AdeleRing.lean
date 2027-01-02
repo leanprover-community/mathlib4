@@ -22,6 +22,7 @@ direct product of the infinite adele ring and the finite adele ring.
 ## Main results
 
 * `NumberField.AdeleRing.norm_algebraMap_eq_one_of_ne_zero` is the idelic product formula.
+* `NumberField.AdeleRing.locallyCompactSpace` : the adele ring of a number field is locally compact.
 
 ## References
 
@@ -97,6 +98,10 @@ def ofAdicCompletion (v : HeightOneSpectrum R) : v.adicCompletion K →* 𝔸[R,
 
 /-- The subgroup of principal adeles `(x)ᵥ` where `x ∈ K`. -/
 abbrev principalSubgroup : AddSubgroup 𝔸[R, K] := (algebraMap K 𝔸[R, K]).range.toAddSubgroup
+
+instance locallyCompactSpace [NumberField K] [Ring.HasFiniteQuotients R] :
+    LocallyCompactSpace 𝔸[R, K] :=
+  inferInstanceAs <| LocallyCompactSpace (K∞ × 𝔸ᶠ[R, K])
 
 end AdeleRing
 
