@@ -521,7 +521,7 @@ theorem outer_trim [MeasurableSpace R] [OpensMeasurableSpace R] [DenselyOrdered 
   exact le_trans (measure_iUnion_le _) (tsum_le_tsum fun i => (hg i).2.2)
 
 omit [CompactIccSpace R] in
-theorem borel_le_measurable [SecondCountableTopology R] :
+theorem borel_le_measurable [HereditarilyLindelofSpace R] :
     borel R ≤ f.outer.caratheodory := by
   rw [borel_eq_generateFrom_Ioi]
   refine MeasurableSpace.generateFrom_le ?_

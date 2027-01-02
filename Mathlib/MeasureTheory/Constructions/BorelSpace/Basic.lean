@@ -57,7 +57,7 @@ theorem borel_eq_top_of_discrete [TopologicalSpace α] [DiscreteTopology α] : b
   top_le_iff.1 fun s _ => GenerateMeasurable.basic s (isOpen_discrete s)
 
 theorem borel_eq_generateFrom_of_subbasis {s : Set (Set α)} [t : TopologicalSpace α]
-    [SecondCountableTopology α] (hs : t = .generateFrom s) : borel α = .generateFrom s :=
+    [HereditarilyLindelofSpace α] (hs : t = .generateFrom s) : borel α = .generateFrom s :=
   le_antisymm
     (generateFrom_le fun u (hu : t.IsOpen u) => by
       rw [hs] at hu
@@ -74,7 +74,7 @@ theorem borel_eq_generateFrom_of_subbasis {s : Set (Set α)} [t : TopologicalSpa
       GenerateMeasurable.basic _ <| show t.IsOpen u by rw [hs]; exact GenerateOpen.basic _ hu)
 
 theorem TopologicalSpace.IsTopologicalBasis.borel_eq_generateFrom [TopologicalSpace α]
-    [SecondCountableTopology α] {s : Set (Set α)} (hs : IsTopologicalBasis s) :
+    [HereditarilyLindelofSpace α] {s : Set (Set α)} (hs : IsTopologicalBasis s) :
     borel α = .generateFrom s :=
   borel_eq_generateFrom_of_subbasis hs.eq_generateFrom
 
