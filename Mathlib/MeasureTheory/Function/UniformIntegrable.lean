@@ -153,14 +153,14 @@ protected theorem ae_mono (hg : UnifIntegrable g p μ) (hf_meas : ∀ i, AEStron
     (hfg : ∀ i, (‖f i ·‖ₑ) ≤ᵐ[μ] (‖g i ·‖ₑ)) :
     UnifIntegrable f p μ := by
   refine tendsto_nhds_bot_mono hg (Eventually.of_forall fun ε ↦ ?_)
-  simp only
+  beta_reduce
   gcongr
   exact eLpNorm_mono_eNorm_ae (hf_meas i).restrict ((hfg i).filter_mono ae_restrict_le)
 
 protected theorem ae_eq (hf : UnifIntegrable f p μ) (hfg : ∀ i, f i =ᵐ[μ] g i) :
     UnifIntegrable g p μ := by
   refine tendsto_nhds_bot_mono hf (Eventually.of_forall fun ε ↦ ?_)
-  simp only
+  beta_reduce
   gcongr
   exact (eLpNorm_congr_ae ((hfg i).symm.filter_mono ae_restrict_le)).le
 
@@ -168,7 +168,7 @@ protected theorem ae_eq (hf : UnifIntegrable f p μ) (hfg : ∀ i, f i =ᵐ[μ] 
 protected theorem indicator (hf : UnifIntegrable f p μ) {s : Set α} (hs : NullMeasurableSet s μ) :
     UnifIntegrable (fun i ↦ s.indicator (f i)) p μ := by
   refine tendsto_nhds_bot_mono hf (Eventually.of_forall fun ε ↦ ?_)
-  simp only
+  beta_reduce
   gcongr
   exact eLpNorm_indicator_le _ (hs.mono μ.restrict_le_self)
 

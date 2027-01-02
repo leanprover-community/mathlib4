@@ -192,7 +192,7 @@ protected lemma _root_.CFC.norm_pow (a : A) (n : ℕ) (hn : n ≠ 0) (ha : p a :
   · simp [h.elim a 0, hn]
   apply le_antisymm (by simpa using norm_pow_le' _ (Nat.zero_lt_of_ne_zero hn))
   have ⟨⟨x, hx, hx'⟩, h₂⟩ := isGreatest_norm_spectrum (𝕜 := 𝕜) a ha
-  simp only at hx'
+  beta_reduce at hx'
   rw [← hx', ← norm_pow, ← cfc_id' 𝕜 a, ← cfc_pow ..]
   exact norm_apply_le_norm_cfc (· ^ n) a hx
 
