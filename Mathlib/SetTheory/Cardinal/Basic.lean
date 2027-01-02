@@ -542,6 +542,11 @@ instance _root_.Set.instUncountable [Infinite α] : Uncountable (Set α) := by
   rw [← aleph0_lt_mk_iff, mk_set]
   exact (aleph0_le_mk α).trans_lt <| cantor #α
 
+theorem _root_.Set.Infinite.powerset_uncountable {s : Set α} (h : s.Infinite) :
+    ¬(𝒫 s).Countable := by
+  rw [← le_aleph0_iff_set_countable, mk_powerset, not_le]
+  exact (aleph0_le_mk_set.2 h).trans_lt <| cantor _
+
 @[simp]
 theorem mk_eq_aleph0 (α : Type*) [Countable α] [Infinite α] : #α = ℵ₀ :=
   mk_le_aleph0.antisymm <| aleph0_le_mk _
