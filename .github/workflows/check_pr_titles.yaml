@@ -2,6 +2,7 @@ name: Check PR titles
 
 on:
   pull_request_target:
+    branches: [master, 'bump/**']
     types:
       - opened
       - reopened
@@ -32,7 +33,7 @@ jobs:
 
       - name: check the PR title format
         id: pr-title-check
-        if: github.event.pull_request.draft == false && github.event.pull_request.base.ref == 'master'
+        if: github.event.pull_request.draft == false
         env:
           TITLE: ${{ github.event.pull_request.title }}
           PR_LABELS: ${{ toJson(github.event.pull_request.labels) }}
