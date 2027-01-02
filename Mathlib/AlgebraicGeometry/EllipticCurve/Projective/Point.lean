@@ -121,8 +121,8 @@ lemma neg_of_Z_ne_zero {P : Fin 3 → F} (hPz : P z ≠ 0) :
 
 private lemma nonsingular_neg_of_Z_ne_zero {P : Fin 3 → F} (hP : W.Nonsingular P) (hPz : P z ≠ 0) :
     W.Nonsingular ![P x / P z, W.toAffine.negY (P x / P z) (P y / P z), 1] :=
-  (nonsingular_some ..).mpr <| (Affine.nonsingular_neg ..).mpr <|
-    (nonsingular_of_Z_ne_zero hPz).mp hP
+  nonsingular_some .. |>.mpr <| Affine.nonsingular_neg .. |>.mpr <|
+    nonsingular_of_Z_ne_zero hPz |>.mp hP
 
 lemma nonsingular_neg {P : Fin 3 → F} (hP : W.Nonsingular P) : W.Nonsingular <| W.neg P := by
   by_cases hPz : P z = 0
@@ -262,8 +262,8 @@ private lemma nonsingular_add_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F}
           (W.toAffine.slope (P x / P z) (Q x / Q z) (P y / P z) (Q y / Q z)),
         W.toAffine.addY (P x / P z) (Q x / Q z) (P y / P z)
           (W.toAffine.slope (P x / P z) (Q x / Q z) (P y / P z) (Q y / Q z)), 1] :=
-  (nonsingular_some ..).mpr <| Affine.nonsingular_add ((nonsingular_of_Z_ne_zero hPz).mp hP)
-    ((nonsingular_of_Z_ne_zero hQz).mp hQ) <| by rwa [← X_eq_iff hPz hQz, ← Y_eq_iff' hPz hQz]
+  nonsingular_some .. |>.mpr <| Affine.nonsingular_add (nonsingular_of_Z_ne_zero hPz |>.mp hP)
+    (nonsingular_of_Z_ne_zero hQz |>.mp hQ) <| by rwa [← X_eq_iff hPz hQz, ← Y_eq_iff' hPz hQz]
 
 lemma nonsingular_add {P Q : Fin 3 → F} (hP : W.Nonsingular P) (hQ : W.Nonsingular Q) :
     W.Nonsingular <| W.add P Q := by
@@ -382,20 +382,20 @@ lemma mk_ne_zero [Nontrivial R] {X Y : R} (h : W'.NonsingularLift ⟦![X, Y, 1]�
 
 /-- The natural map from a nonsingular point on a Weierstrass curve in affine coordinates to its
 corresponding nonsingular projective point. -/
-def fromAffine [Nontrivial R] : W'.toAffine.Point → W'.Point
+def fromAffine : W.toAffine.Point → W.Point
   | 0 => 0
-  | .some _ _ h => ⟨(nonsingularLift_some ..).mpr h⟩
+  | .some _ _ h => ⟨nonsingularLift_some .. |>.mpr h⟩
 
-lemma fromAffine_zero [Nontrivial R] : fromAffine 0 = (0 : W'.Point) :=
+lemma fromAffine_zero : fromAffine 0 = (0 : W.Point) :=
   rfl
 
-lemma fromAffine_some [Nontrivial R] {X Y : R} (h : W'.toAffine.Nonsingular X Y) :
-    fromAffine (.some _ _ h) = ⟨(nonsingularLift_some ..).mpr h⟩ :=
+lemma fromAffine_some {X Y : F} (h : W.toAffine.Nonsingular X Y) :
+    fromAffine (.some _ _ h) = ⟨nonsingularLift_some .. |>.mpr h⟩ :=
   rfl
 
-lemma fromAffine_some_ne_zero [Nontrivial R] {X Y : R} (h : W'.toAffine.Nonsingular X Y) :
+lemma fromAffine_some_ne_zero {X Y : F} (h : W.toAffine.Nonsingular X Y) :
     fromAffine (.some _ _ h) ≠ 0 :=
-  mk_ne_zero <| (nonsingularLift_some ..).mpr h
+  mk_ne_zero <| nonsingularLift_some .. |>.mpr h
 
 /--
 The negation of a nonsingular projective point on a Weierstrass curve `W`.
@@ -454,7 +454,7 @@ lemma toAffine_of_Z_ne_zero {P : Fin 3 → F} (hP : W.Nonsingular P) (hPz : P z 
   rw [toAffine, dite_eq_left ⟨hP, hPz⟩]
 
 lemma toAffine_some {X Y : F} (h : W.Nonsingular ![X, Y, 1]) :
-    toAffine W ![X, Y, 1] = .some _ _ ((nonsingular_some ..).mp h) := by
+    toAffine W ![X, Y, 1] = .some _ _ (nonsingular_some .. |>.mp h) := by
   simp [toAffine_of_Z_ne_zero h one_ne_zero, fin3_def_ext]
 
 lemma toAffine_smul (P : Fin 3 → F) {u : F} (hu : IsUnit u) :
@@ -546,7 +546,7 @@ lemma toAffineLift_of_Z_ne_zero {P : Fin 3 → F} {hP : W.NonsingularLift ⟦P�
   toAffine_of_Z_ne_zero hP hPz
 
 lemma toAffineLift_some {X Y : F} (h : W.NonsingularLift ⟦![X, Y, 1]⟧) :
-    toAffineLift ⟨h⟩ = .some _ _ ((nonsingular_some ..).mp h) :=
+    toAffineLift ⟨h⟩ = .some _ _ (nonsingular_some .. |>.mp h) :=
   toAffine_some h
 
 lemma toAffineLift_neg (P : W.Point) : (-P).toAffineLift = -P.toAffineLift := by
@@ -633,8 +633,7 @@ lemma baseChange_add [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R 
 end Projective
 
 /-- An abbreviation for `WeierstrassCurve.Projective.Point.fromAffine` for dot notation. -/
-abbrev Affine.Point.toProjective [Nontrivial R] {W : Affine R} (P : W.Point) :
-    W.toProjective.Point :=
+abbrev Affine.Point.toProjective {W : Affine F} (P : W.Point) : W.toProjective.Point :=
   Projective.Point.fromAffine P
 
 end WeierstrassCurve
