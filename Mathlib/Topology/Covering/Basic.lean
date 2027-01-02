@@ -199,6 +199,46 @@ theorem homeomorph_comp {x : X} (h : IsEvenlyCovered f x I) {Y} [TopologicalSpac
 
 end IsEvenlyCovered
 
+/-- If an open embedding `F : U × I → E` over an open set `U` has image `f ⁻¹' U`, then `f` evenly
+covers every point of `U`. -/
+theorem Topology.IsOpenEmbedding.isEvenlyCovered {f : E → X} {I : Type*} [TopologicalSpace I]
+    [DiscreteTopology I] {U : Set X} {F : U × I → E} (hF : IsOpenEmbedding F) (hU : IsOpen U)
+    {x : X} (hx : x ∈ U) (hfF : ∀ z, f (F z) = z.1) (hUF : f ⁻¹' U ⊆ Set.range F) :
+    IsEvenlyCovered f x I := by
+  have range_eq : Set.range F = f ⁻¹' U :=
+    subset_antisymm (Set.range_subset_iff.mpr fun z ↦ by simp [hfF]) hUF
+  refine ⟨‹_›, U, hx, hU, range_eq ▸ hF.isOpen_range,
+    (hF.isEmbedding.toHomeomorph.trans (.setCongr range_eq)).symm, fun e ↦ ?_⟩
+  obtain ⟨z, rfl⟩ := (hF.isEmbedding.toHomeomorph.trans (.setCongr range_eq)).surjective e
+  simpa using! (hfF z).symm
+
+/-- If `s i : U → E` is a family of continuous sections of a local homeomorphism `f` over an open
+set `U`, no two of which meet, then together they form an open embedding `U × I → E`. -/
+theorem IsLocalHomeomorph.isOpenEmbedding_of_sections {f : E → X} (hf : IsLocalHomeomorph f)
+    {I : Type*} [TopologicalSpace I] [DiscreteTopology I] {U : Set X} (hU : IsOpen U)
+    {s : I → U → E} (hs : ∀ i, Continuous (s i)) (hfs : ∀ i u, f (s i u) = u)
+    (inj : ∀ u, Function.Injective (s · u)) : IsOpenEmbedding fun z : U × I ↦ s z.2 z.1 := by
+  refine .of_continuous_injective_isOpenMap (continuous_prod_of_discrete_right.mpr hs) ?_
+    (isOpenMap_prod_of_discrete_right.mpr fun i ↦ (hf.isOpenEmbedding_of_comp ?_ (hs i)).isOpenMap)
+  · rintro ⟨u, i⟩ ⟨v, j⟩ (hij : s i u = s j v)
+    obtain rfl : u = v := Subtype.ext (by rw [← hfs i, hij, hfs])
+    exact Prod.ext rfl (inj u hij)
+  · exact (funext (hfs i) : f ∘ s i = (↑)) ▸ hU.isOpenEmbedding_subtypeVal
+
+/-- Let `f` be a local homeomorphism and `U` an open set. If `s i : U → E` is a family of
+continuous sections of `f` over `U` such that every point of `f ⁻¹' U` lies on exactly one of them,
+then `f` evenly covers every point of `U`: the sheets are the images of the sections. -/
+theorem IsLocalHomeomorph.isEvenlyCovered_of_sections {f : E → X} (hf : IsLocalHomeomorph f)
+    {I : Type*} {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) (s : I → U → E)
+    (hs : ∀ i, Continuous (s i)) (hfs : ∀ i u, f (s i u) = u)
+    (h : ∀ (u : U) e, f e = u → ∃! i, s i u = e) : IsEvenlyCovered f x (f ⁻¹' {x}) := by
+  let : TopologicalSpace I := ⊥
+  have : DiscreteTopology I := ⟨rfl⟩
+  have hF := hf.isOpenEmbedding_of_sections hU hs hfs fun u i j hij ↦
+    (h u (s j u) (hfs j u)).unique hij rfl
+  refine (hF.isEvenlyCovered hU hx (fun z ↦ hfs z.2 z.1) fun e he ↦ ?_).to_isEvenlyCovered_preimage
+  exact (h ⟨f e, he⟩ e rfl).exists.imp' (⟨f e, he⟩, ·) fun _ ↦ id
+
 /-- A covering map is a continuous function `f : E → X` with discrete fibers such that each point
   of `X` has an evenly covered neighborhood. -/
 def IsCoveringMapOn :=

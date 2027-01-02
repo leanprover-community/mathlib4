@@ -243,6 +243,75 @@ namespace IsQuotientCoveringMap
     IsLocalHomeomorph f :=
   h.isCoveringMap.isLocalHomeomorph
 
+section Subgroup
+
+variable {f G} {Y : Type*} [TopologicalSpace Y] {p : E → Y} {q : Y → X} {K : Subgroup G}
+
+/-- If `f` is a quotient covering map by `G`, then any quotient map by the action of a subgroup
+`K` of `G` is a quotient covering map by `K`. -/
+@[to_additive] theorem of_subgroup (hf : IsQuotientCoveringMap f G) (hp : IsQuotientMap p)
+    (hpK : ∀ {e₁ e₂}, p e₁ = p e₂ ↔ e₁ ∈ MulAction.orbit K e₂) :
+    IsQuotientCoveringMap p K where
+  __ := hp
+  continuous_const_smul k := hf.continuous_const_smul (k : G)
+  apply_eq_iff_mem_orbit := hpK
+  disjoint e :=
+    have ⟨U, hU, disj⟩ := hf.disjoint e
+    ⟨U, hU, fun k hk ↦ Subtype.ext (disj k hk)⟩
+
+/-- If `f` is a quotient covering map by `G`, then `E → E/K` is a quotient covering map by `K`
+for every subgroup `K` of `G`. -/
+@[to_additive] theorem quotientMk_subgroup (hf : IsQuotientCoveringMap f G) :
+    IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel K E)) K :=
+  hf.of_subgroup isQuotientMap_quotient_mk' Quotient.eq''
+
+/-- Two translates `g • e` and `g' • e` of a point have the same image in the quotient by `K` if
+and only if `g` and `g'` lie in the same right coset of `K`. -/
+@[to_additive] theorem apply_smul_eq_apply_smul_iff [IsCancelSMul G E]
+    (hp : IsQuotientCoveringMap p K) {g g' : G} {e : E} :
+    p (g • e) = p (g' • e) ↔ QuotientGroup.rightRel K g g' := by
+  rw [eq_comm, hp.apply_eq_iff_mem_orbit, QuotientGroup.rightRel_apply]
+  refine ⟨fun ⟨k, hk⟩ ↦ ?_, fun h ↦ ⟨⟨_, h⟩, by simp [Subgroup.smul_def, smul_smul]⟩⟩
+  have : k * g = g' := IsCancelSMul.right_cancel _ _ e (by simpa [mul_smul] using! hk)
+  simp [← this]
+
+/-- If `q ∘ p` is a quotient covering map by `G` and `p` is a quotient covering map by a subgroup
+`K` of `G`, then the points in the fiber of `q` through `p e` are the `p (g • e)`, where `g` runs
+through representatives of the right cosets of `K`. -/
+@[to_additive] theorem existsUnique_apply_out_smul_eq (hqp : IsQuotientCoveringMap (q ∘ p) G)
+    (hp : IsQuotientCoveringMap p K) {e : E} {y : Y} (h : q y = q (p e)) :
+    ∃! c : Quotient (QuotientGroup.rightRel K), p (c.out • e) = y := by
+  have := hqp.isCancelSMul
+  obtain ⟨e', rfl⟩ := hp.surjective y
+  obtain ⟨g, rfl⟩ := hqp.apply_eq_iff_mem_orbit.mp h
+  simp [hp.apply_smul_eq_apply_smul_iff, ← Quotient.eq]
+
+/-- If `q ∘ p` is a quotient covering map by `G` and `p` is a quotient covering map by a subgroup
+`K` of `G`, then `q` is a covering map. -/
+@[to_additive] theorem isCoveringMap_of_comp (hqp : IsQuotientCoveringMap (q ∘ p) G)
+    (hp : IsQuotientCoveringMap p K) : IsCoveringMap q := by
+  have := hqp.toContinuousConstSMul
+  have hf := hqp.isLocalHomeomorph
+  have hq : IsLocalHomeomorph q := hf.of_comp_right hp.isLocalHomeomorph hp.surjective
+  intro x
+  obtain ⟨e, rfl⟩ := hqp.surjective x
+  let s := hf.localInverseAt e
+  have hs (v : s.source) : q (p (s v)) = v := hf.apply_localInverseAt_of_mem v.property
+  exact hq.isEvenlyCovered_of_sections s.open_source hf.apply_self_mem_localInverseAt_source
+    (fun (c : Quotient (QuotientGroup.rightRel K)) v ↦ p (c.out • s v))
+    (fun c ↦ hp.continuous.comp (s.continuousOn.domRestrict.const_smul c.out))
+    (fun c v ↦ (hqp.map_smul c.out).trans (hs v))
+    (fun v y hy ↦ hqp.existsUnique_apply_out_smul_eq hp (hy.trans (hs v).symm))
+
+/-- If `f : E → X` is a quotient covering map by `G`, then the induced map `E/K → X` is a covering
+map for every subgroup `K` of `G`. -/
+@[to_additive] theorem isCoveringMap_quotientLift (hf : IsQuotientCoveringMap f G) :
+    IsCoveringMap (Quotient.lift f fun _ _ h ↦
+      hf.apply_eq_iff_mem_orbit.mpr (MulAction.orbitRel_subgroup_le K h)) :=
+  isCoveringMap_of_comp (p := Quotient.mk (MulAction.orbitRel K E)) hf (hf.quotientMk_subgroup)
+
+end Subgroup
+
 end IsQuotientCoveringMap
 
 namespace Topology.IsQuotientMap
