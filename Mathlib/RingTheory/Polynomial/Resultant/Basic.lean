@@ -887,15 +887,20 @@ lemma exists_mul_add_mul_eq_C_resultant
   exact ⟨X.2, X.1, by simpa [-SetLike.coe_mem] using X.2.property,
     by simpa [-SetLike.coe_mem] using X.1.property, by simpa [Algebra.smul_def] using this⟩
 
+/-- If the resultant `f.resultant g m n` is a unit (with `f.natDegree ≤ m`, `g.natDegree ≤ n`,
+and `m ≠ 0 ∨ n ≠ 0`), then `f` and `g` are coprime. -/
+lemma isCoprime_of_isUnit_resultant {f g : R[X]} (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n)
+    (H : m ≠ 0 ∨ n ≠ 0) (h : IsUnit (f.resultant g m n)) : IsCoprime f g := by
+  obtain ⟨p, q, _, _, e⟩ := exists_mul_add_mul_eq_C_resultant f g hf hg H
+  exact ⟨C (h.unit⁻¹).val * p, C (h.unit⁻¹).val * q, by
+    simp only [mul_assoc, ← mul_add, mul_comm p, mul_comm q, e, ← map_mul, IsUnit.val_inv_mul,
+      map_one]⟩
+
 lemma isUnit_resultant_iff_isCoprime {f g : R[X]} (hf : f.Monic) :
     IsUnit (resultant f g) ↔ IsCoprime f g := by
   by_cases hf0 : f.natDegree = 0
   · obtain rfl := eq_one_of_monic_natDegree_zero hf hf0; simp [isCoprime_one_left]
-  refine ⟨fun H ↦ ?_, ?_⟩
-  · obtain ⟨p, q, hp, hq, e⟩ := exists_mul_add_mul_eq_C_resultant f g le_rfl le_rfl (by simp [hf0])
-    exact ⟨C (H.unit⁻¹).val * p, C (H.unit⁻¹).val * q, by
-      simp only [mul_assoc, ← mul_add, mul_comm p, mul_comm q, e, ← map_mul, IsUnit.val_inv_mul,
-        map_one]⟩
+  refine ⟨isCoprime_of_isUnit_resultant le_rfl le_rfl (by simp [hf0]), ?_⟩
   · intro ⟨a, b, e⟩
     suffices 1 = f.resultant b * f.resultant g from isUnit_iff_exists_inv'.mpr ⟨_, this.symm⟩
     have := resultant_mul_right f b g _ le_rfl
@@ -910,6 +915,33 @@ lemma isUnit_resultant_iff_isCoprime {f g : R[X]} (hf : f.Monic) :
         have := natDegree_add_eq_left_of_natDegree_lt H
         simp only [e, natDegree_one] at this
         lia
+
+/-- When `f` is monic and `g.natDegree ≤ n`, padding the degree bound of `g` to `n` leaves the
+resultant unchanged. -/
+lemma resultant_eq_of_monic_left {f g : R[X]} (hf : f.Monic) (hg : g.natDegree ≤ n) :
+    f.resultant g f.natDegree n = f.resultant g := by
+  rw [← Nat.add_sub_of_le hg, resultant_add_right_deg _ _ _ _ _ le_rfl, coeff_natDegree,
+    hf.leadingCoeff, one_pow, one_mul]
+
+/-- When `g` is monic and `f.natDegree ≤ m`, padding the degree bound of `f` to `m` multiplies the
+resultant by `(-1) ^ (g.natDegree * (m - f.natDegree))`. -/
+lemma resultant_eq_of_monic_right {f g : R[X]} (hf : f.natDegree ≤ m) (hg : g.Monic) :
+    f.resultant g m g.natDegree = (-1) ^ (g.natDegree * (m - f.natDegree)) * f.resultant g := by
+  conv_lhs => rw [← Nat.add_sub_of_le hf]
+  rw [resultant_add_left_deg _ _ _ _ _ le_rfl, coeff_natDegree, hg.leadingCoeff, one_pow, mul_one]
+
+/-- When `f` is monic and `g.natDegree ≤ n`, `f.resultant g f.natDegree n` is a unit if and only
+if `f` and `g` are coprime. -/
+lemma isUnit_resultant_iff_isCoprime_of_monic_left {f g : R[X]} (hf : f.Monic)
+    (hg : g.natDegree ≤ n) : IsUnit (f.resultant g f.natDegree n) ↔ IsCoprime f g := by
+  rw [resultant_eq_of_monic_left hf hg, isUnit_resultant_iff_isCoprime hf]
+
+/-- When `g` is monic and `f.natDegree ≤ m`, `f.resultant g m g.natDegree` is a unit if and only
+if `f` and `g` are coprime. -/
+lemma isUnit_resultant_iff_isCoprime_of_monic_right {f g : R[X]} (hf : f.natDegree ≤ m)
+    (hg : g.Monic) : IsUnit (f.resultant g m g.natDegree) ↔ IsCoprime f g := by
+  rw [resultant_comm, IsUnit.mul_iff, and_iff_right ((isUnit_one.neg).pow _),
+    isUnit_resultant_iff_isCoprime_of_monic_left hg hf, isCoprime_comm]
 
 lemma resultant_eq_zero_iff {K : Type*} [Field K] {f g : K[X]} :
     resultant f g = 0 ↔ (f ≠ 0 ∨ g ≠ 0) ∧ ¬ IsCoprime f g := by
