@@ -322,6 +322,10 @@ theorem IsSymmetric.orthogonal_range {T : E →ₗ[𝕜] E} (hT : LinearMap.IsSy
   · simpa [Submodule.mem_orthogonal, hT _ x] using ext_inner_left 𝕜 (x := T x) (y := 0)
   · simp_all [Submodule.mem_orthogonal, hT _ x]
 
+theorem IsSymmetric.apply_mem_orthogonal_ker {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) (x : E) :
+    T x ∈ (LinearMap.ker T)ᗮ :=
+  hT.orthogonal_range ▸ Submodule.le_orthogonal_orthogonal _ ⟨x, rfl⟩
+
 open Submodule LinearMap in
 theorem IsIdempotentElem.isSymmetric_iff_orthogonal_range {T : E →ₗ[𝕜] E}
     (h : IsIdempotentElem T) : T.IsSymmetric ↔ (LinearMap.range T)ᗮ = (LinearMap.ker T) :=
