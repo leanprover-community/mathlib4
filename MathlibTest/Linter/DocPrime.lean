@@ -3,6 +3,9 @@ module
 public import Mathlib.Init
 public import Mathlib.Tactic.Linter.DocPrime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.docPrime true
 
 -- no warning on a primed-declaration with a doc-string containing `'`
