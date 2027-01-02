@@ -133,6 +133,18 @@ theorem proximity_sub_proximity_inv_eq_circleAverage {f : ℂ → ℂ} (h₁f : 
     apply h₁f.inv.meromorphicOn.circleIntegrable_posLog_norm
 
 /--
+For complex-valued `f`, the sum of `proximity f ⊤` and `proximity f⁻¹ ⊤` is the circle average of
+`|log ‖f ·‖|`.
+-/
+theorem proximity_add_proximity_inv_eq_circleAverage {f : ℂ → ℂ} (h₁f : Meromorphic f) :
+    proximity f ⊤ + proximity f⁻¹ ⊤ = circleAverage (|log ‖f ·‖|) 0 := by
+  ext R
+  rw [Pi.add_apply, proximity_top, proximity_top, ← circleAverage_add
+    h₁f.meromorphicOn.circleIntegrable_posLog_norm
+    h₁f.inv.meromorphicOn.circleIntegrable_posLog_norm]
+  simp [Pi.add_def, abs_log_eq_posLog_add_posLog_inv]
+
+/--
 The proximity function is even.
 -/
 theorem proximity_even : (proximity f a).Even := by
