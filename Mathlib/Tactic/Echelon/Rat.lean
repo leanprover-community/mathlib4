@@ -22,16 +22,6 @@ open Lean Meta Qq
 
 namespace Mathlib.Tactic.Echelon
 
-/-- Data-only evaluation of a matrix entry to its rational value via `norm_num`.
-Fraction values are accepted only in characteristic zero. -/
-def evalRatEntry (charZero : Bool) (e : Expr) : MetaM Rat := do
-  let ⟨_, _, eQ⟩ ← inferTypeQ' e
-  let r ← try some <$> Meta.NormNum.derive eQ catch _ => pure none
-  if let some v := r.bind (·.toRat) then
-    if v.den == 1 || charZero then
-      return v
-  throwError "the following entry cannot be simplified to a numeral{indentExpr e}"
-
 /-- Check whether the kernel can reduce `decide ((2 : α) ≠ 0)` to a boolean result (would be `false`
 in characteristic 2).
 Synthesizing the `Decidable` instance alone does not settle this, since types such as `ℝ`
@@ -83,7 +73,8 @@ def ratModel {u : Level} (α : Q(Type u)) (rα : Q(CommRing $α)) :
   return .mk Int {
     ops
     evalEntry := fun e => do
-      let v ← evalRatEntry (p == 0) e
+      -- `norm_num` evaluates an entry to a fraction only in characteristic zero.
+      let v ← Mathlib.Meta.NormNum.ratOf e
       return (v.num, if v.den == 1 then none else some (v.den : Int))
     commonMultiple := fun a b => (Int.lcm a b : Int)
     mkEntry := mkIntNumeralQ α
