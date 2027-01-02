@@ -57,9 +57,11 @@ end SetFiniteConstructors
 protected theorem Infinite.powerset (h : s.Infinite) : (𝒫 s).Infinite :=
   infinite_coe_iff.1 <| (Equiv.infinite_iff <| Equiv.Set.powerset s).2 h.to_subtype.set
 
+@[simp]
 theorem finite_powerset_iff : (𝒫 s).Finite ↔ s.Finite :=
   ⟨fun h => by by_contra!; simp_all [Infinite.powerset], Finite.powerset⟩
 
+@[simp]
 theorem infinite_powerset_iff : (𝒫 s).Infinite ↔ s.Infinite := by
   simp [← not_finite, finite_powerset_iff]
 
