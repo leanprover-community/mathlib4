@@ -134,6 +134,9 @@ Q189136:
 
 Q190026:
   title: Ford's theorem
+  decl: EuclideanGeometry.Sphere.isExtTangent_ford_iff
+  authors: Changrui Yao
+  date: 2026-12-17
 
 Q190391X:
   title: Lyapunov's central limit theorem
