@@ -30,7 +30,7 @@ initialize registerTraceClass `adaptationNote
 def reportAdaptationNote (f : Syntax → Meta.Tactic.TryThis.Suggestion) : MetaM Unit := do
   let stx ← getRef
   if let some doc := stx[1].getOptional? then
-    trace[adaptationNote] (Lean.TSyntax.getDocString ⟨doc⟩)
+    trace[adaptationNote] m!"{doc}"
   else
     logError "Adaptation notes must be followed by a /-- comment -/"
     let trailing := if let .original (trailing := s) .. := stx[0].getTailInfo then s else default
