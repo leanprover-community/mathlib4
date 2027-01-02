@@ -106,7 +106,7 @@ namespace AlgebraicGeometry
 open DirectSum Localization
 
 variable {A σ : Type*}
-variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
+variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ]
 variable (𝒜 : ℕ → σ)
 variable [GradedRing 𝒜]
 
