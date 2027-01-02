@@ -6,6 +6,12 @@ Authors: Aaron Liu
 module
 
 public import Mathlib.Algebra.Order.Ring.Basic
+public import Mathlib.Data.Nat.Log
+
+import Mathlib.Algebra.Ring.Rat
+
+-- TODO: we should likely expose `Nat.IsPowerOfTwo`
+import all Init.Data.Nat.Power2.Basic
 
 /-!
 # Dyadic rationals form an ordered ring
@@ -231,5 +237,25 @@ theorem sub_shiftRight_nat : (x - y) >>> m = x >>> m - y >>> m :=
   sub_shiftRight_int x y m
 
 end Shift
+
+theorem den_mem_range_pow (x : Dyadic) : x.toRat.den ∈ Set.range (2 ^ ·) := by
+  fun_cases toRat x with
+  | case1                   -- zero
+  | case3 => exact ⟨0, rfl⟩ -- integer
+  | case2 => exact ⟨_, rfl⟩ -- dyadic rational
+
+theorem mem_range_toRat_iff {x : Rat} : x ∈ Set.range toRat ↔ x.den ∈ Set.range (2 ^ ·) := by
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact den_mem_range_pow x
+  · intro ⟨n, hn⟩
+    dsimp at hn
+    refine ⟨(x.num : Dyadic) >>> n, ?_⟩
+    rw [toRat_shiftRight_nat, toRat_intCast, ← Rat.natCast_ofNat, ← Rat.natCast_pow, hn,
+      x.num_div_den]
+
+instance : DecidablePred (· ∈ Set.range toRat) :=
+  fun x ↦ decidable_of_iff x.den.IsPowerOfTwo <| by
+    simp_rw [Nat.IsPowerOfTwo, mem_range_toRat_iff, Set.mem_range, eq_comm]
 
 end Dyadic
