@@ -12,6 +12,7 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.LocallyConvex.RCLike
 
 /-!
 # Topology on the upper half plane

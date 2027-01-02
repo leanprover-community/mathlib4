@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Gauge
 public import Mathlib.Analysis.LocallyConvex.AbsConvex
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.LocallyConvex.RCLike
 
 /-!
 # Absolutely convex open sets
@@ -80,17 +80,19 @@ instance AbsConvexOpenSets.instNonempty : Nonempty (AbsConvexOpenSets 𝕜 E) :=
 
 end AbsolutelyConvexSets
 
+open scoped ComplexOrder
+
+section GaugeSeminormFamily
+
 variable [RCLike 𝕜]
 variable [AddCommGroup E] [TopologicalSpace E]
 variable [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
 variable [ContinuousSMul ℝ E]
 variable (𝕜 E)
 
-open scoped ComplexOrder
-
 /-- The family of seminorms defined by the gauges of absolute convex open sets. -/
 noncomputable def gaugeSeminormFamily : SeminormFamily 𝕜 E (AbsConvexOpenSets 𝕜 E) := fun s =>
-  gaugeSeminorm s.coe_balanced (s.coe_convex.lift ℝ) (absorbent_nhds_zero s.coe_nhds)
+  gaugeSeminorm s.coe_balanced (.of_rcLike s.coe_convex) (absorbent_nhds_zero s.coe_nhds)
 
 variable {𝕜 E}
 
@@ -99,7 +101,8 @@ theorem gaugeSeminormFamily_ball (s : AbsConvexOpenSets 𝕜 E) :
   dsimp only [gaugeSeminormFamily]
   rw [Seminorm.ball_zero_eq]
   simp_rw [gaugeSeminorm_toFun]
-  exact setOfPred_gauge_lt_one_eq_self_of_isOpen (s.coe_convex.lift ℝ) s.coe_zero_mem s.coe_isOpen
+  exact setOfPred_gauge_lt_one_eq_self_of_isOpen (.of_rcLike s.coe_convex) s.coe_zero_mem
+    s.coe_isOpen
 
 variable [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
 variable [LocallyConvexSpace 𝕜 E]
@@ -121,14 +124,20 @@ theorem with_gaugeSeminormFamily : WithSeminorms (gaugeSeminormFamily 𝕜 E) :=
     ⟨mem_iInter₂.mpr fun _ _ => by simp [hr],
       isOpen_biInter_finset fun S _ => ?_,
       balanced_iInter₂ fun _ _ => Seminorm.balanced_ball_zero _ _,
-      convex_iInter₂ fun _ _ => (convex_of_nonneg_surjective_algebraMap _
-        (fun _ => RCLike.nonneg_iff_exists_ofReal.mp) (Seminorm.convex_ball _ _ _) ..)⟩
+      convex_iInter₂ fun _ _ => (Seminorm.convex_ball _ _ _).rcLike 𝕜⟩
   -- The only nontrivial part is to show that the ball is open
   have hr' : r = ‖(r : 𝕜)‖ * 1 := by simp [abs_of_pos hr]
   have hr'' : (r : 𝕜) ≠ 0 := by simp [hr.ne']
   rw [hr', ← Seminorm.smul_ball_zero hr'', gaugeSeminormFamily_ball]
   exact S.coe_isOpen.smul₀ hr''
 
+end GaugeSeminormFamily
+
 /-- Any locally convex real or complex vector space is polynormable. -/
-instance LocallyConvexSpace.toPolynormableSpace : PolynormableSpace 𝕜 E :=
-  with_gaugeSeminormFamily.toPolynormableSpace
+instance LocallyConvexSpace.toPolynormableSpace [RCLike 𝕜] [AddCommGroup E] [TopologicalSpace E]
+    [Module 𝕜 E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [LocallyConvexSpace 𝕜 E] :
+    PolynormableSpace 𝕜 E := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
+  have : ContinuousSMul ℝ E := IsScalarTower.continuousSMul 𝕜
+  exact with_gaugeSeminormFamily.toPolynormableSpace

@@ -144,7 +144,7 @@ theorem absConvex_polar : AbsConvex 𝕜 (B.polar s) := by
   rw [polar_eq_biInter_preimage]
   exact AbsConvex.iInter₂ fun i hi =>
     ⟨balanced_closedBall_zero.mulActionHom_preimage (f := (B i : (F →ₑ[(RingHom.id 𝕜)] 𝕜))),
-      (convex_RCLike_iff_convex_real.mpr (convex_closedBall 0 1)).linear_preimage _⟩
+      ((convex_closedBall 0 1).rcLike 𝕜).linear_preimage _⟩
 
 @[deprecated (since := "2026-12-02")] alias polar_AbsConvex := absConvex_polar
 

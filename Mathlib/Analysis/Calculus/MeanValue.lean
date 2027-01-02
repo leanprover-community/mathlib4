@@ -14,6 +14,7 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.LocallyConvex.RCLike
 
 /-!
 # The mean value inequality and equalities

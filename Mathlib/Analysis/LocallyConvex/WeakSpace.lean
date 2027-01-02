@@ -20,18 +20,19 @@ creating two separate topologies on the same space.
 
 public section
 
+open scoped ComplexOrder
+
 variable {𝕜 E F : Type*}
 variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
-variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [Module ℝ F] [IsScalarTower ℝ 𝕜 F]
 variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
-  [LocallyConvexSpace ℝ E]
+  [LocallyConvexSpace 𝕜 E]
 variable [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
-  [LocallyConvexSpace ℝ F]
+  [LocallyConvexSpace 𝕜 F]
 
 set_option backward.isDefEq.respectTransparency.types false in
 variable (𝕜) in
 /--
-If `E` is a locally convex space over `𝕜` (with `RCLike 𝕜`), and `s : Set E` is `ℝ`-convex, then
+If `E` is a locally convex space over `𝕜` (with `RCLike 𝕜`), and `s : Set E` is `𝕜`-convex, then
 the closure of `s` and the weak closure of `s` coincide. More precisely, the topological closure
 commutes with `toWeakSpace 𝕜 E`.
 
@@ -39,41 +40,38 @@ This holds more generally for any linear equivalence `e : E ≃ₗ[𝕜] F` betw
 such that precomposition with `e` and `e.symm` preserves continuity of linear functionals. See
 `LinearEquiv.image_closure_of_convex`.
 -/
-theorem Convex.toWeakSpace_closure {s : Set E} (hs : Convex ℝ s) :
+theorem Convex.toWeakSpace_closure {s : Set E} (hs : Convex 𝕜 s) :
     (toWeakSpace 𝕜 E) '' (closure s) = closure (toWeakSpace 𝕜 E '' s) := by
   refine le_antisymm (map_continuous <| toWeakSpaceCLM 𝕜 E).continuousOn.image_closure
     (Set.compl_subset_compl.mp fun x hx ↦ ?_)
   obtain ⟨x, -, rfl⟩ := (toWeakSpace 𝕜 E).toEquiv.image_compl (closure s) |>.symm.subset hx
-  have : ContinuousSMul ℝ E := IsScalarTower.continuousSMul 𝕜
   obtain ⟨f, u, hus, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
     hs.closure isClosed_closure (by simpa using hx)
   let f' : StrongDual 𝕜 (WeakSpace 𝕜 E) :=
     { toLinearMap := (f : E →ₗ[𝕜] 𝕜).comp ((toWeakSpace 𝕜 E).symm : WeakSpace 𝕜 E →ₗ[𝕜] E)
       cont := LinearMap.IsWeak.continuous_eval (WeakSpace.pairing 𝕜 E) _ }
-  have hux' : u < RCLike.reCLM.comp (f'.restrictScalars ℝ) (toWeakSpace 𝕜 E x) := by simpa [f']
-  have hus' : closure (toWeakSpace 𝕜 E '' s) ⊆
-      {y | RCLike.reCLM.comp (f'.restrictScalars ℝ) y ≤ u} := by
+  have hux' : u < RCLike.re (f' (toWeakSpace 𝕜 E x)) := by simpa [f']
+  have hus' : closure (toWeakSpace 𝕜 E '' s) ⊆ {y | RCLike.re (f' y) ≤ u} := by
     refine closure_minimal ?_ <| isClosed_le (by fun_prop) (by fun_prop)
     rintro - ⟨y, hy, rfl⟩
     simpa [f'] using (hus y <| subset_closure hy).le
   exact (hux'.not_ge <| hus' ·)
 
-open ComplexOrder in
 theorem toWeakSpace_closedConvexHull_eq {s : Set E} :
     (toWeakSpace 𝕜 E) '' (closedConvexHull 𝕜 s) = closedConvexHull 𝕜 (toWeakSpace 𝕜 E '' s) := by
   rw [closedConvexHull_eq_closure_convexHull (𝕜 := 𝕜),
-    ((convex_convexHull 𝕜 s).lift ℝ).toWeakSpace_closure _, closedConvexHull_eq_closure_convexHull]
+    (convex_convexHull 𝕜 s).toWeakSpace_closure _, closedConvexHull_eq_closure_convexHull]
   congr
   exact LinearMap.image_convexHull (toWeakSpace 𝕜 E).toLinearMap s
 
 /-- If `e : E →ₗ[𝕜] F` is a linear map between locally convex spaces, and `f ∘ e` is continuous
 for every continuous linear functional `f : StrongDual 𝕜 F`, then `e` commutes with the closure on
 convex sets. -/
-theorem LinearMap.image_closure_of_convex {s : Set E} (hs : Convex ℝ s) (e : E →ₗ[𝕜] F)
+theorem LinearMap.image_closure_of_convex {s : Set E} (hs : Convex 𝕜 s) (e : E →ₗ[𝕜] F)
     (he : ∀ f : StrongDual 𝕜 F, Continuous (e.dualMap f)) :
     e '' (closure s) ⊆ closure (e '' s) := by
   suffices he' : Continuous (toWeakSpace 𝕜 F <| e <| (toWeakSpace 𝕜 E).symm ·) by
-    have h_convex : Convex ℝ (e '' s) := hs.linear_image (F := F) e
+    have h_convex : Convex 𝕜 (e '' s) := hs.linear_image (F := F) e
     rw [← Set.image_subset_image_iff (toWeakSpace 𝕜 F).injective, h_convex.toWeakSpace_closure 𝕜]
     simpa only [Set.image_image, ← hs.toWeakSpace_closure 𝕜, LinearEquiv.symm_apply_apply]
       using he'.continuousOn.image_closure (s := toWeakSpace 𝕜 E '' s)
@@ -89,7 +87,7 @@ on convex sets.
 
 The hypotheses hold automatically for `e := toWeakSpace 𝕜 E`, see `Convex.toWeakSpace_closure`.
 -/
-theorem LinearEquiv.image_closure_of_convex {s : Set E} (hs : Convex ℝ s) (e : E ≃ₗ[𝕜] F)
+theorem LinearEquiv.image_closure_of_convex {s : Set E} (hs : Convex 𝕜 s) (e : E ≃ₗ[𝕜] F)
     (he₁ : ∀ f : StrongDual 𝕜 F, Continuous (e.dualMap f))
     (he₂ : ∀ f : StrongDual 𝕜 E, Continuous (e.symm.dualMap f)) :
     e '' (closure s) = closure (e '' s) := by
@@ -105,7 +103,7 @@ on convex sets.
 
 The hypotheses hold automatically for `e := toWeakSpace 𝕜 E`, see `Convex.toWeakSpace_closure`.
 -/
-theorem LinearEquiv.image_closure_of_convex' {s : Set E} (hs : Convex ℝ s) (e : E ≃ₗ[𝕜] F)
+theorem LinearEquiv.image_closure_of_convex' {s : Set E} (hs : Convex 𝕜 s) (e : E ≃ₗ[𝕜] F)
     (e_dual : StrongDual 𝕜 F ≃ StrongDual 𝕜 E)
     (he : ∀ f : StrongDual 𝕜 F, (e_dual f : E →ₗ[𝕜] 𝕜) = e.dualMap f) :
     e '' (closure s) = closure (e '' s) := by
