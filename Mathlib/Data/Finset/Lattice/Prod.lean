@@ -24,7 +24,6 @@ namespace Finset
 
 section Sup
 
--- TODO: define with just `[Bot α]` where some lemmas hold without requiring `[OrderBot α]`
 variable [SemilatticeSup α] [OrderBot α]
 
 /-- See also `Finset.product_biUnion`. -/

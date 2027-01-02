@@ -238,7 +238,7 @@ theorem inv_insert (a : α) (s : Finset α) : (insert a s)⁻¹ = insert a⁻¹ 
   image_insert _ _ _
 
 @[to_additive (attr := simp)]
-lemma sup_inv [SemilatticeSup β] [OrderBot β] (s : Finset α) (f : α → β) :
+lemma sup_inv [SemilatticeSup β] [Bot β] (s : Finset α) (f : α → β) :
     sup s⁻¹ f = sup s (f ·⁻¹) :=
   sup_image ..
 
