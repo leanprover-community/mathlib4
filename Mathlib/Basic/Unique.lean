@@ -154,6 +154,20 @@ theorem subsingleton_iff_isEmpty_or_unique (α : Sort u) :
 
 variable {α : Sort*}
 
+@[simp, push]
+theorem Prod.default_def {α β} [Unique α] [Unique β] : (default : (α × β)) = ⟨default, default⟩ :=
+  rfl
+
+@[simp, push]
+theorem PProd.default_def {α β} [Unique α] [Unique β] : (default : (α ×' β)) = ⟨default, default⟩ :=
+  rfl
+
+instance Prod.unique {α β} [Unique α] [Unique β] : Unique (α × β) where
+  uniq := fun _ ↦ Prod.ext (Unique.eq_default _) (Unique.eq_default _)
+
+instance PProd.unique {α β} [Unique α] [Unique β] : Unique (α ×' β) where
+  uniq := fun _ ↦ PProd.ext (Unique.eq_default _) (Unique.eq_default _)
+
 @[simp, push ←]
 theorem Pi.default_def {β : α → Sort v} [∀ a, Inhabited (β a)] :
     @default (∀ a, β a) _ = fun a : α ↦ @default (β a) _ :=
@@ -181,6 +195,22 @@ theorem eq_const_of_unique {β : Sort*} [Unique α] (f : α → β) : f = Functi
 theorem heq_const_of_unique [Unique α] {β : α → Sort v} (f : ∀ a, β a) :
     f ≍ Function.const α (f default) :=
   (Function.hfunext rfl) fun i _ _ ↦ by rw [Subsingleton.elim i default]; rfl
+
+instance Sum.unique_left {α β} [Unique α] [IsEmpty β] : Unique (α ⊕ β) where
+  default := .inl default
+  uniq := Sum.rec (fun _ ↦ by congr; exact (Unique.eq_default _)) isEmptyElim
+
+instance Sum.unique_right {α β} [IsEmpty α] [Unique β] : Unique (α ⊕ β) where
+  default := .inr default
+  uniq := Sum.rec isEmptyElim (fun _ ↦ by congr; exact (Unique.eq_default _))
+
+instance PSum.unique_left {α β} [Unique α] [IsEmpty β] : Unique (α ⊕' β) where
+  default := .inl default
+  uniq := PSum.rec (fun _ ↦ by congr; exact (Unique.eq_default _)) isEmptyElim
+
+instance PSum.unique_right {α β} [IsEmpty α] [Unique β] : Unique (α ⊕' β) where
+  default := .inr default
+  uniq := PSum.rec isEmptyElim (fun _ ↦ by congr; exact (Unique.eq_default _))
 
 namespace Function
 
