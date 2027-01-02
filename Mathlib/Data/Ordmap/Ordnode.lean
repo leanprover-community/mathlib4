@@ -1111,7 +1111,7 @@ alter f 1 {1, 2, 3} = {2, 3}     if f 1 = none
 ```
 -/
 def alter (f : Option α → Option α) (x : α) : Ordnode α → Ordnode α
-  | nil => Option.recOn (f none) nil Ordnode.singleton
+  | nil => (f none).elim nil Ordnode.singleton
   | _t@(node sz l y r) =>
     match cmpLE x y with
     | Ordering.lt => balance (alter f x l) y r
