@@ -427,10 +427,12 @@ theorem cycleIcc_of_le_of_le (hik : i ≤ k) (hkj : k ≤ j) [NeZero n] :
 theorem cycleIcc_of_ge_of_lt (hik : i ≤ k) (hkj : k < j) [NeZero n] : (cycleIcc i j) k = k + 1 := by
   simp [cycleIcc_of_le_of_le hik (le_of_lt hkj), Fin.ne_of_lt hkj]
 
-theorem cycleIcc_of_last (hij : i ≤ j) [NeZero n] : (cycleIcc i j) j = i := by
+theorem cycleIcc_of_last (hij : i ≤ j) : (cycleIcc i j) j = i := by
+  have : NeZero n := ⟨i.pos.ne'⟩
   simp [cycleIcc_of_le_of_le hij (ge_of_eq rfl)]
 
-theorem cycleIcc_eq [NeZero n] : cycleIcc i i = 1 := by
+theorem cycleIcc_eq : cycleIcc i i = 1 := by
+  have : NeZero n := ⟨i.pos.ne'⟩
   ext k
   simp only [Perm.coe_one, id_eq]
   rcases lt_trichotomy k i with ch | ch | ch
@@ -439,7 +441,7 @@ theorem cycleIcc_eq [NeZero n] : cycleIcc i i = 1 := by
   · simp [-cycleIcc_def_le, cycleIcc_of_gt, ch]
 
 @[simp]
-theorem cycleIcc_ge (hij : i ≤ j) [NeZero n] : cycleIcc j i = 1 := by
+theorem cycleIcc_ge (hij : i ≤ j) : cycleIcc j i = 1 := by
   rcases Fin.lt_or_eq_of_le hij with hij | hij
   · simp [hij]
   · rw [hij, ← cycleIcc_eq]
@@ -464,7 +466,7 @@ theorem cycleType_cycleIcc_of_lt (hij : i < j) :
   simpa [le_of_lt hij, cycleType_cycleRange (castLT_sub_nezero hij)] using sub_val_of_le
     (le_of_lt hij)
 
-theorem cycleType_cycleIcc_of_ge (hij : i ≤ j) [NeZero n] : Perm.cycleType (cycleIcc j i) = ∅ := by
+theorem cycleType_cycleIcc_of_ge (hij : i ≤ j) : Perm.cycleType (cycleIcc j i) = ∅ := by
   simpa using cycleIcc_ge hij
 
 theorem cycleIcc_zero_eq_cycleRange (i : Fin n) [NeZero n] : cycleIcc 0 i = cycleRange i := by
@@ -479,8 +481,9 @@ theorem cycleIcc_comp_succAbove {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j) :
   grind [cycleIcc_of_lt, succAbove_of_castSucc_lt, cycleIcc_of_ge_of_lt,
     succAbove_of_le_castSucc, coeSucc_eq_succ, cycleIcc_of_gt]
 
-theorem cycleIcc.trans [NeZero n] (hij : i ≤ j) (hjk : j ≤ k) :
+theorem cycleIcc.trans (hij : i ≤ j) (hjk : j ≤ k) :
     (cycleIcc i j) ∘ (cycleIcc j k) = (cycleIcc i k) := by
+  have : NeZero n := ⟨i.pos.ne'⟩
   ext x
   rcases lt_or_ge x i with ch | ch
   · simp [cycleIcc_of_lt (lt_of_lt_of_le ch hij), cycleIcc_of_lt ch]
@@ -494,11 +497,11 @@ theorem cycleIcc.trans [NeZero n] (hij : i ≤ j) (hjk : j ≤ k) :
     · exact val_eq_of_eq (cycleIcc_of_last hij)
     · simp [cycleIcc_of_gt (lt_of_le_of_lt ch2 (lt_add_one_of_succ_lt (by lia)))]
 
-theorem cycleIcc.trans_left_one [NeZero n] (hij : i ≤ j) :
+theorem cycleIcc.trans_left_one (hij : i ≤ j) :
     (cycleIcc j i) ∘ (cycleIcc i k) = cycleIcc i k := by
   simp [hij]
 
-theorem cycleIcc.trans_right_one [NeZero n] (hjk : j ≤ k) :
+theorem cycleIcc.trans_right_one (hjk : j ≤ k) :
     (cycleIcc i k) ∘ (cycleIcc k j) = cycleIcc i k := by
   simp [hjk]
 
