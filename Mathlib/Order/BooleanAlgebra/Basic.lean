@@ -667,3 +667,15 @@ protected abbrev booleanAlgebra [BooleanAlgebra β] : BooleanAlgebra α := by
 end Equiv
 
 end lift
+
+namespace ULift
+
+instance [GeneralizedBooleanAlgebra α] : GeneralizedBooleanAlgebra (ULift.{v} α) :=
+  ULift.down_injective.generalizedBooleanAlgebra _ down_le down_lt down_sup down_inf down_bot
+    down_sdiff
+
+instance [BooleanAlgebra α] : BooleanAlgebra (ULift.{v} α) :=
+  ULift.down_injective.booleanAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_compl down_sdiff down_himp
+
+end ULift

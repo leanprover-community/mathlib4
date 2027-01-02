@@ -18,6 +18,9 @@ public section
 
 namespace ULift
 
+to_dual_name_hint Compl HNot
+to_dual_name_hint SDiff HImp
+
 universe v u
 
 variable {α : Type u}
@@ -52,15 +55,23 @@ theorem up_sup [Max α] (a b : α) : up (a ⊔ b) = up a ⊔ up b := rfl
 @[to_dual (attr := simp)]
 theorem down_sup [Max α] (a b : ULift α) : down (a ⊔ b) = down a ⊔ down b := rfl
 
+@[to_dual]
 instance [SDiff α] : SDiff (ULift.{v} α) where sdiff x y := up <| x.down \ y.down
 
-@[simp] theorem up_sdiff [SDiff α] (a b : α) : up (a \ b) = up a \ up b := rfl
-@[simp] theorem down_sdiff [SDiff α] (a b : ULift α) : down (a \ b) = down a \ down b := rfl
+@[to_dual (reorder := a b) (attr := simp)]
+theorem up_sdiff [SDiff α] (a b : α) : up (a \ b) = up a \ up b := rfl
 
+@[to_dual (reorder := a b) (attr := simp)]
+theorem down_sdiff [SDiff α] (a b : ULift α) : down (a \ b) = down a \ down b := rfl
+
+@[to_dual]
 instance [Compl α] : Compl (ULift.{v} α) where compl x := up <| x.downᶜ
 
-@[simp] theorem up_compl [Compl α] (a : α) : up (aᶜ) = (up a)ᶜ := rfl
-@[simp] theorem down_compl [Compl α] (a : ULift α) : down aᶜ = (down a)ᶜ := rfl
+@[to_dual (attr := simp)]
+theorem up_compl [Compl α] (a : α) : up (aᶜ) = (up a)ᶜ := rfl
+
+@[to_dual (attr := simp)]
+theorem down_compl [Compl α] (a : ULift α) : down aᶜ = (down a)ᶜ := rfl
 
 instance [Ord α] [inst : Std.OrientedOrd α] : Std.OrientedOrd (ULift.{v} α) where
   eq_swap := inst.eq_swap
