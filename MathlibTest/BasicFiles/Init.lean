@@ -41,6 +41,10 @@ run_cmd ImportGraph.Shake.logAllMinImports #[]; ImportGraph.Shake.resetMinImport
 
 proof_wanted please_prove_this : True
 
+#guard_msgs in
+@[going_private (since := "2026-12-31")]
+public theorem test_going_private : True := trivial
+
 -- Guard against the shake tool modifying our imports
 /-- info: [public import Init, public meta import Init, import Mathlib.Init] -/
 #guard_msgs in
