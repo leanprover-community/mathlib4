@@ -57,7 +57,7 @@ theorem mem_map_C_of_forall_coeff_mem (hI : I.FG) (hf : ∀ m : σ →₀ ℕ, p
   obtain ⟨g, hg⟩ : ∃ g : S → MvPowerSeries σ R,
       ∀ m, p.coeff m = ∑ a ∈ S.attach, (g a).coeff m * a.val := by
     choose r hr using this
-    exact ⟨fun a m => r m a, hr⟩
+    exact ⟨fun a ↦ mk fun m ↦ r m a, hr⟩
   have h_sum : p = ∑ a ∈ S.attach, g a * C a.val := by
     simp [MvPowerSeries.ext_iff, hg]
   rw [← hS, h_sum]
