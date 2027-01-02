@@ -234,6 +234,10 @@ theorem subst_coe (p : MvPolynomial σ R) :
   let : UniformSpace S := ⊥
   rw [subst_eq_eval₂, eval₂_coe, MvPolynomial.aeval_def]
 
+@[simp]
+theorem zero_subst : (0 : MvPowerSeries σ R).subst a = 0 := by
+  simpa using subst_coe (R := R) (a := a) 0
+
 variable {a : σ → MvPowerSeries τ S}
 
 /-- For `HasSubst a`, `MvPowerSeries.subst` is an algebra morphism. -/
@@ -485,7 +489,7 @@ theorem HasSubst.comp (ha : HasSubst a) (hb : HasSubst b) :
     let : UniformSpace T := ⊥
     rw [← coeff_zero_iff]
     apply Filter.Tendsto.comp _ (ha.hasEval.tendsto_zero)
-    simpa [← map_zero (substAlgHom (R := S) hb)] using! (continuous_subst hb).continuousAt
+    simpa using (continuous_subst (R := S) hb).tendsto 0
 
 theorem substAlgHom_comp_substAlgHom (ha : HasSubst a) (hb : HasSubst b) :
     ((substAlgHom hb).restrictScalars R).comp (substAlgHom ha) = substAlgHom (ha.comp hb) := by
@@ -507,6 +511,14 @@ theorem subst_comp_subst (ha : HasSubst a) (hb : HasSubst b) :
 theorem subst_comp_subst_apply (ha : HasSubst a) (hb : HasSubst b) (f : MvPowerSeries σ R) :
     subst b (subst a f) = subst (fun s ↦ subst b (a s)) f :=
   congr($(subst_comp_subst (R := R) ha hb) f)
+
+theorem subst_pair_subst (f : MvPowerSeries (Fin 2 × σ) R) {x y : σ → MvPowerSeries τ S}
+    (hx : HasSubst x) (hy : HasSubst y) (hb : HasSubst b) :
+    (f.subst (Function.uncurry ![x, y])).subst b =
+      f.subst (Function.uncurry ![fun i ↦ (x i).subst b, fun i ↦ (y i).subst b]) := by
+  rw [subst_comp_subst_apply (hx.pair hy) hb f]
+  congr! 2 with ⟨i, s⟩
+  fin_cases i <;> rfl
 
 section
 
