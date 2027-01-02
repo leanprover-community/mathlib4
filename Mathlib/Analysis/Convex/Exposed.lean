@@ -188,6 +188,12 @@ theorem exposedPoints_subset : A.exposedPoints 𝕜 ⊆ A := fun _ hx => hx.1
 theorem exposedPoints_empty : (∅ : Set E).exposedPoints 𝕜 = ∅ :=
   subset_empty_iff.1 exposedPoints_subset
 
+/-- In a space with at most one point, every point of a set is exposed. -/
+@[nontriviality]
+theorem Set.exposedPoints_eq_self [Subsingleton E] (A : Set E) : A.exposedPoints 𝕜 = A :=
+  exposedPoints_subset.antisymm fun _ hx ↦
+    ⟨hx, 0, fun _ _ ↦ ⟨le_rfl, fun _ ↦ Subsingleton.elim _ _⟩⟩
+
 /-- Exposed points exactly correspond to exposed singletons. -/
 theorem mem_exposedPoints_iff_exposed_singleton : x ∈ A.exposedPoints 𝕜 ↔ IsExposed 𝕜 A {x} := by
   use fun ⟨hxA, l, hl⟩ _ =>
