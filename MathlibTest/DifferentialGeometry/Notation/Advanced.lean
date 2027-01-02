@@ -338,6 +338,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `M` among local instances.
 [Elab.DiffGeo.MDiff] ✅️ Manifold
+  [Elab.DiffGeo.MDiff] `M` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²²`
   [Elab.DiffGeo.MDiff] Found model: `I`
@@ -352,6 +353,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `ContinuousLinearMap id' E'' E'''` among local instances.
 [Elab.DiffGeo.MDiff] 💥️ Manifold
+  [Elab.DiffGeo.MDiff] `ContinuousLinearMap id' E'' E'''` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H' M'`
   [Elab.DiffGeo.MDiff] Failed with error:
@@ -443,6 +445,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `M` among local instances.
 [Elab.DiffGeo.MDiff] ✅️ Manifold
+  [Elab.DiffGeo.MDiff] `M` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²⁵`
   [Elab.DiffGeo.MDiff] Found model: `I`
@@ -457,6 +460,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `ContinuousLinearMap σ E'' E''''` among local instances.
 [Elab.DiffGeo.MDiff] 💥️ Manifold
+  [Elab.DiffGeo.MDiff] `ContinuousLinearMap σ E'' E''''` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H' M'`
   [Elab.DiffGeo.MDiff] Failed with error:
@@ -685,6 +689,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `↑(Set.Icc x y)`
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find a `NormedSpace` structure on `↑(Set.Icc x y)` among local instances.
 [Elab.DiffGeo.MDiff] 💥️ Manifold
+  [Elab.DiffGeo.MDiff] `↑(Set.Icc x y)` is not a quotient by a group action
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H' M'`
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H N`

@@ -37,7 +37,7 @@ smooth manifold, smooth action, quotient manifold
 
 public noncomputable section
 
-open scoped ContDiff
+open scoped ContDiff Manifold
 
 namespace MulAction
 
