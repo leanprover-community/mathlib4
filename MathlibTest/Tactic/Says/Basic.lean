@@ -112,3 +112,22 @@ info: Try this:
 #guard_msgs in
 example : P := by
   aesop? says
+
+-- Check that verification runs the left-hand tactic without keeping its state or proof term,
+-- so that `says.verify true` executes the right-hand tactic just like `says.verify false`.
+set_option says.no_verify_in_CI true in
+def verifyFalseVal : Nat := by
+  (run_tac do
+    Lean.Meta.Tactic.TryThis.addSuggestion (← Lean.getRef)
+      (← `(Lean.Parser.Tactic.tacticSeq| exact 2))
+    Lean.Elab.Tactic.evalTactic (← `(tactic| exact 1))) says exact 2
+
+set_option says.verify true in
+def verifyTrueVal : Nat := by
+  (run_tac do
+    Lean.Meta.Tactic.TryThis.addSuggestion (← Lean.getRef)
+      (← `(Lean.Parser.Tactic.tacticSeq| exact 2))
+    Lean.Elab.Tactic.evalTactic (← `(tactic| exact 1))) says exact 2
+
+example : verifyTrueVal = 2 := rfl
+example : verifyFalseVal = verifyTrueVal := rfl

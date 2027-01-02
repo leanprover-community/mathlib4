@@ -74,6 +74,28 @@ def evalTacticCapturingTryThis (tac : TSyntax `tactic) : TacticM (TSyntax ``tact
     | .error err => throwError m!"Failed to parse 'Try this:' suggestion: {s}\n{err}"
 
 /--
+Run `x` without keeping any state changes, including name generators, caches, recorded
+dependencies, and info state, so that verifying `tac₁` in CI leaves the exact same elaboration
+state as a non-CI build before `tac₂` runs.
+-/
+private def withoutModifyingFullState {α : Type} (x : TacticM α) : TacticM α := do
+  let coreSt ← getThe Core.State
+  let metaSt ← getThe Meta.State
+  try
+    withoutModifyingState x
+  finally
+    modifyThe Core.State fun s =>
+      { s with
+        nextMacroScope := coreSt.nextMacroScope
+        ngen := coreSt.ngen
+        auxDeclNGen := coreSt.auxDeclNGen
+        cache := coreSt.cache
+        recordedDeps := coreSt.recordedDeps
+        infoState := coreSt.infoState }
+    modifyThe Meta.State fun s =>
+      { s with cache := metaSt.cache, diag := metaSt.diag }
+
+/--
 `tac₁ says tac₂` runs `tac₂`. In CI it also runs `tac₁` and validates that `tac₁` produces
 a "Try this: `tac₂`" message. Use `set_option says.verify true` to enable the validation step on
 your own machine.
@@ -90,21 +112,19 @@ elab_rules : tactic
   | `(tactic| $tac:tactic says%$tk $[$result:tacticSeq]?) => do
   let verify := says.verify.get (← getOptions) ||
     !says.no_verify_in_CI.get (← getOptions) && (← IO.getEnv "CI").isSome
-  match result, verify with
-  | some _, true
-  | none, _ =>
+  match result with
+  | some r =>
+    if verify then
+      let stx ← withoutModifyingFullState <| evalTacticCapturingTryThis tac
+      let stx' := (← Lean.PrettyPrinter.ppTactic ⟨Syntax.stripPos stx⟩).pretty
+      let r' := (← Lean.PrettyPrinter.ppTactic ⟨Syntax.stripPos r⟩).pretty
+      if stx' != r' then
+        throwError m!"Tactic `{tac}` produced `{stx'}`,\nbut was expecting it to produce `{r'}`!"
+          ++ m!"\n\nYou can reproduce this error locally using `set_option says.verify true`."
+    evalTactic r
+  | none =>
     let stx ← evalTacticCapturingTryThis tac
-    match result with
-    | some r =>
-        let stx' := (← Lean.PrettyPrinter.ppTactic ⟨Syntax.stripPos stx⟩).pretty
-        let r' := (← Lean.PrettyPrinter.ppTactic ⟨Syntax.stripPos r⟩).pretty
-        if stx' != r' then
-          throwError m!"Tactic `{tac}` produced `{stx'}`,\nbut was expecting it to produce `{r'}`!"
-            ++ m!"\n\nYou can reproduce this error locally using `set_option says.verify true`."
-    | none =>
     addSuggestion tk (← `(tactic| $tac says $stx)) (origSpan? := (← `(tactic| $tac says)))
-  | some result, false =>
-    evalTactic result
 
 initialize Batteries.Linter.UnreachableTactic.addIgnoreTacticKind `Mathlib.Tactic.Says.says
 
