@@ -255,7 +255,19 @@ theorem nested_le_max (a b : β) :
     (if (if a ≤ b then b else a) ≤ b then b else a) =
       (if (if a ≤ b then b else a) ≤ b then b else a) := rfl
 
+example (a b : β) :
+    (if b ≤ (if b ≤ a then b else a) then b else a) =
+      (if b ≤ (if b ≤ a then b else a) then b else a) :=
+  nested_le_min a b
+
 end
+
+private theorem private_boundary_proof {p : Prop} (hp : p) : p := hp
+
+@[to_dual ge_via_private]
+theorem le_via_private (a b : α) (h : a ≤ b) : a ≤ b := private_boundary_proof h
+
+example (a b : α) (h : b ≤ a) : b ≤ a := ge_via_private a b h
 
 -- The arguments to `h` have been introduced, and swapped:
 /--

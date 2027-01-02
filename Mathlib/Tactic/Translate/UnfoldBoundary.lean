@@ -118,7 +118,13 @@ def mkCast (b : UnfoldBoundaries) (e expectedType : Expr) : SimpM Expr := do
 /-- Create the application `.app f a`, inserting some casts if necessary. -/
 def mkAppWithCast (b : UnfoldBoundaries) (f a : Expr) : SimpM Expr :=
   try
-    checkApp f a
+    try
+      checkApp f a
+    catch _ =>
+      -- Unfolding inserted casts can expose applications of the blocked type aliases.
+      withCanUnfoldPred (fun _ i => return !(b.unfolds.contains i.name ||
+          b.casts.contains i.name || b.insertionFuns.contains i.name)) do
+        checkApp f a
     return f.app a
   catch _ =>
     let f ← unfoldConsts b f
@@ -138,18 +144,36 @@ public def UnfoldBoundaries.cast (b : UnfoldBoundaries) (e expectedType : Expr) 
 /--
 Modify `e` so that it is well typed if the constants in `b` cannot be unfolded.
 
-Note: it may be that `e` contains some constant whose type is not well typed in this setting.
-We don't make an effort to replace such constants.
-It seems that this approximation works well enough.
+If an expected type is provided, also cast the result to that type.
+On a mismatch, retry after unfolding visible definitions and proofs whose types need repair
+and any auxiliaries selected by `unfoldAux`.
 -/
-public def UnfoldBoundaries.insertBoundaries (b : UnfoldBoundaries) (e : Expr) (attr : Name) :
+public def UnfoldBoundaries.insertBoundaries (b : UnfoldBoundaries) (e : Expr) (attr : Name)
+    (expectedType? : Option Expr := none) (unfoldAux : Name → Bool := fun _ => false) :
     MetaM Expr :=
-  run b <| Meta.transform e (post := fun e ↦ e.withApp fun f args =>
-    try
-      return .done <| ← args.foldlM (mkAppWithCast b) f
-    catch ex =>
-      throwError "@[{attr}] failed to insert a cast to make `{f}` applied to `{args.toList}` \
-        well typed\n\n{ex.toMessageData}")
+  run b do
+    let post (e : Expr) : SimpM TransformStep := e.withApp fun f args =>
+      try
+        return .done <| ← args.foldlM (mkAppWithCast b) f
+      catch ex =>
+        throwError "@[{attr}] failed to insert a cast to make `{f}` applied to `{args.toList}` \
+          well typed\n\n{ex.toMessageData}"
+    let e ← try
+      let e ← Meta.transform e (post := post)
+      let some expectedType := expectedType? | return e
+      return ← b.cast e expectedType attr
+    catch _ =>
+      Meta.transform e (post := post) (pre := fun e => do
+        let .const c _ := e | return .continue
+        if b.unfolds.contains c || b.casts.contains c || b.insertionFuns.contains c then
+          return .continue
+        let some info := (← getEnv).find? c | return .continue
+        unless info.hasValue (allowOpaque := info.isTheorem) do return .continue
+        if !unfoldAux c && (← isTypeCorrect (← inferType e)) then return .continue
+        let some body ← delta? e (allowOpaque := info.isTheorem) | return .continue
+        return .visit body)
+    let some expectedType := expectedType? | return e
+    b.cast e expectedType attr
 
 /-- Unfold all of the auxiliary functions that were inserted as unfold boundaries. -/
 public def UnfoldBoundaries.unfoldInsertions (e : Expr) (b : UnfoldBoundaries) : CoreM Expr :=
