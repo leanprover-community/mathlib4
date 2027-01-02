@@ -254,7 +254,7 @@ instance [ContMDiffInv₀ I 2 G] : ContMDiffInv₀ I 1 G :=
 
 variable [ContMDiffInv₀ I n G]
 
-theorem contMDiffAt_inv₀ {x : G} (hx : x ≠ 0) : ContMDiffAt I I n (fun y ↦ y⁻¹) x :=
+theorem contMDiffAt_inv₀ {x : G} (hx : x ≠ 0) : CMDiffAt n (fun y : G ↦ y⁻¹) x :=
   ContMDiffInv₀.contMDiffAt_inv₀ hx
 
 include I n in

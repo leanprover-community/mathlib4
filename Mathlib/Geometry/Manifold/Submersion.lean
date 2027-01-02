@@ -372,7 +372,7 @@ in particular on an open neighbourhood of `x`.
 Prefer using `IsSubmersionAtOfComplement.contMDiffAt` instead.
 -/
 theorem contMDiffOn (h : IsSubmersionAtOfComplement F I J n f x) :
-    ContMDiffOn I J n f h.domChart.source := by
+    CMDiff[h.domChart.source] n f := by
   rw [← contMDiffOn_writtenInExtend_iff h.domChart_mem_maximalAtlas
     h.codChart_mem_maximalAtlas le_rfl h.mapsto_domChart_source_codChart_source,
     ← h.domChart.extend_target_eq_image_source]

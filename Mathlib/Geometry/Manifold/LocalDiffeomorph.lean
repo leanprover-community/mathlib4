@@ -425,7 +425,7 @@ is a linear equivalence. -/
     rw [← mfderiv_id, hf.localInverse_eventuallyEq_right.symm.mfderiv_eq]
     -- We need to rewrite the base point hf.localInverse (f x) = x twice,
     -- in the differentiability hypothesis and for applying the chain rule.
-    have hf' : MDifferentiableAt I J f (hf.localInverse (f x)) := by
+    have hf' : MDiffAt f (hf.localInverse (f x)) := by
       rw [hf.localInverse_left_inv hf.localInverse_mem_target]
       exact hf.mdifferentiableAt hn
     rw [mfderiv_comp _ hf' (hf.mdifferentiableAt_localInverse hn),
@@ -442,7 +442,7 @@ lemma IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe
     hf.mfderivToContinuousLinearEquiv hn = mfderiv% f x := rfl
 
 lemma IsLocalDiffeomorphAt.isInvertible_mfderiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
-    (mfderiv I J f x).IsInvertible :=
+    (mfderiv% f x).IsInvertible :=
   ⟨hf.mfderivToContinuousLinearEquiv hn, by simp⟩
 
 /-- Each differential of a `C^n` diffeomorphism of Banach manifolds (`n ≠ 0`)
@@ -456,7 +456,7 @@ lemma Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ : M ≃ₘ^n⟮I, J⟯ 
     Φ.mfderivToContinuousLinearEquiv hn x = mfderiv% Φ x := by rfl
 
 lemma Diffeomorph.isInvertible_mfderiv (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
-    (mfderiv I J Φ x).IsInvertible :=
+    (mfderiv% Φ x).IsInvertible :=
   (Φ.isLocalDiffeomorph x).isInvertible_mfderiv hn
 
 /-- If `f` is a `C^n` local diffeomorphism of Banach manifolds (`n ≠ 0`),
@@ -472,7 +472,7 @@ lemma IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe
   (hf x).mfderivToContinuousLinearEquiv_coe hn
 
 lemma IsLocalDiffeomorph.isInvertible_mfderiv (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x) :
-    (mfderiv I J f x).IsInvertible :=
+    (mfderiv% f x).IsInvertible :=
   (hf x).isInvertible_mfderiv hn
 
 end Differential

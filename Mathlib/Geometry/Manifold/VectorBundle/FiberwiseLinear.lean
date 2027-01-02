@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
+import Mathlib.Geometry.Manifold.Notation
+
 /-! # The groupoid of `C^n`, fiberwise-linear maps
 
 This file contains preliminaries for the definition of a `C^n` vector bundle: an associated
@@ -107,14 +109,14 @@ theorem ContMDiffFiberwiseLinear.locality_aux₁
     (n : ℕ∞ω) (e : OpenPartialHomeomorph (B × F) (B × F))
     (h : ∀ p ∈ e.source, ∃ s : Set (B × F), IsOpen s ∧ p ∈ s ∧
       ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u)
-        (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
-        (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
+        (hφ : CMDiff[u] n (fun x => (φ x : F →L[𝕜] F)))
+        (h2φ : CMDiff[u] n (fun x => ((φ x).symm : F →L[𝕜] F))),
           (e.restr s).EqOnSource
             (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn)) :
     ∃ U : Set B, e.source = U ×ˢ univ ∧ ∀ x ∈ U,
         ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u) (_huU : u ⊆ U) (_hux : x ∈ u),
-          ∃ (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
-            (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
+          ∃ (hφ : CMDiff[u] n (fun x => (φ x : F →L[𝕜] F)))
+            (h2φ : CMDiff[u] n (fun x => ((φ x).symm : F →L[𝕜] F))),
             (e.restr (u ×ˢ univ)).EqOnSource
               (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn) := by
   rw [SetCoe.forall'] at h
@@ -163,13 +165,13 @@ theorem ContMDiffFiberwiseLinear.locality_aux₂
     (hU : e.source = U ×ˢ univ)
     (h : ∀ x ∈ U,
       ∃ (φ : B → F ≃L[𝕜] F) (u : Set B) (hu : IsOpen u) (_hUu : u ⊆ U) (_hux : x ∈ u)
-        (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x : F →L[𝕜] F)) u)
-        (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((φ x).symm : F →L[𝕜] F)) u),
+        (hφ : CMDiff[u] n (fun x => (φ x : F →L[𝕜] F)))
+        (h2φ : CMDiff[u] n (fun x => ((φ x).symm : F →L[𝕜] F))),
           (e.restr (u ×ˢ univ)).EqOnSource
             (FiberwiseLinear.openPartialHomeomorph φ hu hφ.continuousOn h2φ.continuousOn)) :
-    ∃ (Φ : B → F ≃L[𝕜] F) (U : Set B) (hU₀ : IsOpen U) (hΦ :
-      ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (Φ x : F →L[𝕜] F)) U) (h2Φ :
-      ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => ((Φ x).symm : F →L[𝕜] F)) U),
+    ∃ (Φ : B → F ≃L[𝕜] F) (U : Set B) (hU₀ : IsOpen U)
+      (hΦ : CMDiff[U] n (fun x => (Φ x : F →L[𝕜] F)))
+      (h2Φ : CMDiff[U] n (fun x => ((Φ x).symm : F →L[𝕜] F))),
       e.EqOnSource
       (FiberwiseLinear.openPartialHomeomorph Φ hU₀ hΦ.continuousOn h2Φ.continuousOn) := by
   classical
@@ -201,14 +203,14 @@ theorem ContMDiffFiberwiseLinear.locality_aux₂
     intro x y hyu
     refine (hΦ y (hUu x hyu)).trans ?_
     exact iUnionLift_mk ⟨y, hyu⟩ _
-  have hΦ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun y => (Φ y : F →L[𝕜] F)) U := by
+  have hΦ : CMDiff[U] n (fun y => (Φ y : F →L[𝕜] F)) := by
     apply contMDiffOn_of_locally_contMDiffOn
     intro x hx
     refine ⟨u ⟨x, hx⟩, hu ⟨x, hx⟩, hux _, ?_⟩
     refine (ContMDiffOn.congr (hφ ⟨x, hx⟩) ?_).mono inter_subset_right
     intro y hy
     rw [hΦφ ⟨x, hx⟩ y hy]
-  have h2Φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun y => ((Φ y).symm : F →L[𝕜] F)) U := by
+  have h2Φ : CMDiff[U] n (fun y => ((Φ y).symm : F →L[𝕜] F)) := by
     apply contMDiffOn_of_locally_contMDiffOn
     intro x hx
     refine ⟨u ⟨x, hx⟩, hu ⟨x, hx⟩, hux _, ?_⟩
@@ -227,13 +229,13 @@ theorem ContMDiffFiberwiseLinear.locality_aux₂
 -- in `contMDiffFiberwiseLinear` are quite slow, even with this change)
 private theorem mem_aux {e : OpenPartialHomeomorph (B × F) (B × F)} {n : ℕ∞ω} :
     (e ∈ ⋃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
-      (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
-      (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
+      (hφ : CMDiff[U] n (fun x => φ x : B → F →L[𝕜] F))
+      (h2φ : CMDiff[U] n (fun x => (φ x).symm : B → F →L[𝕜] F)),
         {e | e.EqOnSource (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn
           h2φ.continuousOn)}) ↔
       ∃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
-        (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
-        (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
+        (hφ : CMDiff[U] n (fun x => φ x : B → F →L[𝕜] F))
+        (h2φ : CMDiff[U] n (fun x => (φ x).symm : B → F →L[𝕜] F)),
           e.EqOnSource
             (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn) := by
   simp only [mem_iUnion, mem_ofPred_eq]
@@ -247,8 +249,8 @@ to the vector bundle belong to this groupoid. -/
 def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
   members :=
     ⋃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
-      (hφ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U)
-      (h2φ : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
+      (hφ : CMDiff[U] n (fun x => φ x : B → F →L[𝕜] F))
+      (h2φ : CMDiff[U] n (fun x => (φ x).symm : B → F →L[𝕜] F)),
         {e | e.EqOnSource
           (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn)}
   trans' := by
@@ -256,14 +258,11 @@ def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
     rintro e e' ⟨φ, U, hU, hφ, h2φ, heφ⟩ ⟨φ', U', hU', hφ', h2φ', heφ'⟩
     refine ⟨fun b => (φ b).trans (φ' b), _, hU.inter hU', ?_, ?_,
       Setoid.trans (OpenPartialHomeomorph.EqOnSource.trans' heφ heφ') ⟨?_, ?_⟩⟩
-    · change
-        ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n
-          (fun x : B => (φ' x).toContinuousLinearMap ∘L (φ x).toContinuousLinearMap) (U ∩ U')
+    · change CMDiff[U ∩ U'] n
+        (fun x : B => (φ' x).toContinuousLinearMap ∘L (φ x).toContinuousLinearMap)
       exact (hφ'.mono inter_subset_right).clm_comp (hφ.mono inter_subset_left)
-    · change
-        ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n
-          (fun x : B => (φ x).symm.toContinuousLinearMap ∘L (φ' x).symm.toContinuousLinearMap)
-          (U ∩ U')
+    · change CMDiff[U ∩ U'] n
+        (fun x : B => (φ x).symm.toContinuousLinearMap ∘L (φ' x).symm.toContinuousLinearMap)
       exact (h2φ.mono inter_subset_left).clm_comp (h2φ'.mono inter_subset_right)
     · apply FiberwiseLinear.source_trans_openPartialHomeomorph
     · rintro ⟨b, v⟩ -; apply FiberwiseLinear.trans_openPartialHomeomorph_apply
@@ -294,9 +293,9 @@ def contMDiffFiberwiseLinear (n : ℕ∞ω) : StructureGroupoid (B × F) where
 theorem mem_contMDiffFiberwiseLinear_iff {n : ℕ∞ω}
     (e : OpenPartialHomeomorph (B × F) (B × F)) :
     e ∈ contMDiffFiberwiseLinear B F IB n ↔
-      ∃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U) (hφ :
-        ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => φ x : B → F →L[𝕜] F) U) (h2φ :
-        ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x => (φ x).symm : B → F →L[𝕜] F) U),
+      ∃ (φ : B → F ≃L[𝕜] F) (U : Set B) (hU : IsOpen U)
+        (hφ : CMDiff[U] n (fun x => φ x : B → F →L[𝕜] F))
+        (h2φ : CMDiff[U] n (fun x => (φ x).symm : B → F →L[𝕜] F)),
         e.EqOnSource
         (FiberwiseLinear.openPartialHomeomorph φ hU hφ.continuousOn h2φ.continuousOn) :=
   mem_aux

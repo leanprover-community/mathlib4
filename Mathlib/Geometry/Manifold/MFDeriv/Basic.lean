@@ -1164,7 +1164,7 @@ theorem HasMFDerivAt.comp_hasMFDerivWithinAt (hg : HasMFDerivAt% g (f x) g')
   exact HasMFDerivWithinAt.comp x (hg.mono (subset_univ _)) hf subset_preimage_univ
 
 theorem MDifferentiableWithinAt.comp (hg : MDiffAt[u] g (f x)) (hf : MDiffAt[s] f x)
-    (h : s ⊆ f ⁻¹' u) : MDifferentiableWithinAt I I'' (g ∘ f) s x := by
+    (h : s ⊆ f ⁻¹' u) : MDiffAt[s] (g ∘ f) x := by
   rcases hf.prop with ⟨f', hf'⟩
   have F : HasMFDerivAt[s] f x f' := ⟨hf.continuousWithinAt, hf'⟩
   rcases hg.prop with ⟨g', hg'⟩
@@ -1183,7 +1183,7 @@ theorem MDifferentiableWithinAt.comp_of_preimage_mem_nhdsWithin
 
 theorem MDifferentiableWithinAt.comp_of_preimage_mem_nhdsWithin_of_eq
     {y : M'} (hg : MDiffAt[u] g y) (hf : MDiffAt[s] f x) (h : f ⁻¹' u ∈ 𝓝[s] x) (hy : f x = y) :
-    MDifferentiableWithinAt I I'' (g ∘ f) s x := by
+    MDiffAt[s] (g ∘ f) x := by
   subst hy; exact MDifferentiableWithinAt.comp_of_preimage_mem_nhdsWithin _ hg hf h
 
 theorem MDifferentiableAt.comp (hg : MDiffAt g (f x)) (hf : MDiffAt f x) : MDiffAt (g ∘ f) x :=
