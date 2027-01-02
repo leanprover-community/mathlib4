@@ -36,6 +36,7 @@ noncomputable def iter (j : J) : Φ.Iteration j := Classical.arbitrary _
 
 /-- Given `Φ : SuccStruct C` and a well-ordered type `J`, this
 is the functor `J ⥤ C` which gives the iterations of `Φ` indexed by `J`. -/
+@[implicit_reducible]
 noncomputable def iterationFunctor : J ⥤ C where
   obj j := (Φ.iter j).F.obj ⟨j, by simp⟩
   map f := Iteration.mapObj _ _ (leOfHom f) _ _ (leOfHom f)
@@ -47,6 +48,7 @@ noncomputable def iteration : C := colimit (Φ.iterationFunctor J)
 
 /-- The colimit cocone expressing that `Φ.iteration J` is the colimit
 of `Φ.iterationFunctor J`. -/
+@[implicit_reducible]
 noncomputable def iterationCocone : Cocone (Φ.iterationFunctor J) :=
   colimit.cocone _
 
@@ -111,7 +113,7 @@ noncomputable def ιIteration : Φ.X₀ ⟶ Φ.iteration J :=
 
 /-- The inclusion `Φ.ιIteration J` is a transfinite composition of
 shape `J` of morphisms in `Φ.prop`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def transfiniteCompositionOfShapeιIteration :
     Φ.prop.TransfiniteCompositionOfShape J (Φ.ιIteration J) where
   isoBot := Φ.iterationFunctorObjBotIso J

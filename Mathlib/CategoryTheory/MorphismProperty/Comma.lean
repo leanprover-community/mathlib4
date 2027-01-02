@@ -8,7 +8,9 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
+public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
+public import Mathlib.CategoryTheory.ObjectProperty.Small
 
 /-!
 # Subcategories of comma categories defined by morphism properties
@@ -36,6 +38,8 @@ over a base `X`. Here `Q = ⊤`.
 -/
 
 @[expose] public section
+
+universe w
 
 namespace CategoryTheory.MorphismProperty
 
@@ -134,6 +138,10 @@ def objectPropertyArrow (W : MorphismProperty T) : ObjectProperty (Arrow T) := f
 
 @[simp] lemma objectPropertyArrow_iff (Y : Arrow T) : W.objectPropertyArrow Y ↔ W Y.hom := .rfl
 
+instance (W : MorphismProperty T) [MorphismProperty.IsSmall.{w} W] :
+    ObjectProperty.Small.{w} W.objectPropertyArrow :=
+  inferInstanceAs (Small.{w} W.toSet)
+
 instance [W.RespectsIso] : W.objectPropertyArrow.IsClosedUnderIsomorphisms :=
   inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
 
@@ -144,6 +152,10 @@ def _root_.CategoryTheory.ObjectProperty.toMorphismProperty (W : ObjectProperty 
 @[simp]
 lemma _root_.CategoryTheory.ObjectProperty.toMorphismProperty_iff {W : ObjectProperty (Arrow T)}
     {X Y : T} (f : X ⟶ Y) : W.toMorphismProperty f ↔ W (Arrow.mk f) := .rfl
+
+instance (W : ObjectProperty (Arrow T)) [ObjectProperty.Small.{w} W] :
+    MorphismProperty.IsSmall.{w} W.toMorphismProperty where
+  small_toSet := by assumption
 
 instance _root_.CategoryTheory.ObjectProperty.respectsIso_toMorphismProperty
     (W : ObjectProperty (Arrow T)) [W.IsClosedUnderIsomorphisms] :

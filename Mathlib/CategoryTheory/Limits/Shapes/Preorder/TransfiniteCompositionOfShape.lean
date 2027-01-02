@@ -64,7 +64,7 @@ variable {J f} [SuccOrder J] [WellFoundedLT J] (c : TransfiniteCompositionOfShap
 
 /-- If `f` and `f'` are two isomorphic morphisms, and `f` is a transfinite composition
 of shape `J`, then `f'` also is. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofArrowIso {X' Y' : C} {f' : X' ⟶ Y'} (e : Arrow.mk f ≅ Arrow.mk f') :
     TransfiniteCompositionOfShape J f' where
   F := c.F
@@ -75,7 +75,7 @@ def ofArrowIso {X' Y' : C} {f' : X' ⟶ Y'} (e : Arrow.mk f ≅ Arrow.mk f') :
 
 /-- If `G : ComposableArrows C n`, then `G.hom : G.left ⟶ G.right` is a
 transfinite composition of shape `Fin (n + 1)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofComposableArrows {n : ℕ} (G : ComposableArrows C n) :
     TransfiniteCompositionOfShape (Fin (n + 1)) G.hom where
   F := G
@@ -86,7 +86,7 @@ def ofComposableArrows {n : ℕ} (G : ComposableArrows C n) :
 
 /-- If `f` is a transfinite composition of shape `J`, then it is
 also a transfinite composition of shape `J'` if `J' ≃o J`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofOrderIso {J' : Type w'} [LinearOrder J'] [OrderBot J']
     [SuccOrder J'] [WellFoundedLT J'] (e : J' ≃o J) :
     TransfiniteCompositionOfShape J' f where
@@ -97,7 +97,7 @@ def ofOrderIso {J' : Type w'} [LinearOrder J'] [OrderBot J']
 
 /-- If `f` is a transfinite composition of shape `J`, then `F.map f` also is
 provided `F` preserves suitable colimits. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def map (F : C ⥤ D) [PreservesWellOrderContinuousOfShape J F]
     [PreservesColimitsOfShape J F] :
     TransfiniteCompositionOfShape J (F.map f) where
@@ -111,7 +111,7 @@ noncomputable def map (F : C ⥤ D) [PreservesWellOrderContinuousOfShape J F]
 
 /-- A transfinite composition of shape `J` induces a transfinite composition
 of shape `Set.Iic j` for any `j : J`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def iic (j : J) :
     TransfiniteCompositionOfShape (Set.Iic j) (c.F.map (homOfLE bot_le : ⊥ ⟶ j)) where
   F := (Set.initialSegIic j).monotone.functor ⋙ c.F
@@ -126,7 +126,7 @@ noncomputable def iic (j : J) :
 
 /-- A transfinite composition of shape `J` induces a transfinite composition
 of shape `Set.Ici j` for any `j : J`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def ici (j : J) :
     TransfiniteCompositionOfShape (Set.Ici j) (c.incl.app j) where
   F := (Subtype.val_monotone (· ∈ Set.Ici j)).functor ⋙ c.F
