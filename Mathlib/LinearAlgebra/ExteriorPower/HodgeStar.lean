@@ -22,11 +22,11 @@ This file contains a definition of the Hodge star on exterior powers.
   positive orientation.
 * `exteriorPower.discr_mul_exteriorPower_hodgeStar_hodgeStar`: the Hodge star preserves the
   bilinear form on exterior powers up to multiplication by `B.discr vol`.
+* `exteriorPower.discr_smul_hodgeStar_hodgeStar`: for symmetric `B`, the Hodge star is an
+  involution up to the sign `(-1) ^ (k * l)` and multiplication by `B.discr vol`.
 
 ## TODO
 
-* For symmetric `B`, prove
-  `B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x`.
 * Develop further theory in the common case `B.discr vol = 1`.
 -/
 
@@ -97,6 +97,22 @@ public lemma hodgeStar_basis_exteriorPower [Nontrivial R] {ι : Type*} [LinearOr
   · subst hIJ
     simp [← mul_smul_comm, smul_smul, B.discr_mul_vol_topVector_mul_vol_topVector vol b c hc]
   · simp
+
+/-- If `B` is symmetric then:
+  `D • ★ ★ x = (-1) ^ (k * l) • x`
+where `★` is the Hodge star and `D` is the discriminant of `B` with respect to `vol`.
+
+In the case that `vol` is the volume of a basis which is orthonormal wrt `B` we have `D = ±1`, and
+for an inner product `D = 1`, recovering the familiar `★ ★ = (-1) ^ (k * l)`. -/
+public lemma discr_smul_hodgeStar_hodgeStar (hBs : B.IsSymm) (hlk : l + k = finrank R M)
+    (x : ⋀[R]^k M) :
+    B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x := by
+  refine (B.bijective_exteriorPower k hB).injective <| LinearMap.ext fun y ↦ ?_
+  rw [map_smul, map_smul, LinearMap.smul_apply, LinearMap.smul_apply,
+    exteriorPower_hodgeStar_eq_wedgePairing, wedgePairing_comm vol hlk hkl,
+    ← exteriorPower_hodgeStar_eq_wedgePairing B hB vol hkl, smul_eq_mul, smul_eq_mul,
+    mul_left_comm, discr_mul_exteriorPower_hodgeStar_hodgeStar,
+    ← (B.isSymm_exteriorPower k hBs).eq, RingHom.id_apply, mul_comm l]
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [Module.Oriented R M (Fin (finrank R M))]
 

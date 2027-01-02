@@ -43,13 +43,23 @@ abbrev wedgePairing :
     ⋀[R]^k M →ₗ[R] ⋀[R]^l M →ₗ[R] R :=
   (wedge R M k l).compr₂ (hkl ▸ vol)
 
-/-- An auxiliary lemma for `exteriorPower.wedgePairing_eq_apply_topVector_smul`. -/
+/-- An auxiliary lemma for `exteriorPower.wedgePairing_comm` and
+`exteriorPower.wedgePairing_eq_apply_topVector_smul`. -/
 private lemma apply_eqRec {N : Type*} [AddCommGroup N] [Module R N]
     (h : k = l) (f : ⋀[R]^l M →ₗ[R] N)
     {x : ⋀[R]^k M} {y : ⋀[R]^l M} (hxy : (x : ExteriorAlgebra R M) = y) :
     (h ▸ f) x = f y := by
   subst h
   exact congrArg f (Subtype.ext hxy)
+
+/-- The wedge pairing is graded-symmetric: `vol (x ∧ y) = (-1) ^ (k * l) * vol (y ∧ x)`. -/
+lemma wedgePairing_comm (hlk : l + k = finrank R M) (x : ⋀[R]^k M) (y : ⋀[R]^l M) :
+    wedgePairing vol hkl x y = (-1 : R) ^ (k * l) * wedgePairing vol hlk y x := by
+  let z : ⋀[R]^(finrank R M) M := ⟨wedge R M l k y x, hlk ▸ (wedge R M l k y x).property⟩
+  rw [wedgePairing, LinearMap.compr₂_apply, apply_eqRec hkl _ (y := ((-1 : ℤˣ) ^ (k * l)) • z)
+      (by simpa [z, mul_comm k] using mul_anticomm x y),
+    wedgePairing, LinearMap.compr₂_apply, apply_eqRec hlk _ (y := z) rfl, map_zsmul_unit]
+  simp [Units.smul_def]
 
 section Basis
 
