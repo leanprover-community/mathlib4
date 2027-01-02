@@ -256,7 +256,7 @@ protected theorem intCast_mem (n : ℤ) : (n : K) ∈ s := intCast_mem s n
 protected theorem zpow_mem {x : K} (hx : x ∈ s) (n : ℤ) : x ^ n ∈ s := zpow_mem hx n
 
 instance : Ring s :=
-  s.toSubring.toRing
+  SubringClass.toRing s
 
 instance : Div s :=
   ⟨fun x y => ⟨x / y, s.div_mem x.property y.property⟩⟩

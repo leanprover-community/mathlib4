@@ -649,7 +649,7 @@ theorem coeToSubmodule_natCast (n : ℕ) : ((n : FractionalIdeal S P) : Submodul
   induction n <;> simp [*, Nat.unaryCast]
 @[deprecated (since := "2026-11-09")] alias coe_natCast := coeToSubmodule_natCast
 
-instance commSemiring : CommSemiring (FractionalIdeal S P) :=
+instance commSemiring : CommSemiring (FractionalIdeal S P) := fast_instance%
   Function.Injective.commSemiring _ Subtype.coe_injective coeToSubmodule_zero coeToSubmodule_one
     coeToSubmodule_add coeToSubmodule_mul
     (fun _ _ => coeToSubmodule_nsmul _ _) coeToSubmodule_pow coeToSubmodule_natCast

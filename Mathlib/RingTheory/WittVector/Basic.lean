@@ -229,7 +229,7 @@ private local instance comm_ring_aux₂ : CommRing (𝕎 (MvPolynomial R ℤ)) :
     (mapFun.nsmul _) (mapFun.zsmul _) (mapFun.pow _) (mapFun.natCast _) (mapFun.intCast _)
 
 /-- The commutative ring structure on `𝕎 R`. -/
-instance : CommRing (𝕎 R) :=
+instance : CommRing (𝕎 R) := fast_instance%
   (mapFun.surjective _ <| counit_surjective _).commRing (mapFun <| MvPolynomial.counit _)
     (mapFun.zero _) (mapFun.one _) (mapFun.add _) (mapFun.mul _) (mapFun.neg _) (mapFun.sub _)
     (mapFun.nsmul _) (mapFun.zsmul _) (mapFun.pow _) (mapFun.natCast _) (mapFun.intCast _)

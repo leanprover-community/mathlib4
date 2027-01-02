@@ -254,7 +254,7 @@ open WittVector
 
 variable (p n R)
 
-instance instCommRing : CommRing (TruncatedWittVector p n R) :=
+instance instCommRing : CommRing (TruncatedWittVector p n R) := fast_instance%
   (truncateFun_surjective p n R).commRing _ (truncateFun_zero p n R) (truncateFun_one p n R)
     (truncateFun_add n) (truncateFun_mul n) (truncateFun_neg n) (truncateFun_sub n)
     (truncateFun_nsmul n) (truncateFun_zsmul n) (truncateFun_pow n) (truncateFun_natCast n)

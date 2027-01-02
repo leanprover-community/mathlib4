@@ -819,7 +819,7 @@ protected abbrev mixedSpace :=
     (WithLp 2 ((EuclideanSpace ℝ {w : InfinitePlace K // IsReal w}) ×
       (EuclideanSpace ℂ {w : InfinitePlace K // IsComplex w})))
 
-instance : Ring (euclidean.mixedSpace K) :=
+instance : Ring (euclidean.mixedSpace K) := fast_instance%
   have : Ring (EuclideanSpace ℝ {w : InfinitePlace K // IsReal w}) := (WithLp.equiv 2 _).ring
   have : Ring (EuclideanSpace ℂ {w : InfinitePlace K // IsComplex w}) := (WithLp.equiv 2 _).ring
   (WithLp.equiv 2 _).ring

@@ -1006,7 +1006,7 @@ def InnerProductSpace.complexToReal [SeminormedAddCommGroup G] [InnerProductSpac
     InnerProductSpace ℝ G :=
   InnerProductSpace.rclikeToReal ℂ G
 
-instance : InnerProductSpace ℝ ℂ := InnerProductSpace.complexToReal
+instance : InnerProductSpace ℝ ℂ := fast_instance% InnerProductSpace.complexToReal
 
 @[simp]
 protected theorem Complex.inner (w z : ℂ) : ⟪w, z⟫_ℝ = (z * conj w).re :=
