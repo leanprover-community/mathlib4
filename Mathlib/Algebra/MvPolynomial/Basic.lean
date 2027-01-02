@@ -753,13 +753,6 @@ theorem ne_zero_iff {p : MvPolynomial σ R} : p ≠ 0 ↔ ∃ d, p.coeff d ≠ 0
   rfl
 
 @[simp]
-theorem X_ne_zero [Nontrivial R] (s : σ) :
-    X (R := R) s ≠ 0 := by
-  rw [ne_zero_iff]
-  use Finsupp.single s 1
-  simp only [coeff_X_same, ne_eq, one_ne_zero, not_false_eq_true]
-
-@[simp]
 theorem support_eq_empty {p : MvPolynomial σ R} : p.support = ∅ ↔ p = 0 := by simp [support]
 
 @[simp]
@@ -830,6 +823,17 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : MvPolynomial σ R) : C r ∣ φ ↔ �
 @[simp] lemma isRegular_prod_X (s : Finset σ) :
     IsRegular (∏ n ∈ s, X n : MvPolynomial σ R) :=
   IsRegular.prod fun _ _ ↦ isRegular_X
+
+@[simp]
+lemma X_ne_zero [Nontrivial R] (s : σ) : X (R := R) s ≠ 0 := isRegular_X.ne_zero
+
+@[simp]
+lemma X_pow_ne_zero [Nontrivial R] (s : σ) (n : ℕ) : X (R := R) s ^ n ≠ 0 :=
+  (isRegular_X_pow n).ne_zero
+
+@[simp]
+lemma prod_X_ne_zero [Nontrivial R] (s : Finset σ) : ∏ n ∈ s, X (R := R) n ≠ 0 :=
+  (isRegular_prod_X s).ne_zero
 
 /-- The finset of nonzero coefficients of a multivariate polynomial. -/
 def coeffs (p : MvPolynomial σ R) : Finset R :=
