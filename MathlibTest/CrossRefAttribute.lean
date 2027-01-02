@@ -363,3 +363,39 @@ run_cmd do
   let _ ← Lean.ofExcept <| captureException env stacksTagFn "\"A04Q\""
 
 end errors
+
+/-! Attributes that are added later append the link to the existing docstring. -/
+
+set_option doc.verso true in
+/-- An _italic_ word and math: $`x_1`. -/
+def versoTaggedLater : Nat := 0
+
+set_option doc.verso true in
+attribute [stacks A04Q "A comment", kerodon B15R] versoTaggedLater
+
+/--
+info: some (An *italic* word and math: $x_1$. ⏎
+
+[Stacks Tag A04Q](https://stacks.math.columbia.edu/tag/A04Q) \(A comment\)
+
+[Kerodon Tag B15R](https://kerodon.net/tag/B15R))
+-/
+#guard_msgs in
+run_cmd
+  Lean.logInfo m!"{← Lean.findDocString? (← Lean.getEnv) `versoTaggedLater}"
+
+/-- An *italic* word and math: $x_1$. -/
+def taggedLater : Nat := 0
+
+-- The link is added in the format of the existing docstring, whatever the value of `doc.verso`.
+set_option doc.verso true in
+attribute [stacks A04Q] taggedLater
+
+/--
+info: some (An *italic* word and math: $x_1$.
+
+[Stacks Tag A04Q](https://stacks.math.columbia.edu/tag/A04Q))
+-/
+#guard_msgs in
+run_cmd
+  Lean.logInfo m!"{← Lean.findDocString? (← Lean.getEnv) `taggedLater}"
