@@ -363,6 +363,7 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.Algebra.Group.Action.Equidecomp
+public import Mathlib.Algebra.Group.Action.Equidecomp.SchroederBernstein
 public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.Group.Action.Hom
