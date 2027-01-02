@@ -54,12 +54,6 @@ namespace Mathlib.Tactic.RealRootCount
 
 variable {R : Type*}
 
-/-- The derivative of the polynomial that `p` represents.
-
-`ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p)` -/
-def coeffDerivative [Semiring R] (p : List R) : List R :=
-  (p.tail.zipIdx 1).map fun x => x.2 * x.1
-
 variable (R)
 
 /-- A step of a Sturm sequence.
@@ -119,10 +113,26 @@ def sturmEntries? (p q : List R) (steps : List (SturmStep R)) : Option (List (Li
   | q, s :: ss => if s.check p q then (sturmEntries? q s.r ss).map (p :: ·) else none
   | _, _ => none
 
+theorem sturmEntries?_nil {p q : List R} {entries : List (List R)} :
+    sturmEntries? p q [] = some entries ↔ q = [] ∧ [p] = entries := by
+  cases q <;> simp [sturmEntries?]
+
+theorem sturmEntries?_cons {p q : List R} {step : SturmStep R} {steps : List (SturmStep R)}
+    {entries : List (List R)} :
+    sturmEntries? p q (step :: steps) = some entries ↔
+      step.check p q ∧
+        ∃ entries', sturmEntries? q step.r steps = some entries' ∧ p :: entries' = entries := by
+  simp [sturmEntries?]
+
 /-- The sequence of polynomials of the Sturm sequence that the certificate describes.
 The function returns `none` if the certificate is invalid. -/
 def SturmCertificate.entries? (d : SturmCertificate R) : Option (List (List R)) :=
   if coeffLead d.p != 0 then sturmEntries? d.p (coeffDerivative d.p) d.steps else none
+
+theorem SturmCertificate.entries?_eq_some_iff {d : SturmCertificate R} {entries : List (List R)} :
+    d.entries? = some entries ↔
+      coeffLead d.p ≠ 0 ∧ sturmEntries? d.p (coeffDerivative d.p) d.steps = some entries := by
+  simp [SturmCertificate.entries?]
 
 end Semiring
 
