@@ -27,6 +27,11 @@ be satisfied by itself and all stricter types.
 * `SupHomClass`
 * `InfHomClass`
 * `LatticeHomClass`
+
+## TODO
+
+* Use `simps` for `SupHom`, `InfHom` and `LatticeHom`, including adding a projection
+  `toFun → apply`.
 -/
 
 @[expose] public section
@@ -350,6 +355,9 @@ theorem top_apply [Top β] (a : α) : (⊤ : SupHom α β) a = ⊤ :=
 lemma mk_le_mk (toFun₁ toFun₂ : α → β) (map_sup₁ map_sup₂) :
     mk toFun₁ map_sup₁ ≤ mk toFun₂ map_sup₂ ↔ toFun₁ ≤ toFun₂ := .rfl
 
+@[to_dual (reorder := f g) (rename := f ↔ g)]
+lemma le_def {f g : SupHom α β} : f ≤ g ↔ ∀ x, f x ≤ g x := .rfl
+
 /-- `Subtype.val` as a `SupHom`. -/
 @[to_dual (rename := Psup → Pinf) /-- `Subtype.val` as an `InfHom`. -/]
 def subtypeVal {P : β → Prop}
@@ -370,6 +378,66 @@ lemma subtypeVal_coe {P : β → Prop}
     ⇑(subtypeVal Psup) = Subtype.val := rfl
 
 end SupHom
+
+namespace OrderIso
+
+variable {α α₁ α₂ α₃ β β₁ β₂ β₃ : Type*} [Max α] [SemilatticeSup α₁] [SemilatticeSup α₂]
+  [SemilatticeSup α₃] [SemilatticeSup β] [SemilatticeSup β₁] [SemilatticeSup β₂] [SemilatticeSup β₃]
+
+/-- Precomposition with an order isomorphism as an order isomorphism between types of `⊔`-preserving
+maps. -/
+@[to_dual /-- Precomposition with an order isomorphism as an order isomorphism between types of
+`⊓`-preserving maps. -/]
+def supHomCongrLeft (e : α₁ ≃o α₂) : SupHom α₁ β ≃o SupHom α₂ β where
+  toFun := (·.comp <| SupHom.ofClass e.symm)
+  invFun := (·.comp <| SupHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := ⟨fun h x ↦ e.symm_apply_apply x ▸ h (e x), fun h x ↦ h (e.symm x)⟩
+
+@[to_dual (attr := simp)]
+lemma supHomCongrLeft_apply {α₁ α₂ β : Type*} [SemilatticeSup α₁]
+    [SemilatticeSup α₂] [SemilatticeSup β] (e : α₁ ≃o α₂) (f : SupHom α₁ β) :
+    e.supHomCongrLeft f = f.comp (SupHom.ofClass e.symm) := rfl
+
+/-- Postcomposition with an order isomorphism as an order isomorphism between types of
+`⊔`-preserving maps. -/
+@[to_dual /-- Postcomposition with an order isomorphism as an order isomorphism between types of
+`⊓`-preserving maps. -/]
+def supHomCongrRight (e : β₁ ≃o β₂) : SupHom α β₁ ≃o SupHom α β₂ where
+  toFun := (SupHom.ofClass e).comp
+  invFun := (SupHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := by simp [SupHom.le_def]
+
+@[to_dual (attr := simp)]
+lemma supHomCongrRight_apply (e : β₁ ≃o β₂) (f : SupHom α β₁) :
+    e.supHomCongrRight f = (SupHom.ofClass e).comp f := rfl
+
+@[to_dual (attr := simp)]
+lemma supHomCongrLeft_refl : (OrderIso.refl α₁).supHomCongrLeft = .refl (SupHom α₁ β₁) := rfl
+
+@[to_dual (attr := simp)]
+lemma supHomCongrRight_refl : (OrderIso.refl β).supHomCongrRight = .refl (SupHom α β) := rfl
+
+@[to_dual (attr := simp)]
+lemma symm_supHomCongrLeft (e : α₁ ≃o α₂) :
+    e.supHomCongrLeft.symm = e.symm.supHomCongrLeft (β := β) := rfl
+
+@[to_dual (attr := simp)]
+lemma symm_supHomCongrRight (e : β₁ ≃o β₂) :
+    e.supHomCongrRight.symm = e.symm.supHomCongrRight (α := α) := rfl
+
+@[to_dual (attr := simp)]
+lemma supHomCongrLeft_trans (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
+    (e₁.trans e₂).supHomCongrLeft (β := β) = e₁.supHomCongrLeft.trans e₂.supHomCongrLeft := rfl
+
+@[to_dual (attr := simp)]
+lemma supHomCongrRight_trans (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
+    (e₁.trans e₂).supHomCongrRight (α := α) = e₁.supHomCongrRight.trans e₂.supHomCongrRight := rfl
+
+end OrderIso
 
 /-! ### Lattice homomorphisms -/
 
@@ -514,6 +582,59 @@ def toOrderHom (f : LatticeHom α β) : α →o β := .ofClass f
 lemma coe_toOrderHom (f : LatticeHom α β) : ⇑f.toOrderHom = f := rfl
 
 end LatticeHom
+
+namespace OrderIso
+
+variable {α α₁ α₂ α₃ β β₁ β₂ β₃ : Type*} [Lattice α] [Lattice α₁] [Lattice α₂]
+  [Lattice α₃] [Lattice β] [Lattice β₁] [Lattice β₂] [Lattice β₃]
+
+/-- Precomposition with an order isomorphism as an equivalence between types of `⊔`- and
+`⊓`-preserving maps. TODO: with an instance `Lattice (LatticeHom α β)` this can be promoted to an
+order isomorphism. -/
+@[simps! apply]
+def latticeHomCongrLeft (e : α₁ ≃o α₂) : LatticeHom α₁ β ≃ LatticeHom α₂ β where
+  toFun := (·.comp <| LatticeHom.ofClass e.symm)
+  invFun := (·.comp <| LatticeHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+/-- Postcomposition with an order isomorphism as an equivalence between types of `⊔`- and
+`⊓`-preserving maps. TODO: with an instance `Lattice (LatticeHom α β)` this can be promoted to an
+order isomorphism. -/
+@[simps! apply]
+def latticeHomCongrRight (e : β₁ ≃o β₂) : LatticeHom α β₁ ≃ LatticeHom α β₂ where
+  toFun := (LatticeHom.ofClass e).comp
+  invFun := (LatticeHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+@[simp]
+lemma latticeHomCongrLeft_refl :
+    (OrderIso.refl α).latticeHomCongrLeft = Equiv.refl (LatticeHom α β) := rfl
+
+@[simp]
+lemma latticeHomCongrRight_refl :
+    (OrderIso.refl β).latticeHomCongrRight = Equiv.refl (LatticeHom α β) := rfl
+
+@[simp]
+lemma symm_latticeHomCongrLeft (e : α₁ ≃o α₂) :
+    e.latticeHomCongrLeft.symm = e.symm.latticeHomCongrLeft (β := β) := rfl
+
+@[simp]
+lemma symm_latticeHomCongrRight (e : β₁ ≃o β₂) :
+    e.latticeHomCongrRight.symm = e.symm.latticeHomCongrRight (α := α) := rfl
+
+@[simp]
+lemma latticeHomCongrLeft_trans (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
+    (e₁.trans e₂).latticeHomCongrLeft (β := β) =
+      e₁.latticeHomCongrLeft.trans e₂.latticeHomCongrLeft := rfl
+
+@[simp]
+lemma latticeHomCongrRight_trans (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
+    (e₁.trans e₂).latticeHomCongrRight (α := α) =
+      e₁.latticeHomCongrRight.trans e₂.latticeHomCongrRight := rfl
+
+end OrderIso
 
 namespace OrderHomClass
 

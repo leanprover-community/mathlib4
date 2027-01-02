@@ -31,7 +31,9 @@ be satisfied by itself and all stricter types.
 
 ## TODO
 
-Do we need more intersections between `BotHom`, `TopHom` and lattice homomorphisms?
+* Do we need more intersections between `BotHom`, `TopHom` and lattice homomorphisms?
+* Use `simps` for `SupBotHom`, `InfBotHom` and `BoundedLatticeHom`, including adding a projection
+  `toFun → apply`.
 -/
 
 @[expose] public section
@@ -326,6 +328,9 @@ theorem sup_apply (f g : SupBotHom α β) (a : α) : (f ⊔ g) a = f a ⊔ g a :
 theorem bot_apply (a : α) : (⊥ : SupBotHom α β) a = ⊥ :=
   rfl
 
+@[to_dual]
+lemma le_def {f g : SupBotHom α β} : f ≤ g ↔ ∀ x, f x ≤ g x := .rfl
+
 /-- `Subtype.val` as a `SupBotHom`. -/
 @[to_dual (rename := Pbot → Ptop, Psup → Pinf) /-- `Subtype.val` as an `InfTopHom`. -/]
 def subtypeVal {P : β → Prop}
@@ -348,6 +353,71 @@ lemma subtypeVal_coe {P : β → Prop}
     ⇑(subtypeVal Pbot Psup) = Subtype.val := rfl
 
 end SupBotHom
+
+namespace OrderIso
+
+variable {α α₁ α₂ α₃ β β₁ β₂ β₃ : Type*} [Max α] [Bot α] [SemilatticeSup α₁] [SemilatticeSup α₂]
+    [SemilatticeSup α₃] [OrderBot α₁] [OrderBot α₂] [OrderBot α₃] [SemilatticeSup β] [OrderBot β]
+    [SemilatticeSup β₁] [SemilatticeSup β₂] [SemilatticeSup β₃] [OrderBot β₁] [OrderBot β₂]
+    [OrderBot β₃]
+
+/-- Precomposition with an order isomorphism as an order isomorphism between types of `⊔`- and
+`⊥`-preserving maps. -/
+@[to_dual /-- Precomposition with an order isomorphism as an order isomorphism between types of
+`⊓`- and `⊤`-preserving maps. -/]
+def supBotHomCongrLeft (e : α₁ ≃o α₂) : SupBotHom α₁ β ≃o SupBotHom α₂ β where
+  toFun := (·.comp <| SupBotHom.ofClass e.symm)
+  invFun := (·.comp <| SupBotHom.ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := ⟨fun h x ↦ e.symm_apply_apply x ▸ h (e x), fun h x ↦ h (e.symm x)⟩
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrLeft_apply (e : α₁ ≃o α₂) (f : SupBotHom α₁ β) :
+    e.supBotHomCongrLeft f = f.comp (SupBotHom.ofClass e.symm) := rfl
+
+/-- Postcomposition with an order isomorphism as an order isomorphism between types of `⊔`- and
+`⊥`-preserving maps. -/
+@[to_dual /-- Postcomposition with an order isomorphism as an order isomorphism between types of
+`⊓`- and `⊤`-preserving maps. -/]
+def supBotHomCongrRight (e : β₁ ≃o β₂) : SupBotHom α β₁ ≃o SupBotHom α β₂ where
+  toFun := (SupBotHom.ofClass e).comp
+  invFun := (SupBotHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+  map_rel_iff' := by simp [SupBotHom.le_def]
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrRight_apply (e : β₁ ≃o β₂) (f : SupBotHom α β₁) :
+    e.supBotHomCongrRight f = (SupBotHom.ofClass e).comp f := rfl
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrLeft_refl :
+    (OrderIso.refl α₁).supBotHomCongrLeft = OrderIso.refl (SupBotHom α₁ β₁) := rfl
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrRight_refl :
+    (OrderIso.refl β).supBotHomCongrRight = OrderIso.refl (SupBotHom α β) := rfl
+
+@[to_dual (attr := simp)]
+lemma symm_supBotHomCongrLeft (e : α₁ ≃o α₂) :
+    e.supBotHomCongrLeft.symm = e.symm.supBotHomCongrLeft (β := β) := rfl
+
+@[to_dual (attr := simp)]
+lemma symm_supBotHomCongrRight (e : β₁ ≃o β₂) :
+    e.supBotHomCongrRight.symm = e.symm.supBotHomCongrRight (α := α) := rfl
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrLeft_trans (e₁ : α₁ ≃o α₂) (e₂ : α₂ ≃o α₃) :
+    (e₁.trans e₂).supBotHomCongrLeft (β := β) =
+      e₁.supBotHomCongrLeft.trans e₂.supBotHomCongrLeft := rfl
+
+@[to_dual (attr := simp)]
+lemma supBotHomCongrRight_trans (e₁ : β₁ ≃o β₂) (e₂ : β₂ ≃o β₃) :
+    (e₁.trans e₂).supBotHomCongrRight (α := α) =
+      e₁.supBotHomCongrRight.trans e₂.supBotHomCongrRight := rfl
+
+end OrderIso
 
 /-! ### Bounded lattice homomorphisms -/
 
@@ -514,6 +584,59 @@ lemma subtypeVal_coe {P : β → Prop} (Pbot : P ⊥) (Ptop : P ⊤)
     ⇑(subtypeVal Pbot Ptop Psup Pinf) = Subtype.val := rfl
 
 end BoundedLatticeHom
+
+namespace OrderIso
+
+variable [Lattice α] [Lattice β] [Lattice γ] [Lattice δ] [BoundedOrder α] [BoundedOrder β]
+  [BoundedOrder γ] [BoundedOrder δ]
+
+/-- Precomposition with an order isomorphism as an equivalence between types of bounded lattice
+homomorphisms. -/
+@[simps! apply]
+def boundedLatticeHomCongrLeft (e : α ≃o β) :
+    BoundedLatticeHom α γ ≃ BoundedLatticeHom β γ where
+  toFun := (·.comp <| .ofClass e.symm)
+  invFun := (·.comp <| .ofClass e)
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+/-- Postcomposition with an order isomorphism as an equivalence between types of bounded lattice
+homomorphisms. TODO: with an instance `BoundedLattice (BoundedLatticeHom α β)` this can be promoted
+to an order isomorphism. -/
+@[simps! apply]
+def boundedLatticeHomCongrRight (e : β ≃o γ) : BoundedLatticeHom α β ≃ BoundedLatticeHom α γ where
+  toFun := (BoundedLatticeHom.ofClass e).comp
+  invFun := (BoundedLatticeHom.ofClass e.symm).comp
+  left_inv f := by ext; simp
+  right_inv f := by ext; simp
+
+@[simp]
+lemma boundedLatticeHomCongrLeft_refl :
+    (OrderIso.refl α).boundedLatticeHomCongrLeft = Equiv.refl (BoundedLatticeHom α β) := rfl
+
+@[simp]
+lemma boundedLatticeHomCongrRight_refl :
+    (OrderIso.refl β).boundedLatticeHomCongrRight = Equiv.refl (BoundedLatticeHom α β) := rfl
+
+@[simp]
+lemma symm_boundedLatticeHomCongrLeft (e : α ≃o β) :
+    e.boundedLatticeHomCongrLeft.symm = e.symm.boundedLatticeHomCongrLeft (γ := γ) := rfl
+
+@[simp]
+lemma symm_boundedLatticeHomCongrRight (e : β ≃o γ) :
+    e.boundedLatticeHomCongrRight.symm = e.symm.boundedLatticeHomCongrRight (α := α) := rfl
+
+@[simp]
+lemma boundedLatticeHomCongrLeft_trans (e₁ : α ≃o β) (e₂ : β ≃o γ) :
+    (e₁.trans e₂).boundedLatticeHomCongrLeft (γ := δ) =
+      e₁.boundedLatticeHomCongrLeft.trans e₂.boundedLatticeHomCongrLeft := rfl
+
+@[simp]
+lemma boundedLatticeHomCongrRight_trans (e₁ : β ≃o γ) (e₂ : γ ≃o δ) :
+    (e₁.trans e₂).boundedLatticeHomCongrRight (α := α) =
+      e₁.boundedLatticeHomCongrRight.trans e₂.boundedLatticeHomCongrRight := rfl
+
+end OrderIso
 
 /-! ### Dual homs -/
 
