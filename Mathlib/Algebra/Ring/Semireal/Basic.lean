@@ -27,7 +27,8 @@ public section
 
 variable (R : Type*)
 
-instance [NonAssocSemiring R] [Nontrivial R] [IsFormallyReal R] : IsSemireal R where
+-- See note [instance argument order]
+instance [NonAssocSemiring R] [IsFormallyReal R] [Nontrivial R] : IsSemireal R where
   one_add_ne_zero_of_isSumSq := (one_ne_zero <| IsFormallyReal.eq_zero_of_add_right IsSumSq.one · ·)
 
 section Semifield
