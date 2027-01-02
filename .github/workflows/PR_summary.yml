@@ -81,6 +81,7 @@ jobs:
             --header 'X-GitHub-Api-Version: 2022-11-28' \
             --url https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels \
             --data '{"labels":["merge-conflict"]}'
+          git merge --abort || true
         fi
 
     - name: Set up Python
