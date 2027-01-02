@@ -94,9 +94,9 @@ instance (priority := 100) toNonUnitalRingHomClass
     [NonUnitalAlgSemiHomClass F φ A B] : NonUnitalRingHomClass F A B :=
   { ‹NonUnitalAlgSemiHomClass F φ A B› with }
 
-variable [Semiring R] [Semiring S] {φ : R →+* S}
+variable [Semiring R]
   {A B : Type*} [NonUnitalNonAssocSemiring A] [Module R A]
-  [NonUnitalNonAssocSemiring B] [Module S B]
+  [NonUnitalNonAssocSemiring B]
 
 -- see Note [lower instance priority]
 instance (priority := 100) {F R S A B : Type*}

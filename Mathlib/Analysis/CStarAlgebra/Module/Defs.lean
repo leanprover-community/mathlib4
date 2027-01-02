@@ -67,8 +67,8 @@ then an `InnerProductSpace` over `ℂ`.
 /-- A _Hilbert C⋆-module_ is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
-class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
-    [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
+class CStarModule (A E : Type*) [NonUnitalSemiring A] [Star A] [StarRing A] [Module ℂ A]
+    [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     extends Inner A E where
   inner_add_right {x} {y} {z} : inner x (y + z) = inner x y + inner x z
   inner_self_nonneg {x} : 0 ≤ inner x x
@@ -85,7 +85,7 @@ namespace CStarModule
 
 section general
 
-variable {A E : Type*} [NonUnitalRing A] [StarRing A] [AddCommGroup E] [Module ℂ A]
+variable {A E : Type*} [NonUnitalRing A] [Star A] [StarRing A] [AddCommGroup E] [Module ℂ A]
   [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E] [CStarModule A E]
 
 local notation "⟪" x ", " y "⟫" => inner A x y

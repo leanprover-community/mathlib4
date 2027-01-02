@@ -111,7 +111,6 @@ noncomputable def fintypeSubtypeMonicDvd (f : D[X]) (hf : f ≠ 0) :
 end Polynomial
 
 namespace MvPolynomial
-variable (d : ℕ)
 
 private theorem uniqueFactorizationMonoid_of_fintype [Finite σ] :
     UniqueFactorizationMonoid (MvPolynomial σ D) :=

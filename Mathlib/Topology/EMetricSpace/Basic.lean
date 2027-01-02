@@ -145,8 +145,6 @@ open Metric
 
 namespace EMetric
 
-variable {x y : X} {ε : ℝ≥0∞} {s t : Set X}
-
 theorem inseparable_iff {x y : Z} : Inseparable x y ↔ edist x y = 0 := by
   simp [inseparable_iff_mem_closure, mem_closure_iff, edist_comm, forall_gt_iff_le]
 

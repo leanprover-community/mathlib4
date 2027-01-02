@@ -219,8 +219,6 @@ theorem of [CompleteDistribLattice α] : MinimalAxioms α where
   inf_sSup_le_iSup_inf a s := inf_sSup_eq.le
   iInf_sup_le_sup_sInf a s := sup_sInf_eq.ge
 
-variable [CompleteLattice α] (minAx : MinimalAxioms α)
-
 end MinimalAxioms
 
 /--
@@ -364,7 +362,7 @@ instance (priority := 100) CompleteLinearOrder.toCompletelyDistribLattice [Compl
 
 section Frame
 
-variable [Frame α] {s t : Set α} {a b c d : α}
+variable [Frame α] {s t : Set α} {a b c : α}
 
 instance OrderDual.instCoframe : Coframe αᵒᵈ where
   __ := instCompleteLattice
@@ -543,7 +541,7 @@ end Frame
 
 section Coframe
 
-variable [Coframe α] {s t : Set α} {a b c d : α}
+variable [Coframe α] {a b c : α}
 
 @[to_dual existing]
 instance OrderDual.instFrame : Frame αᵒᵈ where

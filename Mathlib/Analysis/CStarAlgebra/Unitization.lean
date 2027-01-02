@@ -33,7 +33,8 @@ variable (𝕜 : Type*) {E : Type*}
 
 namespace ContinuousLinearMap
 
-variable [NontriviallyNormedField 𝕜] [NonUnitalNormedRing E] [StarRing E] [NormedStarGroup E]
+variable [NontriviallyNormedField 𝕜] [NonUnitalNormedRing E] [Star E] [StarRing E]
+  [NormedStarGroup E]
 variable [NormedSpace 𝕜 E] [IsScalarTower 𝕜 E E] [SMulCommClass 𝕜 E E] [RegularNormedAlgebra 𝕜 E]
 
 lemma opNorm_mul_flip_apply (a : E) : ‖(mul 𝕜 E).flip a‖ = ‖a‖ := by
@@ -57,7 +58,7 @@ lemma isometry_mul_flip : Isometry (mul 𝕜 E).flip :=
 
 end ContinuousLinearMap
 
-variable [DenselyNormedField 𝕜] [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
+variable [DenselyNormedField 𝕜] [NonUnitalNormedRing E] [Star E] [StarRing E] [CStarRing E]
 variable [NormedSpace 𝕜 E] [IsScalarTower 𝕜 E E] [SMulCommClass 𝕜 E E]
 variable (E)
 
@@ -84,7 +85,7 @@ instance CStarRing.instRegularNormedAlgebra : RegularNormedAlgebra 𝕜 E where
 
 section CStarProperty
 
-variable [StarRing 𝕜] [StarModule 𝕜 E]
+variable [Star 𝕜] [StarModule 𝕜 E]
 variable {E}
 
 /-- This is the key lemma used to establish the instance `Unitization.instCStarRing`
@@ -130,7 +131,7 @@ theorem Unitization.norm_splitMul_snd_sq (x : Unitization 𝕜 E) :
     simp only [smul_smul, smul_mul_assoc, ← add_assoc, ← mul_assoc, mul_smul_comm]
 
 variable {𝕜}
-variable [CStarRing 𝕜]
+variable [StarRing 𝕜] [CStarRing 𝕜]
 
 /-- The norm on `Unitization 𝕜 E` satisfies the C⋆-property -/
 instance Unitization.instCStarRing : CStarRing (Unitization 𝕜 E) where
@@ -193,8 +194,9 @@ end CStarProperty
 
 namespace NonUnitalStarAlgHom
 
-variable {F A B : Type*} [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
-variable [NonUnitalNormedRing B] [StarRing B] [CStarRing B] [FunLike F A B] [StarHomClass F A B]
+variable {F A B : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [CStarRing A]
+variable [NonUnitalNormedRing B] [Star B] [StarRing B] [CStarRing B] [FunLike F A B]
+  [StarHomClass F A B]
 
 /-- A non-unital star algebra homomorphism between C⋆-rings which is continuous is, in fact, a
 contraction.

@@ -39,7 +39,7 @@ noncomputable section
 
 open scoped NNReal ENNReal
 
-variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
+variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
 namespace lp
 
@@ -394,7 +394,7 @@ end NormedSpace
 
 section NormedStarGroup
 
-variable [∀ i, StarAddMonoid (E i)] [∀ i, NormedStarGroup (E i)]
+variable [∀ i, Star (E i)] [∀ i, StarAddMonoid (E i)] [∀ i, NormedStarGroup (E i)]
 
 theorem _root_.Memℓp.star_mem {f : Π i, E i} (hf : Memℓp f p) : Memℓp (star f) p := by
   rcases p.trichotomy with (rfl | rfl | hp)

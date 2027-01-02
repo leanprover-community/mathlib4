@@ -35,7 +35,8 @@ open Finset Matrix Module
 
 namespace Matrix.IsAdjMatrix
 
-variable {α V : Type*} [NonAssocSemiring α] [StarRing α] {A : Matrix V V α} (h : A.IsAdjMatrix)
+variable {α V : Type*} [NonAssocSemiring α] [Star α] [StarRing α] {A : Matrix V V α}
+  (h : A.IsAdjMatrix)
 include h
 
 @[simp]
@@ -52,7 +53,8 @@ variable {V : Type*} (R : Type*)
 variable [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 omit [Fintype V] in
-theorem isHermitian_adjMatrix [NonAssocSemiring R] [StarRing R] : (G.adjMatrix R).IsHermitian :=
+theorem isHermitian_adjMatrix [NonAssocSemiring R] [Star R] [StarRing R] :
+    (G.adjMatrix R).IsHermitian :=
   G.isAdjMatrix_adjMatrix R |>.isHermitian
 
 theorem IsRegularOfDegree.mem_spectrum_adjMatrix [DecidableEq V] [Nonempty V] [Nontrivial R]
@@ -80,13 +82,15 @@ def lapMatrix [AddGroupWithOne R] : Matrix V V R := G.degMatrix R - G.adjMatrix 
 theorem isSymm_degMatrix [AddMonoidWithOne R] : (G.degMatrix R).IsSymm :=
   isSymm_diagonal _
 
-theorem isHermitian_degMatrix [NonAssocSemiring R] [StarRing R] : (G.degMatrix R).IsHermitian :=
+theorem isHermitian_degMatrix [NonAssocSemiring R] [Star R] [StarRing R] :
+    (G.degMatrix R).IsHermitian :=
   Matrix.isHermitian_diagonal_iff.mpr <| by simp
 
 theorem isSymm_lapMatrix [AddGroupWithOne R] : (G.lapMatrix R).IsSymm :=
   G.isSymm_degMatrix R |>.sub G.isSymm_adjMatrix
 
-theorem isHermitian_lapMatrix [NonAssocRing R] [StarRing R] : (G.lapMatrix R).IsHermitian :=
+theorem isHermitian_lapMatrix [NonAssocRing R] [Star R] [StarRing R] :
+    (G.lapMatrix R).IsHermitian :=
   G.isHermitian_degMatrix R |>.sub <| G.isHermitian_adjMatrix R
 
 variable {R}
@@ -186,7 +190,7 @@ theorem lapMatrix_toLinearMap₂' [Field R] [CharZero R] (x : V → R) :
   ring_nf
 
 /-- The Laplacian matrix is positive semidefinite -/
-theorem posSemidef_lapMatrix [Field R] [LinearOrder R] [IsStrictOrderedRing R] [StarRing R]
+theorem posSemidef_lapMatrix [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Star R] [StarRing R]
     [TrivialStar R] : PosSemidef (G.lapMatrix R) := by
   refine .of_dotProduct_mulVec_nonneg ?_ (fun x ↦ ?_)
   · rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, isSymm_lapMatrix]

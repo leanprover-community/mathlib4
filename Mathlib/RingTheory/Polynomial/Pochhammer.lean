@@ -207,7 +207,7 @@ section Factorial
 
 open scoped Nat
 
-variable (S : Type*) [Semiring S] (r n : ℕ)
+variable (S : Type*) [Semiring S]
 
 @[simp]
 theorem ascPochhammer_eval_one (S : Type*) [Semiring S] (n : ℕ) :

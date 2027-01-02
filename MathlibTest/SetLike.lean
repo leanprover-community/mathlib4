@@ -34,8 +34,8 @@ example [CommRing R] [Ring A] [Algebra R A]
     -b + (algebraMap R A r) + a ^ n * c ∈ Algebra.adjoin R {a, b, c} := by
   membership
 
-example [CommRing R] [Ring A] [Algebra R A] [StarRing R] [StarRing A] [StarModule R A]
-    (r : R) (a b c : A) (n : ℕ) :
+example [CommRing R] [Ring A] [Algebra R A] [Star R] [StarRing R] [Star A] [StarRing A]
+    [StarModule R A] (r : R) (a b c : A) (n : ℕ) :
     -b + star (algebraMap R A r) + a ^ n * c ∈ StarAlgebra.adjoin R {a, b, c} := by
   membership
 

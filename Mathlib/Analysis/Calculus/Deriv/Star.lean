@@ -24,8 +24,8 @@ public section
 
 universe u v w
 
-variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [StarRing 𝕜]
-  {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [StarAddMonoid F] [StarModule 𝕜 F]
+variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [Star 𝕜] [StarRing 𝕜] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [Star F] [StarAddMonoid F] [StarModule 𝕜 F]
   [ContinuousStar F] {f : 𝕜 → F} {f' : F} {x : 𝕜}
 
 /-! ## Derivative of `x ↦ star x` -/

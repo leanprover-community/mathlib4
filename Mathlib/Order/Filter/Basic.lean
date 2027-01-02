@@ -148,7 +148,7 @@ end Filter
 
 namespace Filter
 
-variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type*} {ι : Sort x}
+variable {α : Type u} {β : Type v} {γ : Type w} {ι : Sort x}
 
 theorem mem_principal_self (s : Set α) : s ∈ 𝓟 s := Subset.rfl
 
@@ -1173,6 +1173,10 @@ theorem inter_eventuallyEqSet_left {s t : Set α} {l : Filter α} :
 theorem inter_eventuallyEqSet_right {s t : Set α} {l : Filter α} :
     s ∩ t =ᶠ[l] t ↔ ∀ᶠ x in l, x ∈ t → x ∈ s := by
   rw [inter_comm, inter_eventuallyEqSet_left]
+
+theorem union_eventuallyEqSet_univ_iff {s t : Set α} :
+    s ∪ t =ᶠ[l] univ ↔ sᶜ ≤ᶠ[l] t :=
+  congr_sets (Eventually.of_forall fun _ ↦ by simp [or_iff_not_imp_left])
 
 @[deprecated (since := "2026-08-14")] alias inter_eventuallyEq_right := inter_eventuallyEqSet_right
 

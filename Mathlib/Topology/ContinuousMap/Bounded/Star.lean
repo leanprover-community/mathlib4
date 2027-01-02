@@ -43,13 +43,15 @@ completeness is guaranteed when `β` is complete (see
 
 section NormedAddCommGroup
 
-variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [TopologicalSpace X] [SeminormedAddCommGroup β]
-  [StarAddMonoid β] [NormedStarGroup β]
+variable {𝕜 : Type*} [NormedField 𝕜] [Star 𝕜] [StarRing 𝕜] [TopologicalSpace X]
+  [SeminormedAddCommGroup β] [Star β] [StarAddMonoid β] [NormedStarGroup β]
 
 variable [NormedSpace 𝕜 β] [StarModule 𝕜 β]
 
-instance instStarAddMonoid : StarAddMonoid (X →ᵇ β) where
+instance instStar : Star (X →ᵇ β) where
   star f := f.comp star starNormedAddGroupHom.lipschitzWith
+
+instance instStarAddMonoid : StarAddMonoid (X →ᵇ β) where
   star_involutive f := ext fun x => star_star (f x)
   star_add f g := ext fun x => star_add (f x) (g x)
 
@@ -72,7 +74,7 @@ end NormedAddCommGroup
 section CStarRing
 
 variable [TopologicalSpace X]
-variable [NonUnitalNormedRing β] [StarRing β]
+variable [NonUnitalNormedRing β] [Star β] [StarRing β]
 
 instance instStarRing [NormedStarGroup β] : StarRing (X →ᵇ β) where
   __ := instStarAddMonoid
@@ -92,7 +94,7 @@ end CStarRing
 section NormedAlgebra
 
 variable (𝕜 : Type*) [NormedField 𝕜] [TopologicalSpace X]
-  [NormedRing β] [NormedAlgebra 𝕜 β] [StarAddMonoid β] [NormedStarGroup β]
+  [NormedRing β] [NormedAlgebra 𝕜 β] [Star β] [StarAddMonoid β] [NormedStarGroup β]
 
 /-- The ⋆-algebra-homomorphism forgetting that a bounded continuous function is bounded. -/
 @[simps!]

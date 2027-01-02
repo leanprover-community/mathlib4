@@ -146,7 +146,7 @@ end Star
 
 section InvolutiveStar
 
-variable [InvolutiveStar α]
+variable [Star α] [InvolutiveStar α]
 
 @[simp]
 theorem isHermitian_conjTranspose_iff {A : Matrix n n α} : Aᴴ.IsHermitian ↔ A.IsHermitian :=
@@ -172,13 +172,13 @@ theorem isHermitian_fromBlocks_iff {A : Matrix m m α} {B : Matrix m n α} {C : 
 end InvolutiveStar
 
 /-- The Hadamard product of Hermitian matrices is Hermitian. -/
-theorem IsHermitian.hadamard [CommMonoid α] [StarMul α] {A B : Matrix n n α}
+theorem IsHermitian.hadamard [CommMonoid α] [Star α] [StarMul α] {A B : Matrix n n α}
     (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ⊙ B).IsHermitian := by
   rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]
 
 section AddMonoid
 
-variable [AddMonoid α] [StarAddMonoid α]
+variable [AddMonoid α] [Star α] [StarAddMonoid α]
 
 /-- A diagonal matrix is Hermitian if the entries are self-adjoint (as a vector) -/
 theorem isHermitian_diagonal_of_self_adjoint [DecidableEq n] (v : n → α) (h : IsSelfAdjoint v) :
@@ -200,7 +200,7 @@ theorem isHermitian_blockDiagonal'_iff [DecidableEq n] {p : n → Type*}
 and only if each block is Hermitian. -/
 theorem isHermitian_blockDiagonal_iff [DecidableEq n] {M : n → Matrix m m α} :
     (blockDiagonal M).IsHermitian ↔ ∀ i, (M i).IsHermitian := by
-  simpa [IsHermitian] using isHermitian_blockDiagonal'_iff
+  simpa [IsHermitian] using isHermitian_blockDiagonal'_iff (M := M)
 
 /-- A diagonal matrix is Hermitian if the entries have the trivial `star` operation
 (such as on the reals). -/
@@ -221,7 +221,7 @@ end AddMonoid
 
 section AddCommMonoid
 
-variable [AddCommMonoid α] [StarAddMonoid α]
+variable [AddCommMonoid α] [Star α] [StarAddMonoid α]
 
 theorem isHermitian_add_transpose_self (A : Matrix n n α) : (A + Aᴴ).IsHermitian :=
   IsSelfAdjoint.add_star_self A
@@ -233,7 +233,7 @@ end AddCommMonoid
 
 section AddGroup
 
-variable [AddGroup α] [StarAddMonoid α]
+variable [AddGroup α] [Star α] [StarAddMonoid α]
 
 @[simp]
 theorem IsHermitian.neg {A : Matrix n n α} (h : A.IsHermitian) : (-A).IsHermitian :=
@@ -287,7 +287,7 @@ end MulAction_StarModule
 
 section NonUnitalSemiring
 
-variable [NonUnitalSemiring α] [StarRing α]
+variable [NonUnitalSemiring α] [Star α] [StarRing α]
 
 /-- Note this is more general than `IsSelfAdjoint.mul_star_self` as `B` can be rectangular. -/
 theorem isHermitian_mul_conjTranspose_self [Fintype n] (A : Matrix m n α) :
@@ -321,7 +321,7 @@ end NonUnitalSemiring
 
 section NonAssocSemiring
 
-variable [NonAssocSemiring α] [StarRing α]
+variable [NonAssocSemiring α] [Star α] [StarRing α]
 
 /-- Note this is more general for matrices than `isSelfAdjoint_one` as it does not
 require `Fintype n`, which is necessary for `Monoid (Matrix n n R)`. -/
@@ -333,7 +333,7 @@ end NonAssocSemiring
 
 section Semiring
 
-variable [Semiring α] [StarRing α]
+variable [Semiring α] [Star α] [StarRing α]
 
 @[simp]
 theorem isHermitian_natCast [DecidableEq n] (d : ℕ) : (d : Matrix n n α).IsHermitian :=
@@ -345,7 +345,7 @@ theorem IsHermitian.pow [Fintype n] [DecidableEq n] {A : Matrix n n α} (h : A.I
 end Semiring
 
 section Ring
-variable [Ring α] [StarRing α]
+variable [Ring α] [Star α] [StarRing α]
 
 @[simp]
 theorem isHermitian_intCast [DecidableEq n] (d : ℤ) : (d : Matrix n n α).IsHermitian :=
@@ -355,7 +355,7 @@ end Ring
 
 section CommRing
 
-variable [CommRing α] [StarRing α]
+variable [CommRing α] [Star α] [StarRing α]
 
 theorem IsHermitian.inv [Fintype m] [DecidableEq m] {A : Matrix m m α} (hA : A.IsHermitian) :
     A⁻¹.IsHermitian := by simp [IsHermitian, conjTranspose_nonsing_inv, hA.eq]

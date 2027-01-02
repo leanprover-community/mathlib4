@@ -20,8 +20,8 @@ which is `Unitary.conjStarAlgAut S R u`, defined to be `x ↦ u * x * star u`.
 @[expose] public section
 
 namespace Unitary
-variable {S R : Type*} [Semiring R] [StarMul R]
-  [SMul S R] [IsScalarTower S R R] [SMulCommClass S R R]
+variable {S R : Type*} [Semiring R] [Star R] [StarMul R] [SMul S R]
+  [IsScalarTower S R R] [SMulCommClass S R R]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -81,9 +81,9 @@ theorem conjStarAlgAut_ext_iff {S : Type*} [CommSemiring S] [Algebra S R] [Algeb
     Set.mem_range, Algebra.algebraMap_eq_smul_one, Units.eq_inv_mul_iff_mul_eq, mul_smul_comm,
     mul_one, eq_comm]
 
-theorem conjStarAlgAut_ext_iff' {R S : Type*} [Ring R] [StarMul R] [CommRing S] [StarMul S]
-    [Algebra S R] [StarModule S R] [Algebra.IsCentral S R] [IsCancelMulZero S]
-    [Module.IsTorsionFree S R] (u v : unitary R) :
+theorem conjStarAlgAut_ext_iff' {R S : Type*} [Ring R] [Star R] [StarMul R]
+    [CommRing S] [Star S] [StarMul S] [Algebra S R] [StarModule S R]
+    [Algebra.IsCentral S R] [IsCancelMulZero S] [Module.IsTorsionFree S R] (u v : unitary R) :
     conjStarAlgAut S R u = conjStarAlgAut S R v ↔ ∃ α : unitary S, u = α • v := by
   conv_lhs => rw [eq_comm]
   simp_rw [StarAlgEquiv.ext_iff, conjStarAlgAut_apply, ← coe_star, star_eq_inv,

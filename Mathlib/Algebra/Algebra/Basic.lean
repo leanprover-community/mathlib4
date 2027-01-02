@@ -30,7 +30,7 @@ open Function Module
 
 namespace Algebra
 
-variable {R A M : Type*}
+variable {R A : Type*}
 
 section Semiring
 

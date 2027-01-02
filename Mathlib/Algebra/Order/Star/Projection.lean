@@ -26,7 +26,7 @@ open scoped StarRing
 
 namespace IsStarProjection
 
-variable {R : Type*} [NonUnitalRing R] [StarRing R]
+variable {R : Type*} [NonUnitalRing R] [Star R] [StarRing R]
 
 section HasUniqueDiv
 

@@ -82,7 +82,8 @@ context in which to develop the basic theory of positive and negative parts is:
 
 ```code lean
 variable {A : Type*} [NonUnitalRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
-  [StarRing A] [TopologicalSpace A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
+  [Star A] [StarRing A] [TopologicalSpace A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 ```
 
 One pattern that should _never_ be used is to directly assume `ContinuousFunctionalCalculus`
@@ -127,7 +128,7 @@ and don't reference the norm), the correct context is (note the unital version o
 calculus despite the fact that the lemmas are about `cfcₙ`):
 
 ```code lean
-variable {A : Type*} [Ring A] [Algebra ℝ A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [Ring A] [Algebra ℝ A] [Star A] [StarRing A] [TopologicalSpace A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 ```
 

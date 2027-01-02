@@ -41,7 +41,7 @@ namespace Matrix
 
 section PartialOrder
 
-variable {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R]
+variable {R : Type*} [Ring R] [PartialOrder R] [Star R] [StarRing R] [IsOrderedAddMonoid R]
 
 /-- The preorder on matrices given by `A ≤ B := (B - A).PosSemidef`.
 

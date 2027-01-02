@@ -363,7 +363,7 @@ variable {A : Type*}
 
 section AddCommGroup
 
-variable [AddCommGroup A] [Module ℂ A] [StarAddMonoid A] [StarModule ℂ A]
+variable [AddCommGroup A] [Module ℂ A] [Star A] [StarAddMonoid A] [StarModule ℂ A]
 
 lemma Complex.I_mem_skewAdjoint : I ∈ skewAdjoint ℂ := by simp [skewAdjoint.mem_iff]
 
@@ -497,7 +497,7 @@ lemma ComplexStarModule.ext_iff {x y : A} : x = y ↔ ℜ x = ℜ y ∧ ℑ x = 
 
 section StarHomClass
 
-variable {B F : Type*} [AddCommGroup B] [Module ℂ B] [StarAddMonoid B] [StarModule ℂ B]
+variable {B F : Type*} [AddCommGroup B] [Module ℂ B] [Star B] [StarAddMonoid B] [StarModule ℂ B]
     [FunLike F A B] [StarHomClass F A B] [LinearMapClass F ℂ A B]
 
 lemma map_realPart (f : F) (x : A) : f (ℜ x) = ℜ (f x) := by
@@ -559,7 +559,7 @@ lemma Complex.coe_realPart (z : ℂ) : (ℜ z : ℂ) = z.re := by
 
 section NonUnitalNonAssocRing
 
-variable [NonUnitalNonAssocRing A] [StarRing A] [Module ℂ A] [IsScalarTower ℂ A A]
+variable [NonUnitalNonAssocRing A] [Star A] [StarRing A] [Module ℂ A] [IsScalarTower ℂ A A]
   [SMulCommClass ℂ A A] [StarModule ℂ A]
 
 lemma star_mul_self_add_self_mul_star (a : A) :
@@ -605,8 +605,8 @@ end NonUnitalNonAssocRing
 
 section StarOrderedRing
 
-variable [NonUnitalRing A] [StarRing A] [PartialOrder A]
-    [StarOrderedRing A] [Module ℂ A] [StarModule ℂ A]
+variable [NonUnitalRing A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A] [Module ℂ A]
+    [StarModule ℂ A]
 
 lemma nonneg_iff_realPart_imaginaryPart {a : A} :
     0 ≤ a ↔ 0 ≤ ℜ a ∧ ℑ a = 0 := by
@@ -640,13 +640,13 @@ lemma realPart_mono {a b : A} (hab : a ≤ b) :
 end StarOrderedRing
 
 @[simp]
-lemma realPart_one [Ring A] [StarRing A] [Module ℂ A] [StarModule ℂ A] :
+lemma realPart_one [Ring A] [Star A] [StarRing A] [Module ℂ A] [StarModule ℂ A] :
     ℜ (1 : A) = 1 := by
   ext; simp [realPart_apply_coe, ← two_smul ℝ]
 
 lemma mem_unitary_iff_isStarNormal_and_realPart_sq_add_imaginaryPart_sq_eq_one [Ring A]
-    [StarRing A] [Module ℂ A] [SMulCommClass ℂ A A] [IsScalarTower ℂ A A] [StarModule ℂ A] {x : A} :
-    x ∈ unitary A ↔ IsStarNormal x ∧ ℜ x ^ 2 + ℑ x ^ 2 = (1 : A) := by
+    [Star A] [StarRing A] [Module ℂ A] [SMulCommClass ℂ A A] [IsScalarTower ℂ A A] [StarModule ℂ A]
+    {x : A} : x ∈ unitary A ↔ IsStarNormal x ∧ ℜ x ^ 2 + ℑ x ^ 2 = (1 : A) := by
   rw [Unitary.mem_iff]
   refine ⟨fun ⟨h, h'⟩ ↦ ?_, fun ⟨hx, h⟩ ↦ ?_⟩
   · have : IsStarNormal x := ⟨h.trans h'.symm⟩
@@ -654,10 +654,9 @@ lemma mem_unitary_iff_isStarNormal_and_realPart_sq_add_imaginaryPart_sq_eq_one [
   · simp [← hx.star_comm_self.eq, star_mul_self_eq_realPart_sq_add_imaginaryPart_sq, ← sq, h]
 
 instance {F E A : Type*} [AddCommGroup E] [PartialOrder E]
-    [StarAddMonoid E] [SelfAdjointDecompose E] [Module ℂ E] [StarModule ℂ E]
-    [NonUnitalRing A] [PartialOrder A] [StarRing A]
-    [StarOrderedRing A] [Module ℂ A] [StarModule ℂ A]
-    [FunLike F E A] [OrderHomClass F E A] [LinearMapClass F ℂ E A] :
+    [Star E] [StarAddMonoid E] [SelfAdjointDecompose E] [Module ℂ E] [StarModule ℂ E]
+    [NonUnitalRing A] [PartialOrder A] [Star A] [StarRing A] [StarOrderedRing A] [Module ℂ A]
+    [StarModule ℂ A] [FunLike F E A] [OrderHomClass F E A] [LinearMapClass F ℂ E A] :
     StarHomClass F E A where
   map_star φ x := by
     rw [← realPart_add_I_smul_imaginaryPart x]

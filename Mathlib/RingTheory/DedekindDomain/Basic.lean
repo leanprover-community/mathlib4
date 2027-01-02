@@ -48,7 +48,7 @@ dedekind domain, dedekind ring
 
 public section
 
-variable (R A K : Type*) [CommRing R] [CommRing A] [Field K]
+variable (R A : Type*) [CommRing R] [CommRing A]
 
 /-- A ring `R` has Krull dimension at most one if all nonzero prime ideals are maximal. -/
 class Ring.DimensionLEOne : Prop where

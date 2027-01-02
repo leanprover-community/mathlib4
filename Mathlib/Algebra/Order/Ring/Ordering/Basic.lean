@@ -28,8 +28,8 @@ namespace Subsemiring
 
 section CommRing
 
-variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
-        {P : Subsemiring R} {P' : Subsemiring S}
+variable {R : Type*} [CommRing R]
+        {P : Subsemiring R}
 
 namespace IsPreordering
 

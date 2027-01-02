@@ -29,7 +29,7 @@ universe v u
 
 variable {C : Type u} [Category.{v} C]
 
-variable {f f' g g' h h' i i' j : C}
+variable {f g h i : C}
 
 @[nolint synTaut]
 theorem evalComp_nil_nil {f g h : C} (α : f ≅ g) (β : g ≅ h) :

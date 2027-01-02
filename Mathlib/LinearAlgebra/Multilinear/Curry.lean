@@ -31,7 +31,7 @@ universe uR uS uι uι' v v' v₁ v₂ v₃
 
 variable {R : Type uR} {S : Type uS} [Semiring R] [CommSemiring S] {σ : R →+* S}
   {ι : Type uι} {ι' : Type uι'} {n : ℕ}
-  {M : Fin n.succ → Type v} {M₁ : ι → Type v₁} {M₂ : Type v₂} {M' : Type v'}
+  {M : Fin n.succ → Type v} {M₂ : Type v₂} {M' : Type v'}
   [∀ i, AddCommMonoid (M i)] [AddCommMonoid M'] [AddCommMonoid M₂]
   [∀ i, Module R (M i)] [Module R M'] [Module S M₂]
 
@@ -237,7 +237,7 @@ linear maps on `(fun (i : ι') ↦ N (.inr i))`. -/
 def currySum (f : (Π i, N i) →ₘₛₗ[σ] M₂) :
     (Π i : ι, N (.inl i)) →ₘₛₗ[σ] (Π i : ι', N (.inr i)) →ₘₛₗ[σ] M₂ where
   toFun u :=
-    { toFun v := f (Sum.rec u v)
+    { toFun v := f fun i ↦ Sum.casesOn i u v
       map_update_add' := by let := Classical.decEq ι; simp
       map_update_smul' := by let := Classical.decEq ι; simp }
   map_update_add' u i x y :=

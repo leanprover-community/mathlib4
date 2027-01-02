@@ -18,7 +18,7 @@ public section
 
 open Module LinearMap
 
-variable {R M n : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid M] [Module R M]
+variable {R M n : Type*} [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid M] [Module R M]
   [Fintype n] [DecidableEq n]
   {B : M →ₗ⋆[R] M →ₗ[R] R} (b : Basis n R M)
 
@@ -32,8 +32,8 @@ lemma LinearMap.isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
     obtain ⟨fy, ty, iy, -, hy⟩ := Submodule.mem_span_iff_exists_finset_subset.1
       (by simp : y ∈ Submodule.span R (Set.range b))
     rw [← hx, ← hy]
-    simp only [map_sum, LinearMap.map_smulₛₗ, starRingEnd_apply, map_smul, coe_sum,
-      Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul, Finset.mul_sum, map_mul, star_star]
+    simp only [map_sum, LinearMap.map_smulₛₗ, starRingEnd_apply, map_smul, sum_apply, smul_apply,
+      smul_eq_mul, Finset.mul_sum, map_mul, star_star]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun b₁ h₁ ↦ Finset.sum_congr rfl fun b₂ h₂ ↦ ?_)
     rw [mul_left_comm]
@@ -53,7 +53,7 @@ lemma apply_eq_star_dotProduct_toMatrix₂_mulVec (x y : M) :
     B x y = star (b.repr x) ⬝ᵥ (toMatrix₂ b b B).mulVec (b.repr y) :=
   apply_eq_dotProduct_toMatrix₂_mulVec b b B x y
 
-variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [Module R M]
+variable {R : Type*} [CommRing R] [Star R] [StarRing R] [PartialOrder R] [Module R M]
   {B : M →ₗ⋆[R] M →ₗ[R] R} (b : Basis n R M)
 
 lemma LinearMap.isPosSemidef_iff_posSemidef_toMatrix :

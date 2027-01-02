@@ -22,7 +22,7 @@ Give the definition in the correct generality.
 public section
 
 namespace AddChar
-variable {A M : Type*} [AddMonoid A] [Monoid M] [MeasurableSpace A] [MeasurableSpace M]
+variable {A M : Type*} [AddMonoid A] [Monoid M] [MeasurableSpace A]
 
 @[nolint unusedArguments]
 instance instMeasurableSpace [DiscreteMeasurableSpace A] [Finite A] :

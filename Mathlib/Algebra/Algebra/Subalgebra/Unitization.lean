@@ -199,9 +199,9 @@ end NonUnitalSubring
 
 namespace Unitization
 
-variable {R A C : Type*} [CommSemiring R] [NonUnitalSemiring A] [StarRing R] [StarRing A]
-variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [StarModule R A]
-variable [Semiring C] [StarRing C] [Algebra R C] [StarModule R C]
+variable {R A C : Type*} [CommSemiring R] [NonUnitalSemiring A] [Star R] [StarRing R] [Star A]
+variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable [Semiring C] [Star C] [StarRing C] [Algebra R C] [StarModule R C]
 
 theorem starLift_range_le
     {f : A →⋆ₙₐ[R] C} {S : StarSubalgebra R C} :
@@ -225,9 +225,9 @@ namespace NonUnitalStarSubalgebra
 
 section Semiring
 
-variable {R S A : Type*} [CommSemiring R] [StarRing R] [Semiring A] [StarRing A] [Algebra R A]
-  [StarModule R A] [SetLike S A] [hSA : NonUnitalSubsemiringClass S A] [hSRA : SMulMemClass S R A]
-  [StarMemClass S A] (s : S)
+variable {R S A : Type*} [CommSemiring R] [Star R] [StarRing R] [Semiring A] [Star A] [StarRing A]
+  [Algebra R A] [StarModule R A] [SetLike S A] [hSA : NonUnitalSubsemiringClass S A]
+  [hSRA : SMulMemClass S R A] [StarMemClass S A] (s : S)
 /-- The natural star `R`-algebra homomorphism from the unitization of a non-unital star subalgebra
 to its `StarAlgebra.adjoin`. -/
 def unitization : Unitization R s →⋆ₐ[R] A :=
@@ -247,9 +247,9 @@ end Semiring
 
 section Field
 
-variable {R S A : Type*} [Field R] [StarRing R] [Ring A] [StarRing A] [Algebra R A]
-  [StarModule R A] [SetLike S A] [hSA : NonUnitalSubringClass S A] [hSRA : SMulMemClass S R A]
-  [StarMemClass S A] (s : S)
+variable {R S A : Type*} [Field R] [Star R] [StarRing R] [Ring A] [Star A] [StarRing A]
+  [Algebra R A] [StarModule R A] [SetLike S A] [hSA : NonUnitalSubringClass S A]
+  [hSRA : SMulMemClass S R A] [StarMemClass S A] (s : S)
 
 theorem unitization_injective (h1 : (1 : A) ∉ s) : Function.Injective (unitization s) :=
   AlgHomClass.unitization_injective s h1 (unitization s) fun _ ↦ by simp

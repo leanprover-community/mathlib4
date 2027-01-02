@@ -401,7 +401,7 @@ variable (H_commuting : ∀ i j hij x, g j (f i j hij x) = f' i j hij (g i x))
 theorem equiv_lift_of {i : ι} (x : G i) :
     equiv_lift L ι G f G' f' g H_commuting (of L ι G f i x) = of L ι G' f' i (g i x) := rfl
 
-variable {L ι G f}
+variable {L}
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The direct limit of countably many countably generated structures is countably generated. -/

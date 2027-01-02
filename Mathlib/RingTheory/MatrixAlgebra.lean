@@ -250,7 +250,8 @@ theorem kroneckerTMulAlgEquiv_symm_apply (x : Matrix (m × n) (m × n) (A ⊗[R]
   rfl
 
 section StarRing
-variable [StarRing R] [StarAddMonoid A] [StarAddMonoid B] [StarModule R A] [StarModule R B]
+variable [Star R] [StarRing R] [Star A] [StarAddMonoid A] [Star B] [StarAddMonoid B]
+  [StarModule R A] [StarModule R B]
 
 variable (m n A B) in
 /-- `Matrix.kroneckerTMul` as a ⋆-algebra equivalence, when the two arguments are tensored. -/
@@ -293,20 +294,22 @@ def kroneckerAlgEquiv : (Matrix m m R ⊗[R] Matrix n n R) ≃ₐ[R] Matrix (m �
 
 variable (m n) in
 /-- `Matrix.kronecker` as a ⋆-algebra equivalence, when the two arguments are tensored. -/
-def kroneckerStarAlgEquiv [StarRing R] :
+def kroneckerStarAlgEquiv [Star R] [StarRing R] :
     (Matrix m m R ⊗[R] Matrix n n R) ≃⋆ₐ[R] Matrix (m × n) (m × n) R :=
   .ofAlgEquiv (kroneckerAlgEquiv m n R)
   fun x ↦ x.inductionOn
     (by simp [star_eq_conjTranspose, conjTranspose_kronecker])
     (by simp_all)
 
-@[simp] theorem toAlgEquiv_kroneckerStarAlgEquiv [StarRing R] :
+@[simp] theorem toAlgEquiv_kroneckerStarAlgEquiv [Star R] [StarRing R] :
     (kroneckerStarAlgEquiv m n R).toAlgEquiv = kroneckerAlgEquiv m n R := rfl
 
-@[simp] theorem kroneckerStarAlgEquiv_apply [StarRing R] (x : Matrix m m R ⊗ Matrix n n R) :
+@[simp] theorem kroneckerStarAlgEquiv_apply [Star R] [StarRing R]
+    (x : Matrix m m R ⊗ Matrix n n R) :
     kroneckerStarAlgEquiv m n R x = kroneckerLinearEquiv m m n n R x := rfl
 
-@[simp] theorem kroneckerStarAlgEquiv_symm_apply [StarRing R] (x : Matrix (m × n) (m × n) R) :
+@[simp] theorem kroneckerStarAlgEquiv_symm_apply [Star R] [StarRing R] (x : Matrix (m × n)
+    (m × n) R) :
     (kroneckerStarAlgEquiv m n R).symm x = (kroneckerLinearEquiv m m n n R).symm x := rfl
 
 end Matrix

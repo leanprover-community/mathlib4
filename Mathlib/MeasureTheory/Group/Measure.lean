@@ -428,7 +428,7 @@ end DivisionMonoid
 
 section Group
 
-variable [Group G] {μ : Measure G}
+variable [Group G]
 
 section MeasurableMul
 
