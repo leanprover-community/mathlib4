@@ -284,6 +284,14 @@ def optionIsSomeEquiv (α) : { x : Option α // x.isSome } ≃ α where
   left_inv _ := Subtype.ext <| Option.some_get _
   right_inv _ := Option.get_some _ _
 
+/-- The set of `x : Option α` such that `x ≠ none` is equivalent to `α`. -/
+@[simps]
+def optionNeNoneEquiv (α) : { x : Option α // x ≠ none } ≃ α where
+  toFun o := Option.get _ (Option.ne_none_iff_isSome.mp o.property)
+  invFun x := ⟨some x, Option.some_ne_none x⟩
+  left_inv _ := Subtype.ext <| Option.some_get _
+  right_inv _ := Option.get_some _ _
+
 /-- The bijection `{ i // i ≠ i₀ } ⊕ PUnit ≃ α` for any `i₀ : α`. -/
 abbrev subtypeNeSumPUnit (i₀ : α) : { i // i ≠ i₀ } ⊕ PUnit.{u + 1} ≃ α :=
   (Equiv.optionEquivSumPUnit.{u} _).symm.trans (Equiv.optionSubtypeNe i₀)
