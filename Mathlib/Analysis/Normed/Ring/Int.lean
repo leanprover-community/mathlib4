@@ -32,16 +32,6 @@ theorem norm_coe_units (e : ℤˣ) : ‖(e : ℤ)‖ = 1 := by
   rw [← coe_nnNorm, nnNorm_coe_units, NNReal.coe_one]
 
 @[simp]
-theorem nnNorm_natCast (n : ℕ) : ‖(n : ℤ)‖₊ = n :=
-  Real.nnNorm_natCast _
-
-@[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
-
-@[simp] lemma eNorm_natCast (n : ℕ) : ‖(n : ℤ)‖ₑ = n := Real.eNorm_natCast _
-
-@[deprecated (since := "2026-11-06")] alias enorm_natCast := eNorm_natCast
-
-@[simp]
 theorem toNat_add_toNat_neg_eq_nnNorm (n : ℤ) : ↑n.toNat + ↑(-n).toNat = ‖n‖₊ := by
   rw [← Nat.cast_add, toNat_add_toNat_neg_eq_natAbs, NNReal.natCast_natAbs]
 
