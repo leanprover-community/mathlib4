@@ -415,10 +415,13 @@ theorem IsAlgebraic.extendScalars [FaithfulSMul R S] {x : A}
   ⟨p.map (algebraMap _ _), by
     rwa [Polynomial.map_ne_zero_iff (FaithfulSMul.algebraMap_injective R S)], by simpa⟩
 
+@[stacks 09GF "part one"]
 alias IsAlgebraic.tower_top := IsAlgebraic.extendScalars
 
 theorem Transcendental.of_tower_top [FaithfulSMul R S] {x : A} (h : Transcendental S x) :
     Transcendental R x := fun H ↦ h (H.tower_top S)
+
+alias Transcendental.restrictScalars := Transcendental.of_tower_top
 
 /-- A special case of `IsAlgebraic.extendScalars`. This is extracted as a theorem
   because in some cases `IsAlgebraic.extendScalars` will just runs out of memory. -/
@@ -430,11 +433,6 @@ theorem IsAlgebraic.tower_top_of_subalgebra_le
     (Subalgebra.inclusion_injective hle)
   have : IsScalarTower A B S := .of_algebraMap_eq fun _ ↦ rfl
   exact h.extendScalars B
-
-/-- If `x` is transcendental over `S`, then `x` is transcendental over `R` when `S` is an extension
-  of `R`, and the map from `R` to `S` is injective. -/
-theorem Transcendental.restrictScalars [FaithfulSMul R S] {x : A}
-    (h : Transcendental S x) : Transcendental R x := fun H ↦ h (H.extendScalars S)
 
 /-- A special case of `Transcendental.restrictScalars`. This is extracted as a theorem
   because in some cases `Transcendental.restrictScalars` will just runs out of memory. -/
@@ -450,6 +448,7 @@ theorem Algebra.IsAlgebraic.extendScalars [FaithfulSMul R S]
     [Algebra.IsAlgebraic R A] : Algebra.IsAlgebraic S A :=
   ⟨fun _ ↦ (Algebra.IsAlgebraic.isAlgebraic (R := R) _).extendScalars S⟩
 
+@[stacks 09GF "part two"]
 alias Algebra.IsAlgebraic.tower_top := Algebra.IsAlgebraic.extendScalars
 
 variable (A) in
