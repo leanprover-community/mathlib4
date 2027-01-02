@@ -105,6 +105,15 @@ instance : (free.{u}).PreservesMonomorphisms where
     · have : IsSplitMono f := by rwa [isSplitMono_iff_injective, ← mono_iff_injective]
       infer_instance
 
+/-- The generator corresponding to `x` in the free abelian group on `X`. -/
+noncomputable def freeMk {X : Type u} (x : X) : free.obj X :=
+  FreeAddCommGroup.of x
+
+@[simp]
+lemma free_map_apply {X Y : Type u} (f : X ⟶ Y) (x : X) :
+    free.map f (freeMk x) = freeMk (f x) :=
+  FreeAddCommGroup.map_of_apply x
+
 end AddCommGrpCat
 
 namespace GrpCat
