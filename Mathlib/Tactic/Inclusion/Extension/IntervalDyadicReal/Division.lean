@@ -24,9 +24,8 @@ namespace Inclusion.IntervalDyadicReal
 
 open Dyadic
 
-attribute [local grind unfold] WithBot.some WithTop.some
 attribute [local grind norm ←] WithBot.coe_zero WithTop.coe_zero
-  WithBot.none_eq_bot WithTop.none_eq_top
+  WithBot.bot_eq_bot WithTop.top_eq_top
 attribute [local grind =] WithBot.coe_le_iff WithTop.le_coe_iff
   WithBot.lt_iff_exists WithTop.lt_iff_exists
 attribute [local grind =] inv_nonneg inv_nonpos inv_le_inv₀ inv_le_inv_of_neg -- TODO Make global
@@ -72,7 +71,7 @@ def divBound (up : Bool) (a b : Option Dyadic) (prec : ℕ) : Option Dyadic :=
 theorem map_divBound_le (a b : Option Dyadic) (prec : ℕ) {z : ℝ}
     (hdiv : ∀ x y, a = some x → b = some y → toReal x / toReal y ≤ z)
     (hzero : ∀ x, a = some x → b = none → 0 ≤ z) :
-    WithBot.map Dyadic.toReal (divBound false a b prec) ≤ z := by
+    WithBot.map Dyadic.toReal ((WithBot.toOption _).symm (divBound false a b prec)) ≤ z := by
   rcases a with _ | a
   · exact bot_le
   rcases b with _ | b <;> apply WithBot.coe_le_coe.mpr
@@ -84,7 +83,7 @@ theorem map_divBound_le (a b : Option Dyadic) (prec : ℕ) {z : ℝ}
 theorem le_map_divBound (a b : Option Dyadic) (prec : ℕ) {z : ℝ}
     (hdiv : ∀ x y, a = some x → b = some y → z ≤ toReal x / toReal y)
     (hzero : ∀ x, a = some x → b = none → z ≤ 0) :
-    z ≤ WithTop.map Dyadic.toReal (divBound true a b prec) := by
+    z ≤ WithTop.map Dyadic.toReal ((WithTop.toOption _).symm (divBound true a b prec)) := by
   rcases a with _ | a
   · exact le_top
   rcases b with _ | b <;> apply WithTop.coe_le_coe.mpr
@@ -103,18 +102,36 @@ the smallest closed interval on this grid containing all real quotients. -/
 def div (I J : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   if 0 < J.lb then
     if 0 ≤ I.lb then
-      ⟨divBound false I.lb J.ub prec, divBound true I.ub J.lb prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithBot.toOption _ I.lb) (WithTop.toOption _ J.ub) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithTop.toOption _ I.ub) (WithBot.toOption _ J.lb) prec⟩
     else if I.ub ≤ 0 then
-      ⟨divBound false I.lb J.lb prec, divBound true I.ub J.ub prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithBot.toOption _ I.lb) (WithBot.toOption _ J.lb) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithTop.toOption _ I.ub) (WithTop.toOption _ J.ub) prec⟩
     else
-      ⟨divBound false I.lb J.lb prec, divBound true I.ub J.lb prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithBot.toOption _ I.lb) (WithBot.toOption _ J.lb) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithTop.toOption _ I.ub) (WithBot.toOption _ J.lb) prec⟩
   else if J.ub < 0 then
     if 0 ≤ I.lb then
-      ⟨divBound false I.ub J.ub prec, divBound true I.lb J.lb prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithTop.toOption _ I.ub) (WithTop.toOption _ J.ub) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithBot.toOption _ I.lb) (WithBot.toOption _ J.lb) prec⟩
     else if I.ub ≤ 0 then
-      ⟨divBound false I.ub J.lb prec, divBound true I.lb J.ub prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithTop.toOption _ I.ub) (WithBot.toOption _ J.lb) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithBot.toOption _ I.lb) (WithTop.toOption _ J.ub) prec⟩
     else
-      ⟨divBound false I.ub J.ub prec, divBound true I.lb J.ub prec⟩
+      ⟨(WithBot.toOption _).symm <|
+        divBound false (WithTop.toOption _ I.ub) (WithTop.toOption _ J.ub) prec,
+        (WithTop.toOption _).symm <|
+        divBound true (WithBot.toOption _ I.lb) (WithTop.toOption _ J.ub) prec⟩
   else if I.lb = 0 ∧ I.ub = 0 ∨ J.lb = 0 ∧ J.ub = 0 then
     .singleton 0
   else if J.lb = 0 then
@@ -136,27 +153,36 @@ theorem div_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ J
   split_ifs
   -- A positive denominator reverses the order of its endpoints under reciprocation.
   · constructor
-    · apply map_divBound_le <;> grind [mul_le_mul, mul_nonneg]
-    · apply le_map_divBound <;> grind [mul_le_mul]
-  · constructor
-    · apply map_divBound_le <;> grind [mul_le_mul_of_nonpos_of_nonneg]
-    · apply le_map_divBound <;>
-        grind [mul_le_mul_of_nonpos_of_nonneg, mul_nonpos_of_nonpos_of_nonneg]
-  · constructor
-    · apply map_divBound_le <;> grind [mul_le_mul_of_nonpos_of_nonneg'']
-    · apply le_map_divBound <;> grind [mul_le_mul]
-  -- The same reversal holds for a negative denominator.
-  · constructor
-    · apply map_divBound_le <;> grind [mul_le_mul_of_nonneg_of_nonpos]
-    · apply le_map_divBound <;>
-        grind [mul_le_mul_of_nonneg_of_nonpos, mul_nonpos_of_nonneg_of_nonpos]
+    · apply map_divBound_le <;> grind [mul_le_mul, mul_nonneg, WithBot.toOption, WithTop.toOption]
+    · apply le_map_divBound <;> grind [mul_le_mul, WithBot.toOption, WithTop.toOption]
   · constructor
     · apply map_divBound_le <;>
-        grind [mul_le_mul_of_nonpos_of_nonpos', mul_nonneg_of_nonpos_of_nonpos]
-    · apply le_map_divBound <;> grind [mul_le_mul_of_nonpos_of_nonpos]
+        grind [mul_le_mul_of_nonpos_of_nonneg, WithBot.toOption, WithTop.toOption]
+    · apply le_map_divBound <;>
+        grind [mul_le_mul_of_nonpos_of_nonneg, mul_nonpos_of_nonpos_of_nonneg, WithBot.toOption,
+          WithTop.toOption]
   · constructor
-    · apply map_divBound_le <;> grind [mul_le_mul_of_nonneg_of_nonpos']
-    · apply le_map_divBound <;> grind [mul_le_mul_of_nonpos_of_nonpos]
+    · apply map_divBound_le <;>
+        grind [mul_le_mul_of_nonpos_of_nonneg'', WithBot.toOption, WithTop.toOption]
+    · apply le_map_divBound <;> grind [mul_le_mul, WithBot.toOption, WithTop.toOption]
+  -- The same reversal holds for a negative denominator.
+  · constructor
+    · apply map_divBound_le <;>
+        grind [mul_le_mul_of_nonneg_of_nonpos, WithBot.toOption, WithTop.toOption]
+    · apply le_map_divBound <;>
+        grind [mul_le_mul_of_nonneg_of_nonpos, mul_nonpos_of_nonneg_of_nonpos, WithBot.toOption,
+          WithTop.toOption]
+  · constructor
+    · apply map_divBound_le <;>
+        grind [mul_le_mul_of_nonpos_of_nonpos', mul_nonneg_of_nonpos_of_nonpos, WithBot.toOption,
+          WithTop.toOption]
+    · apply le_map_divBound <;>
+        grind [mul_le_mul_of_nonpos_of_nonpos, WithBot.toOption, WithTop.toOption]
+  · constructor
+    · apply map_divBound_le <;>
+        grind [mul_le_mul_of_nonneg_of_nonpos', WithBot.toOption, WithTop.toOption]
+    · apply le_map_divBound <;>
+        grind [mul_le_mul_of_nonpos_of_nonpos, WithBot.toOption, WithTop.toOption]
   -- Denominators containing zero give zero, a half-line, or the universal interval.
   all_goals
     grind [Interval.singleton, Interval.Ici, Interval.Iic, Interval.univ,
