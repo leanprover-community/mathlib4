@@ -215,6 +215,29 @@ end Ring
 
 end Commute
 
+section Semiring
+
+variable [Semiring R] {x y : R}
+
+/-- If two elements of a semiring sum to zero and the right one is nilpotent,
+then so is the left one. -/
+theorem IsNilpotent.of_add_eq_zero_left (h : x + y = 0) (hy : IsNilpotent y) :
+    IsNilpotent x := by
+  obtain ⟨n, hn⟩ := hy
+  exact ⟨n, pow_eq_zero_of_add_eq_zero_left h hn⟩
+
+/-- If two elements of a semiring sum to zero and the left one is nilpotent,
+then so is the right one. -/
+theorem IsNilpotent.of_add_eq_zero_right (h : x + y = 0) (hx : IsNilpotent x) :
+    IsNilpotent y :=
+  .of_add_eq_zero_left (add_eq_zero_comm.mp h) hx
+
+theorem isNilpotent_iff_of_add_eq_zero (h : x + y = 0) :
+    IsNilpotent x ↔ IsNilpotent y :=
+  ⟨.of_add_eq_zero_right h, .of_add_eq_zero_left h⟩
+
+end Semiring
+
 section CommSemiring
 
 variable [CommSemiring R]
