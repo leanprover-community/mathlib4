@@ -132,6 +132,46 @@ instance [Monoid S] [AddMonoid M] [DistribMulAction S M] (c : ModuleCon S M) :
 instance [Semiring S] [AddCommMonoid M] [Module S M] (c : ModuleCon S M) : Module S c.Quotient :=
   fast_instance% Quotient.mk''_surjective.module _ c.mk' fun _ _ ↦ rfl
 
+section Module
+
+variable {M N} [Semiring S] [AddCommMonoid M] [Module S M] [AddCommMonoid N] [Module S N]
+
+/-- The natural linear map from a module to its quotient by a congruence relation. -/
+def mkQ (c : ModuleCon S M) : M →ₗ[S] c.Quotient where
+  __ := c.mk'
+  map_smul' _ _ := rfl
+
+variable {c : ModuleCon S M}
+
+lemma mkQ_surjective : Function.Surjective c.mkQ := Quotient.mk''_surjective
+
+/-- Two elements are related by a congruence relation `c` iff they are represented by the same
+element of the quotient by `c`. -/
+lemma mkQ_eq_mkQ {x y : M} : c.mkQ x = c.mkQ y ↔ c.r x y := Quotient.eq''
+
+/-- Two linear maps out of the quotient by a congruence relation are equal if they agree on
+representatives. -/
+@[ext high]
+lemma linearMap_ext {f g : c.Quotient →ₗ[S] N} (h : f ∘ₗ c.mkQ = g ∘ₗ c.mkQ) : f = g :=
+  LinearMap.ext <| mkQ_surjective.forall.2 <| LinearMap.congr_fun h
+
+/-- The linear map on the quotient by a congruence relation `c` induced by a linear map that is
+constant on the equivalence classes of `c`. -/
+def liftQ (c : ModuleCon S M) (f : M →ₗ[S] N) (h : ∀ x y, c.r x y → f x = f y) :
+    c.Quotient →ₗ[S] N where
+  __ := c.toAddCon.lift f.toAddMonoidHom fun {x y} ↦ h x y
+  map_smul' s := mkQ_surjective.forall.2 <| map_smul f s
+
+@[simp]
+lemma liftQ_mkQ_apply (f : M →ₗ[S] N) (h : ∀ x y, c.r x y → f x = f y) (x : M) :
+    c.liftQ f h (c.mkQ x) = f x := rfl
+
+@[simp]
+lemma liftQ_comp_mkQ (f : M →ₗ[S] N) (h : ∀ x y, c.r x y → f x = f y) :
+    c.liftQ f h ∘ₗ c.mkQ = f := rfl
+
+end Module
+
 end ModuleCon
 
 section ker
