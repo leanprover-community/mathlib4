@@ -157,7 +157,7 @@ theorem reduce_to_affine_global (P : ∀ {X : Scheme} (_ : X.Opens), Prop)
   apply h₁
   intro x
   obtain ⟨-, ⟨j, rfl⟩, hx, i⟩ :=
-    X.affineBasisCover_is_basis.exists_subset_of_mem_open (SetLike.mem_coe.2 x.prop) U.isOpen
+    X.affineBasisCover_is_basis.exists_subset_of_mem_open (SetLike.mem_coe.2 x.property) U.isOpen
   let U' : Opens _ := ⟨_, (X.affineBasisCover.f j).isOpenEmbedding.isOpen_range⟩
   let i' : U' ⟶ U := homOfLE i
   refine ⟨U', hx, i', ?_⟩
@@ -317,7 +317,7 @@ theorem isIntegral_of_isOpenImmersion {X Y : Scheme} (f : X ⟶ Y) [IsOpenImmers
   rw [← f.preimage_image_eq U]
   have : IsDomain Γ(Y, f ''ᵁ U) := by
     apply +allowSynthFailures IsIntegral.component_integral
-    exact ⟨⟨_, _, hU.some.prop, rfl⟩⟩
+    exact ⟨⟨_, _, hU.some.property, rfl⟩⟩
   exact (asIso <| f.app (f ''ᵁ U) :
     Γ(Y, f ''ᵁ U) ≅ _).symm.commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
 

@@ -37,7 +37,7 @@ over ℂ. -/
 noncomputable def selfAdjoint.expUnitary (a : selfAdjoint A) : unitary A :=
   ⟨exp ((I • a.val) : A),
       let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
-      exp_mem_unitary_of_mem_skewAdjoint (a.prop.smul_mem_skewAdjoint conj_I)⟩
+      exp_mem_unitary_of_mem_skewAdjoint (a.property.smul_mem_skewAdjoint conj_I)⟩
 
 open selfAdjoint
 

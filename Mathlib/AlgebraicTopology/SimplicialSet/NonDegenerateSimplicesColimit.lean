@@ -74,7 +74,7 @@ noncomputable abbrev desc (s : Cocone X.functorN) : X ⟶ s.pt :=
         rw [Subcomplex.le_iff_contains_nonDegenerate]
         intro n z hz
         exact (Subfunctor.mem_equalizer_iff (x := ⟨_, hz⟩) ..).mpr
-          ((H x (N.mk _ z.prop) hz.1).trans (H y (N.mk _ z.prop) hz.2).symm))
+          ((H x (N.mk _ z.property) hz.1).trans (H y (N.mk _ z.property) hz.2).symm))
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc]

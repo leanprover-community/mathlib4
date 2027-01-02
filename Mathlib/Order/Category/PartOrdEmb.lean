@@ -360,7 +360,7 @@ def functorOfPredicateSet : Subtype P ⥤ PartOrdEmb.{u} where
   obj J := ↧J.val
   map f :=
     ofHom {
-      toFun x := ⟨x, leOfHom f x.prop⟩
+      toFun x := ⟨x, leOfHom f x.property⟩
       inj' _ _ _ := by aesop
       map_rel_iff' := by rfl }
 

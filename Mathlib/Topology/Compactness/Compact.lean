@@ -1053,7 +1053,7 @@ theorem IsCompact.elim_finite_subfamily_isClosed_subtype
   suffices ⋂ i, (fun i : I ↦ s ↓∩ t i) i = ∅ by
     simpa [eq_empty_iff_forall_notMem, disjoint_left, Subtype.forall] using
       (isCompact_iff_isCompact_univ.mp ks).elim_finite_subfamily_closed
-      (fun i : I ↦ s ↓∩ t i) (fun i ↦ htc i.val i.prop) (univ_disjoint.mpr this)
+      (fun i : I ↦ s ↓∩ t i) (fun i ↦ htc i.val i.property) (univ_disjoint.mpr this)
   simpa [Set.eq_empty_iff_forall_notMem, Subtype.forall, disjoint_left] using hst
 
 theorem isCompact_iff_compactSpace : IsCompact s ↔ CompactSpace s :=

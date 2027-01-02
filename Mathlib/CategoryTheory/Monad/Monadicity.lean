@@ -107,7 +107,7 @@ def comparisonLeftAdjointHomEquiv (A : adj.toMonad.Algebra) (B : D)
     _ ≃ (A ⟶ (comparison adj).obj B) :=
       { toFun := fun g =>
           { f := _
-            h := g.prop }
+            h := g.property }
         invFun := fun f => ⟨f.f, f.h⟩ }
 
 set_option backward.isDefEq.respectTransparency false in

@@ -52,7 +52,8 @@ lemma apply_sum_le (hv : IsNonarchimedean v) {s : Finset α} :
     · exact Finite.le_ciSup_of_le ⟨_, s.mem_insert_self a⟩ le_rfl
     · rcases isEmpty_or_nonempty s with hs | hs
       · simpa using Real.iSup_nonneg_of_nonnegHomClass v _
-      exact ciSup_le fun i ↦ Finite.le_ciSup_of_le (⟨i.val, Finset.mem_insert_of_mem i.prop⟩) le_rfl
+      exact ciSup_le fun i ↦
+        Finite.le_ciSup_of_le (⟨i.val, Finset.mem_insert_of_mem i.property⟩) le_rfl
 
 /-- The ultrametric triangle inequality for finite sums. -/
 lemma apply_sum_univ_le [Fintype α] (hv : IsNonarchimedean v) :
@@ -153,7 +154,7 @@ theorem mulHeight_linearMap_apply_le [Nonempty ι] (A : ι' × ι → K) (x : ι
     rw [← finprod_mul_distrib (by fun_prop) (by fun_prop)]
     refine finprod_le_finprod₀ (by fun_prop)
       (fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _) (by fun_prop) fun v ↦ ?_
-    exact (isNonarchimedean _ v.prop).iSup_abv_linearMap_apply_le A x
+    exact (isNonarchimedean _ v.property).iSup_abv_linearMap_apply_le A x
 
 open Real in
 /--
@@ -266,7 +267,7 @@ private lemma hasFiniteMulSupport_iSup_max_iSup_one (h : Nonempty ι') (p : ι' 
   refine HasFiniteMulSupport.iSup fun j ↦ ?_
   rcases isEmpty_or_nonempty (p j).support with hs₀ | hs₀
   · simp [hasFiniteMulSupport_one]
-  have H (s : (p j).support) : (p j).coeff s.val ≠ 0 := mem_support_iff.mp s.prop
+  have H (s : (p j).support) : (p j).coeff s.val ≠ 0 := mem_support_iff.mp s.property
   fun_prop (disch := simp [H])
 
 open Real Multiset Finsupp in
@@ -345,7 +346,7 @@ theorem mulHeight_eval_le {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i,
     refine finprod_le_finprod₀ (by fun_prop)
       (fun _ ↦ Real.iSup_nonneg_of_nonnegHomClass ..) (by fun_prop) fun v ↦ Real.iSup_le
       (fun j ↦ ?_) ?_
-    · grw [(isNonarchimedean _ v.prop).eval_mvPolynomial_le (hp j) x]
+    · grw [(isNonarchimedean _ v.property).eval_mvPolynomial_le (hp j) x]
       gcongr
       · exact HH₁ v.val
       · grw [← HH₂, ← le_max_left]

@@ -68,7 +68,7 @@ variable (L) in
 def toDFA : DFA α (Set.range L.leftQuotient) where
   step s a := by
     refine ⟨s.val.leftQuotient [a], ?_⟩
-    obtain ⟨y, hy⟩ := s.prop
+    obtain ⟨y, hy⟩ := s.property
     exists y ++ [a]
     rw [← hy, leftQuotient_append]
   start := ⟨L, by exists []⟩

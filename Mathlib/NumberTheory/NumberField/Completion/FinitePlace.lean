@@ -269,7 +269,7 @@ def IsFinitePlace [NumberField K] (w : AbsoluteValue K ℝ) : Prop :=
   ∃ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), place (FinitePlace.embedding v) = w
 
 lemma FinitePlace.isFinitePlace [NumberField K] (v : FinitePlace K) : IsFinitePlace v.val := by
-  simp [IsFinitePlace, v.prop]
+  simp [IsFinitePlace, v.property]
 
 lemma isFinitePlace_iff [NumberField K] (v : AbsoluteValue K ℝ) :
     IsFinitePlace v ↔ ∃ w : FinitePlace K, w.val = v :=
@@ -383,7 +383,7 @@ lemma hasFiniteMulSupport_fun_pow_multiplicity {M : Type*} [CommMonoid M]
 protected
 lemma add_le (v : FinitePlace K) (x y : K) :
     v (x + y) ≤ max (v x) (v y) := by
-  obtain ⟨w, hw⟩ := v.prop
+  obtain ⟨w, hw⟩ := v.property
   have H x : v x = NumberField.HeightOneSpectrum.adicAbv K w x := by
     rw [show v x = v.val x from rfl]
     grind only [place_apply, norm_embedding]

@@ -75,7 +75,7 @@ instance : SMul S (F.extendRight M) where
   smul s x := by
     refine ⟨s • x, ?_⟩
     rw [Algebra.smul_def]
-    exact (F.extendRight M).mul_mem (algebraMap_mem F M s) x.prop
+    exact (F.extendRight M).mul_mem (algebraMap_mem F M s) x.property
 
 @[simp]
 theorem coe_smul (s : S) (x : F.extendRight M) :

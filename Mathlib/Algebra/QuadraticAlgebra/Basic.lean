@@ -154,7 +154,7 @@ def lift : { u : A // u * u = a • 1 + b • u } ≃ (QuadraticAlgebra R a b �
               rw [← add_smul]
           _ = (z.re * w.re) • 1 + (z.re * w.im + z.im * w.re) • u +
                 (z.im * w.im) • (a • 1 + b • u) := by
-              simp [u.prop]
+              simp [u.property]
           _ = (z.re * w.re + a * z.im * w.im) • 1 +
                 (z.re * w.im + z.im * w.re + b * z.im * w.im) • u := by
               simp only [smul_add]

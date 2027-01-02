@@ -247,7 +247,7 @@ theorem cauchySeq_finset_iff_tprod_vanishing :
       apply hs
       simp_rw [Finset.mem_map]
       rintro - ⟨b, -, rfl⟩
-      exact hts b.prop
+      exact hts b.property
     · exact tprod_eq_one_of_not_multipliable ht ▸ mem_of_mem_nhds ho
   · obtain ⟨s, hs⟩ := vanish _ he
     exact ⟨s, fun t hts ↦ (t.tprod_subtype f).symm ▸ hs _ hts⟩

@@ -410,7 +410,7 @@ noncomputable def toCopy : Copy (completeEquipartiteGraph r t) G := by
         Fintype.card_fin, card_coe, K.card_parts.resolve_right ht]
     let fᵣ : Fin r ↪ K.parts := Classical.arbitrary (Fin r ↪ K.parts)
     have (p : K.parts) : Nonempty (Fin t ↪ p) := by
-      rw [Embedding.nonempty_iff_card_le, Fintype.card_fin, card_coe, K.card_mem_parts p.prop]
+      rw [Embedding.nonempty_iff_card_le, Fintype.card_fin, card_coe, K.card_mem_parts p.property]
     let fₜ (p : K.parts) : Fin t ↪ p :=
       Classical.arbitrary (Fin t ↪ p)
     let f : (Fin r) × (Fin t) ↪ V := by
@@ -421,10 +421,12 @@ noncomputable def toCopy : Copy (completeEquipartiteGraph r t) G := by
       rcases eq_or_ne i₁ i₂ with heq | hne
       · rw [heq, ← Subtype.ext_iff.ne]
         exact (fₜ _).injective.ne (hne heq)
-      · refine (K.isCompleteBetween (fᵣ _).prop (fᵣ _).prop ?_ (fₜ _ _).prop (fₜ _ _).prop).ne
+      · refine (K.isCompleteBetween (fᵣ _).property (fᵣ _).property ?_
+          (fₜ _ _).property (fₜ _ _).property).ne
         exact Subtype.ext_iff.ne.mp <| fᵣ.injective.ne hne
     refine ⟨⟨f, fun hne ↦ ?_⟩, f.injective⟩
-    refine K.isCompleteBetween (fᵣ _).prop (fᵣ _).prop ?_ (fₜ _ _).prop (fₜ _ _).prop
+    refine K.isCompleteBetween (fᵣ _).property (fᵣ _).property ?_
+      (fₜ _ _).property (fₜ _ _).property
     exact Subtype.ext_iff.ne.mp <| fᵣ.injective.ne hne
 
 set_option backward.isDefEq.respectTransparency.types false in

@@ -86,7 +86,7 @@ private lemma concatFn_length_mem_Icc {S : Finset (List α)}
       Finset.sum_le_sum (fun i _ => by grind)
     simpa using this
   · -- upper bound
-    exact (Finset.sum_le_sum (fun i _ => Finset.le_sup (w i).prop)).trans_eq (by simp)
+    exact (Finset.sum_le_sum (fun i _ => Finset.le_sup (w i).property)).trans_eq (by simp)
 
 /-- Auxiliary bound for Kraft–McMillan.
 
@@ -106,7 +106,7 @@ private lemma kraft_mcmillan_inequality_aux {S : Finset (List α)} [Fintype α] 
   have hlen_maps (x : List α) (hx : x ∈ T) : x.length ∈ Finset.Icc r (r * maxLen) := by
     rcases Finset.mem_image.mp hx with ⟨-, -, rfl⟩
     exact concatFn_length_mem_Icc
-      (fun c hnil => h.epsilon_notMem (by simpa [hnil] using c.prop))
+      (fun c hnil => h.epsilon_notMem (by simpa [hnil] using c.property))
   let D := (Fintype.card α : ℝ)
   -- Expand the `r`-th power as a sum over `r`-tuples of codewords;
   -- each tuple contributes the weight `(1/D)^{|concatFn w|}`.

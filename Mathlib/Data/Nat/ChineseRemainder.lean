@@ -74,9 +74,9 @@ def chineseRemainderOfList : (l : List ι) → l.Pairwise (Coprime on s) →
     have ih := chineseRemainderOfList l co.of_cons
     have k := chineseRemainder this (a i) ih
     use k
-    simp only [List.mem_cons, forall_eq_or_imp, k.prop.1, true_and]
+    simp only [List.mem_cons, forall_eq_or_imp, k.property.1, true_and]
     intro j hj
-    exact ((modEq_list_map_prod_iff co.of_cons).mp k.prop.2 j hj).trans (ih.prop j hj)
+    exact ((modEq_list_map_prod_iff co.of_cons).mp k.property.2 j hj).trans (ih.property j hj)
 
 @[simp] theorem chineseRemainderOfList_nil :
     (chineseRemainderOfList a s [] List.Pairwise.nil : ℕ) = 0 := rfl
@@ -121,7 +121,7 @@ theorem chineseRemainderOfList_perm {l l' : List ι} (hl : l.Perm l')
   let z := chineseRemainderOfList a s l' (co.perm hl coprime_comm.mpr)
   have hlp : (l.map s).prod = (l'.map s).prod := List.Perm.prod_eq (List.Perm.map s hl)
   exact (chineseRemainderOfList_modEq_unique a s l co (z := z)
-    (fun i hi => z.prop i (hl.symm.mem_iff.mpr hi))).symm.eq_of_lt_of_lt
+    (fun i hi => z.property i (hl.symm.mem_iff.mpr hi))).symm.eq_of_lt_of_lt
       (chineseRemainderOfList_lt_prod _ _ _ _ hs)
       (by rw [hlp]
           exact chineseRemainderOfList_lt_prod _ _ _ _

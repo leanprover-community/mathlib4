@@ -503,11 +503,11 @@ protected def subtypeEquivSubtypePerm (p : α → Prop) [DecidablePred p] :
   toFun f := ⟨ofSubtype f, fun _ => f.ofSubtype_apply_of_not_mem⟩
   invFun f :=
     (f : Perm α).subtypePerm fun _ =>
-      ⟨Decidable.not_imp_not.1 fun hfa => (f.prop _ hfa).symm ▸ hfa,
-        Decidable.not_imp_not.1 fun hfa ha => hfa <| f.val.injective (f.prop _ hfa).symm ▸ ha⟩
+      ⟨Decidable.not_imp_not.1 fun hfa => (f.property _ hfa).symm ▸ hfa,
+        Decidable.not_imp_not.1 fun hfa ha => hfa <| f.val.injective (f.property _ hfa).symm ▸ ha⟩
   left_inv := Equiv.Perm.subtypePerm_ofSubtype
   right_inv f :=
-    Subtype.ext ((Equiv.Perm.ofSubtype_subtypePerm _) fun a => Not.decidable_imp_symm <| f.prop a)
+    Subtype.ext ((Equiv.Perm.ofSubtype_subtypePerm _) fun a ↦ Not.decidable_imp_symm (f.property a))
 
 theorem subtypeEquivSubtypePerm_apply_of_mem (f : Perm (Subtype p)) (h : p a) :
     (Perm.subtypeEquivSubtypePerm p f).val a = f ⟨a, h⟩ :=

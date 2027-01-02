@@ -40,7 +40,7 @@ instance [MulZeroOneClass G] [CommMonoidWithZero H] (f : G →*₀ H) :
 instance [GroupWithZero G] [GroupWithZero H] (f : G →*₀ H) :
     GroupWithZero (MonoidHom.mrange f) where
   inv := fun x ↦ ⟨x⁻¹, by
-    obtain ⟨y, hy⟩ := x.prop
+    obtain ⟨y, hy⟩ := x.property
     use y⁻¹
     simp [← hy]⟩
   exists_pair_ne := ⟨⟨f 0, 0, rfl⟩, ⟨f 1, by simp [-map_one]⟩, by simp⟩

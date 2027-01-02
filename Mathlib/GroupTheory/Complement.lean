@@ -443,7 +443,7 @@ theorem equiv_fst_eq_self_iff_mem {g : G} (h1 : 1 ∈ T) :
   constructor
   · intro h
     rw [← h]
-    exact Subtype.prop _
+    exact Subtype.property _
   · intro h
     rw [hST.equiv_fst_eq_self_of_mem_of_one_mem h1 h]
 
@@ -452,7 +452,7 @@ theorem equiv_snd_eq_self_iff_mem {g : G} (h1 : 1 ∈ S) :
   constructor
   · intro h
     rw [← h]
-    exact Subtype.prop _
+    exact Subtype.property _
   · intro h
     rw [hST.equiv_snd_eq_self_of_mem_of_one_mem h1 h]
 

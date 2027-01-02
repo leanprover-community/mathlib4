@@ -57,7 +57,7 @@ theorem type_equalizer_iff_unique :
 /-- Show that the subtype `{x : Y // g x = h x}` is an equalizer for the pair `(g,h)`. -/
 def equalizerLimit : Limits.LimitCone (parallelPair g h) where
   cone := Fork.ofι (↾(Subtype.val : { x : Y // g x = h x } → Y))
-    (by ext x; exact x.prop)
+    (by ext x; exact x.property)
   isLimit :=
     Fork.IsLimit.mk' _ fun s =>
       ⟨↾fun i => ⟨s.ι i, by apply congr_hom s.condition i⟩, rfl, fun hm =>

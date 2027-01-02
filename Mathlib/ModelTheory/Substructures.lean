@@ -465,7 +465,7 @@ theorem mem_map_of_mem (f : M →[L] N) {S : L.Substructure M} {x : M} (hx : x �
   mem_image_of_mem f hx
 
 theorem apply_coe_mem_map (f : M →[L] N) (S : L.Substructure M) (x : S) : f x ∈ S.map f :=
-  mem_map_of_mem f x.prop
+  mem_map_of_mem f x.property
 
 theorem map_map (g : N →[L] P) (f : M →[L] N) : (S.map f).map g = S.map (g.comp f) :=
   SetLike.coe_injective <| image_image _ _ _

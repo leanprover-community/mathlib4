@@ -57,7 +57,7 @@ lemma stabilizerEquiv_invFun_eq (g : ∀ i, Perm {a // f a = i}) {a : α} {i : �
 
 lemma comp_stabilizerEquiv_invFun (g : ∀ i, Perm {a // f a = i}) (a : α) :
     f (stabilizerEquiv_invFun g a) = f a :=
-  (g (f a) ⟨a, rfl⟩).prop
+  (g (f a) ⟨a, rfl⟩).property
 
 /-- The `invFun` component of `MulEquiv` from `MulAction.stabilizer (Perm α) p`
   to the product of the `Equiv.Perm {a | f a = i}` (as an `Equiv.Perm α`). -/
@@ -76,7 +76,7 @@ variable (f) in
   to the product of the `Equiv.Perm {a // f a = i}` -/
 def stabilizerMulEquiv : (stabilizer (Perm α)ᵈᵐᵃ f)ᵐᵒᵖ ≃* (∀ i, Perm {a // f a = i}) where
   toFun g i := Perm.subtypePerm (mk.symm g.unop) fun a ↦ by
-    rw [← Function.comp_apply (f := f), mem_stabilizer_iff.mp g.unop.prop]
+    rw [← Function.comp_apply (f := f), mem_stabilizer_iff.mp g.unop.property]
   invFun g := ⟨mk (stabilizerEquiv_invFun_aux g), by
     ext a
     rw [smul_apply, symm_apply_apply, Perm.smul_def]

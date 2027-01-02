@@ -138,7 +138,7 @@ theorem cotangentComplex_comp_h1CotangentEquivCotangent (P : Extension.{w} R S) 
   let u : (Generators.self P.Ring S).toExtension.ker :=
     ⟨algebraMap P.Ring (Generators.self P.Ring S).toExtension.Ring x, by
       rwa [← Ideal.mem_comap, RingHom.comap_ker, ← IsScalarTower.algebraMap_eq]⟩
-  rw [← Generators.H1Cotangent.δ_C _ _ u.prop]
+  rw [← Generators.H1Cotangent.δ_C _ _ u.property]
   congr
 
 set_option backward.isDefEq.respectTransparency.types false in

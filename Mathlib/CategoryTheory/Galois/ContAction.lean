@@ -103,7 +103,7 @@ lemma trivialOnSet_le_isContinuous (H : OpenSubgroup G) :
   have : (fun (x : G × ((forget₂ _ TopCat).obj R)) ↦ x.1 • x.2) = fun x ↦ φ ⟨x.1, x.2⟩ := by
     ext ⟨g, v⟩
     obtain ⟨x, eq⟩ := hs g
-    simp [φ, eq, ← R.ρ_apply_eq_smul, h _ x.prop]
+    simp [φ, eq, ← R.ρ_apply_eq_smul, h _ x.property]
   rw [this]
   fun_prop
 

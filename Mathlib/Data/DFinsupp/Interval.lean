@@ -82,7 +82,7 @@ variable [∀ i, Zero (α i)] {f : Π₀ i, α i} {i : ι} {a : α i}
 /-- Pointwise `Finset.singleton` bundled as a `DFinsupp`. -/
 def singleton (f : Π₀ i, α i) : Π₀ i, Finset (α i) where
   toFun i := {f i}
-  support' := f.support'.map fun s => ⟨s.val, fun i => (s.prop i).imp id (congr_arg _)⟩
+  support' := f.support'.map fun s => ⟨s.val, fun i => (s.property i).imp id (congr_arg _)⟩
 
 theorem mem_singleton_apply_iff : a ∈ f.singleton i ↔ a = f i :=
   mem_singleton
@@ -100,9 +100,9 @@ def rangeIcc (f g : Π₀ i, α i) : Π₀ i, Finset (α i) where
   support' := f.support'.bind fun fs => g.support'.map fun gs =>
     ⟨ fs.val + gs.val,
       fun i => or_iff_not_imp_left.2 fun h => by
-        have hf : f i = 0 := (fs.prop i).resolve_left
+        have hf : f i = 0 := (fs.property i).resolve_left
             (Multiset.notMem_mono (Multiset.Le.subset <| Multiset.le_add_right _ _) h)
-        have hg : g i = 0 := (gs.prop i).resolve_left
+        have hg : g i = 0 := (gs.property i).resolve_left
             (Multiset.notMem_mono (Multiset.Le.subset <| Multiset.le_add_left _ _) h)
         simp_rw [hf, hg]
         exact Icc_self _⟩

@@ -94,7 +94,7 @@ theorem mem_map_of_mem {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {r} 
   Set.mem_image_of_mem _ h
 
 theorem apply_coe_mem_map (f : M →ₛₗ[σ₁₂] M₂) {p : Submodule R M} (r : p) : f r ∈ map f p :=
-  mem_map_of_mem r.prop
+  mem_map_of_mem r.property
 
 @[simp]
 theorem map_id : map (LinearMap.id : M →ₗ[R] M) p = p :=

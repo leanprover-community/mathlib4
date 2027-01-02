@@ -473,9 +473,9 @@ This is a special case of `IsColimit.homIso'`, often useful to construct adjunct
 def Fork.IsLimit.homIso {X Y : C} {f g : X ⟶ Y} {t : Fork f g} (ht : IsLimit t) (Z : C) :
     (Z ⟶ t.pt) ≃ { h : Z ⟶ X // h ≫ f = h ≫ g } where
   toFun k := ⟨k ≫ t.ι, by simp [t.condition]⟩
-  invFun h := (Fork.IsLimit.lift' ht _ h.prop).val
-  left_inv _ := Fork.IsLimit.hom_ext ht (Fork.IsLimit.lift' _ _ _).prop
-  right_inv _ := Subtype.ext (Fork.IsLimit.lift' ht _ _).prop
+  invFun h := (Fork.IsLimit.lift' ht _ h.property).val
+  left_inv _ := Fork.IsLimit.hom_ext ht (Fork.IsLimit.lift' _ _ _).property
+  right_inv _ := Subtype.ext (Fork.IsLimit.lift' ht _ _).property
 
 /-- The bijection of `Fork.IsLimit.homIso` is natural in `Z`. -/
 @[to_dual /-- The bijection of `Cofork.IsColimit.homIso` is natural in `Z`. -/]

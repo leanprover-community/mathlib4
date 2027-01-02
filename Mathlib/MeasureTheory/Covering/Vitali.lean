@@ -338,7 +338,7 @@ theorem exists_disjoint_covering_ae
           (measure_mono M).trans (measure_iUnion_le _)
       _ ≤ ∑' a : {a : u // a ∉ w}, n * μ (B a) := by
         grw [μB, hCu]
-        exacts [le_rfl, a.val.prop, hut a.val.prop]
+        exacts [le_rfl, a.val.property, hut a.val.property]
       _ = n * ∑' a : {a : u // a ∉ w}, μ (B a) := ENNReal.tsum_mul_left
       _ ≤ n * ((n : ℝ≥0∞)⁻¹ / n) := by gcongr
       _ ≤ (n : ℝ≥0∞)⁻¹ := ENNReal.mul_div_le

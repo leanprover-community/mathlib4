@@ -41,7 +41,7 @@ variable {A : Type*} {S T : tree A}
 lemma mem_of_append {x y : List A} (h : x ++ y ∈ T) : x ∈ T := by
   induction y generalizing x with
   | nil => simpa using h
-  | cons y ys ih => exact T.prop (ih (by simpa))
+  | cons y ys ih => exact T.property (ih (by simpa))
 
 lemma mem_of_prefix {x y : List A} (h' : x <+: y) (h : y ∈ T) : x ∈ T := by
   obtain ⟨_, rfl⟩ := h'; exact mem_of_append h
@@ -57,7 +57,7 @@ lemma singleton_mem (T : tree A) {a : A} {x : List A} (h : a :: x ∈ T) : [a] �
   mpr h := by ext x; simpa using fun h' ↦ h <| mem_of_prefix x.nil_prefix h'
 
 lemma take_mem {n : ℕ} (x : T) : x.val.take n ∈ T :=
-  mem_of_prefix (x.val.take_prefix n) x.prop
+  mem_of_prefix (x.val.take_prefix n) x.property
 
 /-- A variant of `List.take` internally to a tree -/
 @[simps] def take (n : ℕ) (x : T) : T := ⟨x.val.take n, take_mem x⟩

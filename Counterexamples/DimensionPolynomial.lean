@@ -61,7 +61,7 @@ theorem ringKrullDim_A_eq_one : ringKrullDim (A k) = 1 := by
   have : ringKrullDim (RatFunc k)⟦X⟧ = 1 := IsPrincipalIdealRing.ringKrullDim_eq_one _
     PowerSeries.not_isField
   have hy_mem : y.val ∈ IsLocalRing.maximalIdeal (RatFunc k)⟦X⟧ :=
-    fun h ↦ hy (h_unit y.val y.prop h)
+    fun h ↦ hy (h_unit y.val y.property h)
   have hy_const : PowerSeries.constantCoeff y.val = 0 := by
     simpa [← PowerSeries.ker_coeff_eq_max_ideal] using hy_mem
   obtain ⟨n, hn⟩ := (ringKrullDim_eq_one_iff_of_isLocalRing_isDomain.mp this).2 x

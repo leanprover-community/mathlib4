@@ -456,7 +456,7 @@ def centerToCentroidCenter :
     NonUnitalSubsemiring.center α →ₙ+* Subsemiring.center (CentroidHom α) where
   toFun z :=
     { L (z : α) with
-      val := ⟨L z, z.prop.left_comm, z.prop.left_assoc ⟩
+      val := ⟨L z, z.property.left_comm, z.property.left_assoc ⟩
       property := by
         rw [Subsemiring.mem_center_iff]
         intro g
@@ -469,7 +469,7 @@ def centerToCentroidCenter :
     dsimp
     simp only [map_add]
     rfl
-  map_mul' z₁ z₂ := by ext a; exact (z₁.prop.left_assoc z₂ a).symm
+  map_mul' z₁ z₂ := by ext a; exact (z₁.property.left_assoc z₂ a).symm
 
 @[macro_inline]
 instance : FunLike (Subsemiring.center (CentroidHom α)) α α where

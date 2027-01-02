@@ -166,7 +166,7 @@ def iwasawaStructureFour (h5 : 5 ≤ Nat.card α) :
     have : IsMulCommutative (kleinFour s) :=
       (kleinFour_isKleinFour (by simp)).isMulCommutative
     infer_instance
-  is_conj g s := map_kleinFour_conj s.val s.prop g
+  is_conj g s := map_kleinFour_conj s.val s.property g
   is_generator := by
     rw [eq_top_iff, ← closure_cycleType_eq_two_two_eq_top h5, Subgroup.closure_le]
     intro g hg

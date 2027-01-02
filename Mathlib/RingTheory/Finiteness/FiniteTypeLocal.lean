@@ -52,7 +52,7 @@ theorem IsLocalization.exists_smul_mem_of_mem_adjoin [Algebra R S']
   rw [Algebra.smul_def, ← map_mul] at hx''
   obtain ⟨a, ha₂⟩ := (IsLocalization.eq_iff_exists M S').mp hx''
   use a * y ^ n
-  convert A.mul_mem hx' (hA₂ a.prop) using 1
+  convert A.mul_mem hx' (hA₂ a.property) using 1
   rw [Submonoid.smul_def, smul_eq_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow, mul_assoc, ← ha₂,
     mul_comm]
 

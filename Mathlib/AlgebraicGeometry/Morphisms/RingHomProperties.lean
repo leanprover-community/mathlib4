@@ -118,7 +118,7 @@ theorem sourceAffineLocally_respectsIso (h₁ : RingHom.RespectsIso P) :
     rw [← Scheme.Hom.appLE_comp_appLE _ _ ⊤ (e.hom ''ᵁ U) U.val le_top
         (e.hom.preimage_image_eq _).ge,
       CommRingCat.hom_comp, h₁.cancel_right_isIso]
-    exact H ⟨_, U.prop.image_of_isOpenImmersion e.hom⟩
+    exact H ⟨_, U.property.image_of_isOpenImmersion e.hom⟩
   · introv H U
     rw [Scheme.Hom.comp_appLE, CommRingCat.hom_comp, h₁.cancel_left_isIso]
     exact H U

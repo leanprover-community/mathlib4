@@ -827,7 +827,7 @@ noncomputable def ofSurjective (f : r ↪r s) (H : Surjective f) : r ≃r s :=
 @[simps]
 noncomputable def embeddingSurjectiveEquivIso :
     { f : r ↪r s // Function.Surjective f } ≃ (r ≃r s) where
-  toFun f := ofSurjective f f.prop
+  toFun f := ofSurjective f f.property
   invFun f := ⟨f, f.surjective⟩
   left_inv _ := rfl
   right_inv _ := by ext; rfl

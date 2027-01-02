@@ -417,13 +417,14 @@ that corresponds to repeated application of `f`.
 The forward direction is implemented by `Equiv.Perm.toCycle`.
 -/
 def isoCycle : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s.Nontrivial } where
-  toFun f := ⟨toCycle (f : Perm α) f.prop, nodup_toCycle (f : Perm α) f.prop,
-    nontrivial_toCycle _ f.prop⟩
-  invFun s := ⟨(s : Cycle α).formPerm s.prop.left, (s : Cycle α).isCycle_formPerm _ s.prop.right⟩
+  toFun f := ⟨toCycle (f : Perm α) f.property, nodup_toCycle (f : Perm α) f.property,
+    nontrivial_toCycle _ f.property⟩
+  invFun s := ⟨(s : Cycle α).formPerm s.property.left,
+    (s : Cycle α).isCycle_formPerm _ s.property.right⟩
   left_inv f := by
-    obtain ⟨x, hx, -⟩ := id f.prop
-    simpa [toCycle_eq_toList (f : Perm α) f.prop x hx, formPerm_toList, Subtype.ext_iff] using
-      f.prop.cycleOf_eq hx
+    obtain ⟨x, hx, -⟩ := id f.property
+    simpa [toCycle_eq_toList (f : Perm α) f.property x hx, formPerm_toList, Subtype.ext_iff] using
+      f.property.cycleOf_eq hx
   right_inv s := by
     rcases s with ⟨⟨s⟩, hn, ht⟩
     obtain ⟨x, -, -, hx, -⟩ := id ht
@@ -465,14 +466,15 @@ theorem IsCycle.existsUnique_cycle {f : Perm α} (hf : IsCycle f) :
       simpa using hx
 
 theorem IsCycle.existsUnique_cycle_subtype {f : Perm α} (hf : IsCycle f) :
-    ∃! s : { s : Cycle α // s.Nodup }, (s : Cycle α).formPerm s.prop = f := by
+    ∃! s : { s : Cycle α // s.Nodup }, (s : Cycle α).formPerm s.property = f := by
   obtain ⟨s, ⟨hs, rfl⟩, hs'⟩ := hf.existsUnique_cycle
   refine ⟨⟨s, hs⟩, rfl, ?_⟩
   rintro ⟨t, ht⟩ ht'
   simpa using hs' _ ⟨ht, ht'⟩
 
 theorem IsCycle.existsUnique_cycle_nontrivial_subtype {f : Perm α} (hf : IsCycle f) :
-    ∃! s : { s : Cycle α // s.Nodup ∧ s.Nontrivial }, (s : Cycle α).formPerm s.prop.left = f := by
+    ∃! s : { s : Cycle α // s.Nodup ∧ s.Nontrivial },
+      (s : Cycle α).formPerm s.property.left = f := by
   obtain ⟨⟨s, hn⟩, hs, hs'⟩ := hf.existsUnique_cycle_subtype
   refine ⟨⟨s, hn, ?_⟩, ?_, ?_⟩
   · rw [hn.nontrivial_iff]
@@ -494,7 +496,8 @@ The forward direction is implemented by finding this `Cycle α` using `Fintype.c
 -/
 def isoCycle' : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s.Nontrivial } :=
   let f : { s : Cycle α // s.Nodup ∧ s.Nontrivial } → { f : Perm α // IsCycle f } :=
-    fun s => ⟨(s : Cycle α).formPerm s.prop.left, (s : Cycle α).isCycle_formPerm _ s.prop.right⟩
+    fun s => ⟨(s : Cycle α).formPerm s.property.left,
+      (s : Cycle α).isCycle_formPerm _ s.property.right⟩
   { toFun := Fintype.bijInv (show Function.Bijective f by
       rw [Function.bijective_iff_existsUnique]
       rintro ⟨f, hf⟩

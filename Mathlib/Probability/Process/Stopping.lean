@@ -966,7 +966,7 @@ theorem isStronglyProgressive_min_stopping_time [PseudoMetrizableSpace ι]
         ext1 ω
         simp only [Set.mem_preimage, Set.mem_Iic, coe_min, le_inf_iff,
           Set.preimage_ofPred_eq, Set.mem_ofPred_eq, iff_and_self]
-        exact fun _ => ω.prop
+        exact fun _ => ω.property
       rw [h_set_eq]
       suffices h_meas : @Measurable _ _ (m_set s) (f i) fun x : s ↦ (x : Set.Iic i × Ω).snd from
         h_meas (f.mono (min_le_left _ _) _ (hτ.measurableSet_le (min i j)))
@@ -979,13 +979,13 @@ theorem isStronglyProgressive_min_stopping_time [PseudoMetrizableSpace ι]
       exact (h_meas_fst _).withTop_coe
     ext1 ω
     rw [min_eq_left]
-    have hx_fst_le : ↑(ω : Set.Iic i × Ω).fst ≤ i := (ω : Set.Iic i × Ω).fst.prop
+    have hx_fst_le : ↑(ω : Set.Iic i × Ω).fst ≤ i := (ω : Set.Iic i × Ω).fst.property
     by_cases h : τ (ω : Set.Iic i × Ω).2 = ⊤
     · simp [h]
     · lift τ (ω : Set.Iic i × Ω).2 to ι using h with t ht
       norm_cast
       refine hx_fst_le.trans (le_of_lt ?_)
-      convert ω.prop
+      convert ω.property
       simp only [sc, s, not_le, Set.mem_compl_iff, Set.mem_ofPred_eq, ← ht]
       norm_cast
 

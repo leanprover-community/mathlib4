@@ -239,10 +239,10 @@ theorem isBipartiteWith_sum_degrees_eq [G.LocallyFinite] (h : G.IsBipartiteWith 
   simp_rw [← sum_attach t, ← sum_attach s, ← card_neighborFinset_eq_degree]
   conv_lhs =>
     rhs; intro v
-    rw [isBipartiteWith_bipartiteAbove h v.prop]
+    rw [isBipartiteWith_bipartiteAbove h v.property]
   conv_rhs =>
     rhs; intro w
-    rw [isBipartiteWith_bipartiteBelow h w.prop]
+    rw [isBipartiteWith_bipartiteBelow h w.property]
   simp_rw [sum_attach s fun w ↦ #(bipartiteAbove G.Adj t w),
     sum_attach t fun v ↦ #(bipartiteBelow G.Adj s v)]
   exact sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow G.Adj
@@ -355,9 +355,9 @@ noncomputable def Copy.completeBipartiteGraph
     match s₁, s₂ with
     | .inl p₁, .inl p₂ => simp
     | .inr p₁, .inl p₂ =>
-      simpa using (h (fα p₂).prop (fβ p₁).prop).ne'
+      simpa using (h (fα p₂).property (fβ p₁).property).ne'
     | .inl p₁, .inr p₂ =>
-      simpa using (h (fα p₁).prop (fβ p₂).prop).symm.ne'
+      simpa using (h (fα p₁).property (fβ p₂).property).symm.ne'
     | .inr p₁, .inr p₂ => simp
   refine ⟨⟨f.toFun, fun {s₁ s₂} hadj ↦ ?_⟩, f.injective⟩
   rcases hadj with ⟨hs₁, hs₂⟩ | ⟨hs₁, hs₂⟩

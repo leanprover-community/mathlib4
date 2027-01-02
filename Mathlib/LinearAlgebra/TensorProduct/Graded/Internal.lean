@@ -339,7 +339,7 @@ def liftEquiv :
     { fg : (A →ₐ[R] C) × (B →ₐ[R] C) //
         ∀ ⦃i j⦄ (a : 𝒜 i) (b : ℬ j), fg.1 a * fg.2 b = (-1 : ℤˣ)^(j * i) • (fg.2 b * fg.1 a)} ≃
       ((𝒜 ᵍ⊗[R] ℬ) →ₐ[R] C) where
-  toFun fg := lift 𝒜 ℬ _ _ fg.prop
+  toFun fg := lift 𝒜 ℬ _ _ fg.property
   invFun F := ⟨(F.comp (includeLeft 𝒜 ℬ), F.comp (includeRight 𝒜 ℬ)), fun i j a b => by
     dsimp
     rw [← map_mul, ← map_mul F, tmul_coe_mul_coe_tmul, one_mul, mul_one, AlgHom.map_smul_of_tower,

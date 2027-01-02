@@ -39,7 +39,7 @@ lemma CompletelyRegularSpace.exists_BCNN {X : Type*} [TopologicalSpace X] [Compl
     CompletelyRegularSpace.completely_regular x K K_closed x_notin_K
   have g_bdd : ∀ x y, dist (Real.toNNReal (g x)) (Real.toNNReal (g y)) ≤ 1 := by
     refine fun x y ↦ ((Real.lipschitzWith_toNNReal).dist_le_mul (g x) (g y)).trans ?_
-    simpa using Real.dist_le_of_mem_Icc_01 (g x).prop (g y).prop
+    simpa using Real.dist_le_of_mem_Icc_01 (g x).property (g y).property
   set g' := BoundedContinuousFunction.mkOfBound
       ⟨fun x ↦ Real.toNNReal (g x), continuous_real_toNNReal.comp g_cont.subtypeVal⟩ 1 g_bdd
   set f := 1 - g'
@@ -115,19 +115,19 @@ lemma tendsto_diracProba_iff_tendsto [CompletelyRegularSpace X] {x : X} (L : Fil
 /-- An inverse function to `diracProba` (only really an inverse under hypotheses that
 guarantee injectivity of `diracProba`). -/
 noncomputable def diracProbaInverse : range (diracProba (X := X)) → X :=
-  fun μ' ↦ (mem_range.mp μ'.prop).choose
+  fun μ' ↦ (mem_range.mp μ'.property).choose
 
 -- We redeclare `X` here to temporarily avoid the `[TopologicalSpace X]` instance.
 @[simp] lemma diracProba_diracProbaInverse {X : Type*} [MeasurableSpace X]
     (μ : range (diracProba (X := X))) :
-    diracProba (diracProbaInverse μ) = μ := (mem_range.mp μ.prop).choose_spec
+    diracProba (diracProbaInverse μ) = μ := (mem_range.mp μ.property).choose_spec
 
 lemma diracProbaInverse_eq [T0Space X] {x : X} {μ : range (diracProba (X := X))}
     (h : μ = diracProba x) :
     diracProbaInverse μ = x := by
   apply injective_diracProba (X := X)
   simp only [← h]
-  exact (mem_range.mp μ.prop).choose_spec
+  exact (mem_range.mp μ.property).choose_spec
 
 /-- In a T0 topological space `X`, the assignment `x ↦ diracProba x` is a bijection to its
 range in `ProbabilityMeasure X`. -/

@@ -617,9 +617,9 @@ theorem mem_cycleFactorsFinset_supportFinset_le {p f : Perm α} (h : p ∈ cycle
 lemma supportFinset_zpowers_of_mem_cycleFactorsFinset_le {g : Perm α}
     {c : g.cycleFactorsFinset} (v : Subgroup.zpowers (c : Perm α)) :
     (v : Perm α).supportFinset ≤ g.supportFinset := by
-  obtain ⟨m, hm⟩ := v.prop
+  obtain ⟨m, hm⟩ := v.property
   simp only [← hm]
-  exact le_trans (supportFinset_zpow_subset _ _) (mem_cycleFactorsFinset_supportFinset_le c.prop)
+  exact (supportFinset_zpow_subset ..).trans (mem_cycleFactorsFinset_supportFinset_le c.property)
 
 @[deprecated (since := "2026-11-16")] alias support_zpowers_of_mem_cycleFactorsFinset_le :=
     supportFinset_zpowers_of_mem_cycleFactorsFinset_le
@@ -631,7 +631,7 @@ theorem pairwise_disjoint_of_mem_zpowers :
   obtain ⟨m, hm⟩ := hx; obtain ⟨n, hn⟩ := hy
   simp only [← hm, ← hn]
   apply Disjoint.zpow_disjoint_zpow
-  exact f.cycleFactorsFinset_pairwise_disjoint c.prop d.prop (Subtype.coe_ne_coe.mpr hcd)
+  exact f.cycleFactorsFinset_pairwise_disjoint c.property d.property (Subtype.coe_ne_coe.mpr hcd)
 
 lemma pairwise_commute_of_mem_zpowers :
     Pairwise fun (i j : f.cycleFactorsFinset) ↦
@@ -776,8 +776,8 @@ theorem eq_cycleOf_of_mem_cycleFactorsFinset_iff
 theorem zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff {g : Perm α}
     {x : α} {m : ℤ} {c : g.cycleFactorsFinset} :
     (g ^ m) x ∈ (c : Perm α).supportFinset ↔ x ∈ (c : Perm α).supportFinset := by
-  rw [← g.eq_cycleOf_of_mem_cycleFactorsFinset_iff _ c.prop, cycleOf_self_apply_zpow,
-    eq_cycleOf_of_mem_cycleFactorsFinset_iff _ _ c.prop]
+  rw [← g.eq_cycleOf_of_mem_cycleFactorsFinset_iff _ c.property, cycleOf_self_apply_zpow,
+    eq_cycleOf_of_mem_cycleFactorsFinset_iff _ _ c.property]
 
 @[deprecated (since := "2026-11-16")] alias zpow_apply_mem_support_of_mem_cycleFactorsFinset_iff :=
     zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff

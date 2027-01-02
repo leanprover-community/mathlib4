@@ -136,7 +136,7 @@ theorem posMulReflectLT_iff_contravariant_pos :
     PosMulReflectLT α ↔ ContravariantClass α>0 α (fun x y => x * y) (· < ·) :=
   ⟨@PosMulReflectLT.to_contravariantClass_pos_mul_lt _ _ _ _, fun h =>
     { elim a b c h := by
-        obtain ha | ha := a.prop.eq_or_lt
+        obtain ha | ha := a.property.eq_or_lt
         · simp [← ha] at h
         · exact @ContravariantClass.elim α>0 α (fun x y => x * y) (· < ·) _ ⟨_, ha⟩ _ _ h }⟩
 
@@ -144,7 +144,7 @@ theorem mulPosReflectLT_iff_contravariant_pos :
     MulPosReflectLT α ↔ ContravariantClass α>0 α (fun x y => y * x) (· < ·) :=
   ⟨@MulPosReflectLT.to_contravariantClass_pos_mul_lt _ _ _ _, fun h =>
     { elim a b c h := by
-        obtain ha | ha := a.prop.eq_or_lt
+        obtain ha | ha := a.property.eq_or_lt
         · simp [← ha] at h
         · exact @ContravariantClass.elim α>0 α (fun x y => y * x) (· < ·) _ ⟨_, ha⟩ _ _ h }⟩
 

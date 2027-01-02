@@ -394,7 +394,7 @@ This is the `Equiv` version of `Fin.castLE`.
 @[simps apply symm_apply]
 def Fin.castLEquiv {n m : ℕ} (h : n ≤ m) : Fin n ≃ { i : Fin m // (i : ℕ) < n } where
   toFun i := ⟨Fin.castLE h i, by simp⟩
-  invFun i := ⟨i, i.prop⟩
+  invFun i := ⟨i, i.property⟩
   left_inv _ := by simp
   right_inv _ := by simp
 

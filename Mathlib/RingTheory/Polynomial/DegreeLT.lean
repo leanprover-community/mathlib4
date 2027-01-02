@@ -128,7 +128,7 @@ lemma addLinearEquiv_apply' {R : Type*} [Ring R] (f) :
   rw [and_comm, eq_comm, eq_comm (b := _ %ₘ _)]
   nontriviality R; refine div_modByMonic_unique _ _ (monic_X_pow _) ⟨?_, ?_⟩
   · rw [← addLinearEquiv_symm_apply', LinearEquiv.symm_apply_apply]
-  · rw [degree_X_pow, ← mem_degreeLT]; exact Subtype.prop _
+  · rw [degree_X_pow, ← mem_degreeLT]; exact Subtype.property _
 
 lemma addLinearEquiv_apply_fst {R : Type*} [Ring R] (f) :
     ((addLinearEquiv R m n f).1 : R[X]) = f %ₘ (X ^ m) :=
@@ -140,8 +140,8 @@ lemma addLinearEquiv_apply_snd {R : Type*} [Ring R] (f) :
 
 lemma addLinearEquiv_apply {R : Type*} [Ring R] (f) :
     addLinearEquiv R m n f =
-      (⟨f %ₘ (X ^ m), addLinearEquiv_apply_fst f ▸ Subtype.prop _⟩,
-      ⟨f /ₘ (X ^ m), addLinearEquiv_apply_snd f ▸ Subtype.prop _⟩) :=
+      (⟨f %ₘ (X ^ m), addLinearEquiv_apply_fst f ▸ Subtype.property _⟩,
+      ⟨f /ₘ (X ^ m), addLinearEquiv_apply_snd f ▸ Subtype.property _⟩) :=
   Prod.ext (Subtype.ext <| addLinearEquiv_apply_fst f) (Subtype.ext <| addLinearEquiv_apply_snd f)
 
 end degreeLT

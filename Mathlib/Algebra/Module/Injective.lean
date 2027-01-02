@@ -262,7 +262,7 @@ def ExtensionOfMaxAdjoin.ideal (y : N) : Ideal R :=
 
 /-- A linear map `I ⟶ Q` by `x ↦ f' (x • y)` where `f'` is the maximal extension -/
 def ExtensionOfMaxAdjoin.idealTo (y : N) : ExtensionOfMaxAdjoin.ideal i f y →ₗ[R] Q where
-  toFun (z : { x // x ∈ ideal i f y }) := (extensionOfMax i f).toLinearPMap ⟨(↑z : R) • y, z.prop⟩
+  toFun z := (extensionOfMax i f).toLinearPMap ⟨(↑z : R) • y, z.property⟩
   map_add' (z1 z2 : { x // x ∈ ideal i f y }) := by
     simp_rw [← (extensionOfMax i f).toLinearPMap.map_add]
     congr

@@ -143,7 +143,7 @@ theorem convexIndependent_set_iff_inter_convexHull_subset {s : Set E} :
     exact hxt
   · intro hc t x h
     rw [← Subtype.coe_injective.mem_set_image]
-    exact hc (t.image ((↑) : s → E)) (Subtype.coe_image_subset s t) ⟨x.prop, h⟩
+    exact hc (t.image ((↑) : s → E)) (Subtype.coe_image_subset s t) ⟨x.property, h⟩
 
 /-- If a set is convex independent, a point in the set is not in the convex hull of the other
 points. See `convexIndependent_iff_notMem_convexHull_sdiff` for the indexed family version. -/

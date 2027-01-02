@@ -345,7 +345,7 @@ theorem injective_noncommPiCoprod_of_iSupIndep
 @[to_additive]
 theorem noncommPiCoprod_apply (comm) (u : (i : ι) → H i) :
     Subgroup.noncommPiCoprod comm u = Finset.noncommProd Finset.univ (fun i ↦ u i)
-      (fun i _ j _ h ↦ comm h _ _ (u i).prop (u j).prop) := by
+      (fun i _ j _ h ↦ comm h _ _ (u i).property (u j).property) := by
   simp only [Subgroup.noncommPiCoprod, MonoidHom.noncommPiCoprod,
     coe_subtype, MonoidHom.coe_mk, OneHom.coe_mk]
 

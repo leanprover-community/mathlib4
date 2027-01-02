@@ -104,7 +104,7 @@ namespace Regular
 @[coe] def val : Regular α → α :=
   Subtype.val
 
-theorem prop : ∀ a : Regular α, IsRegular a.val := Subtype.prop
+theorem prop : ∀ a : Regular α, IsRegular a.val := Subtype.property
 
 instance : CoeOut (Regular α) α := ⟨Regular.val⟩
 

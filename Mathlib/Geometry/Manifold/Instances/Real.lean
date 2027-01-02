@@ -351,7 +351,7 @@ def IccLeftChart (x y : ℝ) [h : Fact (x < y)] :
   source := { z : Icc x y | z.val < y }
   target := { z : EuclideanHalfSpace 1 | z.val 0 < y - x }
   toFun := fun z : Icc x y => ⟨toLp 2 fun _ ↦ z.val - x, sub_nonneg.mpr z.property.1⟩
-  invFun z := ⟨min (z.val 0 + x) y, by simp [z.prop, h.out.le]⟩
+  invFun z := ⟨min (z.val 0 + x) y, by simp [z.property, h.out.le]⟩
   map_source' := by simp
   map_target' := by
     simp only [min_lt_iff, mem_ofPred_eq]; intro z hz; left
@@ -386,12 +386,12 @@ lemma IccLeftChart_apply (z : Icc x y) :
   rfl
 
 lemma IccLeftChart_symm_apply (x y : ℝ) [h : Fact (x < y)] (z : EuclideanHalfSpace 1) :
-    (IccLeftChart x y).symm z = ⟨min (z.val 0 + x) y, by simp [z.prop, h.out.le]⟩ :=
+    (IccLeftChart x y).symm z = ⟨min (z.val 0 + x) y, by simp [z.property, h.out.le]⟩ :=
   rfl
 
 lemma IccLeftChart_symm_apply_of_le {z : EuclideanHalfSpace 1} (hz : z.val 0 ≤ y - x) :
     (IccLeftChart x y).symm z =
-      ⟨z.val 0 + x, by simpa [z.prop, hxy.out.le, ← le_add_neg_iff_add_le]⟩ := by
+      ⟨z.val 0 + x, by simpa [z.property, hxy.out.le, ← le_add_neg_iff_add_le]⟩ := by
   ext
   simp only [IccLeftChart_symm_apply, inf_eq_left]
   linarith
@@ -430,7 +430,7 @@ def IccRightChart (x y : ℝ) [h : Fact (x < y)] :
   target := { z : EuclideanHalfSpace 1 | z.val 0 < y - x }
   toFun z := ⟨toLp 2 fun _ ↦ y - z.val, sub_nonneg.mpr z.property.2⟩
   invFun z :=
-    ⟨max (y - z.val 0) x, by simp [z.prop, h.out.le, sub_eq_add_neg]⟩
+    ⟨max (y - z.val 0) x, by simp [z.property, h.out.le, sub_eq_add_neg]⟩
   map_source' := by simp
   map_target' := by
     simp only [lt_max_iff, mem_ofPred_eq]; intro z hz; left
@@ -465,12 +465,12 @@ lemma IccRightChart_apply (z : Icc x y) :
 
 lemma IccRightChart_symm_apply (x y : ℝ) [h : Fact (x < y)] (z : EuclideanHalfSpace 1) :
     (IccRightChart x y).symm z =
-      ⟨max (y - z.val 0) x, by simp [z.prop, h.out.le, sub_eq_add_neg]⟩ :=
+      ⟨max (y - z.val 0) x, by simp [z.property, h.out.le, sub_eq_add_neg]⟩ :=
   rfl
 
 lemma IccRightChart_symm_apply_of_le {z : EuclideanHalfSpace 1} (hz : z.val 0 ≤ y - x) :
     (IccRightChart x y).symm z =
-      ⟨y - z.val 0, by simp [z.prop, sub_eq_add_neg, add_le_of_le_sub_left hz]⟩ := by
+      ⟨y - z.val 0, by simp [z.property, sub_eq_add_neg, add_le_of_le_sub_left hz]⟩ := by
   ext
   simp only [IccRightChart_symm_apply, sup_eq_left]
   linarith

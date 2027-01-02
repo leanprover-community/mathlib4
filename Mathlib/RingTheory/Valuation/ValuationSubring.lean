@@ -505,8 +505,8 @@ theorem mem_unitGroup_iff (x : Kˣ) : x ∈ A.unitGroup ↔ A.valuation x = 1 :=
 /-- For a valuation subring `A`, `A.unitGroup` agrees with the units of `A`. -/
 def unitGroupMulEquiv : A.unitGroup ≃* Aˣ where
   toFun x :=
-    { val := ⟨(x : Kˣ), mem_of_valuation_le_one A _ x.prop.le⟩
-      inv := ⟨((x⁻¹ : A.unitGroup) : Kˣ), mem_of_valuation_le_one _ _ x⁻¹.prop.le⟩
+    { val := ⟨(x : Kˣ), mem_of_valuation_le_one A _ x.property.le⟩
+      inv := ⟨((x⁻¹ : A.unitGroup) : Kˣ), mem_of_valuation_le_one _ _ x⁻¹.property.le⟩
       val_inv := Subtype.ext (by simp)
       inv_val := Subtype.ext (by simp) }
   invFun x := ⟨Units.map A.subtype.toMonoidHom x, A.valuation_unit x⟩

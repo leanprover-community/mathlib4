@@ -141,7 +141,7 @@ instance {α : Type u} [Preorder α] [ULiftable m m'] [BoundedRandom m α] [Mona
     BoundedRandom m' (ULift.{v} α) where
   randomR lo hi h := do
     let ⟨x⟩ ← ULiftable.up.{v} (BoundedRandom.randomR lo.down hi.down h)
-    pure ⟨ULift.up x.val, x.prop⟩
+    pure ⟨ULift.up x.val, x.property⟩
 
 end Random
 

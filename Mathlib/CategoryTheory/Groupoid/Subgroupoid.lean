@@ -132,9 +132,9 @@ def asWideQuiver : Quiver C :=
 @[simps comp_coe, simps -isSimp inv_coe]
 instance coe : Groupoid S.objs where
   Hom a b := S.arrows a.val b.val
-  id a := ⟨𝟙 a.val, id_mem_of_nonempty_isotropy S a.val a.prop⟩
-  comp p q := ⟨p.val ≫ q.val, S.mul p.prop q.prop⟩
-  inv p := ⟨Groupoid.inv p.val, S.inv p.prop⟩
+  id a := ⟨𝟙 a.val, id_mem_of_nonempty_isotropy S a.val a.property⟩
+  comp p q := ⟨p.val ≫ q.val, S.mul p.property q.property⟩
+  inv p := ⟨Groupoid.inv p.val, S.inv p.property⟩
 
 @[simp]
 theorem coe_inv_coe' {c d : S.objs} (p : c ⟶ d) :
@@ -238,8 +238,8 @@ theorem le_objs {S T : Subgroupoid C} (h : S ≤ T) : S.objs ⊆ T.objs := fun s
 
 /-- The functor associated to the embedding of subgroupoids -/
 def inclusion {S T : Subgroupoid C} (h : S ≤ T) : S.objs ⥤ T.objs where
-  obj s := ⟨s.val, le_objs h s.prop⟩
-  map f := ⟨f.val, @h ⟨_, _, f.val⟩ f.prop⟩
+  obj s := ⟨s.val, le_objs h s.property⟩
+  map f := ⟨f.val, @h ⟨_, _, f.val⟩ f.property⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 

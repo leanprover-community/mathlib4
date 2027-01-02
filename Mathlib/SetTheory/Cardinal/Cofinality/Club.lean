@@ -273,7 +273,7 @@ theorem exists_between [NoMaxOrder α] {s : Set α} (hs : IsClub s) {x : α} (hx
     exact bot_le (α := s) (a := ⟨y, hy⟩)
   have ⟨⟨l, hl⟩, hlx, hxr⟩ :=
     Order.IsNormal.exists_map_le_lt_map_succ_of_exists_ge hs.isNormal_subtypeVal ?_ hbx
-  · refine ⟨l, hl, _, Subtype.prop _, hlx, hxr, fun z hz hlz ↦ ?_⟩
+  · refine ⟨l, hl, _, Subtype.property _, hlx, hxr, fun z hz hlz ↦ ?_⟩
     change _ ≤ (⟨z, hz⟩ : s)
     rwa [Order.succ_le_iff]
   · obtain ⟨y, hy, hxy⟩ := hs.isCofinal x

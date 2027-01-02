@@ -78,7 +78,7 @@ def finAntidiagonal.aux (d : ℕ) (n : μ) : {s : Finset (Fin d → μ) // ∀ f
         grind [Fin.cons_inj]
       property := fun f => by
         simp_rw [mem_disjiUnion, mem_antidiagonal, mem_map, Embedding.coeFn_mk, Prod.exists,
-          (aux d _).prop, Fin.sum_univ_succ]
+          (aux d _).property, Fin.sum_univ_succ]
         constructor
         · rintro ⟨a, b, rfl, g, rfl, rfl⟩
           simp only [Fin.cons_zero, Fin.cons_succ]
@@ -91,7 +91,7 @@ TODO: deduplicate with the less general `Finset.Nat.antidiagonalTuple`. -/
 def finAntidiagonal (d : ℕ) (n : μ) : Finset (Fin d → μ) := finAntidiagonal.aux d n
 
 @[simp] lemma mem_finAntidiagonal {d : ℕ} {f : Fin d → μ} :
-    f ∈ finAntidiagonal d n ↔ ∑ i, f i = n := (finAntidiagonal.aux d n).prop f
+    f ∈ finAntidiagonal d n ↔ ∑ i, f i = n := (finAntidiagonal.aux d n).property f
 
 /-!
 ### `ι → μ`

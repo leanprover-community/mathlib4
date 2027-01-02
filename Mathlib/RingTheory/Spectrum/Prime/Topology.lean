@@ -109,7 +109,7 @@ instance zariskiTopology : TopologicalSpace (PrimeSpectrum R) :=
     (by
       intro Zs h
       rw [Set.sInter_eq_iInter]
-      choose f hf using fun i : Zs => h i.prop
+      choose f hf using fun i : Zs => h i.property
       simp only [← hf]
       exact ⟨_, zeroLocus_iUnion _⟩)
     (by

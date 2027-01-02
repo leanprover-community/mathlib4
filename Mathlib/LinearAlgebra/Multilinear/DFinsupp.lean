@@ -100,7 +100,7 @@ def dfinsuppFamily (f : Π (p : Π i, κ i), (Π i, M i (p i)) →ₘₛₗ[σ] 
         simp_rw [or_iff_not_imp_right]
         intro h
         push Not at h
-        refine ⟨fun i _ => p i, fun i => (s i).prop _ |>.resolve_right ?_, rfl⟩
+        refine ⟨fun i _ => p i, fun i => (s i).property _ |>.resolve_right ?_, rfl⟩
         exact mt ((f p).map_coord_zero (m := fun i => x i _) i) h⟩}
   map_update_add' {dec} m i x y := DFinsupp.ext fun p => by
     dsimp

@@ -71,7 +71,7 @@ theorem eq_closedBall : I = Metric.closedBall 2⁻¹ 2⁻¹ := by
   simp [unitInterval, Real.Icc_eq_closedBall]
 
 /-- Unit interval central symmetry. -/
-def symm : I → I := fun t => ⟨1 - t, Icc.mem_iff_one_sub_mem.mp t.prop⟩
+def symm : I → I := fun t => ⟨1 - t, Icc.mem_iff_one_sub_mem.mp t.property⟩
 
 @[inherit_doc]
 scoped notation "σ" => unitInterval.symm

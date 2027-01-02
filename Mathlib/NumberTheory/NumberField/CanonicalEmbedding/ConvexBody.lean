@@ -168,8 +168,8 @@ theorem convexBodyLT'_mem {x : K} :
       rw [apply_ite (w.embedding x ∈ ·), Set.mem_ofPred_eq,
         mem_ball_zero_iff, norm_embedding_eq] at h₂
       rwa [ite_eq_right (by exact Subtype.coe_ne_coe.1 h_ne)] at h₂
-  · simpa [ite_true] using h₂ w₀.val w₀.prop
-  · exact h₁ w (ne_of_isReal_isComplex hw w₀.prop)
+  · simpa [ite_true] using h₂ w₀.val w₀.property
+  · exact h₁ w (ne_of_isReal_isComplex hw w₀.property)
   · by_cases h_ne : w = w₀
     · simpa [h_ne]
     · rw [ite_eq_right (by exact Subtype.coe_ne_coe.1 h_ne)]
@@ -269,8 +269,8 @@ open scoped Classical in
 theorem convexBodySumFun_apply' (x : mixedSpace K) :
     convexBodySumFun x = ∑ w, ‖x.1 w‖ + 2 * ∑ w, ‖x.2 w‖ := by
   simp_rw [convexBodySumFun_apply, sum_eq_sum_add_sum, mult_isReal, mult_isComplex,
-    Nat.cast_one, one_mul, Nat.cast_ofNat, normAtPlace_apply_of_isReal (Subtype.prop _),
-    normAtPlace_apply_of_isComplex (Subtype.prop _), Finset.mul_sum]
+    Nat.cast_one, one_mul, Nat.cast_ofNat, normAtPlace_apply_of_isReal (Subtype.property _),
+    normAtPlace_apply_of_isComplex (Subtype.property _), Finset.mul_sum]
 
 theorem convexBodySumFun_nonneg (x : mixedSpace K) :
     0 ≤ convexBodySumFun x :=

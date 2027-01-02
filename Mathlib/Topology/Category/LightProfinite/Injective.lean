@@ -181,10 +181,10 @@ instance injective_of_light (S : LightProfinite.{u}) [Nonempty S] :
     let k_seq (n : Nat) : lifts n := Nat.rec ⟨k0, h_down0⟩ next n
     -- `h_up` and `h_down` are the required commutativity properties
     have h_down (n : ℕ) : f ≫ (k_seq n).val = g ≫ lightToProfinite.map (S.proj n) :=
-      (k_seq n).prop
+      (k_seq n).property
     have h_up : ∀ n, (k_seq (n + 1)).val ≫ lightToProfinite.map (S.transitionMap n) = (k_seq n).val
     | 0 => (h_step 0 k0 h_down0).choose_spec.1
-    | n + 1 => (h_step (n + 1) (k_seq (n + 1)).val (k_seq (n + 1)).prop).choose_spec.1
+    | n + 1 => (h_step (n + 1) (k_seq (n + 1)).val (k_seq (n + 1)).property).choose_spec.1
     let k_cone : Cone (S.diagram ⋙ lightToProfinite) :=
       { pt := Y, π := NatTrans.ofOpSequence (fun n ↦ (k_seq n).val) (fun n ↦ (h_up n).symm) }
     -- now the induced map `Y ⟶ S = limₙ Sₙ` is the desired map

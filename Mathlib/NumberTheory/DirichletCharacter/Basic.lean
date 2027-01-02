@@ -483,7 +483,7 @@ theorem mem_annihilator_iff_mem_closure {H : Set (ZMod n)ˣ} {χ : DirichletChar
   · exact hχ <| (Submonoid.unitsEquivUnitsType _)
       ⟨x, Submonoid.mem_units_of_val_mem_inv_val_mem _ ⟨x, hx, rfl⟩
         ⟨x⁻¹, by simpa [← Subgroup.closure_toSubmonoid_of_finite] using hx, rfl⟩⟩
-  · obtain ⟨y, hy, hyu⟩ := Submonoid.mem_map.mp u.val.prop
+  · obtain ⟨y, hy, hyu⟩ := Submonoid.mem_map.mp u.val.property
     exact hyu ▸ h _ hy
 
 @[simp]

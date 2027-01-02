@@ -139,7 +139,7 @@ lemma ext {F : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {X : C} {s : yoneda.obj X ⟶ 
 /-- The defining property of `OverArrows.val`. -/
 lemma app_val {F : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {X : C} {s : yoneda.obj X ⟶ A}
     (p : OverArrows η s) : η.app (op X) p.val = yonedaEquiv s :=
-  p.prop.app
+  p.property.app
 
 /-- In the special case `F = yoneda.obj Y`, the element `p.val` for `p : OverArrows η s` is itself
 a morphism `X ⟶ Y`. -/

@@ -265,12 +265,13 @@ theorem homeoRealMixedSpacePolarSpace_apply (x : realMixedSpace K) :
 theorem homeoRealMixedSpacePolarSpace_apply_fst_ofIsReal (x : realMixedSpace K)
     (w : {w // IsReal w}) :
     (homeoRealMixedSpacePolarSpace K x).1 w.val = x.1 w := by
-  simp_rw [homeoRealMixedSpacePolarSpace_apply, dite_eq_left w.prop]
+  simp_rw [homeoRealMixedSpacePolarSpace_apply, dite_eq_left w.property]
 
 theorem homeoRealMixedSpacePolarSpace_apply_fst_ofIsComplex (x : realMixedSpace K)
     (w : {w // IsComplex w}) :
     (homeoRealMixedSpacePolarSpace K x).1 w.val = (x.2 w).1 := by
-  simp_rw [homeoRealMixedSpacePolarSpace_apply, dite_eq_right (not_isReal_iff_isComplex.mpr w.prop)]
+  simp_rw [homeoRealMixedSpacePolarSpace_apply,
+    dite_eq_right (not_isReal_iff_isComplex.mpr w.property)]
 
 theorem homeoRealMixedSpacePolarSpace_apply_snd (x : realMixedSpace K) (w : {w // IsComplex w}) :
     (homeoRealMixedSpacePolarSpace K x).2 w = (x.2 w).2 := rfl

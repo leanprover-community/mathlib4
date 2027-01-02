@@ -64,7 +64,7 @@ theorem isPreprimitive_stabilizer_subgroup [IsPreprimitive (stabilizer M s) s]
     {G : Subgroup M} (hG : stabilizer M s ≤ G) :
     IsPreprimitive (stabilizer G s) s :=
   let φ (g : stabilizer M s) : stabilizer G s :=
-    ⟨⟨g, hG g.prop⟩, g.prop⟩
+    ⟨⟨g, hG g.property⟩, g.property⟩
   let f : s →ₑ[φ] s := {
       toFun := id
       map_smul' _ _ := rfl }

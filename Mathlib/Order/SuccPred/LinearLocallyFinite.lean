@@ -402,7 +402,7 @@ def orderIsoRangeOfLinearSuccPredArch [OrderBot ι] [OrderTop ι] :
     by_cases hn_max : IsMax (succ^[↑n] (⊥ : ι))
     · rw [← isTop_iff_isMax, isTop_iff_eq_top] at hn_max
       rw [hn_max]
-      exact Nat.lt_succ_iff.mp (Finset.mem_range.mp n.prop)
+      exact Nat.lt_succ_iff.mp (Finset.mem_range.mp n.property)
     · rw [toZ_iterate_succ_of_not_isMax _ hn_max]
       simp
   map_rel_iff' := by

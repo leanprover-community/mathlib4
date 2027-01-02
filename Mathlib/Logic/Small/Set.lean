@@ -105,7 +105,7 @@ theorem small_sInter {s : Set (Set α)} {t : Set α} (ht : t ∈ s)
 instance small_sInter' {s : Set (Set α)} [Nonempty s]
     [∀ t : s, Small.{u} t] : Small.{u} (⋂₀ s) :=
   let ⟨t⟩ : Nonempty s := inferInstance
-  small_sInter t.prop
+  small_sInter t.property
 
 theorem small_biInter {s : Set ι} {i : ι} (hi : i ∈ s)
     (f : (i : ι) → i ∈ s → Set α) [Small.{u} (f i hi)] : Small.{u} (⋂ i, ⋂ hi, f i hi) :=
@@ -114,7 +114,7 @@ theorem small_biInter {s : Set ι} {i : ι} (hi : i ∈ s)
 instance small_biInter' (s : Set ι) [Nonempty s]
     (f : (i : ι) → i ∈ s → Set α) [∀ i hi, Small.{u} (f i hi)] : Small.{u} (⋂ i, ⋂ hi, f i hi) :=
   let ⟨t⟩ : Nonempty s := inferInstance
-  small_biInter t.prop f
+  small_biInter t.property f
 
 theorem small_empty : Small.{u} (∅ : Set α) :=
   inferInstance

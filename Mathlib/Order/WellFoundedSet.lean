@@ -542,7 +542,7 @@ protected theorem WellFoundedOn.sdiff_singleton (h : WellFoundedOn s r) (a : α)
 lemma WellFoundedOn.mapsTo {α β : Type*} {r : α → α → Prop} (f : β → α)
     {s : Set α} {t : Set β} (h : MapsTo f t s) (hw : s.WellFoundedOn r) :
     t.WellFoundedOn (r on f) := by
-  exact InvImage.wf (fun x : t ↦ ⟨f x, h x.prop⟩) hw
+  exact InvImage.wf (fun x : t ↦ ⟨f x, h x.property⟩) hw
 
 @[to_dual]
 theorem WellFoundedOn.exists_minimal {α : Type*} [Preorder α] {s : Set α}

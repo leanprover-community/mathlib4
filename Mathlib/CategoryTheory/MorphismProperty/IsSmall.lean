@@ -66,7 +66,7 @@ instance isSmall_iSup {α : Type*} (W : α → MorphismProperty C)
   small_toSet := by
     rw [toSet_iSup]
     refine small_of_surjective (f := fun (⟨i, f⟩ : Σ i, (W i).toSet) ↦
-      ⟨f, by rw [Set.mem_iUnion]; exact ⟨i, f.prop⟩⟩) ?_
+      ⟨f, by rw [Set.mem_iUnion]; exact ⟨i, f.property⟩⟩) ?_
     rintro ⟨f, hf⟩
     simp only [Set.mem_iUnion] at hf
     obtain ⟨i, hf⟩ := hf

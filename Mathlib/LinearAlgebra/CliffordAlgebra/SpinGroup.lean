@@ -230,17 +230,17 @@ theorem star_mem_iff {x : CliffordAlgebra Q} : star x ∈ pinGroup Q ↔ x ∈ p
   exact (star_star x).symm
 
 instance : Star (pinGroup Q) where
-  star x := ⟨star x, star_mem x.prop⟩
+  star x := ⟨star x, star_mem x.property⟩
 
 @[simp, norm_cast]
 theorem coe_star {x : pinGroup Q} : ↑(star x) = (star x : CliffordAlgebra Q) :=
   rfl
 
 theorem coe_star_mul_self (x : pinGroup Q) : (star x : CliffordAlgebra Q) * x = 1 :=
-  star_mul_self_of_mem x.prop
+  star_mul_self_of_mem x.property
 
 theorem coe_mul_star_self (x : pinGroup Q) : (x : CliffordAlgebra Q) * star x = 1 :=
-  mul_star_self_of_mem x.prop
+  mul_star_self_of_mem x.property
 
 @[simp]
 theorem star_mul_self (x : pinGroup Q) : star x * x = 1 :=
@@ -361,17 +361,17 @@ theorem star_mem_iff {x : CliffordAlgebra Q} : star x ∈ spinGroup Q ↔ x ∈ 
   exact (star_star x).symm
 
 instance : Star (spinGroup Q) where
-  star x := ⟨star x, star_mem x.prop⟩
+  star x := ⟨star x, star_mem x.property⟩
 
 @[simp, norm_cast]
 theorem coe_star {x : spinGroup Q} : ↑(star x) = (star x : CliffordAlgebra Q) :=
   rfl
 
 theorem coe_star_mul_self (x : spinGroup Q) : (star x : CliffordAlgebra Q) * x = 1 :=
-  star_mul_self_of_mem x.prop
+  star_mul_self_of_mem x.property
 
 theorem coe_mul_star_self (x : spinGroup Q) : (x : CliffordAlgebra Q) * star x = 1 :=
-  mul_star_self_of_mem x.prop
+  mul_star_self_of_mem x.property
 
 @[simp]
 theorem star_mul_self (x : spinGroup Q) : star x * x = 1 :=

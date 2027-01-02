@@ -122,7 +122,7 @@ def mapEdgeSet (f : Copy H G) : H.edgeSet ↪ G.edgeSet where
 /-- A copy induces an embedding of neighbor sets. -/
 def mapNeighborSet (f : Copy H G) (a : W) :
     H.neighborSet a ↪ G.neighborSet (f a) where
-  toFun v := ⟨f v, f.toHom.apply_mem_neighborSet v.prop⟩
+  toFun v := ⟨f v, f.toHom.apply_mem_neighborSet v.property⟩
   inj' _ _ h := by
     rw [Subtype.mk_eq_mk] at h ⊢
     exact f.injective h

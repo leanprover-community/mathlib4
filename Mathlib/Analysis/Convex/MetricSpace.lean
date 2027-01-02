@@ -175,7 +175,7 @@ lemma dist_convexCombPair_convexCombPair_le
 for a convex metric space `X`. -/
 lemma continuous_convexCombPair :
     Continuous fun x : Set.Icc (0 : ℝ) 1 × (X × X) ↦ convexCombPair (R := ℝ)
-      ↑x.1 (1 - ↑x.1) x.1.prop.left (by simpa using x.1.prop.right) (add_sub_cancel ..)
+      ↑x.1 (1 - ↑x.1) x.1.property.left (by simpa using x.1.property.right) (add_sub_cancel ..)
       x.2.1 x.2.2 := by
   apply continuous_prod_of_continuous_lipschitzWith' (K := 1)
   · intro i x y
@@ -183,9 +183,9 @@ lemma continuous_convexCombPair :
       NNReal.toReal_le, coe_nnDist]
     grw [dist_convexCombPair_convexCombPair_le, Prod.dist_eq]
     nth_grw 1 [le_max_left (dist x.1 y.1) (dist x.2 y.2)]
-    swap; · simpa using i.prop.left
+    swap; · simpa using i.property.left
     nth_grw 2 [le_max_right (dist x.1 y.1) (dist x.2 y.2)]
-    swap; · simpa using i.prop.right
+    swap; · simpa using i.property.right
     rw [← add_mul, add_sub_cancel, one_mul]
   · intro b
     refine LipschitzWith.continuous (K := nnDist b.1 b.2) fun x y ↦ ?_
@@ -208,7 +208,7 @@ lemma continuous_convexCombPair_of_isBounded
   by_cases ht : f t ∈ Set.Ioo 0 1
   · exact ((isOpen_Ioo.preimage hf).isOpenEmbedding_subtypeVal.continuousAt_iff
       (x := ⟨t, ht⟩)).mp ((continuous_convexCombPair (X := X)).comp₃ (W := f ⁻¹' Set.Ioo 0 1)
-      (e := fun i ↦ ⟨f i, Set.Ioo_subset_Icc_self i.prop⟩) (f := x ∘ (↑)) (k := y ∘ (↑))
+      (e := fun i ↦ ⟨f i, Set.Ioo_subset_Icc_self i.property⟩) (f := x ∘ (↑)) (k := y ∘ (↑))
       (by fun_prop) (hx.comp_continuous continuous_subtypeVal (by grind))
       (hy.comp_continuous continuous_subtypeVal (by grind))).continuousAt
   obtain ht | ht : f t = 0 ∨ f t = 1 := by

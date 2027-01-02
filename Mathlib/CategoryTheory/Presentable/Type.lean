@@ -69,7 +69,7 @@ instance [Fact κ.IsRegular] :
   isCardinalFiltered_preorder _ _
     (fun ι A hι ↦ ⟨⟨⋃ (i : ι), (A i).val,
       hasCardinalLT_iUnion _
-        (by rwa [hasCardinalLT_iff_cardinal_mk_lt]) (fun i ↦ (A i).prop)⟩,
+        (by rwa [hasCardinalLT_iff_cardinal_mk_lt]) (fun i ↦ (A i).property)⟩,
       le_iSup (fun i ↦ (A i).val)⟩)
 
 instance [Fact κ.IsRegular] :
@@ -81,7 +81,7 @@ lemma isFiltered_of_aleph0_le (hκ : Cardinal.aleph0 ≤ κ) :
   nonempty := ⟨⟨∅, hasCardinalLT_of_finite _ _ hκ⟩⟩
   toIsFilteredOrEmpty := by
     have : IsDirectedOrder (HasCardinalLT.Set X κ) :=
-      ⟨fun A B ↦ ⟨⟨A.val ∪ B.val, hasCardinalLT_union hκ A.prop B.prop⟩,
+      ⟨fun A B ↦ ⟨⟨A.val ∪ B.val, hasCardinalLT_union hκ A.property B.property⟩,
         Set.subset_union_left, Set.subset_union_right⟩⟩
     infer_instance
 

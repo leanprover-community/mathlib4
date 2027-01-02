@@ -53,7 +53,7 @@ namespace SpecialLinearGroup
 
 theorem det_eq_one (u : SpecialLinearGroup R V) :
     LinearMap.det (u : V →ₗ[R] V) = 1 := by
-  simp [← LinearEquiv.coe_det, u.prop]
+  simp [← LinearEquiv.coe_det, u.property]
 
 /-- The coercion from `SpecialLinearGroup R V` to the function type `V → V` -/
 instance : CoeFun (SpecialLinearGroup R V) (fun _ ↦ V → V) where
@@ -85,29 +85,29 @@ theorem subsingleton_of_finrank_eq_one [Module.Free R V] (d1 : Module.finrank R 
     rw [LinearEquiv.eq_symm_apply] at hc
     suffices c = 1 by
       simp [← hc, LinearEquiv.smul_id_of_finrank_eq_one, this]
-    have hu := u.prop
+    have hu := u.property
     simpa [← Units.val_inj, LinearEquiv.coe_det, ← hc,
       LinearEquiv.smul_id_of_finrank_eq_one, d1] using hu
 
 end rankOne
 
 instance : Inv (SpecialLinearGroup R V) :=
-  ⟨fun A => ⟨A⁻¹, by simp [A.prop]⟩⟩
+  ⟨fun A => ⟨A⁻¹, by simp [A.property]⟩⟩
 
 instance : Mul (SpecialLinearGroup R V) :=
-  ⟨fun A B => ⟨A * B, by simp [A.prop, B.prop]⟩⟩
+  ⟨fun A B => ⟨A * B, by simp [A.property, B.property]⟩⟩
 
 instance : Div (SpecialLinearGroup R V) :=
-  ⟨fun A B => ⟨A / B, by simp [A.prop, B.prop]⟩⟩
+  ⟨fun A B => ⟨A / B, by simp [A.property, B.property]⟩⟩
 
 instance : One (SpecialLinearGroup R V) :=
   ⟨⟨1, by simp⟩⟩
 
 instance : Pow (SpecialLinearGroup R V) ℕ where
-  pow x n := ⟨x ^ n, by simp [x.prop]⟩
+  pow x n := ⟨x ^ n, by simp [x.property]⟩
 
 instance : Pow (SpecialLinearGroup R V) ℤ where
-  pow x n := ⟨x ^ n, by simp [x.prop]⟩
+  pow x n := ⟨x ^ n, by simp [x.property]⟩
 
 instance : Inhabited (SpecialLinearGroup R V) :=
   ⟨1⟩
@@ -119,7 +119,7 @@ def dualMap
   ⟨LinearEquiv.dualMap (A : V ≃ₗ[R] V), by
     simp only [← Units.val_inj, LinearEquiv.coe_det, Units.val_one,
       LinearEquiv.dualMap, LinearMap.det_dualMap]
-    simp [← LinearEquiv.coe_det, A.prop]⟩
+    simp [← LinearEquiv.coe_det, A.property]⟩
 
 @[inherit_doc]
 scoped postfix:1024 "ᵀ" => SpecialLinearGroup.dualMap
@@ -149,7 +149,7 @@ theorem coe_one : (1 : SpecialLinearGroup R V) = (1 : V ≃ₗ[R] V) :=
 
 @[simp]
 theorem det_coe : LinearEquiv.det (A : V ≃ₗ[R] V) = 1 :=
-  A.prop
+  A.property
 
 @[simp]
 theorem coe_pow (m : ℕ) : (A ^ m : SpecialLinearGroup R V) = (A : V ≃ₗ[R] V) ^ m :=
@@ -221,7 +221,7 @@ lemma mem_range_toGeneralLinearGroup_iff {u : LinearMap.GeneralLinearGroup R V} 
   constructor
   · rintro ⟨v, hv⟩
     rw [← hv, toGeneralLinearGroup_toLinearEquiv_apply]
-    exact v.prop
+    exact v.property
   · intro hu
     exact ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
 
@@ -251,7 +251,7 @@ variable {S : Type*} [CommRing S] [Algebra R S]
 @[simps]
 def baseChange : SpecialLinearGroup R V →* SpecialLinearGroup S (S ⊗[R] V) where
   toFun g := ⟨LinearEquiv.baseChange R S V V g, by
-      rw [LinearEquiv.det_baseChange, g.prop, map_one]⟩
+      rw [LinearEquiv.det_baseChange, g.property, map_one]⟩
   map_one' := Subtype.ext <| by simp
   map_mul' x y := Subtype.ext <| by simp [LinearEquiv.baseChange_mul]
 
@@ -262,10 +262,10 @@ variable {W X : Type*} [AddCommGroup W] [Module R W] [AddCommGroup X] [Module R 
 /-- The isomorphism between special linear groups of isomorphic modules. -/
 def congrLinearEquiv (e : V ≃ₗ[R] W) :
     SpecialLinearGroup R V ≃* SpecialLinearGroup R W where
-  toFun f := ⟨e.symm ≪≫ₗ f ≪≫ₗ e, by simp [f.prop]⟩
+  toFun f := ⟨e.symm ≪≫ₗ f ≪≫ₗ e, by simp [f.property]⟩
   invFun g := ⟨e ≪≫ₗ g ≪≫ₗ e.symm, by
     nth_rewrite 1 [← LinearEquiv.symm_symm e]
-    rw [LinearEquiv.det_conj g e.symm, g.prop]⟩
+    rw [LinearEquiv.det_conj g e.symm, g.property]⟩
   left_inv f := Subtype.coe_injective <| by aesop
   right_inv g := Subtype.coe_injective <| by aesop
   map_mul' f g := Subtype.coe_injective <| by aesop
@@ -322,7 +322,7 @@ def toLin'Equiv : SpecialLinearGroup n R ≃* _root_.SpecialLinearGroup R (n →
       simp [← Units.val_inj, LinearEquiv.coe_det, Units.val_one,
         Matrix.SpecialLinearGroup.toLin'_to_linearMap]⟩
   invFun u := ⟨LinearMap.toMatrix' u,
-      by simp [← LinearEquiv.coe_det, u.prop]⟩
+      by simp [← LinearEquiv.coe_det, u.property]⟩
   left_inv A := Subtype.coe_injective <| by
     rw [← LinearEquiv.eq_symm_apply, LinearMap.toMatrix'_symm,
       Matrix.SpecialLinearGroup.toLin'_to_linearMap, Matrix.toLin'_apply']
@@ -429,7 +429,7 @@ noncomputable def centerEquivRootsOfUnityInvFun
     simp [LinearMap.det_smul, IsUnit.pow]), by
     simp only [← Units.val_inj, LinearEquiv.coe_det, LinearMap.coe_equivOfIsUnitDet,
       LinearMap.det_smul, LinearMap.det_id, mul_one, Units.val_one]
-    have := (mem_rootsOfUnity' _ _).mp r.prop
+    have := (mem_rootsOfUnity' _ _).mp r.property
     rcases max_cases (Module.finrank R V) 1 with ⟨h, h'⟩ |  ⟨h, h'⟩
     · simp_rw [h] at this
       exact this
@@ -461,8 +461,8 @@ noncomputable def centerEquivRootsOfUnity :
       (fun hV ↦ by
         rw [← Module.finrank_pos_iff_of_free (R := R)] at hV
         replace hV : 1 ≤ Module.finrank R V := hV
-        have hr := (mem_center_iff.mp g.prop).choose_spec.1
-        set r := (mem_center_iff.mp g.prop).choose
+        have hr := (mem_center_iff.mp g.property).choose_spec.1
+        set r := (mem_center_iff.mp g.property).choose
         rw [← Nat.max_eq_left hV] at hr
         have : IsUnit r := by
           rw [← isUnit_pow_iff _, hr]
@@ -478,7 +478,7 @@ noncomputable def centerEquivRootsOfUnity :
     split_ifs with hR hV
     · simp [Subsingleton.eq_one g]
     · simp [Subsingleton.eq_one g]
-    · simp only [IsUnit.unit_spec, ← (mem_center_iff.mp g.prop).choose_spec.2]
+    · simp only [IsUnit.unit_spec, ← (mem_center_iff.mp g.property).choose_spec.2]
   right_inv r := by
     rw [← Subtype.val_inj, SetLike.coe_eq_coe]
     simp only [Or.by_cases]
@@ -487,11 +487,11 @@ noncomputable def centerEquivRootsOfUnity :
     · replace hR := not_subsingleton_iff_nontrivial.mp hR
       symm
       rw [← Module.finrank_eq_zero_iff_of_free (R := R)] at hV
-      simpa [hV] using (mem_rootsOfUnity _ _).mp r.prop
+      simpa [hV] using (mem_rootsOfUnity _ _).mp r.property
     · rw [not_subsingleton_iff_nontrivial] at hV
       have := Module.Free.instFaithfulSMulOfNontrivial R V
       simp only [← Subtype.val_inj, ← Units.val_inj, IsUnit.unit_spec]
-      have H := mem_center_iff.mp (Subtype.prop (centerEquivRootsOfUnityInvFun r))
+      have H := mem_center_iff.mp (Subtype.property (centerEquivRootsOfUnityInvFun r))
       suffices (H.choose • LinearMap.id : V →ₗ[R] V) = (r.val : R) • LinearMap.id by
         apply FaithfulSMul.eq_of_smul_eq_smul (α := V)
         intro x
@@ -508,9 +508,9 @@ noncomputable def centerEquivRootsOfUnity :
     · rfl
     rw [not_subsingleton_iff_nontrivial] at hV
     have := Module.Free.instFaithfulSMulOfNontrivial R V
-    set Hg := (mem_center_iff.mp g.prop)
-    set Hh := (mem_center_iff.mp h.prop)
-    set Hgh := (mem_center_iff.mp (g * h).prop)
+    set Hg := (mem_center_iff.mp g.property)
+    set Hh := (mem_center_iff.mp h.property)
+    set Hgh := (mem_center_iff.mp (g * h).property)
     simp only [← Subtype.val_inj, ← Units.val_inj, IsUnit.unit_spec, Units.val_mul]
     change Hgh.choose = Hg.choose * Hh.choose
     suffices (Hgh.choose • LinearMap.id : V →ₗ[R] V)
@@ -518,8 +518,8 @@ noncomputable def centerEquivRootsOfUnity :
       apply FaithfulSMul.eq_of_smul_eq_smul (α := V)
       intro x
       simp [mul_smul,
-        ← mem_center_iff_spec (g * h).prop, ← mem_center_iff_spec h.prop,
-        ← mem_center_iff_spec g.prop]
+        ← mem_center_iff_spec (g * h).property, ← mem_center_iff_spec h.property,
+        ← mem_center_iff_spec g.property]
     simp [← Hgh.choose_spec.2, ← Hh.choose_spec.2, ← Hg.choose_spec.2]
 
 theorem centerEquivRootsOfUnity_apply
@@ -532,7 +532,7 @@ theorem centerEquivRootsOfUnity_apply
     apply Subsingleton.eq_one
   · apply Subsingleton.eq_one
   · rw [not_subsingleton_iff_nontrivial] at hV
-    rw [← (mem_center_iff.mp g.prop).choose_spec.2]
+    rw [← (mem_center_iff.mp g.property).choose_spec.2]
 
 theorem centerEquivRootsOfUnity_apply_apply
     (g : Subgroup.center (SpecialLinearGroup R V)) (x : V) :
@@ -543,7 +543,7 @@ theorem centerEquivRootsOfUnity_apply_apply
 
 theorem _root_.rootsOfUnity.eq_one {n : ℕ} {r : rootsOfUnity n R}
     (hn : n = 1) : r.val = 1 := by
-  have h := r.prop
+  have h := r.property
   simpa only [mem_rootsOfUnity, hn, pow_one] using h
 
 theorem centerEquivRootsOfUnity_apply_of_finrank_le_one

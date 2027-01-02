@@ -394,7 +394,7 @@ theorem iInter_countable_halfSpaces_eq [HereditarilyLindelofSpace E]
   set ι := Σ (l : StrongDual 𝕜 E), { c : ℝ // ∀ y ∈ s, re (l y) ≤ c }
   set l : ι → StrongDual 𝕜 E := fun lc ↦ lc.1
   set c : ι → ℝ := fun lc ↦ lc.2.val
-  set hc : ∀ i, ∀ y ∈ s, re (l i y) ≤ c i := fun lc ↦ lc.2.prop
+  set hc : ∀ i, ∀ y ∈ s, re (l i y) ≤ c i := fun lc ↦ lc.2.property
   have : Nonempty ι := ⟨0, 0, fun _ _ ↦ by simp⟩
   have : ⋂ i : ι, { x | re (l i x) ≤ c i } = s := by
     simpa only [ι, iInter_sigma, iInter_subtype, l, c] using iInter_halfSpaces_eq' hs₁ hs₂

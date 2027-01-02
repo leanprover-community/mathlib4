@@ -155,7 +155,7 @@ theorem enumOrd_univ : enumOrd Set.univ = id := by
 /-- An order isomorphism between an unbounded set of ordinals and the ordinals. -/
 noncomputable def enumOrdOrderIso (s : Set Ordinal) (hs : ¬ BddAbove s) : Ordinal ≃o s :=
   StrictMono.orderIsoOfSurjective (fun o => ⟨_, enumOrd_mem hs o⟩) (enumOrd_strictMono hs) fun s =>
-    let ⟨a, ha⟩ := enumOrd_surjective hs s.prop
+    let ⟨a, ha⟩ := enumOrd_surjective hs s.property
     ⟨a, Subtype.ext ha⟩
 
 end Ordinal

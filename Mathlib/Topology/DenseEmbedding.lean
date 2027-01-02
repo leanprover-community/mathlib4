@@ -304,7 +304,7 @@ protected theorem prodMap {e₁ : X → Y} {e₂ : Z → W} (de₁ : IsDenseEmbe
 @[simps]
 def subtypeEmb {α : Type*} (p : α → Prop) (e : α → Y) (x : { x // p x }) :
     { x // x ∈ closure (e '' { x | p x }) } :=
-  ⟨e x, subset_closure <| mem_image_of_mem e x.prop⟩
+  ⟨e x, subset_closure <| mem_image_of_mem e x.property⟩
 
 protected theorem subtype (de : IsDenseEmbedding e) (p : X → Prop) :
     IsDenseEmbedding (subtypeEmb p e) where

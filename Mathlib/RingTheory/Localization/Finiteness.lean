@@ -63,7 +63,7 @@ theorem IsLocalization.smul_mem_finsetIntegerMultiple_span [Algebra R S] [Algebr
   let y := IsLocalization.commonDenomOfFinset (M.map (algebraMap R S)) s
   have hx₁ : (y : S) • (s : Set S') = g '' _ :=
     (IsLocalization.finsetIntegerMultiple_image _ s).symm
-  obtain ⟨y', hy', e : algebraMap R S y' = y⟩ := y.prop
+  obtain ⟨y', hy', e : algebraMap R S y' = y⟩ := y.property
   have : algebraMap R S y' • (s : Set S') = y' • (s : Set S') := by
     simp_rw [Algebra.algebraMap_eq_smul_one, smul_assoc, one_smul]
   rw [← e, this] at hx₁

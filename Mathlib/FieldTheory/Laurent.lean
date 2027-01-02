@@ -57,7 +57,7 @@ def laurentAux : R⟮X⟯ →+* R⟮X⟯ :=
 
 theorem laurentAux_ofFractionRing_mk (q : R[X]⁰) :
     laurentAux r (ofFractionRing (Localization.mk p q)) =
-      ofFractionRing (.mk (taylor r p) ⟨taylor r q, taylor_mem_nonZeroDivisors r q q.prop⟩) :=
+      ofFractionRing (.mk (taylor r p) ⟨taylor r q, taylor_mem_nonZeroDivisors r q q.property⟩) :=
   map_apply_ofFractionRing_mk _ _ _ _
 
 variable [IsDomain R]

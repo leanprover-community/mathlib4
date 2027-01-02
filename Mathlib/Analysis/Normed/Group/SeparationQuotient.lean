@@ -86,7 +86,7 @@ theorem norm_liftNormedAddGroupHom_apply_le (f : NormedAddGroupHom M N)
 noncomputable def liftNormedAddGroupHomEquiv {N : Type*} [SeminormedAddCommGroup N] :
     {f : NormedAddGroupHom M N // ∀ x, ‖x‖ = 0 → f x = 0} ≃
     NormedAddGroupHom (SeparationQuotient M) N where
-  toFun f := liftNormedAddGroupHom f f.prop
+  toFun f := liftNormedAddGroupHom f f.property
   invFun g := ⟨g.comp normedMk, by
     intro x hx
     rw [← norm_mk, norm_eq_zero] at hx

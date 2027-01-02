@@ -196,7 +196,7 @@ lemma isoMap_bijective : Function.Bijective (isoMap C J) := by
     · rcases a with ⟨-, y, hy, rfl⟩
       exact ⟨y, hy, rfl⟩
     · ext i
-      exact dite_eq_left i.prop
+      exact dite_eq_left i.property
 
 @[deprecated (since := "2026-12-21")]
 alias iso_map_bijective := isoMap_bijective
@@ -243,7 +243,7 @@ noncomputable def spanFunctorIsoIndexFunctor
         ext x
         have : isoMap C (· ∈ t) ∘ ProjRestricts C f =
             IndexFunctor.map C f ∘ isoMap C (· ∈ s) := by
-          ext _ i; exact dite_eq_left i.prop
+          ext _ i; exact dite_eq_left i.property
         congrm $this x)
 
 /-- `spanCone` is a limit cone. -/
@@ -254,7 +254,7 @@ def spanConeIsLimit [∀ (s : Finset I) (i : I), Decidable (i ∈ s)] (hC : IsCo
     (IsLimit.ofIsoLimit (indexConeIsLimit hC) (Cone.ext (Iso.refl _) (fun ⟨s⟩ ↦ by
       ext
       have : isoMap C (· ∈ s) ∘ ProjRestrict C (· ∈ s) = IndexFunctor.πApp C (· ∈ s) := by
-        ext _ i; exact dite_eq_left i.prop
+        ext _ i; exact dite_eq_left i.property
       congrm $this.symm _)))
 
 @[deprecated (since := "2026-12-21")]
@@ -532,7 +532,7 @@ theorem Products.prop_of_isGood_of_contained {l : Products I} (o : Ordinal) (h :
   ext x
   simp only [eval_eq, FunLike.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
   contrapose! h'
-  exact hsC x.val x.prop i (h'.1 i hi)
+  exact hsC x.val x.property i (h'.1 i hi)
 
 end Ordinal
 

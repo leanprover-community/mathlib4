@@ -152,7 +152,7 @@ noncomputable def filter.pi :
 
 theorem filter.pi.mem_val {p} (hp : p ∈ K.parts) (w : filter K t) :
     ∀ v ∈ (filter.pi K w).val p hp, G.Adj w v :=
-  let s := Multiset.of_mem_filter w.prop p hp
+  let s := Multiset.of_mem_filter w.property p hp
   s.choose_spec.right
 
 /--
@@ -270,16 +270,17 @@ public theorem eventually_completeEquipartiteGraph_isContained_of_minDegree
     have ⟨s, hs_subset, hcards⟩ := exists_subset_card_eq ht_le_card_filter
     -- identify the `t` vertices in each `K.parts` as a `CompleteEquipartiteSubgraph r t` in `K`
     let K' : G.CompleteEquipartiteSubgraph r t := by
-      refine ⟨univ.map ⟨fun p : K.parts ↦ y p.val p.prop, fun p₁ p₂ (heq : y p₁ _ = y p₂ _) ↦ ?_⟩,
-        ?_, fun {p} hp ↦ ?_, fun p₁ hp₁ p₂ hp₂ hne v₁ hv₁ v₂ hv₂ ↦ ?_⟩
-      · have hy₁' := mem_powersetCard.mp (hy p₁.val p₁.prop)
-        have hy₂' := mem_powersetCard.mp (hy p₂.val p₂.prop)
+      refine ⟨univ.map ⟨fun p : K.parts ↦ y p.val p.property,
+        fun p₁ p₂ (heq : y p₁ _ = y p₂ _) ↦ ?_⟩, ?_, fun {p} hp ↦ ?_,
+        fun p₁ hp₁ p₂ hp₂ hne v₁ hv₁ v₂ hv₂ ↦ ?_⟩
+      · have hy₁' := mem_powersetCard.mp (hy p₁.val p₁.property)
+        have hy₂' := mem_powersetCard.mp (hy p₂.val p₂.property)
         rw [← heq] at hy₂'
         obtain ⟨v, hv⟩ : (y p₁ _).Nonempty := by
           rw [← Finset.card_pos, hy₁'.right]
           exact ht_pos
         by_contra! hne
-        absurd K.isCompleteBetween p₁.prop p₂.prop
+        absurd K.isCompleteBetween p₁.property p₂.property
           (Subtype.ext_iff.ne.mp hne) (hy₁'.left hv) (hy₂'.left hv)
         exact G.loopless.irrefl v
       · simp_rw [card_map, card_univ, card_coe]

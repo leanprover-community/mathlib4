@@ -155,7 +155,7 @@ theorem finite_fromRel_iff : (fromRel sym).Finite ↔ Finite { p : α × α // r
   · rw [← Set.finite_coe_iff, ← Cardinal.mk_lt_aleph0_iff] at h
     grw [← Cardinal.mk_lt_aleph0_iff, cardinalMk_prod_le_two_mul_cardinalMk_fromRel sym]
     simpa using Cardinal.natCast_mul_lt_natCast_mul two_ne_zero |>.mpr h
-  · refine h.of_injective (fun z ↦ ⟨z.val.out, (z.val.mk_fst_out_snd_out ▸ z.prop :)⟩) ?_
+  · refine h.of_injective (fun z ↦ ⟨z.val.out, (z.val.mk_fst_out_snd_out ▸ z.property :)⟩) ?_
     intro z₁ z₂ h
     apply Quotient.out_injective (s := Sym2.Rel.setoid α) |>.comp Subtype.coe_injective
     exact congr(($h).val)

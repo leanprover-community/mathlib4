@@ -99,13 +99,13 @@ def liftOfDerivationToSquareZero [IsScalarTower R A B] (hI : I ^ 2 = ⊥) (f : D
 -- simp normal form is `liftOfDerivationToSquareZero_mk_apply'`
 theorem liftOfDerivationToSquareZero_mk_apply [IsScalarTower R A B] (d : Derivation R A I) (x : A) :
     Ideal.Quotient.mk I (liftOfDerivationToSquareZero I hI d x) = algebraMap A (B ⧸ I) x := by
-  rw [liftOfDerivationToSquareZero_apply, map_add, Ideal.Quotient.eq_zero_iff_mem.mpr (d x).prop,
-    zero_add, Ideal.Quotient.mk_algebraMap]
+  rw [liftOfDerivationToSquareZero_apply, map_add,
+    Ideal.Quotient.eq_zero_iff_mem.mpr (d x).property, zero_add, Ideal.Quotient.mk_algebraMap]
 
 @[simp]
 theorem liftOfDerivationToSquareZero_mk_apply' (d : Derivation R A I) (x : A) :
     (Ideal.Quotient.mk I) (d x) + (algebraMap A (B ⧸ I)) x = algebraMap A (B ⧸ I) x := by
-  simp [Ideal.Quotient.eq_zero_iff_mem.mpr (d x).prop]
+  simp [Ideal.Quotient.eq_zero_iff_mem.mpr (d x).property]
 
 /-- Given a tower of algebras `R → A → B`, and a square-zero `I : Ideal B`,
 there is a 1-1 correspondence between `R`-derivations from `A` to `I` and

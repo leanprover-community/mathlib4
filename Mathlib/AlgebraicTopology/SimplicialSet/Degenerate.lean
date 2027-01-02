@@ -292,7 +292,7 @@ lemma le_iff_contains_nonDegenerate (B : X.Subcomplex) :
       Subfunctor.toFunctor_map] at ha'
     subst ha'
     rw [mem_nonDegenerate_iff] at ha
-    exact B.map f.op (h _ ⟨_, ha⟩ a.prop)
+    exact B.map f.op (h _ ⟨_, ha⟩ a.property)
 
 lemma eq_top_iff_contains_nonDegenerate :
     A = ⊤ ↔ ∀ (n : ℕ), X.nonDegenerate n ⊆ A.obj _ := by
@@ -309,7 +309,7 @@ lemma degenerate_eq_top_iff (n : ℕ) :
   · intro h
     simp only [Set.inter_eq_right] at h
     ext x
-    simpa [A.mem_degenerate_iff] using h x.prop
+    simpa [A.mem_degenerate_iff] using h x.property
 
 variable (X) in
 lemma iSup_ofSimplex_nonDegenerate_eq_top :

@@ -60,7 +60,7 @@ namespace StarMemClass
 variable {S : Type w} [Star R] [SetLike S R] [hS : StarMemClass S R] (s : S)
 
 instance instStar : Star s where
-  star r := ⟨star (r : R), star_mem r.prop⟩
+  star r := ⟨star (r : R), star_mem r.property⟩
 
 @[simp] lemma coe_star (x : s) : star x = star (x : R) := rfl
 

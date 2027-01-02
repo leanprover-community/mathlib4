@@ -369,7 +369,7 @@ factors uniquely through a morphism `RingQuot r →+* T`.
 -/
 @[no_expose] def lift {r : R → R → Prop} :
   { f : R →+* T // ∀ ⦃x y⦄, r x y → f x = f y } ≃ (RingQuot r →+* T) :=
-  { toFun := fun f ↦ preLift f.prop
+  { toFun := fun f ↦ preLift f.property
     invFun := fun F ↦ ⟨F.comp (mkRingHom r), fun _ _ h ↦ congr(F $(mkRingHom_rel h))⟩
     left_inv := fun f ↦ by rfl
     right_inv := fun F ↦ by ext; rfl }
@@ -502,7 +502,7 @@ factors uniquely through a morphism `RingQuot s →ₐ[S] B`.
 -/
 @[no_expose] def liftAlgHom {s : A → A → Prop} :
   { f : A →ₐ[S] B // ∀ ⦃x y⦄, s x y → f x = f y } ≃ (RingQuot s →ₐ[S] B) :=
-  { toFun := fun f' ↦ preLiftAlgHom _ f'.prop
+  { toFun := fun f' ↦ preLiftAlgHom _ f'.property
     invFun := fun F ↦ ⟨F.comp (mkAlgHom S s), fun _ _ h ↦ congr(F $(mkAlgHom_rel S h))⟩
     left_inv := fun f ↦ by rfl
     right_inv := fun F ↦ by ext; rfl }

@@ -417,7 +417,7 @@ theorem mem_iff {x : R} : x ∈ selfAdjoint R ↔ star x = x := by
 
 @[simp, norm_cast]
 theorem star_val_eq {x : selfAdjoint R} : star (x : R) = x :=
-  x.prop
+  x.property
 
 instance : Inhabited (selfAdjoint R) :=
   ⟨0⟩
@@ -429,7 +429,7 @@ end AddGroup
 
 instance isStarNormal [NonUnitalRing R] [Star R] [StarRing R] (x : selfAdjoint R) :
     IsStarNormal (x : R) :=
-  x.prop.isStarNormal
+  x.property.isStarNormal
 
 section Ring
 
@@ -452,7 +452,7 @@ instance : IntCast (selfAdjoint R) where
   intCast n := ⟨n, .intCast _⟩
 
 instance : Pow (selfAdjoint R) ℕ where
-  pow x n := ⟨(x : R) ^ n, x.prop.pow n⟩
+  pow x n := ⟨(x : R) ^ n, x.property.pow n⟩
 
 @[simp, norm_cast]
 theorem val_pow (x : selfAdjoint R) (n : ℕ) : ↑(x ^ n) = (x : R) ^ n :=
@@ -465,7 +465,7 @@ section NonUnitalCommRing
 variable [NonUnitalCommRing R] [Star R] [StarRing R]
 
 instance : Mul (selfAdjoint R) where
-  mul x y := ⟨(x : R) * y, x.prop.mul y.prop⟩
+  mul x y := ⟨(x : R) * y, x.property.mul y.property⟩
 
 @[simp, norm_cast]
 theorem val_mul (x y : selfAdjoint R) : ↑(x * y) = (x : R) * y :=
@@ -490,21 +490,21 @@ section Field
 variable [Field R] [Star R] [StarRing R]
 
 instance : Inv (selfAdjoint R) where
-  inv x := ⟨x.val⁻¹, x.prop.inv₀⟩
+  inv x := ⟨x.val⁻¹, x.property.inv₀⟩
 
 @[simp, norm_cast]
 theorem val_inv (x : selfAdjoint R) : ↑x⁻¹ = (x : R)⁻¹ :=
   rfl
 
 instance : Div (selfAdjoint R) where
-  div x y := ⟨x / y, x.prop.div y.prop⟩
+  div x y := ⟨x / y, x.property.div y.property⟩
 
 @[simp, norm_cast]
 theorem val_div (x y : selfAdjoint R) : ↑(x / y) = (x / y : R) :=
   rfl
 
 instance : Pow (selfAdjoint R) ℤ where
-  pow x z := ⟨(x : R) ^ z, x.prop.zpow₀ z⟩
+  pow x z := ⟨(x : R) ^ z, x.property.zpow₀ z⟩
 
 @[simp, norm_cast]
 theorem val_zpow (x : selfAdjoint R) (z : ℤ) : ↑(x ^ z) = (x : R) ^ z :=
@@ -520,10 +520,10 @@ instance instRatCast : RatCast (selfAdjoint R) where
 @[simp, norm_cast] lemma val_ratCast (q : ℚ) : (q : selfAdjoint R) = (q : R) := rfl
 
 instance instSMulNNRat : SMul ℚ≥0 (selfAdjoint R) where
-  smul a x := ⟨a • (x : R), by rw [NNRat.smul_def]; exact .mul (.nnratCast a) x.prop⟩
+  smul a x := ⟨a • (x : R), by rw [NNRat.smul_def]; exact .mul (.nnratCast a) x.property⟩
 
 instance instSMulRat : SMul ℚ (selfAdjoint R) where
-  smul a x := ⟨a • (x : R), by rw [Rat.smul_def]; exact .mul (.ratCast a) x.prop⟩
+  smul a x := ⟨a • (x : R), by rw [Rat.smul_def]; exact .mul (.ratCast a) x.property⟩
 
 @[simp, norm_cast] lemma val_nnqsmul (q : ℚ≥0) (x : selfAdjoint R) : ↑(q • x) = q • (x : R) := rfl
 @[simp, norm_cast] lemma val_qsmul (q : ℚ) (x : selfAdjoint R) : ↑(q • x) = q • (x : R) := rfl
@@ -541,7 +541,7 @@ section SMul
 variable [Star R] [TrivialStar R] [AddGroup A] [Star A] [StarAddMonoid A]
 
 instance [SMul R A] [StarModule R A] : SMul R (selfAdjoint A) where
-  smul r x := ⟨r • (x : A), (IsSelfAdjoint.all _).smul x.prop⟩
+  smul r x := ⟨r • (x : A), (IsSelfAdjoint.all _).smul x.property⟩
 
 @[simp, norm_cast]
 theorem val_smul [SMul R A] [StarModule R A] (r : R) (x : selfAdjoint A) : ↑(r • x) = r • (x : A) :=
@@ -578,7 +578,7 @@ theorem mem_iff {x : R} : x ∈ skewAdjoint R ↔ star x = -x := by
 
 @[simp, norm_cast]
 theorem star_val_eq {x : skewAdjoint R} : star (x : R) = -x :=
-  x.prop
+  x.property
 
 instance : Inhabited (skewAdjoint R) :=
   ⟨0⟩
@@ -615,7 +615,7 @@ theorem smul_mem [Monoid R] [DistribMulAction R A] [StarModule R A] (r : R) {x :
   rw [mem_iff, star_smul, star_trivial, mem_iff.mp h, smul_neg r]
 
 instance [Monoid R] [DistribMulAction R A] [StarModule R A] : SMul R (skewAdjoint A) where
-  smul r x := ⟨r • (x : A), smul_mem r x.prop⟩
+  smul r x := ⟨r • (x : A), smul_mem r x.property⟩
 
 @[simp, norm_cast]
 theorem val_smul [Monoid R] [DistribMulAction R A] [StarModule R A] (r : R) (x : skewAdjoint A) :

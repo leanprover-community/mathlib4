@@ -106,7 +106,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
       suffices k x = x by simp [this]
       rw [Set.disjoint_left] at hk_support
       rw [← notMem_supportFinset_iff]
-      exact hk_support x.prop
+      exact hk_support x.property
 
 /-- In the alternating group, the stabilizer of a set acts
 primitively on that set if the complement is nontrivial. -/
@@ -122,7 +122,7 @@ theorem stabilizer_subgroup_isPreprimitive {s : Set α} (hsc : sᶜ.Nontrivial)
     IsPreprimitive (stabilizer G s) s :=
   have := stabilizer_isPreprimitive hsc
   let φ (g : stabilizer (alternatingGroup α) s) : stabilizer G s :=
-      ⟨⟨g, hG g.prop⟩, g.prop⟩
+      ⟨⟨g, hG g.property⟩, g.property⟩
   let f : s →ₑ[φ] s := {
       toFun := id
       map_smul' _ _ := rfl }

@@ -102,7 +102,7 @@ lemma beta_unbeta_coe (l : List ℕ) (i : Fin l.length) : beta (unbeta l) i = l[
   simpa [beta, unbeta, coprimes] using mod_eq_of_modEq
     ((chineseRemainderOfFinset (l[·]) (coprimes (l[·])) Finset.univ
       (by simp [coprimes])
-      (by simpa using Set.pairwise_univ.mpr (pairwise_coprime_coprimes _))).prop i (by simp))
+      (by simpa using Set.pairwise_univ.mpr (pairwise_coprime_coprimes _))).property i (by simp))
     (coprimes_lt _ _)
 
 end Nat

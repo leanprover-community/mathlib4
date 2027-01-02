@@ -49,7 +49,7 @@ lemma Small.exists_eq_ofObj (P : ObjectProperty C) [ObjectProperty.Small.{w} P] 
       rw [ofObj_le_iff]
       intro i
       obtain ⟨X, rfl⟩ := (equivShrink _).surjective i
-      simpa using X.prop)⟩
+      simpa using X.property)⟩
 
 instance (P : ObjectProperty C) [ObjectProperty.Small.{w} P] :
     ObjectProperty.Small.{w} P.op :=

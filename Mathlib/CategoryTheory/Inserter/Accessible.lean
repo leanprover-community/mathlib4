@@ -308,7 +308,7 @@ lemma exists_succ_of_hasCardinalLT [IsCardinalAccessibleCategory K κ]
       (F.map (b.ξ.map <| homOfLE <| j.property.le).left.hom ≫ v₁) (by
         dsimp at hv₀
         simp only [Category.id_comp] at hv₀
-        simp [hv₀, ← Functor.map_comp, ξ₁, b.sq₁ j j.prop, ← Functor.map_comp_assoc])
+        simp [hv₀, ← Functor.map_comp, ξ₁, b.sq₁ j j.property, ← Functor.map_comp_assoc])
     exact ⟨uij, vij, by simpa using h⟩
   choose u ν huν using Uspec
   have h' : HasCardinalLT (Set.Iio i) κ := hΛ.of_injective _ Subtype.val_injective
@@ -539,7 +539,7 @@ def ξ (S : ISeg κ Λ E j) :
       (homOfLE (leOfHom g : (⟨v, by simpa using (leOfHom g)⟩ : Set.Iic w.val) ≤ iic% w.val w.val))
     simp only [homOfLE_comp] at this
     simp [ξ'ObjIso, ξ', Set.Iio, this,
-      Functor.congr_hom congr($(S.prop v.val w.val (leOfHom g) w.prop).ξ).symm, trunc]
+      Functor.congr_hom congr($(S.prop v.val w.val (leOfHom g) w.property).ξ).symm, trunc]
 
 lemma ξ_obj_eq (S : ISeg κ Λ E j) (i k : Λ)
     (hi : i ≤ k := by valid) (hij : k < j := by valid) :

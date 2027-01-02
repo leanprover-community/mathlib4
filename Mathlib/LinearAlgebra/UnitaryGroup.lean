@@ -300,7 +300,8 @@ theorem mem_specialUnitaryGroup_iff :
   Iff.rfl
 
 instance : Star (specialUnitaryGroup n α) where
-  star A := ⟨star A, by simpa using A.prop.1, by have := A.prop.2; simp_all [star_eq_conjTranspose]⟩
+  star A := ⟨star A, by simpa using A.property.1,
+    by have := A.property.2; simp_all [star_eq_conjTranspose]⟩
 
 instance : StarMul (specialUnitaryGroup n α) where
   star_mul A B := Subtype.ext <| star_mul A.val B.val
@@ -316,7 +317,7 @@ theorem star_eq_inv (A : specialUnitaryGroup n α) : star A = A⁻¹ :=
   rfl
 
 instance : Group (specialUnitaryGroup n α) where
-  inv_mul_cancel A := Subtype.ext A.prop.1.1
+  inv_mul_cancel A := Subtype.ext A.property.1.1
 
 end specialUnitaryGroup
 

@@ -215,7 +215,7 @@ lemma iInf_rat_gt_defaultRatCDF (t : ℚ) :
     · refine le_ciInf fun x ↦ ?_
       rw [ite_eq_right]
       rw [not_lt] at h ⊢
-      exact h.trans (mem_Ioi.mp x.prop).le
+      exact h.trans (mem_Ioi.mp x.property).le
 
 lemma isRatStieltjesPoint_defaultRatCDF (a : α) :
     IsRatStieltjesPoint (fun (_ : α) ↦ defaultRatCDF) a where
@@ -317,7 +317,7 @@ lemma IsMeasurableRatCDF.monotone_stieltjesFunctionAux (a : α) :
     exact ⟨⟨r, hrx⟩⟩
   refine le_ciInf fun r ↦ (ciInf_le ?_ ?_).trans_eq ?_
   · refine ⟨0, fun z ↦ ?_⟩; rintro ⟨u, rfl⟩; exact hf.nonneg a _
-  · exact ⟨r.val, hxy.trans_lt r.prop⟩
+  · exact ⟨r.val, hxy.trans_lt r.property⟩
   · rfl
 
 lemma IsMeasurableRatCDF.continuousWithinAt_stieltjesFunctionAux_Ici (a : α) (x : ℝ) :

@@ -164,7 +164,7 @@ theorem count_le_one_of_centralizer_le_alternating
   set k := toCentralizer a ⟨τ, hτ⟩ with hk
   suffices hsign_k : k.val.sign = -1 by
     apply units_ne_neg_self (1 : ℤˣ)
-    rw [← hsign_k, h (toCentralizer a ⟨τ, hτ⟩).prop]
+    rw [← hsign_k, h (toCentralizer a ⟨τ, hτ⟩).property]
   /- to prove that `hsign_k : sign k = -1` below,
   we could prove that it is the product of the transpositions with disjoint supports
   [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.supportFinset.card,
@@ -208,7 +208,7 @@ theorem OnCycleFactors.kerParam_range_eq_centralizer_of_count_le_one
   ext c : 2
   rw [← Multiset.nodup_iff_count_le_one, cycleType_def,
     Multiset.nodup_map_iff_inj_on (cycleFactorsFinset g).nodup] at h_count
-  exact h_count _ (by simp) _ c.prop (mem_range_toPermHom_iff.mp (by simp) c)
+  exact h_count _ (by simp) _ c.property (mem_range_toPermHom_iff.mp (by simp) c)
 
 /-- The centralizer of a permutation is contained in the alternating group if and only if
 its cycles have odd length, with at most one of each, and there is at most one fixed point. -/
@@ -229,7 +229,7 @@ theorem centralizer_le_alternating_iff :
     convert mul_one _
     · apply Finset.prod_eq_one
       rintro ⟨c, hc⟩ -
-      obtain ⟨k, hk⟩ := (uv _).prop
+      obtain ⟨k, hk⟩ := (uv _).property
       rw [← hk, map_zpow]
       convert one_zpow k
       rw [IsCycle.sign, Odd.neg_one_pow, neg_neg]

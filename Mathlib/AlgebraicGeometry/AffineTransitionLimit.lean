@@ -1225,7 +1225,8 @@ lemma Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     choose k fk hk using fun j ↦ exists_map_preimage_le_map_preimage D c hc (h𝒱𝒰 j).1.isCompact
       (V := t.app i ⁻¹ᵁ j.val.val.2.val.2.val) (by
       rw [← Hom.comp_preimage, ← NatTrans.comp_app, ha]
-      exact (h𝒱𝒰 j).2.symm.trans_le (j.val.prop.2.trans (a.preimage_mono j.val.val.2.prop.2)))
+      exact (h𝒱𝒰 j).2.symm.trans_le
+        (j.val.property.2.trans (a.preimage_mono j.val.val.2.property.2)))
     obtain ⟨i', fi'i, fi', hfi'⟩ := IsCofiltered.wideCospan fk
     refine ⟨i', fi'i, fun j ↦ ?_⟩
     rw [← hfi', Functor.map_comp, Hom.comp_preimage]
@@ -1247,10 +1248,10 @@ lemma Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
         simp only [Functor.const_obj_obj, ← Hom.comp_preimage, t.naturality,
           Functor.const_obj_map, Category.comp_id, le_refl]
       naturality {k₁ k₂} f₁₂ := by simp [Hom.resLE_comp_resLE] }
-    have (j : s) : IsAffine j.val.val.2.val.1 := j.val.val.2.prop.1
+    have (j : s) : IsAffine j.val.val.2.val.1 := j.val.val.2.property.1
     choose k ak hk hk' using fun j ↦ exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_isAffine
-      _ (t𝒱 j) (f.resLE _ _ j.val.val.2.prop.2) _ (isLimitOpensCone D c hc i' (𝒱' j))
-      (a.resLE _ _ ((h𝒱'𝒰 _).trans_le j.val.prop.2)) (by
+      _ (t𝒱 j) (f.resLE _ _ j.val.val.2.property.2) _ (isLimitOpensCone D c hc i' (𝒱' j))
+      (a.resLE _ _ ((h𝒱'𝒰 _).trans_le j.val.property.2)) (by
       ext k
       simp [t𝒱, Hom.resLE_comp_resLE, show c.π.app k.left ≫ t.app k.left = a ≫ f from
         congr(($ha).app k.left)])

@@ -55,8 +55,8 @@ it on each component, and proving that it agrees on the intersections. -/
 noncomputable def iUnionLift (S : ι → Set α) (f : ∀ i, S i → β)
     (_ : ∀ (i j) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), f i ⟨x, hxi⟩ = f j ⟨x, hxj⟩) (T : Set α)
     (hT : T ⊆ iUnion S) (x : T) : β :=
-  let i := Classical.indefiniteDescription _ (mem_iUnion.1 (hT x.prop))
-  f i ⟨x, i.prop⟩
+  let i := Classical.indefiniteDescription _ (mem_iUnion.1 (hT x.property))
+  f i ⟨x, i.property⟩
 
 variable {S : ι → Set α} {f : ∀ i, S i → β}
   {hf : ∀ (i j) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), f i ⟨x, hxi⟩ = f j ⟨x, hxj⟩} {T : Set α}
@@ -79,7 +79,7 @@ theorem preimage_iUnionLift (t : Set β) :
   ext x
   simp only [mem_preimage, mem_iUnion, mem_image]
   constructor
-  · rcases mem_iUnion.1 (hT x.prop) with ⟨i, hi⟩
+  · rcases mem_iUnion.1 (hT x.property) with ⟨i, hi⟩
     refine fun h => ⟨i, ⟨x, hi⟩, ?_, rfl⟩
     rwa [iUnionLift_of_mem x hi] at h
   · rintro ⟨i, ⟨y, hi⟩, h, hxy⟩
@@ -92,7 +92,7 @@ theorem preimage_iUnionLift (t : Set β) :
   of group homomorphisms on a union of subgroups preserves `1`. -/
 theorem iUnionLift_const (c : T) (ci : ∀ i, S i) (hci : ∀ i, (ci i : α) = c) (cβ : β)
     (h : ∀ i, f i (ci i) = cβ) : iUnionLift S f hf T hT c = cβ := by
-  let ⟨i, hi⟩ := Set.mem_iUnion.1 (hT c.prop)
+  let ⟨i, hi⟩ := Set.mem_iUnion.1 (hT c.property)
   have : ci i = ⟨c, hi⟩ := Subtype.ext (hci i)
   rw [iUnionLift_of_mem _ hi, ← this, h]
 
@@ -108,7 +108,7 @@ theorem iUnionLift_unary (u : T → T) (ui : ∀ i, S i → S i)
     (uβ : β → β) (h : ∀ (i) (x : S i), f i (ui i x) = uβ (f i x)) (x : T) :
     iUnionLift S f hf T (le_of_eq hT') (u x) = uβ (iUnionLift S f hf T (le_of_eq hT') x) := by
   subst hT'
-  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 x.prop
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 x.property
   rw [iUnionLift_of_mem x hi, ← h i]
   have : x = Set.inclusion (Set.subset_iUnion S i) ⟨x, hi⟩ := by
     cases x
@@ -129,8 +129,8 @@ theorem iUnionLift_binary (dir : Directed (· ≤ ·) S) (op : T → T → T) (o
     iUnionLift S f hf T (le_of_eq hT') (op x y) =
       opβ (iUnionLift S f hf T (le_of_eq hT') x) (iUnionLift S f hf T (le_of_eq hT') y) := by
   subst hT'
-  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 x.prop
-  obtain ⟨j, hj⟩ := Set.mem_iUnion.1 y.prop
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 x.property
+  obtain ⟨j, hj⟩ := Set.mem_iUnion.1 y.property
   rcases dir i j with ⟨k, hik, hjk⟩
   rw [iUnionLift_of_mem x (hik hi), iUnionLift_of_mem y (hjk hj), ← h k]
   have hx : x = Set.inclusion (Set.subset_iUnion S k) ⟨x, hik hi⟩ := by
@@ -140,7 +140,7 @@ theorem iUnionLift_binary (dir : Directed (· ≤ ·) S) (op : T → T → T) (o
     cases y
     rfl
   have hxy : (Set.inclusion (Set.subset_iUnion S k) (opi k ⟨x, hik hi⟩ ⟨y, hjk hj⟩) : α) ∈ S k :=
-    (opi k ⟨x, hik hi⟩ ⟨y, hjk hj⟩).prop
+    (opi k ⟨x, hik hi⟩ ⟨y, hjk hj⟩).property
   conv_lhs => rw [hx, hy, ← hopi, iUnionLift_of_mem _ hxy]
 
 end UnionLift

@@ -54,7 +54,7 @@ abbrev ofPowSMul (n : ℕ) : AdicCompletion I ↥(I ^ n • ⊤ : Submodule R M)
 
 theorem ofPowSMul_val_apply (h : c = b + a) {x : AdicCompletion I ↥(I ^ a • ⊤ : Submodule R M)} :
     (ofPowSMul I M a x).val c = powSMulQuotInclusion I M h ⊤ (x.val b) := by
-  rw [← x.prop (show b ≤ c by lia), map_val_apply]
+  rw [← x.property (show b ≤ c by lia), map_val_apply]
   refine Quotient.induction_on _ (x.val c) fun z ↦ ?_
   simp [powSMulQuotInclusion]
 
@@ -62,7 +62,7 @@ theorem ofPowSMul_val_apply_eq_zero (h : a ≤ b)
     {x : AdicCompletion I ↥(I ^ b • ⊤ : Submodule R M)} : (ofPowSMul I M b x).val a = 0 := by
   rw [map_val_apply]
   refine Quotient.induction_on _ (x.val a) fun z ↦ ?_
-  simpa using pow_smul_top_le _ _ h z.prop
+  simpa using pow_smul_top_le _ _ h z.property
 
 theorem ofPowSMul_injective (n : ℕ) : Function.Injective (ofPowSMul I M n) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -98,7 +98,7 @@ def ofValEqZero {n : ℕ} {x : AdicCompletion I M} (hxn : x.val n = 0) :
     rw [← (powSMulQuotInclusion_injective I rfl ⊤).eq_iff, ofValEqZeroAux_prop,
       ← LinearMap.comp_apply, ← factorPow_comp_powSMulQuotInclusion I rfl
       (show i + k + n = k + (i + n) by ring), LinearMap.comp_apply, ofValEqZeroAux_prop]
-    exact x.prop (by lia)
+    exact x.property (by lia)
 
 @[simp]
 theorem ofPowSMul_ofValEqZero {n : ℕ} {x : AdicCompletion I M} (hxn : x.val n = 0) :
@@ -106,7 +106,7 @@ theorem ofPowSMul_ofValEqZero {n : ℕ} {x : AdicCompletion I M} (hxn : x.val n 
   ext i; by_cases! h : n ≤ i
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' h
     rw [ofPowSMul_val_apply _ rfl, ofValEqZero, ofValEqZeroAux_prop]
-  rw [ofPowSMul_val_apply_eq_zero _ h.le, ← x.prop h.le, hxn, _root_.map_zero]
+  rw [ofPowSMul_val_apply_eq_zero _ h.le, ← x.property h.le, hxn, _root_.map_zero]
 
 theorem restrictScalars_range_ofPowSMul_eq_ker_eval {n : ℕ} :
     (ofPowSMul I M n).range.restrictScalars R = (eval I M n).ker := by
