@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
 import Mathlib.GroupTheory.IsPerfect
 
 /-!
+# Simplicity of `PSL(2, F)`
 -/
 
 public section
