@@ -4666,6 +4666,7 @@ public import Mathlib.Data.Sym.Sym2.Finsupp
 public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Data.Sym.Sym2.Order
 public import Mathlib.Data.Tree.Basic
+public import Mathlib.Data.Tree.Equiv
 public import Mathlib.Data.Tree.Get
 public import Mathlib.Data.Tree.Traversable
 public import Mathlib.Data.TwoPointing
