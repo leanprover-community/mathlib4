@@ -79,8 +79,8 @@ preserve limits. This applies to most "algebraic" categories, e.g. groups, abeli
   See `TopCat.Presheaf.isSheaf_iff_isSheaf_comp` and
   `CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`.
 -/
-nonrec abbrev IsSheaf (F : Presheaf.{w, v, u} C X) : Prop :=
-  Presheaf.IsSheaf (Opens.grothendieckTopology X) F
+abbrev IsSheaf (F : Presheaf.{w, v, u} C X) : Prop :=
+  CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) F
 
 /-- The presheaf valued in `Unit` over any topological space is a sheaf.
 -/
@@ -102,8 +102,8 @@ variable (C X)
 /-- A `TopCat.Sheaf C X` is a presheaf of objects from `C` over a (bundled) topological space `X`,
 satisfying the sheaf condition.
 -/
-nonrec abbrev Sheaf : Type max u v w :=
-  Sheaf (Opens.grothendieckTopology X) C
+abbrev Sheaf : Type max u v w :=
+  CategoryTheory.Sheaf (Opens.grothendieckTopology X) C
 
 variable {C X}
 

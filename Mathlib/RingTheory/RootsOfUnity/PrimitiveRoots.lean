@@ -423,9 +423,9 @@ theorem neZero {n : ℕ} [NeZero n] (hζ : IsPrimitiveRoot ζ n) : NeZero ((n : 
 
 @[deprecated (since := "2026-11-23")] alias neZero' := IsPrimitiveRoot.neZero
 
-nonrec theorem mem_nthRootsFinset (hζ : IsPrimitiveRoot ζ k) (hk : 0 < k) :
+theorem mem_nthRootsFinset (hζ : IsPrimitiveRoot ζ k) (hk : 0 < k) :
     ζ ∈ nthRootsFinset k (1 : R) :=
-  (mem_nthRootsFinset hk (1 : R)).2 hζ.pow_eq_one
+  (Polynomial.mem_nthRootsFinset hk (1 : R)).2 hζ.pow_eq_one
 
 end IsDomain
 
