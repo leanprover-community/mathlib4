@@ -981,6 +981,13 @@ theorem subset_of_mem_powerset {x s : Set α} (h : x ∈ 𝒫 s) : x ⊆ s := @h
 theorem mem_powerset_iff (x s : Set α) : x ∈ 𝒫 s ↔ x ⊆ s :=
   Iff.rfl
 
+theorem empty_mem_powerset (s : Set α) : ∅ ∈ 𝒫 s := by simp
+
+theorem mem_powerset_self (s : Set α) : s ∈ 𝒫 s := by simp
+
+instance : Inhabited (𝒫 s) :=
+  ⟨⟨∅, empty_mem_powerset _⟩⟩
+
 theorem powerset_inter (s t : Set α) : 𝒫 (s ∩ t) = 𝒫 s ∩ 𝒫 t :=
   ext fun _ => subset_inter_iff
 
@@ -992,7 +999,7 @@ theorem monotone_powerset : Monotone (powerset : Set α → Set (Set α)) := fun
 
 @[simp]
 theorem powerset_nonempty : (𝒫 s).Nonempty :=
-  ⟨∅, fun _ h => empty_subset s h⟩
+  ⟨∅, empty_mem_powerset _⟩
 
 @[simp]
 theorem powerset_empty : 𝒫 (∅ : Set α) = {∅} :=
