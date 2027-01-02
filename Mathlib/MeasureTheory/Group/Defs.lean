@@ -102,14 +102,15 @@ instance IsMulLeftInvariant.smulInvariantMeasure [Mul G] [IsMulLeftInvariant μ]
   ⟨IsMulLeftInvariant.map_mul_left_eq_self⟩
 
 @[to_additive]
+instance _root_.SetLike.smulInvariantMeasure {M α S : Type*} [SMul M α]
+    [MeasurableSpace α] {ν : Measure α} [SMulInvariantMeasure M α ν] [SetLike S M] (s : S) :
+    SMulInvariantMeasure s α ν :=
+  ⟨fun y ↦ SMulInvariantMeasure.map_smul_eq_self (y : M)⟩
+
+@[to_additive]
 instance _root_.MeasureTheory.SMulInvariantMeasure.isMulLeftInvariant [Mul G]
     [SMulInvariantMeasure G G μ] : IsMulLeftInvariant μ :=
   ⟨SMulInvariantMeasure.map_smul_eq_self⟩
-
-@[to_additive]
-instance [Monoid G] (s : Submonoid G) [IsMulLeftInvariant μ] :
-    SMulInvariantMeasure {x // x ∈ s} G μ :=
-  ⟨fun x ↦ IsMulLeftInvariant.map_mul_left_eq_self (x : G)⟩
 
 @[to_additive]
 instance IsMulRightInvariant.toSMulInvariantMeasure_op [Mul G] [μ.IsMulRightInvariant] :
