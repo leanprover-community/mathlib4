@@ -29,14 +29,11 @@ open Finsupp
 variable [LinearOrder σ] [WellFoundedGT σ]
 
 /-- The lex order on multivariate power series. -/
-noncomputable def lexOrder (φ : MvPowerSeries σ R) : (WithTop (Lex (σ →₀ ℕ))) := by
-  classical
-  exact if h : φ = 0 then ⊤ else by
-    have ne : Set.Nonempty (toLex '' φ.support) := (Function.support_nonempty_iff.mpr h).image _
-    apply WithTop.some
-    apply WellFounded.min _ (toLex '' φ.support) ne
-    · exact Finsupp.instLTLex.lt
-    · exact wellFounded_lt
+noncomputable def lexOrder (φ : MvPowerSeries σ R) : WithTop (Lex (σ →₀ ℕ)) :=
+  letI := Classical.dec (φ = 0)
+  if h : φ = 0 then ⊤
+  else WithTop.some <| wellFounded_lt.min (toLex '' φ.support) <|
+    (support_nonempty_iff.mpr h).image _
 
 theorem lexOrder_def_of_ne_zero {φ : MvPowerSeries σ R} (hφ : φ ≠ 0) :
     ∃ (ne : Set.Nonempty (toLex '' φ.support)),
@@ -46,7 +43,7 @@ theorem lexOrder_def_of_ne_zero {φ : MvPowerSeries σ R} (hφ : φ ≠ 0) :
     use ne
     unfold lexOrder
     simp only [dite_eq_right hφ]
-  exact (Function.support_nonempty_iff.mpr hφ).image _
+  exact (support_nonempty_iff.mpr hφ).image _
 
 @[simp]
 theorem lexOrder_eq_top_iff_eq_zero (φ : MvPowerSeries σ R) :

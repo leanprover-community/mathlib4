@@ -135,10 +135,10 @@ theorem ne_zero_iff_exists_coeff_ne_zero_and_weight :
 
 /-- The weighted order with respect to `w : σ → ℕ`. This is the minimum value
 of `weight w d` over all exponents `d` with nonzero coefficient `coeff d f`. -/
-def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ := by
-  classical
-  exact dite (f = 0) (fun _ => ⊤) fun h =>
-    Nat.find ((ne_zero_iff_exists_coeff_ne_zero_and_weight w).mp h)
+def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ :=
+  letI := Classical.propDecidable
+  if h : f = 0 then ⊤
+  else Nat.find ((ne_zero_iff_exists_coeff_ne_zero_and_weight w).mp h)
 
 @[simp] theorem weightedOrder_zero : (0 : MvPowerSeries σ R).weightedOrder w = ⊤ := by
   rw [weightedOrder, dite_eq_left rfl]
@@ -636,20 +636,15 @@ protected theorem IsWeightedHomogeneous.mul {f g : MvPowerSeries σ R} {p q : �
   apply hd
   rw [← hx, map_add, hp, hq]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The weighted homogeneous components of an `MvPowerSeries f`. -/
 def weightedHomogeneousComponent (p : ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R where
-  toFun f d := if weight w d = p then coeff d f else 0
+  toFun f := mk fun d ↦ if weight w d = p then coeff d f else 0
   map_add' f g := by
     ext d
-    simp only [map_add, coeff_apply]
-    split_ifs with h
-    · rfl
-    · rw [add_zero]
+    simp [ite_add_ite]
   map_smul' a f := by
     ext d
-    simp only [map_smul,
-      smul_eq_mul, RingHom.id_apply, coeff_apply, mul_ite, mul_zero]
+    simp
 
 theorem coeff_weightedHomogeneousComponent (p : ℕ) (d : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff d (weightedHomogeneousComponent w p f) =
