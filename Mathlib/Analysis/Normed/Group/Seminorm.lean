@@ -481,8 +481,7 @@ theorem coe_ofClass [FunLike F E ℝ] [NonarchAddGroupSeminormClass F E] (f : F)
   rfl
 
 @[simp]
-theorem toZeroHom_eq_coe : ⇑p.toZeroHom = p := by
-  rfl
+theorem toZeroHom_eq_coe : ⇑p.toZeroHom = p := rfl
 
 @[ext]
 theorem ext : (∀ x, p x = q x) → p = q :=

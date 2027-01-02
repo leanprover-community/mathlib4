@@ -162,7 +162,7 @@ protected def _root_.Homeomorph.flow (f : X ≃ₜ X) : Flow ℤ X where
 
 @[simp]
 theorem _root_.Homeomorph.flow_apply {f : X ≃ₜ X} {n : ℤ} {x : X} :
-    f.flow n x = (f ^ n) x := by rfl
+    f.flow n x = (f ^ n) x := rfl
 
 variable (X) in
 @[simp]

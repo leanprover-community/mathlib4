@@ -607,7 +607,7 @@ variable (F G n)
 instance : AddCommGroup (Cocycle F G n) :=
   inferInstanceAs <| AddCommGroup (cocycle F G n)
 
-lemma coe_zero : (↑(0 : Cocycle F G n) : Cochain F G n) = 0 := by rfl
+lemma coe_zero : (↑(0 : Cocycle F G n) : Cochain F G n) = 0 := rfl
 
 variable {F G n}
 

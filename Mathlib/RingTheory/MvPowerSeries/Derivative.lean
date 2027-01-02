@@ -52,8 +52,7 @@ noncomputable def pderivFun (i : σ) (f : MvPowerSeries σ R) : MvPowerSeries σ
   fun d ↦ coeff (d + single i 1) f * (d i + 1)
 
 theorem coeff_pderivFun {i : σ} (f : MvPowerSeries σ R) (d : σ →₀ ℕ) :
-    coeff d (f.pderivFun i) = coeff (d + single i 1) f * (d i + 1) := by
-  rfl
+    coeff d (f.pderivFun i) = coeff (d + single i 1) f * (d i + 1) := rfl
 
 theorem pderivFun_add {i : σ} (f g : MvPowerSeries σ R) :
     pderivFun i (f + g) = pderivFun i f + pderivFun i g := by

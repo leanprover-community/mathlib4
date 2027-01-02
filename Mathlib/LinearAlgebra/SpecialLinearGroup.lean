@@ -296,15 +296,13 @@ theorem congrLinearEquiv_symm (e : V ≃ₗ[R] W) :
 alias congr_linearEquiv_symm := congrLinearEquiv_symm
 
 theorem congrLinearEquiv_trans (e : V ≃ₗ[R] W) (f : W ≃ₗ[R] X) :
-    (congrLinearEquiv e).trans (congrLinearEquiv f) = congrLinearEquiv (e.trans f) := by
-  rfl
+    (congrLinearEquiv e).trans (congrLinearEquiv f) = congrLinearEquiv (e.trans f) := rfl
 
 @[deprecated (since := "2026-12-21")]
 alias congr_linearEquiv_trans := congrLinearEquiv_trans
 
 theorem congrLinearEquiv_refl :
-    congrLinearEquiv (LinearEquiv.refl R V) = MulEquiv.refl _ := by
-  rfl
+    congrLinearEquiv (LinearEquiv.refl R V) = MulEquiv.refl _ := rfl
 
 @[deprecated (since := "2026-12-21")]
 alias congr_linearEquiv_refl := congrLinearEquiv_refl

@@ -241,8 +241,7 @@ omit [LocallySmall.{w} C] in
 lemma uliftYonedaIsoShrinkYoneda_hom_app_app
     {X : C} {Y : Cᵒᵖ} (f : (uliftYoneda.{w'}.obj X).obj Y) :
     (uliftYonedaIsoShrinkYoneda.{w'}.hom.app X).app Y f =
-    shrinkYonedaObjObjEquiv.{max w' v}.symm f.down := by
-  rfl
+    shrinkYonedaObjObjEquiv.{max w' v}.symm f.down := rfl
 
 omit [LocallySmall.{w} C] in
 @[reassoc (attr := simp)]

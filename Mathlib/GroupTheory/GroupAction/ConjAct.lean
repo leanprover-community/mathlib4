@@ -168,8 +168,7 @@ end Units
 variable [Group G]
 
 theorem coe_smul {G : Type*} [Group G] {H : Subgroup G} (g h : H) :
-    (ConjAct.toConjAct g • h).val = ConjAct.toConjAct g.val • h.val := by
-  rfl
+    (ConjAct.toConjAct g • h).val = ConjAct.toConjAct g.val • h.val := rfl
 
 theorem toConjAct_inv_smul (g h : G) : toConjAct g⁻¹ • h = g⁻¹ * h * g := by
   rw [toConjAct_smul, inv_inv]

@@ -55,9 +55,7 @@ def quotientSpanCXSubCAlgEquiv (x y : R) :
         Ideal.quotientEquivAlgOfEq R <| by
           calc
             _ = Ideal.map (quotientSpanXSubCAlgEquiv y).toRingHom
-                (Ideal.map (Ideal.Quotient.mk _) (Ideal.span {C x})) := by
-              -- `simp` fails to close the goal
-              rfl
+                (Ideal.map (Ideal.Quotient.mk _) (Ideal.span {C x})) := rfl
             _ = _ := by
               simp only [Ideal.map_span, Set.image_singleton]
               congr 2; exact eval_C

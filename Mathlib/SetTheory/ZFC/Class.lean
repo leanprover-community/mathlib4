@@ -79,7 +79,7 @@ def congToClass (x : Set ZFClass.{u}) : ZFClass.{u} := SetLike.coe ⁻¹' x
 /-- Convert a class into a conglomerate (a collection of classes) -/
 def classToCong (x : ZFClass.{u}) : Set ZFClass.{u} := {y | y ᶜ∈ x}
 
-@[simp] lemma congToClass_empty : congToClass ∅ = ∅ := by rfl
+@[simp] lemma congToClass_empty : congToClass ∅ = ∅ := rfl
 @[simp] lemma classToCong_empty : classToCong ∅ = ∅ := by simp [classToCong]
 
 /-- The power class of a class is the class of all subclasses that are ZFC sets -/
@@ -323,8 +323,7 @@ def congToClass (x : Set Class.{u}) : Class.{u} :=
   { y | ↑y ∈ x }
 
 @[simp, deprecated ZFClass.congToClass_empty +typeChanged (since := "2026-09-25")]
-theorem congToClass_empty : congToClass ∅ = ∅ := by
-  rfl
+theorem congToClass_empty : congToClass ∅ = ∅ := rfl
 
 /-- Convert a class into a conglomerate (a collection of classes) -/
 @[deprecated ZFClass.classToCong +typeChanged (since := "2026-09-25")]

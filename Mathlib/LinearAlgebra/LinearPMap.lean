@@ -710,7 +710,7 @@ def toLinearMap (hf : f.domain = ⊤ := by grind) : E →ₛₗ[σ] F :=
   f.toFun.comp (LinearEquiv.ofTop f.domain hf).symm.toLinearMap
 
 theorem toLinearMap_apply_eq (hf : f.domain = ⊤ := by grind) {x : E} :
-    f.toLinearMap hf x = f ⟨x, by grind [mem_top]⟩ := by rfl
+    f.toLinearMap hf x = f ⟨x, by grind [mem_top]⟩ := rfl
 
 end LinearPMap
 

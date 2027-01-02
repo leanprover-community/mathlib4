@@ -275,8 +275,7 @@ theorem coe_prod (K : Compacts X) (L : Compacts Y) :
 
 @[simp]
 theorem toCloseds_prod [T2Space X] [T2Space Y] (K : Compacts X) (L : Compacts Y) :
-    (K ×ˢ L).toCloseds = K.toCloseds ×ˢ L.toCloseds := by
-  rfl
+    (K ×ˢ L).toCloseds = K.toCloseds ×ˢ L.toCloseds := rfl
 
 @[simp]
 theorem singleton_prod_singleton (x : X) (y : Y) :
@@ -637,8 +636,7 @@ theorem toCompacts_prod (K : NonemptyCompacts X) (L : NonemptyCompacts Y) :
 
 @[simp]
 theorem toCloseds_prod [T2Space X] [T2Space Y] (K : NonemptyCompacts X) (L : NonemptyCompacts Y) :
-    (K ×ˢ L).toCloseds = K.toCloseds ×ˢ L.toCloseds := by
-  rfl
+    (K ×ˢ L).toCloseds = K.toCloseds ×ˢ L.toCloseds := rfl
 
 @[simp]
 theorem singleton_prod_singleton (x : X) (y : Y) :

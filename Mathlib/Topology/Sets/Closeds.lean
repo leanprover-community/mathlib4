@@ -119,8 +119,7 @@ instance : Inhabited (Closeds X) :=
   ⟨⊥⟩
 
 @[simp, norm_cast]
-theorem coe_sup (s t : Closeds X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t := by
-  rfl
+theorem coe_sup (s t : Closeds X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t := rfl
 
 @[simp, norm_cast]
 theorem coe_inf (s t : Closeds X) : (↑(s ⊓ t) : Set X) = ↑s ∩ ↑t :=
@@ -151,7 +150,7 @@ theorem coe_sInf {S : Set (Closeds X)} : (↑(sInf S) : Set X) = ⋂ i ∈ S, �
 
 @[simp]
 lemma coe_sSup {S : Set (Closeds X)} : ((sSup S : Closeds X) : Set X) =
-    closure (⋃₀ ((↑) '' S)) := by rfl
+    closure (⋃₀ ((↑) '' S)) := rfl
 
 @[simp, norm_cast]
 theorem coe_finset_sup (f : ι → Closeds X) (s : Finset ι) :

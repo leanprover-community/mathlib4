@@ -287,8 +287,7 @@ lemma toEquiv_eq_codRestrict_restrict :
   rfl
 
 lemma toEquiv_symm_eq_codRestrict_restrict :
-    e.toEquiv.symm = codRestrict (e.target.domRestrict e.invFun) e.source (by simp) := by
-  rfl
+    e.toEquiv.symm = codRestrict (e.target.domRestrict e.invFun) e.source (by simp) := rfl
 
 @[simp, mfld_simps]
 theorem symm_source : e.symm.source = e.target :=

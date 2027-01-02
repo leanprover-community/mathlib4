@@ -91,8 +91,7 @@ alias of_coeff := ofCoeff
 @[simp]
 theorem ofCoeff_apply_coeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) (x : V) (n : ℤ) :
-    ((HahnModule.of R).symm ((ofCoeff f hf) x)).coeff n = (f n) x := by
-  rfl
+    ((HahnModule.of R).symm ((ofCoeff f hf) x)).coeff n = (f n) x := rfl
 
 @[deprecated (since := "2026-12-21")]
 alias of_coeff_apply_coeff := ofCoeff_apply_coeff

@@ -900,7 +900,7 @@ lemma orderMonoidIso₀_spec₀ (h : v.IsEquiv w) (a : R) :
   orderMonoidIso₀_spec h a
 
 theorem orderMonoidIso₀_symm (h : v.IsEquiv w) (h' : w.IsEquiv v) :
-    h.orderMonoidIso₀.symm = h'.orderMonoidIso₀ := by rfl
+    h.orderMonoidIso₀.symm = h'.orderMonoidIso₀ := rfl
 
 @[simp]
 theorem orderMonoidIso₀_eq_refl (h : v.IsEquiv v) :

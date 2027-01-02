@@ -128,8 +128,7 @@ instance : Add (F.Point σ) where
       (F.zero_constantCoeff ▸ IsNilpotent.zero)⟩
 
 @[simp]
-lemma add_apply {x y : F.Point σ} : (x + y).val = F.toPowerSeries.subst ![x.val, y.val] := by
-  rfl
+lemma add_apply {x y : F.Point σ} : (x + y).val = F.toPowerSeries.subst ![x.val, y.val] := rfl
 
 instance : Zero (F.Point σ) where
   zero := ⟨0, PowerSeries.HasSubst.zero⟩
