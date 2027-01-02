@@ -5,6 +5,7 @@ Authors: Thomas Browning, Patrick Lutz
 -/
 module
 
+public import Mathlib.Algebra.Algebra.IsSimpleRing
 public import Mathlib.FieldTheory.IntermediateField.Basic
 
 /-!

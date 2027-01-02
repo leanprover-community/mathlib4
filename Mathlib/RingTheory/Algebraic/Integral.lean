@@ -375,7 +375,7 @@ variable {A}
 
 protected theorem IsIntegral.isAlgebraic_iff [Algebra.IsIntegral R S] [FaithfulSMul R S]
     {a : A} : IsAlgebraic R a ↔ IsAlgebraic S a :=
-  ⟨.extendScalars (FaithfulSMul.algebraMap_injective ..), .restrictScalars_of_isIntegral _⟩
+  ⟨.extendScalars S, .restrictScalars_of_isIntegral _⟩
 
 theorem IsIntegral.isAlgebraic_iff_top [Algebra.IsIntegral R S]
     [FaithfulSMul R S] : Algebra.IsAlgebraic R A ↔ Algebra.IsAlgebraic S A := by
@@ -383,7 +383,7 @@ theorem IsIntegral.isAlgebraic_iff_top [Algebra.IsIntegral R S]
 
 protected theorem IsAlgebraic.isAlgebraic_iff [Algebra.IsAlgebraic R S] [FaithfulSMul R S]
     {a : A} : IsAlgebraic R a ↔ IsAlgebraic S a :=
-  ⟨.extendScalars (FaithfulSMul.algebraMap_injective ..), .restrictScalars _⟩
+  ⟨.extendScalars S, .restrictScalars _⟩
 
 theorem IsAlgebraic.isAlgebraic_iff_top [Algebra.IsAlgebraic R S]
     [FaithfulSMul R S] : Algebra.IsAlgebraic R A ↔ Algebra.IsAlgebraic S A := by
@@ -391,7 +391,7 @@ theorem IsAlgebraic.isAlgebraic_iff_top [Algebra.IsAlgebraic R S]
 
 theorem IsAlgebraic.isAlgebraic_iff_bot [Algebra.IsAlgebraic S A] [FaithfulSMul S A] :
     Algebra.IsAlgebraic R A ↔ Algebra.IsAlgebraic R S :=
-  ⟨fun _ ↦ .tower_bot_of_injective (FaithfulSMul.algebraMap_injective S A), fun _ ↦ .trans R S A⟩
+  ⟨fun _ ↦ .tower_bot A, fun _ ↦ .trans R S A⟩
 
 end Algebra
 
@@ -455,6 +455,8 @@ theorem IsAlgebraic.adjoin_of_forall_isAlgebraic [NoZeroDivisors S] {s t : Set S
   let Rts := adjoin Rt s
   let _ : Algebra Rs Rts := (Subalgebra.inclusion
     (T := Rts.restrictScalars R) <| adjoin_le <| by apply subset_adjoin).toAlgebra
+  have : FaithfulSMul Rs Rts :=
+    (faithfulSMul_iff_algebraMap_injective Rs Rts).mpr (Subalgebra.inclusion_injective _)
   have : IsScalarTower Rs Rts A := .of_algebraMap_eq fun ⟨a, _⟩ ↦ rfl
   have : Algebra.IsAlgebraic Rt Rts := by
     have := ha.nontrivial
@@ -465,7 +467,7 @@ theorem IsAlgebraic.adjoin_of_forall_isAlgebraic [NoZeroDivisors S] {s t : Set S
     by_cases ht : x ∈ t
     · exact isAlgebraic_algebraMap (⟨x, subset_adjoin ht⟩ : Rt)
     exact alg _ ⟨hs, ht⟩
-  have : IsAlgebraic Rts a := ha.extendScalars (by apply Subalgebra.inclusion_injective)
+  have : IsAlgebraic Rts a := ha.extendScalars Rts
   exact this.restrictScalars Rt
 
 namespace Transcendental
@@ -505,11 +507,11 @@ variable (R S) [NoZeroDivisors S] [FaithfulSMul R S] {a : A}
 
 protected theorem IsIntegral.transcendental_iff [Algebra.IsIntegral R S] :
     Transcendental R a ↔ Transcendental S a :=
-  ⟨(·.extendScalars_of_isIntegral _), (·.restrictScalars (FaithfulSMul.algebraMap_injective R S))⟩
+  ⟨(·.extendScalars_of_isIntegral _), (·.restrictScalars)⟩
 
 protected theorem IsAlgebraic.transcendental_iff [Algebra.IsAlgebraic R S] :
     Transcendental R a ↔ Transcendental S a :=
-  ⟨(·.extendScalars _), (·.restrictScalars (FaithfulSMul.algebraMap_injective R S))⟩
+  ⟨(·.extendScalars _), (·.restrictScalars)⟩
 
 end Algebra
 

@@ -162,7 +162,7 @@ alias _root_.IsDedekindDomain.integer_univ := integer_univ
 
 variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
-just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
+just `R` itself, via `Algebra.botEquiv` and `IsFractionRing.injective`). -/
 @[simp]
 lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ :=
   eq_bot_iff.mpr fun x hx ↦ HeightOneSpectrum.mem_integers_of_valuation_le_one K x (hx · id)
