@@ -160,7 +160,7 @@ theorem tangentMapWithin_id {p : TangentBundle I M} (hs : UniqueMDiffAt[s] p.pro
     tangentMap[s] (id : M → M) p = p := by
   simp only [tangentMapWithin, id]
   rw [mfderivWithin_id]
-  · rcases p with ⟨⟩; rfl
+  · rfl
   · exact hs
 
 end id
@@ -220,11 +220,14 @@ theorem HasMFDerivWithinAt.prodMk {f : M → M'} {g : M → M''}
 
 lemma mfderivWithin_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x)
     (hs : UniqueMDiffAt[s] x) :
-    mfderiv[s] (fun x ↦ (f x, g x)) x = (mfderiv[s] f x).prod (mfderiv[s] g x) :=
+    mfderiv[s] (fun x ↦ (f x, g x)) x
+    = (equivTangentSpaceProd I' I'' (f x, g x)).symm ∘L (mfderiv[s] f x).prod (mfderiv[s] g x) :=
   (hf.hasMFDerivWithinAt.prodMk hg.hasMFDerivWithinAt).mfderivWithin hs
 
 lemma mfderiv_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
-    mfderiv% (fun x ↦ (f x, g x)) x = (mfderiv% f x).prod (mfderiv% g x) := by
+    (mfderiv% fun x ↦ (f x, g x)) x
+    = (equivTangentSpaceProd I' I'' (f x, g x)).symm ∘L (mfderiv% f x).prod (mfderiv% g x) :=
+ by
   simp_rw [← mfderivWithin_univ]
   exact mfderivWithin_prodMk hf.mdifferentiableWithinAt hg.mdifferentiableWithinAt
     (uniqueMDiffWithinAt_univ I)
@@ -304,27 +307,26 @@ theorem mdifferentiableOn_fst {s : Set (M × M')} : MDiff[s] (@Prod.fst M M') :=
 @[simp, mfld_simps]
 theorem mfderiv_fst {x : M × M'} :
     mfderiv% (@Prod.fst M M') x =
-      ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
+      (.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) ∘L equivTangentSpaceProd I I' x :=
   (hasMFDerivAt_fst x).mfderiv
 
 theorem mfderivWithin_fst {s : Set (M × M')} {x : M × M'}
     (hxs : UniqueMDiffAt[s] x) :
     mfderiv[s] (@Prod.fst M M') x =
-      ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) := by
+      (.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) ∘L equivTangentSpaceProd I I' x := by
   rw [MDifferentiable.mfderivWithin mdifferentiableAt_fst hxs]; exact mfderiv_fst
 
 @[simp, mfld_simps]
 theorem tangentMap_prodFst {p : TangentBundle (I.prod I') (M × M')} :
-    tangentMap% (@Prod.fst M M') p = ⟨p.proj.1, p.snd.1⟩ := by
-  simp [tangentMap]; rfl
+    tangentMap% (@Prod.fst M M') p = ⟨p.proj.1, (equivTangentSpaceProd I I' p.proj p.snd).1⟩ := by
+  simp [tangentMap]
 
 theorem tangentMapWithin_prodFst {s : Set (M × M')} {p : TangentBundle (I.prod I') (M × M')}
     (hs : UniqueMDiffAt[s] p.proj) :
-    tangentMap[s] (@Prod.fst M M') p = ⟨p.proj.1, p.snd.1⟩ := by
+    tangentMap[s] (@Prod.fst M M') p = ⟨p.proj.1, (equivTangentSpaceProd I I' p.proj p.snd).1⟩ := by
   simp only [tangentMapWithin]
-  rw [mfderivWithin_fst]
-  · rcases p with ⟨⟩; rfl
-  · exact hs
+  rw [mfderivWithin_fst hs]
+  rfl
 
 theorem hasMFDerivAt_snd (x : M × M') :
     HasMFDerivAt% (@Prod.snd M M') x
@@ -363,14 +365,32 @@ theorem mdifferentiableOn_snd {s : Set (M × M')} : MDiff[s] (@Prod.snd M M') :=
 @[simp, mfld_simps]
 theorem mfderiv_snd {x : M × M'} :
     mfderiv% (@Prod.snd M M') x =
-      ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
+      (.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) ∘L equivTangentSpaceProd I I' x :=
   (hasMFDerivAt_snd x).mfderiv
 
 theorem mfderivWithin_snd {s : Set (M × M')} {x : M × M'}
     (hxs : UniqueMDiffAt[s] x) :
     mfderiv[s] (@Prod.snd M M') x =
-      ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) := by
+      (.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) ∘L equivTangentSpaceProd I I' x := by
   rw [MDifferentiable.mfderivWithin mdifferentiableAt_snd hxs]; exact mfderiv_snd
+
+@[simp, mfld_simps]
+theorem tangentMap_prodSnd {p : TangentBundle (I.prod I') (M × M')} :
+    tangentMap% (@Prod.snd M M') p = ⟨p.proj.2, (equivTangentSpaceProd I I' p.proj p.snd).2⟩ := by
+  simp [tangentMap]
+
+theorem tangentMapWithin_prodSnd {s : Set (M × M')} {p : TangentBundle (I.prod I') (M × M')}
+    (hs : UniqueMDiffAt[s] p.proj) :
+    tangentMap[s] (@Prod.snd M M') p = ⟨p.proj.2, (equivTangentSpaceProd I I' p.proj p.snd).2⟩ := by
+  simp only [tangentMapWithin]
+  rw [mfderivWithin_snd hs]
+  rfl
+
+variable (I M I' M') in
+lemma equivTangentBundleProd_eq_tangentMap_prod_tangentMap :
+    equivTangentBundleProd I M I' M' = fun (p : TangentBundle (I.prod I') (M × M')) ↦
+      (tangentMap% (@Prod.fst M M') p, tangentMap% (@Prod.snd M M') p) := by
+  simp only [tangentMap_prodFst, tangentMap_prodSnd]; rfl
 
 theorem MDifferentiableWithinAt.fst {f : N → M × M'} {s : Set N} {x : N}
     (hf : MDiffAt[s] f x) : MDiffAt[s] (fun x ↦ (f x).1) x :=
@@ -484,7 +504,11 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
     (hf : HasMFDerivAt[Prod.fst '' s] f p.1 df)
     {dg : TangentSpace% p.2 →L[𝕜] TangentSpace% (g p.2)}
     (hg : HasMFDerivAt[Prod.snd '' s] g p.2 dg) :
-    HasMFDerivAt[s] (Prod.map f g) p (df.prodMap dg) := by
+    HasMFDerivAt[s] (Prod.map f g) p
+      ((equivTangentSpaceProd J J' (f p.1, g p.2)).symm.toContinuousLinearMap
+        ∘L
+        (df.prodMap dg)
+        ∘L (equivTangentSpaceProd I I' (p.1, p.2)).toContinuousLinearMap) := by
   refine ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
   have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ range ↑(I.prod I')) ⊆
       ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ range I) ×ˢ
@@ -498,12 +522,14 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
   apply HasFDerivWithinAt.prodMap
   exacts [hf.2.mono (fst_image_prod_subset ..), hg.2.mono (snd_image_prod_subset ..)]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma HasMFDerivAt.prodMap {p : M × M'} {f : M → N} {g : M' → N'}
     {df : TangentSpace% p.1 →L[𝕜] TangentSpace% (f p.1)} (hf : HasMFDerivAt% f p.1 df)
     {dg : TangentSpace% p.2 →L[𝕜] TangentSpace% (g p.2)} (hg : HasMFDerivAt% g p.2 dg) :
     HasMFDerivAt% (Prod.map f g) p
-      ((mfderiv% f p.1).prodMap (mfderiv% g p.2)) := by
+      ((equivTangentSpaceProd J J' (f p.1, g p.2)).symm.toContinuousLinearMap
+      ∘L
+      ((mfderiv% f p.1).prodMap (mfderiv% g p.2))
+      ∘L (equivTangentSpaceProd I I' (p.1, p.2)).toContinuousLinearMap) := by
   simp_rw [← hasMFDerivWithinAt_univ, ← mfderivWithin_univ, ← univ_prod_univ]
   convert hf.hasMFDerivWithinAt.prodMap hg.hasMFDerivWithinAt
   · rw [mfderivWithin_univ]; exact hf.mfderiv
@@ -516,7 +542,11 @@ lemma HasMFDerivAt.prodMap {p : M × M'} {f : M → N} {g : M' → N'}
 lemma mfderivWithin_prodMap {p : M × M'} {t : Set M'} {f : M → N} {g : M' → N'}
     (hf : MDiffAt[s] f p.1) (hg : MDiffAt[t] g p.2)
     (hs : UniqueMDiffAt[s] p.1) (ht : UniqueMDiffAt[t] p.2) :
-    mfderiv[s ×ˢ t] (Prod.map f g) p = (mfderiv[s] f p.1).prodMap (mfderiv[t] g p.2) := by
+    mfderiv[s ×ˢ t] (Prod.map f g) p
+    = (equivTangentSpaceProd J J' (f p.1, g p.2)).symm.toContinuousLinearMap
+      ∘L
+      (mfderiv[s] f p.1).prodMap (mfderiv[t] g p.2)
+      ∘L (equivTangentSpaceProd I I' (p.1, p.2)) := by
   have hf' : HasMFDerivAt[Prod.fst '' s ×ˢ t] f p.1 (mfderiv[s] f p.1) :=
     hf.hasMFDerivWithinAt.mono (by grind)
   have hg' : HasMFDerivAt[Prod.snd '' s ×ˢ t] g p.2 (mfderiv[t] g p.2) :=
@@ -525,48 +555,44 @@ lemma mfderivWithin_prodMap {p : M × M'} {t : Set M'} {f : M → N} {g : M' →
 
 lemma mfderiv_prodMap {p : M × M'} {f : M → N} {g : M' → N'}
     (hf : MDiffAt f p.1) (hg : MDiffAt g p.2) :
-    mfderiv% (Prod.map f g) p = (mfderiv% f p.1).prodMap (mfderiv% g p.2) := by
+    mfderiv% (Prod.map f g) p
+    = (equivTangentSpaceProd J J' (f p.1, g p.2)).symm.toContinuousLinearMap
+      ∘L
+      (mfderiv% f p.1).prodMap (mfderiv% g p.2)
+      ∘L (equivTangentSpaceProd I I' (p.1, p.2)) := by
   simp_rw [← mfderivWithin_univ, ← univ_prod_univ]
   exact mfderivWithin_prodMap hf.mdifferentiableWithinAt hg.mdifferentiableWithinAt
     (uniqueMDiffWithinAt_univ I) (uniqueMDiffWithinAt_univ I')
 
 end prodMap
 
-@[simp, mfld_simps]
-theorem tangentMap_prodSnd {p : TangentBundle (I.prod I') (M × M')} :
-    tangentMap% (@Prod.snd M M') p = ⟨p.proj.2, p.snd.2⟩ := by
-  simp [tangentMap]; rfl
-
-theorem tangentMapWithin_prodSnd {s : Set (M × M')} {p : TangentBundle (I.prod I') (M × M')}
-    (hs : UniqueMDiffAt[s] p.proj) :
-    tangentMap[s] (@Prod.snd M M') p = ⟨p.proj.2, p.snd.2⟩ := by
-  simp only [tangentMapWithin]
-  rw [mfderivWithin_snd hs]
-  rcases p with ⟨⟩; rfl
-
 -- Kept as an alias for discoverability.
 alias MDifferentiableAt.mfderiv_prod := mfderiv_prodMk
 
 theorem mfderiv_prod_left {x₀ : M} {y₀ : M'} :
     mfderiv% (fun (x : M) ↦ (x, y₀)) x₀ =
-      ContinuousLinearMap.inl 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
+      (equivTangentSpaceProd I I' (x₀, y₀)).symm
+      ∘L .inl 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
   refine (mdifferentiableAt_id.mfderiv_prod mdifferentiableAt_const).trans ?_
-  rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inl]
+  rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inl, id_def]
 
 -- TODO: better error when the type of x is left open
 theorem tangentMap_prod_left {p : TangentBundle I M} {y₀ : M'} :
-    tangentMap% (fun (x : M) ↦ (x, y₀)) p = ⟨(p.proj, y₀), (p.snd, 0)⟩ := by
+    tangentMap% (fun (x : M) ↦ (x, y₀)) p
+    = ⟨(p.proj, y₀), (equivTangentSpaceProd I I' (p.proj, y₀)).symm (p.snd, 0)⟩ := by
   simp only [tangentMap, mfderiv_prod_left]
   rfl
 
 theorem mfderiv_prod_right {x₀ : M} {y₀ : M'} :
     mfderiv% (fun (y : M') ↦ (x₀, y)) y₀ =
-      ContinuousLinearMap.inr 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
+      (equivTangentSpaceProd I I' (x₀, y₀)).symm
+      ∘L .inr 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
   refine (mdifferentiableAt_const.mfderiv_prod mdifferentiableAt_id).trans ?_
-  rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inr]
+  rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inr, id_def]
 
 theorem tangentMap_prod_right {p : TangentBundle I' M'} {x₀ : M} :
-    tangentMap% (fun (y : M') ↦ (x₀, y)) p = ⟨(x₀, p.proj), (0, p.snd)⟩ := by
+    tangentMap% (fun (y : M') ↦ (x₀, y)) p
+    = ⟨(x₀, p.proj), (equivTangentSpaceProd I I' (x₀, p.proj)).symm (0, p.snd)⟩ := by
   simp only [tangentMap, mfderiv_prod_right]
   rfl
 
@@ -578,37 +604,34 @@ theorem mfderiv_prod_eq_add {f : M × M' → M''} {p : M × M'}
     mfderiv% f p =
         mfderiv% (fun z : M × M' ↦ f (z.1, p.2)) p +
         mfderiv% (fun z : M × M' ↦ f (p.1, z.2)) p := by
-  erw [mfderiv_comp_of_eq hf (mdifferentiableAt_fst.prodMk mdifferentiableAt_const) rfl,
-    mfderiv_comp_of_eq hf (mdifferentiableAt_const.prodMk mdifferentiableAt_snd) rfl,
-    ← ContinuousLinearMap.comp_add,
-    mdifferentiableAt_fst.mfderiv_prod mdifferentiableAt_const,
-    mdifferentiableAt_const.mfderiv_prod mdifferentiableAt_snd, mfderiv_fst,
-    mfderiv_snd, mfderiv_const, mfderiv_const]
-  symm
-  convert ContinuousLinearMap.comp_id <| mfderiv% f (p.1, p.2)
-  exact ContinuousLinearMap.coprod_inl_inr
+  ext u
+  have F₁ : (mfderiv% fun z : M × M' ↦ f (z.1, p.2)) p = _ :=
+    mfderiv_comp_of_eq hf (mdifferentiableAt_fst.prodMk (mdifferentiableAt_const)) rfl
+  have F₂ : (mfderiv% fun z : M × M' ↦ f (p.1, z.2)) p = _ :=
+    mfderiv_comp_of_eq hf ((mdifferentiableAt_const).prodMk mdifferentiableAt_snd) rfl
+  simp [F₁, F₂, ← map_add, mdifferentiableAt_fst.mfderiv_prod mdifferentiableAt_const,
+        mdifferentiableAt_const.mfderiv_prod mdifferentiableAt_snd]
 
 /-- The total derivative of a function in two variables is the sum of the partial derivatives.
   Note that to state this (without casts) we need to be able to see through the definition of
   `TangentSpace`. Version in terms of the one-variable derivatives. -/
 theorem mfderiv_prod_eq_add_comp {f : M × M' → M''} {p : M × M'} (hf : MDiffAt f p) :
     mfderiv% f p =
-        (mfderiv% (fun z : M ↦ f (z, p.2)) p.1) ∘L (id (ContinuousLinearMap.fst 𝕜 E E') :
-          (TangentSpace% p) →L[𝕜] (TangentSpace% p.1)) +
-        (mfderiv% (fun z : M' ↦ f (p.1, z)) p.2) ∘L (id (ContinuousLinearMap.snd 𝕜 E E') :
-          (TangentSpace% p) →L[𝕜] (TangentSpace% p.2)) := by
+        (mfderiv% (fun z : M ↦ f (z, p.2)) p.1) ∘L
+          (.fst 𝕜 (TangentSpace% p.1) (TangentSpace% p.2)) ∘L equivTangentSpaceProd I I' p
+        +
+        (mfderiv% (fun z : M' ↦ f (p.1, z)) p.2) ∘L
+          (.snd 𝕜 (TangentSpace% p.1) (TangentSpace% p.2)) ∘L equivTangentSpaceProd I I' p := by
   rw [mfderiv_prod_eq_add hf]
   congr
   · have : (fun z : M × M' ↦ f (z.1, p.2)) = (fun z : M ↦ f (z, p.2)) ∘ Prod.fst := rfl
     rw [this, mfderiv_comp (I' := I)]
-    · simp only [mfderiv_fst]
-      rfl
+    · simp
     · exact hf.comp _ (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
     · exact mdifferentiableAt_fst
   · have : (fun z : M × M' ↦ f (p.1, z.2)) = (fun z : M' ↦ f (p.1, z)) ∘ Prod.snd := rfl
     rw [this, mfderiv_comp (I' := I')]
-    · simp only [mfderiv_snd]
-      rfl
+    · simp
     · exact hf.comp _ (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
     · exact mdifferentiableAt_snd
 
@@ -618,9 +641,9 @@ theorem mfderiv_prod_eq_add_comp {f : M × M' → M''} {p : M × M'} (hf : MDiff
 theorem mfderiv_prod_eq_add_apply {f : M × M' → M''} {p : M × M'} {v : TangentSpace% p}
     (hf : MDiffAt f p) :
     mfderiv% f p v =
-      mfderiv% (fun z : M ↦ f (z, p.2)) p.1 v.1 + mfderiv% (fun z : M' ↦ f (p.1, z)) p.2 v.2 := by
-  rw [mfderiv_prod_eq_add_comp hf]
-  rfl
+      mfderiv% (fun z : M ↦ f (z, p.2)) p.1 (equivTangentSpaceProd I I' p v).1
+      + mfderiv% (fun z : M' ↦ f (p.1, z)) p.2 (equivTangentSpaceProd I I' p v).2 := by
+  simp [mfderiv_prod_eq_add_comp hf]
 
 end Prod
 
