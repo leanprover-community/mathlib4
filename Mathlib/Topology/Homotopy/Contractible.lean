@@ -130,4 +130,19 @@ instance [ContractibleSpace X] [ContractibleSpace Y] : ContractibleSpace (X × Y
   refine ⟨⟨(hX.prodCongr hY).trans ?_⟩⟩
   exact (Homeomorph.prodUnique Unit Unit).toHomotopyEquiv
 
+/-- A topological retract of a contractible space is contractible. -/
+theorem of_retract [ContractibleSpace Y] (r : C(Y, X)) (i : C(X, Y))
+    (hri : ∀ x, r (i x) = x) : ContractibleSpace X := by
+  have hid : r.comp ((ContinuousMap.id Y).comp i) = ContinuousMap.id X := by
+    ext x
+    exact hri x
+  rw [contractible_iff_id_nullhomotopic, ← hid]
+  exact ((id_nullhomotopic Y).comp_left i).comp_right r
+
+/-- Unbundled version of `ContractibleSpace.of_retract`. -/
+theorem of_retract' [ContractibleSpace Y] {r : Y → X} {i : X → Y}
+    (hr : Continuous r) (hi : Continuous i) (hri : Function.LeftInverse r i) :
+    ContractibleSpace X :=
+  of_retract ⟨r, hr⟩ ⟨i, hi⟩ hri
+
 end ContractibleSpace
