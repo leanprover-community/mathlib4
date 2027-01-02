@@ -5,6 +5,7 @@ Authors: Inna Capdeboscq, Damiano Testa
 -/
 module
 
+public import Mathlib.GroupTheory.IsSubnormal
 public import Mathlib.GroupTheory.Nilpotent
 
 /-!
@@ -31,8 +32,11 @@ Among the basic results, we show that
 * `IsPerfect.ofSurjective`: The image of a perfect group under a surjective monoid
   homomorphism is perfect.
 * `IsSimpleGroup.isPerfect_iff`: A simple group is perfect if and only if it is not commutative.
-* `IsPerfect.map_inf_eq`: If a homomorphism takes two normal subgroups of a group onto the same
-  perfect subgroup, then it does the same to their intersection.
+* `IsPerfect.le_map_inf`: If the images of two normal subgroups under a homomorphism both contain a
+  perfect subgroup, then so does the image of their intersection.
+* `IsPerfect.le_map_inf_of_isSubnormal`: The same as `IsPerfect.le_map_inf` for subnormal subgroups.
+* `IsPerfect.map_inf_eq`: If a homomorphism maps a normal subgroup onto a perfect subgroup, and the
+  image of a second normal subgroup contains it, then their intersection also maps onto it.
 -/
 
 public section
@@ -149,11 +153,43 @@ instance instQuotientSubgroup [H.Normal] [IsPerfect G] : IsPerfect (G ⧸ H) :=
 
 variable {f} in
 @[to_additive]
+theorem le_map_inf {A B : Subgroup G} [A.Normal] [B.Normal] {K : Subgroup G'} [IsPerfect K]
+    (hA : K ≤ A.map f) (hB : K ≤ B.map f) : K ≤ (A ⊓ B).map f := by
+  grw [← commutator_le_inf, map_commutator, ← hA, ← hB, commutator_eq_self]
+
+variable {f} in
+@[to_additive]
 theorem map_inf_eq {A B : Subgroup G} [A.Normal] [B.Normal] {K : Subgroup G'} [IsPerfect K]
-    (hA : A.map f = K) (hB : B.map f = K) : (A ⊓ B).map f = K := by
-  apply le_antisymm
-  · grw [inf_le_left, hA]
-  · grw [← commutator_le_inf, map_commutator, hA, hB, commutator_eq_self]
+    (hA : A.map f = K) (hB : K ≤ B.map f) : (A ⊓ B).map f = K :=
+  le_antisymm ((map_mono inf_le_left).trans hA.le) (le_map_inf hA.ge hB)
+
+variable {f} in
+/-- Auxiliary step: `M` normalizes `A`. -/
+@[to_additive]
+private theorem le_map_inf_aux {A M B : Subgroup G} {K : Subgroup G'} [IsPerfect K]
+    (hM : M ≤ normalizer A) (hB : B.IsSubnormal)
+    (hA : K ≤ A.map f) (hMB : K ≤ (M ⊓ B).map f) : K ≤ (A ⊓ B).map f := by
+  induction hB with
+  | top => simpa using hA
+  | step B C hBC _ hN ih =>
+    have hC := (normal_subgroupOf_iff_le_normalizer hBC).mp hN
+    have h : ⁅A ⊓ C, M ⊓ B⁆ ≤ A ⊓ B := le_inf
+      ((commutator_mono inf_le_left inf_le_left).trans (le_normalizer_iff_commutator_le_left.mp hM))
+      ((commutator_mono inf_le_right inf_le_right).trans
+        (le_normalizer_iff_commutator_le_right.mp hC))
+    grw [← h, map_commutator, ← ih (hMB.trans (map_mono (inf_le_inf_left M hBC))), ← hMB,
+      commutator_eq_self]
+
+variable {f} in
+@[to_additive]
+theorem le_map_inf_of_isSubnormal {A B : Subgroup G} {K : Subgroup G'} [IsPerfect K]
+    (sA : A.IsSubnormal) (sB : B.IsSubnormal)
+    (hA : K ≤ A.map f) (hB : K ≤ B.map f) : K ≤ (A ⊓ B).map f := by
+  induction sA with
+  | top => simpa using hB
+  | step A M hAM _ hN ih =>
+    exact le_map_inf_aux ((normal_subgroupOf_iff_le_normalizer hAM).mp hN) sB hA
+      (ih (hA.trans (map_mono hAM)))
 
 variable (G) in
 @[to_additive (attr := simp)]
