@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.TStructure
 public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
@@ -23,7 +24,7 @@ of the complex `R.complex` and to make computations in the `Ext`-group.
 
 universe w v u
 
-open CategoryTheory CochainComplex HomComplex Abelian Localization
+open CategoryTheory Limits CochainComplex HomComplex Abelian Localization
 
 namespace CategoryTheory.ProjectiveResolution
 
@@ -273,6 +274,71 @@ lemma mk₀_comp_extMk {n : ℕ} (f : R.complex.X n ⟶ Y) (m : ℕ) (hm : n + 1
     ShiftedHom.map_mk₀, ShiftedHom.mk₀_comp_mk₀, ShiftedHom.mk₀_comp_mk₀]
   congr 3
   simp [← Functor.map_comp_assoc, ← Functor.map_comp]
+
+open CochainComplex.HomComplex in
+/-- Let `S` be a short exact sequence in an abelian category `C`. For `X : C`,
+this lemma computes the connecting morphism `Ext X S.X₃ n → Ext X S.X₁ m` (when `n + 1 = m`)
+in terms of a projective resolution `R` of `X`. There is a `(-1) ^ m` sign in the
+formula (see assumption `hf₁`). It can be explained by the fact that in the
+complex of morphisms `HomComplex R.cochainComplex ((singleFunctor C 0).obj S.X₂)`
+there is a sign `(-1) ^ m` in the differential `d n m`.
+The computation given by this lemma is consistent with the snake lemma applied to
+the short exact sequence of cochain complexes of morphisms from `R.cochainComplex`
+to the single complexes `S.X₁`, `S.X₂` and `S.X₃`, see
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_, p. 13]. -/
+lemma extMk_comp_extClass
+    {S : ShortComplex C} (hS : S.ShortExact) (f₃ : R.complex.X n ⟶ S.X₃)
+    (m : ℕ) (hm : n + 1 = m)
+    (f₂ : R.complex.X n ⟶ S.X₂) (hf₂ : f₂ ≫ S.g = f₃)
+    (f₁ : R.complex.X m ⟶ S.X₁) (hf₁ : Int.negOnePow m • f₁ ≫ S.f = R.complex.d m n ≫ f₂)
+    (m' : ℕ) (hm' : m + 1 = m') :
+    (R.extMk f₃ m hm (by simp [← hf₂, ← reassoc_of% hf₁])).comp hS.extClass hm =
+    R.extMk f₁ m' hm' (by
+      have := hS.mono_f
+      rw [← smul_left_cancel_iff (Int.negOnePow m), smul_smul,
+        Int.units_mul_self, one_smul] at hf₁
+      simp [← cancel_mono S.f, hf₁]) := by
+  have := HasDerivedCategory.standard C
+  rw [← smul_left_cancel_iff (Int.negOnePow m), smul_smul,
+    Int.units_mul_self, one_smul] at hf₁
+  ext
+  simp only [Ext.comp_hom, extMk_hom, DerivedCategory.singleFunctorIsoCompQ_hom_app,
+    Category.id_comp, DerivedCategory.singleFunctorIsoCompQ_inv_app,
+    ShortComplex.ShortExact.extClass_hom, ← DerivedCategory.Q_obj_single_obj,
+    ShiftedHom.comp_mk₀_id]
+  rw [ShiftedHom.comp_assoc (a₂₃ := (m : ℤ)) _ _ _ (by lia) (by lia) (by lia)]
+  congr 1
+  have := CochainComplex.mappingCocone.quasiIso_liftShortComplex
+    (hS.map_of_exact (HomologicalComplex.single C (.up ℤ) 0))
+  refine (ShiftedHom.postcompIsoEquiv
+    (asIso (DerivedCategory.Q.map (CochainComplex.mappingCocone.liftShortComplex
+    ((S.map (HomologicalComplex.single C _ 0))))))).injective ?_
+  dsimp
+  rw [ShiftedHom.comp_assoc _ _ _ (by lia) (zero_add 1) (by lia),
+    ShiftedHom.comp_mk₀, ShortComplex.ShortExact.singleδ_liftShortComplex,
+    ← ShiftedHom.map, ← ShiftedHom.map_comp, ← ShiftedHom.map_mk₀, ← ShiftedHom.map_comp,
+    Cocycle.equivHomShift_symm_shiftedHomComp, Cocycle.equivHomShift_symm_shiftedHomComp,
+    ← CohomologyClass.toShiftedHom_mk, ← CohomologyClass.toShiftedHom_mk]
+  congr 1
+  symm
+  rw [← sub_eq_zero, ← CohomologyClass.mk_sub, CohomologyClass.mk_eq_zero_iff,
+    mem_coboundaries_iff _ n (by lia)]
+  have h₁ : (m : ℤ).negOnePow • Cochain.toSingleMk (R.cochainComplex.d (-m) (-n) ≫
+      (R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _) =
+        (Cochain.toSingleMk ((R.cochainComplexXIso (-m) m).hom ≫ f₁) (neg_add_cancel _)).comp
+          (.ofHom ((singleFunctor C 0).map S.f)) (add_zero _) := by
+    rw [← Cochain.toSingleMk_postcomp, Category.assoc, hf₁]
+    apply (Cochain.toSingleEquiv (neg_add_cancel _)).injective
+    simp [Units.smul_def, R.cochainComplex_d (-m) (-n) m n]
+  have h₂ : Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₃) (neg_add_cancel _) =
+      (Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _)).comp
+        (.ofHom ((singleFunctor C 0).map S.g)) (add_zero _) := by
+    rw [← Cochain.toSingleMk_postcomp, Category.assoc, hf₂]
+  refine ⟨(Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _)).comp
+    (mappingCocone.inl _) (add_zero _), ?_⟩
+  rw [δ_comp_zero_cochain _ _ _ (by lia), mappingCocone.δ_inl,
+    Cochain.δ_toSingleMk _ _ _ (-m) (by lia), h₁]
+  simp [h₂, neg_add_eq_sub]
 
 section
 
