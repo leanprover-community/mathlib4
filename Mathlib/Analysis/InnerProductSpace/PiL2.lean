@@ -452,6 +452,9 @@ lemma eNorm_eq_one (b : OrthonormalBasis ι 𝕜 E) (i : ι) :
 @[deprecated (since := "2026-11-06")] alias enorm_eq_one := eNorm_eq_one
 
 @[simp]
+lemma ne_zero (b : OrthonormalBasis ι 𝕜 E) (i : ι) : b i ≠ 0 := b.orthonormal.ne_zero i
+
+@[simp]
 lemma inner_eq_zero (b : OrthonormalBasis ι 𝕜 E) {i j : ι} (hij : i ≠ j) :
     ⟪b i, b j⟫ = 0 := b.orthonormal.inner_eq_zero hij
 
@@ -774,6 +777,14 @@ protected theorem repr_reindex (b : OrthonormalBasis ι 𝕜 E) (e : ι ≃ ι')
 
 end OrthonormalBasis
 
+/-- The determinant of the rows of a matrix, considered as vectors in `PiLp` via `WithLp.toLp`,
+with respect to the standard basis. -/
+theorem PiLp.basisFun_det_toLp {ι R : Type*} {p : ENNReal}
+    [Fintype ι] [DecidableEq ι] [CommRing R]
+    (A : Matrix ι ι R) :
+    (PiLp.basisFun p R ι).det (fun i => WithLp.toLp p (A i)) = A.det := by
+  simpa [PiLp.basisFun_eq_pi_basisFun] using! Pi.basisFun_det_apply A
+
 namespace EuclideanSpace
 
 variable (𝕜 ι)
@@ -799,6 +810,13 @@ theorem inner_basisFun_real (x : EuclideanSpace ℝ ι) (i : ι) :
   rw [real_inner_comm, basisFun_inner]
 
 theorem basisFun_toBasis : (basisFun ι 𝕜).toBasis = PiLp.basisFun _ 𝕜 ι := rfl
+
+/-- The determinant of the rows of a matrix, considered as vectors in Euclidean space via
+`WithLp.toLp`, with respect to the standard Euclidean basis. -/
+theorem basisFun_toBasis_det_toLp [DecidableEq ι] (A : Matrix ι ι 𝕜) :
+    (basisFun ι 𝕜).toBasis.det (fun i => WithLp.toLp 2 (A i)) = A.det := by
+  rw [basisFun_toBasis]
+  exact PiLp.basisFun_det_toLp (p := 2) A
 
 end EuclideanSpace
 
