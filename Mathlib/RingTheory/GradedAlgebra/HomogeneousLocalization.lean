@@ -73,6 +73,7 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 noncomputable section
 
 open DirectSum SetLike
+open scoped SetLike.GradeZero
 
 variable {ι A σ : Type*}
 variable [CommRing A] [SetLike σ A]
