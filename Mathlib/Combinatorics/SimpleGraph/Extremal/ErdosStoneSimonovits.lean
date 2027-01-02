@@ -51,7 +51,7 @@ omit [DecidableRel G.Adj] in
 theorem between_verts_isBipartiteWith :
     (G.between K.verts K.vertsᶜ).IsBipartiteWith K.verts ↑K.vertsᶜ := by
   rw [coe_compl K.verts]
-  exact between_isBipartiteWith (disjoint_compl_right)
+  exact between_isBipartiteWith disjoint_compl_right
 
 /--
 For `v ∈ K.vertsᶜ \ ErdosStone.filter`, since `v` is adjacent to fewer than `t`

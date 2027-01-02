@@ -106,7 +106,7 @@ variable [NonnegHomClass F R ℝ]
 polynomial is equal to its Gauss norm as a power series. -/
 @[simp]
 theorem gaussNorm_coe_powerSeries (hc : 0 ≤ c) :
-    (p.toPowerSeries).gaussNorm v c = p.gaussNorm v c := by
+    p.toPowerSeries.gaussNorm v c = p.gaussNorm v c := by
   by_cases hp : p = 0
   · simp [hp]
   · simp only [PowerSeries.gaussNorm_eq, coeff_coe, gaussNorm, support_nonempty, ne_eq, hp,
@@ -235,7 +235,7 @@ private theorem mul_gaussNorm_le_gaussNorm_mul (p q : R[X]) :
   apply le_of_eq_of_le _ <| (p * q).le_gaussNorm v hc0 (i + j)
   -- gaussNorm v c p * gaussNorm v c q is actually equal to v ((p * q).coeff (i + j)) * c ^ (i + j)
   rw [hi_p, hj_q, coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-    hna.apply_sum_eq_of_lt (k := i) _ (v.map_neg) (by simp)]
+    hna.apply_sum_eq_of_lt (k := i) _ v.map_neg (by simp)]
   /- IsNonarchimedean.apply_sum_eq_of_lt makes the goal almost trivial so we are left to prove
   the hmax hypothesis -/
   · grind

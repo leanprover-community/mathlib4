@@ -83,7 +83,7 @@ lemma covariant_sequence_exact₂' (n : ℕ) :
           ShortComplex.zero, mk₀_zero, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₂ _
-    (hS.singleTriangle_distinguished) n
+    hS.singleTriangle_distinguished n
   rw [ShortComplex.ab_exact_iff_function_exact] at this ⊢
   apply Function.Exact.of_ladder_addEquiv_of_exact' (e₁ := Ext.homAddEquiv)
     (e₂ := Ext.homAddEquiv) (e₃ := Ext.homAddEquiv) (H := this)
@@ -103,7 +103,7 @@ lemma covariant_sequence_exact₃' :
           ShortComplex.ShortExact.comp_extClass, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₃ _
-    (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
+    hS.singleTriangle_distinguished n₀ n₁ (by lia)
   rw [ShortComplex.ab_exact_iff_function_exact] at this ⊢
   apply Function.Exact.of_ladder_addEquiv_of_exact' (e₁ := Ext.homAddEquiv)
     (e₂ := Ext.homAddEquiv) (e₃ := Ext.homAddEquiv) (H := this)
@@ -122,7 +122,7 @@ lemma covariant_sequence_exact₁' :
           ShortComplex.ShortExact.extClass_comp, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₁ _
-    (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
+    hS.singleTriangle_distinguished n₀ n₁ (by lia)
   rw [ShortComplex.ab_exact_iff_function_exact] at this ⊢
   apply Function.Exact.of_ladder_addEquiv_of_exact' (e₁ := Ext.homAddEquiv)
     (e₂ := Ext.homAddEquiv) (e₃ := Ext.homAddEquiv) (H := this)

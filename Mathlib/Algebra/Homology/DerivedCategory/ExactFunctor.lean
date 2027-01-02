@@ -170,7 +170,7 @@ functor of `C₁` identifies to the identity functor of the derived category. -/
 noncomputable def mapDerivedCategoryIdIso : (𝟭 C₁).mapDerivedCategory ≅ 𝟭 _ :=
   liftNatIso DerivedCategory.Q
       (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ)) _ _ _ _
-      (Iso.refl (DerivedCategory.Q))
+      (Iso.refl DerivedCategory.Q)
 
 instance : NatTrans.CommShift (mapDerivedCategoryIdIso C₁).hom ℤ :=
   NatTrans.CommShift.liftNatTrans ..

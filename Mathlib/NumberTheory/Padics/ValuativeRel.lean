@@ -38,11 +38,11 @@ instance : Valuation.Compatible (mulValuation (p := p)) := .ofValuation _
 variable [v.Compatible]
 
 lemma valuation_p_ne_zero : v p ≠ 0 := by
-  simp [(isEquiv v (Padic.mulValuation)).eq_zero, hp.out.ne_zero]
+  simp [(isEquiv v Padic.mulValuation).eq_zero, hp.out.ne_zero]
 
 @[simp]
 lemma valuation_p_lt_one : v p < 1 := by
-  simp [(isEquiv v (Padic.mulValuation)).lt_one_iff_lt_one, hp.out.ne_zero]
+  simp [(isEquiv v Padic.mulValuation).lt_one_iff_lt_one, hp.out.ne_zero]
 
 instance : IsNontrivial ℚ_[p] where
   condition := ⟨ValuativeRel.valuation _ p, valuation_p_ne_zero _, (valuation_p_lt_one _).ne⟩

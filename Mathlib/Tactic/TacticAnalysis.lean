@@ -241,7 +241,7 @@ def runPasses (configs : Array Pass) (trees : PersistentArray InfoTree) : Comman
   let opts ← getLinterOptions
   let enabledConfigs := configs.filterMap fun config =>
     -- This can be `none` in the file where the option is declared.
-    config.opt.filter (getLinterValue · opts) |>.map ((·, config))
+    config.opt.filter (getLinterValue · opts) |>.map (·, config)
   if enabledConfigs.isEmpty then
     return
   for i in trees do

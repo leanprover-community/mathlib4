@@ -1082,7 +1082,7 @@ theorem IsCompact.binary_compact_cover {K U V : Set X}
     rw [disjoint_iff_inter_eq_empty, sdiff_inter_sdiff, sdiff_eq_empty]
     exact hK.closure_subset_of_isOpen (hU.union hV) h2K
   have : SeparatedNhds (K \ U) (K \ V) :=
-    this.mono (sdiff_subset_sdiff_left (subset_closure)) (sdiff_subset_sdiff_left (subset_closure))
+    this.mono (sdiff_subset_sdiff_left subset_closure) (sdiff_subset_sdiff_left subset_closure)
   rcases this with ⟨O₁, O₂, h1O₁, h1O₂, h2O₁, h2O₂, hO⟩
   exact ⟨K \ O₁, K \ O₂, hK.diff h1O₁, hK.diff h1O₂, sdiff_subset_comm.mp h2O₁,
     sdiff_subset_comm.mp h2O₂, by rw [← sdiff_inter, hO.inter_eq, sdiff_empty]⟩

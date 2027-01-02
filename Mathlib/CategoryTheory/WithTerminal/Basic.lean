@@ -248,7 +248,7 @@ instance : Limits.HasTerminal (WithTerminal C) := Limits.hasTerminal_of_unique s
 @[to_dual (attr := simps!)
 /-- The isomorphism between star and an abstract initial object of `WithInitial C` -/]
 noncomputable def starIsoTerminal : star ≅ ⊤_ (WithTerminal C) :=
-  starTerminal.uniqueUpToIso (Limits.terminalIsTerminal)
+  starTerminal.uniqueUpToIso Limits.terminalIsTerminal
 
 /-- Lift a functor `F : C ⥤ D` to `WithTerminal C ⥤ D`. -/
 @[to_dual (attr := implicit_reducible, simps)

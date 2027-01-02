@@ -882,7 +882,7 @@ lemma exists_mul_add_mul_eq_C_resultant
   nontriviality R
   let X := adjSylvester f g ⟨1, by simpa [Polynomial.mem_degreeLT,
     ← Nat.cast_add, Nat.pos_iff_ne_zero, not_and_or, -not_and] using H⟩
-  have : ((sylvesterMap f g hf hg X)).val = _ :=
+  have : (sylvesterMap f g hf hg X).val = _ :=
     congr(($(sylvesterMap_comp_adjSylvester f g hf hg) _).val)
   exact ⟨X.2, X.1, by simpa [-SetLike.coe_mem] using X.2.property,
     by simpa [-SetLike.coe_mem] using X.1.property, by simpa [Algebra.smul_def] using this⟩

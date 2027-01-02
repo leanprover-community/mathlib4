@@ -470,7 +470,7 @@ theorem measure_limRatioMeas_top : μ {x | v.limRatioMeas hρ x = ∞} = 0 := by
   have A : Tendsto (fun q ↦ ρ s / q) (𝓝[Ioo 0 ∞] ∞) (𝓝 (ρ s / ∞)) :=
     (ENNReal.Tendsto.const_div tendsto_id (.inr ρs)).mono_left nhdsWithin_le_nhds
   rw [ENNReal.div_top] at A
-  have := right_nhdsWithin_Ioo_neBot (ENNReal.zero_lt_top)
+  have := right_nhdsWithin_Ioo_neBot ENNReal.zero_lt_top
   apply ge_of_tendsto A
   filter_upwards [self_mem_nhdsWithin] with x hx
   rw [ENNReal.le_div_iff_mul_le (.inl hx.1.ne') (.inr ρs), mul_comm]

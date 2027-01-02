@@ -267,7 +267,7 @@ theorem _root_.MeasureTheory.Integrable.integral_vectorMeasure_prod_left {B : G 
     {μ : Measure X} ⦃f : X × Y → G⦄ (hf : Integrable f (μ.prod ν.variation)) :
     Integrable (fun x ↦ ∫ᵛ y, f (x, y) ∂[B; ν]) μ := by
   apply Integrable.mono (hf.integral_norm_prod_left.const_mul ‖B‖)
-    (hf.aestronglyMeasurable.integral_vectorMeasure_prod_right')
+    hf.aestronglyMeasurable.integral_vectorMeasure_prod_right'
   filter_upwards with x
   grw [norm_integral_le_integral_norm]
   exact le_abs_self _

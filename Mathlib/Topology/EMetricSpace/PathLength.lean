@@ -83,7 +83,7 @@ lemma arcLength_trans_left (γ : Path a b) (η : Path b c) :
     arcLength (γ.trans η) 0 half = γ.length := by
   rw [arcLength, length_eq_eVariationOn_extend γ, ← image_two_mul_Icc_zero_half,
     ← eVariationOn.comp_eq_of_monotoneOn _ _
-    ((Subtype.val_monotone _ |>.const_mul zero_le_two |>.monotoneOn _))]
+    (Subtype.val_monotone _ |>.const_mul zero_le_two |>.monotoneOn _)]
   refine eVariationOn.congr fun t ht => ?_
   rw [Function.comp_apply, ← extend_apply, extend_trans_of_le_half γ η ht.2]
 

@@ -623,7 +623,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   · apply RingHom.IsIntegral.trans
     · apply IH
       apply Polynomial.isMaximal_comap_C_of_isJacobsonRing
-    · suffices w' = Ideal.quotientMap Q (Polynomial.C) le_rfl by
+    · suffices w' = Ideal.quotientMap Q Polynomial.C le_rfl by
         rw [this]
         rw [isIntegral_quotientMap_iff _]
         apply Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing

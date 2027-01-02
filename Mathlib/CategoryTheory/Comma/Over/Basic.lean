@@ -335,7 +335,7 @@ variable (T) in
   obj X := ↧(Under X.unop)
   map f := (Under.map f.unop).toCatHom
   map_id X := congr($(Under.mapId_eq X.unop).toCatHom)
-  map_comp f g := congr($(Under.mapComp_eq (g.unop) (f.unop)).toCatHom)
+  map_comp f g := congr($(Under.mapComp_eq g.unop f.unop).toCatHom)
 
 end coherences
 
@@ -910,7 +910,7 @@ variable (X : T)
 /-- The canonical equivalence between under and over categories by reversing structure arrows. -/]
 def Over.opEquivOpUnder : Over (op X) ≌ (Under X)ᵒᵖ where
   functor.obj Y := ⟨Under.mk Y.hom.unop⟩
-  functor.map {Z Y} f := ⟨Under.homMk (f.left.unop) (by dsimp; rw [← unop_comp, Over.w])⟩
+  functor.map {Z Y} f := ⟨Under.homMk f.left.unop (by dsimp; rw [← unop_comp, Over.w])⟩
   inverse.obj Y := Over.mk (Y.unop.hom.op)
   inverse.map {Z Y} f := Over.homMk f.unop.right.op <| by dsimp; rw [← Under.w f.unop, op_comp]
   unitIso := Iso.refl _

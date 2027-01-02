@@ -349,7 +349,7 @@ private lemma α_castSucc_castSucc_castSucc :
 
 @[simp]
 private lemma α_castSucc_succ_succ :
-    α h₀₂ h₁₃ h (i.castSucc.succ.succ) = h.map := by
+    α h₀₂ h₁₃ h i.castSucc.succ.succ = h.map := by
   dsimp [α]
   rw [ite_eq_right (by grind), ite_eq_left (by simp)]
 

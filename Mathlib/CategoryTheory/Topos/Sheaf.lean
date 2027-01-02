@@ -82,7 +82,7 @@ lemma Presheaf.isPullback_χ_truth (m : F ⟶ G) [Mono m] :
   refine IsPullback.of_forall_isPullback_app fun X => ?_
   rw [Types.isPullback_iff]
   refine ⟨congr(($(comp_χ_eq m)).app X), ?_, ?_⟩
-  · simpa using! (mono_iff_injective (m.app X)).mp (inferInstance)
+  · simpa using! (mono_iff_injective (m.app X)).mp inferInstance
   · simp only [Functor.const_obj_obj, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, truth_app,
       forall_const]
     intro p hp
@@ -115,7 +115,7 @@ variable (C) in
 @[simps! Ω truth Ω₀ χ χ₀]
 def Presheaf.classifier : Subobject.Classifier (Cᵒᵖ ⥤ Type (max u v)) :=
   .mkOfTerminalΩ₀ ((Functor.const Cᵒᵖ).obj PUnit)
-    (Functor.isTerminalConst _ (Types.isTerminalPUnit)) (Functor.sieves C) (Presheaf.truth C)
+    (Functor.isTerminalConst _ Types.isTerminalPUnit) (Functor.sieves C) (Presheaf.truth C)
     (Presheaf.χ ·) Presheaf.isPullback_χ_truth (Presheaf.χ_unique ·)
 
 /-- Presheaf categories on an essentially small domain have a subobject classifier. -/
@@ -161,7 +161,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The morphism `t : 1 ⟶ Ω` which picks out the maximal sieve -/
 @[simps]
 def truth (J : GrothendieckTopology C) :
-    Sheaf.terminal J (Types.isTerminalPUnit) ⟶ Sheaf.Ω J where
+    Sheaf.terminal J Types.isTerminalPUnit ⟶ Sheaf.Ω J where
   hom := (Functor.closedSieves J).lift (Presheaf.truth C) fun {X} x => by cat_disch
 
 /--

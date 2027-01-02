@@ -68,7 +68,7 @@ noncomputable def isColimitShrinkYonedaCoconeObj
     refine ⟨⟨fun y₁ y₂ hy ↦ ?_, fun x ↦ ?_⟩⟩
     · obtain ⟨⟨Y₁⟩, y₁, rfl⟩ := Functor.ιColimitType_jointly_surjective _ y₁
       obtain ⟨⟨Y₂⟩, y₂, rfl⟩ := Functor.ιColimitType_jointly_surjective _ y₂
-      have (Y : P.Elements) (y : (shrinkYoneda.{w}.obj (Y.obj.unop)).obj X) :
+      have (Y : P.Elements) (y : (shrinkYoneda.{w}.obj Y.obj.unop).obj X) :
           (((π P).leftOp ⋙ shrinkYoneda.{w}) ⋙
             (evaluation _ _).obj X).ιColimitType (op Y) y =
           Functor.ιColimitType _

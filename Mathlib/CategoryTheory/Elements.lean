@@ -422,7 +422,7 @@ open Functor.Elements in
 lemma NatTrans.mapElements_op_comp_toCostructuredArrow {F₁ F₂ : Cᵒᵖ ⥤ Type v} (α : F₁ ⟶ F₂) :
     α.mapElements.op ⋙ toCostructuredArrow F₂ =
       toCostructuredArrow F₁ ⋙ CostructuredArrow.map α :=
-  Functor.ext_of_iso (α.mapElementsOpCompToCostructuredArrowIso)
+  Functor.ext_of_iso α.mapElementsOpCompToCostructuredArrowIso
     (fun _ ↦ CostructuredArrow.obj_ext _ _ (by dsimp)
       (yonedaEquiv.injective (by simp [yonedaEquiv])))
 

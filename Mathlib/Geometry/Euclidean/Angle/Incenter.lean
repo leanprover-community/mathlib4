@@ -510,7 +510,7 @@ private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux [Fact (finrank ℝ V
         rw [oangle, ← o.two_zsmul_oangle_neg_right, neg_vsub_eq_vsub_rev, orth]
       calc (2 : ℤ) • ∡ X B C = (2 : ℤ) • ∡ A B C := by rw [A_eq_X]
         _ = -((2 : ℤ) • ∡ C B A) := by rw [oangle_rev, smul_neg]
-        _ = -∡ C (t.circumcenter) A := by
+        _ = -∡ C t.circumcenter A := by
           rw [← t.circumsphere_center, t.circumsphere.oangle_center_eq_two_zsmul_oangle C_mem
             B_mem A_mem B_ne_C A_ne_B.symm]
         _ = (2 : ℤ) • ∡ t.circumcenter A C + π := by
@@ -558,7 +558,7 @@ lemma dist_nsPole_point_eq_dist_nsPole_excenter (signs : Finset (Fin 3)) {i₁ i
 theorem*: given a triangle ABC, suppose the angle bisector from A through the incenter I meets the
 circumcircle again at S. Then SB = SI (= SC, by applying this lemma again). -/
 lemma dist_southPole_point_eq_dist_southPole_incenter {i₁ i₂ : Fin 3} (h₁₂ : i₁ ≠ i₂) :
-    dist (t.southPole i₁) (t.points i₂) = dist (t.southPole i₁) (t.incenter) :=
+    dist (t.southPole i₁) (t.points i₂) = dist (t.southPole i₁) t.incenter :=
   t.dist_nsPole_point_eq_dist_nsPole_excenter ∅ h₁₂
 
 /-- The *incenter-excenter lemma*, *trillium theorem*, *trident lemma* or *south pole

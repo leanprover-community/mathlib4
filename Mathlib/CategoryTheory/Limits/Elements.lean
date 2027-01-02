@@ -140,7 +140,7 @@ theorem hasInitial_iff_isCorepresentable (F : C ⥤ Type w) :
 /-- An initial object in the category `F.Elements` of a contravariant functor defines a
 representation for that functor. -/
 def representableByOfIsInitial {F : Cᵒᵖ ⥤ Type w} {E : Elements F} (he : IsInitial E) :
-    RepresentableBy F (E.obj.unop) where
+    RepresentableBy F E.obj.unop where
   homEquiv :=
     { toFun f := F.map f.op E.val
       invFun y := (he.to (.mk y)).hom.unop

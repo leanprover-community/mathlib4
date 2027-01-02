@@ -230,7 +230,7 @@ theorem isConstOn_empty (f : α → β) : IsConstOn f ∅ :=
 
 @[simp]
 theorem isConstOn_singleton (f : α → β) (a : α) : IsConstOn f {a} :=
-  .of_subsingleton (Set.subsingleton_singleton) f
+  .of_subsingleton Set.subsingleton_singleton f
 
 @[simp]
 theorem isConstOn_pair {f : α → β} {a b : α} : IsConstOn f {a, b} ↔ f a = f b := by

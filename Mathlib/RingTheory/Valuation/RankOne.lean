@@ -128,14 +128,14 @@ instance : IsNontrivial v where
 
 section Restrict
 
-instance isNontrivial_restrict : (v.restrict).IsNontrivial where
+instance isNontrivial_restrict : v.restrict.IsNontrivial where
   exists_val_nontrivial := by
     obtain ⟨x, ⟨hx0, hx1⟩⟩ := IsNontrivial.exists_val_nontrivial (v := v)
     exact ⟨x, by simp [hx0], by simpa⟩
 
 variable (K : Type*) [DivisionRing K] (v : Valuation K Γ₀) [RankOne v]
 
-instance restrict_RankOne : RankOne (v.restrict) where
+instance restrict_RankOne : RankOne v.restrict where
   hom' := (RankOne.hom v).comp embedding
   strictMono' := (strictMono v).comp embedding_strictMono
 
@@ -205,7 +205,7 @@ def rankOneOfNontrivial (H : Nontrivial v.ValueGroup₀ˣ) : RankOne v where
 alias rankOne_of_nontrivial := rankOneOfNontrivial
 
 theorem exists_val_lt {K : Type*} [DivisionRing K] (v : Valuation K Γ₀) [RankLeOne v] :
-    Subsingleton (v.ValueGroup₀ˣ) ∨
+    Subsingleton v.ValueGroup₀ˣ ∨
       ∀ {γ : ℝ≥0} (_ : γ ≠ 0), ∃ (x : K), x ≠ 0 ∧ (RankLeOne.hom' v) (v.restrict x) < γ := by
   simp only [ne_eq, or_iff_not_imp_left, not_subsingleton_iff_nontrivial]
   exact fun H ↦ (rankOneOfNontrivial v H).exists_val_lt

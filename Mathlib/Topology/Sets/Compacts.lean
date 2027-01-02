@@ -310,7 +310,7 @@ def compactNhdsMkOfOpens {K : Compacts X} (L : Compacts X) (U : Opens X)
     K.compactNhds :=
   ⟨L, fun _ ↦ Filter.mem_of_superset (IsOpen.mem_nhds U.is_open' (h1 (Subtype.coe_prop _))) h2⟩
 
-instance [T2Space X] (K : Compacts X) : SemilatticeInf (K.compactNhds) where
+instance [T2Space X] (K : Compacts X) : SemilatticeInf K.compactNhds where
   inf L M := ⟨L.val ⊓ M.val, fun x ↦ Filter.inter_mem_iff.2 ⟨L.property x, M.property x⟩⟩
   inf_le_right _ _ := Subtype.coe_le_coe.mp inf_le_right
   inf_le_left _ _:= Subtype.coe_le_coe.mp inf_le_left
@@ -397,14 +397,14 @@ instance (U : Opens X) : OrderBot U.compactsInside where
 /-- For `K` a compact subset inside an open subset `U`, `U` has a structure of open neighbourhood
 of `K` -/
 @[implicit_reducible]
-def openNhdsOfCompactsInside {U : Opens X} (K : U.compactsInside) : (K.val).openNhds :=
+def openNhdsOfCompactsInside {U : Opens X} (K : U.compactsInside) : K.val.openNhds :=
   ⟨U, K.property⟩
 
 end Opens
 
 /-- For `U` an open neighbourhood of `K`, `K` has a structure of compact inside `U` -/
 @[implicit_reducible]
-def Compacts.compactsInsideOfOpenNhds {K : Compacts X} (U : K.openNhds) : (U.val).compactsInside :=
+def Compacts.compactsInsideOfOpenNhds {K : Compacts X} (U : K.openNhds) : U.val.compactsInside :=
   ⟨K, U.property⟩
 
 /-! ### Nonempty compact sets -/

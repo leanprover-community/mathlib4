@@ -52,7 +52,7 @@ noncomputable def Action.imageComplement {X Y : Action FintypeCat G}
       apply y.property
       use (X.ρ g⁻¹).asHom.hom x
       calc ((X.ρ g⁻¹).asHom ≫ f.hom) x
-          = ((Y.ρ g⁻¹ * Y.ρ g)).asHom.hom y.val := by rw [f.comm, FintypeCat.comp_apply, h]; rfl
+          = (Y.ρ g⁻¹ * Y.ρ g).asHom.hom y.val := by rw [f.comm, FintypeCat.comp_apply, h]; rfl
         _ = y.val := by
           simp [← map_mul, inv_mul_cancel, Action.ρ_one, FintypeCat.id_hom]))
     map_one' := by aesop
@@ -115,7 +115,7 @@ theorem Action.pretransitive_of_isConnected (X : Action FintypeCat G)
       ↑(MulAction.orbit G x)
     let T' : Action FintypeCat G := Action.FintypeCat.ofMulAction G ↧T
     let i : T' ⟶ X := ⟨FintypeCat.homMk Subtype.val, fun _ ↦ rfl⟩
-    have : Mono i := ConcreteCategory.mono_of_injective _ (Subtype.val_injective)
+    have : Mono i := ConcreteCategory.mono_of_injective _ Subtype.val_injective
     have : IsIso i := by
       apply IsConnected.noTrivialComponent T' i
       apply (not_initial_iff_fiber_nonempty (Action.forget _ _) T').mpr

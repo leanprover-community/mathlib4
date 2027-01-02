@@ -742,7 +742,7 @@ or declaration type (for definitions, structures, instances, etc.) after each su
 -/
 elab (name := pibaseTags) "#pibase_tags" tk:("!")? ppSpace topic:pibaseTopic : command => do
   let some topic := getPiBaseTopic? topic | throwUnsupportedSyntax
-  traceCrossRefs (.pibase topic) (tk.isSome)
+  traceCrossRefs (.pibase topic) tk.isSome
 
 /-- The `#dlmf_tags` command retrieves all declarations that have the `dlmf` attribute.
 
@@ -754,7 +754,7 @@ The variant `#dlmf_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := dlmfTags) "#dlmf_tags" tk:("!")? : command =>
-  traceCrossRefs .dlmf (tk.isSome)
+  traceCrossRefs .dlmf tk.isSome
 
 /-- The `#oeis_tags` command retrieves all declarations that have the `oeis` attribute.
 
@@ -766,6 +766,6 @@ The variant `#oeis_tags!` also adds the theorem statement (for theorems)
 or declaration type (for definitions, structures, instances, etc.) after each summary line.
 -/
 elab (name := oeisTags) "#oeis_tags" tk:("!")? : command =>
-  traceCrossRefs .oeis (tk.isSome)
+  traceCrossRefs .oeis tk.isSome
 
 end Mathlib.CrossRef

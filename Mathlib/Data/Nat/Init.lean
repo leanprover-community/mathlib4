@@ -200,7 +200,7 @@ lemma leRecOn_succ' {motive : ℕ → Sort*} {n} {next : ∀ {k}, motive k → m
 lemma leRecOn_trans {motive : ℕ → Sort*} {n m k} (hnm : n ≤ m) (hmk : m ≤ k)
     {next} (base : motive n) :
     (@leRecOn motive n k (Nat.le_trans hnm hmk) @next base : motive k) =
-      @leRecOn motive m k hmk (@next) (@leRecOn motive n m hnm @next base) :=
+      @leRecOn motive m k hmk @next (@leRecOn motive n m hnm @next base) :=
   leRec_trans _ _ _ _
 
 lemma leRecOn_succ_left {motive : ℕ → Sort*} {n m}

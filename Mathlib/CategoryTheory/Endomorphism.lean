@@ -137,7 +137,7 @@ instance : One (Aut X) where
 
 @[simps]
 instance : Inv (Aut X) where
-  inv e := .of (e.asIso.symm)
+  inv e := .of e.asIso.symm
 
 @[simps]
 instance : Mul (Aut X) where

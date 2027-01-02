@@ -582,7 +582,7 @@ public lemma exists_isCardinalFiltered_set (h : SharplyLT κ₁ κ₂)
 public lemma isCardinalFilteredGenerator (h : SharplyLT κ₁ κ₂)
     (C : Type u) [Category.{v} C] [IsCardinalAccessibleCategory C κ₁] :
     (generator κ₁ κ₂ C).IsCardinalFilteredGenerator κ₂ :=
-  isCardinalFilteredGenerator' h.lt (h.exists_isCardinalFiltered_set) C
+  isCardinalFilteredGenerator' h.lt h.exists_isCardinalFiltered_set C
 
 public lemma isCardinalAccessibleCategory (h : SharplyLT κ₁ κ₂)
     (C : Type u) [Category.{v} C] [IsCardinalAccessibleCategory C κ₁] :

@@ -310,7 +310,7 @@ theorem changeLevel_primitiveCharacter :
     (changeLevel χ.conductor_dvd_level) χ.primitiveCharacter = χ :=
   (factorsThrough_conductor χ).choose_spec.choose_spec.symm
 
-lemma primitiveCharacter_isPrimitive : IsPrimitive (χ.primitiveCharacter) := by
+lemma primitiveCharacter_isPrimitive : IsPrimitive χ.primitiveCharacter := by
   by_cases h : χ.conductor = 0
   · rw [isPrimitive_def]
     convert conductor_eq_zero_iff_level_eq_zero.mpr h
@@ -381,7 +381,7 @@ theorem primitiveCharacter_changeLevel_apply [Nontrivial R] {m : ℕ} [NeZero m]
   by_cases ha : IsCoprime a χ.conductor
   · suffices changeLevel (dvd_of_eq <| conductor_changeLevel ..)
         (changeLevel hm χ).primitiveCharacter = χ.primitiveCharacter by
-      have := congr($this ((a : ZMod _)))
+      have := congr($this (a : ZMod _))
       rwa [changeLevel_eq_cast_of_dvd' _ _ ha] at this
     apply changeLevel_injective (χ.conductor_dvd_level.trans hm)
     rw [← changeLevel_trans, changeLevel_primitiveCharacter,

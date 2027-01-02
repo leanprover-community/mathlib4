@@ -244,7 +244,7 @@ lemma hasExactColimitsOfShape_discrete_of_hasExactColimitsOfShape_finset_discret
     [HasColimitsOfShape (Discrete J) C] [HasColimitsOfShape (Finset (Discrete J)) C]
     [HasExactColimitsOfShape (Finset (Discrete J)) C] : HasExactColimitsOfShape (Discrete J) C where
   preservesFiniteLimits :=
-    preservesFiniteLimits_of_natIso (liftToFinsetColimIso)
+    preservesFiniteLimits_of_natIso liftToFinsetColimIso
 
 attribute [local instance] hasCoproducts_of_finite_and_filtered in
 /-- A category with finite biproducts and finite limits is AB4 if it is AB5. -/
