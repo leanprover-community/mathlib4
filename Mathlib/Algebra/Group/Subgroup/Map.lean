@@ -212,6 +212,8 @@ theorem map_iSup {ι : Sort*} (f : G →* N) (s : ι → Subgroup G) :
 theorem map_inf (H K : Subgroup G) (f : G →* N) (hf : Function.Injective f) :
     (H ⊓ K).map f = H.map f ⊓ K.map f := SetLike.coe_injective (Set.image_inter hf)
 
+@[deprecated (since := "2027-01-02")] alias map_inf_eq := map_inf
+
 @[to_additive]
 theorem map_iInf {ι : Sort*} [Nonempty ι] (f : G →* N) (hf : Function.Injective f)
     (s : ι → Subgroup G) : (iInf s).map f = ⨅ i, (s i).map f := by
