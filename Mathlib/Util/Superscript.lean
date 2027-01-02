@@ -68,6 +68,10 @@ def Mapping.subscript := mkMapping
   "₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡʏᴢᵦᵧᵨᵩᵪ₊₋₌₍₎"
   "0123456789aehijklmnoprstuvxABCDEFGHIJKLMNOPQRSTUVWYZβγρφχ+-=()"
 
+/-- Convert all superscripted or subscripted characters in a string to normal characters. -/
+def Mapping.toNormalString (m : Mapping) (s : String) : String :=
+  String.ofList <| s.toList.map fun ch => (m.toNormal[ch]?).getD ch
+
 /-- Collects runs of text satisfying `p` followed by whitespace. Fails if the first character does
 not satisfy `p`. If `many` is true, it will parse 1 or more many whitespace-separated runs,
 otherwise it will parse only 1. If successful, it passes the result to `k` as an array `(a, b, c)`
@@ -110,18 +114,20 @@ def partitionPoint (lo := 0) (hi := as.size) : Nat :=
   else lo
 
 /--
-The core function for super/subscript parsing. It consists of three stages:
+The core function for super/subscript parsing. It consists of four stages:
 
 1. Parse a run of superscripted characters, skipping whitespace and stopping when we hit a
    non-superscript character.
 2. Un-superscript the text and pass the body to the inner parser (usually `term`).
-3. Take the resulting `Syntax` object and align all the positions to fit back into the original
-   text (which as a side effect also rewrites all the substrings to be in subscript text).
+3. Take the resulting `Syntax` object, align all the positions to fit back into the original text,
+   and restore the original superscripted or subscripted tokens.
+4. Wrap the result in a `kind.body` node. Its macro expansion converts the tokens back to normal
+   characters before elaboration.
 
 If `many` is false, then whitespace (and comments) are not allowed inside the superscript.
 -/
 partial def scriptFnNoAntiquot (m : Mapping) (errorMsg : String) (p : ParserFn)
-    (many := true) : ParserFn := fun c s =>
+    (kind : SyntaxNodeKind) (many := true) : ParserFn := fun c s =>
   let start := s.pos
   satisfyTokensFn m.toNormal.contains errorMsg many c s (k := fun toks s => Id.run do
     let mut newStr := ""
@@ -167,20 +173,48 @@ partial def scriptFnNoAntiquot (m : Mapping) (errorMsg : String) (p : ParserFn)
       | .missing => .missing
       | .node info kind args => .node (alignInfo info) kind (args.map alignSyntax)
       | .atom info val =>
-        -- We have to preserve the unsubscripted `val` even though it breaks `Syntax.reprint`
-        -- because basic parsers like `num` read the `val` directly
-        .atom (alignInfo info) val
+        let info := alignInfo info
+        let val := match info with
+          | .original _ pos _ endPos => (c.substring pos endPos).toString
+          | _ => val
+        .atom info val
       | .ident info rawVal val preresolved =>
         .ident (alignInfo info) (alignSubstr rawVal) val preresolved
-    s.pushSyntax (alignSyntax s'.stxStack.back)
+    s.pushSyntax (.node .none (kind ++ `body) #[alignSyntax s'.stxStack.back])
   )
+
+/-- Convert the tokens in a parsed superscript or subscript body back to normal characters. -/
+partial def normalizeSyntax (m : Mapping) : Syntax → Syntax
+  | .missing => .missing
+  | .node info kind args => .node info kind (args.map (normalizeSyntax m))
+  | .atom info val => .atom info (m.toNormalString val)
+  | .ident info rawVal val preresolved =>
+    .ident info (m.toNormalString rawVal.toString).toRawSubstring val preresolved
+
+/- The body nodes are constructed directly by `scriptFnNoAntiquot`, rather than by a parser added
+to a syntax category, so their kinds need to be registered explicitly for the macro attributes. -/
+run_meta do
+  modifyEnv (addSyntaxNodeKind · `Mathlib.Tactic.superscript.body)
+  modifyEnv (addSyntaxNodeKind · `Mathlib.Tactic.subscript.body)
+
+/-- Expand a parsed superscript body by converting its tokens to normal characters. -/
+@[macro Mathlib.Tactic.superscript.body]
+def expandSuperscriptBody : Lean.Macro
+  | .node _ _ #[body] => return normalizeSyntax .superscript body
+  | _ => Lean.Macro.throwUnsupported
+
+/-- Expand a parsed subscript body by converting its tokens to normal characters. -/
+@[macro Mathlib.Tactic.subscript.body]
+def expandSubscriptBody : Lean.Macro
+  | .node _ _ #[body] => return normalizeSyntax .subscript body
+  | _ => Lean.Macro.throwUnsupported
 
 /--
 The super/subscript parser.
 
 * `m`: the character mapping
 * `antiquotName`: the name to use for antiquotation bindings `$a:antiquotName`.
-  Note that the actual syntax kind bound will be the body kind (parsed by `p`), not `kind`.
+  Note that the actual syntax kind bound will be `<kind>.body`, not `kind`.
 * `errorMsg`: shown when the parser does not match
 * `p`: the inner parser (usually `term`), to be called on the body of the superscript
 * `many`: if false, whitespace is not allowed inside the superscript
@@ -191,7 +225,7 @@ def scriptParser (m : Mapping) (antiquotName errorMsg : String) (p : Parser)
     (many := true) (kind : SyntaxNodeKind := by exact decl_name%) : Parser :=
   let tokens := "$" :: (m.toNormal.toArray.map (·.1.toString) |>.qsort (·<·)).toList
   let antiquotP := mkAntiquot antiquotName `term (isPseudoKind := true)
-  let p := Superscript.scriptFnNoAntiquot m errorMsg p.fn many
+  let p := Superscript.scriptFnNoAntiquot m errorMsg p.fn kind many
   node kind {
     info.firstTokens := .tokens tokens
     info.collectTokens := (tokens ++ ·)
