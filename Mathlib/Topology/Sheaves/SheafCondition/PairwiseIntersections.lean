@@ -113,104 +113,26 @@ def pairwiseToOpensLeCover : Pairwise ι ⥤ OpensLeCover U where
 instance (V : OpensLeCover U) : Nonempty (StructuredArrow V (pairwiseToOpensLeCover U)) :=
   ⟨StructuredArrow.mk (Y := single V.index) (ObjectProperty.homMk V.homToIndex)⟩
 
--- This is a case bash: for each pair of types of objects in `Pairwise ι`,
--- we have to explicitly construct a zigzag.
 /-- The diagram consisting of the `U i` and `U i ⊓ U j` is cofinal in the diagram
 of all opens contained in some `U i`.
 -/
-instance : Functor.Final (pairwiseToOpensLeCover U) :=
-  ⟨fun V =>
-    isConnected_of_zigzag fun A B => by
-      rcases A with ⟨⟨⟨⟩⟩, ⟨i⟩ | ⟨i, j⟩, a⟩ <;> rcases B with ⟨⟨⟨⟩⟩, ⟨i'⟩ | ⟨i', j'⟩, b⟩
-      · refine
-          ⟨[{ left := ⟨⟨⟩⟩
-              right := pair i i'
-              hom := ObjectProperty.homMk (homOfLE
-                (by simpa using le_inf a.hom.le b.hom.le)) }, _], ?_, rfl⟩
-        exact
-          List.IsChain.cons_cons
-            (Or.inr
-              ⟨{  left := 𝟙 _
-                  right := left i i' }⟩)
-            (List.IsChain.cons_cons
-              (Or.inl
-                ⟨{  left := 𝟙 _
-                    right := right i i' }⟩)
-              (List.IsChain.singleton _))
-      · refine
-          ⟨[{   left := ⟨⟨⟩⟩
-                right := pair i' i
-                hom := ObjectProperty.homMk (homOfLE
-                  (le_inf (b.hom.le.trans (by simp)) a.hom.le)) },
-              { left := ⟨⟨⟩⟩
-                right := single i'
-                hom := ObjectProperty.homMk (homOfLE (b.hom.le.trans (by simp))) }, _], ?_, rfl⟩
-        exact
-          List.IsChain.cons_cons
-            (Or.inr
-              ⟨{  left := 𝟙 _
-                  right := right i' i }⟩)
-            (List.IsChain.cons_cons
-              (Or.inl
-                ⟨{  left := 𝟙 _
-                    right := left i' i }⟩)
-              (List.IsChain.cons_cons
-                (Or.inr
-                  ⟨{  left := 𝟙 _
-                      right := left i' j' }⟩)
-                (List.IsChain.singleton _)))
-      · refine
-          ⟨[{   left := ⟨⟨⟩⟩
-                right := single i
-                hom := ObjectProperty.homMk (homOfLE (a.hom.le.trans (by simp))) },
-              { left := ⟨⟨⟩⟩
-                right := pair i i'
-                hom := ObjectProperty.homMk (homOfLE
-                  (le_inf ((a.hom.le).trans (by simp)) b.hom.le)) }, _],
-                ?_, rfl⟩
-        exact
-          List.IsChain.cons_cons
-            (Or.inl
-              ⟨{  left := 𝟙 _
-                  right := left i j }⟩)
-            (List.IsChain.cons_cons
-              (Or.inr
-                ⟨{  left := 𝟙 _
-                    right := left i i' }⟩)
-              (List.IsChain.cons_cons
-                (Or.inl
-                  ⟨{  left := 𝟙 _
-                      right := right i i' }⟩)
-                (List.IsChain.singleton _)))
-      · refine
-          ⟨[{   left := ⟨⟨⟩⟩
-                right := single i
-                hom := ObjectProperty.homMk (homOfLE (a.hom.le.trans (by simp))) },
-              { left := ⟨⟨⟩⟩
-                right := pair i i'
-                hom := ObjectProperty.homMk (homOfLE
-                  (le_inf (a.hom.le.trans (by simp)) (b.hom.le.trans (by simp)))) },
-              { left := ⟨⟨⟩⟩
-                right := single i'
-                hom := ObjectProperty.homMk (homOfLE (b.hom.le.trans (by simp))) }, _], ?_, rfl⟩
-        exact
-          List.IsChain.cons_cons
-            (Or.inl
-              ⟨{  left := 𝟙 _
-                  right := left i j }⟩)
-            (List.IsChain.cons_cons
-              (Or.inr
-                ⟨{  left := 𝟙 _
-                    right := left i i' }⟩)
-              (List.IsChain.cons_cons
-                (Or.inl
-                  ⟨{  left := 𝟙 _
-                      right := right i i' }⟩)
-                (List.IsChain.cons_cons
-                  (Or.inr
-                    ⟨{  left := 𝟙 _
-                        right := left i' j' }⟩)
-                  (List.IsChain.singleton _))))⟩
+instance : Functor.Final (pairwiseToOpensLeCover U) where
+  out V := by
+    -- every object is connected to some `single i`, and `single i` to `single j` via `pair i j`
+    let S (i) (h : V.obj ≤ U i) : StructuredArrow V (pairwiseToOpensLeCover U) :=
+      .mk (Y := single i) (ObjectProperty.homMk (homOfLE h))
+    have key (A) : ∃ i h, Zigzag A (S i h) := by
+      rcases A with ⟨⟨⟨⟩⟩, ⟨i⟩ | ⟨i, j⟩, a⟩
+      · exact ⟨i, a.hom.le, .refl _⟩
+      · exact ⟨i, a.hom.le.trans inf_le_left, .of_hom (StructuredArrow.homMk (left i j))⟩
+    refine zigzag_isConnected fun A B ↦ ?_
+    obtain ⟨i, hi, hA⟩ := key A
+    obtain ⟨j, hj, hB⟩ := key B
+    let C : StructuredArrow V (pairwiseToOpensLeCover U) :=
+      .mk (Y := pair i j) (ObjectProperty.homMk (homOfLE (le_inf hi hj)))
+    let f : C ⟶ S i hi := StructuredArrow.homMk (left i j)
+    let g : C ⟶ S j hj := StructuredArrow.homMk (right i j)
+    exact (hA.trans (.of_inv_hom f g)).trans hB.symm
 
 /-- The diagram in `Opens X` indexed by pairwise intersections from `U` is isomorphic
 (in fact, equal) to the diagram factored through `OpensLeCover U`.

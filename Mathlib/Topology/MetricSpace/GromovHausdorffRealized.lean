@@ -291,59 +291,19 @@ variable [Nonempty X] [Nonempty Y]
 prove separately inequalities controlling the two terms (relying too heavily on copy-paste...) -/
 private theorem HD_lipschitz_aux1 (f g : Cb X Y) :
     (⨆ x, ⨅ y, f (inl x, inr y)) ≤ (⨆ x, ⨅ y, g (inl x, inr y)) + dist f g := by
-  obtain ⟨cg, hcg⟩ := g.isBounded_range.bddBelow
-  have Hcg : ∀ x, cg ≤ g x := fun x => hcg (mem_range_self x)
   obtain ⟨cf, hcf⟩ := f.isBounded_range.bddBelow
-  have Hcf : ∀ x, cf ≤ f x := fun x => hcf (mem_range_self x)
-  -- prove the inequality but with `dist f g` inside, by using inequalities comparing
-  -- iSup to iSup and iInf to iInf
-  have Z : (⨆ x, ⨅ y, f (inl x, inr y)) ≤ ⨆ x, ⨅ y, g (inl x, inr y) + dist f g :=
-    ciSup_mono (HD_bound_aux1 _ (dist f g)) fun x =>
-      ciInf_mono ⟨cf, forall_mem_range.2 fun i => Hcf _⟩ fun y => coe_le_coe_add_dist
-  -- move the `dist f g` out of the infimum and the supremum, arguing that continuous monotone maps
-  -- (here the addition of `dist f g`) preserve infimum and supremum
-  have E1 : ∀ x, (⨅ y, g (inl x, inr y)) + dist f g = ⨅ y, g (inl x, inr y) + dist f g := by
-    intro x
-    refine Monotone.map_ciInf_of_continuousAt (continuousAt_id.add continuousAt_const) ?_ ?_
-    · intro x y hx
-      simpa
-    · change BddBelow (range fun y : Y => g (inl x, inr y))
-      exact ⟨cg, forall_mem_range.2 fun i => Hcg _⟩
-  have E2 : (⨆ x, ⨅ y, g (inl x, inr y)) + dist f g = ⨆ x, (⨅ y, g (inl x, inr y)) + dist f g := by
-    refine Monotone.map_ciSup_of_continuousAt (continuousAt_id.add continuousAt_const) ?_ ?_
-    · intro x y hx
-      simpa
-    · simpa using HD_bound_aux1 _ 0
-  -- deduce the result from the above two steps
-  simpa [E2, E1, Function.comp]
+  refine ciSup_le fun x ↦ sub_le_iff_le_add.1 <| le_ciSup_of_le
+    (by simpa using HD_bound_aux1 g 0) x <| le_ciInf fun y ↦ sub_le_iff_le_add.2 ?_
+  exact (ciInf_le ⟨cf, forall_mem_range.2 fun _ ↦ hcf (mem_range_self _)⟩ y).trans
+    coe_le_coe_add_dist
 
 private theorem HD_lipschitz_aux2 (f g : Cb X Y) :
     (⨆ y, ⨅ x, f (inl x, inr y)) ≤ (⨆ y, ⨅ x, g (inl x, inr y)) + dist f g := by
-  obtain ⟨cg, hcg⟩ := g.isBounded_range.bddBelow
-  have Hcg : ∀ x, cg ≤ g x := fun x => hcg (mem_range_self x)
   obtain ⟨cf, hcf⟩ := f.isBounded_range.bddBelow
-  have Hcf : ∀ x, cf ≤ f x := fun x => hcf (mem_range_self x)
-  -- prove the inequality but with `dist f g` inside, by using inequalities comparing
-  -- iSup to iSup and iInf to iInf
-  have Z : (⨆ y, ⨅ x, f (inl x, inr y)) ≤ ⨆ y, ⨅ x, g (inl x, inr y) + dist f g :=
-    ciSup_mono (HD_bound_aux2 _ (dist f g)) fun y =>
-      ciInf_mono ⟨cf, forall_mem_range.2 fun i => Hcf _⟩ fun y => coe_le_coe_add_dist
-  -- move the `dist f g` out of the infimum and the supremum, arguing that continuous monotone maps
-  -- (here the addition of `dist f g`) preserve infimum and supremum
-  have E1 : ∀ y, (⨅ x, g (inl x, inr y)) + dist f g = ⨅ x, g (inl x, inr y) + dist f g := by
-    intro y
-    refine Monotone.map_ciInf_of_continuousAt (continuousAt_id.add continuousAt_const) ?_ ?_
-    · intro x y hx
-      simpa
-    · change BddBelow (range fun x : X => g (inl x, inr y))
-      exact ⟨cg, forall_mem_range.2 fun i => Hcg _⟩
-  have E2 : (⨆ y, ⨅ x, g (inl x, inr y)) + dist f g = ⨆ y, (⨅ x, g (inl x, inr y)) + dist f g := by
-    refine Monotone.map_ciSup_of_continuousAt (continuousAt_id.add continuousAt_const) ?_ ?_
-    · intro x y hx
-      simpa
-    · simpa using HD_bound_aux2 _ 0
-  -- deduce the result from the above two steps
-  simpa [E2, E1]
+  refine ciSup_le fun y ↦ sub_le_iff_le_add.1 <| le_ciSup_of_le
+    (by simpa using HD_bound_aux2 g 0) y <| le_ciInf fun x ↦ sub_le_iff_le_add.2 ?_
+  exact (ciInf_le ⟨cf, forall_mem_range.2 fun _ ↦ hcf (mem_range_self _)⟩ x).trans
+    coe_le_coe_add_dist
 
 private theorem HD_lipschitz_aux3 (f g : Cb X Y) :
     HD f ≤ HD g + dist f g :=

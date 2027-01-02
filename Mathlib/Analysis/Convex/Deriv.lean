@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Convex.Slope
 
 /-!
@@ -107,48 +108,25 @@ theorem StrictMonoOn.exists_slope_lt_deriv {x y : ℝ} {f : ℝ → ℝ} (hf : C
         exact (hf'_mono ⟨hxw, hwy⟩ ⟨hxw.trans hwb, hby⟩ hwb).le
     linarith
 
-theorem StrictMonoOn.exists_deriv_lt_slope_aux {x y : ℝ} {f : ℝ → ℝ} (hf : ContinuousOn f (Icc x y))
-    (hxy : x < y) (hf'_mono : StrictMonoOn (deriv f) (Ioo x y)) (h : ∀ w ∈ Ioo x y, deriv f w ≠ 0) :
-    ∃ a ∈ Ioo x y, deriv f a < (f y - f x) / (y - x) := by
-  have A : DifferentiableOn ℝ f (Ioo x y) := fun w wmem =>
-    (differentiableAt_of_deriv_ne_zero (h w wmem)).differentiableWithinAt
-  obtain ⟨a, ⟨hxa, hay⟩, ha⟩ : ∃ a ∈ Ioo x y, deriv f a = (f y - f x) / (y - x) :=
-    exists_deriv_eq_slope f hxy hf A
-  rcases nonempty_Ioo.2 hxa with ⟨b, ⟨hxb, hba⟩⟩
-  refine ⟨b, ⟨hxb, hba.trans hay⟩, ?_⟩
-  rw [← ha]
-  exact hf'_mono ⟨hxb, hba.trans hay⟩ ⟨hxa, hay⟩ hba
-
 theorem StrictMonoOn.exists_deriv_lt_slope {x y : ℝ} {f : ℝ → ℝ} (hf : ContinuousOn f (Icc x y))
     (hxy : x < y) (hf'_mono : StrictMonoOn (deriv f) (Ioo x y)) :
     ∃ a ∈ Ioo x y, deriv f a < (f y - f x) / (y - x) := by
-  by_cases! h : ∀ w ∈ Ioo x y, deriv f w ≠ 0
-  · apply StrictMonoOn.exists_deriv_lt_slope_aux hf hxy hf'_mono h
-  · rcases h with ⟨w, ⟨hxw, hwy⟩, hw⟩
-    obtain ⟨a, ⟨hxa, haw⟩, ha⟩ : ∃ a ∈ Ioo x w, deriv f a < (f w - f x) / (w - x) := by
-      apply StrictMonoOn.exists_deriv_lt_slope_aux _ hxw _ _
-      · exact hf.mono (Icc_subset_Icc le_rfl hwy.le)
-      · exact hf'_mono.mono (Ioo_subset_Ioo le_rfl hwy.le)
-      · intro z hz
-        rw [← hw]
-        apply ne_of_lt
-        exact hf'_mono ⟨hz.1, hz.2.trans hwy⟩ ⟨hxw, hwy⟩ hz.2
-    obtain ⟨b, ⟨hwb, hby⟩, hb⟩ : ∃ b ∈ Ioo w y, deriv f b < (f y - f w) / (y - w) := by
-      apply StrictMonoOn.exists_deriv_lt_slope_aux _ hwy _ _
-      · refine hf.mono (Icc_subset_Icc hxw.le le_rfl)
-      · exact hf'_mono.mono (Ioo_subset_Ioo hxw.le le_rfl)
-      · intro z hz
-        rw [← hw]
-        apply ne_of_gt
-        exact hf'_mono ⟨hxw, hwy⟩ ⟨hxw.trans hz.1, hz.2⟩ hz.1
-    refine ⟨a, ⟨hxa, haw.trans hwy⟩, ?_⟩
-    simp only [lt_div_iff₀, hxy, hxw, hwy, sub_pos] at ha hb ⊢
-    have : deriv f a * (y - w) < deriv f b * (y - w) := by
-      apply mul_lt_mul _ le_rfl (sub_pos.2 hwy) _
-      · exact hf'_mono ⟨hxa, haw.trans hwy⟩ ⟨hxw.trans hwb, hby⟩ (haw.trans hwb)
-      · rw [← hw]
-        exact (hf'_mono ⟨hxw, hwy⟩ ⟨hxw.trans hwb, hby⟩ hwb).le
-    linarith
+  -- apply the previous lemma to `t ↦ f (-t)`
+  obtain ⟨a, ⟨hya, hax⟩, ha⟩ := StrictMonoOn.exists_slope_lt_deriv (f := fun t ↦ f (-t))
+    (hf.comp continuousOn_neg fun t ht ↦ ⟨le_neg.1 ht.2, neg_le.1 ht.1⟩) (neg_lt_neg hxy)
+    fun a ha b hb hab ↦ by
+      simpa only [deriv_comp_neg, neg_lt_neg_iff] using hf'_mono ⟨lt_neg.1 hb.2, neg_lt.1 hb.1⟩
+        ⟨lt_neg.1 ha.2, neg_lt.1 ha.1⟩ (neg_lt_neg hab)
+  refine ⟨-a, ⟨lt_neg.1 hax, neg_lt.1 hya⟩, ?_⟩
+  rw [deriv_comp_neg, lt_neg, ← neg_div] at ha
+  convert ha using 2 <;> simp [neg_add_eq_sub]
+
+@[deprecated StrictMonoOn.exists_deriv_lt_slope +typeChanged (since := "2026-12-26")]
+theorem StrictMonoOn.exists_deriv_lt_slope_aux {x y : ℝ} {f : ℝ → ℝ} (hf : ContinuousOn f (Icc x y))
+    (hxy : x < y) (hf'_mono : StrictMonoOn (deriv f) (Ioo x y))
+    (_h : ∀ w ∈ Ioo x y, deriv f w ≠ 0) :
+    ∃ a ∈ Ioo x y, deriv f a < (f y - f x) / (y - x) :=
+  hf'_mono.exists_deriv_lt_slope hf hxy
 
 /-- If a function `f` is continuous on a convex set `D ⊆ ℝ`, and `f'` is strictly monotone on the
 interior, then `f` is strictly convex on `D`.

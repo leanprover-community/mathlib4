@@ -284,82 +284,29 @@ theorem circleEquivGen_symm_apply (hk : ∀ x : K, 1 + x ^ 2 ≠ 0)
 
 end circleEquivGen
 
-private theorem coprime_sq_sub_sq_add_of_even_odd {m n : ℤ} (h : Int.gcd m n = 1) (hm : m % 2 = 0)
-    (hn : n % 2 = 1) : Int.gcd (m ^ 2 - n ^ 2) (m ^ 2 + n ^ 2) = 1 := by
-  by_contra H
-  obtain ⟨p, hp, hp1, hp2⟩ := Nat.Prime.not_coprime_iff_dvd.mp H
-  rw [← Int.natCast_dvd] at hp1 hp2
-  have h2m : (p : ℤ) ∣ 2 * m ^ 2 := by
-    convert dvd_add hp2 hp1 using 1
-    ring
-  have h2n : (p : ℤ) ∣ 2 * n ^ 2 := by
-    convert dvd_sub hp2 hp1 using 1
-    ring
-  have hmc : p = 2 ∨ p ∣ Int.natAbs m := prime_two_or_dvd_of_dvd_two_mul_pow_self_two hp h2m
-  have hnc : p = 2 ∨ p ∣ Int.natAbs n := prime_two_or_dvd_of_dvd_two_mul_pow_self_two hp h2n
-  by_cases h2 : p = 2
-  · have h3 : (m ^ 2 + n ^ 2) % 2 = 1 := by
-      simp only [sq, Int.add_emod, Int.mul_emod, hm, hn, dvd_refl, Int.emod_emod_of_dvd]
-      decide
-    have h4 : (m ^ 2 + n ^ 2) % 2 = 0 := by
-      apply Int.emod_eq_zero_of_dvd
-      rwa [h2] at hp2
-    rw [h4] at h3
-    exact zero_ne_one h3
-  · apply hp.not_dvd_one
-    rw [← h]
-    exact Nat.dvd_gcd (Or.resolve_left hmc h2) (Or.resolve_left hnc h2)
+private theorem isCoprime_sq_sub {m n : ℤ} (h : Int.gcd m n = 1)
+    (hmn : m % 2 = 0 ∧ n % 2 = 1 ∨ m % 2 = 1 ∧ n % 2 = 0) :
+    IsCoprime (m ^ 2 - n ^ 2) 2 ∧ IsCoprime (m ^ 2 - n ^ 2) m ∧ IsCoprime (m ^ 2 - n ^ 2) n := by
+  have h' : IsCoprime m n := Int.isCoprime_iff_gcd_eq_one.2 h
+  refine ⟨?_, ?_, ?_⟩
+  · have : (m ^ 2 - n ^ 2) % 2 = 1 := by
+      rcases hmn with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> simp [sq, Int.sub_emod, Int.mul_emod, h1, h2]
+    exact ⟨1, -((m ^ 2 - n ^ 2) / 2), by lia⟩
+  · convert (h'.symm.pow_left (m := 2)).neg_left.add_mul_left_left m using 1; ring
+  · convert (h'.pow_left (m := 2)).add_mul_left_left (-n) using 1; ring
 
-private theorem coprime_sq_sub_sq_add_of_odd_even {m n : ℤ} (h : Int.gcd m n = 1) (hm : m % 2 = 1)
-    (hn : n % 2 = 0) : Int.gcd (m ^ 2 - n ^ 2) (m ^ 2 + n ^ 2) = 1 := by
-  rw [Int.gcd, ← Int.natAbs_neg (m ^ 2 - n ^ 2)]
-  rw [(by ring : -(m ^ 2 - n ^ 2) = n ^ 2 - m ^ 2), add_comm]
-  apply coprime_sq_sub_sq_add_of_even_odd _ hn hm; rwa [Int.gcd_comm]
-
-private theorem coprime_sq_sub_mul_of_even_odd {m n : ℤ} (h : Int.gcd m n = 1) (hm : m % 2 = 0)
-    (hn : n % 2 = 1) : Int.gcd (m ^ 2 - n ^ 2) (2 * m * n) = 1 := by
-  by_contra H
-  obtain ⟨p, hp, hp1, hp2⟩ := Nat.Prime.not_coprime_iff_dvd.mp H
-  rw [← Int.natCast_dvd] at hp1 hp2
-  have hnp : ¬(p : ℤ) ∣ Int.gcd m n := by
-    rw [h]
-    norm_cast
-    exact mt Nat.dvd_one.mp (Nat.Prime.ne_one hp)
-  rcases Int.Prime.dvd_mul hp hp2 with hp2m | hpn
-  · rw [Int.natAbs_mul] at hp2m
-    rcases (Nat.Prime.dvd_mul hp).mp hp2m with hp2 | hpm
-    · have hp2' : p = 2 := (Nat.le_of_dvd zero_lt_two hp2).antisymm hp.two_le
-      revert hp1
-      rw [hp2']
-      apply mt Int.emod_eq_zero_of_dvd
-      simp only [sq, Nat.cast_ofNat, Int.sub_emod, Int.mul_emod, hm, hn,
-        mul_zero, EuclideanDomain.zero_mod, mul_one, zero_sub]
-      decide
-    apply mt (Int.dvd_coe_gcd (Int.natCast_dvd.mpr hpm)) hnp
-    apply or_self_iff.mp
-    apply Int.Prime.dvd_mul' hp
-    rw [(by ring : n * n = -(m ^ 2 - n ^ 2) + m * m)]
-    exact hp1.neg_right.add ((Int.natCast_dvd.2 hpm).mul_right _)
-  rw [Int.gcd_comm] at hnp
-  apply mt (Int.dvd_coe_gcd (Int.natCast_dvd.mpr hpn)) hnp
-  apply or_self_iff.mp
-  apply Int.Prime.dvd_mul' hp
-  rw [(by ring : m * m = m ^ 2 - n ^ 2 + n * n)]
-  apply dvd_add hp1
-  exact (Int.natCast_dvd.mpr hpn).mul_right n
-
-private theorem coprime_sq_sub_mul_of_odd_even {m n : ℤ} (h : Int.gcd m n = 1) (hm : m % 2 = 1)
-    (hn : n % 2 = 0) : Int.gcd (m ^ 2 - n ^ 2) (2 * m * n) = 1 := by
-  rw [Int.gcd, ← Int.natAbs_neg (m ^ 2 - n ^ 2)]
-  rw [(by ring : 2 * m * n = 2 * n * m), (by ring : -(m ^ 2 - n ^ 2) = n ^ 2 - m ^ 2)]
-  apply coprime_sq_sub_mul_of_even_odd _ hn hm; rwa [Int.gcd_comm]
+private theorem coprime_sq_sub_sq_add {m n : ℤ} (h : Int.gcd m n = 1)
+    (hmn : m % 2 = 0 ∧ n % 2 = 1 ∨ m % 2 = 1 ∧ n % 2 = 0) :
+    Int.gcd (m ^ 2 - n ^ 2) (m ^ 2 + n ^ 2) = 1 := by
+  obtain ⟨h2, -, hn⟩ := isCoprime_sq_sub h hmn
+  rw [← Int.isCoprime_iff_gcd_eq_one]
+  convert (h2.mul_right (hn.pow_right (n := 2))).add_mul_left_right 1 using 1; ring
 
 private theorem coprime_sq_sub_mul {m n : ℤ} (h : Int.gcd m n = 1)
     (hmn : m % 2 = 0 ∧ n % 2 = 1 ∨ m % 2 = 1 ∧ n % 2 = 0) :
     Int.gcd (m ^ 2 - n ^ 2) (2 * m * n) = 1 := by
-  rcases hmn with h1 | h2
-  · exact coprime_sq_sub_mul_of_even_odd h h1.left h1.right
-  · exact coprime_sq_sub_mul_of_odd_even h h2.left h2.right
+  obtain ⟨h2, hm, hn⟩ := isCoprime_sq_sub h hmn
+  exact Int.isCoprime_iff_gcd_eq_one.1 ((h2.mul_right hm).mul_right hn)
 
 private theorem coprime_sq_sub_sq_sum_of_odd_odd {m n : ℤ} (h : Int.gcd m n = 1) (hm : m % 2 = 1)
     (hn : n % 2 = 1) :
@@ -476,12 +423,12 @@ theorem isPrimitiveClassified_of_coprime_of_odd_of_pos (hc : Int.gcd x y = 1) (h
     apply h.isPrimitiveClassified_aux hc hzpos hm2n2 hv2 hw2 _ hmncp
     · apply Or.intro_left
       exact And.intro hm2 hn2
-    · apply coprime_sq_sub_sq_add_of_even_odd hmncp hm2 hn2
+    · apply coprime_sq_sub_sq_add hmncp (.inl ⟨hm2, hn2⟩)
   · -- m odd, n even
     apply h.isPrimitiveClassified_aux hc hzpos hm2n2 hv2 hw2 _ hmncp
     · apply Or.intro_right
       exact And.intro hm2 hn2
-    apply coprime_sq_sub_sq_add_of_odd_even hmncp hm2 hn2
+    apply coprime_sq_sub_sq_add hmncp (.inr ⟨hm2, hn2⟩)
   · -- m odd, n odd
     exfalso
     have h1 :

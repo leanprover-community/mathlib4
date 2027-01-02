@@ -1151,6 +1151,8 @@ noncomputable def gcdMonoidOfLCM [DecidableEq α] (lcm : α → α → α)
     (dvd_lcm_left : ∀ a b, a ∣ lcm a b) (dvd_lcm_right : ∀ a b, b ∣ lcm a b)
     (lcm_dvd : ∀ {a b c}, c ∣ a → b ∣ a → lcm c b ∣ a) : GCDMonoid α :=
   let exists_gcd a b := lcm_dvd (Dvd.intro b rfl) (Dvd.intro_left a rfl)
+  have lcm_ne {a b} (ha : a ≠ 0) (hb : b ≠ 0) : lcm a b ≠ 0 := fun h ↦ by
+    simpa [h, ha, hb] using exists_gcd a b
   { lcm
     gcd := fun a b => if a = 0 then b else if b = 0 then a else Classical.choose (exists_gcd a b)
     gcd_mul_lcm := fun a b => by
@@ -1162,53 +1164,27 @@ noncomputable def gcdMonoidOfLCM [DecidableEq α] (lcm : α → α → α)
     lcm_zero_right := fun _ => eq_zero_of_zero_dvd (dvd_lcm_right _ _)
     gcd_dvd_left := fun a b => by
       split_ifs with h h_1
-      · rw [h]
-        apply dvd_zero
-      · exact dvd_rfl
-      have h0 : lcm a b ≠ 0 := by
-        intro con
-        have h := lcm_dvd (Dvd.intro b rfl) (Dvd.intro_left a rfl)
-        rw [con, zero_dvd_iff, mul_eq_zero] at h
-        cases h
-        · exact absurd ‹a = 0› h
-        · exact absurd ‹b = 0› h_1
-      rw [← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd a b), mul_comm,
-        mul_dvd_mul_iff_right h]
-      apply dvd_lcm_right
+      · simp [h]
+      · rfl
+      rw [← mul_dvd_mul_iff_left (lcm_ne h h_1), ← Classical.choose_spec (exists_gcd a b),
+        mul_comm, mul_dvd_mul_iff_right h]
+      exact dvd_lcm_right _ _
     gcd_dvd_right := fun a b => by
       split_ifs with h h_1
-      · exact dvd_rfl
-      · rw [h_1]
-        apply dvd_zero
-      have h0 : lcm a b ≠ 0 := by
-        intro con
-        have h := lcm_dvd (Dvd.intro b rfl) (Dvd.intro_left a rfl)
-        rw [con, zero_dvd_iff, mul_eq_zero] at h
-        cases h
-        · exact absurd ‹a = 0› h
-        · exact absurd ‹b = 0› h_1
-      rw [← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd a b),
+      · rfl
+      · simp [h_1]
+      rw [← mul_dvd_mul_iff_left (lcm_ne h h_1), ← Classical.choose_spec (exists_gcd a b),
         mul_dvd_mul_iff_right h_1]
-      apply dvd_lcm_left
+      exact dvd_lcm_left _ _
     dvd_gcd := fun {a b c} ac ab => by
       split_ifs with h h_1
       · exact ab
       · exact ac
-      have h0 : lcm c b ≠ 0 := by
-        intro con
-        have h := lcm_dvd (Dvd.intro b rfl) (Dvd.intro_left c rfl)
-        rw [con, zero_dvd_iff, mul_eq_zero] at h
-        cases h
-        · exact absurd ‹c = 0› h
-        · exact absurd ‹b = 0› h_1
-      rw [← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd c b)]
-      rcases ab with ⟨d, rfl⟩
-      rw [mul_eq_zero] at ‹a * d ≠ 0›
-      push Not at h_1
-      rw [mul_comm a, ← mul_assoc, mul_dvd_mul_iff_right h_1.1]
-      apply lcm_dvd (Dvd.intro d rfl)
-      rw [mul_comm, mul_dvd_mul_iff_right h_1.2]
-      apply ac }
+      rw [← mul_dvd_mul_iff_left (lcm_ne h h_1), ← Classical.choose_spec (exists_gcd c b)]
+      obtain ⟨d, rfl⟩ := ab
+      obtain ⟨ha, hd⟩ := mul_ne_zero_iff.1 h_1
+      rw [mul_comm a, ← mul_assoc, mul_dvd_mul_iff_right ha]
+      exact lcm_dvd (Dvd.intro d rfl) (by rwa [mul_comm, mul_dvd_mul_iff_right hd]) }
 
 /-- Define `NormalizedGCDMonoid` on a structure just from the `lcm` and its properties. -/
 @[instance_reducible]
@@ -1216,55 +1192,19 @@ noncomputable def normalizedGCDMonoidOfLCM [NormalizationMonoid α] [DecidableEq
     (dvd_lcm_left : ∀ a b, a ∣ lcm a b) (dvd_lcm_right : ∀ a b, b ∣ lcm a b)
     (lcm_dvd : ∀ {a b c}, c ∣ a → b ∣ a → lcm c b ∣ a)
     (normalize_lcm : ∀ a b, normalize (lcm a b) = lcm a b) : NormalizedGCDMonoid α :=
-  let exists_gcd a b := lcm_dvd (Dvd.intro b rfl) (Dvd.intro_left a rfl)
   let := gcdMonoidOfLCM lcm dvd_lcm_left dvd_lcm_right lcm_dvd
   { (inferInstance : NormalizationMonoid α) with
     lcm
-    gcd a b := normalize <|
-      if a = 0 then b
-      else if b = 0 then a else Classical.choose (exists_gcd a b)
-    gcd_mul_lcm a b := by
-      split_ifs with h h_1
-      · rw [h, eq_zero_of_zero_dvd (dvd_lcm_left _ _), mul_zero, zero_mul]
-      · rw [h_1, eq_zero_of_zero_dvd (dvd_lcm_right _ _), mul_zero, mul_zero]
-      rw [mul_comm]
-      exact ((normalize_associated _).mul_left _).trans
-        (.of_eq (Classical.choose_spec (exists_gcd a b)).symm)
+    gcd a b := normalize (GCDMonoid.gcd a b)
+    gcd_mul_lcm a b :=
+      ((normalize_associated _).mul_right _).trans (GCDMonoid.gcd_mul_lcm a b)
     normalize_lcm
-    normalize_gcd a b := normalize_idem _
-    lcm_zero_left _ := eq_zero_of_zero_dvd (dvd_lcm_left _ _)
-    lcm_zero_right _ := eq_zero_of_zero_dvd (dvd_lcm_right _ _)
-    gcd_dvd_left a b := by
-      split_ifs with h h_1
-      · rw [h]
-        apply dvd_zero
-      · exact (normalize_associated _).dvd
-      have h0 : lcm a b ≠ 0 := lcm_ne_zero_iff.mpr ⟨h, h_1⟩
-      rw [normalize_dvd_iff, ← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd a b),
-        mul_comm, mul_dvd_mul_iff_right h]
-      apply dvd_lcm_right
-    gcd_dvd_right a b := by
-      split_ifs with h h_1
-      · exact (normalize_associated _).dvd
-      · rw [h_1]
-        apply dvd_zero
-      have h0 : lcm a b ≠ 0 := lcm_ne_zero_iff.mpr ⟨h, h_1⟩
-      rw [normalize_dvd_iff, ← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd a b),
-        mul_dvd_mul_iff_right h_1]
-      apply dvd_lcm_left
-    dvd_gcd {a b c} ac ab := by
-      split_ifs with h h_1
-      · apply dvd_normalize_iff.2 ab
-      · apply dvd_normalize_iff.2 ac
-      have h0 : lcm c b ≠ 0 := lcm_ne_zero_iff.mpr ⟨h, h_1⟩
-      rw [dvd_normalize_iff, ← mul_dvd_mul_iff_left h0, ← Classical.choose_spec (exists_gcd c b)]
-      rcases ab with ⟨d, rfl⟩
-      rw [mul_eq_zero] at h_1
-      push Not at h_1
-      rw [mul_comm a, ← mul_assoc, mul_dvd_mul_iff_right h_1.1]
-      apply lcm_dvd (Dvd.intro d rfl)
-      rw [mul_comm, mul_dvd_mul_iff_right h_1.2]
-      apply ac }
+    normalize_gcd _ _ := normalize_idem _
+    lcm_zero_left := GCDMonoid.lcm_zero_left
+    lcm_zero_right := GCDMonoid.lcm_zero_right
+    gcd_dvd_left a b := normalize_dvd_iff.2 (GCDMonoid.gcd_dvd_left a b)
+    gcd_dvd_right a b := normalize_dvd_iff.2 (GCDMonoid.gcd_dvd_right a b)
+    dvd_gcd h h' := dvd_normalize_iff.2 (GCDMonoid.dvd_gcd h h') }
 
 /-- Define a `GCDMonoid` structure on a monoid just from the existence of a `gcd`. -/
 @[instance_reducible]

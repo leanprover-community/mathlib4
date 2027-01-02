@@ -153,17 +153,22 @@ theorem Valid'.node3R {l} {x : α} {m} {y : α} {r o₁ o₂} (hl : Valid' o₁ 
     (H2 : BalancedSz (size m) (size r)) : Valid' o₁ (@node3R α l x m y r) o₂ :=
   hl.node' (hm.node' hr H2) H1
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.node4L_lemma₁ {a b c d : ℕ} (lr₂ : 3 * (b + c + 1 + d) ≤ 16 * a + 9)
     (mr₂ : b + c + 1 ≤ 3 * d) (mm₁ : b ≤ 3 * c) : b < 3 * a + 1 := by lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.node4L_lemma₂ {b c d : ℕ} (mr₂ : b + c + 1 ≤ 3 * d) : c ≤ 3 * d := by lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.node4L_lemma₃ {b c d : ℕ} (mr₁ : 2 * d ≤ b + c + 1) (mm₁ : b ≤ 3 * c) :
     d ≤ 3 * c := by lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.node4L_lemma₄ {a b c d : ℕ} (lr₁ : 3 * a ≤ b + c + 1 + d) (mr₂ : b + c + 1 ≤ 3 * d)
     (mm₁ : b ≤ 3 * c) : a + b + 1 ≤ 3 * (c + d + 1) := by lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.node4L_lemma₅ {a b c d : ℕ} (lr₂ : 3 * (b + c + 1 + d) ≤ 16 * a + 9)
     (mr₁ : 2 * d ≤ b + c + 1) (mm₂ : c ≤ 3 * b) : c + d + 1 ≤ 3 * (a + b + 1) := by lia
 
@@ -176,59 +181,27 @@ theorem Valid'.node4L {l} {x : α} {m} {y : α} {r o₁ o₂} (hl : Valid' o₁ 
               3 * (size m + size r) ≤ 16 * size l + 9 ∧ size m ≤ delta * size r) :
     Valid' o₁ (@node4L α l x m y r) o₂ := by
   obtain - | ⟨s, ml, z, mr⟩ := m; · cases Hm
-  suffices
-    BalancedSz (size l) (size ml) ∧
-      BalancedSz (size mr) (size r) ∧ BalancedSz (size l + size ml + 1) (size mr + size r + 1) from
-    Valid'.node' (hl.node' hm.left this.1) (hm.right.node' hr this.2.1) this.2.2
-  rcases H with (⟨l0, m1, r0⟩ | ⟨l0, mr₁, lr₁, lr₂, mr₂⟩)
-  · rw [hm.sz.size_eq, Nat.succ_inj, add_eq_zero] at m1
-    rw [l0, m1.1, m1.2]; revert r0; rcases size r with (- | - | -) <;>
-      [decide; decide; (intro r0; unfold BalancedSz delta; lia)]
-  · rcases Nat.eq_zero_or_pos (size r) with r0 | r0
-    · rw [r0] at mr₂; cases not_le_of_gt Hm mr₂
-    rw [hm.sz.size_eq] at lr₁ lr₂ mr₁ mr₂
-    by_cases mm : size ml + size mr ≤ 1
-    · dsimp [delta, ratio] at lr₁ mr₁
-      have r1 : r.size = 1 := by lia
-      have l1 : l.size = 1 := by lia
-      rw [r1, add_assoc] at lr₁
-      rw [l1, r1]
-      revert mm; cases size ml <;> cases size mr <;> intro mm
-      · decide
-      · rw [zero_add] at mm; rcases mm with (- | ⟨⟨⟩⟩)
-        decide
-      · rcases mm with (- | ⟨⟨⟩⟩); decide
-      · rw [Nat.succ_add] at mm; rcases mm with (- | ⟨⟨⟩⟩)
-    rcases hm.bal.1.resolve_left mm with ⟨mm₁, mm₂⟩
-    rcases Nat.eq_zero_or_pos (size ml) with ml0 | ml0
-    · rw [ml0, mul_zero, Nat.le_zero] at mm₂
-      rw [ml0, mm₂] at mm; cases mm (by decide)
-    have : 2 * size l ≤ size ml + size mr + 1 := by
-      have := Nat.mul_le_mul_left ratio lr₁
-      rw [mul_left_comm, mul_add] at this
-      have := le_trans this (add_le_add_right mr₁ _)
-      rw [← Nat.succ_mul] at this
-      exact (mul_le_mul_iff_right₀ (by decide)).1 this
-    refine ⟨Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩⟩
-    · refine (mul_le_mul_iff_right₀ (by decide)).1 (le_trans this ?_)
-      rw [two_mul, Nat.succ_le_iff]
-      refine add_lt_add_of_lt_of_le ?_ mm₂
-      simpa using! mul_lt_mul_of_pos_right (by decide : 1 < 3) ml0
-    · exact Nat.le_of_lt_succ (Valid'.node4L_lemma₁ lr₂ mr₂ mm₁)
-    · exact Valid'.node4L_lemma₂ mr₂
-    · exact Valid'.node4L_lemma₃ mr₁ mm₁
-    · exact Valid'.node4L_lemma₄ lr₁ mr₂ mm₁
-    · exact Valid'.node4L_lemma₅ lr₂ mr₁ mm₂
+  have hb := hm.bal.1
+  rw [hm.sz.size_eq] at H
+  suffices BalancedSz (size l) (size ml) ∧ BalancedSz (size mr) (size r) ∧
+      BalancedSz (size l + size ml + 1) (size mr + size r + 1) from
+    (hl.node' hm.left this.1).node' (hm.right.node' hr this.2.1) this.2.2
+  unfold BalancedSz delta ratio at *
+  lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.rotateL_lemma₁ {a b c : ℕ} (H2 : 3 * a ≤ b + c) (hb₂ : c ≤ 3 * b) : a ≤ 3 * b := by
   lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.rotateL_lemma₂ {a b c : ℕ} (H3 : 2 * (b + c) ≤ 9 * a + 3) (h : b < 2 * c) :
     b < 3 * a + 1 := by lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.rotateL_lemma₃ {a b c : ℕ} (H2 : 3 * a ≤ b + c) (h : b < 2 * c) : a + b < 3 * c := by
   lia
 
+@[deprecated "use `lia` instead" (since := "2026-12-26")]
 theorem Valid'.rotateL_lemma₄ {a b : ℕ} (H3 : 2 * b ≤ 9 * a + 3) : 3 * b ≤ 16 * a + 9 := by
   lia
 
@@ -236,58 +209,13 @@ theorem Valid'.rotateL {l} {x : α} {r o₁ o₂} (hl : Valid' o₁ l x) (hr : V
     (H1 : ¬size l + size r ≤ 1) (H2 : delta * size l < size r)
     (H3 : 2 * size r ≤ 9 * size l + 5 ∨ size r ≤ 3) : Valid' o₁ (@rotateL α l x r) o₂ := by
   obtain - | ⟨rs, rl, rx, rr⟩ := r; · cases H2
-  rw [hr.sz.size_eq, Nat.lt_succ_iff] at H2
-  rw [hr.sz.size_eq] at H3
-  replace H3 : 2 * (size rl + size rr) ≤ 9 * size l + 3 ∨ size rl + size rr ≤ 2 :=
-    H3.imp (@Nat.le_of_add_le_add_right _ 2 _) Nat.le_of_succ_le_succ
-  have H3_0 (l0 : size l = 0) : size rl + size rr ≤ 2 := by lia
-  have H3p : size l > 0 → 2 * (size rl + size rr) ≤ 9 * size l + 3 := fun l0 : 1 ≤ size l =>
-    (or_iff_left_of_imp <| by lia).1 H3
-  have ablem : ∀ {a b : ℕ}, 1 ≤ a → a + b ≤ 2 → b ≤ 1 := by lia
-  have hlp : size l > 0 → ¬size rl + size rr ≤ 1 := fun l0 hb =>
-    absurd (le_trans (le_trans (Nat.mul_le_mul_left _ l0) H2) hb) (by decide)
+  have hb := hr.bal.1
+  rw [hr.sz.size_eq] at H1 H2 H3
   rw [Ordnode.rotateL_node]; split_ifs with h
-  · have rr0 : size rr > 0 :=
-      (mul_lt_mul_iff_right₀ (by decide)).1 (lt_of_le_of_lt (Nat.zero_le _) h : ratio * 0 < _)
-    suffices BalancedSz (size l) (size rl) ∧ BalancedSz (size l + size rl + 1) (size rr) by
-      exact hl.node3L hr.left hr.right this.1 this.2
-    rcases Nat.eq_zero_or_pos (size l) with l0 | l0
-    · rw [l0]; replace H3 := H3_0 l0
-      have := hr.bal.1
-      rcases Nat.eq_zero_or_pos (size rl) with rl0 | rl0
-      · rw [rl0] at this ⊢
-        rw [le_antisymm (balancedSz_zero.1 this.symm) rr0]
-        decide
-      have rr1 : size rr = 1 := le_antisymm (ablem rl0 H3) rr0
-      rw [add_comm] at H3
-      rw [rr1, show size rl = 1 from le_antisymm (ablem rr0 H3) rl0]
-      decide
-    replace H3 := H3p l0
-    rcases hr.bal.1.resolve_left (hlp l0) with ⟨-, hb₂⟩
-    refine ⟨Or.inr ⟨?_, ?_⟩, Or.inr ⟨?_, ?_⟩⟩
-    · exact Valid'.rotateL_lemma₁ H2 hb₂
-    · exact Nat.le_of_lt_succ (Valid'.rotateL_lemma₂ H3 h)
-    · exact Valid'.rotateL_lemma₃ H2 h
-    · exact
-        le_trans hb₂
-          (Nat.mul_le_mul_left _ <| le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))
-  · rcases Nat.eq_zero_or_pos (size rl) with rl0 | rl0
-    · rw [rl0, not_lt, Nat.le_zero, Nat.mul_eq_zero] at h
-      replace h := h.resolve_left (by decide)
-      rw [rl0, h, Nat.le_zero, Nat.mul_eq_zero] at H2
-      rw [hr.sz.size_eq, rl0, h, H2.resolve_left (by decide)] at H1
-      cases H1 (by decide)
-    refine hl.node4L hr.left hr.right rl0 ?_
-    rcases Nat.eq_zero_or_pos (size l) with l0 | l0
-    · replace H3 := H3_0 l0
-      rcases Nat.eq_zero_or_pos (size rr) with rr0 | rr0
-      · have := hr.bal.1
-        rw [rr0] at this
-        exact Or.inl ⟨l0, le_antisymm (balancedSz_zero.1 this) rl0, rr0.symm ▸ zero_le_one⟩
-      exact Or.inl ⟨l0, le_antisymm (ablem rr0 <| by rwa [add_comm]) rl0, ablem rl0 H3⟩
-    exact
-      Or.inr ⟨l0, not_lt.1 h, H2, Valid'.rotateL_lemma₄ (H3p l0),
-        (hr.bal.1.resolve_left (hlp l0)).1⟩
+  · have : BalancedSz (size l) (size rl) ∧ BalancedSz (size l + size rl + 1) (size rr) := by
+      unfold BalancedSz delta ratio at *; lia
+    exact hl.node3L hr.left hr.right this.1 this.2
+  · refine hl.node4L hr.left hr.right ?_ ?_ <;> unfold BalancedSz delta ratio at * <;> lia
 
 set_option backward.isDefEq.respectTransparency false in
 theorem Valid'.rotateR {l} {x : α} {r o₁ o₂} (hl : Valid' o₁ l x) (hr : Valid' x r o₂)

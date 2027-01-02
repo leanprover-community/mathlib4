@@ -364,31 +364,28 @@ end Ring
 
 end Span
 
+/-- If a set `S` generates an additive monoid `M`, then the image of `S` generates, as algebra,
+`R[M]`. -/
+theorem adjoin_image_of'_eq_top [AddMonoid M] [CommSemiring R] {S : Set M} (hS : closure S = ⊤) :
+    Algebra.adjoin R (of' R M '' S) = ⊤ := by
+  refine Algebra.eq_top_iff.2 fun f ↦ ?_
+  induction f using induction_on with
+  | of m =>
+    induction (hS ▸ mem_top m : m ∈ closure S) using AddSubmonoid.closure_induction with
+    | mem m hm => exact subset_adjoin ⟨m, hm, rfl⟩
+    | zero => exact one_mem _
+    | add m₁ m₂ _ _ h₁ h₂ => simpa [of_apply, single_mul_single] using mul_mem h₁ h₂
+  | add f g hf hg => exact add_mem hf hg
+  | smul r f hf => exact Subalgebra.smul_mem _ hf r
+
 /-- If a set `S` generates an additive monoid `M`, then the image of `M` generates, as algebra,
 `R[M]`. -/
 theorem mvPolynomial_aeval_of_surjective_of_closure [AddCommMonoid M] [CommSemiring R] {S : Set M}
     (hS : closure S = ⊤) :
     Function.Surjective
       (MvPolynomial.aeval fun s : S => of' R M ↑s : MvPolynomial S R → R[M]) := by
-  intro f
-  induction f using induction_on with
-  | of m =>
-    have : m ∈ closure S := hS.symm ▸ mem_top _
-    refine AddSubmonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
-    · exact ⟨MvPolynomial.X ⟨m, hm⟩, MvPolynomial.aeval_X _ _⟩
-    · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
-      exact
-        ⟨P₁ * P₂, by
-          rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single,
-            one_mul]; rfl⟩
-  | add f g ihf ihg =>
-    rcases ihf with ⟨P, rfl⟩
-    rcases ihg with ⟨Q, rfl⟩
-    exact ⟨P + Q, map_add _ _ _⟩
-  | smul r f ih =>
-    rcases ih with ⟨P, rfl⟩
-    exact ⟨r • P, map_smul _ _ _⟩
+  rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_aeval, ← adjoin_image_of'_eq_top hS,
+    Set.image_eq_range]
 
 variable [AddMonoid M]
 
@@ -398,25 +395,8 @@ theorem freeAlgebra_lift_of_surjective_of_closure [CommSemiring R] {S : Set M}
     (hS : closure S = ⊤) :
     Function.Surjective
       (FreeAlgebra.lift R fun s : S => of' R M ↑s : FreeAlgebra R S → R[M]) := by
-  intro f
-  induction f using induction_on with
-  | of m =>
-    have : m ∈ closure S := hS.symm ▸ mem_top _
-    refine AddSubmonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
-    · exact ⟨FreeAlgebra.ι R ⟨m, hm⟩, FreeAlgebra.lift_ι_apply _ _⟩
-    · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
-      exact
-        ⟨P₁ * P₂, by
-          rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single,
-            one_mul]; rfl⟩
-  | add f g ihf ihg =>
-    rcases ihf with ⟨P, rfl⟩
-    rcases ihg with ⟨Q, rfl⟩
-    exact ⟨P + Q, map_add _ _ _⟩
-  | smul r f ih =>
-    rcases ih with ⟨P, rfl⟩
-    exact ⟨r • P, map_smul _ _ _⟩
+  rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_freeAlgebra_lift,
+    ← adjoin_image_of'_eq_top hS, Set.image_eq_range]
 
 variable (R M)
 
@@ -509,29 +489,28 @@ end Ring
 
 end Span
 
+/-- If a set `S` generates a monoid `M`, then the image of `S` generates, as algebra,
+`R[M]`. -/
+theorem adjoin_image_of_eq_top [Monoid M] [CommSemiring R] {S : Set M} (hS : closure S = ⊤) :
+    Algebra.adjoin R (of R M '' S) = ⊤ := by
+  refine Algebra.eq_top_iff.2 fun f ↦ ?_
+  induction f using induction_on with
+  | of m =>
+    induction (hS ▸ mem_top m : m ∈ closure S) using Submonoid.closure_induction with
+    | mem m hm => exact subset_adjoin ⟨m, hm, rfl⟩
+    | one => exact one_mem _
+    | mul m₁ m₂ _ _ h₁ h₂ => simpa only [map_mul] using mul_mem h₁ h₂
+  | add f g hf hg => exact add_mem hf hg
+  | smul r f hf => exact Subalgebra.smul_mem _ hf r
+
 /-- If a set `S` generates a monoid `M`, then the image of `M` generates, as algebra,
 `R[M]`. -/
 theorem mvPolynomial_aeval_of_surjective_of_closure [CommMonoid M] [CommSemiring R] {S : Set M}
     (hS : closure S = ⊤) :
     Function.Surjective
       (MvPolynomial.aeval fun s : S => of R M ↑s : MvPolynomial S R → R[M]) := by
-  intro f
-  induction f using induction_on with
-  | of m =>
-    have : m ∈ closure S := hS.symm ▸ mem_top _
-    refine Submonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
-    · exact ⟨MvPolynomial.X ⟨m, hm⟩, MvPolynomial.aeval_X _ _⟩
-    · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
-      exact
-        ⟨P₁ * P₂, by
-          rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single, one_mul]⟩
-  | add f g ihf ihg =>
-    rcases ihf with ⟨P, rfl⟩; rcases ihg with ⟨Q, rfl⟩
-    exact ⟨P + Q, map_add _ _ _⟩
-  | smul r f ih =>
-    rcases ih with ⟨P, rfl⟩
-    exact ⟨r • P, map_smul _ _ _⟩
+  rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_aeval, ← adjoin_image_of_eq_top hS,
+    Set.image_eq_range]
 
 variable [Monoid M]
 
@@ -541,24 +520,8 @@ theorem freeAlgebra_lift_of_surjective_of_closure [CommSemiring R] {S : Set M}
     (hS : closure S = ⊤) :
     Function.Surjective
       (FreeAlgebra.lift R fun s : S => of R M ↑s : FreeAlgebra R S → R[M]) := by
-  intro f
-  induction f using induction_on with
-  | of m =>
-    have : m ∈ closure S := hS.symm ▸ mem_top _
-    refine Submonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
-    · exact ⟨FreeAlgebra.ι R ⟨m, hm⟩, FreeAlgebra.lift_ι_apply _ _⟩
-    · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
-      exact
-        ⟨P₁ * P₂, by
-          rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single, one_mul]⟩
-  | add f g ihf ihg =>
-    rcases ihf with ⟨P, rfl⟩
-    rcases ihg with ⟨Q, rfl⟩
-    exact ⟨P + Q, map_add _ _ _⟩
-  | smul r f ih =>
-    rcases ih with ⟨P, rfl⟩
-    exact ⟨r • P, map_smul _ _ _⟩
+  rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_freeAlgebra_lift,
+    ← adjoin_image_of_eq_top hS, Set.image_eq_range]
 
 /-- If a monoid `M` is finitely generated then `R[M]` is of finite type. -/
 instance finiteType_of_fg [CommRing R] [IsMulFG M] : FiniteType R R[M] :=
