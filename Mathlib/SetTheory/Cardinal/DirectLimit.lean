@@ -72,7 +72,7 @@ theorem mk_eq_iSup_lift_mk
       | inr hlne =>
         obtain ⟨m, hm⟩ := Finite.exists_le (id : ι → ι)
         have he := (equivOfIsTop f m hm).lift_cardinal_eq
-        rw [Cardinal.lift_id'.{v,u}, Cardinal.lift_umax.{v,u}] at he
+        rw [LiftEq, Cardinal.lift_id'.{v,u}, Cardinal.lift_umax.{v,u}] at he
         rw [he]
         exact le_ciSup Cardinal.bddAbove_of_small m
   · refine ciSup_le' fun i ↦ ?_

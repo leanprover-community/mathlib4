@@ -48,8 +48,7 @@ be obtained as the range of a map `κ'.ord.ToType → X` for some `κ' < κ`. -/
 lemma fromSigma_surjective : Function.Surjective (fromSigma κ X) := by
   rintro ⟨A, hA⟩
   rw [hasCardinalLT_iff_cardinal_mk_lt] at hA
-  let e : (Cardinal.mk A).ord.ToType ≃ A :=
-    Nonempty.some (by simp [← Cardinal.lift_mk_eq'])
+  let e : (Cardinal.mk A).ord.ToType ≃ A := (Cardinal.mk_liftEq.1 (by simp)).some
   refine ⟨⟨⟨_, hA⟩, Subtype.val ∘ e⟩, ?_⟩
   rw [Subtype.mk_eq_mk]
   simp [fromSigma]
