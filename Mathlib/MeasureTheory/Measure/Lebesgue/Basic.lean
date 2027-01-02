@@ -381,7 +381,7 @@ theorem volume_preserving_transvectionStruct [DecidableEq ι] (t : TransvectionS
     Along the coordinate where there is a shearing, it acts like a
     translation, and therefore preserves Lebesgue. -/
   have ht : Measurable t.toMatrix.mulVecLin := by fun_prop
-  refine ⟨ht, ?_⟩
+  refine ⟨ht.aemeasurable, ?_⟩
   refine (pi_eq fun s hs ↦ ?_).symm
   have h2s : MeasurableSet (univ.pi s) := .pi countable_univ fun i _ ↦ hs i
   simp_rw [← pi_pi, ← lintegral_indicator_one h2s]

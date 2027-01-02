@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 # Quasi-Measure-Preserving Functions
 
 A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`.
+`μa` and `μb` if it is a.e. measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`.
 That last condition can also be written `μa.map f ≪ μb` (the map of `μa` by `f` is
 absolutely continuous with respect to `μb`).
 
@@ -36,7 +36,7 @@ variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : Measurable
   {μ ν : Measure α} {s : Set α}
 
 /-- A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. Using
+`μa` and `μb` if it is a.e. measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. Using
 `MeasureTheory.Measure.AbsolutelyContinuous.mk`, only measurable sets `s` may be considered. -/
 @[fun_prop]
 structure QuasiMeasurePreserving {m0 : MeasurableSpace α} (f : α → β)
@@ -108,6 +108,7 @@ protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserv
     exact hf.absolutelyContinuous.map_of_aemeasurable hg.aemeasurable
       |>.trans hg.absolutelyContinuous⟩
 
+@[fun_prop]
 protected theorem iterate {f : α → α} (hf : QuasiMeasurePreserving f μa μa) :
     ∀ n, QuasiMeasurePreserving f^[n] μa μa
   | 0 => QuasiMeasurePreserving.id μa
@@ -377,7 +378,7 @@ variable {_ : MeasurableSpace α} [MeasurableSpace β]
 
 theorem quasiMeasurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
     QuasiMeasurePreserving e.symm (μ.map e) μ :=
-  ⟨e.symm.measurable.aemeasurable, by
+  ⟨e.symm.aemeasurable, by
     rw [Measure.map_map, e.symm_comp_self, Measure.map_id] <;> measurability⟩
 
 end MeasurableEquiv
@@ -391,5 +392,9 @@ variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : Measurable
 theorem comp_quasiMeasurePreserving {g : β → γ} (hg : AEMeasurable g μb)
     (hf : QuasiMeasurePreserving f μa μb) : AEMeasurable (g ∘ f) μa :=
   (hg.mono_ac hf.absolutelyContinuous).comp_aemeasurable hf.aemeasurable
+
+theorem map_map_of_quasiMeasurePreserving {g : β → γ} (hg : AEMeasurable g μb)
+    (hf : QuasiMeasurePreserving f μa μb) : (μa.map f).map g = μa.map (g ∘ f) :=
+  (hg.mono_ac hf.absolutelyContinuous).map_map_of_aemeasurable hf.aemeasurable
 
 end AEMeasurable
