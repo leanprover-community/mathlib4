@@ -91,7 +91,8 @@ This version assumes the algebra is a symmetric star ring, as opposed to
 `IsSelfAdjoint.quasispectrumRestricts` which assumes it possesses a continuous functional
 calculus. -/
 theorem quasispectrumRestricts' {A : Type*} [NonUnitalRing A] [Star A] [StarRing A]
-    [IsSymmetricStarRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℝ A] {a : A}
+    [IsSymmetricStarRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
+    [StarModule ℝ A] {a : A}
     (ha : IsSelfAdjoint a) : QuasispectrumRestricts a re :=
   quasispectrumRestricts_map (NonUnitalAlgHom.id ℝ A) ha
 
