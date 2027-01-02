@@ -95,7 +95,7 @@ theorem gelfandRadiusNormAux_algebraMap (x : L) :
     Matrix.gelfandRadius_blockDiagonal, ciSup_const, bKL.gelfandRadiusNormAux_apply]
 
 variable {M K L} in
-omit [Algebra L M] [IsScalarTower K L M] in
+omit [Algebra L M] in
 /-- The Gelfand radius norm is invariant under algebra homomorphisms. -/
 @[simp]
 theorem gelfandRadiusNormAux_map (f : F) (x : L) :
@@ -168,7 +168,7 @@ theorem gelfandRadiusNorm_algebraMap (x : L) :
   · rw [gelfandRadiusNorm_eq_zero h, gelfandRadiusNorm_eq_zero (mt isIntegral_algebraMap_iff.mp h)]
 
 variable {K L M} in
-omit [Algebra L M] [IsScalarTower K L M] in
+omit [Algebra L M] in
 /-- The Gelfand radius norm is invariant under algebra homomorphisms. -/
 @[simp]
 theorem gelfandRadiusNorm_map (f : F) (x : L) :
@@ -322,7 +322,7 @@ theorem gelfandRadiusAlgNorm_algebraMap (x : L) :
   gelfandRadiusNorm_algebraMap K M x
 
 variable {K L M} in
-omit [Algebra L M] [IsScalarTower K L M] in
+omit [Algebra L M] in
 /-- The Gelfand radius norm is invariant under algebra homomorphisms. -/
 @[simp]
 theorem gelfandRadiusAlgNorm_map (f : F) (x : L) :
