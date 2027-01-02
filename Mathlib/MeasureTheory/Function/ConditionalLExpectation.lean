@@ -245,7 +245,7 @@ theorem condLExp_mono (hXY : X ≤ᵐ[P] Y) :
   apply ae_le_of_forall_setLIntegral_le_of_sigmaFinite (μ := P.trim hm) (by fun_prop)
   intro s hs _
   repeat rw [setLIntegral_condLExp_trim hm _ _ hs]
-  apply setLIntegral_mono_ae' (hm s hs)
+  apply setLIntegral_mono_ae' (hm s hs).nullMeasurableSet
   filter_upwards [hXY] using fun _ h _ ↦ h
 
 theorem condLExp_add_le (X Y : Ω → ℝ≥0∞) :

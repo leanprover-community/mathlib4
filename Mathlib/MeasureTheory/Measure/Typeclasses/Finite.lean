@@ -289,6 +289,13 @@ structure FiniteSpanningSetsIn {m0 : MeasurableSpace α} (μ : Measure α) (C : 
   protected finite : ∀ i, μ (set i) < ∞
   protected spanning : ⋃ i, set i = univ
 
+attribute [simp] FiniteSpanningSetsIn.finite FiniteSpanningSetsIn.spanning
+attribute [aesop (rule_sets := [finiteness]) safe apply] FiniteSpanningSetsIn.finite
+
+theorem FiniteSpanningSetsIn.exists_mem {m0 : MeasurableSpace α} {μ : Measure α} {C : Set (Set α)}
+    (t : FiniteSpanningSetsIn μ C) (x : α) : ∃ i, x ∈ t.set i := by
+  simp [← mem_iUnion]
+
 end Measure
 
 /-- A measure is called locally finite if it is finite in some neighborhood of each point. -/
