@@ -6,6 +6,7 @@ Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
 module
 
 public import Mathlib.ModelTheory.Syntax
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Basics on First-Order Semantics

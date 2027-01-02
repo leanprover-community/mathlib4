@@ -6,6 +6,7 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Algebra.Torsor.Defs
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Affine space

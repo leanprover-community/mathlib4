@@ -7,6 +7,7 @@ module
 
 public import Mathlib.GroupTheory.Coxeter.Matrix
 public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Ring
 
 import Mathlib.Tactic.NormNum.DivMod
