@@ -124,7 +124,6 @@ lemma mem_range_toUnits {z : ℂˣ} : z ∈ toUnits.range ↔ ‖(z : ℂ)‖ = 
 
 instance : CompactSpace Circle := inferInstanceAs <| CompactSpace (sphere _ _)
 instance : IsTopologicalGroup Circle := inferInstanceAs <| IsTopologicalGroup (sphere _ _)
-instance instUniformSpace : UniformSpace Circle := inferInstanceAs <| UniformSpace (sphere _ _)
 
 theorem isGreatest_range_toUnits :
     IsGreatest {H : Subgroup ℂˣ | IsCompact (H : Set ℂˣ)} toUnits.range :=
