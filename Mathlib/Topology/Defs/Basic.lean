@@ -73,8 +73,29 @@ class TopologicalSpace (X : Type u) where
   /-- The union of a family of open sets is an open set.
   Use `isOpen_sUnion` in the root namespace instead. -/
   protected isOpen_sUnion : ∀ s, (∀ t ∈ s, IsOpen t) → IsOpen (⋃₀ s)
+  /-- The set `Set.univ`, possibly given by another expression.
+
+  This field exists only for definitional equalities. E.g., `Set.univ ×ˢ Set.univ` and `Set.univ`
+  are equal but not definitionally equal, so an instance on a product can use the former here.
+  State lemmas in terms of `Set.univ`. -/
+  protected univSet : Set X := univ
+  /-- The set `univSet` is equal to `Set.univ`. -/
+  protected univSet_eq : univSet = univ := by rfl
+
+attribute [simp] TopologicalSpace.univSet_eq
 
 variable {X : Type u} {Y : Type v}
+
+/-- Replace the field `univSet` of a topology with a propositionally equal set, to get better
+definitional equalities. See also `TopologicalSpace.replaceUniv_eq`. -/
+abbrev TopologicalSpace.replaceUniv (t : TopologicalSpace X) (s : Set X) (hs : s = univ) :
+    TopologicalSpace X where
+  IsOpen := t.IsOpen
+  isOpen_univ := t.isOpen_univ
+  isOpen_inter := t.isOpen_inter
+  isOpen_sUnion := t.isOpen_sUnion
+  univSet := s
+  univSet_eq := hs
 
 /-! ### Predicates on sets -/
 
