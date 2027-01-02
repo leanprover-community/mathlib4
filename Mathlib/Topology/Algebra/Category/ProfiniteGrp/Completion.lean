@@ -66,7 +66,7 @@ variable (G : GrpCat.{u})
 @[to_additive /-- The diagram of finite quotients indexed by finite-index normal subgroups. -/]
 def finiteGrpDiagram : FiniteIndexNormalSubgroup G ⥤ FiniteGrp.{u} where
   obj H := ↧(G ⧸ H.toSubgroup)
-  map f := FiniteGrp.ofHom <| QuotientGroup.map _ _ (MonoidHom.id _) f.le
+  map f := ⇓(QuotientGroup.map _ _ (MonoidHom.id _) f.le)
   map_id H := by ext ⟨x⟩; rfl
   map_comp f g := by ext ⟨x⟩; rfl
 
@@ -85,7 +85,7 @@ def etaFn (x : G) : completion G := ⟨fun _ => QuotientGroup.mk x, fun _ _ _ =>
 
 /-- The canonical morphism from `G` to its profinite completion. -/
 @[to_additive /-- The canonical morphism from `G` to its profinite completion. -/]
-def eta : G ⟶ ↧(completion G) := GrpCat.ofHom {
+def eta : G ⟶ ↧(completion G) := ⇓{
   toFun := etaFn G
   map_one' := rfl
   map_mul' _ _ := rfl
@@ -147,7 +147,7 @@ lemma preimage_le {f : G ⟶ ↧P} {H K : OpenNormalSubgroup P}
 @[to_additive /-- The induced map on finite quotients coming from a morphism to `P`. -/]
 def quotientMap (f : G ⟶ ↧P) (H : OpenNormalSubgroup P) :
     FiniteGrp.of (G ⧸ (preimage f H).toSubgroup) ⟶ FiniteGrp.of (P ⧸ H.toSubgroup) :=
-  FiniteGrp.ofHom <| QuotientGroup.map _ _ f.hom <| fun _ h => h
+  ⇓(QuotientGroup.map _ _ f.hom <| fun _ h => h)
 
 /-- The universal morphism from the profinite completion to `P`. -/
 @[to_additive /-- The universal morphism from the profinite completion to `P`. -/]

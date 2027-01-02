@@ -78,6 +78,11 @@ abbrev ofHom {X Y : Type u} [DistribLattice X] [BoundedOrder X] [DistribLattice 
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := BddDistLat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BddDistLat.ofHom f` as `⇓f`. -/
+@[app_delab BddDistLat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : BddDistLat.{u}) (f : Hom X Y) :=
@@ -164,11 +169,11 @@ theorem coe_toBddLat (X : BddDistLat) : ↥X.toBddLat = ↥X :=
 
 instance hasForgetToDistLat : HasForget₂ BddDistLat DistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := DistLat.ofHom f.hom.toLatticeHom
+  forget₂.map f := ⇓f.hom.toLatticeHom
 
 instance hasForgetToBddLat : HasForget₂ BddDistLat BddLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddLat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 theorem forget_bddLat_lat_eq_forget_distLat_lat :
     forget₂ BddDistLat BddLat ⋙ forget₂ BddLat Lat =
@@ -179,14 +184,14 @@ theorem forget_bddLat_lat_eq_forget_distLat_lat :
 between them. -/
 @[simps]
 def Iso.mk {α β : BddDistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := BddDistLat.ofHom e.toBoundedLatticeHom
-  inv := BddDistLat.ofHom e.symm.toBoundedLatticeHom
+  hom := ⇓e.toBoundedLatticeHom
+  inv := ⇓e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
 def dual : BddDistLat ⥤ BddDistLat where
   obj X := of Xᵒᵈ
-  map f := BddDistLat.ofHom f.hom.dual
+  map f := ⇓f.hom.dual
 
 /-- The equivalence between `BddDistLat` and itself induced by `OrderDual` both ways. -/
 @[simps functor inverse]

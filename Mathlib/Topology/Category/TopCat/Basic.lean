@@ -88,6 +88,11 @@ abbrev Hom.hom {X Y : TopCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := TopCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `TopCat.ofHom f` as `⇓f`. -/
+@[app_delab TopCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : TopCat) (f : Hom X Y) :=
   f.hom

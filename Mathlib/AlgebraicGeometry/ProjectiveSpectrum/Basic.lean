@@ -149,7 +149,7 @@ lemma basicOpenToSpec_app_top :
 noncomputable
 def toSpecZero : Proj 𝒜 ⟶ Spec ↧(𝒜 0) :=
   (Scheme.topIso _).inv ≫ (Scheme.isoOfEq _ (basicOpen_one _)).inv ≫
-    basicOpenToSpec 𝒜 1 ≫ Spec.map (CommRingCat.ofHom (fromZeroRingHom 𝒜 _))
+    basicOpenToSpec 𝒜 1 ≫ Spec.map ⇓(fromZeroRingHom 𝒜 _)
 
 variable {m} (f_deg : f ∈ 𝒜 m) (hm : 0 < m)
 
@@ -202,8 +202,7 @@ lemma isAffineOpen_basicOpen : IsAffineOpen (basicOpen 𝒜 f) := by
   exact isAffineOpen_opensRange (awayι _ _ _ _)
 
 @[reassoc]
-lemma awayι_toSpecZero : awayι 𝒜 f f_deg hm ≫ toSpecZero 𝒜 =
-    Spec.map (CommRingCat.ofHom (fromZeroRingHom 𝒜 _)) := by
+lemma awayι_toSpecZero : awayι 𝒜 f f_deg hm ≫ toSpecZero 𝒜 = Spec.map ⇓(fromZeroRingHom 𝒜 _) := by
   rw [toSpecZero, basicOpenToSpec, awayι]
   simp only [Category.assoc, Iso.inv_comp_eq, basicOpenIsoSpec_hom]
   have (U) (e : U = ⊤) : (basicOpen 𝒜 f).ι ≫ (Scheme.topIso _).inv ≫ (Scheme.isoOfEq _ e).inv =
@@ -219,7 +218,7 @@ variable {m' : ℕ} {g : A} (g_deg : g ∈ 𝒜 m') (hm' : 0 < m') {x : A} (hx :
 
 @[reassoc]
 lemma awayMap_awayToSection :
-    CommRingCat.ofHom (awayMap 𝒜 g_deg hx) ≫ awayToSection 𝒜 x =
+    ⇓(awayMap 𝒜 g_deg hx) ≫ awayToSection 𝒜 x =
       awayToSection 𝒜 f ≫ (Proj 𝒜).presheaf.map (homOfLE (basicOpen_mono _ _ _ ⟨_, hx⟩)).op := by
   ext a
   apply Subtype.ext
@@ -236,17 +235,15 @@ lemma awayMap_awayToSection :
   ring
 
 @[reassoc]
-lemma basicOpenToSpec_SpecMap_awayMap :
-    basicOpenToSpec 𝒜 x ≫ Spec.map (CommRingCat.ofHom (awayMap 𝒜 g_deg hx)) =
-      (Proj 𝒜).homOfLE (basicOpen_mono _ _ _ ⟨_, hx⟩) ≫ basicOpenToSpec 𝒜 f := by
+lemma basicOpenToSpec_SpecMap_awayMap : basicOpenToSpec 𝒜 x ≫ Spec.map ⇓(awayMap 𝒜 g_deg hx) =
+    (Proj 𝒜).homOfLE (basicOpen_mono _ _ _ ⟨_, hx⟩) ≫ basicOpenToSpec 𝒜 f := by
   rw [basicOpenToSpec, Category.assoc, ← Spec.map_comp, awayMap_awayToSection,
     Spec.map_comp, Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc]
   rfl
 
 @[reassoc]
-lemma SpecMap_awayMap_awayι :
-    Spec.map (CommRingCat.ofHom (awayMap 𝒜 g_deg hx)) ≫ awayι 𝒜 f f_deg hm =
-      awayι 𝒜 x (hx ▸ SetLike.mul_mem_graded f_deg g_deg) (hm.trans_le (m.le_add_right m')) := by
+lemma SpecMap_awayMap_awayι : Spec.map ⇓(awayMap 𝒜 g_deg hx) ≫ awayι 𝒜 f f_deg hm =
+    awayι 𝒜 x (hx ▸ SetLike.mul_mem_graded f_deg g_deg) (hm.trans_le (m.le_add_right m')) := by
   rw [awayι, awayι, Iso.eq_inv_comp, basicOpenIsoSpec_hom, basicOpenToSpec_SpecMap_awayMap_assoc,
   ← basicOpenIsoSpec_hom _ _ f_deg hm, Iso.hom_inv_id_assoc, Scheme.homOfLE_ι]
 
@@ -271,14 +268,14 @@ lemma pullbackAwayιIso_hom_awayι :
 @[reassoc (attr := simp)]
 lemma pullbackAwayιIso_hom_SpecMap_awayMap_left :
     (pullbackAwayιIso 𝒜 f_deg hm g_deg hm' hx).hom ≫
-      Spec.map (CommRingCat.ofHom (awayMap 𝒜 g_deg hx)) = Limits.pullback.fst _ _ := by
+      Spec.map ⇓(awayMap 𝒜 g_deg hx) = Limits.pullback.fst _ _ := by
   rw [← cancel_mono (awayι 𝒜 f f_deg hm), ← pullbackAwayιIso_hom_awayι,
     Category.assoc, SpecMap_awayMap_awayι]
 
 @[reassoc (attr := simp)]
 lemma pullbackAwayιIso_hom_SpecMap_awayMap_right :
     (pullbackAwayιIso 𝒜 f_deg hm g_deg hm' hx).hom ≫
-      Spec.map (CommRingCat.ofHom (awayMap 𝒜 f_deg (hx.trans (mul_comm _ _)))) =
+      Spec.map ⇓(awayMap 𝒜 f_deg (hx.trans (mul_comm _ _))) =
       Limits.pullback.snd _ _ := by
   rw [← cancel_mono (awayι 𝒜 g g_deg hm'), ← Limits.pullback.condition,
     ← pullbackAwayιIso_hom_awayι 𝒜 f_deg hm g_deg hm' hx,
@@ -288,13 +285,13 @@ lemma pullbackAwayιIso_hom_SpecMap_awayMap_right :
 @[reassoc (attr := simp)]
 lemma pullbackAwayιIso_inv_fst :
     (pullbackAwayιIso 𝒜 f_deg hm g_deg hm' hx).inv ≫ Limits.pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (awayMap 𝒜 g_deg hx)) := by
+      Spec.map ⇓(awayMap 𝒜 g_deg hx) := by
   rw [← pullbackAwayιIso_hom_SpecMap_awayMap_left, Iso.inv_hom_id_assoc]
 
 @[reassoc (attr := simp)]
 lemma pullbackAwayιIso_inv_snd :
     (pullbackAwayιIso 𝒜 f_deg hm g_deg hm' hx).inv ≫ Limits.pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (awayMap 𝒜 f_deg (hx.trans (mul_comm _ _)))) := by
+      Spec.map ⇓(awayMap 𝒜 f_deg (hx.trans (mul_comm _ _))) := by
   rw [← pullbackAwayιIso_hom_SpecMap_awayMap_right (hx := hx) .., Iso.inv_hom_id_assoc]
 
 include hm' in
@@ -302,7 +299,7 @@ lemma awayι_preimage_basicOpen :
     awayι 𝒜 f f_deg hm ⁻¹ᵁ basicOpen 𝒜 g =
       PrimeSpectrum.basicOpen (Away.isLocalizationElem f_deg g_deg) := by
   ext1
-  trans Set.range (Spec.map (CommRingCat.ofHom (awayMap 𝒜 g_deg rfl)))
+  trans Set.range (Spec.map ⇓(awayMap 𝒜 g_deg rfl))
   · rw [← pullbackAwayιIso_inv_fst 𝒜 f_deg hm g_deg hm' rfl]
     simp only [TopologicalSpace.Opens.map_coe, Scheme.Hom.comp_base,
       TopCat.hom_comp, ContinuousMap.coe_comp, Set.range_comp]
@@ -371,8 +368,7 @@ def toBasicOpenOfGlobalSections (H : f t = x) (h0d : 0 < d) (hd : t ∈ 𝒜 d) 
     (X.basicOpen x).toScheme ⟶ basicOpen 𝒜 t := by
   refine ?_ ≫ (basicOpenIsoSpec _ _ hd h0d).inv
   refine (X.isoOfEq (X.toSpecΓ_preimage_basicOpen x)).inv ≫ X.toSpecΓ ∣_ _ ≫ ?_
-  refine (basicOpenIsoSpecAway _).hom ≫
-    Spec.map (CommRingCat.ofHom (RingHom.comp ?_ (algebraMap _ (Localization.Away t))))
+  refine (basicOpenIsoSpecAway _).hom ≫ Spec.map ⇓(.comp ?_ (algebraMap _ (Localization.Away t)))
   refine IsLocalization.map (M := .powers t) (T := .powers x) _ f ?_
   rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers]
   simp [H]
@@ -470,7 +466,7 @@ lemma fromOfGlobalSections_preimage_basicOpen {r : A} {n : ℕ} (hn : 0 < n) (hr
     rw [← SetLike.mem_coe, ← Set.mem_preimage, ← TopologicalSpace.Opens.map_coe,
       Proj.awayι_preimage_basicOpen (𝒜 := 𝒜) i.2.2.2 i.2.2.1 hr hn,
       ← Set.mem_preimage, ← TopologicalSpace.Opens.map_coe, ← Function.Injective.mem_set_image
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) _))).isOpenEmbedding.injective,
+      (Spec.map ⇓(algebraMap Γ(X, ⊤) _)).isOpenEmbedding.injective,
       ← Scheme.Hom.comp_apply, basicOpenIsoSpecAway, IsOpenImmersion.isoOfRangeEq_hom_fac] at hx
     rw [← SetLike.mem_coe, ← Scheme.toSpecΓ_preimage_basicOpen, TopologicalSpace.Opens.map_coe,
         Set.mem_preimage]
@@ -511,7 +507,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma fromOfGlobalSections_toSpecZero
     (f : A →+* Γ(X, ⊤)) (hf : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f = ⊤) :
     fromOfGlobalSections 𝒜 f hf ≫ toSpecZero 𝒜 =
-      X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (f.comp (algebraMap _ _))) := by
+      X.toSpecΓ ≫ Spec.map ⇓(f.comp (algebraMap _ _)) := by
   refine (openCoverOfMapIrrelevantEqTop 𝒜 f hf).hom_ext _ _ fun x ↦ ?_
   simp only [fromOfGlobalSections, toBasicOpenOfGlobalSections, CommRingCat.ofHom_comp,
     Category.assoc, Scheme.Cover.ι_glueMorphisms_assoc, basicOpenIsoSpec_inv_ι_assoc,

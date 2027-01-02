@@ -145,8 +145,8 @@ theorem tfae_universallyInjective :
     rw [RingHom.IsPurelyInseparable, isPurelyInseparable_iff_subsingleton_emb, subsingleton_iff]
     intro σ₁ σ₂
     apply AlgHom.toRingHom_injective
-    let g₁ := (X.SpecToEquivOfField _).symm ⟨_, CommRingCat.ofHom σ₁.toRingHom⟩
-    let g₂ := (X.SpecToEquivOfField _).symm ⟨_, CommRingCat.ofHom σ₂.toRingHom⟩
+    let g₁ := (X.SpecToEquivOfField _).symm ⟨_, ⇓σ₁.toRingHom⟩
+    let g₂ := (X.SpecToEquivOfField _).symm ⟨_, ⇓σ₂.toRingHom⟩
     suffices X.SpecToEquivOfField _ g₁ = X.SpecToEquivOfField _ g₂ by
       rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at this
       congrm $(this).2.hom

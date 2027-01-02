@@ -161,13 +161,13 @@ variable (R : Type w) [CommRing R] (M ι : Type u) [AddCommGroup M] [Module R M]
 noncomputable
 def finsuppCocone : Cofan fun _ : ι ↦ ModuleCat.of R M :=
   Cofan.mk ↧(ι →₀ M) fun i ↦
-    ModuleCat.ofHom (Finsupp.lsingle i (R := R) (M := ModuleCat.of R M))
+    ⇓(Finsupp.lsingle i)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The concrete coproduct cone is colimiting. -/
 noncomputable
 def finsuppCoconeIsColimit : IsColimit (finsuppCocone R M ι) where
-  desc s := ModuleCat.ofHom <| Finsupp.lsum R (N := s.pt) (fun i ↦ (s.ι.app ⟨i⟩).hom)
+  desc s := ⇓(Finsupp.lsum R fun i ↦ (s.ι.app ⟨i⟩).hom)
   fac := by aesop (add simp finsuppCocone)
   uniq s f h := by
     ext : 1

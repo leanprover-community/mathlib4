@@ -83,8 +83,7 @@ section Differentials
 
 /-- The 0th differential in the complex of inhomogeneous chains of `A : Rep k G`, as a
 `k`-linear map `(G →₀ A) → A`. It is defined by `single g a ↦ ρ_A(g⁻¹)(a) - a.` -/
-def d₁₀ : ModuleCat.of k (G →₀ A) ⟶ ModuleCat.of k A.V :=
-  ModuleCat.ofHom <| lsum k fun g => A.ρ g⁻¹ - LinearMap.id
+def d₁₀ : ModuleCat.of k (G →₀ A) ⟶ ModuleCat.of k A.V := ⇓(lsum k fun g => A.ρ g⁻¹ - LinearMap.id)
 
 @[simp]
 theorem d₁₀_single (g : G) (a : A) : d₁₀ A (single g a) = A.ρ g⁻¹ a - a := by
@@ -121,8 +120,7 @@ linear map into the `k`-submodule of `A` spanned by elements of the form
 `ρ(g)(x) - x, g ∈ G, x ∈ A`. -/
 def chains₁ToCoinvariantsKer :
     ModuleCat.of k (G →₀ A) ⟶ ModuleCat.of k (Coinvariants.ker A.ρ) :=
-  ModuleCat.ofHom <| (d₁₀ A).hom.codRestrict _ <|
-    range_d₁₀_eq_coinvariantsKer A ▸ LinearMap.mem_range_self _
+  ⇓((d₁₀ A).hom.codRestrict _ <| range_d₁₀_eq_coinvariantsKer A ▸ LinearMap.mem_range_self _)
 
 lemma chains₁ToCoinvariantsKer_surjective :
     Function.Surjective (chains₁ToCoinvariantsKer A) := by
@@ -139,7 +137,7 @@ theorem d₁₀_eq_zero_of_isTrivial [A.IsTrivial] : d₁₀ A = 0 := by
 `k`-linear map `(G² →₀ A) → (G →₀ A)`. It is defined by
 `a·(g₁, g₂) ↦ ρ_A(g₁⁻¹)(a)·g₂ - a·g₁g₂ + a·g₁`. -/
 def d₂₁ : ModuleCat.of k (G × G →₀ A) ⟶ ModuleCat.of k (G →₀ A) :=
-  ModuleCat.ofHom <| lsum k fun g => lsingle g.2 ∘ₗ A.ρ g.1⁻¹ - lsingle (g.1 * g.2) + lsingle g.1
+  ⇓(lsum k fun g => lsingle g.2 ∘ₗ A.ρ g.1⁻¹ - lsingle (g.1 * g.2) + lsingle g.1)
 
 variable {A}
 
@@ -186,10 +184,9 @@ variable (A) in
 /-- The 2nd differential in the complex of inhomogeneous chains of `A : Rep k G`, as a
 `k`-linear map `(G³ →₀ A) → (G² →₀ A)`. It is defined by
 `a·(g₁, g₂, g₃) ↦ ρ_A(g₁⁻¹)(a)·(g₂, g₃) - a·(g₁g₂, g₃) + a·(g₁, g₂g₃) - a·(g₁, g₂)`. -/
-def d₃₂ : ModuleCat.of k (G × G × G →₀ A) ⟶ ModuleCat.of k (G × G →₀ A) :=
-  ModuleCat.ofHom <| lsum k fun g =>
-    lsingle (g.2.1, g.2.2) ∘ₗ A.ρ g.1⁻¹ - lsingle (g.1 * g.2.1, g.2.2) +
-    lsingle (g.1, g.2.1 * g.2.2) - lsingle (g.1, g.2.1)
+def d₃₂ : ModuleCat.of k (G × G × G →₀ A) ⟶ ModuleCat.of k (G × G →₀ A) := ⇓(lsum k fun g =>
+  lsingle (g.2.1, g.2.2) ∘ₗ A.ρ g.1⁻¹ - lsingle (g.1 * g.2.1, g.2.2) +
+  lsingle (g.1, g.2.1 * g.2.2) - lsingle (g.1, g.2.1))
 
 @[simp]
 lemma d₃₂_single (g : G × G × G) (a : A) :

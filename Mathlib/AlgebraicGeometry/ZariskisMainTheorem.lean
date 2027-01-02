@@ -69,13 +69,13 @@ theorem exists_etale_isCompl_of_quasiFiniteAt [IsSeparated f]
     Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq
     (hU.primeIdealOf ⟨f x, hxU⟩).asIdeal (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have : (algebraMap R (Localization.Away e)).Finite := RingHom.finite_algebraMap.mpr ‹_›
-  let φ : Γ(S, U) ⟶ ↧R := CommRingCat.ofHom <| algebraMap Γ(S, U) R
+  let φ : Γ(S, U) ⟶ ↧R := ⇓(algebraMap Γ(S, U) R)
   have hφ : φ.hom.Etale := RingHom.etale_algebraMap.mpr ‹_›
   have : Etale (Spec.map φ) := HasRingHomProperty.Spec_iff.mpr hφ
   let e₁ : Spec ↧(R ⊗ Γ(X, V)) ≅ pullback (Spec.map (f.appLE U V hUV)) (Spec.map φ) :=
     (pullbackSpecIso _ _ _).symm ≪≫ pullbackSymmetry _ _
   have he₁ : e₁.hom ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom) := by
+      Spec.map ⇓Algebra.TensorProduct.includeRight.toRingHom := by
     dsimp [e₁, RingHom.algebraMap_toAlgebra]
     rw [Category.assoc, pullbackSymmetry_hom_comp_fst]
     exact pullbackSpecIso_inv_snd ..
@@ -85,7 +85,7 @@ theorem exists_etale_isCompl_of_quasiFiniteAt [IsSeparated f]
   let W₁ := g ''ᵁ PrimeSpectrum.basicOpen e
   have : IsFinite (W₁.ι ≫ pullback.snd f _) := by
     let ι : Spec ↧(Localization.Away e) ⟶ pullback f (Spec.map φ ≫ hU.fromSpec) :=
-      Spec.map (CommRingCat.ofHom <| algebraMap _ _) ≫ g
+      Spec.map ⇓(algebraMap _ _) ≫ g
     have : ι.opensRange = W₁ := by
       simp only [Scheme.Hom.opensRange_comp, ι, W₁]
       congr 1

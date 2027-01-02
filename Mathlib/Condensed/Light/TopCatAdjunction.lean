@@ -63,17 +63,16 @@ variable {X} {Y : LightCondSet} (f : X ⟶ Y)
 /-- The map part of the functor `LightCondSet ⥤ TopCat` -/
 @[simps!]
 def toTopCatMap : X.toTopCat ⟶ Y.toTopCat :=
-  TopCat.ofHom
-  { toFun := f.hom.app ⟨↧PUnit⟩
-    continuous_toFun := by
-      rw [continuous_coinduced_dom]
-      apply continuous_sigma
-      intro ⟨S, x⟩
-      simp only [Function.comp_apply, coinducingCoprod]
-      rw
-        [show (fun (a : S) ↦ f.hom.app ⟨of PUnit⟩ (X.obj.map ((of PUnit.{u + 1}).const a).op x)) = _
-        from funext fun a ↦ NatTrans.naturality_apply f.hom ((of PUnit.{u + 1}).const a).op x]
-      exact continuous_coinducingCoprod _ _ }
+  ⇓{ toFun := f.hom.app ⟨↧PUnit⟩
+     continuous_toFun := by
+       rw [continuous_coinduced_dom]
+       apply continuous_sigma
+       intro ⟨S, x⟩
+       simp only [Function.comp_apply, coinducingCoprod]
+       rw [show (fun (a : S) ↦ f.hom.app ⟨of PUnit⟩
+           (X.obj.map ((of PUnit.{u + 1}).const a).op x)) = _
+         from funext fun a ↦ NatTrans.naturality_apply f.hom ((of PUnit.{u + 1}).const a).op x]
+       exact continuous_coinducingCoprod _ _ }
 
 /-- The functor `LightCondSet ⥤ TopCat` -/
 @[simps]
@@ -84,11 +83,10 @@ def _root_.lightCondSetToTopCat : LightCondSet.{u} ⥤ TopCat.{u} where
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The counit of the adjunction `lightCondSetToTopCat ⊣ topCatToLightCondSet` -/
 noncomputable def topCatAdjunctionCounit (X : TopCat.{u}) : X.toLightCondSet.toTopCat ⟶ X :=
-  TopCat.ofHom
-  { toFun x := x.toFun PUnit.unit
-    continuous_toFun := by
-      rw [continuous_coinduced_dom]
-      continuity }
+  ⇓{ toFun x := x.toFun PUnit.unit
+     continuous_toFun := by
+       rw [continuous_coinduced_dom]
+       continuity }
 
 /-- The counit of the adjunction `lightCondSetToTopCat ⊣ topCatToLightCondSet` is always bijective,
 but not an isomorphism in general (the inverse isn't continuous unless `X` is sequential).

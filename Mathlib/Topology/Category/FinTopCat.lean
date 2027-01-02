@@ -86,6 +86,6 @@ scoped instance (X : FintypeCat) : DiscreteTopology X := ⟨rfl⟩
 This is a scoped instance. -/
 scoped instance : HasForget₂ FintypeCat TopCat where
   forget₂.obj X := ↧X
-  forget₂.map f := TopCat.ofHom ⟨f, continuous_of_discreteTopology⟩
+  forget₂.map f := ⇓⟨f, continuous_of_discreteTopology⟩
 
 end FintypeCatDiscrete

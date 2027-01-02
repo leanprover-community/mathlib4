@@ -114,8 +114,7 @@ def baseChangeCompactNhdsByProperPreimage (K : Compacts Y) (L : K.compactNhds) :
     (properPreimage proper_f K).compactNhds :=
   ⟨properPreimage proper_f L, by
     obtain ⟨U, hU1, hU2⟩ := exists_open_set_nhds_of_compactsNhds L
-    exact (compactNhdsMkOfOpens _
-      ((Opens.map (TopCat.ofHom ( ContinuousMap.mk f proper_f.toContinuous))).obj U)
+    exact (compactNhdsMkOfOpens _ ((Opens.map ⇓(ContinuousMap.mk f proper_f.toContinuous)).obj U)
       (preimage_mono hU1) (preimage_mono hU2)).property⟩
 
 lemma baseChangeCompactNhdsByProperPreimage_mono (K : Compacts Y) :

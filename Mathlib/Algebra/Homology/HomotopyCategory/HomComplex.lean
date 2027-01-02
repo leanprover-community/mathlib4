@@ -566,7 +566,7 @@ In degree `n : ℤ`, it consists of the abelian group `HomComplex.Cochain F G n`
 @[implicit_reducible, simps! X d_hom_apply]
 def HomComplex : CochainComplex AddCommGrpCat ℤ where
   X i := ↧(Cochain F G i)
-  d i j := AddCommGrpCat.ofHom (δ_hom ℤ F G i j)
+  d i j := ⇓(δ_hom ℤ F G i j)
   shape _ _ hij := by ext; simp [δ_shape _ _ hij]
   d_comp_d' _ _ _ _ _ := by ext; simp [δ_δ]
 
@@ -725,14 +725,14 @@ variable (L n) in
 /-- `Cocycle K L n` is the kernel of the differential on `HomComplex K L`. -/
 def isKernel (hm : n + 1 = m) :
     IsLimit ((KernelFork.ofι (f := (HomComplex K L).d n m)
-      (AddCommGrpCat.ofHom (toCochainAddMonoidHom K L n))) (by cat_disch)) :=
+      ⇓(toCochainAddMonoidHom K L n)) (by cat_disch)) :=
   Fork.IsLimit.mk _
-    (fun s ↦ AddCommGrpCat.ofHom
-      { toFun x := ⟨s.ι x, by
-          rw [mem_iff _ _ hm]
-          congrm $s.condition x⟩
-        map_zero' := by cat_disch
-        map_add' _ _ := by cat_disch })
+    (fun s ↦
+      ⇓{ toFun x := ⟨s.ι x, by
+           rw [mem_iff _ _ hm]
+           congrm $s.condition x⟩
+         map_zero' := by cat_disch
+         map_add' _ _ := by cat_disch })
     (by cat_disch) (fun s l hl ↦ by ext : 3; simp [← hl])
 
 end Cocycle
@@ -963,7 +963,7 @@ in a `R`-linear category. In degree `n : ℤ`, it consists of the `R`-module
 @[simps! X d_hom_apply, implicit_reducible]
 def linearHomComplex : CochainComplex (ModuleCat R) ℤ where
   X i := ModuleCat.of R (Cochain F G i)
-  d i j := ModuleCat.ofHom (δ_hom R F G i j)
+  d i j := ⇓(δ_hom R F G i j)
   shape _ _ hij := by ext; simp [δ_shape _ _ hij]
   d_comp_d' _ _ _ _ _ := by ext; simp [δ_δ]
 
@@ -973,7 +973,7 @@ in the category of `R`-modules when the category is `R`-linear. -/
 @[no_expose]
 noncomputable def HomComplex.Cocycle.isKernel' (hm : n + 1 = m) :
     IsLimit (KernelFork.ofι (f := (linearHomComplex R K L).d n m)
-      (ModuleCat.ofHom (Cocycle.toCochainLinearMap R K L _)) (by cat_disch)) :=
+      ⇓(Cocycle.toCochainLinearMap R K L _) (by cat_disch)) :=
   isLimitOfReflects (forget₂ _ (AddCommGrpCat.{v}))
     ((KernelFork.isLimitMapConeEquiv ..).invFun (Cocycle.isKernel K L n m hm))
 

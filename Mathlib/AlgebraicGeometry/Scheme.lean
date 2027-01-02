@@ -442,7 +442,7 @@ theorem inv_appTop {X Y : Scheme} (f : X ⟶ Y) [IsIso f] :
 
 /-- Copies a morphism with a different underlying map -/
 def copyBase {X Y : Scheme} (f : X.Hom Y) (g : X → Y) (h : f.base = g) : X ⟶ Y where
-  base := TopCat.ofHom ⟨g, by rw [← h]; fun_prop⟩
+  base := ⇓⟨g, by rw [← h]; fun_prop⟩
   c := f.c ≫ (TopCat.Presheaf.pushforwardEq (by subst h; rfl) _).hom
   prop x := by
     subst h
@@ -486,7 +486,7 @@ theorem Spec.map_comp {R S T : CommRingCat} (f : R ⟶ S) (g : S ⟶ T) :
 /-- The map of `Spec` functors induced by an `algebraMap`. -/
 protected noncomputable abbrev Spec.algebraMap (R : Type u) [CommRing R] (A : Type u) [CommRing A]
     [Algebra R A] : Spec ↧A ⟶ Spec ↧R :=
-  map <| CommRingCat.ofHom <| algebraMap R A
+  map ⇓(algebraMap R A)
 
 /-- The spectrum, as a contravariant functor from commutative rings to schemes. -/
 @[simps, implicit_reducible]
@@ -616,7 +616,7 @@ lemma ΓSpecIso_inv_naturality {R S : CommRingCat.{u}} (f : R ⟶ S) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 -- This is not marked simp to respect the abstraction
-lemma ΓSpecIso_inv : (ΓSpecIso R).inv = CommRingCat.ofHom (algebraMap _ _) := rfl
+lemma ΓSpecIso_inv : (ΓSpecIso R).inv = ⇓(algebraMap _ _) := rfl
 
 lemma toOpen_eq (U) :
     CommRingCat.ofHom (algebraMap R <| (Spec.structureSheaf R).presheaf.obj (.op U)) =

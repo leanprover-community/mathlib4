@@ -56,7 +56,7 @@ this is the chain map sending `∑ aᵢ·gᵢ : Gⁿ →₀ A` to `∑ φ(aᵢ)�
 @[simps! -isSimp f f_hom]
 noncomputable def chainsMap :
     inhomogeneousChains A ⟶ inhomogeneousChains B where
-  f i := ModuleCat.ofHom <| mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k (f ∘ ·)
+  f i := ⇓(mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k (f ∘ ·))
   comm' i j (hij : _ = _) := by
     subst hij
     ext
@@ -69,9 +69,8 @@ lemma chainsMap_congr {f g : G →* H} {φ : A ⟶ res f B} {ψ : A ⟶ res g B}
   subst hfg; congr; ext; simp [hφψ]
 
 @[reassoc (attr := simp)]
-lemma lsingle_comp_chainsMap_f (n : ℕ) (x : Fin n → G) :
-    ModuleCat.ofHom (lsingle x) ≫ (chainsMap f φ).f n =
-      ModuleCat.ofHom (lsingle (f ∘ x) ∘ₗ φ.hom.toLinearMap) := by
+lemma lsingle_comp_chainsMap_f (n : ℕ) (x : Fin n → G) : ⇓(lsingle x) ≫ (chainsMap f φ).f n =
+    ⇓(lsingle (f ∘ x) ∘ₗ φ.hom.toLinearMap) := by
   ext
   simp [chainsMap_f]
 
@@ -203,21 +202,20 @@ noncomputable def mapIso (e : G ≃* H) (e' : A.V ≃ₗ[k] B.V)
 /-- Given a group homomorphism `f : G →* H` and a representation morphism `φ : A ⟶ Res(f)(B)`,
 this is the induced map sending `∑ aᵢ·gᵢ : G →₀ A` to `∑ φ(aᵢ)·f(gᵢ) : H →₀ B`. -/
 noncomputable abbrev chainsMap₁ : ModuleCat.of k (G →₀ A) ⟶ ModuleCat.of k (H →₀ B) :=
-  ModuleCat.ofHom <| mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k f
+  ⇓(mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k f)
 
 /-- Given a group homomorphism `f : G →* H` and a representation morphism `φ : A ⟶ Res(f)(B)`,
 this is the induced map sending `∑ aᵢ·(gᵢ₁, gᵢ₂) : G × G →₀ A` to
 `∑ φ(aᵢ)·(f(gᵢ₁), f(gᵢ₂)) : H × H →₀ B`. -/
 noncomputable abbrev chainsMap₂ : ModuleCat.of k (G × G →₀ A) ⟶ ModuleCat.of k (H × H →₀ B) :=
-  ModuleCat.ofHom <| mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k (Prod.map f f)
+  ⇓(mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k (Prod.map f f))
 
 /-- Given a group homomorphism `f : G →* H` and a representation morphism `φ : A ⟶ Res(f)(B)`,
 this is the induced map sending `∑ aᵢ·(gᵢ₁, gᵢ₂, gᵢ₃) : G × G × G →₀ A` to
 `∑ φ(aᵢ)·(f(gᵢ₁), f(gᵢ₂), f(gᵢ₃)) : H × H × H →₀ B`. -/
 noncomputable abbrev chainsMap₃ :
     ModuleCat.of k (G × G × G →₀ A) ⟶ ModuleCat.of k (H × H × H →₀ B) :=
-  ModuleCat.ofHom <| mapRange.linearMap φ.hom.toLinearMap ∘ₗ
-    lmapDomain A k (Prod.map f (Prod.map f f))
+  ⇓(mapRange.linearMap φ.hom.toLinearMap ∘ₗ lmapDomain A k (Prod.map f (Prod.map f f)))
 
 @[reassoc (attr := simp), elementwise (attr := simp)]
 lemma chainsMap_f_0_comp_chainsIso₀ :

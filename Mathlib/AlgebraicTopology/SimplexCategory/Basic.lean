@@ -534,7 +534,7 @@ of `NonemptyFinLinOrd` -/
 @[simps obj map]
 def skeletalFunctor : SimplexCategory ⥤ NonemptyFinLinOrd where
   obj a := ↧(Fin (a.len + 1))
-  map f := NonemptyFinLinOrd.ofHom f.toOrderHom
+  map f := ⇓f.toOrderHom
 
 theorem skeletalFunctor.coe_map {Δ₁ Δ₂ : SimplexCategory} (f : Δ₁ ⟶ Δ₂) :
     ↑(skeletalFunctor.map f).hom.hom = f.toOrderHom :=
@@ -566,8 +566,8 @@ instance : skeletalFunctor.EssSurj where
         let f := monoEquivOfFin X aux
         have hf := (Finset.univ.orderEmbOfFin aux).strictMono
         refine
-          { hom := InducedCategory.homMk (LinOrd.ofHom ⟨f, hf.monotone⟩)
-            inv := InducedCategory.homMk (LinOrd.ofHom ⟨f.symm, ?_⟩)
+          { hom := InducedCategory.homMk ⇓⟨f, hf.monotone⟩
+            inv := InducedCategory.homMk ⇓⟨f.symm, ?_⟩
             hom_inv_id := by ext; apply f.symm_apply_apply
             inv_hom_id := by ext; apply f.apply_symm_apply }
         intro i j h

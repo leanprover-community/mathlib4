@@ -115,6 +115,16 @@ abbrev Hom.hom {X Y : MonCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Monoid X] [Monoid Y] (f : X →* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := MonCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddMonCat.ofHom f` as `⇓f`. -/
+@[app_delab AddMonCat.ofHom]
+meta def _root_.AddMonCat.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `MonCat.ofHom f` as `⇓f`. -/
+@[app_delab MonCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 @[to_additive /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/]
 def Hom.Simps.hom (X Y : MonCat.{u}) (f : Hom X Y) :=
@@ -221,8 +231,7 @@ lemma mul_of {A : Type*} [Monoid A] (a b : A) :
   /-- Universe lift functor for additive monoids. -/]
 def uliftFunctor : MonCat.{v} ⥤ MonCat.{max v u} where
   obj X := ↧(ULift.{u, v} X)
-  map {_ _} f := MonCat.ofHom <|
-    MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom
+  map {_ _} f := ⇓(MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom)
   map_id X := by rfl
   map_comp {X Y Z} f g := by rfl
 
@@ -311,6 +320,16 @@ abbrev Hom.hom {X Y : CommMonCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [CommMonoid X] [CommMonoid Y] (f : X →* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := CommMonCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddCommMonCat.ofHom f` as `⇓f`. -/
+@[app_delab AddCommMonCat.ofHom]
+meta def _root_.AddCommMonCat.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommMonCat.ofHom f` as `⇓f`. -/
+@[app_delab CommMonCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 @[to_additive /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/]
 def Hom.Simps.hom (X Y : CommMonCat.{u}) (f : Hom X Y) :=
@@ -393,9 +412,8 @@ theorem coe_of (R : Type u) [CommMonoid R] : (CommMonCat.of R : Type u) = R :=
 
 @[to_additive hasForgetToAddMonCat]
 instance hasForgetToMonCat : HasForget₂ CommMonCat MonCat where
-  forget₂ :=
-    { obj R := ↧R
-      map f := MonCat.ofHom f.hom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom
 
 @[to_additive (attr := simp)] lemma coe_forget₂_obj (X : CommMonCat) :
     ((forget₂ CommMonCat MonCat).obj X : Type _) = X := rfl
@@ -406,7 +424,7 @@ instance hasForgetToMonCat : HasForget₂ CommMonCat MonCat where
 
 @[to_additive (attr := simp)] lemma forget₂_map_ofHom {X Y : Type u} [CommMonoid X] [CommMonoid Y]
     (f : X →* Y) :
-    (forget₂ CommMonCat MonCat).map (ofHom f) = MonCat.ofHom f := rfl
+    (forget₂ CommMonCat MonCat).map (ofHom f) = ⇓f := rfl
 
 /-- The forgetful functor from `CommMonCat` to `MonCat` is fully faithful. -/
 @[to_additive fullyFaithfulForgetToAddMonCat
@@ -426,8 +444,7 @@ instance : Coe CommMonCat.{u} MonCat.{u} where coe := (forget₂ CommMonCat MonC
   /-- Universe lift functor for additive commutative monoids. -/]
 def uliftFunctor : CommMonCat.{v} ⥤ CommMonCat.{max v u} where
   obj X := ↧(ULift.{u, v} X)
-  map {_ _} f := CommMonCat.ofHom <|
-    MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom
+  map {_ _} f := ⇓(MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom)
   map_id X := by rfl
   map_comp {X Y Z} f g := by rfl
 
@@ -444,8 +461,8 @@ variable [Monoid X] [Monoid Y]
       /-- Build an isomorphism in the category `AddMonCat` from
 an `AddEquiv` between `AddMonoid`s. -/]
 def MulEquiv.toMonCatIso (e : X ≃* Y) : MonCat.of X ≅ MonCat.of Y where
-  hom := MonCat.ofHom e.toMonoidHom
-  inv := MonCat.ofHom e.symm.toMonoidHom
+  hom := ⇓e.toMonoidHom
+  inv := ⇓e.symm.toMonoidHom
 
 end
 
@@ -457,8 +474,8 @@ variable [CommMonoid X] [CommMonoid Y]
 @[to_additive (attr := simps) AddEquiv.toAddCommMonCatIso /-- Build an isomorphism in the category
 `AddCommMonCat` from an `AddEquiv` between `AddCommMonoid`s. -/]
 def MulEquiv.toCommMonCatIso (e : X ≃* Y) : CommMonCat.of X ≅ CommMonCat.of Y where
-  hom := CommMonCat.ofHom e.toMonoidHom
-  inv := CommMonCat.ofHom e.symm.toMonoidHom
+  hom := ⇓e.toMonoidHom
+  inv := ⇓e.symm.toMonoidHom
 
 end
 
@@ -526,7 +543,7 @@ example : (forget₂ CommMonCat MonCat).ReflectsIsomorphisms := inferInstance
 /-- The equivalence between `AddMonCat` and `MonCat`. -/
 @[simps]
 def AddMonCat.equivalence : AddMonCat ≌ MonCat where
-  functor := { obj X := ↧(Multiplicative X), map f := MonCat.ofHom f.hom.toMultiplicative }
+  functor := { obj X := ↧(Multiplicative X), map f := ⇓f.hom.toMultiplicative }
   inverse := { obj X := ↧(Additive X), map f := ofHom f.hom.toAdditive }
   unitIso := Iso.refl _
   counitIso := Iso.refl _
@@ -534,7 +551,7 @@ def AddMonCat.equivalence : AddMonCat ≌ MonCat where
 /-- The equivalence between `AddCommMonCat` and `CommMonCat`. -/
 @[simps]
 def AddCommMonCat.equivalence : AddCommMonCat ≌ CommMonCat where
-  functor := { obj X := ↧(Multiplicative X), map f := CommMonCat.ofHom f.hom.toMultiplicative }
+  functor := { obj X := ↧(Multiplicative X), map f := ⇓f.hom.toMultiplicative }
   inverse := { obj X := ↧(Additive X), map f := ofHom f.hom.toAdditive }
   unitIso := Iso.refl _
   counitIso := Iso.refl _

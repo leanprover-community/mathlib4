@@ -158,7 +158,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 by pre-composing with `f`. -/
 @[simps! -isSimp hom_app_hom]
 def ContMDiff.smoothSheafHom (f : M → P) (hf : ContMDiff IM IP ∞ f) :
-    smoothSheaf IP I P N ⟶ (TopCat.Sheaf.pushforward _ (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
+    smoothSheaf IP I P N ⟶ (TopCat.Sheaf.pushforward _ ⇓⟨f, hf.continuous⟩).obj
       (smoothSheaf IM I M N) where
   hom.app U := ↾fun g ↦ ⟨g ∘ Set.restrictPreimage _ f, by
     apply ContMDiff.comp (I' := IP) g.property
@@ -182,8 +182,7 @@ noncomputable instance (U : (Opens (TopCat.of M))ᵒᵖ) :
 as a presheaf of additive groups. -/]
 noncomputable def smoothPresheafGroup : TopCat.Presheaf GrpCat.{u} ↧M :=
   { obj := fun U ↦ ↧((smoothSheaf IM I M G).presheaf.obj U)
-    map := fun h ↦ GrpCat.ofHom <|
-      ContMDiffMap.restrictMonoidHom IM I G <| CategoryTheory.leOfHom h.unop
+    map := fun h ↦ ⇓(ContMDiffMap.restrictMonoidHom IM I G <| CategoryTheory.leOfHom h.unop)
     map_id := fun _ ↦ rfl
     map_comp := fun _ _ ↦ rfl }
 
@@ -213,8 +212,7 @@ presheaf of abelian groups. -/
 group, as a presheaf of additive abelian groups. -/]
 noncomputable def smoothPresheafCommGroup : TopCat.Presheaf CommGrpCat.{u} ↧M :=
   { obj := fun U ↦ ↧((smoothSheaf IM I M A).presheaf.obj U)
-    map := fun h ↦ CommGrpCat.ofHom <|
-      ContMDiffMap.restrictMonoidHom IM I A <| CategoryTheory.leOfHom h.unop
+    map := fun h ↦ ⇓(ContMDiffMap.restrictMonoidHom IM I A <| CategoryTheory.leOfHom h.unop)
     map_id := fun _ ↦ rfl
     map_comp := fun _ _ ↦ rfl }
 
@@ -239,7 +237,7 @@ groups `A`, `A'`, the 'left-composition-by-`φ`' morphism of sheaves from
 noncomputable def smoothSheafCommGroup.compLeft (φ : A →* A') (hφ : CMDiff ∞ φ) :
     smoothSheafCommGroup IM I M A ⟶ smoothSheafCommGroup IM I' M A' :=
   CategoryTheory.ObjectProperty.homMk
-  { app := fun _ ↦ CommGrpCat.ofHom <| ContMDiffMap.compLeftMonoidHom _ _ φ hφ
+  { app := fun _ ↦ ⇓(ContMDiffMap.compLeftMonoidHom _ _ φ hφ)
     naturality := fun _ _ _ ↦ rfl }
 
 end CommLieGroup
@@ -255,8 +253,7 @@ instance (U : (Opens (TopCat.of M))ᵒᵖ) : Ring ((smoothSheaf IM I M R).preshe
 of rings. -/
 def smoothPresheafRing : TopCat.Presheaf RingCat.{u} ↧M :=
   { obj := fun U ↦ ↧((smoothSheaf IM I M R).presheaf.obj U)
-    map := fun h ↦ RingCat.ofHom <|
-      ContMDiffMap.restrictRingHom IM I R <| CategoryTheory.leOfHom h.unop
+    map := fun h ↦ ⇓(ContMDiffMap.restrictRingHom IM I R <| CategoryTheory.leOfHom h.unop)
     map_id := fun _ ↦ rfl
     map_comp := fun _ _ ↦ rfl }
 
@@ -281,8 +278,7 @@ instance (U : (Opens (TopCat.of M))ᵒᵖ) : CommRing ((smoothSheaf IM I M R).pr
 presheaf of commutative rings. -/
 def smoothPresheafCommRing : TopCat.Presheaf CommRingCat.{u} ↧M :=
   { obj := fun U ↦ ↧((smoothSheaf IM I M R).presheaf.obj U)
-    map := fun h ↦ CommRingCat.ofHom <|
-      ContMDiffMap.restrictRingHom IM I R <| CategoryTheory.leOfHom h.unop
+    map := fun h ↦ ⇓(ContMDiffMap.restrictRingHom IM I R <| CategoryTheory.leOfHom h.unop)
     map_id := fun _ ↦ rfl
     map_comp := fun _ _ ↦ rfl }
 
@@ -335,7 +331,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 `x : M`, the evaluation-at-`x` map to `R` from smooth functions from  `U` to `R`. -/
 def smoothSheafCommRing.evalAt (x : TopCat.of M) (U : OpenNhds x) :
     (smoothSheafCommRing IM I M R).presheaf.obj (Opposite.op U.val) ⟶ ↧R :=
-  CommRingCat.ofHom (ContMDiffMap.evalRingHom ⟨x, U.property⟩)
+  ⇓(ContMDiffMap.evalRingHom ⟨x, U.property⟩)
 
 /-- Canonical ring homomorphism from the stalk of `smoothSheafCommRing IM I M R` at `x` to `R`,
 given by evaluating sections at `x`, considered as a morphism in the category of commutative rings.
@@ -408,14 +404,13 @@ variable {IM I M R}
 by pre-composing with `f`. -/
 @[simps! -isSimp hom_app_hom_apply]
 def ContMDiff.smoothSheafCommRingHom (f : M → P) (hf : ContMDiff IM IP ∞ f) :
-    smoothSheafCommRing IP I P R ⟶
-      (TopCat.Sheaf.pushforward _ (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
-        (smoothSheafCommRing IM I M R) where
-  hom.app U := CommRingCat.ofHom
-    { toFun := (hf.smoothSheafHom _ _ f).hom.app U
-      map_one' := rfl
-      map_mul' _ _ := rfl
-      map_zero' := rfl
-      map_add' _ _ := rfl }
+    smoothSheafCommRing IP I P R ⟶ (TopCat.Sheaf.pushforward _ ⇓⟨f, hf.continuous⟩).obj
+      (smoothSheafCommRing IM I M R) where
+  hom.app U :=
+    ⇓{ toFun := (hf.smoothSheafHom _ _ f).hom.app U
+       map_one' := rfl
+       map_mul' _ _ := rfl
+       map_zero' := rfl
+       map_add' _ _ := rfl }
 
 end SmoothCommRing

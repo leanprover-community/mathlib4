@@ -70,7 +70,7 @@ section Initial
 /-- The map from the empty scheme. -/
 @[simps]
 def Scheme.emptyTo (X : Scheme.{u}) : ∅ ⟶ X :=
-  ⟨{  base := TopCat.ofHom ⟨fun x => PEmpty.elim x, by fun_prop⟩
+  ⟨{  base := ⇓⟨fun x => PEmpty.elim x, by fun_prop⟩
       c := { app := fun _ => CommRingCat.punitIsTerminal.from _ } }, fun x => PEmpty.elim x⟩
 
 @[ext]
@@ -488,18 +488,13 @@ variable (R S : Type u) [CommRing R] [CommRing S]
 This is an isomorphism as witnessed by an `IsIso` instance provided below. -/
 noncomputable
 def coprodSpec : Spec ↧R ⨿ Spec ↧S ⟶ Spec ↧(R × S) :=
-  coprod.desc (Spec.map (CommRingCat.ofHom <| RingHom.fst _ _))
-    (Spec.map (CommRingCat.ofHom <| RingHom.snd _ _))
+  coprod.desc (Spec.map ⇓(.fst _ _)) (Spec.map ⇓(.snd _ _))
 
 @[simp, reassoc]
-lemma coprodSpec_inl : coprod.inl ≫ coprodSpec R S =
-    Spec.map (CommRingCat.ofHom <| RingHom.fst R S) :=
-  coprod.inl_desc _ _
+lemma coprodSpec_inl : coprod.inl ≫ coprodSpec R S = Spec.map ⇓(.fst R S) := coprod.inl_desc ..
 
 @[simp, reassoc]
-lemma coprodSpec_inr : coprod.inr ≫ coprodSpec R S =
-    Spec.map (CommRingCat.ofHom <| RingHom.snd R S) :=
-  coprod.inr_desc _ _
+lemma coprodSpec_inr : coprod.inr ≫ coprodSpec R S = Spec.map ⇓(.snd R S) := coprod.inr_desc ..
 
 lemma coprodSpec_coprodMk (x) :
     coprodSpec R S (coprodMk _ _ x) = (PrimeSpectrum.primeSpectrumProd R S).symm x := by
@@ -525,16 +520,14 @@ lemma isIso_stalkMap_coprodSpec (x) :
       Scheme.Hom.stalkMap_congr_hom _ (Spec.map _) (coprodSpec_inl R S)] at this
     rw [coprodMk_inl, ← this]
     let := (RingHom.fst R S).toAlgebra
-    have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (RingHom.fst R S))) :=
-      IsOpenImmersion.of_isLocalization (1, 0)
+    have : IsOpenImmersion (Spec.map ⇓(.fst R S)) := .of_isLocalization (1, 0)
     infer_instance
   · have := Scheme.Hom.stalkMap_comp coprod.inr (coprodSpec R S) x
     rw [← IsIso.comp_inv_eq,
       Scheme.Hom.stalkMap_congr_hom _ (Spec.map _) (coprodSpec_inr R S)] at this
     rw [coprodMk_inr, ← this]
     let := (RingHom.snd R S).toAlgebra
-    have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (RingHom.snd R S))) :=
-      IsOpenImmersion.of_isLocalization (0, 1)
+    have : IsOpenImmersion (Spec.map ⇓(.snd R S)) := IsOpenImmersion.of_isLocalization (0, 1)
     infer_instance
 
 instance : IsIso (coprodSpec R S) := by
@@ -582,15 +575,15 @@ instance {J : Type*} [Finite J] : PreservesColimitsOfShape (Discrete J) Scheme.S
 This is an isomorphism when the product is finite. -/
 noncomputable
 def sigmaSpec (R : ι → CommRingCat) : (∐ fun i ↦ Spec (R i)) ⟶ Spec (.of <| Π i, R i) :=
-  Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (Pi.evalRingHom _ i)))
+  Sigma.desc (fun i ↦ Spec.map ⇓(Pi.evalRingHom _ i))
 
 @[reassoc (attr := simp)]
 lemma ι_sigmaSpec (R : ι → CommRingCat) (i) :
-    Sigma.ι _ i ≫ sigmaSpec R = Spec.map (CommRingCat.ofHom (Pi.evalRingHom _ i)) :=
+    Sigma.ι _ i ≫ sigmaSpec R = Spec.map ⇓(Pi.evalRingHom _ i) :=
   Sigma.ι_comp_desc _ _
 
 instance (i) (R : ι → Type _) [∀ i, CommRing (R i)] :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (Pi.evalRingHom (R ·) i))) := by
+    IsOpenImmersion (Spec.map ⇓(Pi.evalRingHom (R ·) i)) := by
   classical
   let := (Pi.evalRingHom R i).toAlgebra
   have : IsLocalization.Away (Function.update (β := R) 0 i 1) (R i) := by

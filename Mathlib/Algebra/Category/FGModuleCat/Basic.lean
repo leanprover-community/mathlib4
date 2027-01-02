@@ -107,6 +107,11 @@ abbrev ofHom {V W : Type v} [AddCommGroup V] [Module R V] [Module.Finite R V]
     (f : V →ₗ[R] W) : of R V ⟶ of R W :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FGModuleCat.ofHom f` as `⇓f`. -/
+@[app_delab FGModuleCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 @[ext] lemma hom_ext {V W : FGModuleCat.{v} R} {f g : V ⟶ W} (h : f.hom.hom = g.hom.hom) : f = g :=
   ObjectProperty.hom_ext _ (ModuleCat.hom_ext h)
@@ -171,8 +176,7 @@ instance : (forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)).Additive where
 instance : (forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)).Linear R where
 
 theorem Iso.conj_eq_conj {V W : FGModuleCat R} (i : V ≅ W) (f : End V) :
-    Iso.conj i f =
-      .of (FGModuleCat.ofHom (LinearEquiv.conj (isoToLinearEquiv i) f.asHom.hom.hom)) :=
+    Iso.conj i f = .of ⇓(LinearEquiv.conj (isoToLinearEquiv i) f.asHom.hom.hom) :=
   rfl
 
 theorem Iso.conj_hom_eq_conj {V W : FGModuleCat R} (i : V ≅ W) (f : End V) :

@@ -62,17 +62,16 @@ variable {X} {Y : CondensedSet} (f : X ⟶ Y)
 /-- The map part of the functor `CondensedSet ⥤ TopCat` -/
 @[simps!]
 def toTopCatMap : X.toTopCat ⟶ Y.toTopCat :=
-  TopCat.ofHom
-  { toFun := f.hom.app ⟨of PUnit⟩
-    continuous_toFun := by
-      rw [continuous_coinduced_dom]
-      apply continuous_sigma
-      intro ⟨S, x⟩
-      simp only [Function.comp_apply, coinducingCoprod]
-      rw [show (fun (a : S) ↦
-          f.hom.app ⟨of PUnit⟩ (X.obj.map ((of PUnit.{u + 1}).const a).op x)) = _
-        from funext fun a ↦ NatTrans.naturality_apply f.hom ((of PUnit.{u + 1}).const a).op x]
-      exact continuous_coinducingCoprod Y _ }
+  ⇓{ toFun := f.hom.app ⟨of PUnit⟩
+     continuous_toFun := by
+       rw [continuous_coinduced_dom]
+       apply continuous_sigma
+       intro ⟨S, x⟩
+       simp only [Function.comp_apply, coinducingCoprod]
+       rw [show (fun (a : S) ↦
+           f.hom.app ⟨of PUnit⟩ (X.obj.map ((of PUnit.{u + 1}).const a).op x)) = _
+         from funext fun a ↦ NatTrans.naturality_apply f.hom ((of PUnit.{u + 1}).const a).op x]
+       exact continuous_coinducingCoprod Y _ }
 
 end CondensedSet
 
@@ -88,11 +87,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The counit of the adjunction `condensedSetToTopCat ⊣ topCatToCondensedSet` -/
 @[simps!]
 noncomputable def topCatAdjunctionCounit (X : TopCat.{u + 1}) : X.toCondensedSet.toTopCat ⟶ X :=
-  TopCat.ofHom
-  { toFun x := x.toFun PUnit.unit
-    continuous_toFun := by
-      rw [continuous_coinduced_dom]
-      continuity }
+  ⇓{ toFun x := x.toFun PUnit.unit
+     continuous_toFun := by
+       rw [continuous_coinduced_dom]
+       continuity }
 
 /-- The counit of the adjunction `condensedSetToTopCat ⊣ topCatToCondensedSet` is always bijective,
 but not an isomorphism in general (the inverse isn't continuous unless `X` is compactly generated).

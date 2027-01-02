@@ -140,7 +140,7 @@ theorem GabrielPopescu.preservesInjectiveObjects (G : C) (hG : IsSeparator G) :
         apply MulOpposite.unop_injective
         ext
         exact hf)
-    obtain ⟨l, hl⟩ := exists_d_comp_eq_d hG B (ModuleCat.ofHom φ) inferInstance (ModuleCat.ofHom g)
+    obtain ⟨l, hl⟩ := exists_d_comp_eq_d hG B ⇓φ inferInstance ⇓g
     exact ⟨((preadditiveCoyonedaObj G).map l).hom ∘ₗ
       (Preadditive.homSelfLinearEquivEndMulOpposite G).symm.toLinearMap,
       fun f hf ↦ by simpa [d] using! Sigma.ι _ ⟨f, hf⟩ ≫= hl⟩

@@ -55,6 +55,11 @@ abbrev ofHom {X Y : Type u} [GroupWithZero X] [GroupWithZero Y]
     (f : MonoidWithZeroHom X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `GrpWithZero.ofHom f` as `⇓f`. -/
+@[app_delab GrpWithZero.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp]
 lemma hom_id {X : GrpWithZero} : ConcreteCategory.hom (𝟙 X : X ⟶ X) = MonoidWithZeroHom.id X := rfl
 
@@ -78,7 +83,7 @@ instance hasForgetToBipointed : HasForget₂ GrpWithZero Bipointed where
 instance hasForgetToMon : HasForget₂ GrpWithZero MonCat where
   forget₂ :=
       { obj := fun X => ↧X
-        map := fun f => MonCat.ofHom f.toMonoidHom }
+        map := fun f => ⇓f.toMonoidHom }
 
 /-- Constructs an isomorphism of groups with zero from a group isomorphism between them. -/
 @[simps]

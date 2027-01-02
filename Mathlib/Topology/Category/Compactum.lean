@@ -419,9 +419,9 @@ end Compactum
 /-- The functor from Compactum to CompHaus. -/
 def compactumToCompHaus : Compactum ⥤ CompHaus where
   obj X := { toTop := ↧X, prop := trivial }
-  map := fun f => CompHausLike.ofHom _
-    { toFun := f
-      continuous_toFun := Compactum.continuous_of_hom _ }
+  map := fun f =>
+    ⇓{ toFun := f
+       continuous_toFun := Compactum.continuous_of_hom _ }
 
 namespace compactumToCompHaus
 
@@ -442,19 +442,19 @@ instance faithful : compactumToCompHaus.Faithful where
 /-- This definition is used to prove essential surjectivity of `compactumToCompHaus`. -/
 noncomputable def isoOfTopologicalSpace {D : CompHaus} :
     compactumToCompHaus.obj (Compactum.ofTopologicalSpace D) ≅ D where
-  hom := CompHausLike.ofHom _
-    { toFun := id
-      continuous_toFun :=
-        continuous_def.2 fun _ h => by
-          rw [isOpen_iff_ultrafilter'] at h
-          exact h }
-  inv := CompHausLike.ofHom _
-    { toFun := id
-      continuous_toFun :=
-        continuous_def.2 fun _ h1 => by
-          rw [isOpen_iff_ultrafilter']
-          intro _ h2
-          exact h1 _ h2 }
+  hom :=
+    ⇓{ toFun := id
+       continuous_toFun :=
+         continuous_def.2 fun _ h => by
+           rw [isOpen_iff_ultrafilter'] at h
+           exact h }
+  inv :=
+    ⇓{ toFun := id
+       continuous_toFun :=
+         continuous_def.2 fun _ h1 => by
+           rw [isOpen_iff_ultrafilter']
+           intro _ h2
+           exact h1 _ h2 }
 
 /-- The functor `compactumToCompHaus` is essentially surjective. -/
 instance essSurj : compactumToCompHaus.EssSurj :=

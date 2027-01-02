@@ -66,6 +66,11 @@ abbrev ofHom {X Y : Type u} [Nonempty X] [LinearOrder X] [Fintype X]
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := NonemptyFinLinOrd) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `NonemptyFinLinOrd.ofHom f` as `⇓f`. -/
+@[app_delab NonemptyFinLinOrd.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp]
 lemma hom_hom_id {X : NonemptyFinLinOrd} : (𝟙 X : X ⟶ X).hom.hom = OrderHom.id := rfl
 
@@ -102,7 +107,7 @@ instance hasForgetToLinOrd : HasForget₂ NonemptyFinLinOrd LinOrd :=
 
 instance hasForgetToFinPartOrd : HasForget₂ NonemptyFinLinOrd FinPartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := FinPartOrd.ofHom f.hom.hom
+  forget₂.map f := ⇓f.hom.hom
 
 /-- Constructs an equivalence between nonempty finite linear orders from an order isomorphism
 between them. -/
@@ -227,8 +232,8 @@ theorem nonemptyFinLinOrd_dual_comp_forget_to_linOrd :
 def nonemptyFinLinOrdDualCompForgetToFinPartOrd :
     NonemptyFinLinOrd.dual ⋙ forget₂ NonemptyFinLinOrd FinPartOrd ≅
       forget₂ NonemptyFinLinOrd FinPartOrd ⋙ FinPartOrd.dual where
-  hom.app X := FinPartOrd.ofHom OrderHom.id
-  inv.app X := FinPartOrd.ofHom OrderHom.id
+  hom.app X := ⇓.id
+  inv.app X := ⇓.id
 
 /-- The generating arrow `i ⟶ i+1` in the category `Fin n` -/
 def Fin.homSucc {n} (i : Fin n) : i.castSucc ⟶ i.succ := homOfLE (Fin.castSucc_le_succ i)

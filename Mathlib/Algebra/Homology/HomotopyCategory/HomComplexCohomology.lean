@@ -229,8 +229,8 @@ def leftHomologyData' (hm : n + 1 = m) (hp : m + 1 = p) :
     ((HomComplex K L).sc' n m p).LeftHomologyData where
   K := ↧(Cocycle K L m)
   H := ↧(CohomologyClass K L m)
-  i := AddCommGrpCat.ofHom (Cocycle.toCochainAddMonoidHom K L m)
-  π := AddCommGrpCat.ofHom (CohomologyClass.mkAddMonoidHom K L m)
+  i := ⇓(Cocycle.toCochainAddMonoidHom K L m)
+  π := ⇓(CohomologyClass.mkAddMonoidHom K L m)
   wi := by cat_disch
   hi := Cocycle.isKernel K L _ _ hp
   wπ := by
@@ -240,7 +240,7 @@ def leftHomologyData' (hm : n + 1 = m) (hp : m + 1 = p) :
     exact ⟨n, hm, x, rfl⟩
   hπ :=
     Cofork.IsColimit.mk _
-      (fun s ↦ AddCommGrpCat.ofHom (CohomologyClass.descAddMonoidHom s.π.hom
+      (fun s ↦ ⇓(CohomologyClass.descAddMonoidHom s.π.hom
         (by
           rintro ⟨_, _⟩ ⟨q, hq, y, rfl⟩
           obtain rfl : n = q := by lia
@@ -273,8 +273,8 @@ noncomputable def linearLeftHomologyData' [Linear R C] (hm : n + 1 = m) (hp : m 
     ((linearHomComplex R K L).sc' n m p).LeftHomologyData where
   K := ModuleCat.of R (Cocycle K L m)
   H := ModuleCat.of R (CohomologyClass K L m)
-  i := ModuleCat.ofHom (Cocycle.toCochainLinearMap R K L m)
-  π := ModuleCat.ofHom (CohomologyClass.mkLinearMap R K L m)
+  i := ⇓(Cocycle.toCochainLinearMap R K L m)
+  π := ⇓(CohomologyClass.mkLinearMap R K L m)
   wi := by cat_disch
   hi := Cocycle.isKernel' R K L _ _ hp
   wπ := by

@@ -64,6 +64,11 @@ abbrev ofHom {M N : Type u} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N
     (f : NormedAddGroupHom M N) : of M ⟶ of N :=
   ConcreteCategory.ofHom (C := SemiNormedGrp) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `SemiNormedGrp.ofHom f` as `⇓f`. -/
+@[app_delab SemiNormedGrp.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (M N : SemiNormedGrp.{u}) (f : Hom M N) :=
   f.hom
@@ -343,7 +348,7 @@ def mkIso {M N : SemiNormedGrp} (f : M ≅ N) (i : f.hom.hom.NormNoninc) (i' : f
 instance : HasForget₂ SemiNormedGrp₁ SemiNormedGrp where
   forget₂ :=
     { obj := fun X => ↧X
-      map := fun f => SemiNormedGrp.ofHom f.hom' }
+      map := fun f => ⇓f.hom' }
 
 theorem coe_of (V : Type u) [SeminormedAddCommGroup V] : (SemiNormedGrp₁.of V : Type u) = V :=
   rfl

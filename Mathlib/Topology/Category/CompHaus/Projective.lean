@@ -46,7 +46,7 @@ instance projective_ultrafilter (X : Type*) : Projective (of <| Ultrafilter X) w
     let t : X → Y := g' ∘ f ∘ (pure : X → Ultrafilter X)
     let h : Ultrafilter X → Y := Ultrafilter.extend t
     have hh : Continuous h := continuous_ultrafilter_extend _
-    use CompHausLike.ofHom _ ⟨h, hh⟩
+    use ⇓⟨h, hh⟩
     apply ConcreteCategory.coe_ext
     have : g.hom ∘ g' = id := hg'.comp_eq_id
     convert!
@@ -62,7 +62,7 @@ instance projective_ultrafilter (X : Type*) : Projective (of <| Ultrafilter X) w
   the natural map `Ultrafilter X → X` is a projective presentation. -/
 def projectivePresentation (X : CompHaus) : ProjectivePresentation X where
   p := of <| Ultrafilter X
-  f := CompHausLike.ofHom _ ⟨_, continuous_ultrafilter_extend id⟩
+  f := ⇓⟨_, continuous_ultrafilter_extend id⟩
   projective := CompHaus.projective_ultrafilter X
   epi :=
     ConcreteCategory.epi_of_surjective _ fun x =>

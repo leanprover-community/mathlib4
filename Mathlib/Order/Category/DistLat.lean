@@ -73,6 +73,11 @@ abbrev ofHom {X Y : Type u} [DistribLattice X] [DistribLattice Y] (f : LatticeHo
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := DistLat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `DistLat.ofHom f` as `⇓f`. -/
+@[app_delab DistLat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : DistLat.{u}) (f : Hom X Y) :=
@@ -147,7 +152,7 @@ lemma hom_inv_apply {X Y : DistLat} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s 
 
 instance hasForgetToLat : HasForget₂ DistLat Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 /-- Constructs an equivalence between distributive lattices from an order isomorphism between them.
 -/

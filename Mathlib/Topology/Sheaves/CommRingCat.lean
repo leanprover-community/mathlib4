@@ -84,7 +84,7 @@ variable {F : X.Presheaf CommRingCat.{w}} (G : F.SubmonoidPresheaf)
 /-- The localization of a presheaf of `CommRing`s with respect to a `SubmonoidPresheaf`. -/
 protected noncomputable def SubmonoidPresheaf.localizationPresheaf : X.Presheaf CommRingCat where
   obj U := ↧(Localization (G.obj U))
-  map {_ _} i := CommRingCat.ofHom <| IsLocalization.map _ (F.map i).hom (G.map i)
+  map {_ _} i := ⇓(IsLocalization.map _ (F.map i).hom (G.map i))
   map_id U := by
     simp_rw [F.map_id]
     ext x
@@ -106,7 +106,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The map into the localization presheaf. -/
 @[simps app]
 def SubmonoidPresheaf.toLocalizationPresheaf : F ⟶ G.localizationPresheaf where
-  app U := CommRingCat.ofHom <| algebraMap (F.obj U) (Localization <| G.obj U)
+  app U := ⇓(algebraMap (F.obj U) (Localization <| G.obj U))
   naturality {_ _} i := CommRingCat.hom_ext (IsLocalization.map_comp (G.map i)).symm
 
 instance epi_toLocalizationPresheaf : Epi G.toLocalizationPresheaf :=
@@ -215,22 +215,22 @@ namespace continuousFunctions
 
 /-- Pulling back functions into a topological ring along a continuous map is a ring homomorphism. -/
 def pullback {X Y : TopCatᵒᵖ} (f : X ⟶ Y) (R : TopCommRingCat) :
-    continuousFunctions X R ⟶ continuousFunctions Y R := CommRingCat.ofHom
-  { toFun g := f.unop ≫ g
-    map_one' := rfl
-    map_zero' := rfl
-    map_add' := by cat_disch
-    map_mul' := by cat_disch }
+    continuousFunctions X R ⟶ continuousFunctions Y R :=
+  ⇓{ toFun g := f.unop ≫ g
+     map_one' := rfl
+     map_zero' := rfl
+     map_add' := by cat_disch
+     map_mul' := by cat_disch }
 
 /-- A homomorphism of topological rings can be postcomposed with functions from a source space `X`;
 this is a ring homomorphism (with respect to the pointwise ring operations on functions). -/
 def map (X : TopCat.{u}ᵒᵖ) {R S : TopCommRingCat.{u}} (φ : R ⟶ S) :
-    continuousFunctions X R ⟶ continuousFunctions X S := CommRingCat.ofHom
-  { toFun g := g ≫ (forget₂ TopCommRingCat TopCat).map φ
-    map_one' := by ext; exact φ.val.map_one
-    map_zero' := by ext; exact φ.val.map_zero
-    map_add' _ _ := by ext; exact φ.val.map_add _ _
-    map_mul' _ _ := by ext; exact φ.val.map_mul _ _ }
+    continuousFunctions X R ⟶ continuousFunctions X S :=
+  ⇓{ toFun g := g ≫ (forget₂ TopCommRingCat TopCat).map φ
+     map_one' := by ext; exact φ.val.map_one
+     map_zero' := by ext; exact φ.val.map_zero
+     map_add' _ _ := by ext; exact φ.val.map_add _ _
+     map_mul' _ _ := by ext; exact φ.val.map_mul _ _ }
 
 end continuousFunctions
 

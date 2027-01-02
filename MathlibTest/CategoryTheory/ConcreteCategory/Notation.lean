@@ -206,9 +206,6 @@ example := ⇓(RingHom.id ℤ)
 
 section Delab
 
-@[app_delab CommRingCat.ofHom] public meta def CommRingCat.delabOfHom' :=
-  CategoryTheory.delabOfHom
-
 /-- info: ⇓(RingHom.id ℤ) : ↧ℤ ⟶ ↧ℤ -/
 #guard_msgs in
 #check (⇓(RingHom.id ℤ) : (↧ℤ : CommRingCat) ⟶ ↧ℤ)
@@ -217,12 +214,43 @@ section Delab
 #guard_msgs in
 #check (⇓(RingHom.id ℤ) ≫ ⇓(RingHom.id ℤ) : (↧ℤ : CommRingCat) ⟶ ↧ℤ)
 
--- A category that has not opted in still prints using `.ofHom`.
-/--
-info: GrpCat.ofHom (MonoidHom.id (Multiplicative ℤ)) : ↧(Multiplicative ℤ) ⟶ ↧(Multiplicative ℤ)
--/
+/-- info: ⇓(MonoidHom.id (Multiplicative ℤ)) : ↧(Multiplicative ℤ) ⟶ ↧(Multiplicative ℤ) -/
 #guard_msgs in
 #check (⇓(MonoidHom.id _) : (↧(Multiplicative ℤ) : GrpCat) ⟶ ↧(Multiplicative ℤ))
+
+-- The parameterised case.
+/-- info: ⇓LinearMap.id : ↧ℤ ⟶ ↧ℤ -/
+#guard_msgs in
+#check (⇓(LinearMap.id : ℤ →ₗ[ℤ] ℤ) : (↧ℤ : ModuleCat ℤ) ⟶ ↧ℤ)
+
+-- A category that has not opted in still prints using `.ofHom`. We use a category local to this
+-- file, since every concrete category in Mathlib opts in.
+/-- The category of types and functions, as a category that does not opt into the `⇓`
+delaborator. -/
+structure OptOutHomCat where
+  /-- The underlying type. -/
+  carrier : Type
+
+instance : Category OptOutHomCat where
+  Hom X Y := X.carrier → Y.carrier
+  id _ := id
+  comp f g := g ∘ f
+
+/-- Bundle a function as a morphism in `OptOutHomCat`. -/
+def OptOutHomCat.ofHom {X Y : Type} (f : X → Y) :
+    (⟨X⟩ : OptOutHomCat) ⟶ ⟨Y⟩ := f
+
+/-- info: OptOutHomCat.ofHom id : { carrier := ℤ } ⟶ { carrier := ℤ } -/
+#guard_msgs in
+#check (⇓(id : ℤ → ℤ) : (⟨ℤ⟩ : OptOutHomCat) ⟶ ⟨ℤ⟩)
+
+-- ... unless it is opted in.
+@[app_delab OptOutHomCat.ofHom] public meta def OptOutHomCat.delabOfHom :=
+  CategoryTheory.delabOfHom
+
+/-- info: ⇓id : { carrier := ℤ } ⟶ { carrier := ℤ } -/
+#guard_msgs in
+#check (⇓(id : ℤ → ℤ) : (⟨ℤ⟩ : OptOutHomCat) ⟶ ⟨ℤ⟩)
 
 /--
 info: CommRingCat.ofHom (RingHom.id Int) : Quiver.Hom (CommRingCat.of Int) (CommRingCat.of Int)
