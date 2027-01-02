@@ -25,7 +25,7 @@ variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ
 lemma ENNReal.finStronglyMeasurable_of_measurable (hf : ∫⁻ x, f x ∂μ ≠ ∞)
     (hf_meas : Measurable f) :
     FinStronglyMeasurable f μ :=
-  ⟨SimpleFunc.eapprox f, measure_support_eapprox_lt_top hf_meas hf,
+  ⟨SimpleFunc.eapprox f, measure_support_eapprox_lt_top hf,
     SimpleFunc.tendsto_eapprox hf_meas⟩
 
 lemma ENNReal.aefinStronglyMeasurable_of_aemeasurable (hf : ∫⁻ x, f x ∂μ ≠ ∞)

@@ -824,6 +824,12 @@ of the set `{i k | k ≤ n ∧ i k ≤ f a}`, see `approx_apply` and `iSup_appro
 def approx (i : ℕ → β) (f : α → β) (n : ℕ) : α →ₛ β :=
   (Finset.range n).sup fun k => restrict (const α (i k)) { a : α | i k ≤ f a }
 
+lemma approx_le (i : ℕ → β) {f : α → β} (hf : 0 ≤ f) (n : ℕ) :
+    approx i f n ≤ f := by
+  classical
+  simp_all [Pi.le_def, approx, finset_sup_apply, restrict, apply_dite,
+    ite_apply, Set.indicator_apply, apply_ite]
+
 open scoped Classical in
 theorem approx_apply [TopologicalSpace β] [OrderClosedTopology β] [MeasurableSpace β]
     [OpensMeasurableSpace β] {i : ℕ → β} {f : α → β} {n : ℕ} (a : α) (hf : Measurable f) :
@@ -878,6 +884,9 @@ theorem ennrealRatEmbed_encode (q : ℚ) :
 /-- Approximate a function `α → ℝ≥0∞` by a sequence of simple functions. -/
 def eapprox : (α → ℝ≥0∞) → ℕ → α →ₛ ℝ≥0∞ :=
   approx ennrealRatEmbed
+
+lemma eapprox_le (f : α → ℝ≥0∞) (n : ℕ) : eapprox f n ≤ f :=
+  approx_le _ zero_le n
 
 theorem eapprox_lt_top (f : α → ℝ≥0∞) (n : ℕ) (a : α) : eapprox f n a < ∞ := by
   simp only [eapprox, approx, finset_sup_apply, restrict]
