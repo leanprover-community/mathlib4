@@ -28,6 +28,8 @@ and `t`.
 * `card_mul_le_card_mul`, `card_mul_le_card_mul'`: Double counting the edges of a bipartite graph
   from below and from above.
 * `card_mul_eq_card_mul`: Equality combination of the previous.
+* `double_counting_card_le_card`: When the lower and upper bounds on the number of edges agree,
+  compare the sizes of `s` and `t` directly.
 
 ## Implementation notes
 
@@ -185,6 +187,15 @@ theorem card_mul_eq_card_mul [∀ a b, Decidable (r a b)]
     (hn : ∀ b ∈ t, #(s.bipartiteBelow r b) = n) : #s * m = #t * n :=
   (card_mul_le_card_mul _ (fun a ha ↦ (hm a ha).ge) fun b hb ↦ (hn b hb).le).antisymm <|
     card_mul_le_card_mul' _ (fun a ha ↦ (hn a ha).ge) fun b hb ↦ (hm b hb).le
+
+/-- *Double counting* argument, cardinality version.
+
+Considering `r` as a bipartite graph, if every `a ∈ s` has at least `n ≠ 0` edges to `t` and every
+`b ∈ t` has at most `n` edges to `s`, then `s` is at most as big as `t`. -/
+theorem double_counting_card_le_card [DecidableRel r] (hn : n ≠ 0)
+    (hs : ∀ a ∈ s, n ≤ #(t.bipartiteAbove r a)) (ht : ∀ b ∈ t, #(s.bipartiteBelow r b) ≤ n) :
+    #s ≤ #t :=
+  Nat.le_of_mul_le_mul_right (card_mul_le_card_mul r hs ht) (Nat.pos_of_ne_zero hn)
 
 theorem card_le_card_of_forall_subsingleton (hs : ∀ a ∈ s, ∃ b, b ∈ t ∧ r a b)
     (ht : ∀ b ∈ t, ({ a ∈ s | r a b } : Set α).Subsingleton) : #s ≤ #t := by
