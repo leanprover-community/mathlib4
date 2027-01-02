@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import Mathlib.RingTheory.Adjoin.FG
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely generated subalgebras of a base change obtained from an element
 
@@ -24,7 +21,7 @@ set_option doc.verso.suggestions false
 
 public section
 
-open TensorProduct
+open scoped TensorProduct
 
 lemma exists_fg_and_mem_baseChange {R A B : Type*} [CommSemiring R]
     [CommSemiring A] [Semiring B] [Algebra R A] [Algebra R B] (x : A ⊗[R] B) :

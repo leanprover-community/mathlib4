@@ -14,9 +14,6 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complemented subspaces of Banach spaces
 
@@ -49,8 +46,6 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 noncomputable section
-
-open LinearMap (ker range)
 
 namespace ContinuousLinearMap
 

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting properties and pushout-products / pullback-homs
 
@@ -23,7 +20,7 @@ Special cases are considered when any of `A = ∅`, `K = ∅`, or `Y = ⋆` are 
 
 ## References
 
-* {cite "Rezk2022"}[Charles Rezk, _Introduction to Quasi-categories_, Proposition 21.5]
+* {cite "Rezk2022"}[C. Rezk, _Introduction to Quasicategories_], Proposition 21.5
 -/
 
 public section
@@ -32,7 +29,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits MonoidalCategory CategoryTheory.Functor PushoutObjObj
+open Limits CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 

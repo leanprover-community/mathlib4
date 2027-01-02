@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.Measure.Real
 
 import Mathlib.Analysis.Oscillation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
 
@@ -57,9 +54,9 @@ integral
 
 @[expose] public section
 
-open scoped Topology NNReal Filter Uniformity BoxIntegral
+open scoped Topology NNReal Uniformity
 
-open Set Finset Function Filter Metric BoxIntegral.IntegrationParams
+open Set Finset Filter Metric BoxIntegral.IntegrationParams
 
 noncomputable section
 
@@ -428,7 +425,7 @@ theorem dist_integralSum_integral_le_of_memBaseSet (h : Integrable I l f vol) (h
   rw [convergenceR, dite_eq_left h₀] at hπ
   exact (hasIntegral_iff.1 h.hasIntegral ε h₀).choose_spec.2 c _ hπ hπp
 
-/-- **Henstock-Sacks inequality**. Let `r₁ r₂ : ℝⁿ → (0, ∞)` be a function such that for any tagged
+/-- *Henstock-Sacks inequality*. Let `r₁ r₂ : ℝⁿ → (0, ∞)` be a function such that for any tagged
 _partition_ of `I` subordinate to `rₖ`, `k=1,2`, the integral sum of `f` over this partition differs
 from the integral of `f` by at most `εₖ`. Then for any two tagged _prepartition_ `π₁ π₂` subordinate
 to `r₁` and `r₂` respectively and covering the same part of `I`, the integral sums of `f` over these
@@ -512,7 +509,7 @@ theorem tendsto_integralSum_toFilteriUnion_single (h : Integrable I l f vol) (hJ
   let ⟨_y, h₁, h₂⟩ := h.to_subbox_aux hJ
   h₁.integral_eq.symm ▸ h₂
 
-/-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
+/-- *Henstock-Sacks inequality*. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
 _partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
 integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
@@ -572,7 +569,7 @@ theorem dist_integralSum_sum_integral_le_of_memBaseSet_of_iUnion_eq (h : Integra
     _ ≤ ε + δ' + ∑ _J ∈ π₀.boxes, δ' := add_le_add this (dist_sum_sum_le_of_le _ hπiδ')
     _ = ε + δ := by simp [field, δ']; ring
 
-/-- **Henstock-Sacks inequality**. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
+/-- *Henstock-Sacks inequality*. Let `r : ℝⁿ → (0, ∞)` be a function such that for any tagged
 _partition_ of `I` subordinate to `r`, the integral sum of `f` over this partition differs from the
 integral of `f` by at most `ε`. Then for any tagged _prepartition_ `π` subordinate to `r`, the
 integral sum of `f` over this prepartition differs from the integral of `f` over the part of `I`
@@ -632,13 +629,11 @@ def toBoxAdditive (h : Integrable I l f vol) : ι →ᵇᵃ[I] F where
 
 end Integrable
 
-open MeasureTheory
-
 /-!
 ### Integrability conditions
 -/
 
-open Prepartition EMetric ENNReal BoxAdditiveMap Finset Metric TaggedPrepartition
+open Prepartition ENNReal BoxAdditiveMap
 
 variable (l)
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.PathObject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Right homotopies in model categories
 
@@ -27,7 +24,7 @@ relation on `X ⟶ Y`.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, section I.1]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §I.1
 -/
 
 @[expose] public section

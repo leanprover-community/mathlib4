@@ -7,10 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-!
 # Pi
 
@@ -24,8 +20,6 @@ infinite formulas for `π`.
 -/
 
 public section
-
-open scoped Real
 
 namespace Real
 
@@ -100,7 +94,8 @@ theorem sqrtTwoAddSeries_step_down (a b : ℕ) {c d n : ℕ} {z : ℝ}
 
 section Tactic
 
-open Lean Elab Tactic Qq
+open Lean Elab Tactic
+open scoped Qq
 
 /-- Create a proof of `a < π` for a fixed rational number `a`, given a witness, which is a
 sequence of rational numbers `√2 < r 1 < r 2 < ... < r n < 2` satisfying the property that
@@ -132,7 +127,7 @@ end Tactic
 
 /-!
 The below witnesses were generated using the following Mathematica script:
-```mathematica
+```code mathematica
 bound[a_, Iters -> n_, Rounding -> extra_, Precision -> prec_] := Module[{r0, r, r2, diff, sign},
   On[Assert];
   sign = If[a >= \[Pi], Print["upper"]; 1, Print["lower"]; -1];

@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Data.List.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice structure of lists
 
@@ -30,8 +27,6 @@ As opposed to `List.inter`, `List.bagInter` copes well with multiplicity. For ex
 -/
 
 public section
-
-open Nat
 
 namespace List
 

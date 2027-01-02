@@ -15,9 +15,6 @@ public import Mathlib.Util.ParseCommand
 
 import Mathlib.Util.VersoRoles
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tactic linters
 
@@ -490,8 +487,8 @@ def Mathlib.TacticAnalysis.tryAtEachStepFromStrings
 
 Reads from environment variables:
 
-- `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
-- `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
+* `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
+* `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
 
 If `TRY_AT_EACH_STEP_TACTIC` is missing, this linter does nothing.
 

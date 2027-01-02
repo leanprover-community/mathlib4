@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Oplax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strong transformations of pseudofunctors
 
@@ -41,7 +38,7 @@ See `Pseudofunctor.StrongTrans.categoryStruct`.
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory Oplax
+open Category Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

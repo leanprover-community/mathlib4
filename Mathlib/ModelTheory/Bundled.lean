@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Bundled
 public import Mathlib.ModelTheory.ElementarySubstructures
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled First-Order Structures
 
@@ -36,7 +33,7 @@ protected instance CategoryTheory.Bundled.structure {L : FirstOrder.Language.{u,
     (M : CategoryTheory.Bundled.{w} L.Structure) : L.Structure M :=
   M.str
 
-open FirstOrder
+open scoped FirstOrder
 
 namespace Equiv
 

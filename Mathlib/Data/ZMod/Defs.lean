@@ -13,9 +13,6 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Algebra.Ring.GrindInstances  -- shake: keep (used in `example` only)
 import Mathlib.Algebra.Ring.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of `ZMod n` + basic results.
 
@@ -45,8 +42,6 @@ We define a commutative ring structure on `Fin n`.
 Afterwards, when we define `ZMod n` in terms of `Fin n`, we use these definitions
 to register the ring structure on `ZMod n` as type class instance.
 -/
-
-open Nat.ModEq Int
 
 open scoped Fin.IntCast Fin.NatCast
 

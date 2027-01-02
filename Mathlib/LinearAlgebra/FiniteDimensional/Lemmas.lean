@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Tactic.IntervalCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite-dimensional vector spaces
 
@@ -34,8 +31,6 @@ open Cardinal Submodule Module Function
 variable {K : Type u} {V : Type v}
 
 namespace Submodule
-
-open Module
 
 section DivisionRing
 
@@ -165,8 +160,6 @@ end FiniteDimensional
 
 namespace LinearMap
 
-open Module
-
 section Ring
 
 variable [Ring K] [HasRankNullity.{v} K] [StrongRankCondition K] [AddCommGroup V] [Module K V]
@@ -197,8 +190,6 @@ lemma ker_ne_bot_of_finrank_lt [FiniteDimensional K V] [FiniteDimensional K V₂
 end DivisionRing
 
 end LinearMap
-
-open Module
 
 namespace LinearMap
 
@@ -334,7 +325,6 @@ noncomputable def finsetBasisOfLinearIndependentOfCardEqFinrank {s : Finset V} (
 theorem coe_finsetBasisOfLinearIndependentOfCardEqFinrank {s : Finset V} (hs : s.Nonempty)
     (lin_ind : LinearIndependent K ((↑) : s → V)) (card_eq : s.card = finrank K V) :
     ⇑(finsetBasisOfLinearIndependentOfCardEqFinrank hs lin_ind card_eq) = ((↑) : s → V) := by
-  have : Nonempty s := ⟨⟨hs.choose, hs.choose_spec⟩⟩
   simp [finsetBasisOfLinearIndependentOfCardEqFinrank]
 
 /-- A linear independent set of `finrank K V`-many vectors forms a basis. -/
@@ -374,8 +364,6 @@ end DivisionRing
 
 section SubalgebraRank
 
-open Module
-
 variable {F E : Type*} [Field F] [Ring E] [Algebra F E]
 
 theorem Subalgebra.isSimpleOrder_of_finrank (hr : finrank F E = 2) :
@@ -386,8 +374,6 @@ theorem Subalgebra.isSimpleOrder_of_finrank (hr : finrank F E = 2) :
     eq_bot_or_eq_top := by
       intro S
       have : FiniteDimensional F E := .of_finrank_eq_succ hr
-      have : FiniteDimensional F S :=
-        FiniteDimensional.finiteDimensional_submodule (Subalgebra.toSubmodule S)
       have : finrank F S ≤ 2 := hr ▸ S.toSubmodule.finrank_le
       have : 0 < finrank F S := finrank_pos_iff.mpr inferInstance
       interval_cases h : finrank F { x // x ∈ S }

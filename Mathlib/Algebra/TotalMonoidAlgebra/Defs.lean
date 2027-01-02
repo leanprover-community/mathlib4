@@ -10,9 +10,6 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
@@ -106,7 +103,7 @@ end Notation
 
 section Semiring
 
-variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ m₁' m₂' : M}
+variable [Semiring R] {x y : R⟦M⟧} {r r₁ r₂ : R} {m m' m₁ m₂ : M}
 
 @[to_additive] lemma coeff_ofCoeff (x : M → R) : (ofCoeff x).coeff = x := rfl
 @[to_additive] lemma ofCoeff_coeff (x : R⟦M⟧) : ofCoeff x.coeff = x := rfl
@@ -682,8 +679,6 @@ end Curry
 end Semiring
 
 section CommSemiring
-
-open Finset
 
 variable [CommSemiring R]
 

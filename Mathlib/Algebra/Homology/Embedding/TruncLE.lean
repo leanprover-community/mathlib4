@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.TruncGE
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The canonical truncation
 
@@ -25,7 +22,7 @@ In order to achieve this, we dualize the constructions from the file
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject Category
+open CategoryTheory Limits Category
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C]

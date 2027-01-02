@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.SmallObject.TransfiniteCompositionLifting
 public import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
 public import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinals that are suitable for the small object argument
 
@@ -56,7 +53,7 @@ pushouts of coproducts of morphisms in `I`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/small+object+argument
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section
@@ -65,7 +62,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Category HomotopicalAlgebra Limits SmallObject
+open Category HomotopicalAlgebra Limits
 
 variable {C : Type u} [Category.{v} C] (I : MorphismProperty C)
 
@@ -159,7 +156,7 @@ def propArrow : MorphismProperty (Arrow C) := fun _ _ f ↦
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

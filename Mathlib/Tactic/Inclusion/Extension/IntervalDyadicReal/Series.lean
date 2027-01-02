@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial sums of series with rational term ratios for `interval_dyadic_real`
 
@@ -43,11 +40,10 @@ compared to `O(n)` for linear computation) rather than performance.
 ## References
 
 * {cite "HaiblePapanikolaou1998"}[B. Haible, T. Papanikolaou, _Fast multiprecision evaluation of
-  series of rational numbers_], {url}`https://www.ginac.de/CLN/binsplit.pdf`
+  series of rational numbers_]
 * {cite "GrahamKnuthPatashnik1994"}[R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete
   Mathematics_], 2nd ed., §5.5
-* {cite "Johansson-arb-hypgeom"}[F. Johansson, _hypgeom.h – support for hypergeometric series_], Arb
-  documentation, {url}`https://arblib.org/hypgeom.html`
+* {cite "Johansson-arb-hypgeom"}[F. Johansson, _hypgeom.h – support for hypergeometric series_]
 -/
 
 public section

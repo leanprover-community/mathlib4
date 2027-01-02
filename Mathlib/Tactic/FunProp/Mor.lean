@@ -8,9 +8,6 @@ module
 public meta import Lean.Meta.CoeAttr
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `funProp` metaprogramming for bundled morphisms
 

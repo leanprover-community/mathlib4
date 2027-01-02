@@ -21,15 +21,15 @@ import Mathlib.RingTheory.Nilpotent.Defs
 
 A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
-(cf. [Katsov2004], [KatsovNam2011]).
-To show a module is mono-flat, it suffices to check inclusions of finitely generated
-submodules `N` into finitely generated modules `P`, and `P` can be further assumed to lie in
-the same universe as `R`.
+(cf. {cite "Katsov2004"}[Katsov 2004];
+{cite "KatsovNam2011"}[Katsov–Nam 2011]). To show a module is mono-flat,
+it suffices to check inclusions of finitely generated submodules `N` into finitely generated modules
+`P`, and `P` can be further assumed to lie in the same universe as `R`.
 
 `M` is flat if `· ⊗ M` preserves finite limits (equivalently, pullbacks, or equalizers).
 If `R` is a ring, an `R`-module `M` is flat if and only if it is mono-flat, and to show
 a module is flat, it suffices to check inclusions of finitely generated ideals into `R`.
-See <https://stacks.math.columbia.edu/tag/00HD>.
+See {url}`https://stacks.math.columbia.edu/tag/00HD`.
 
 Currently, `Module.Flat` is defined to be equivalent to mono-flatness over a semiring.
 It is left as a TODO item to introduce the genuine flatness over semirings and rename
@@ -60,6 +60,12 @@ the current `Module.Flat` to `Module.MonoFlat`.
 ## TODO
 
 * Generalize flatness to noncommutative semirings.
+
+## References
+
+* {cite "Katsov2004"}[Y. Katsov, _On flat semimodules over semirings_]
+* {cite "KatsovNam2011"}[Y. Katsov, T. G. Nam,
+  _Morita equivalence and homological characterization of semirings_]
 -/
 
 @[expose] public section
@@ -72,7 +78,7 @@ open TensorProduct
 
 namespace Module
 
-open Function (Injective Surjective)
+open Function (Injective)
 
 open LinearMap Submodule DirectSum
 
@@ -124,7 +130,6 @@ theorem rTensor_preserves_injective_linearMap [Flat R M] (f : N →ₗ[R] P)
   rw [← Finite.iff_fg] at Nfg Pfg
   have := Finite.small R P
   let se := (Shrink.linearEquiv R P).symm
-  have := Module.Finite.equiv se
   rw [rTensor_injective_iff_subtype (fun _ _ ↦ (Subtype.ext <| hf <| Subtype.ext_iff.mp ·)) se]
   exact (flat_iff R M).mp ‹_› _ (Finite.iff_fg.mp inferInstance)
 
@@ -288,7 +293,6 @@ namespace Flat
 /-! ### Flatness over a ring -/
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
-variable {N : Type w} [AddCommGroup N] [Module R N]
 
 /-- `M` is flat if and only if `f ⊗ 𝟙 M` is injective whenever `f` is an injective linear map.
   See `Module.Flat.iff_rTensor_preserves_injective_linearMap` to specialize the universe of
@@ -370,7 +374,7 @@ theorem iff_lTensor_exact' [Small.{v'} R] : Flat R M ↔
     fun N' N'' _ _ _ _ L hL ↦ LinearMap.ker_eq_bot |>.mp <| eq_bot_iff |>.mpr
       fun x (hx : _ = 0) ↦ ?_⟩
   simpa [Eq.comm] using @H PUnit N' N'' _ _ _ _ _ _ 0 L (fun x ↦ by
-    simp_rw [Set.mem_range, LinearMap.zero_apply, exists_const]
+    simp_rw [Set.mem_range, zero_apply, exists_const]
     exact (L.map_eq_zero_iff hL).trans eq_comm) x |>.mp hx
 
 /-- `M` is flat if and only if `M ⊗ -` is an exact functor.
@@ -392,7 +396,7 @@ theorem iff_rTensor_exact' [Small.{v'} R] : Flat R M ↔
     fun N' N'' _ _ _ _ f hf ↦ LinearMap.ker_eq_bot |>.mp <| eq_bot_iff |>.mpr
       fun x (hx : _ = 0) ↦ ?_⟩
   simpa [Eq.comm] using @H PUnit N' N'' _ _ _ _ _ _ 0 f (fun x ↦ by
-    simp_rw [Set.mem_range, LinearMap.zero_apply, exists_const]
+    simp_rw [Set.mem_range, zero_apply, exists_const]
     exact (f.map_eq_zero_iff hf).trans eq_comm) x |>.mp hx
 
 /-- `M` is flat if and only if `- ⊗ M` is an exact functor.
@@ -528,7 +532,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_left hw).comp _ (Equiv.Set.prod _ _).injective :)
 
@@ -552,7 +556,7 @@ independent under some flatness conditions.
 The flatness condition could be removed over domains.
 See `LinearIndepOn.tmul_of_isDomain`.
 -/
-nonrec lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
+lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_right hw).comp _ (Equiv.Set.prod _ _).injective :)
 

@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Preservation of zero objects and zero morphisms
@@ -32,8 +29,6 @@ We provide the following results:
 universe v u v₁ v₂ v₃ u₁ u₂ u₃
 
 noncomputable section
-
-open CategoryTheory
 
 open CategoryTheory.Limits
 
@@ -133,7 +128,7 @@ section ZeroObject
 
 variable [HasZeroObject C] [HasZeroObject D]
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroMorphisms C] [HasZeroMorphisms D] (F : C ⥤ D)
 

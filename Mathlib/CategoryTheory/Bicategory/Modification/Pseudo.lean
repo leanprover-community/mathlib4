@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Modification.Oplax
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modifications between transformations of pseudofunctors
 
@@ -33,7 +30,7 @@ Given two pseudofunctors `F` and `G`, we define:
 
 namespace CategoryTheory.Pseudofunctor
 
-open Category Bicategory
+open scoped Bicategory
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

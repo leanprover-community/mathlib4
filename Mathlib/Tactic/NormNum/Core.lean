@@ -11,9 +11,6 @@ public meta import Mathlib.Lean.Expr.Rat
 public meta import Mathlib.Util.Qq
 public import Mathlib.Tactic.NormNum.Result
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` core functionality
 
@@ -346,7 +343,7 @@ example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num1
 elab (name := normNum1) "norm_num1" loc:(location ?) : tactic =>
   elabNormNum mkNullNode mkNullNode loc (simpOnly := true) (useSimp := false)
 
-open Lean Elab Tactic
+open Tactic
 
 @[inherit_doc normNum1] syntax (name := normNum1Conv) "norm_num1" : conv
 

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.KanExtension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of pointwise right derived functors via derivability structures
 
@@ -32,7 +29,7 @@ right derived functor of `F` with respect to `W₂` exists.
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

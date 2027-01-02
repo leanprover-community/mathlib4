@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filtrations
 
@@ -36,8 +33,6 @@ inclusions into `X` are bundled together and functorial in the index category.
 @[expose] public section
 
 namespace CategoryTheory
-
-open Limits
 
 universe v u
 

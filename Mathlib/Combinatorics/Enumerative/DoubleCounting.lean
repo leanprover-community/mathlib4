@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Double counting
 
@@ -119,7 +116,7 @@ end OrderedSemiring
 
 section StrictOrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (r : α → β → Prop)
-  {s : Finset α} {t : Finset β} (a b) {m n : R}
+  {s : Finset α} {t : Finset β} {m n : R}
 
 /-- *Double counting* argument.
 

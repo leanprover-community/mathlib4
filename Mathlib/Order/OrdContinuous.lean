@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order continuity
 
@@ -85,7 +82,7 @@ protected theorem iterate {f : α → α} (hf : LeftOrdContinuous f) (n : ℕ) :
     LeftOrdContinuous f^[n] :=
   match n with
   | 0 => LeftOrdContinuous.id α
-  | (n + 1) => (LeftOrdContinuous.iterate hf n).comp hf
+  | (n + 1) => hf.comp (LeftOrdContinuous.iterate hf n)
 
 end Preorder
 

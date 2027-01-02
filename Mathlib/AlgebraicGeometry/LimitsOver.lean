@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits in over categories
 
@@ -26,8 +23,6 @@ universe u
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
-
-variable (X : Scheme.{u})
 
 variable (P : MorphismProperty Scheme.{u})
 
@@ -129,8 +124,6 @@ instance IsZariskiLocalAtSource.isClosedUnderColimitsOfShape_discrete {ι : Type
     (P.costructuredArrowObj L (X := X)).IsClosedUnderColimitsOfShape (Discrete ι) :=
   CostructuredArrow.isClosedUnderColimitsOfShape _ (fun _ ↦ coproductIsCoproduct' _)
     (fun _ _ _ _ h ↦ IsZariskiLocalAtSource.sigmaDesc (h ⟨·⟩)) _
-
-variable [P.IsStableUnderBaseChange] [P.HasOfPostcompProperty P] [P.IsMultiplicative]
 
 instance : HasFiniteCoproducts (P.CostructuredArrow ⊤ Scheme.Spec S) where
   out n := by

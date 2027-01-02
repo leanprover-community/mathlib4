@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.GroupTheory.MonoidLocalization.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localizing commutative monoids away from an element
 
@@ -29,7 +26,7 @@ assert_not_exists MonoidWithZero
 
 section CommMonoid
 
-variable {M : Type*} [CommMonoid M] {S : Submonoid M} {N : Type*} [CommMonoid N] {P : Type*}
+variable {M : Type*} [CommMonoid M] {N : Type*} [CommMonoid N] {P : Type*}
   [CommMonoid P]
 
 namespace Submonoid
@@ -38,7 +35,7 @@ namespace LocalizationMap
 
 section AwayMap
 
-variable {g : M →* P} (hg : ∀ y : S, IsUnit (g y))
+variable {g : M →* P}
 variable (x : M)
 
 /-- Given `x : M`, the type of `CommMonoid` homomorphisms `f : M →* N` such that `N`

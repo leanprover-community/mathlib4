@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of objects on preadditive categories equipped with shift
 
@@ -24,8 +21,6 @@ This instance is put in a separate file in order to reduce imports.
 -/
 
 public section
-
-open CategoryTheory Category
 
 namespace CategoryTheory.ObjectProperty
 

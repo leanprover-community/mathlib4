@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.Filter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Erasing an element from a finite set
 
@@ -44,7 +41,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Erase
 
-variable [DecidableEq α] {s t : Finset α} {a b : α}
+variable [DecidableEq α] {s : Finset α} {a b : α}
 
 /-- `erase s a` is the set `s - {a}`, that is, the elements of `s` which are
   not equal to `a`. -/

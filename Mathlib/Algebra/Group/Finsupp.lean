@@ -11,11 +11,6 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finsupp.Single
 
-import Mathlib.Algebra.Group.Pi.Torsion
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive monoid structure on `ι →₀ M`
 -/
@@ -457,7 +452,7 @@ lemma mapRange_sub [SubNegZeroMonoid G] [SubNegZeroMonoid H] {f : G → H} {hf :
   ext fun _ => by simp [hf']
 
 section AddGroup
-variable [AddGroup G] {v : ι →₀ G}
+variable [AddGroup G]
 
 lemma mapRange_neg' [SubtractionMonoid H] [FunLike F G H] [AddMonoidHomClass F G H]
     {f : F} (v : ι →₀ G) :

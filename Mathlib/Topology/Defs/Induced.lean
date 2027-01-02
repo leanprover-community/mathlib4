@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Topology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induced and coinduced topologies
 
@@ -52,7 +49,6 @@ as well as topology inducing maps, topological embeddings, and quotient maps.
 @[expose] public section
 
 open Set
-open scoped Topology
 
 namespace TopologicalSpace
 

@@ -10,9 +10,6 @@ public import Mathlib.Probability.Moments.ComplexMGF
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The moment-generating function is analytic
 
@@ -32,11 +29,11 @@ public section
 
 open MeasureTheory Filter Real
 
-open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology Nat
+open scoped Topology Nat
 
 namespace ProbabilityTheory
 
-variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t u v : ℝ}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℝ} {μ : Measure Ω} {t v : ℝ}
 
 /-- For `t : ℝ` with `t ∈ interior (integrableExpSet X μ)`, the derivative of the function
 `x ↦ μ[X ^ n * exp (x * X)]` at `t` is `μ[X ^ (n + 1) * exp (t * X)]`. -/

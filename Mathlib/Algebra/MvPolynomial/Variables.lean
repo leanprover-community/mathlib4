@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Finsupp.Lex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Variables of polynomials
 
@@ -54,7 +51,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ τ : Type*} {r : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ τ : Type*} {r : R} {n : σ} {s : σ →₀ ℕ}
 
 section CommSemiring
 

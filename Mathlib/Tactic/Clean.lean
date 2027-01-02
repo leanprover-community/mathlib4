@@ -9,9 +9,6 @@ public meta import Lean.Elab.SyntheticMVars
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `clean%` term elaborator
 
@@ -20,7 +17,7 @@ Remove identity functions from a term.
 
 public meta section
 
-open Lean Meta Elab
+open Lean Elab
 
 namespace Lean.Expr
 

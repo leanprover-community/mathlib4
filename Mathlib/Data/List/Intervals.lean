@@ -7,11 +7,7 @@ module
 
 public import Mathlib.Data.List.Lattice
 
-import Mathlib.Data.Bool.Basic
 import Mathlib.Order.Lattice
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Intervals in ℕ
@@ -104,7 +100,7 @@ theorem inter_consecutive (n m l : ℕ) : Ico n m ∩ Ico m l = [] := by
 @[simp]
 theorem bagInter_consecutive (n m l : Nat) :
     @List.bagInter ℕ instBEqOfDecidableEq (Ico n m) (Ico m l) = [] :=
-  (bagInter_nil_iff_inter_nil _ _).2 (by convert inter_consecutive n m l)
+  (bagInter_nil_iff_inter_nil _ _).2 (inter_consecutive n m l)
 
 @[simp]
 theorem succ_singleton {n : ℕ} : Ico n (n + 1) = [n] := by
@@ -136,7 +132,7 @@ theorem notMem_top {n m : ℕ} : m ∉ Ico n m := by simp
 theorem filter_lt_of_top_le {n m l : ℕ} (hml : m ≤ l) :
     ((Ico n m).filter fun x => x < l) = Ico n m :=
   filter_eq_self.2 fun k hk => by
-    simp only [(lt_of_lt_of_le (mem.1 hk).2 hml), decide_true]
+    simp [(lt_of_lt_of_le (mem.1 hk).2 hml)]
 
 theorem filter_lt_of_le_bot {n m l : ℕ} (hln : l ≤ n) : ((Ico n m).filter fun x => x < l) = [] :=
   filter_eq_nil_iff.2 fun k hk => by

@@ -8,9 +8,6 @@ module
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `apply_congr` conv mode tactic
 
@@ -22,7 +19,7 @@ rewriting inside the operand of a `Finset.sum`.
 
 public meta section
 
-open Lean Expr Parser.Tactic Elab Elab.Tactic Meta Conv
+open Lean Expr Elab.Tactic Meta Conv
 
 /--
 Apply a congruence lemma inside `conv` mode.

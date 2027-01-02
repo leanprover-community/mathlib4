@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.Instances.AddCircle.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covering maps involving `AddCircle`
 -/
@@ -40,8 +37,6 @@ theorem isLocalHomeomorph_coe : IsLocalHomeomorph ((↑) : 𝕜 → AddCircle p)
 end AddCommGroup
 
 section Field
-
-open Topology
 
 variable {𝕜 : Type*} [TopologicalSpace 𝕜] [Ring 𝕜] [IsTopologicalRing 𝕜]
 variable (p : 𝕜) [T0Space (AddCircle p)]

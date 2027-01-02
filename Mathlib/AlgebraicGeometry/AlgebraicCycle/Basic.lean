@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.Topology.LocallyFinsupp.Pushforward
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic Cycles
 
@@ -31,7 +28,7 @@ nonstandard definition.
 
 namespace AlgebraicGeometry
 
-open CategoryTheory
+open scoped CategoryTheory
 
 universe u v
 variable {X Y : Scheme.{u}} {R : Type*}
@@ -49,7 +46,7 @@ abbrev AlgebraicCycle (X : Scheme.{u}) (R : Type*) [Zero R] :=
 namespace AlgebraicCycle
 section map
 
-variable (f : X ⟶ Y) [Semiring R] (c : AlgebraicCycle X R) (x : X) (z : Y)
+variable (f : X ⟶ Y) [Semiring R]
 /--
 Implementation detail for `AlgebraicCycle.map`: function used to define the coefficient of the
 pushforward of a cycle `c` at a point `z = f x`.

@@ -8,10 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Hermitian matrices over ℝ and ℂ
@@ -33,7 +29,7 @@ open RCLike
 
 namespace Matrix
 
-variable {𝕜 m n : Type*} {A : Matrix n n 𝕜} [RCLike 𝕜]
+variable {𝕜 n : Type*} {A : Matrix n n 𝕜} [RCLike 𝕜]
 
 /-- The diagonal elements of a complex Hermitian matrix are real. -/
 lemma IsHermitian.coe_re_apply_self (h : A.IsHermitian) (i : n) : (re (A i i) : 𝕜) = A i i := by

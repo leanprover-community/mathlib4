@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Units of a normed algebra
 

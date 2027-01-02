@@ -12,9 +12,6 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Japanese Bracket
 
@@ -31,7 +28,7 @@ larger than the dimension.
 
 public section
 
-open scoped NNReal Filter Topology ENNReal
+open scoped ENNReal
 
 open Filter Set Real MeasureTheory Module
 
@@ -78,7 +75,7 @@ variable {E}
 theorem finite_integral_rpow_sub_one_pow_aux {r : ℝ} (n : ℕ) (hnr : (n : ℝ) < r) :
     (∫⁻ x : ℝ in Ioc 0 1, ENNReal.ofReal ((x ^ (-r⁻¹) - 1) ^ n)) < ∞ := by
   have hr : 0 < r := lt_of_le_of_lt n.cast_nonneg hnr
-  have h_int x (hx : x ∈ Ioc (0 : ℝ) 1) := by
+  have h_int x (hx : x ∈ Ioc (0 : ℝ) 1) :=
     calc
       ENNReal.ofReal ((x ^ (-r⁻¹) - 1) ^ n) ≤ .ofReal ((x ^ (-r⁻¹) - 0) ^ n) := by
         gcongr

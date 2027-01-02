@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Ring.Cast
 public import Mathlib.Tactic.HaveI
 public import Mathlib.Tactic.NormNum.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `positivity` core functionality
 

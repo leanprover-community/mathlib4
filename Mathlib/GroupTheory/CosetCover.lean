@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Lemma of B. H. Neumann on coverings of a group by cosets.
 
 Let the group `G` be the union of finitely many, let us say `n`, left cosets
@@ -275,7 +272,7 @@ theorem leftCoset_cover_filter_finiteIndex_aux
     by_cases hfi : (H i).FiniteIndex
     · rw [← relIndex_mul_index (hD_le i.property hfi), Nat.cast_mul, mul_comm,
         mul_inv_cancel_right₀ (Nat.cast_ne_zero.mpr hfi.index_ne_zero)]
-      simpa [K, hfi] using! (ht i.val i.property hfi).1.card_left
+      simpa [K, hfi, Nat.card_eq_fintype_card] using! (ht i.val i.property hfi).1.card_left
     · rw [of_not_not (FiniteIndex.mk.mt hfi), Nat.cast_zero, inv_zero, zero_mul]
       simpa [K, hfi] using! hHD i hfi
   refine ⟨?_, ?_, ?_⟩

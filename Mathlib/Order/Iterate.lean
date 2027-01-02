@@ -8,9 +8,6 @@ module
 public meta import Aesop
 public import Mathlib.Order.Monotone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inequalities on iterates
 
@@ -89,8 +86,6 @@ Then we specialize these two lemmas to the case `β = α`, `h = id`.
 -/
 
 variable {β : Type*} {g : β → β} {h : β → α}
-
-open Function
 
 @[to_dual iterate_comp_le_of_le]
 theorem le_iterate_comp_of_le (hf : Monotone f) (H : h ∘ g ≤ f ∘ h) (n : ℕ) :

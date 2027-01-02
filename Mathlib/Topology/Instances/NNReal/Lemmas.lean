@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.Ring.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology on `ℝ≥0`
 
@@ -40,7 +37,8 @@ a few of which rely on the fact that subtraction is continuous.
 
 noncomputable section
 
-open Filter Set TopologicalSpace Topology
+open Filter Set
+open scoped Topology
 
 variable {ι : Sort*} {n : ℕ}
 
@@ -53,7 +51,7 @@ section coe
 lemma isOpen_Ico_zero {x : NNReal} : IsOpen (Set.Ico 0 x) :=
   Ico_bot (a := x) ▸ isOpen_Iio
 
-open Filter Finset
+open Finset
 
 @[fun_prop]
 theorem _root_.continuous_real_toNNReal : Continuous Real.toNNReal :=

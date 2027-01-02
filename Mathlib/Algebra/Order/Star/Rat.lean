@@ -8,11 +8,10 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Star.Basic
 
+import Mathlib.Algebra.Order.Nonneg.Ring
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Algebra.Order.Ring.NNRat
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Star ordered ring structures on `ℚ` and `ℚ≥0`
@@ -24,7 +23,6 @@ nonnegative rational number is a sum of squares.
 public section
 
 open AddSubmonoid Set
-open scoped NNRat
 
 namespace NNRat
 
@@ -52,11 +50,11 @@ namespace Rat
 
 @[simp] lemma addSubmonoid_closure_range_pow {n : ℕ} (hn₀ : n ≠ 0) (hn : Even n) :
     closure (range fun x : ℚ ↦ x ^ n) = nonneg _ := by
-  convert (AddMonoidHom.map_mclosure NNRat.coeHom <| range fun x ↦ x ^ n).symm
+  convert (map_closure NNRat.coeHom <| range fun x ↦ x ^ n).symm
   · have (x : ℚ) : ∃ y : ℚ≥0, y ^ n = x ^ n := ⟨x.nnabs, by simp [hn.pow_abs]⟩
     simp [subset_antisymm_iff, range_subset_iff, this]
   · ext
-    simp [NNRat.addSubmonoid_closure_range_pow hn₀, NNRat.exists]
+    simp [NNRat.addSubmonoid_closure_range_pow hn₀, Nonneg.exists]
 
 @[simp]
 lemma addSubmonoid_closure_range_mul_self : closure (range fun x : ℚ ↦ x * x) = nonneg _ := by

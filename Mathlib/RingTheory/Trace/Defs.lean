@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Trace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trace for (finite) ring extensions.
 
@@ -56,10 +53,6 @@ open Module
 
 open LinearMap (BilinForm)
 open LinearMap
-
-open Matrix
-
-open scoped Matrix
 
 namespace Algebra
 
@@ -164,7 +157,6 @@ theorem trace_prod [Module.Free R S] [Module.Free R T] [Module.Finite R S] [Modu
 section TraceForm
 
 variable (R S)
-open LinearMap
 /-- The `traceForm` maps `x y : S` to the trace of `x * y`.
 It is a symmetric bilinear form and is nondegenerate if the extension is separable. -/
 @[stacks 0BIK "Trace pairing"]

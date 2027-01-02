@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Gauge
 
 import Mathlib.Analysis.Normed.Module.Convex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # "Gauge rescale" homeomorphism between convex sets
 
@@ -25,7 +22,7 @@ to the interior, the closure, and the frontier of the other set.
 @[expose] public section
 
 open Metric Bornology Filter Set
-open scoped NNReal Topology Pointwise
+open scoped Topology Pointwise
 
 noncomputable section
 

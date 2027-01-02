@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 
 import Mathlib.CategoryTheory.CofilteredSystem
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Invariant Extensions of Rings
 
@@ -41,7 +38,6 @@ universe u
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type u} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
-variable {P : Ideal A}
 variable [TopologicalSpace G] [CompactSpace G] [TotallyDisconnectedSpace G]
 variable [IsTopologicalGroup G] [TopologicalSpace B] [DiscreteTopology B] [ContinuousSMul G B]
 
@@ -128,7 +124,7 @@ lemma Ideal.Quotient.stabilizerHomSurjectiveAuxFunctor_aux
       FixedPoints.subalgebra A B N.toOpenSubgroup.toSubgroup :=
     fun x hx n ↦ hx ⟨_, e n.property⟩
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective x
-  replace hx := congr(Ideal.comap (RingHomClass.toRingHom <| Subalgebra.inclusion h) $hx)
+  replace hx := congr(Ideal.comap (Subalgebra.inclusion h).toRingHom $hx)
   simpa only [Ideal.pointwise_smul_eq_comap, Ideal.comap_comap] using! hx
 
 /-- (Implementation)

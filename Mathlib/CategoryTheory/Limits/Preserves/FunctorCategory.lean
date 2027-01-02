@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of (co)limits in the functor category
 
@@ -37,7 +34,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-open Category Limits CategoryTheory.Functor
+open Limits CategoryTheory.Functor
 
 section
 

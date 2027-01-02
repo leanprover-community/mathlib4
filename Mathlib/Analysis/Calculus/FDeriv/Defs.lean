@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Fréchet derivative: definition
 
@@ -85,7 +82,7 @@ derivative, differentiable, Fréchet, calculus
 
 @[expose] public section
 
-open Filter Asymptotics ContinuousLinearMap Set
+open Asymptotics Set
 
 open scoped Topology
 
@@ -180,7 +177,6 @@ variable {f : E → F}
 variable {f' : E →L[𝕜] F}
 variable {x : E}
 variable {s : Set E}
-variable {L : Filter E}
 
 theorem hasFDerivAt_iff_isLittleOTVS :
     HasFDerivAt f f' x ↔ (fun x' ↦ f x' - f x - f' (x' - x)) =o[𝕜; 𝓝 x] (fun x' ↦ x' - x) := by

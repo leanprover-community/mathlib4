@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Complex.Polynomial.UnitTrinomial
 
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility of Selmer Polynomials
 
@@ -27,8 +24,6 @@ TODO: Show that the Selmer polynomials have full Galois group.
 public section
 
 namespace Polynomial
-
-open scoped Polynomial
 
 variable {n : ℕ}
 

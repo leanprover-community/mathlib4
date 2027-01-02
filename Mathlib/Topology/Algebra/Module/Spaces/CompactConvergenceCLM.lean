@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of compact convergence on the space of continuous linear maps
 
@@ -40,8 +37,8 @@ uniform convergence, bounded convergence
 
 @[expose] public section
 
-open Filter Function Set Topology ContinuousLinearMap
-open scoped UniformConvergence Uniformity
+open Set
+open scoped Topology
 
 section CompactSets
 

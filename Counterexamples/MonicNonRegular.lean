@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Monic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Monic` does not necessarily imply `IsRegular` in a `Semiring` with no opposites
 
@@ -95,7 +92,7 @@ theorem monic_X_add_two : Monic (X + C 2 : N₃[X]) := by
   unfold Monic leadingCoeff
   nontriviality
   rw [natDegree_X_add_C 2]
-  simp only [coeff_C, coeff_add, coeff_X_one, ite_false, add_zero, reduceCtorEq]
+  simp
 
 theorem not_isLeftRegular_X_add_two : ¬ IsLeftRegular (X + C 2 : N₃[X]) := by
   intro h

@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.TendstoCofinite
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Renaming variables of power series
 
@@ -50,7 +47,7 @@ namespace MvPowerSeries
 
 section Semiring
 
-variable [Semiring R] [Semiring S]
+variable [Semiring R]
 
 /-- Implementation detail for `rename`. Use `MvPowerSeries.rename` instead. -/
 def renameFun : MvPowerSeries σ R → MvPowerSeries τ R :=

@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Haar quotient measure
 
@@ -42,14 +39,14 @@ is equipped with a sigma-finite Haar measure.
   `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`.
 
 Note that a group `G` with Haar measure that is both left and right invariant is called
-**unimodular**.
+*unimodular*.
 -/
 
 public section
 
 open Set MeasureTheory TopologicalSpace MeasureTheory.Measure
 
-open scoped Pointwise NNReal ENNReal
+open scoped Pointwise ENNReal
 
 section
 
@@ -57,7 +54,7 @@ section
 @[to_additive /-- Measurability of the action of the additive topological group `G` on the
   left-coset space `G / Γ`. -/]
 instance QuotientGroup.measurableSMul {G : Type*} [Group G] {Γ : Subgroup G} [MeasurableSpace G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [BorelSpace (G ⧸ Γ)] :
+    [TopologicalSpace G] [IsTopologicalGroup G] [OpensMeasurableSpace G] [BorelSpace (G ⧸ Γ)] :
     MeasurableSMul G (G ⧸ Γ) where
 
 end
@@ -91,25 +88,25 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [PolishSpace
   and right-invariant measure `ν` on `G`, then it is a `G` invariant measure on `G ⧸ Γ`. -/]
 lemma MeasureTheory.QuotientMeasureEqMeasurePreimage.smulInvariantMeasure_quotient
     [IsMulLeftInvariant ν] [hasFun : HasFundamentalDomain Γ.op G ν] :
-    SMulInvariantMeasure G (G ⧸ Γ) μ where
-  measure_preimage_smul g A hA := by
-    have meas_π : Measurable π := continuous_quotient_mk'.measurable
-    obtain ⟨𝓕, h𝓕⟩ := hasFun.ExistsIsFundamentalDomain
-    have h𝓕_translate_fundom : IsFundamentalDomain Γ.op (g • 𝓕) ν := h𝓕.smul_of_comm g
-    rw [h𝓕.projection_respects_measure_apply (μ := μ)
-      (meas_π (measurableSet_preimage (measurable_const_smul g) hA)),
-      h𝓕_translate_fundom.projection_respects_measure_apply (μ := μ) hA]
-    change ν ((π ⁻¹' _) ∩ _) = ν ((π ⁻¹' _) ∩ _)
-    set π_preA := π ⁻¹' A
-    have : π ⁻¹' ((fun x : G ⧸ Γ => g • x) ⁻¹' A) = (g * ·) ⁻¹' π_preA := by ext1; simp [π_preA]
-    rw [this]
-    have : ν ((g * ·) ⁻¹' π_preA ∩ 𝓕) = ν (π_preA ∩ (g⁻¹ * ·) ⁻¹' 𝓕) := by
-      trans ν ((g * ·) ⁻¹' (π_preA ∩ (g⁻¹ * ·) ⁻¹' 𝓕))
-      · rw [preimage_inter]
-        congr 2
-        simp [Set.preimage]
-      rw [measure_preimage_mul]
-    rw [this, ← preimage_smul_inv]; rfl
+    SMulInvariantMeasure G (G ⧸ Γ) μ := by
+  refine forall_measure_preimage_smul_iff.1 fun g A hA ↦ ?_
+  have meas_π : Measurable π := continuous_quotient_mk'.measurable
+  obtain ⟨𝓕, h𝓕⟩ := hasFun.ExistsIsFundamentalDomain
+  have h𝓕_translate_fundom : IsFundamentalDomain Γ.op (g • 𝓕) ν := h𝓕.smul_of_comm g
+  rw [h𝓕.projection_respects_measure_apply (μ := μ)
+    (meas_π (measurableSet_preimage (measurable_const_smul g) hA)),
+    h𝓕_translate_fundom.projection_respects_measure_apply (μ := μ) hA]
+  change ν ((π ⁻¹' _) ∩ _) = ν ((π ⁻¹' _) ∩ _)
+  set π_preA := π ⁻¹' A
+  have : π ⁻¹' ((fun x : G ⧸ Γ => g • x) ⁻¹' A) = (g * ·) ⁻¹' π_preA := by ext1; simp [π_preA]
+  rw [this]
+  have : ν ((g * ·) ⁻¹' π_preA ∩ 𝓕) = ν (π_preA ∩ (g⁻¹ * ·) ⁻¹' 𝓕) := by
+    trans ν ((g * ·) ⁻¹' (π_preA ∩ (g⁻¹ * ·) ⁻¹' 𝓕))
+    · rw [preimage_inter]
+      congr 2
+      simp [Set.preimage]
+    rw [measure_preimage_mul]
+  rw [this, ← preimage_smul_inv]; rfl
 
 end smulInvariantMeasure
 
@@ -224,7 +221,7 @@ itself Haar. -/]
 theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
-  obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
+  obtain ⟨K⟩ := PositiveCompacts.nonempty' (X := G)
   let K' : PositiveCompacts (G ⧸ Γ) :=
     K.map π QuotientGroup.continuous_mk QuotientGroup.isOpenMap_coe
   have : IsMulLeftInvariant μ :=
@@ -371,10 +368,10 @@ lemma _root_.MeasureTheory.IsFundamentalDomain.absolutelyContinuous_map
 
 attribute [-instance] Quotient.instMeasurableSpace
 
-/-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the
+/-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the
   integral of a function `f` on `G` with respect to a right-invariant measure `μ` is equal to the
   integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/
-@[to_additive /-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of an
+@[to_additive /-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of an
   additive group `G`, the integral of a function `f` on `G` with respect to a right-invariant
   measure `μ` is equal to the integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/]
 lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddCommGroup E]
@@ -393,7 +390,7 @@ lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddComm
     exact ne_of_lt hf₁.2
 
 -- we can't use `to_additive`, because it tries to translate `*` into `+`
-/-- This is the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the integral of a
+/-- This is the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the integral of a
   function `f` on `G` times the lift to `G` of a function `g` on the quotient `G ⧸ Γ` with respect
   to a right-invariant measure `μ` on `G`, is equal to the integral over the quotient of the
   automorphization of `f` times `g`. -/
@@ -435,7 +432,7 @@ include h𝓕
 
 local notation "μ_𝓕" => Measure.map (@QuotientAddGroup.mk G' _ Γ') (μ'.restrict 𝓕')
 
-/-- This is the **Unfolding Trick**: Given an additive subgroup `Γ'` of an additive group `G'`, the
+/-- This is the *Unfolding Trick*: Given an additive subgroup `Γ'` of an additive group `G'`, the
   integral of a function `f` on `G'` times the lift to `G'` of a function `g` on the quotient
   `G' ⧸ Γ'` with respect to a right-invariant measure `μ` on `G'`, is equal to the integral over
   the quotient of the automorphization of `f` times `g`. -/

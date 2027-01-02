@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Notation.Indicator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Indicator function
 
@@ -44,7 +41,7 @@ assert_not_exists MonoidWithZero
 
 open Function
 
-variable {α β γ M N : Type*}
+variable {α β γ M : Type*}
 
 namespace Set
 

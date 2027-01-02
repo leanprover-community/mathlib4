@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of pointwise convergence on continuous linear maps
 
@@ -30,7 +27,7 @@ set_option doc.verso.suggestions false
 
 * `PointwiseConvergenceCLM.tendsto_iff_forall_tendsto`: In the topology of pointwise convergence,
   `a` converges to `a₀` iff for every `x : E` the map `a · x` converges to `a₀ x`.
-* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : α → E →SLₚₜ[σ] F` is
+* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : X → E →SLₚₜ[σ] F` is
   continuous if for every `x : E` the evaluation `g · x` is continuous.
 
 ## Notation
@@ -42,16 +39,16 @@ set_option doc.verso.suggestions false
 
 /-! ### Topology of pointwise convergence -/
 
-variable {α ι : Type*} [TopologicalSpace α]
+variable {X ι : Type*} [TopologicalSpace X]
 variable {𝕜 𝕜₁ 𝕜₂ 𝕜₃ : Type*} [NormedField 𝕜] [NormedField 𝕜₁] [NormedField 𝕜₂] [NormedField 𝕜₃]
 variable {σ : 𝕜₁ →+* 𝕜₂} {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ]
 variable {E F Fᵤ G : Type*} [AddCommGroup E] [TopologicalSpace E]
   [AddCommGroup F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [AddCommGroup Fᵤ] [UniformSpace Fᵤ] [IsUniformAddGroup Fᵤ]
-  [Module 𝕜 E] [Module 𝕜 F] [Module 𝕜 Fᵤ] [Module 𝕜₁ E] [Module 𝕜₂ F] [Module 𝕜₂ Fᵤ] [Module 𝕜₃ G]
+  [Module 𝕜 E] [Module 𝕜 F] [Module 𝕜₁ E] [Module 𝕜₂ F] [Module 𝕜₂ Fᵤ] [Module 𝕜₃ G]
 
-open Set Topology
+open Topology
 
 variable (σ E F) in
 /-- The space of continuous linear maps equipped with the topology of pointwise convergence,
@@ -129,7 +126,7 @@ def evalCLM [ContinuousConstSMul 𝕜₂ F] (a : E) : (E →SLₚₜ[σ] F) →L
 
 /-- A map to `E →SLₚₜ[σ] F` is continuous if for every `x : E` the evaluation `g · x` is
 continuous. -/
-theorem continuous_of_continuous_eval {g : α → E →SLₚₜ[σ] F}
+theorem continuous_of_continuous_eval {g : X → E →SLₚₜ[σ] F}
     (h : ∀ x, Continuous (g · x)) : Continuous g := by
   simp [(PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous_iff, continuous_pi_iff, h]
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MatrixPolynomialAlgebra
 
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic polynomials and the Cayley-Hamilton theorem
 
@@ -38,7 +35,7 @@ universe u v w
 
 namespace Matrix
 
-open Finset Matrix Polynomial
+open Finset Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]

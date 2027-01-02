@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.Attr.Core
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Algebra.Algebra.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraize tactic
 
@@ -82,7 +79,7 @@ To avoid searching through the local context and adding corresponding `Algebra` 
 
 public meta section
 
-open Lean Elab Tactic Term Meta
+open Lean Elab Tactic Meta
 
 namespace Lean.Attr
 

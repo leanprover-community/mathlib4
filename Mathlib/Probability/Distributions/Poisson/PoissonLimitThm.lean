@@ -10,9 +10,6 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Analysis.SpecialFunctions.Choose
 import Mathlib.Probability.Distributions.Binomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Poisson limit of binomial probabilities
 
@@ -38,9 +35,7 @@ public section
 
 namespace ProbabilityTheory
 
-open scoped NNReal
-
-open Filter ENNReal
+open Filter
 
 open scoped Topology
 
@@ -66,7 +61,7 @@ lemma tendsto_choose_mul_pow_atTop (hr : Tendsto (fun n => n * p n) atTop (𝓝 
   simpa [div_eq_mul_inv] using (hr.pow k).mul_const ((k.factorial : ℝ)⁻¹)
 
 /--
-**Poisson limit Theorem**: If `n * p n → r` as `n → ∞`. Then
+*Poisson limit Theorem*: If `n * p n → r` as `n → ∞`. Then
 `(n.choose k) * (p n)^k * (1 - p n)^(n - k) → exp (-r) * r^k / k!`.
 -/
 theorem tendsto_choose_mul_pow_of_tendsto_mul_atTop (hr : Tendsto (fun n => n * p n) atTop (𝓝 r)) :

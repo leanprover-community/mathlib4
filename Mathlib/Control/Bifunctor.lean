@@ -9,9 +9,6 @@ public import Mathlib.Control.Basic
 public import Mathlib.Control.Functor
 public import Mathlib.Tactic.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors with two arguments
 
@@ -32,8 +29,6 @@ A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap whi
 public section
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
-
-open Function
 
 /-- Lawless bifunctor. This typeclass only holds the data for the bimap. -/
 class Bifunctor (F : Type u₀ → Type u₁ → Type u₂) where
@@ -127,8 +122,6 @@ instance Sum.bifunctor : Bifunctor Sum where bimap := @Sum.map
 instance Sum.lawfulBifunctor : LawfulBifunctor Sum where
   id_bimap := by aesop
   bimap_bimap := by aesop
-
-open Bifunctor
 
 instance (priority := 10) Bifunctor.functor {α} : Functor (F α) where map f x := snd f x
 

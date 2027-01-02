@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Algebra.Group.CompactOpen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pontryagin dual
 
@@ -27,7 +24,6 @@ isomorphic to its double dual.
 
 @[expose] public section
 
-open scoped Pointwise
 open Real
 
 variable (A B C G H : Type*) [Monoid A] [Monoid B] [Monoid C] [CommGroup G] [Group H]
@@ -41,6 +37,7 @@ def PontryaginDual :=
   A →ₜ* Circle
 deriving TopologicalSpace
 
+/-- A discrete monoid has compact Pontryagin dual. -/
 instance [LocallyCompactSpace H] : LocallyCompactSpace (PontryaginDual H) := by
   let Vn : ℕ → Set Circle := fun n ↦ Circle.centeredArc (π / 2 ^ (n + 1))
   have hVn : ∀ n x, x ∈ Vn n ↔ |Complex.arg x| < π / 2 ^ (n + 1) :=
@@ -79,9 +76,6 @@ theorem ext {ψ φ : PontryaginDual A} (h : ∀ a, ψ a = φ a) : ψ = φ :=
 @[simp]
 theorem one_apply (a : A) : (1 : PontryaginDual A) a = 1 :=
   rfl
-
-/-- A discrete monoid has compact Pontryagin dual. -/
-add_decl_doc instLocallyCompactSpacePontryaginDual
 
 /-- A compact monoid has discrete Pontryagin dual. -/
 instance [CompactSpace A] : DiscreteTopology (PontryaginDual A) := by
@@ -131,7 +125,7 @@ theorem map_comp (g : B →ₜ* C) (f : A →ₜ* B) :
 nonrec theorem map_mul (f g : A →ₜ* G) : map (f * g) = map f * map g :=
   ContinuousMonoidHom.ext fun x => PontryaginDual.ext fun y => map_mul x (f y) (g y)
 
-variable (A B C G)
+variable (A G)
 
 /-- `ContinuousMonoidHom.dual` as a `ContinuousMonoidHom`. -/
 def mapHom [LocallyCompactSpace G] :

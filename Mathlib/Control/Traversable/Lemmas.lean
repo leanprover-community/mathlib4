@@ -10,9 +10,6 @@ public import Mathlib.Control.Traversable.Basic
 
 import Mathlib.Tactic.Attr.Register
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Traversing collections
 

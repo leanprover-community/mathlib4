@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Module.PUnit
 public import Mathlib.CategoryTheory.Conj
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of `R`-modules
 
@@ -41,7 +38,7 @@ Similarly, given an isomorphism `f : M ≅ N` use `f.toLinearEquiv` and given a 
 
 @[expose] public section
 
-open CategoryTheory Limits WalkingParallelPair
+open CategoryTheory Limits
 
 universe v u
 
@@ -324,7 +321,7 @@ def homAddEquiv : (M ⟶ N) ≃+ (M →ₗ[R] N) :=
 theorem subsingleton_of_isZero (h : IsZero M) : Subsingleton M := by
   refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
   rw [← LinearMap.id_apply (R := R) x, ← SemimoduleCat.hom_id]
-  simp only [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h, hom_zero, LinearMap.zero_apply]
+  simp [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h]
 
 lemma isZero_iff_subsingleton : IsZero M ↔ Subsingleton M where
   mp := subsingleton_of_isZero
@@ -374,7 +371,7 @@ namespace Algebra
 
 variable {S₀ : Type u₀} [CommSemiring S₀] {S : Type u} [Semiring S] [Algebra S₀ S]
 
-variable {M N : SemimoduleCat.{v} S}
+variable {M : SemimoduleCat.{v} S}
 
 /--
 Let `S` be an `S₀`-algebra. Then `S`-modules are modules over `S₀`.

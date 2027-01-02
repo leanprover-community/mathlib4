@@ -4,6 +4,9 @@ public import Mathlib.Logic.Function.Defs
 public import Mathlib.Tactic.FastInstance
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 namespace testing

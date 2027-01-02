@@ -10,9 +10,6 @@ public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 The functor of forming finitely supported functions on a type with values in a `[Ring R]`
 is the left adjoint of
@@ -39,7 +36,7 @@ variable [Ring R]
 /-- The free functor `Type u ⥤ ModuleCat R` sending a type `X` to the
 free `R`-module with generators `x : X`, implemented as the type `X →₀ R`.
 -/
-def free : Type u ⥤ ModuleCat R where
+def free : Type u ⥤ ModuleCat.{u} R where
   obj X := ↧(X →₀ R)
   map {_ _} f := ofHom <| Finsupp.lmapDomain _ _ (f : _ → _)
 
@@ -109,7 +106,7 @@ end
 
 section Free
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 variable [CommRing R]
 
@@ -119,7 +116,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical isomorphism `𝟙_ (ModuleCat R) ≅ (free R).obj (𝟙_ (Type u))`.
 (This should not be used directly: it is part of the implementation of the
 monoidal structure on the functor `free R`.) -/
-def εIso : 𝟙_ (ModuleCat R) ≅ (free R).obj (𝟙_ (Type u)) where
+def εIso : 𝟙_ (ModuleCat.{u} R) ≅ (free R).obj (𝟙_ (Type u)) where
   hom := ofHom <| Finsupp.lsingle PUnit.unit
   inv := ofHom <| FunLike.evalLinearMap R (𝟙_ (Type u) →₀ R) PUnit.unit
   hom_inv_id := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.AlgebraTower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Invertible polynomials
 
@@ -19,8 +16,6 @@ invertible elements in the ring of polynomials.
 -/
 
 public section
-
-open MvPolynomial
 
 noncomputable instance MvPolynomial.invertibleC (σ : Type*) {R : Type*} [CommSemiring R] (r : R)
     [Invertible r] : Invertible (C r : MvPolynomial σ R) :=

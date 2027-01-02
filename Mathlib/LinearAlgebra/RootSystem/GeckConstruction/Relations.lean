@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 
 import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relations in Geck's construction of a Lie algebra associated to a root system
 
@@ -33,7 +30,6 @@ public section
 
 namespace RootPairing.GeckConstruction
 
-open Function Module.End
 open Set hiding diagonal
 
 variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R]

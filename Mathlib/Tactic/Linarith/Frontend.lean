@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Linarith.Verification
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Util.ElabWithoutMVars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `linarith`: solving linear arithmetic goals
 
@@ -143,7 +140,6 @@ linarith, nlinarith, lra, nra, Fourier-Motzkin, linear arithmetic, linear progra
 public meta section
 
 open Lean Elab Parser Tactic Meta
-open Batteries
 
 namespace Mathlib.Tactic.Linarith
 

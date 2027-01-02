@@ -14,9 +14,6 @@ import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Spectral theory of self-adjoint operators
 
 This file covers the spectral theory of self-adjoint operators on an inner product space.
@@ -438,7 +435,7 @@ theorem eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsCompactOperator T) (hT' 
   apply exists_congr
   simp +contextual [hT.hasEigenvalue_iff_mem_spectrum]
 
-/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+/-- The *Spectral Theorem* for compact self-adjoint operators: the eigenspaces of a compact
 self-adjoint operator have trivial orthogonal complement. -/
 theorem orthogonalComplement_iSup_eigenspaces_eq_bot
     (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
@@ -458,13 +455,13 @@ theorem orthogonalComplement_iSup_eigenspaces_eq_bot
   by_contra! hV
   simpa [h] using hS 0
 
-/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+/-- The *Spectral Theorem* for compact self-adjoint operators: the eigenspaces of a compact
 self-adjoint operator are finite-dimensional. -/
 theorem finite_dimensional_eigenspace (hT : IsCompactOperator T) (μ : 𝕜) (hμ : μ ≠ 0) :
     FiniteDimensional 𝕜 (eigenspace T.toLinearMap μ) := by
   replace hT := hT.restrict'
     ((mem_invtSubmodule_iff_forall_mem_of_mem _).mp (eigenspace_mem_invtSubmodule T.toLinearMap μ))
-  rw [restrict_eigenspace, LinearMap.coe_smul, IsCompactOperator.smul_iff₀ hμ] at hT
+  rw [restrict_eigenspace, FunLike.coe_smul, IsCompactOperator.smul_iff₀ hμ] at hT
   rwa [← isCompactOperator_id_iff_finiteDimensional]
 
 end ContinuousLinearMap

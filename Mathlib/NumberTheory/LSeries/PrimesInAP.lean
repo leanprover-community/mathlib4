@@ -10,13 +10,10 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 import Mathlib.NumberTheory.LSeries.Linearity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dirichlet's Theorem on primes in arithmetic progression
 
-The goal of this file is to prove **Dirichlet's Theorem**: If `q` is a positive natural number
+The goal of this file is to prove *Dirichlet's Theorem*: If `q` is a positive natural number
 and `a : ZMod q` is invertible, then there are infinitely many prime numbers `p` such that
 `(p : ZMod q) = a`.
 
@@ -60,7 +57,7 @@ The main steps of the proof are as follows.
 
 ## Main Result
 
-We give two versions of **Dirichlet's Theorem**:
+We give two versions of *Dirichlet's Theorem*:
 
 * `Nat.infinite_setOfPred_prime_and_eq_mod` states that the set of primes `p`
   such that `(p : ZMod q) = a` is infinite (when `a` is invertible in `ZMod q`).
@@ -300,8 +297,6 @@ lemma continuousOn_LFunctionResidueClassAux :
 
 variable {a}
 
-open scoped LSeries.notation
-
 /-- The auxiliary function agrees on `re s > 1` with the L-series of the von Mangoldt function
 restricted to the residue class `a : ZMod q` minus the principal part `(q.totient)⁻¹/(s-1)`
 of its pole at `s = 1`. -/
@@ -429,7 +424,7 @@ open ArithmeticFunction vonMangoldt
 
 variable {q : ℕ} [NeZero q] {a : ZMod q}
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
 such that `(p : ZMod q) = a`. -/
 theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
@@ -441,7 +436,7 @@ theorem infinite_setOfPred_prime_and_eq_mod (ha : IsUnit a) :
 @[deprecated (since := "2026-07-09")]
 alias infinite_setOf_prime_and_eq_mod := infinite_setOfPred_prime_and_eq_mod
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ZMod q` is a unit, then there are infinitely many prime numbers `p`
 such that `(p : ZMod q) = a`. -/
 theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : ℕ) :
@@ -449,7 +444,7 @@ theorem forall_exists_prime_gt_and_eq_mod (ha : IsUnit a) (n : ℕ) :
   obtain ⟨p, hp₁, hp₂⟩ := Set.infinite_iff_exists_gt.mp (infinite_setOfPred_prime_and_eq_mod ha) n
   exact ⟨p, hp₂.gt, Set.mem_ofPred.mp hp₁⟩
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ℤ` is coprime to `q`, then there are infinitely many prime numbers `p`
 such that `p ≡ a mod q`. -/
 theorem forall_exists_prime_gt_and_zmodEq (n : ℕ) {q : ℕ} {a : ℤ} (hq : q ≠ 0) (h : IsCoprime a q) :
@@ -461,7 +456,7 @@ theorem forall_exists_prime_gt_and_zmodEq (n : ℕ) {q : ℕ} {a : ℤ} (hq : q 
   refine ⟨p, hpn, hpp, ?_⟩
   simpa [← ZMod.intCast_eq_intCast_iff] using heq
 
-/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+/-- *Dirichlet's Theorem* on primes in arithmetic progression: if `q` is a positive
 integer and `a : ℕ` is coprime to `q`, then there are infinitely many prime numbers `p`
 such that `p ≡ a mod q`. -/
 theorem forall_exists_prime_gt_and_modEq (n : ℕ) {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.HorizontalComposition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivability structures deduced from localized equivalences
 
@@ -143,7 +140,6 @@ end
 
 variable [W₁'.RespectsIso] [W₂'.RespectsIso] [L.IsInduced] [L.functor.IsEquivalence]
   [R.IsInduced] [R.functor.IsEquivalence]
-  (iso : T.functor ⋙ R.functor ≅ L.functor ⋙ B.functor)
 
 lemma isLeftDerivabilityStructure_of_equivalences
     [T.IsLeftDerivabilityStructure]

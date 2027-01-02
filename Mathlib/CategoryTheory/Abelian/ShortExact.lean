@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 import Mathlib.CategoryTheory.Abelian.Exact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Short Exact Sequences in Abelian Categories
 
 This file contains lemmas about short exact sequences in abelian categories.
@@ -23,7 +20,7 @@ namespace CategoryTheory.ShortExact
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory Limits Preadditive CategoryTheory.Functor
+open Limits CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 variable {D : Type u₂} [Category.{v₂} D] [Abelian D]

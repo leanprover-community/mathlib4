@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Transport
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal category structure on R-modules
 
@@ -48,7 +45,7 @@ namespace MonoidalCategory
 -- The definitions inside this namespace are essentially private.
 -- After we build the `MonoidalCategory (Module R)` instance,
 -- you should use that API.
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local ext] TensorProduct.ext
 
@@ -318,7 +315,7 @@ instance monoidalCategory : MonoidalCategory (ModuleCat.{u} R) :=
     leftUnitor_eq _ := by ext1; exact TensorProduct.ext rfl
     rightUnitor_eq _ := by ext1; exact TensorProduct.ext rfl }
 
-open MonoidalCategory
+open scoped MonoidalCategory
 
 /-- Remind ourselves that the monoidal unit, being just `R`, is still a commutative ring. -/
 instance : CommRing ((𝟙_ (ModuleCat.{u} R) : ModuleCat.{u} R) : Type u) :=
@@ -381,7 +378,7 @@ theorem whiskerRight_apply {L M : ModuleCat.{u} R} (f : L ⟶ M) (N : ModuleCat.
 
 @[simp]
 theorem leftUnitor_hom_apply {M : ModuleCat.{u} R} (r : R) (m : M) :
-    ((λ_ M).hom : 𝟙_ (ModuleCat R) ⊗ M ⟶ M) (r ⊗ₜ[R] m) = r • m :=
+    ((λ_ M).hom : 𝟙_ (ModuleCat.{u} R) ⊗ M ⟶ M) (r ⊗ₜ[R] m) = r • m :=
   TensorProduct.lid_tmul m r
 
 @[simp]
@@ -391,7 +388,7 @@ theorem leftUnitor_inv_apply {M : ModuleCat.{u} R} (m : M) :
 
 @[simp]
 theorem rightUnitor_hom_apply {M : ModuleCat.{u} R} (m : M) (r : R) :
-    ((ρ_ M).hom : M ⊗ 𝟙_ (ModuleCat R) ⟶ M) (m ⊗ₜ r) = r • m :=
+    ((ρ_ M).hom : M ⊗ 𝟙_ (ModuleCat.{u} R) ⟶ M) (m ⊗ₜ r) = r • m :=
   TensorProduct.rid_tmul m r
 
 @[simp]
@@ -446,8 +443,6 @@ lemma tensor_ext₃ {f g : M₁ ⊗ (M₂ ⊗ M₃) ⟶ M₄}
   exact tensor_ext₃' h
 
 end MonoidalCategory
-
-open Opposite
 
 instance : MonoidalPreadditive (ModuleCat.{u} R) := by
   refine ⟨?_, ?_, ?_, ?_⟩

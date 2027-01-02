@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonal of a property of objects
 
@@ -26,7 +23,8 @@ universe v u
 
 namespace CategoryTheory
 
-open Limits ZeroObject
+open Limits
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 

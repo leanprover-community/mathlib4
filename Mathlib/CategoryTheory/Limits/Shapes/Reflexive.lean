@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
 import Mathlib.CategoryTheory.Limits.ConeCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reflexive coequalizers
 
@@ -193,8 +190,6 @@ inductive WalkingReflexivePair : Type where
   | one
   deriving DecidableEq, Inhabited
 
-open WalkingReflexivePair
-
 namespace WalkingReflexivePair
 
 -- Don't generate unnecessary `sizeOf_spec` lemma which the `simpNF` linter will complain about.
@@ -277,7 +272,7 @@ end WalkingReflexivePair
 namespace WalkingParallelPair
 
 /-- The inclusion functor forgetting the common section -/
-@[simps!]
+@[simps!, implicit_reducible]
 def inclusionWalkingReflexivePair : WalkingParallelPair ⥤ WalkingReflexivePair where
   obj := fun x => match x with
     | one => WalkingReflexivePair.zero
@@ -332,6 +327,7 @@ variable {A B : C}
 
 /-- Bundle the data of a parallel pair along with a common section as a functor out of the walking
 reflexive pair -/
+@[implicit_reducible]
 def reflexivePair (f g : A ⟶ B) (s : B ⟶ A)
     (sl : s ≫ f = 𝟙 B := by cat_disch) (sr : s ≫ g = 𝟙 B := by cat_disch) :
     (WalkingReflexivePair ⥤ C) where
@@ -403,6 +399,10 @@ open WalkingReflexivePair WalkingReflexivePair.Hom
 section
 section NatTrans
 
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable {F G : WalkingReflexivePair ⥤ C}
   (e₀ : F.obj zero ⟶ G.obj zero) (e₁ : F.obj one ⟶ G.obj one)
   (h₁ : F.map left ≫ e₀ = e₁ ≫ G.map left := by cat_disch)
@@ -508,7 +508,7 @@ variable {F : WalkingReflexivePair ⥤ C}
 abbrev π (G : ReflexiveCofork F) : F.obj zero ⟶ G.pt := G.ι.app zero
 
 /-- Constructor for `ReflexiveCofork` -/
-@[simps pt]
+@[simps pt, implicit_reducible]
 def mk {X : C} (π : F.obj zero ⟶ X) (h : F.map left ≫ π = F.map right ≫ π) :
     ReflexiveCofork F where
   pt := X
@@ -535,9 +535,6 @@ open WalkingReflexivePair WalkingReflexivePair.Hom
 
 variable (F : WalkingReflexivePair ⥤ C)
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Forgetting the reflexion yields an equivalence between cocones over a bundled reflexive pair and
 coforks on the underlying parallel pair. -/
 @[simps! functor_obj_pt inverse_obj_pt]
@@ -546,8 +543,6 @@ def reflexiveCoforkEquivCofork :
   (Functor.Final.coconesEquiv _ F).symm.trans (Cocone.precomposeEquivalence
     (diagramIsoParallelPair (WalkingParallelPair.inclusionWalkingReflexivePair ⋙ F)))
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma reflexiveCoforkEquivCofork_functor_obj_π (G : ReflexiveCofork F) :
     ((reflexiveCoforkEquivCofork F).functor.obj G).π = G.π := by
@@ -555,7 +550,6 @@ lemma reflexiveCoforkEquivCofork_functor_obj_π (G : ReflexiveCofork F) :
   rw [ReflexiveCofork.π, Cofork.π]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma reflexiveCoforkEquivCofork_inverse_obj_π
     (G : Cofork (F.map left) (F.map right)) :
@@ -566,8 +560,6 @@ lemma reflexiveCoforkEquivCofork_inverse_obj_π
   rw [Functor.Final.extendCocone_obj_ι_app' (Y := .one) (f := 𝟙 zero)]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence between reflexive coforks and coforks sends a reflexive cofork to its underlying
 cofork. -/
 def reflexiveCoforkEquivCoforkObjIso (G : ReflexiveCofork F) :
@@ -645,8 +637,6 @@ end
 end Limits
 
 namespace Limits
-
-open WalkingReflexivePair
 
 variable {C : Type u} [Category.{v} C]
 

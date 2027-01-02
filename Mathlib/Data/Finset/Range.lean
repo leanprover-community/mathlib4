@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Multiset.Range
 public import Mathlib.Order.Interval.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sets made of a range of elements.
 
@@ -36,8 +33,6 @@ assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice IsOrderedMo
 
 universe u
 
-variable {α : Type*}
-
 namespace Finset
 
 open Multiset
@@ -45,8 +40,6 @@ open Multiset
 /-! ### range -/
 
 section Range
-
-open Nat
 
 variable {n m : ℕ}
 

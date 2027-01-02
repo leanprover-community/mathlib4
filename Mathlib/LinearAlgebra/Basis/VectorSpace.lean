@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Field
 
 import Mathlib.LinearAlgebra.LinearPMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases in a vector space
 
@@ -36,14 +33,14 @@ basis, bases
 
 @[expose] public section
 
-open Function Module Set Submodule
+open Function Module Set
 
-variable {ι : Type*} {ι' : Type*} {K : Type*} {V : Type*} {V' : Type*}
+variable {ι : Type*} {K : Type*} {V : Type*} {V' : Type*}
 
 section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V']
-variable {v : ι → V} {s t : Set V} {x y z : V}
+variable {v : ι → V} {s t : Set V}
 
 open Submodule
 
@@ -254,7 +251,6 @@ theorem LinearMap.exists_leftInverse_of_injective (f : V →ₗ[K] V') (hf_inj :
   let C := this.extend (subset_univ _)
   have BC := this.subset_extend (subset_univ _)
   let hC := Basis.extend this
-  have Vinh : Inhabited V := ⟨0⟩
   refine ⟨(hC.constr ℕ : _ → _) (C.domRestrict (invFun f)), hB.ext fun b => ?_⟩
   rw [image_subset_iff] at BC
   have fb_eq : f b = hC ⟨f b, BC b.property⟩ := by
@@ -308,7 +304,7 @@ theorem LinearMap.exists_extend_of_notMem {p : Submodule K V} {v : V} (f : p →
   · have := LinearPMap.supSpanSingleton_apply_self ⟨p, f⟩ y hv
     simpa using! congr($hg _).trans this
 
-open Submodule LinearMap
+open LinearMap
 
 theorem Submodule.exists_le_ker_of_notMem {p : Submodule K V} {v : V} (hv : v ∉ p) :
     ∃ f : V →ₗ[K] K, f v ≠ 0 ∧ p ≤ ker f := by
@@ -343,7 +339,7 @@ end DivisionRing
 
 section Field
 
-open Submodule LinearMap Module
+open Submodule LinearMap
 
 variable {K : Type*} {V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
@@ -377,7 +373,7 @@ theorem exists_basis_of_pairing_ne_zero
     simp only [hs, mem_ker, map_add, map_smul, smul_eq_mul]
     field
   set b := Basis.mk H₁ (by simpa using H₂)
-  set i : n := ⟨v, s.mem_insert v⟩
+  set i : n := ⟨v, s.mem_insert_self v⟩
   have hi : b i = v := by simp [b, i]
   refine ⟨n, b, i, by simp [b, i], ?_⟩
   rw [← hi]

@@ -10,9 +10,6 @@ public import Mathlib.Data.ENat.Defs
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Logic.Equiv.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countable types
 

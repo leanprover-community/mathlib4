@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bimodules
 
@@ -61,7 +58,7 @@ Develop the theory of two-sided ideals, which have type `Submodule (R ⊗[ℕ] R
 
 @[expose] public section
 
-open TensorProduct
+open scoped TensorProduct
 
 attribute [local instance] TensorProduct.Algebra.module
 

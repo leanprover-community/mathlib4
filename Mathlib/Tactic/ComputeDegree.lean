@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `compute_degree` and `monicity`: tactics for explicit polynomials
 
@@ -220,7 +217,7 @@ end recursion_lemmas
 
 section Tactic
 
-open Lean Elab Tactic Meta Expr
+open Lean Elab Tactic Expr
 
 /-- `twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of

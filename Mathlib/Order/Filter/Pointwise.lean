@@ -16,9 +16,6 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Group.OrderIso
 import Mathlib.Order.Filter.Ultrafilter.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations on filters
 
@@ -70,7 +67,8 @@ filter multiplication, filter addition, pointwise addition, pointwise multiplica
 
 @[expose] public section
 
-open Function Set Filter Pointwise
+open Function Set Filter
+open scoped Pointwise
 
 variable {F α β γ : Type*}
 
@@ -577,7 +575,7 @@ end MulOneClass
 
 section Monoid
 
-variable [Monoid α] {f g : Filter α} {s : Set α} {a : α} {n : ℕ}
+variable [Monoid α] {f : Filter α} {s : Set α} {a : α}
 
 /-- `Filter α` is a `Monoid` under pointwise operations if `α` is. -/
 @[to_additive (attr := instance_reducible)
