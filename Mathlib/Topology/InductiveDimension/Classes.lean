@@ -36,7 +36,7 @@ Formalize the large inductive dimension as well.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Inductive_dimension`
+* [Wikipedia: Inductive dimension](https://en.wikipedia.org/wiki/Inductive_dimension)
 -/
 
 public section

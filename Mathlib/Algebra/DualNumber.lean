@@ -33,7 +33,7 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Dual_number`
+* [Wikipedia: Dual number](https://en.wikipedia.org/wiki/Dual_number)
 -/
 
 @[expose] public section

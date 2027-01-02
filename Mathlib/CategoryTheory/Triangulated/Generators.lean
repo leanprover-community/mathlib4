@@ -40,13 +40,13 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 ## TODO
 
 * Prove that if `C` has a strong generator and `P` is a classical generator, then `P` is a
-  strong generator (stacks 0FXA).
+  strong generator ([Stacks 0FXA](https://stacks.math.columbia.edu/tag/0FXA)).
 
 ## References
 
 * {cite "bondal_vandenbergh_2003"}[A. I. Bondal, M. Van den Bergh,
   _Generators and representability of functors in commutative and noncommutative geometry_]
-* [Stacks 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
+* [Stacks: Tag 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
 -/
 
 @[expose] public section

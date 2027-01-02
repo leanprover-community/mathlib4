@@ -11,7 +11,8 @@ public import Mathlib.Topology.Algebra.UniformRing
 /-!
 # Completion of topological fields
 
-The goal of this file is to prove the main part of Proposition 7 of Bourbaki GT III 6.8 :
+The goal of this file is to prove the main part of Proposition 7 of
+{cite "bourbaki1966"}[Bourbaki 1966], III 6.8:
 
 The completion `hat K` of a Hausdorff topological field is a field if the image under
 the mapping `x ↦ x⁻¹` of every Cauchy filter (with respect to the additive uniform structure)
@@ -30,6 +31,10 @@ which implies one is sent to zero and the completion ring is trivial.
 The main definition is `CompletableTopField` which packages the assumptions as a Prop-valued
 type class and the main results are the instances `UniformSpace.Completion.Field` and
 `UniformSpace.Completion.IsTopologicalDivisionRing`.
+
+## References
+
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section

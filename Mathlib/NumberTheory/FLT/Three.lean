@@ -24,7 +24,9 @@ The goal of this file is to prove Fermat's Last Theorem in the case `n = 3`.
 
 ## Implementation notes
 
-We follow the proof in {url}`https://webusers.imj-prg.fr/~marc.hindry/Cours-arith.pdf`, page 43.
+We follow the proof in
+[M. Hindry, _Cours d'arithmétique_](https://webusers.imj-prg.fr/~marc.hindry/Cours-arith.pdf),
+page 43.
 
 The strategy is the following:
 

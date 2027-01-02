@@ -23,7 +23,7 @@ In general, kernel pairs in any category are internal equivalence relations.
 
 * {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
   _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
-* {url}`https://ncatlab.org/nlab/show/congruence`
+* [nLab: Congruence](https://ncatlab.org/nlab/show/congruence)
 -/
 
 @[expose] public section

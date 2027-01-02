@@ -21,7 +21,7 @@ polynomial in `ℤ[X]`. We prove some basic properties of the Legendre polynomia
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Legendre_polynomials`
+* [Wikipedia: Legendre polynomials](https://en.wikipedia.org/wiki/Legendre_polynomials)
 
 ## Tags
 

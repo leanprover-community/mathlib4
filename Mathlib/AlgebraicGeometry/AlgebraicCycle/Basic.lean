@@ -87,7 +87,8 @@ variable [AddCommMonoid R]
 
 /--
 The degree of a zero-cycle `D` with respect to a morphism `f : X ⟶ Y`.
-Note that this definition is closely related to the pushforward of `D` along `f` (see stacks 0AZ1).
+Note that this definition is closely related to the pushforward of `D` along `f`
+(see [Stacks 0AZ1](https://stacks.math.columbia.edu/tag/0AZ1)).
 In applications, typically `f` is proper (so the pushforward respects rational equivalence) and `Y`
 is `Spec k` for some field `k`.
 -/

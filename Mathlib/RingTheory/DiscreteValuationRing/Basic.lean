@@ -21,8 +21,8 @@ for them.
 
 There are various definitions of a DVR in the literature; we define a DVR to be a local PID
 which is not a field (the first definition in Wikipedia) and prove that this is equivalent
-to being a PID with a unique non-zero prime ideal (the definition in Serre's
-book "Local Fields").
+to being a PID with a unique non-zero prime ideal (the definition in
+{cite "serre1968"}[Serre 1968]).
 
 Let R be an integral domain, assumed to be a principal ideal ring and a local ring.
 
@@ -39,6 +39,10 @@ Let R be an integral domain, assumed to be a principal ideal ring and a local ri
 
 It's a theorem that an element of a DVR is a uniformizer if and only if it's irreducible.
 We do not hence define `Uniformizer` at all, because we can use `Irreducible` instead.
+
+## References
+
+* {cite "serre1968"}[J.-P. Serre, _Corps locaux_]
 
 ## Tags
 

@@ -18,7 +18,8 @@ and show that every upper bound sieve yields an upper bound on the size of the s
 define the Λ² sieve and prove that Λ² sieves are upper bound sieves. We then diagonalise the main
 term of the Λ² sieve.
 
-We mostly follow the treatment outlined by Heath-Brown in the notes to an old graduate course. One
+We mostly follow the treatment outlined by Heath-Brown in
+{cite "heathbrown2002lecturessieves"}[the notes to an old graduate course]. One
 minor notational difference is that we write $`\nu(n)` in place of $`\frac{\omega(n)}{n}`.
 
 ## Main statements

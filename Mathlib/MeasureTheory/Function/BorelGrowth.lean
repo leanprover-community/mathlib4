@@ -26,9 +26,8 @@ regularity assumption on `S`.
 
 ## References
 
-* Lemma 2.4 in {cite "hayman1964"}[Hayman, _Meromorphic functions_].
-
-* Lemma 3.7 in Section VI.3 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "hayman1964"}[W. K. Hayman, _Meromorphic Functions_], Lemma 2.4
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_], Section VI.3, Lemma 3.7
 -/
 
 public section

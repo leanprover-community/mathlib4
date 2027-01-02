@@ -16,7 +16,7 @@ type of endomorphisms of the identity functor of `C`.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/center+of+a+category`
+* [nLab: Center of a category](https://ncatlab.org/nlab/show/center+of+a+category)
 -/
 
 public section

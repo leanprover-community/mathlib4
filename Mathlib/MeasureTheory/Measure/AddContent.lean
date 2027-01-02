@@ -56,6 +56,10 @@ If `C` is a set ring (`MeasureTheory.IsSetRing C`), we have
 
 We define a specific example of `AddContent`, called `AddContent.onIoc`, on the semiring of sets
 made of open-closed intervals, mapping `(a, b]` to `f b - f a`.
+
+## References
+
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_]
 -/
 
 @[expose] public section
@@ -589,8 +593,8 @@ lemma addContent_sdiff_of_ne_top (m : AddContent ℝ≥0∞ C) (hC : IsSetRing C
 @[deprecated (since := "2026-06-03")] alias addContent_diff_of_ne_top := addContent_sdiff_of_ne_top
 
 /-- In a ring of sets, continuity of an additive content at `∅` implies σ-additivity.
-This is not true in general in semirings, or without the hypothesis that `m` is finite. See the
-examples 7 and 8 in Halmos' book Measure Theory (1974), page 40. -/
+This is not true in general in semirings, or without the hypothesis that `m` is finite. See
+{cite "halmos1950measure"}[Halmos 1950], page 40, examples 7 and 8. -/
 theorem addContent_iUnion_eq_sum_of_tendsto_zero (hC : IsSetRing C) (m : AddContent ℝ≥0∞ C)
     (hm_ne_top : ∀ s ∈ C, m s ≠ ∞)
     (hm_tendsto : ∀ ⦃s : ℕ → Set α⦄ (_ : ∀ n, s n ∈ C),

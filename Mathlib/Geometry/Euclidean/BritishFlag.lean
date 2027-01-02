@@ -30,7 +30,7 @@ proved along the way.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/British_flag_theorem`
+* [Wikipedia: British flag theorem](https://en.wikipedia.org/wiki/British_flag_theorem)
 -/
 
 public section

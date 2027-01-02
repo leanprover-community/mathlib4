@@ -24,8 +24,8 @@ complements of the closed sets, and `s` and `sᶜ` which are neither closed nor 
 This reduces `14*13/2 = 91` inequalities to check down to `6*5/2 = 15` inequalities.
 We'll further show that the 15 inequalities follow from a subset of 6 by algebra.
 
-There are characterizations and criteria for a set to be a 14-set in the paper
-"Characterization of Kuratowski 14-Sets" by Eric Langford which we do not formalize.
+There are characterizations and criteria for a set to be a 14-set in
+{cite "langford1971"}[Langford 1971] which we do not formalize.
 
 ## Main definitions
 
@@ -42,6 +42,10 @@ There are characterizations and criteria for a set to be a 14-set in the paper
 * `Topology.ClosureCompl.ncard_isObtainable_fourteenSet`:
   for the defined `fourteenSet` in ℝ, there are exactly 14 distinct sets that can be obtained from
   `fourteenSet` using the closure and complement operations.
+
+## References
+
+* {cite "langford1971"}[E. Langford, _Characterization of Kuratowski 14-Sets_]
 -/
 
 @[expose] public section

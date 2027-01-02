@@ -25,7 +25,7 @@ then reduces to ASA.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Congruence_(geometry)`
+* [Wikipedia: Congruence (geometry)](https://en.wikipedia.org/wiki/Congruence_\(geometry\))
 -/
 
 public section

@@ -30,7 +30,7 @@ parallelogram law in point form, together with its converse.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Euler%27s_quadrilateral_theorem`
+* [Wikipedia: Euler's quadrilateral theorem](https://en.wikipedia.org/wiki/Euler%27s_quadrilateral_theorem)
 -/
 
 public section

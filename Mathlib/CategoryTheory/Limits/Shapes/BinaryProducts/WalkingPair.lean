@@ -18,7 +18,7 @@ functor from the walking pair, hitting the given objects.
 ## References
 
 * [Stacks: Products of pairs](https://stacks.math.columbia.edu/tag/001R)
-* [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
+* [Stacks: Coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
 
 @[expose] public section

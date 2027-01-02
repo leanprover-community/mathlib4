@@ -18,7 +18,7 @@ the full subcategory `P.FullSubcategory` also has `κ`-filtered colimits,
 and the inclusion functor `P.ι` commutes with them (i.e. `P.ι` is
 a `κ`-accessible functor).
 
-In the terminology of the book by Adámek and Rosický,
+In the terminology of {cite "Adamek_Rosicky_1994"}[the book by Adámek and Rosický],
 the condition `P.IsClosedUnderCardinalFilteredColimits κ` means
 that the subcategory `P.FullSubcategory` is accessibly embedded in `C`.
 

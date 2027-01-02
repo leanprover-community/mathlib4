@@ -16,6 +16,11 @@ public import Mathlib.RingTheory.Adjoin.FG
   then `A` is finitely generated as `R`-algebra
 * `fg_of_fg_of_fg`: *Artin--Tate lemma*: if C/B/A is a tower of rings, and A is Noetherian, and
   C is algebra-finite over A, and C is module-finite over B, then B is algebra-finite over A.
+
+## References
+
+* {cite "altman2021term"}[A. Altman, S. Kleiman, _A term of commutative algebra_]
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 -/
 
 public section
@@ -139,7 +144,8 @@ variable [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
 A is Noetherian, and C is algebra-finite over A, and C is module-finite over B,
 then B is algebra-finite over A.
 
-References: Atiyah--Macdonald Proposition 7.8; Altman--Kleiman 16.17. -/
+See {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969], Proposition 7.8, and
+{cite "altman2021term"}[Altman–Kleiman 2021], 16.17. -/
 @[stacks 00IS]
 theorem fg_of_fg_of_fg [IsNoetherianRing A] (hAC : (⊤ : Subalgebra A C).FG)
     (hBC : (⊤ : Submodule B C).FG) (hBCi : Function.Injective (algebraMap B C)) :

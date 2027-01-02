@@ -34,7 +34,7 @@ theorems that need it.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Euclidean_space`
+* [Wikipedia: Euclidean space](https://en.wikipedia.org/wiki/Euclidean_space)
 -/
 
 public section

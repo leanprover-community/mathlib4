@@ -45,8 +45,8 @@ the codomain is not a field or even an integral domain.
 ## References
 
 * {cite "kleiman1979"}[S. L. Kleiman, _Misconceptions about $`K_X`_]
-* {url}`https://freedommathdance.blogspot.com/2012/11/misconceptions-about-kx.html`
-* {url}`https://stacks.math.columbia.edu/tag/01X1`
+* [Freedom Math Dance (blog): Misconceptions about $`K_X`](https://freedommathdance.blogspot.com/2012/11/misconceptions-about-kx.html)
+* [Stacks: Meromorphic functions and sections](https://stacks.math.columbia.edu/tag/01X1)
 -/
 
 @[expose] public section

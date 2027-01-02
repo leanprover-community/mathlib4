@@ -25,7 +25,7 @@ that the range of a dense functor is a strong generator.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/dense+subcategory`
+* [nLab: Dense subcategory](https://ncatlab.org/nlab/show/dense+subcategory)
 -/
 
 @[expose] public section

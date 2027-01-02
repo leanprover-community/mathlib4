@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.RootSystem.Hom
 # The category of root pairings
 
 This file defines the category of root pairings, following the definition of category of root data
-given in SGA III Exp. 21 Section 6.
+given in {cite "demazure1970"}[SGA 3 XXI], Section 6.
 
 ## Main definitions
 
@@ -26,6 +26,10 @@ given in SGA III Exp. 21 Section 6.
 ## Implementation notes
 
 This is mostly copied from `ModuleCat`.
+
+## References
+
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 public section

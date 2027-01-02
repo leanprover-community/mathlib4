@@ -26,8 +26,8 @@ This is applied in the study of group schemes.
 
 ## References
 
-* In the context of group schemes:
-  {cite "goertz-wedhorn-2"}[Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3]
+* {cite "goertz-wedhorn-2"}[U. Görtz, T. Wedhorn, _Algebraic Geometry II_], Definition 27.3, in the
+  context of group schemes
 -/
 
 public section

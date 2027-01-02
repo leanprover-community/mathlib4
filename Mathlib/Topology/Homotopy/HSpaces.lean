@@ -12,9 +12,9 @@ public import Mathlib.Topology.Path
 # H-spaces
 
 This file defines H-spaces mainly following the approach proposed by Serre in his paper
-_Homologie singulière des espaces fibrés_. The idea beneath `H-spaces` is that they are topological
-spaces with a binary operation `⋀ : X → X → X` that is a homotopy-theoretic weakening of an
-operation that would make `X` into a topological monoid.
+{cite "serre1951"}[_Homologie singulière des espaces fibrés_]. The idea beneath `H-spaces` is that
+they are topological spaces with a binary operation `⋀ : X → X → X` that is a homotopy-theoretic
+weakening of an operation that would make `X` into a topological monoid.
 In particular, there exists a "neutral element" `e : X` such that `fun x ↦ e ⋀ x` and
 `fun x ↦ x ⋀ e` are homotopic to the identity on `X`, see
 [the Wikipedia page of H-spaces](https://en.wikipedia.org/wiki/H-space).

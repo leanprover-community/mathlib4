@@ -23,6 +23,11 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
   quotients of first countable topological groups by normal subgroups are themselves complete, for
   the left uniformity. We also give versions for the right uniformity. In particular,
   the quotient of a Banach space by a subspace is complete.
+
+## References
+
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "bourbaki1966b"}[N. Bourbaki, _General Topology, Part 2_]
 -/
 
 @[expose] public section
@@ -542,7 +547,7 @@ private theorem extend_Z_bilin_key (x₀ : α) (y₀ : γ) : ∃ U ∈ comap e (
 
 variable [T0Space G] [CompleteSpace G]
 
-/-- Bourbaki GT III.6.5 Theorem I:
+/-- {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], III.6.5, Theorem I:
 ℤ-bilinear continuous maps from dense images into a complete Hausdorff group extend by continuity.
 Note: Bourbaki assumes that α and β are also complete Hausdorff, but this is not necessary. -/
 theorem extend_Z_bilin : Continuous (extend (de.prodMap df) (fun p : β × δ => φ p.1 p.2)) := by

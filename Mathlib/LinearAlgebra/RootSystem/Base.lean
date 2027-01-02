@@ -46,6 +46,11 @@ is too strong.
 
 * Develop a theory of base / separation / positive roots for infinite systems which specialises to
   the concept here for finite systems.
+
+## References
+
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_]
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section

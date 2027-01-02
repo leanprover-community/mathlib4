@@ -21,7 +21,7 @@ We prove the following Gabriel-Popescu theorem: if `C` is a Grothendieck abelian
 `G` is a separator, then the functor `preadditiveCoyonedaObj G : C ⥤ ModuleCat (End G)ᵐᵒᵖ` sending
 `X` to `Hom(G, X)` is fully faithful and has an exact left adjoint.
 
-We closely follow the elementary proof given by Barry Mitchell.
+We closely follow the elementary proof given in {cite "mitchell1981"}[Mitchell 1981].
 
 ## TODO
 

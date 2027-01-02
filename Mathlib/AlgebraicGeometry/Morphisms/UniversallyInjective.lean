@@ -20,7 +20,8 @@ compositions and base changes.
 
 We also prove that universally injective is equivalent to being injective with
 purely inseparable residue field extensions (also known as a radical morphism), see
-`AlgebraicGeometry.tfae_universallyInjective` and Stacks tag 01S4.
+`AlgebraicGeometry.tfae_universallyInjective` and
+[Stacks 01S4](https://stacks.math.columbia.edu/tag/01S4).
 -/
 
 public section

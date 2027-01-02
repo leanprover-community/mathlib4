@@ -21,7 +21,7 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 ## References
 
-* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_], tag 08YF
+* [Stacks: Spectral spaces](https://stacks.math.columbia.edu/tag/08YF)
 -/
 
 public section

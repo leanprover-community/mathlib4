@@ -26,6 +26,10 @@ bounds in binomial coefficients. These include:
   appear in the factorization of `n` choose `k`.
 
 These results appear in the {cite "aigner1999proofs"}[Erdős proof of Bertrand's postulate].
+
+## References
+
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
 -/
 
 public section

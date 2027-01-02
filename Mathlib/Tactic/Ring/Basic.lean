@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Ring.Common
 
 A tactic for solving equations in commutative (semi)rings,
 where the exponents can also contain variables.
-Based on {url}`http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf` .
+Based on {cite "gregoireMahboubi2005"}[Grégoire–Mahboubi 2005].
 
 More precisely, expressions of the following form are supported:
 
@@ -55,6 +55,11 @@ Multiplication of powers can be simplified a little bit further:
 `2 ^ n * 2 ^ n = 4 ^ n := by ring` could be implemented
 in a similar way that `2 * a + 2 * a = 4 * a := by ring` already works.
 This feature wasn't needed yet, so it's not implemented yet.
+
+## References
+
+* {cite "gregoireMahboubi2005"}[B. Grégoire, A. Mahboubi, _Proving Equalities in a Commutative Ring
+  Done Right in Coq_]
 
 ## Tags
 

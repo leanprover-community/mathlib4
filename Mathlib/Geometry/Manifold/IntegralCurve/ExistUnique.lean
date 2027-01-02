@@ -34,8 +34,8 @@ We state simpler versions of the theorem for boundaryless manifolds as corollari
 
 ## TODO
 
-* The case where the integral curve may venture to the boundary of the manifold. See Theorem 9.34,
-  Lee. May require submanifolds.
+* The case where the integral curve may venture to the boundary of the manifold. See Theorem 9.34 in
+  {cite "lee2012"}[Lee 2012]. May require submanifolds.
 
 ## References
 

@@ -21,7 +21,7 @@ public import Mathlib.Topology.LocalAtTarget
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/005T`
+* [Stacks: Jacobson spaces](https://stacks.math.columbia.edu/tag/005T)
 -/
 
 @[expose] public section

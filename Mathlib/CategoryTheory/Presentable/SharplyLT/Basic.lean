@@ -23,9 +23,9 @@ cardinals `κ₁ < κ₂`, this condition can be described in different ways:
 (iv) for any `κ₁`-directed partially ordered type `X` and any subset `A` of `X`
   of cardinality `< κ₂`, there exists a `κ₁`-directed subset `B` of `X` containing `A`
   that is of cardinality `< κ₂`.
-The equivalence of these conditions (i)-(iv) is Theorem 2.11 in the book by Adámek and Rosický.
-Here, we take (i) as the definition, and the equivalence between the various definitions
-is obtained in the lemma `Cardinal.SharplyLT.tfae`. In particular, using (ii),
+The equivalence of these conditions (i)-(iv) is Theorem 2.11 in {cite "Adamek_Rosicky_1994"}[the
+book by Adámek and Rosický]. Here, we take (i) as the definition, and the equivalence between the
+various definitions is obtained in the lemma `Cardinal.SharplyLT.tfae`. In particular, using (ii),
 we show that `Cardinal.SharplyLT` is transitive.
 
 This notion is used in the file `Mathlib/CategoryTheory/Presentable/Uniformization.lean`

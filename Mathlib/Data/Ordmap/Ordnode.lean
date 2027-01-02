@@ -46,16 +46,16 @@ of this data structure.
 
 ## Implementation notes
 
-Based on weight balanced trees:
-
-* Stephen Adams, "Efficient sets: a balancing act",
-  Journal of Functional Programming 3(4):553-562, October 1993,
-  {url}`http://www.swiss.ai.mit.edu/~adams/BB/`.
-* J. Nievergelt and E.M. Reingold,
-  "Binary search trees of bounded balance",
-  SIAM journal of computing 2(1), March 1973.
+Based on weight balanced trees, see {cite "adams1993"}[Adams 1993] and
+{cite "nievergeltReingold1973"}[Nievergelt–Reingold 1973].
 
 Ported from Haskell's `Data.Set`.
+
+## References
+
+* {cite "adams1993"}[S. Adams, _Efficient sets—a balancing act_]
+* {cite "nievergeltReingold1973"}[J. Nievergelt, E. M. Reingold, _Binary Search Trees of Bounded
+  Balance_]
 
 ## Tags
 
@@ -104,7 +104,7 @@ The ratio between an outer and inner sibling of the
 heavier subtree in an unbalanced setting. It determines
 whether a double or single rotation should be performed
 to restore balance. It is corresponds with the inverse
-of `α` in Adam's article. -/
+of `α` in Adams' article. -/
 @[inline]
 def ratio :=
   2

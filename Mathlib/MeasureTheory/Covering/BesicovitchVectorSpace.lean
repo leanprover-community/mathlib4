@@ -41,6 +41,11 @@ In particular, this number is bounded by `5 ^ dim` by a straightforward measure 
   with this parameter `τ` are not worse than for `τ = 1`.
 * `isEmpty_satelliteConfig_multiplicity` is the main theorem, saying that there are
   no satellite configurations of `(multiplicity E) + 1` points, for the parameter `goodτ E`.
+
+## References
+
+* {cite "furedi-loeb1994"}[Z. Füredi, P. A. Loeb, _On the best constant for the Besicovitch covering
+  theorem_]
 -/
 
 @[expose] public section

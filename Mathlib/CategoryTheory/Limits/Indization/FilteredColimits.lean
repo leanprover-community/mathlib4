@@ -19,7 +19,7 @@ import Mathlib.Logic.Small.Set
 We show that if `F : I ⥤ Cᵒᵖ ⥤ Type v` is a functor such that `I` is small and filtered and
 `F.obj i` is an ind-object for all `i`, then `colimit F` is also an ind-object.
 
-Our proof is a slight variant of the proof given in Kashiwara-Schapira.
+Our proof is a slight variant of the proof given in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 
 ## References
 

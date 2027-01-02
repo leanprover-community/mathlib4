@@ -31,7 +31,7 @@ Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fracti
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* [Wikipedia: Fractional ideal](https://en.wikipedia.org/wiki/Fractional_ideal)
 
 ## Tags
 

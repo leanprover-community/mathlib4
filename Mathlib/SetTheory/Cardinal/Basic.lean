@@ -26,7 +26,7 @@ finite/countable/small types and sets.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
+* [Wikipedia: Cardinal number](https://en.wikipedia.org/wiki/Cardinal_number)
 
 ## Tags
 

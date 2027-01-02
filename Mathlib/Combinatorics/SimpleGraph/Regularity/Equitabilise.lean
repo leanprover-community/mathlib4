@@ -26,7 +26,7 @@ This file allows to blow partitions up into parts of controlled size. Given a pa
 
 ## References
 
-{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
+* {cite "srl_itp"}[Y. Dillies, B. Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section

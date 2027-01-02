@@ -23,8 +23,8 @@ to the type `ContinuousMapGeneratedBy X Y Z` of `X`-continuous maps from
 of `TopCat`, `ContinuousGeneratedByCat X` should be thought of as
 a localization of the category `TopCat` (for a proof of this fact, see the file
 `Mathlib/Topology/Convenient/Localization.lean`). This alternative point of view
-from the article by Martín Escardó, Jimmie Lawson and Alex Simpson
-shall allow a very nice construction of a cartesian monoidal closed
+from {cite "escardo-lawson-simpson-2004"}[the article by Martín Escardó, Jimmie Lawson and Alex
+Simpson] shall allow a very nice construction of a cartesian monoidal closed
 structure on `GeneratedByTopCat X` under suitable assumptions (TODO @joelriou).
 
 ## References

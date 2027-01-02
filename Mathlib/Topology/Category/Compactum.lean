@@ -67,7 +67,7 @@ We also add wrappers around structures which already exist. Here are the main on
 ## References
 
 * {cite "manes1976"}[E. Manes, _Algebraic theories_]
-* {url}`https://ncatlab.org/nlab/show/ultrafilter`
+* [nLab: Ultrafilter](https://ncatlab.org/nlab/show/ultrafilter)
 -/
 
 @[expose] public section

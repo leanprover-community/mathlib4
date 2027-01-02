@@ -28,6 +28,10 @@ of the uniform measure on `[0,1]` by a deterministic map. It corresponds to Lemm
 * `ProbabilityTheory.Kernel.exists_measurable_map_eq`:
   for a probability measure `μ` on a standard Borel space `Y`,
   there exists a measurable function `f : I → Y` such that `volume.map f = μ`.
+
+## References
+
+* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
 -/
 
 public section

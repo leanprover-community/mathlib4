@@ -19,8 +19,8 @@ please try to change them in sync.
 ## Main definitions
 
 `IsCartesian p f φ` expresses that `φ` is a Cartesian morphism lying over `f` with respect to `p` in
-the sense of SGA 1 VI 5.1. This means that for any morphism `φ' : a' ⟶ b` lying over `f` there is
-a unique morphism `τ : a' ⟶ a` lying over `𝟙 R`, such that `φ' = τ ≫ φ`.
+the sense of {cite "sga-1"}[SGA 1], Exposé VI, 5.1. This means that for any morphism `φ' : a' ⟶ b`
+lying over `f` there is a unique morphism `τ : a' ⟶ a` lying over `𝟙 R`, such that `φ' = τ ≫ φ`.
 
 `IsStronglyCartesian p f φ` expresses that `φ` is a strongly Cartesian morphism lying over `f` with
 respect to `p`, see {url}`https://stacks.math.columbia.edu/tag/02XK`.
@@ -35,7 +35,7 @@ equalities.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
+* {cite "sga-1"}[A. Grothendieck, M. Raynaud, _Revêtements étales et groupe fondamental (SGA 1)_]
 * [Stacks: Fibred Categories](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -57,7 +57,7 @@ variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
 morphisms `φ' : a' ⟶ b`, also lying over `f`, there exists a unique morphism `χ : a' ⟶ a` lifting
 `𝟙 R` such that `φ' = χ ≫ φ`.
 
-See SGA 1 VI 5.1. -/
+See {cite "sga-1"}[SGA 1], Exposé VI, 5.1. -/
 class IsCartesian : Prop where
   [toIsHomLift : IsHomLift p f φ]
   universal_property {a' : 𝒳} (φ' : a' ⟶ b) [IsHomLift p f φ'] :

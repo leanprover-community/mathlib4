@@ -28,6 +28,13 @@ This allows us to use more general results from C⋆-algebras, like `CFC.sqrt`.
 
 Note that the partial order instance is scoped to `MatrixOrder`.
 Please `open scoped MatrixOrder` to use this.
+
+## References
+
+* {cite "Mordell1937"}[L. J. Mordell, _The representation of a definite quadratic form as a sum of
+  two others_]
+* {cite "schur1911"}[I. Schur, _Bemerkungen zur Theorie der beschränkten Bilinearformen mit
+  unendlich vielen Veränderlichen_]
 -/
 
 @[expose] public section

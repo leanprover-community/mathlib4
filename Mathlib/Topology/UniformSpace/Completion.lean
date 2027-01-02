@@ -36,9 +36,11 @@ In this file we introduce the following concepts:
 ## References
 
 This formalization is mostly based on
-  N. Bourbaki: General Topology
-  I. M. James: Topologies and Uniformities
-From a slightly different perspective in order to reuse material in `Topology.UniformSpace.Basic`.
+
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
+
+from a slightly different perspective in order to reuse material in `Topology.UniformSpace.Basic`.
 -/
 
 @[expose] public section

@@ -38,7 +38,7 @@ For now, the definitions assume `S` is commutative, so the choice doesn't matter
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Field_trace`
+* [Wikipedia: Field trace](https://en.wikipedia.org/wiki/Field_trace)
 -/
 
 @[expose] public section

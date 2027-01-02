@@ -39,7 +39,7 @@ Semistandard Young tableau
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Young_tableau`
+* [Wikipedia: Young tableau](https://en.wikipedia.org/wiki/Young_tableau)
 -/
 
 @[expose] public section

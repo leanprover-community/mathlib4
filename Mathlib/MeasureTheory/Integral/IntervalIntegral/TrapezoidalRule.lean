@@ -25,8 +25,8 @@ an error bound in terms of a bound on the second derivative of the integrand.
 
 ## References
 
-We follow the proof on [Wikipedia](https://en.wikipedia.org/wiki/Trapezoidal_rule) for the error
-bound.
+We follow the proof on
+[Wikipedia: Trapezoidal rule](https://en.wikipedia.org/wiki/Trapezoidal_rule) for the error bound.
 -/
 
 @[expose] public section

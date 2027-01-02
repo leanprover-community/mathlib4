@@ -19,6 +19,10 @@ import Mathlib.Topology.Algebra.Polynomial
 # Analytic part of the Lindemann-Weierstrass theorem
 
 The proof is partially based on {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_].
+
+## References
+
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_]
 -/
 
 noncomputable section
@@ -157,8 +161,8 @@ Given a polynomial `f` with integer coefficients, we can find a constant `c : �
 In the proof of Lindemann-Weierstrass, we will take `f` to be a polynomial whose complex roots
 are the algebraic numbers whose exponentials we want to prove to be linearly independent.
 
-Note: Jacobson (equation (68) / lemma 3, page 285) writes `Nₚ` for our `nₚ` and `M` for our `c`
-(modulo a constant factor).
+Note: {cite "jacobson1974"}[Jacobson 1974] (equation (68) / lemma 3, page 285) writes `Nₚ` for our
+`nₚ` and `M` for our `c` (modulo a constant factor).
 -/
 public theorem exp_polynomial_approx (f : ℤ[X]) (hf : f.eval 0 ≠ 0) :
     ∃ c,

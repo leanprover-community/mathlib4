@@ -51,7 +51,7 @@ That is reflected in this file containing both the order and algebra structure.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
+* [Wikipedia: Cardinal number](https://en.wikipedia.org/wiki/Cardinal_number)
 
 ## Tags
 

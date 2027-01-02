@@ -36,7 +36,7 @@ respectively.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/comma+category`
+* [nLab: Comma category](https://ncatlab.org/nlab/show/comma+category)
 
 ## Tags
 

@@ -15,7 +15,7 @@ This file proves various versions of Ceva's theorem in a `NormedAddTorsor`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Ceva%27s_theorem`
+* [Wikipedia: Ceva's theorem](https://en.wikipedia.org/wiki/Ceva%27s_theorem)
 -/
 
 public section

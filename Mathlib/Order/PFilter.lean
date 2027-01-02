@@ -24,7 +24,7 @@ Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Filter_(mathematics)`
+* [Wikipedia: Filter (mathematics)](https://en.wikipedia.org/wiki/Filter_\(mathematics\))
 
 ## Tags
 

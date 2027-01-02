@@ -30,7 +30,7 @@ these gives `(uvw) ^ 2 ≤ (xyz) ^ 2`, from which the inequality follows.
 
 ## References
 
-* {url}`https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2`
+* [AoPS Wiki: 2000 IMO Problems/Problem 2](https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2)
 -/
 
 @[expose] public section

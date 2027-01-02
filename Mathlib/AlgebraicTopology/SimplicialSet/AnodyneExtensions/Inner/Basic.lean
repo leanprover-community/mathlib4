@@ -22,6 +22,10 @@ transfinite compositions and retracts. Equivalently, using the small
 object argument, inner anodyne extensions can be defined (and are defined here)
 as the class of morphisms that satisfy the left lifting property with respect
 to the class of inner fibrations.
+
+## References
+
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 public section
@@ -101,8 +105,8 @@ lemma innerAnodyneExtensions_eq_retracts_transfiniteCompositionsOfShape :
 which belongs to the closure of _inner_ horn inclusions by pushouts, coproducts,
 transfinite compositions (but not by retracts). We define this class here
 by saying that `f : X ⟶ Y` is a strong inner anodyne extension if `f` is a monomorphism
-and there exists a regular, _inner_ pairing (in the sense of Moss) for the subcomplex
-`Subcomplex.range f` of `Y`. -/
+and there exists a regular, _inner_ pairing
+(in the sense of {cite "moss-2020"}[Moss 2020]) for the subcomplex `Subcomplex.range f` of `Y`. -/
 def strongInnerAnodyneExtensions : MorphismProperty SSet.{u} :=
   fun _ _ f ↦ Mono f ∧ ∃ (P : (Subcomplex.range f).Pairing) (_ : P.IsRegular), P.IsInner
 

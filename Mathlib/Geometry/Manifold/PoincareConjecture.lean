@@ -19,6 +19,11 @@ now live in `Wanted/Geometry/Manifold/PoincareConjecture.lean`.
 The mathlib notation `≃ₕ` stands for a homotopy equivalence, `≃ₜ` stands for a homeomorphism,
 and `≃ₘ⟮𝓡 n, 𝓡 n⟯` stands for a diffeomorphism, where `𝓡 n` is the `n`-dimensional Euclidean
 space viewed as a model space.
+
+## References
+
+* {cite "wangXu2017"}[G. Wang, Z. Xu, _The triviality of the 61-stem in the stable homotopy groups
+  of spheres_]
 -/
 
 @[expose] public section
@@ -36,7 +41,7 @@ open scoped ContinuousMap
 
 /-- The smooth Poincaré conjecture; true for n = 1, 2, 3, 5, 6, 12, 56, and 61,
 open for n = 4, and it is conjectured that there are no other n > 4 for which it is true
-(Conjecture 1.17, {url}`https://annals.math.princeton.edu/2017/186-2/p03`). -/
+({cite "wangXu2017"}[Wang–Xu 2017], Conjecture 1.17). -/
 @[nolint unusedArguments]
 def ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere [T2Space M] (n : ℕ) : Prop :=
   ∀ (_ : ChartedSpace ℝⁿ M) (_ : IsManifold (𝓡 n) ∞ M),

@@ -20,7 +20,7 @@ We provide a coercion to a function `R → Rᵐᵒᵖ`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Involution_(mathematics)#Ring_theory`
+* [Wikipedia: Involution (mathematics) § Ring theory](https://en.wikipedia.org/wiki/Involution_\(mathematics\)#Ring_theory)
 
 ## Tags
 

@@ -14,10 +14,12 @@ This file defines what it means for a functor `p : 𝒳 ⥤ 𝒮` to be (pre)fib
 
 ## Main definitions
 
-* `IsPreFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
+* `IsPreFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in
+  {cite "sga-1"}[SGA 1], Exposé VI, 6.1.
   This means that any morphism in the base `𝒮` can be lifted to a Cartesian morphism in `𝒳`.
 
-* `IsFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
+* `IsFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in
+  {cite "sga-1"}[SGA 1], Exposé VI, 6.1.
   This means that it is prefibered, and that the composition of any two Cartesian morphisms is
   Cartesian.
 
@@ -35,7 +37,7 @@ equalities.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
+* {cite "sga-1"}[A. Grothendieck, M. Raynaud, _Revêtements étales et groupe fondamental (SGA 1)_]
 -/
 
 @[expose] public section
@@ -51,7 +53,7 @@ variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.
 /--
 Definition of a prefibered category.
 
-See SGA 1 VI.6.1.
+See {cite "sga-1"}[SGA 1], Exposé VI, 6.1.
 -/
 class Functor.IsPreFibered (p : 𝒳 ⥤ 𝒮) : Prop where
   exists_isCartesian' {a : 𝒳} {R : 𝒮} (f : R ⟶ p.obj a) : ∃ (b : 𝒳) (φ : b ⟶ a), IsCartesian p f φ
@@ -63,7 +65,7 @@ protected lemma IsPreFibered.exists_isCartesian (p : 𝒳 ⥤ 𝒮) [p.IsPreFibe
 /--
 Definition of a fibered category.
 
-See SGA 1 VI.6.1.
+See {cite "sga-1"}[SGA 1], Exposé VI, 6.1.
 -/
 class Functor.IsFibered (p : 𝒳 ⥤ 𝒮) : Prop extends IsPreFibered p where
   comp {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T) {a b c : 𝒳} (φ : a ⟶ b) (ψ : b ⟶ c)

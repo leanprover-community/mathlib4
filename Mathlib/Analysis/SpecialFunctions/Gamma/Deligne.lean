@@ -11,7 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 # Deligne's archimedean Gamma-factors
 
 In the theory of L-series one frequently encounters the following functions (of a complex variable
-`s`) introduced in Deligne's landmark paper _Valeurs de fonctions L et périodes d'intégrales_:
+`s`) introduced in Deligne's landmark paper
+{cite "deligne1979"}[_Valeurs de fonctions L et périodes d'intégrales_]:
 
 $$`\Gamma_{\mathbb{R}}(s) = \pi ^ {-s / 2} \Gamma (s / 2)`
 
@@ -27,6 +28,10 @@ functions both take a complex variable as input.)
 
 This file defines these functions, and proves some elementary properties, including a reflection
 formula which is an important input in functional equations of (un-completed) Dirichlet L-functions.
+
+## References
+
+* {cite "deligne1979"}[P. Deligne, _Valeurs de fonctions L et périodes d'intégrales_]
 -/
 
 @[expose] public section
@@ -41,7 +46,7 @@ namespace Complex
 /--
 Deligne's archimedean Gamma factor for a real infinite place.
 
-See "Valeurs de fonctions L et périodes d'intégrales" § 5.3. Note that this is not the same as
+See {cite "deligne1979"}[Deligne 1979], § 5.3. Note that this is not the same as
 `Real.Gamma`; in particular it is a function `ℂ → ℂ`.
 -/
 noncomputable def Gammaℝ (s : ℂ) := π ^ (-s / 2) * Gamma (s / 2)
@@ -51,7 +56,7 @@ lemma Gammaℝ_def (s : ℂ) : Gammaℝ s = π ^ (-s / 2) * Gamma (s / 2) := rfl
 /--
 Deligne's archimedean Gamma factor for a complex infinite place.
 
-See "Valeurs de fonctions L et périodes d'intégrales" § 5.3. (Some authors omit the factor of 2).
+See {cite "deligne1979"}[Deligne 1979], § 5.3. (Some authors omit the factor of 2).
 Note that this is not the same as `Complex.Gamma`.
 -/
 noncomputable def Gammaℂ (s : ℂ) := 2 * (2 * π) ^ (-s) * Gamma s

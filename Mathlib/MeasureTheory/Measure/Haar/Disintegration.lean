@@ -20,6 +20,10 @@ See `MeasureTheory.ae_mem_of_ae_add_linearMap_mem`.
 
 TODO: this holds more generally in any locally compact group, see
 {cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4, 443Q)]
+
+## References
+
+* {cite "fremlin_vol4"}[D. H. Fremlin, _Measure Theory. Volume 4_]
 -/
 
 public section

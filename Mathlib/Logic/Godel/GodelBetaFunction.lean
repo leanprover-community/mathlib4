@@ -37,7 +37,7 @@ and other key results from the repository {url}`https://github.com/iehality/lean
 ## References
 
 * {cite "kaye1991"}[R. Kaye, _Models of Peano arithmetic_]
-* {url}`https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function`
+* [Wikipedia: Gödel's β function](https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function)
 
 ## Tags
 

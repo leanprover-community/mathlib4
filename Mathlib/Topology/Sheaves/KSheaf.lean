@@ -30,7 +30,7 @@ compact sets. Indeed, two of three conditions do involve limits, but the third
 
 * {cite "Pardon2016"}[J. Pardon, _An algebraic approach to virtual fundamental cycles on moduli
   spaces of pseudo-holomorphic curves_], Section A.1
-* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 1.1.5
+* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 7.3.4
 -/
 
 @[expose] public section
@@ -43,8 +43,9 @@ variable {A : Type u} [Category.{v} A] {X : TopCat.{w}} [T2Space X]
 
 namespace TopCat
 
-/-- The K-sheaf condition. It's a generalisation of the one of J.Pardon (definition A.1.4) that
-  correspond to the one of J.Lurie (definition 7.3.4.1) in the case of usual categories.
+/-- The K-sheaf condition. It's a generalisation of the one of
+  {cite "Pardon2016"}[Pardon 2016] (Definition A.1.4) that corresponds to the one of
+  {cite "LurieHTT"}[Lurie 2009] (Definition 7.3.4.1) in the case of usual categories.
 -/
 structure KPresheaf.IsKSheaf (P : KPresheaf A X) : Prop where
   nonempty_isTerminal : Nonempty (IsTerminal (P.obj (op ⊥)))

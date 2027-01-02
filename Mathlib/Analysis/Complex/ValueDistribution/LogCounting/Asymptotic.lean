@@ -23,6 +23,10 @@ logarithmic counting function is big-O of `log`.
 We establish the result first for the logarithmic counting function for functions with locally
 finite support on `𝕜` and then specialize to the setting where the function with locally finite
 support is the pole or zero-divisor of a meromorphic function.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section

@@ -34,7 +34,7 @@ archimedean. We also construct the natural map from a linearly ordered field to 
 
 ## References
 
-* {url}`https://mathoverflow.net/questions/362991/who-first-characterized-the-real-numbers-as-the-unique-complete-ordered-field`
+* [MathOverflow: Who first characterized the real numbers as the unique complete ordered field?](https://mathoverflow.net/questions/362991/who-first-characterized-the-real-numbers-as-the-unique-complete-ordered-field)
 
 ## Tags
 

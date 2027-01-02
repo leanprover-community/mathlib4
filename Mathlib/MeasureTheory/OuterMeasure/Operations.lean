@@ -20,7 +20,7 @@ We also show that outer measures on a type `α` form a complete lattice.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Outer_measure`
+* [Wikipedia: Outer measure](https://en.wikipedia.org/wiki/Outer_measure)
 
 ## Tags
 

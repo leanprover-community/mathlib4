@@ -23,7 +23,7 @@ braiding and associating isomorphisms, and the product comparison morphism.
 ## References
 
 * [Stacks: Products of pairs](https://stacks.math.columbia.edu/tag/001R)
-* [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
+* [Stacks: Coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
 
 @[expose] public noncomputable section

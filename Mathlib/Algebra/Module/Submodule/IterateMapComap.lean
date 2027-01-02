@@ -28,6 +28,10 @@ for Noetherian rings.
 
 The construction here is adapted from the proof in
 {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_].
+
+## References
+
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
 -/
 
 @[expose] public section

@@ -24,7 +24,7 @@ and contains basic properties about them.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/hadamard_product_(matrices)`
+* [Wikipedia: Hadamard product (matrices)](https://en.wikipedia.org/wiki/hadamard_product_\(matrices\))
 
 ## Tags
 

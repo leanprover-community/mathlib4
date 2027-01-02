@@ -22,8 +22,8 @@ triangle unnecessarily.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Pythagorean_theorem`
-* {url}`https://en.wikipedia.org/wiki/Geometric_mean_theorem`
+* [Wikipedia: Pythagorean theorem](https://en.wikipedia.org/wiki/Pythagorean_theorem)
+* [Wikipedia: Geometric mean theorem](https://en.wikipedia.org/wiki/Geometric_mean_theorem)
 -/
 
 public section

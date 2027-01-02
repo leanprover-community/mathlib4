@@ -31,7 +31,7 @@ part function on `Hyperreal`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Standard_part_function`
+* [Wikipedia: Standard part function](https://en.wikipedia.org/wiki/Standard_part_function)
 -/
 
 @[expose] public noncomputable section

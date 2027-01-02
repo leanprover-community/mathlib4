@@ -24,7 +24,12 @@ import Mathlib.CategoryTheory.Sites.LeftExact
   `G.sheafPullback A J K ⊣ G.sheafPushforwardContinuous A J K` when the functor
   `G` is continuous. In case `G` is representably flat, the pullback functor
   on sheaves commutes with finite limits: this is a morphism of sites in the
-  sense of SGA 4 IV 4.9.
+  sense of {cite "sga-4-tome-1"}[SGA 4], Exposé IV, 4.9.
+
+## References
+
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 @[expose] public section

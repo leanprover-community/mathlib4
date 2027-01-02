@@ -40,7 +40,7 @@ is a periodic point of `f` of period `n` if and only if `minimalPeriod f x | n`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Periodic_point`
+* [Wikipedia: Periodic point](https://en.wikipedia.org/wiki/Periodic_point)
 -/
 
 @[expose] public section

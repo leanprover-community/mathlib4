@@ -35,7 +35,7 @@ The dual results for right Kan extensions are also obtained.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/exact+square`
+* [nLab: Exact square](https://ncatlab.org/nlab/show/exact+square)
 -/
 
 @[expose] public section

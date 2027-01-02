@@ -37,7 +37,12 @@ TODO (@joelriou):
   the precomposition with which shall induce functors
   `ComposableArrows C n ⥤ ComposableArrows C m` which correspond to simplicial operations
   (specifically faces) with good definitional properties (this might be necessary for
-  up to `n = 7` in order to formalize spectral sequences following Verdier)
+  up to `n = 7` in order to formalize spectral sequences following
+  {cite "verdier1996"}[Verdier 1996])
+
+## References
+
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], II.4
 -/
 
 @[expose] public section

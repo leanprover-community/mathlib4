@@ -61,9 +61,9 @@ allows us to work directly with `α`, `Option α`, `(ι → α) → κ`, and `ι
 
 combinatorial line, Ramsey theory, arithmetic progression
 
-### References
+## References
 
-* {url}`https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem`
+* [Wikipedia: Hales–Jewett theorem](https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem)
 -/
 
 @[expose] public section

@@ -13,7 +13,8 @@ public import Mathlib.Tactic.Common
 # A compiler for arithmetic expressions
 
 A formalization of the correctness of a compiler from arithmetic expressions to machine language
-described by McCarthy and Painter, which is considered the first proof of compiler correctness.
+described by {cite "mccarthy_painter1967"}[McCarthy and Painter], which is considered the first
+proof of compiler correctness.
 
 ## Main definitions
 
@@ -34,10 +35,8 @@ described by McCarthy and Painter, which is considered the first proof of compil
 
 ## References
 
-* John McCarthy and James Painter. Correctness of a compiler for arithmetic expressions.
-  In Mathematical Aspects of Computer Science, volume 19 of Proceedings of Symposia in
-  Applied Mathematics. American Mathematical Society, 1967.
-  {url}`http://jmc.stanford.edu/articles/mcpain/mcpain.pdf`
+* {cite "mccarthy_painter1967"}[J. McCarthy, J. Painter,
+  _Correctness of a compiler for arithmetic expressions_]
 
 ## Tags
 

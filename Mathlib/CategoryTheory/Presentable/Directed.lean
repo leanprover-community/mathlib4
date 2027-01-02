@@ -14,18 +14,17 @@ import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 /-!
 # `κ`-filtered categories and `κ`-directed poset
 
-In this file, we formalize the proof by Deligne (SGA 4 I 8.1.6) that for
-any (small) filtered category `J`, there exists a final functor `F : α ⥤ J`
+In this file, we formalize the proof by Deligne ({cite "sga-4-tome-1"}[SGA 4], Exposé I, 8.1.6) that
+for any (small) filtered category `J`, there exists a final functor `F : α ⥤ J`
 where `α` is a directed partially ordered set (`IsFiltered.exists_directed`).
 The construction applies more generally to `κ`-filtered categories and
 `κ`-directed posets (`IsCardinalFiltered.exists_cardinal_directed`).
 
-Note: the argument by Deligne is reproduced (without reference) in the book
-by Adámek and Rosický (theorem 1.5), but with a mistake:
-the construction by Deligne involves considering diagrams
-(see `CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal`)
-which are not necessarily _subcategories_ (the class of morphisms `W` does not
-have to be multiplicative.)
+Note: the argument by Deligne is reproduced (without reference) in {cite "Adamek_Rosicky_1994"}[the
+book by Adámek and Rosický] (Theorem 1.5), but with a mistake: the construction by Deligne involves
+considering diagrams (see
+`CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal`) which are
+not necessarily _subcategories_ (the class of morphisms `W` does not have to be multiplicative.)
 
 ## References
 

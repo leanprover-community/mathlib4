@@ -23,7 +23,7 @@ This file defines n-dimensional simplices in affine space.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Simplex`
+* [Wikipedia: Simplex](https://en.wikipedia.org/wiki/Simplex)
 -/
 
 @[expose] public section

@@ -53,7 +53,7 @@ pushouts of coproducts of morphisms in `I`.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/small+object+argument`
+* [nLab: Small object argument](https://ncatlab.org/nlab/show/small+object+argument)
 -/
 
 @[expose] public section

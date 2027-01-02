@@ -41,10 +41,8 @@ In generalized Boolean algebras, the symmetric difference operator is:
 
 ## References
 
-The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
-Proof from the Book" by John McCuan:
-
-* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
+* [J. McCuan, _Associativity of the Symmetric Difference of Sets: A Proof from the Book_](https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf):
+  source of the proof of associativity
 
 ## Tags
 

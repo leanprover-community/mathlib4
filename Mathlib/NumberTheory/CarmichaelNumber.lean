@@ -31,7 +31,7 @@ by leveraging Korselt's criterion.
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Carmichael_number`
+* [Wikipedia: Carmichael number](https://en.wikipedia.org/wiki/Carmichael_number)
 -/
 
 public section

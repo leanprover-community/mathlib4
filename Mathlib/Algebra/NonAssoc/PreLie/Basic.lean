@@ -45,7 +45,7 @@ Perhaps one could be favored but there is no real reason to.
 * {cite "manchon_2011"}[D. Manchon, _A short survey on pre-Lie algebras_]
 * {cite "oudom_guin_2008"}[J.-M. Oudom, D. Guin,
   _On the Lie enveloping algebra of a pre-Lie algebra_]
-* {url}`https://ncatlab.org/nlab/show/pre-Lie+algebra`
+* [nLab: Pre-Lie algebra](https://ncatlab.org/nlab/show/pre-Lie+algebra)
 -/
 
 public section

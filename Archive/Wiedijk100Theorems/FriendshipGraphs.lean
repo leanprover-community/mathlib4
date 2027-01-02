@@ -15,8 +15,8 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 * A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
 * A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
   to every other vertex.
-* The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
-  politician.
+* The friendship theorem ({cite "erdosrenyisos"}[Erdős–Rényi–Sós 1966]) states that every finite
+  friendship graph has a politician.
 
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently

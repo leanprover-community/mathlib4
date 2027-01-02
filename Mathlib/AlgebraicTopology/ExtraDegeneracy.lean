@@ -17,9 +17,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
 In simplicial homotopy theory, in order to prove that the connected components
 of a simplicial set `X` are contractible, it suffices to construct an extra
-degeneracy as it is defined in _Simplicial Homotopy Theory_ by Goerss-Jardine p. 190.
-It consists of a series of maps `π₀ X → X _⦋0⦌` and `X _⦋n⦌ → X _⦋n+1⦌` which
-behave formally like an extra degeneracy `σ (-1)`. It can be thought as a datum
+degeneracy as it is defined in {cite "goerss-jardine-2009"}[_Simplicial Homotopy Theory_ by
+Goerss–Jardine], p. 190. It consists of a series of maps `π₀ X → X _⦋0⦌` and `X _⦋n⦌ → X _⦋n+1⦌`
+which behave formally like an extra degeneracy `σ (-1)`. It can be thought as a datum
 associated to the augmented simplicial set `X → π₀ X`.
 
 In this file, we adapt this definition to the case of augmented

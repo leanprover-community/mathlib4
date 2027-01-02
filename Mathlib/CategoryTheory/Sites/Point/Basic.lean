@@ -23,7 +23,7 @@ is cofiltered (and initially small) and such that if `x : Φ.fiber.obj X`
 and `R` is a covering sieve of `X`, then `x` belongs to the image
 of some `y : Φ.fiber.obj Y` by a morphism `f : Y ⟶ X` which belongs to `R`.
 (This definition is essentially the definition of a fiber functor on a site
-from SGA 4 IV 6.3.)
+from {cite "sga-4-tome-1"}[SGA 4], Exposé IV, 6.3.)
 
 The fact that `Φ.fiber.Elementsᵒᵖ` is filtered allows to define
 `Φ.presheafFiber : (Cᵒᵖ ⥤ A) ⥤ A` by taking the filtering colimit
@@ -44,6 +44,11 @@ Under suitable assumptions on the target category `A`, we show that
 both `Φ.presheafFiber` and `Φ.sheafFiber` commute with finite limits
 and with arbitrary colimits. (The commutation of `Φ.sheafFiber` with colimits
 is obtained in the file `Mathlib/CategoryTheory/Sites/Point/Skyscraper.lean`.)
+
+## References
+
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 @[expose] public section

@@ -23,14 +23,19 @@ at most one lift `A →ₐ[R] B`".
 It is unramified if it is formally unramified and of finite type.
 
 Note that there are multiple definitions in the literature. The definition we give is equivalent to
-the one in the Stacks Project {url}`https://stacks.math.columbia.edu/tag/00US`. Note that in EGA unramified
-is defined as formally unramified and of finite presentation.
+the one in [Stacks 00US](https://stacks.math.columbia.edu/tag/00US).
+Note that in {cite "ega-iv-4"}[EGA IV₄], 17.3.1, unramified is defined as formally unramified and of
+finite presentation.
 
 We show that the property extends onto nilpotent ideals, and that it is stable
 under `R`-algebra homomorphisms and compositions.
 
 We show that unramified is stable under algebra isomorphisms, composition and
 localization at an element.
+
+## References
+
+* {cite "ega-iv-4"}[A. Grothendieck, _Éléments de géométrie algébrique IV₄_], 17.3.1
 -/
 
 public section

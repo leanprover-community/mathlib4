@@ -36,8 +36,8 @@ as well as a Hausdorff `WeaklyLocallyCompactSpace`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
-* {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`
+* [Wikipedia: Compactly generated space](https://en.wikipedia.org/wiki/Compactly_generated_space)
+* [N. P. Strickland, _The category of CGWH spaces_](https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf)
 
 ## Tags
 
@@ -206,7 +206,8 @@ instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
 open OnePoint in
 /-- A sequential space is compactly generated.
 
-The proof is taken from {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`,
+The proof is taken from
+[N. P. Strickland, _The category of CGWH spaces_](https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf),
 Proposition 1.6. -/
 instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X := by
   refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦

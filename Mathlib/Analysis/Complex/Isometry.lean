@@ -27,7 +27,7 @@ The proof of `linear_isometry_complex_aux` is separated in the following parts:
 
 ## References
 
-* [Isometries of the Complex Plane](http://helmut.knaust.info/mediawiki/images/b/b5/Iso.pdf)
+* [H. Knaust, _Isometries of the Complex Plane_](http://helmut.knaust.info/mediawiki/images/b/b5/Iso.pdf)
 -/
 
 @[expose] public section

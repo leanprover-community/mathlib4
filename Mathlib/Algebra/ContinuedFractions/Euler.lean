@@ -31,7 +31,7 @@ fraction obtained by an explicit transformation of its coefficient stream.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula`
+* [Wikipedia: Euler's continued fraction formula](https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula)
 * {cite "wall2018analytic"}[H. S. Wall, _Analytic Theory of Continued Fractions_]
 -/
 

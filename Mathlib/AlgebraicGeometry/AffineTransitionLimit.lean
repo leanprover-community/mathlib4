@@ -17,7 +17,12 @@ import Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered
 # Inverse limits of schemes with affine transition maps
 
 In this file, we develop API for inverse limits of schemes with affine transition maps,
-following EGA IV 8 and {url}`https://stacks.math.columbia.edu/tag/01YT`.
+following {cite "ega-iv-3"}[EGA IV₃], §8, and
+[Stacks 01YT](https://stacks.math.columbia.edu/tag/01YT).
+
+## References
+
+* {cite "ega-iv-3"}[A. Grothendieck, _Éléments de géométrie algébrique IV₃_], §8
 -/
 
 @[expose] public section

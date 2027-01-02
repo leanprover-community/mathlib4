@@ -99,8 +99,8 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology`
-* {url}`https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem`
+* [Wikipedia: Weak topology § Weak-\* topology](https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology)
+* [Wikipedia: Banach–Alaoglu theorem](https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem)
 
 ## Tags
 

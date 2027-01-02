@@ -36,6 +36,11 @@ See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. 
 
 * Show that every semisimple Lie algebra has a basis.
 * Define Weyl, Chevalley bases.
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section

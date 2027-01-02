@@ -34,7 +34,7 @@ We prove the adjugate behaves like `det A • A⁻¹`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
+* [Wikipedia: Cramer's rule § Finding inverse matrix](https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix)
 * {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_]
 
 ## Tags

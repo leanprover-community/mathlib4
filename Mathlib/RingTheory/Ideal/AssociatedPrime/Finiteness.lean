@@ -33,6 +33,10 @@ associated primes.
 
 * `associatedPrimes.finite`: There are only finitely many associated primes of a
   finitely generated module over a Noetherian ring.
+
+## References
+
+* {cite "huckabaKeller1979"}[J. Huckaba, J. Keller, _Annihilation of ideals in commutative rings_]
 -/
 
 @[expose] public section
@@ -182,8 +186,8 @@ variable {A}
 /--
 An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
 some nonzero element. This is not true in general for finitely generated modules in commutative
-rings, see {url}`https://math.stackexchange.com/q/1189814` and {url}`http://dx.doi.org/10.2140/pjm.1979.83.375`
-(keywords: Property (A), Quentel's Condition (C)).
+rings, see {url}`https://math.stackexchange.com/q/1189814` and
+{cite "huckabaKeller1979"}[Huckaba–Keller 1979] (keywords: Property (A), Quentel's Condition (C)).
 
 It is also not true that every finitely generated module over every commutative Noetherian ring
 is annihilated by some nonzero element if each element is annihilated by some nonzero element,

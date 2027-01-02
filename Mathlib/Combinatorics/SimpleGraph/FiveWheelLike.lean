@@ -61,7 +61,7 @@ while `W₂,₁` is a 5-cycle with an extra central hub vertex adjacent to all o
 ## Implementation notes
 
 The definitions of `IsFiveWheelLike` and `IsFiveWheelLikeFree` in this file have `r` shifted by two
-compared to the definitions in Brandt *On the structure of graphs with bounded clique number*
+compared to the definitions in {cite "brandt2003"}[Brandt 2003].
 
 The definition of `IsFiveWheelLike` does not contain the facts that `#s = r` and `#t = r` but we
 deduce these later as `card_left` and `card_right`.

@@ -44,10 +44,11 @@ The more standard Banach-Steinhaus theorem for normed spaces is then deduced fro
 
 ## Implementation notes
 
-Barrelled spaces are defined in Bourbaki as locally convex spaces where barrels (aka closed
-balanced absorbing convex sets) are neighborhoods of zero. One can then show that barrels in a
-locally convex space are exactly closed unit balls of lower semicontinuous seminorms, hence that a
-locally convex space is barrelled iff any lower semicontinuous seminorm is continuous.
+Barrelled spaces are defined in {cite "bourbaki1987"}[Bourbaki 1987] as locally convex spaces where
+barrels (aka closed balanced absorbing convex sets) are neighborhoods of zero. One can then show
+that barrels in a locally convex space are exactly closed unit balls of lower semicontinuous
+seminorms, hence that a locally convex space is barrelled iff any lower semicontinuous seminorm is
+continuous.
 
 The problem with this definition is the local convexity, which is essential to prove that the
 barrel definition is equivalent to the seminorm definition, because we can essentially only

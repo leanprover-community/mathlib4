@@ -93,7 +93,7 @@ the subsheaf of all dependent functions in `Π x : U, Localizations R x`
 consisting of those functions which can locally be expressed as a ratio of
 (the images in the localization of) elements of `R`.
 
-Quoting Hartshorne:
+Quoting {cite "har77"}[Hartshorne 1977]:
 
 For an open set `U ⊆ Spec A`, we define `𝒪(U)` to be the set of functions
 $`s : U → ⨆_{𝔭 ∈ U} A_𝔭`, such that $`s(𝔭) ∈ A_𝔭` for each `𝔭`,

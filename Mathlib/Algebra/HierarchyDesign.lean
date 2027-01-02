@@ -20,6 +20,10 @@ refer to files/types that currently only exist in mathlib3.
 
 Add sections about algebra-order and algebra-topology mixins and interactions with
 normed typeclasses.
+
+## References
+
+* {cite "mathlib2020"}[The mathlib Community, _The Lean Mathematical Library_]
 -/
 
 @[expose] public section
@@ -54,7 +58,7 @@ Instead it is intended as a developer's guide, for contributors wanting to exten
 
 (Ideally we would have both a tour guide to the existing hierarchy,
 and an account of the design choices.
-See {url}`https://arxiv.org/abs/1910.09336` for an overview of mathlib as a whole,
+See {cite "mathlib2020"}[The mathlib Community 2020] for an overview of mathlib as a whole,
 with some attention to the algebraic hierarchy and
 {url}`https://mathlib.org/mathlib-overview.html` for a summary of what is in mathlib today.)
 

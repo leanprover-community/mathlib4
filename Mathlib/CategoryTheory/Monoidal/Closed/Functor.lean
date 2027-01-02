@@ -24,8 +24,8 @@ categories, and these could be generalised.
 
 ## References
 
-{url}`https://ncatlab.org/nlab/show/cartesian+closed+functor`
-{url}`https://ncatlab.org/nlab/show/Frobenius+reciprocity`
+* [nLab: Cartesian closed functor](https://ncatlab.org/nlab/show/cartesian+closed+functor)
+* [nLab: Frobenius reciprocity](https://ncatlab.org/nlab/show/Frobenius+reciprocity)
 
 ## Tags
 

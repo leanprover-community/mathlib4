@@ -73,6 +73,10 @@ Pettis integral.
 The space of all bounded functions is defined as the space of all bounded continuous functions
 on a discrete copy of the original type, as mathlib only contains the space of all bounded
 continuous functions (which is the useful one).
+
+## References
+
+* {cite "phillips1940"}[R. S. Phillips, _Integration in a convex linear topological space_]
 -/
 
 @[expose] public noncomputable section
