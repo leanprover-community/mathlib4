@@ -224,6 +224,12 @@ instance directSum [∀ i, Flat R (M i)] : Flat R (⨁ i, M i) := directSum_iff.
 
 instance dfinsupp [∀ i, Flat R (M i)] : Flat R (Π₀ i, M i) := dfinsupp_iff.mpr ‹_›
 
+/-- A finite product of flat `R`-modules is flat. -/
+instance pi [Finite ι] [∀ i, Flat R (M i)] : Flat R (∀ i, M i) := by
+  classical
+  have := Fintype.ofFinite ι
+  exact .of_linearEquiv (DFinsupp.linearEquivFunOnFintype (R := R) (M := M)).symm
+
 end DirectSum
 
 /-- Free `R`-modules over discrete types are flat. -/
