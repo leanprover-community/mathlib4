@@ -24,7 +24,7 @@ to define only local instances of `ModelCategory`, or to set these instances on 
 
 * {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
 * {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
-* {url}`https://ncatlab.org/nlab/show/model+category`
+* [nLab: Model category](https://ncatlab.org/nlab/show/model+category)
 -/
 
 @[expose] public section

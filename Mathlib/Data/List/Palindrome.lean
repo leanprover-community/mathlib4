@@ -17,9 +17,7 @@ principle. Also provided are conversions to and from other equivalent definition
 
 ## References
 
-* [Pierre Castéran, _On palindromes_][casteran]
-
-[casteran]: https://www.labri.fr/perso/casteran/CoqArt/inductive-prop-chap/palindrome.html
+* [P. Castéran, _On palindromes_](https://www.labri.fr/perso/casteran/CoqArt/inductive-prop-chap/palindrome.html)
 
 ## Tags
 

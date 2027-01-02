@@ -25,7 +25,7 @@ see the file `Mathlib/CategoryTheory/SmallObject/IsCardinalForSmallObjectArgumen
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/small+object+argument`
+* [nLab: Small object argument](https://ncatlab.org/nlab/show/small+object+argument)
 -/
 
 @[expose] public section

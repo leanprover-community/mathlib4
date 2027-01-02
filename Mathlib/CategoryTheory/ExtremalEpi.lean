@@ -20,7 +20,7 @@ the category has pullbacks.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/extremal+epimorphism`
+* [nLab: Extremal epimorphism](https://ncatlab.org/nlab/show/extremal+epimorphism)
 -/
 
 public section

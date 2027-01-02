@@ -35,7 +35,7 @@ means that a function `g : Z → C(X, Y)` is measurable if and only if, for all 
 
 ## References
 
-* {url}`https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr`
+* [Math StackExchange: When does the Borel σ-algebra of compact convergence coincide with the product σ-algebra?](https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr)
 
 ## Tags
 

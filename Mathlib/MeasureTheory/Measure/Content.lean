@@ -49,7 +49,7 @@ When the space is locally compact, `μ.measure` is also regular.
 ## References
 
 * {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
-* {url}`https://en.wikipedia.org/wiki/Content_(measure_theory)`
+* [Wikipedia: Content (measure theory)](https://en.wikipedia.org/wiki/Content_\(measure_theory\))
 -/
 
 open scoped Finset

@@ -23,7 +23,7 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Zero_morphism`
+* [Wikipedia: Zero morphism](https://en.wikipedia.org/wiki/Zero_morphism)
 * {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 

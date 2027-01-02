@@ -21,8 +21,7 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## References
 
-* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
-  [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+* [Stacks: A meta-observation about prime ideals](https://stacks.math.columbia.edu/tag/05K7)
 * {cite "lam_reyes_2009"}[T. Y. Lam, M. L. Reyes,
   _Oka and Ako ideal families in commutative rings_]
 -/

@@ -28,7 +28,7 @@ This file defines affinely independent families of points.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Affine_space`
+* [Wikipedia: Affine space](https://en.wikipedia.org/wiki/Affine_space)
 -/
 
 @[expose] public section

@@ -30,7 +30,7 @@ epimorphism, see the file `Mathlib.AlgebraicGeometry.Sites.Fpqc`.
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/023Q`
+* [Stacks: Tag 023Q](https://stacks.math.columbia.edu/tag/023Q)
 -/
 
 public section

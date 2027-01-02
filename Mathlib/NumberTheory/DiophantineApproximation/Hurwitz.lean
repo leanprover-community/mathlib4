@@ -53,7 +53,7 @@ Intermediate lemmas are stated in the division-free form `|y*ξ - x| * y * √5 
 
 * {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman, _An
   Introduction to the Theory of Numbers_]
-* {url}`https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_(number_theory)`
+* [Wikipedia: Hurwitz's theorem (number theory)](https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_\(number_theory\))
 
 ## Tags
 

@@ -46,7 +46,7 @@ of a regular `↑` coercion.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Special_linear_group`
+* [Wikipedia: Special linear group](https://en.wikipedia.org/wiki/Special_linear_group)
 
 ## Tags
 

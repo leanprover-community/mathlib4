@@ -28,7 +28,7 @@ basic lemmas about construction and elementary calculations are found there.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings`
+* [Wikipedia: Sesquilinear form § Over arbitrary rings](https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings)
 
 ## Tags
 

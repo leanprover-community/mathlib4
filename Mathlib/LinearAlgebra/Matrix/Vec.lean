@@ -27,7 +27,7 @@ If you want this function, you can write `Matrix.vec Aᵀ` instead.
 
 ## References
 
-* [Wikipedia](https://en.wikipedia.org/wiki/Vectorization_%28mathematics%29)
+* [Wikipedia: Vectorization (mathematics)](https://en.wikipedia.org/wiki/Vectorization_%28mathematics%29)
 -/
 
 @[expose] public section

@@ -45,8 +45,8 @@ due to the fact that `fderiv` and `deriv` are defined to be zero for non-differe
 
 ## References
 
-* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_%28stationary_points%29);
-* [Tangent cone](https://en.wikipedia.org/wiki/Tangent_cone);
+* [Wikipedia: Fermat's theorem (stationary points)](https://en.wikipedia.org/wiki/Fermat's_theorem_%28stationary_points%29)
+* [Wikipedia: Tangent cone](https://en.wikipedia.org/wiki/Tangent_cone)
 
 ## Tags
 

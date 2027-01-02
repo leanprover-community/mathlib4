@@ -30,7 +30,7 @@ provides ways to access, modify, and combine `AList`s.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Association_list`
+* [Wikipedia: Association list](https://en.wikipedia.org/wiki/Association_list)
 -/
 
 @[expose] public section

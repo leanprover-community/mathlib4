@@ -38,7 +38,7 @@ general, the constructions of fiber bundles we will make will be of this form.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Bundle_(mathematics)`
+* [Wikipedia: Bundle (mathematics)](https://en.wikipedia.org/wiki/Bundle_\(mathematics\))
 -/
 
 @[expose] public section

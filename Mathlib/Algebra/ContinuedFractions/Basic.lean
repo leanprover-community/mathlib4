@@ -33,7 +33,7 @@ convergents. We follow the naming conventions from Wikipedia and
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Generalized_continued_fraction`
+* [Wikipedia: Generalized continued fraction](https://en.wikipedia.org/wiki/Generalized_continued_fraction)
 * {cite "wall2018analytic"}[H. S. Wall, _Analytic Theory of Continued Fractions_]
 
 ## Tags

@@ -15,7 +15,7 @@ Naturality of the product and coproduct constructions with respect to functors.
 ## References
 
 * [Stacks: Products of pairs](https://stacks.math.columbia.edu/tag/001R)
-* [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
+* [Stacks: Coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
 
 @[expose] public noncomputable section

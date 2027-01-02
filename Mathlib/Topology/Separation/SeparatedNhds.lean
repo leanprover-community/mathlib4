@@ -24,7 +24,7 @@ formulating separation axioms for topological spaces.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* [Wikipedia: Separation axiom](https://en.wikipedia.org/wiki/Separation_axiom)
 * {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 

@@ -21,7 +21,8 @@ maps that are mutually inverse. For schemes over a base `S`, the predicate
   `BirationalMap X X`. Those defined over a base scheme `S` form a subgroup, see
   `birationalAutOver`.
 * A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`, and
-  every birational map arises this way, see `BirationalMap.toPartialIso` (Stacks 0BAA).
+  every birational map arises this way, see `BirationalMap.toPartialIso`
+  ([Stacks 0BAA](https://stacks.math.columbia.edu/tag/0BAA)).
 
 ## Future work
 

@@ -30,7 +30,7 @@ This could be generalized to similar results about finite abelian groups.
 
 ## References
 
-* [Wilson's Theorem](https://en.wikipedia.org/wiki/Wilson%27s_theorem)
+* [Wikipedia: Wilson's theorem](https://en.wikipedia.org/wiki/Wilson%27s_theorem)
 
 ## TODO
 

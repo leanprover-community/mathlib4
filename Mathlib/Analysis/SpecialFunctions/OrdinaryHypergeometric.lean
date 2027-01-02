@@ -46,7 +46,7 @@ radius of convergence of the series is unity if the series is infinite, or `⊤`
 
 ## References
 
-See {url}`https://en.wikipedia.org/wiki/Hypergeometric_function`.
+* [Wikipedia: Hypergeometric function](https://en.wikipedia.org/wiki/Hypergeometric_function)
 
 ## Tags
 

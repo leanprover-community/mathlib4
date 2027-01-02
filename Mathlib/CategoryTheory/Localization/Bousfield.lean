@@ -28,7 +28,7 @@ The dual results are also obtained.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories`
+* [nLab: Left Bousfield localization of model categories](https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories)
 -/
 
 @[expose] public section

@@ -33,10 +33,10 @@ other variations.
 ## Implementation notes
 
 In algebraic geometry, it is common to also ask that proper maps are _separated_, in the sense of
-[Stacks: definition OCY1](https://stacks.math.columbia.edu/tag/0CY1). We don't follow this
+[Stacks 0CY1](https://stacks.math.columbia.edu/tag/0CY1). We don't follow this
 convention because it is unclear whether it would give the right notion in all cases, and in
 particular for the theory of proper group actions. That means that our terminology does *NOT*
-align with that of [Stacks: Characterizing proper maps](https://stacks.math.columbia.edu/tag/005M),
+align with that of [Stacks 005M](https://stacks.math.columbia.edu/tag/005M),
 instead our definition of `IsProperMap` coincides with what they call "Bourbaki-proper".
 
 Regarding the proofs, we don't really follow Bourbaki and go for more filter-heavy proofs,
@@ -51,7 +51,7 @@ so don't hesitate to have a look!
 ## TODO
 
 * prove the equivalence with condition 3 of
-  [Stacks: Theorem 005R](https://stacks.math.columbia.edu/tag/005R). Note that they mean something
+  [Stacks 005R](https://stacks.math.columbia.edu/tag/005R). Note that they mean something
   different by "universally closed".
 
 ## References

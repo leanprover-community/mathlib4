@@ -34,7 +34,7 @@ preserves finite products. We achieve this characterization in this file.
 
 ## References
 
-* [nLab, _Sifted category_](https://ncatlab.org/nlab/show/sifted+category)
+* [nLab: Sifted category](https://ncatlab.org/nlab/show/sifted+category)
 * {cite "Adamek_Rosicky_Vitale_2010"}[J. Adámek, J. Rosický, E. M. Vitale, _Algebraic Theories_],
   Chapter 2
 -/

@@ -33,7 +33,7 @@ For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file charac
 
 ## References
 
-* [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
+* [T. Tao, _An elementary non-commutative Freiman theorem_](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
 * {cite "tointon2020"}[M. C. H. Tointon, _Introduction to approximate groups_]
 -/
 

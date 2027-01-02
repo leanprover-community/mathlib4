@@ -41,8 +41,8 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem`
-* {url}`https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf`
+* [Wikipedia: Kuratowski's closure-complement problem](https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem)
+* [B. J. Gardner, M. Jackson, _The Kuratowski Closure-Complement Theorem_](https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf)
 -/
 
 @[expose] public section

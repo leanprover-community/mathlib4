@@ -21,7 +21,7 @@ In this file we define `Coalgebra`, and provide instances for:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Coalgebra`
+* [Wikipedia: Coalgebra](https://en.wikipedia.org/wiki/Coalgebra)
 -/
 
 @[expose] public section

@@ -30,8 +30,8 @@ category `LightProfinite`. The proof uses an inductive extension argument along 
 
 ## References
 
-* {url}`https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5`
-* {url}`https://www.youtube.com/watch?v=_4G582SIo28&t=3187s`
+* [K. S. Kedlaya, _Profinite sets_](https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5)
+* [P. Scholze, _Analytic Stacks_, lecture 2 of 24](https://www.youtube.com/watch?v=_4G582SIo28&t=3187s)
 -/
 
 public section

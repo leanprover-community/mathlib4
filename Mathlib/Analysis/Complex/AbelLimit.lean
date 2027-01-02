@@ -27,8 +27,8 @@ left with angle less than `π`.
 
 ## References
 
-* {url}`https://planetmath.org/proofofabelslimittheorem`
-* {url}`https://en.wikipedia.org/wiki/Abel%27s_theorem`
+* [PlanetMath: Proof of Abel's limit theorem](https://planetmath.org/proofofabelslimittheorem)
+* [Wikipedia: Abel's theorem](https://en.wikipedia.org/wiki/Abel%27s_theorem)
 -/
 
 @[expose] public section

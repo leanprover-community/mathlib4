@@ -42,7 +42,7 @@ the literature while the compact coherentification is often called the k-ificati
 ## References
 
 * {cite "Munkres2000"}[J. Munkres, _Topology_]
-* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
+* [Wikipedia: Compactly generated space](https://en.wikipedia.org/wiki/Compactly_generated_space)
 -/
 
 public section

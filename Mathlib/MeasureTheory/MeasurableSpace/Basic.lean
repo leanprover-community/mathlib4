@@ -33,9 +33,9 @@ Galois connection induced by `f`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Measurable_space`
-* {url}`https://en.wikipedia.org/wiki/Sigma-algebra`
-* {url}`https://en.wikipedia.org/wiki/Dynkin_system`
+* [Wikipedia: Measurable space](https://en.wikipedia.org/wiki/Measurable_space)
+* [Wikipedia: Sigma-algebra](https://en.wikipedia.org/wiki/Sigma-algebra)
+* [Wikipedia: Dynkin system](https://en.wikipedia.org/wiki/Dynkin_system)
 
 ## Tags
 

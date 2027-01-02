@@ -23,8 +23,8 @@ produces the third one.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Klein_four-group`
-* {url}`https://en.wikipedia.org/wiki/Alternating_group`
+* [Wikipedia: Klein four-group](https://en.wikipedia.org/wiki/Klein_four-group)
+* [Wikipedia: Alternating group](https://en.wikipedia.org/wiki/Alternating_group)
 
 ## TODO
 

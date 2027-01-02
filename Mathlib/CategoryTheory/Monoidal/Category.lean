@@ -71,7 +71,7 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
   {url}`http://www-math.mit.edu/~etingof/egnobookfinal.pdf`
-* {url}`https://stacks.math.columbia.edu/tag/0FFK`.
+* [Stacks: Tag 0FFK](https://stacks.math.columbia.edu/tag/0FFK)
 -/
 
 @[expose] public section

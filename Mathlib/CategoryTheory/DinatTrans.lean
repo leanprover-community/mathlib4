@@ -22,7 +22,7 @@ ordinary natural transformations.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/dinatural+transformation`
+* [nLab: Dinatural transformation](https://ncatlab.org/nlab/show/dinatural+transformation)
 -/
 
 @[expose] public section

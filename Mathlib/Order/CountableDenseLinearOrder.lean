@@ -24,7 +24,7 @@ can extend `f` to include `a` in its domain.
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Back-and-forth_method`
+* [Wikipedia: Back-and-forth method](https://en.wikipedia.org/wiki/Back-and-forth_method)
 
 ## Tags
 

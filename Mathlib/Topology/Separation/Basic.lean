@@ -53,7 +53,7 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* [Wikipedia: Separation axiom](https://en.wikipedia.org/wiki/Separation_axiom)
 * {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 

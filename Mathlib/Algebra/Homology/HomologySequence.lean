@@ -27,7 +27,7 @@ the Liquid Tensor Experiment.
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/0111`
+* [Stacks: Tag 0111](https://stacks.math.columbia.edu/tag/0111)
 -/
 
 @[expose] public section

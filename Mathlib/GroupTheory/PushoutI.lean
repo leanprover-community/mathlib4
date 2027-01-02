@@ -32,7 +32,8 @@ in the diagram are injective).
 
 ## References
 
-* The normal form theorem follows these [notes](https://webspace.maths.qmul.ac.uk/i.m.chiswell/ggt/lecture_notes/lecture2.pdf)
+* The normal form theorem follows
+  [I. M. Chiswell's lecture notes](https://webspace.maths.qmul.ac.uk/i.m.chiswell/ggt/lecture_notes/lecture2.pdf)
   from Queen Mary University
 
 ## Tags

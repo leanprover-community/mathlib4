@@ -82,8 +82,8 @@ and the circular order of months. Is `α →c β` a good notation?
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cyclic_order`
-* {url}`https://en.wikipedia.org/wiki/Partial_cyclic_order`
+* [Wikipedia: Cyclic order](https://en.wikipedia.org/wiki/Cyclic_order)
+* [Wikipedia: Partial cyclic order](https://en.wikipedia.org/wiki/Partial_cyclic_order)
 
 ## Tags
 

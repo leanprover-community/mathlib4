@@ -16,7 +16,7 @@ classes related to Boolean algebras as defined in `Mathlib/Order/BooleanAlgebra/
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations`
+* [Wikipedia: Boolean algebra (structure) § Generalizations](https://en.wikipedia.org/wiki/Boolean_algebra_\(structure\)#Generalizations)
 * {cite "Stone1935"}[M. H. Stone,
   _Postulates for Boolean Algebras and Generalized Boolean Algebras_]
 * {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
@@ -38,8 +38,8 @@ variable {α : Type u} {β : Type*} {x y z : α}
 Some of the lemmas in this section are from:
 
 * {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
-* {url}`https://ncatlab.org/nlab/show/relative+complement`
-* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
+* [nLab: Relative complement](https://ncatlab.org/nlab/show/relative+complement)
+* [J. McCuan, _Associativity of the Symmetric Difference of Sets: A Proof from the Book_](https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf)
 -/
 
 -- We might want an `IsCompl_of` predicate (for relative complements) generalizing `IsCompl`,

@@ -49,7 +49,7 @@ solution `x`. `Disjoint.sdiff_unique` proves that this `x` is in fact `b \ a`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations`
+* [Wikipedia: Boolean algebra (structure) § Generalizations](https://en.wikipedia.org/wiki/Boolean_algebra_\(structure\)#Generalizations)
 * {cite "Stone1935"}[M. H. Stone,
   _Postulates for Boolean Algebras and Generalized Boolean Algebras_]
 * {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]

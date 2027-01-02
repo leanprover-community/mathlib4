@@ -20,7 +20,7 @@ This notation is in the `DirectSum` locale, accessible after `open DirectSum`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Direct_sum`
+* [Wikipedia: Direct sum](https://en.wikipedia.org/wiki/Direct_sum)
 -/
 
 @[expose] public section

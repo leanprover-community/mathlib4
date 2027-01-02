@@ -20,7 +20,7 @@ This file defines the Hyperoperation sequence.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Hyperoperation`
+* [Wikipedia: Hyperoperation](https://en.wikipedia.org/wiki/Hyperoperation)
 
 ## Tags
 
