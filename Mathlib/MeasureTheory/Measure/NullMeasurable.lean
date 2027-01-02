@@ -41,6 +41,13 @@ For each measure `μ`, we define `MeasureTheory.Measure.completion μ` to be the
 interpreted as a measure on `MeasureTheory.NullMeasurableSpace α μ` and prove that this is a
 complete measure.
 
+## Notation
+
+* `NullMeasurableSet[m] s μ` : Notation for `NullMeasurableSet` with respect to a non-standard
+  σ-algebra.
+* `NullMeasurable[m] f μ` : Notation for `NullMeasurable` with respect to a non-standard σ-algebra
+  in the domain.
+
 ## Implementation notes
 
 We define `MeasureTheory.NullMeasurableSet` as `@MeasurableSet (NullMeasurableSpace α μ) _` so
@@ -91,6 +98,9 @@ a set of null measure. -/
 def NullMeasurableSet [MeasurableSpace α] (s : Set α)
     (μ : Measure α := by volume_tac) : Prop :=
   @MeasurableSet (NullMeasurableSpace α μ) _ s
+
+/-- Notation for `NullMeasurableSet` with respect to a non-standard σ-algebra. -/
+scoped notation "NullMeasurableSet[" m "]" => @NullMeasurableSet _ m
 
 @[simp, aesop unsafe (rule_sets := [Measurable])]
 theorem _root_.MeasurableSet.nullMeasurableSet (h : MeasurableSet s) : NullMeasurableSet s μ :=
@@ -405,6 +415,9 @@ the σ-algebra on the codomain is countably generated, but stronger in general.
 -/
 def NullMeasurable (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∀ ⦃s : Set β⦄, MeasurableSet s → NullMeasurableSet (f ⁻¹' s) μ
+
+/-- Notation for `NullMeasurable` with respect to a non-standard σ-algebra in the domain. -/
+scoped notation "NullMeasurable[" m "]" => @NullMeasurable _ _ m _
 
 theorem _root_.MeasureTheory.nullMeasurable_iff_eventuallyMeasurable (f : α → β) :
     NullMeasurable f μ ↔ EventuallyMeasurable m (ae μ) f := by rfl

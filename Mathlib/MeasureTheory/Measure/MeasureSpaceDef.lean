@@ -30,6 +30,14 @@ extension of the restricted measure.
 
 Measures on `α` form a complete lattice, and are closed under scalar multiplication with `ℝ≥0∞`.
 
+## Notation
+
+* `Measure[m] α` : Notation for `Measure` with respect to a non-standard σ-algebra in the domain.
+* `AEMeasurable[m] f μ` : Notation for `AEMeasurable` with respect to a non-standard σ-algebra
+  in the domain.
+* `∀ᵐ x, P x` : the predicate `P` holds for a.e. all `x`.
+* `∃ᵐ x, P x` : the predicate `P` holds on a set of nonzero measure.
+
 ## Implementation notes
 
 Given `μ : Measure α`, `μ s` is the value of the _outer measure_ applied to `s`.
@@ -427,8 +435,7 @@ the σ-algebra on the codomain is countably generated, but weaker in general.
 def AEMeasurable {_m : MeasurableSpace α} (f : α → β) (μ : Measure α := by volume_tac) : Prop :=
   ∃ g : α → β, Measurable g ∧ f =ᵐ[μ] g
 
-/-- A function is `m`-`AEMeasurable` with respect to a measure `μ` if it coincides almost everywhere
-with a `m`-measurable function. -/
+/-- Notation for `AEMeasurable` with respect to a non-standard σ-algebra in the domain. -/
 scoped[MeasureTheory] notation "AEMeasurable[" m "]" => @AEMeasurable _ _ _ m
 
 add_aesop_rules safe tactic
