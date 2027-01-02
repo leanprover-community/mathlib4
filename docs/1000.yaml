@@ -134,6 +134,9 @@ Q189136:
 
 Q190026:
   title: Ford's theorem
+  authors: Changrui Yao
+  date: 2026-12-17
+  url: https://github.com/y22t19053/lean4-ford-menelaus/blob/ad3e0a2de938b989f6adb84dc761e2287e674341/FordMenelaus/Ford.lean
 
 Q190391X:
   title: Lyapunov's central limit theorem
@@ -178,6 +181,9 @@ Q193878:
 
 Q193882:
   title: Menelaus's theorem
+  authors: Changrui Yao
+  date: 2026-12-17
+  url: https://github.com/y22t19053/lean4-ford-menelaus/blob/ad3e0a2de938b989f6adb84dc761e2287e674341/FordMenelaus/Menelaus.lean
 
 Q193910:
   title: Euler's theorem
