@@ -215,7 +215,41 @@ lemma subgroup_toSubmonoid : (FixedPoints.subgroup M α).toSubmonoid = submonoid
   rfl
 
 end FixedPoints
+
 end Group
+
+namespace MulAction.fixedPoints
+
+variable {M α}
+
+instance [Monoid α] [MulDistribMulAction M α] : Monoid (fixedPoints M α) :=
+  inferInstanceAs <| Monoid (FixedPoints.submonoid M α)
+
+instance [CommMonoid α] [MulDistribMulAction M α] : CommMonoid (fixedPoints M α) :=
+  inferInstanceAs <| CommMonoid (FixedPoints.submonoid M α)
+
+instance [Group α] [MulDistribMulAction M α] : Group (fixedPoints M α) :=
+  inferInstanceAs <| Group (FixedPoints.subgroup M α)
+
+instance [CommGroup α] [MulDistribMulAction M α] : CommGroup (fixedPoints M α) :=
+  inferInstanceAs <| CommGroup (FixedPoints.subgroup M α)
+
+@[simp, norm_cast]
+theorem coe_one [Monoid α] [MulDistribMulAction M α] : ((1 : fixedPoints M α) : α) = 1 :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_mul [Monoid α] [MulDistribMulAction M α] (a b : fixedPoints M α) :
+    ((a * b : fixedPoints M α) : α) = a * b :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_inv [Group α] [MulDistribMulAction M α] (a : fixedPoints M α) :
+    ((a⁻¹ : fixedPoints M α) : α) = (a : α)⁻¹ :=
+  rfl
+
+end MulAction.fixedPoints
+
 end FixedPoints
 
 namespace MulAction
