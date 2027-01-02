@@ -97,7 +97,7 @@ lemma epi_f [IsFiltered J] : Epi (f y) :=
 
 /-- The kernel of `g y` gives a family of subobjects of `X` indexed by `Under j₀`, and
 we consider it as a functor `Under j₀ ⥤ MonoOver X`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def F : Under j₀ ⥤ MonoOver X where
   obj j := MonoOver.mk ((kernel.ι (g y)).app j)
   map {j j'} f := MonoOver.homMk ((kernel (g y)).map f)
@@ -111,7 +111,6 @@ variable {κ : Cardinal.{w}} [hκ : Fact κ.IsRegular] [IsCardinalFiltered J κ]
 
 include hXκ hc
 
-set_option backward.defeqAttrib.useBackward true in
 open injectivity₀ in
 lemma injectivity₀ {j₀ : J} (y : X ⟶ Y.obj j₀) (hy : y ≫ c.ι.app j₀ = 0) :
     ∃ (j : J) (φ : j₀ ⟶ j), y ≫ Y.map φ = 0 := by
@@ -156,7 +155,7 @@ we deduce that `z` factors as `X ⟶ Y.obj j ⟶ c.pt` for some `j`
 of the subobject `Y.obj j` of `c.pt`; it is defined here as the object in `MonoOver X`
 corresponding to the monomorphism
 `(pullback.snd c.ι ((Functor.const _).map z)).app j`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def F [Mono c.ι] : J ⥤ MonoOver X where
   obj j := MonoOver.mk ((pullback.snd c.ι ((Functor.const _).map z)).app j)
   map {j j'} f := MonoOver.homMk ((pullback c.ι ((Functor.const _).map z)).map f)
@@ -197,8 +196,6 @@ lemma epi_f [IsFiltered J] : Epi (f z) := by
 
 end surjectivity
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 include hc in
 open surjectivity in
 lemma surjectivity [∀ (j j' : J) (φ : j ⟶ j'), Mono (Y.map φ)]

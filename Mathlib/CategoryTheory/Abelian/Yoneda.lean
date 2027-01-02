@@ -30,12 +30,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace CategoryTheory.Abelian
 
-section
-
-attribute [local instance] preservesFiniteLimits_op
-
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+attribute [local instance] preservesFiniteLimits_op in
 theorem preadditiveCoyonedaObj_map_surjective {G : C} [Projective G] (hG : IsSeparator G) {X : C}
     (p : G ⟶ X) [Epi p] {Y : C} :
     Function.Surjective ((preadditiveCoyonedaObj G).map : (X ⟶ Y) → _) := by
@@ -56,8 +51,6 @@ theorem preadditiveCoyonedaObj_map_surjective {G : C} [Projective G] (hG : IsSep
       convert! (f.hom.map_smul (.op (.of x)) (𝟙 G)).symm
       exact (Category.comp_id _).symm⟩
   · simp [AddCommGrpCat.mono_iff_injective, Functor.coe_mapAddHom, Functor.map_injective]
-
-end
 
 variable {D : Type u'} [Category.{v'} D] (F : D ⥤ C)
 

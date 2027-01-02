@@ -67,7 +67,7 @@ namespace MonoOver
 instance mono_obj_hom (S : MonoOver X) : Mono S.obj.hom := S.property
 
 /-- Construct a `MonoOver X`. -/
-@[simps]
+@[simps, implicit_reducible]
 def mk {X A : C} (f : A ⟶ X) [hf : Mono f] : MonoOver X where
   obj := Over.mk f
   property := hf

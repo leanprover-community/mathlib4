@@ -142,7 +142,7 @@ noncomputable def isColimit : IsColimit (CokernelCofork.ofπ _ (φ_π f g)) :=
 /-- The "snake input" which gives the exact sequence
 `0 ⟶ ker f ⟶ ker (f ≫ g) ⟶ ker g ⟶ coker f ⟶ coker (f ≫ g) ⟶ coker g ⟶ 0`,
 see `kernelCokernelCompSequence_exact`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def snakeInput : ShortComplex.SnakeInput C where
   L₀ :=
     { f := kernel.map f (f ≫ g) (𝟙 _) g (by simp)
@@ -187,8 +187,6 @@ noncomputable def snakeInput : ShortComplex.SnakeInput C where
 is the connecting homomorphism `kernel g ⟶ cokernel f`. -/
 noncomputable def δ : kernel g ⟶ cokernel f := (snakeInput f g).δ
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma δ_fac : δ f g = - kernel.ι g ≫ cokernel.π f := by
   simpa using! (snakeInput f g).δ_eq (𝟙 _) (kernel.ι g ≫ biprod.inr) (-kernel.ι g)
     (by simp) (by aesop)

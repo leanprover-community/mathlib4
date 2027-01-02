@@ -219,6 +219,7 @@ variable [HasInjectiveResolutions C]
 if considered with target the homotopy category
 (`ℕ`-indexed cochain complexes and cochain maps up to homotopy).
 -/
+@[implicit_reducible]
 def injectiveResolutions : C ⥤ HomotopyCategory C (ComplexShape.up ℕ) where
   obj X := (HomotopyCategory.quotient _ _).obj (injectiveResolution X).cocomplex
   map f := (HomotopyCategory.quotient _ _).map (InjectiveResolution.desc f _ _)
@@ -239,7 +240,6 @@ def InjectiveResolution.iso {X : C} (I : InjectiveResolution X) :
       (HomotopyCategory.quotient _ _).obj I.cocomplex :=
   HomotopyCategory.isoOfHomotopyEquiv (homotopyEquiv _ _)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma InjectiveResolution.iso_hom_naturality {X Y : C} (f : X ⟶ Y)
     (I : InjectiveResolution X) (J : InjectiveResolution Y)
@@ -265,7 +265,6 @@ section
 
 variable [Abelian C] [EnoughInjectives C]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exact_f_d {X Y : C} (f : X ⟶ Y) :
     (ShortComplex.mk f (d f) (by simp)).Exact := by
   let α : ShortComplex.mk f (cokernel.π f) (by simp) ⟶ ShortComplex.mk f (d f) (by simp) :=
@@ -294,8 +293,8 @@ variable [Abelian C] [EnoughInjectives C] (Z : C)
 -- The construction of the injective resolution `of` would be very, very slow
 -- if it were not broken into separate definitions and lemmas
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary definition for `InjectiveResolution.of`. -/
+@[implicit_reducible]
 def ofCocomplex : CochainComplex C ℕ :=
   CochainComplex.mk' (Injective.under Z) (Injective.syzygies (Injective.ι Z))
     (Injective.d (Injective.ι Z)) fun f => ⟨_, Injective.d f, by simp⟩
@@ -304,22 +303,16 @@ lemma ofCocomplex_d_0_1 :
     (ofCocomplex Z).d 0 1 = d (Injective.ι Z) := by
   simp [ofCocomplex]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma ofCocomplex_exactAt_succ (n : ℕ) :
     (ofCocomplex Z).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ n (n + 1) (n + 1 + 1) (by simp) (by simp)]
   simp only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor', ofCocomplex,
     CochainComplex.mk', CochainComplex.mk, CochainComplex.of_d]
-  match n with
-  | 0 => apply exact_f_d ((CochainComplex.mkAux _ _ _
-      (d (Injective.ι Z)) (d (d (Injective.ι Z))) _ _ 0).f)
-  | n + 1 => apply exact_f_d ((CochainComplex.mkAux _ _ _
-      (d (Injective.ι Z)) (d (d (Injective.ι Z))) _ _ (n + 1)).f)
+  cases n <;> apply exact_f_d
 
 instance (n : ℕ) : Injective ((ofCocomplex Z).X n) := by
   obtain (_ | _ | _ | n) := n <;> apply Injective.injective_under
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In any abelian category with enough injectives,
 `InjectiveResolution.of Z` constructs an injective resolution of the object `Z`.
 -/

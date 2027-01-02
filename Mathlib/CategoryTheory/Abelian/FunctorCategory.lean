@@ -56,18 +56,16 @@ def imageObjIso : (Abelian.image α).obj X ≅ Abelian.image (α.app X) :=
         simp only [PreservesCokernel.iso_inv, Category.id_comp, Category.comp_id]
         exact (π_comp_cokernelComparison _ ((evaluation C D).obj X)).symm)
 
-set_option backward.defeqAttrib.useBackward true in
 theorem coimageImageComparison_app :
     coimageImageComparison (α.app X) =
       (coimageObjIso α X).inv ≫ (coimageImageComparison α).app X ≫ (imageObjIso α X).hom := by
   ext
-  dsimp
   dsimp [imageObjIso, coimageObjIso, cokernel.map]
-  simp only [coimage_image_factorisation, PreservesKernel.iso_hom, Category.assoc,
-    kernel.lift_ι, Category.comp_id, PreservesCokernel.iso_inv,
-    cokernel.π_desc_assoc, Category.id_comp]
-  erw [kernelComparison_comp_ι _ ((evaluation C D).obj X)]
-  erw [π_comp_cokernelComparison_assoc _ ((evaluation C D).obj X)]
+  simp only [Category.assoc, coimage_image_factorisation, cokernel.mapIso_inv, Iso.refl_inv,
+    PreservesCokernel.iso_inv, PreservesKernel.iso_hom, kernel.mapIso_hom, Iso.refl_hom,
+    cokernel.π_desc_assoc, Category.id_comp, kernel.lift_ι, Category.comp_id,
+    dsimp% kernelComparison_comp_ι _ ((evaluation C D).obj X),
+    dsimp% π_comp_cokernelComparison_assoc _ ((evaluation C D).obj X)]
   conv_lhs => rw [← coimage_image_factorisation α]
   rfl
 

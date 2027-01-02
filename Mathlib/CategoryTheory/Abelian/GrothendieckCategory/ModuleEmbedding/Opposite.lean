@@ -79,6 +79,7 @@ set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 /-- This is a functor `embedding F : Cᵒᵖ ⥤ ModuleCat (EmbeddingRing F)`. We have that `embedding F`
 is faithful and preserves finite limits and colimits. Furthermore, `F ⋙ embedding F` is full. -/
+@[implicit_reducible]
 noncomputable def embedding : Cᵒᵖ ⥤ ModuleCat.{v} (EmbeddingRing F) :=
   preadditiveCoyonedaObj (generator F)
 
@@ -88,10 +89,9 @@ instance faithful_embedding [Nonempty D] : (embedding F).Faithful :=
 instance full_embedding [Nonempty D] [F.Full] : (F ⋙ embedding F).Full :=
   full_comp_preadditiveCoyonedaObj _ (isSeparator F) (exists_epi F)
 
-set_option backward.isDefEq.respectTransparency false in
 instance preservesFiniteLimits_embedding : PreservesFiniteLimits (embedding F) := by
-  rw [embedding]
-  apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize
+  apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize.{v}
+    (preadditiveCoyonedaObj (generator F))
   infer_instance
 
 instance preservesFiniteColimits_embedding : PreservesFiniteColimits (embedding F) := by

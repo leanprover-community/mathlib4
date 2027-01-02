@@ -153,6 +153,7 @@ noncomputable def equivMonoOver (X : C) : Subobject X ≌ MonoOver X :=
 
 /-- Use choice to pick a representative `MonoOver X` for each `Subobject X`.
 -/
+@[implicit_reducible]
 noncomputable def representative {X : C} : Subobject X ⥤ MonoOver X :=
   (equivMonoOver X).functor
 
@@ -177,6 +178,7 @@ Use choice to pick a representative underlying object in `C` for any `Subobject 
 
 Prefer to use the coercion `P : C` rather than explicitly writing `underlying.obj P`.
 -/
+@[implicit_reducible]
 noncomputable def underlying {X : C} : Subobject X ⥤ C :=
   representative ⋙ MonoOver.forget _ ⋙ Over.forget _
 
