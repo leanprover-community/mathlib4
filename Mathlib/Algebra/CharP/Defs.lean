@@ -160,13 +160,15 @@ lemma spec : ∀ x : ℕ, (x : R) = 0 ↔ ringChar R ∣ x := by
 lemma eq (p : ℕ) [C : CharP R p] : ringChar R = p :=
   ((Classical.choose_spec (CharP.existsUnique R)).2 p C).symm
 
-instance (priority := low) charP : CharP R (ringChar R) :=
+/--
+This can't be an instance since `CharP` uses an `outParam`.
+-/
+theorem charP : CharP R (ringChar R) :=
   ⟨spec R⟩
 
 variable {R}
 
-lemma of_eq {p : ℕ} (h : ringChar R = p) : CharP R p :=
-  CharP.congr (ringChar R) h
+lemma of_eq {p : ℕ} (h : ringChar R = p) : CharP R p := h ▸ charP R
 
 lemma eq_iff {p : ℕ} : ringChar R = p ↔ CharP R p :=
   ⟨of_eq, @eq R _ p⟩
@@ -324,7 +326,7 @@ variable [AddMonoidWithOne R]
 
 /-- The definition of the exponential characteristic of a semiring. -/
 @[mk_iff]
-class inductive ExpChar : ℕ → Prop
+class inductive ExpChar : (outParam ℕ) → Prop
   | zero [CharZero R] : ExpChar 1
   | prime {q : ℕ} (hprime : q.Prime) [hchar : CharP R q] : ExpChar q
 
@@ -337,6 +339,14 @@ lemma expChar_one_iff : ExpChar R 1 ↔ CharZero R := by simp [expChar_iff, Nat.
 @[simp]
 lemma expChar_prime_iff {p} (hp : p.Prime) : ExpChar R p ↔ CharP R p := by
   simp [expChar_iff, hp.ne_one, hp]
+
+instance charP_prime (p) [ExpChar R p] [Fact p.Prime] : CharP R p :=
+  (expChar_prime_iff _ Fact.out).mp ‹_›
+
+/-- The characteristic is zero if the exponential characteristic is one. -/
+instance charZero_of_expChar_one [ExpChar R 1] : CharZero R := (expChar_one_iff _).mp ‹_›
+
+@[deprecated (since := "2026-12-13")] alias charZero_of_expChar_one' := charZero_of_expChar_one
 
 lemma expChar_ne_zero (p : ℕ) [hR : ExpChar R p] : p ≠ 0 := by
   cases hR
@@ -384,11 +394,6 @@ lemma expChar_pos (q : ℕ) [ExpChar R q] : 0 < q := by
 lemma expChar_pow_pos (q : ℕ) [ExpChar R q] (n : ℕ) : 0 < q ^ n :=
   Nat.pow_pos (expChar_pos R q)
 
--- This could be an instance, but there are no `ExpChar R 1` instances in mathlib.
-/-- The characteristic is zero if the exponential characteristic is one. -/
-lemma charZero_of_expChar_one' [ExpChar R 1] : CharZero R :=
-  (expChar_one_iff _).mp ‹_›
-
 /-- The exponential characteristic is one if the characteristic is zero. -/
 lemma char_zero_of_expChar_one (p : ℕ) [hp : CharP R p] [hq : ExpChar R 1] : p = 0 := by
   cases hq
@@ -431,7 +436,11 @@ lemma ExpChar.exists_unique [Ring R] [IsDomain R] : ∃! q, ExpChar R q :=
   let ⟨q, H⟩ := ExpChar.exists R
   ⟨q, H, fun _ H2 ↦ ExpChar.eq H2 H⟩
 
-instance ringExpChar.expChar [Ring R] [IsDomain R] : ExpChar R (ringExpChar R) := by
+/--
+This can't be an instance since `ExpChar` uses an `outParam`.
+-/
+theorem ringExpChar.expChar [Ring R] [IsDomain R] :
+    ExpChar R (ringExpChar R) := by
   obtain ⟨q, _⟩ := ExpChar.exists R
   rwa [ringExpChar.eq R q]
 
