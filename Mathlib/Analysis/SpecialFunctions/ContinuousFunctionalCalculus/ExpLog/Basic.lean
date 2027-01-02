@@ -61,7 +61,7 @@ namespace CFC
 section RCLikeNormed
 
 variable {𝕜 : Type*} {A : Type*} [RCLike 𝕜] {p : A → Prop} [NormedRing A]
-  [StarRing A] [NormedAlgebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p]
+  [Star A] [StarRing A] [NormedAlgebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p]
 
 open scoped ContinuousFunctionalCalculus in
 lemma exp_eq_normedSpace_exp {a : A} (ha : p a := by cfc_tac) :
@@ -79,7 +79,7 @@ end RCLikeNormed
 
 section RealNormed
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma real_exp_eq_normedSpace_exp {a : A} (ha : IsSelfAdjoint a := by cfc_tac) :
@@ -97,8 +97,8 @@ end RealNormed
 
 section ComplexNormed
 
-variable {A : Type*} {p : A → Prop} [NormedRing A] [StarRing A]
-  [NormedAlgebra ℂ A] [ContinuousFunctionalCalculus ℂ A p]
+variable {A : Type*} {p : A → Prop} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℂ A]
+  [ContinuousFunctionalCalculus ℂ A p]
 
 lemma complex_exp_eq_normedSpace_exp {a : A} (ha : p a := by cfc_tac) :
     cfc Complex.exp a = exp a :=
@@ -108,7 +108,7 @@ end ComplexNormed
 
 section real_log
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 /-- The real logarithm, defined via the continuous functional calculus. This can be used on
@@ -171,7 +171,7 @@ lemma exp_log [PartialOrder A] [StarOrderedRing A] (a : A)
   congr! 1 with x hx
   grind [Real.exp_log]
 
-lemma continuousOn_log {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
+lemma continuousOn_log {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A]
     [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [ContinuousStar A] [CompleteSpace A] :
     ContinuousOn log {a : A | IsSelfAdjoint a ∧ IsUnit a} :=
   continuousOn_id.cfc_of_mem_nhdsSet _ (s := {0}ᶜ) <| by

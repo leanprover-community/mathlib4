@@ -28,9 +28,9 @@ The reason we chose `WithConv` is because together with the convolution product 
 
 public section
 
-variable {R E F : Type*} [Semiring R] [InvolutiveStar R]
-  [AddCommMonoid E] [Module R E] [StarAddMonoid E] [StarModule R E]
-  [AddCommMonoid F] [Module R F] [StarAddMonoid F] [StarModule R F]
+variable {R E F : Type*} [Semiring R] [Star R] [InvolutiveStar R]
+  [AddCommMonoid E] [Module R E] [Star E] [StarAddMonoid E] [StarModule R E]
+  [AddCommMonoid F] [Module R F] [Star F] [StarAddMonoid F] [StarModule R F]
 
 open WithConv
 
@@ -68,7 +68,7 @@ protected theorem _root_.IntrinsicStar.StarHomClass.isSelfAdjoint {S : Type*} [F
     IsSelfAdjoint (toConv (f : E →ₗ[R] F) : WithConv (E →ₗ[R] F)) :=
   IntrinsicStar.isSelfAdjoint_iff_map_star _ |>.mpr (map_star f)
 
-variable {G : Type*} [AddCommMonoid G] [Module R G] [StarAddMonoid G] [StarModule R G]
+variable {G : Type*} [AddCommMonoid G] [Module R G] [Star G] [StarAddMonoid G] [StarModule R G]
 
 theorem intrinsicStar_comp (f : WithConv (E →ₗ[R] F)) (g : WithConv (G →ₗ[R] E)) :
     star (toConv (f.ofConv ∘ₗ g.ofConv)) = toConv ((star f).ofConv ∘ₗ (star g).ofConv) := by
@@ -83,9 +83,9 @@ theorem intrinsicStar_comp' (f : E →ₗ[R] F) (g : G →ₗ[R] E) :
 theorem intrinsicStar_zero : star (0 : WithConv (E →ₗ[R] F)) = 0 := by simp
 
 section NonUnitalNonAssocSemiring
-variable {R' E : Type*} [CommSemiring R'] [StarRing R']
-  [NonUnitalNonAssocSemiring E] [StarRing E] [Module R E] [Module R' E]
-  [StarModule R E] [StarModule R' E] [SMulCommClass R E E] [IsScalarTower R E E]
+variable {R' E : Type*} [CommSemiring R'] [Star R'] [StarRing R'] [NonUnitalNonAssocSemiring E]
+  [Star E] [StarRing E] [Module R E] [Module R' E] [StarModule R E] [StarModule R' E]
+  [SMulCommClass R E E] [IsScalarTower R E E]
 
 theorem intrinsicStar_mulLeft (x : E) :
     star (toConv (mulLeft R x)) = toConv (mulRight R (star x)) := by ext; simp
@@ -105,11 +105,11 @@ instance intrinsicStarModule : StarModule R (WithConv (E →ₗ[R] F)) where
   star_smul _ _ := by ext; simp
 
 section CommSemiring
-variable {R E F G H : Type*} [CommSemiring R] [StarRing R]
-  [AddCommMonoid E] [StarAddMonoid E] [Module R E] [StarModule R E]
-  [AddCommMonoid F] [StarAddMonoid F] [Module R F] [StarModule R F]
-  [AddCommMonoid G] [StarAddMonoid G] [Module R G] [StarModule R G]
-  [AddCommMonoid H] [StarAddMonoid H] [Module R H] [StarModule R H]
+variable {R E F G H : Type*} [CommSemiring R] [Star R] [StarRing R]
+  [AddCommMonoid E] [Star E] [StarAddMonoid E] [Module R E] [StarModule R E]
+  [AddCommMonoid F] [Star F] [StarAddMonoid F] [Module R F] [StarModule R F]
+  [AddCommMonoid G] [Star G] [StarAddMonoid G] [Module R G] [StarModule R G]
+  [AddCommMonoid H] [Star H] [StarAddMonoid H] [Module R H] [StarModule R H]
 
 theorem _root_.TensorProduct.intrinsicStar_map
     (f : WithConv (E →ₗ[R] F)) (g : WithConv (G →ₗ[R] H)) :
@@ -143,7 +143,8 @@ theorem IntrinsicStar.starLinearEquiv_eq_arrowCongr :
 end CommSemiring
 
 section starAddMonoidSemiring
-variable {S : Type*} [Semiring S] [StarAddMonoid S] [StarModule S S] [Module S E] [StarModule S E]
+variable {S : Type*} [Semiring S] [Star S] [StarAddMonoid S] [StarModule S S] [Module S E]
+  [StarModule S E]
 
 @[simp] theorem intrinsicStar_toSpanSingleton (a : E) :
     star (toConv (toSpanSingleton S E a)) = toConv (toSpanSingleton S E (star a)) := by ext; simp
@@ -155,9 +156,9 @@ theorem intrinsicStar_smulRight [Module S F] [StarModule S F] (f : WithConv (E �
 end starAddMonoidSemiring
 
 section convRing
-variable {R A C : Type*} [CommSemiring R] [StarRing R] [NonUnitalNonAssocSemiring A]
-  [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [StarRing A] [StarModule R A]
-  [AddCommMonoid C] [Module R C] [StarAddMonoid C] [StarModule R C]
+variable {R A C : Type*} [CommSemiring R] [Star R] [StarRing R] [NonUnitalNonAssocSemiring A]
+  [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [Star A] [StarRing A] [StarModule R A]
+  [AddCommMonoid C] [Module R C] [Star C] [StarAddMonoid C] [StarModule R C]
 
 open Coalgebra TensorProduct
 
@@ -173,17 +174,15 @@ theorem intrinsicStar_convMul [CoalgebraStruct R C]
 to ⋆-algebras, given that `star (toConv comul) = toConv (comm ∘ₗ comul)`.
 
 In finite-dimensional C⋆-algebras, under the GNS construction, and the adjoint
-coalgebra, we get this hypothesis.
-
-See {library_note}`reducible non-instances`. -/
-abbrev convIntrinsicStarRing [Coalgebra R C]
+coalgebra, we get this hypothesis. -/
+lemma convIntrinsicStarRing [Coalgebra R C]
     (h : star (toConv comul) = toConv ((TensorProduct.comm R C C).toLinearMap ∘ₗ comul)) :
     StarRing (WithConv (C →ₗ[R] A)) where
   __ := intrinsicStarAddMonoid
   star_mul := intrinsicStar_convMul h
 
 variable {n : Type*} [DecidableEq n] {B : n → Type*} [Π i, AddCommMonoid (B i)]
-  [Π i, Module R (B i)] [Π i, StarAddMonoid (B i)] [∀ i, StarModule R (B i)]
+  [Π i, Module R (B i)] [Π i, Star (B i)] [∀ i, StarAddMonoid (B i)] [∀ i, StarModule R (B i)]
 
 @[simp] theorem intrinsicStar_single (i : n) :
     star (toConv (single R B i)) = toConv (single R B i) := by
@@ -217,7 +216,7 @@ end convRing
 end LinearMap
 
 section matrix
-variable {R m n : Type*} [CommSemiring R] [StarRing R] [Fintype m]
+variable {R m n : Type*} [CommSemiring R] [Star R] [StarRing R] [Fintype m]
 
 namespace LinearMap
 
@@ -288,8 +287,8 @@ open Module.End in
   ⟨fun h ↦ star_star f ▸ h.intrinsicStar, fun h ↦ h.intrinsicStar⟩
 
 section eigenspace
-variable {R V : Type*} [CommRing R] [InvolutiveStar R] [AddCommGroup V] [StarAddMonoid V]
-  [Module R V] [StarModule R V]
+variable {R V : Type*} [CommRing R] [Star R] [InvolutiveStar R] [AddCommGroup V] [Star V]
+  [StarAddMonoid V] [Module R V] [StarModule R V]
 
 open LinearMap
 

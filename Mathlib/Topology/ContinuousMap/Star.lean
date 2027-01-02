@@ -53,19 +53,19 @@ instance instTrivialStar [TrivialStar β] : TrivialStar C(X, β) where
 
 end Star
 
-instance [InvolutiveStar β] [ContinuousStar β] : InvolutiveStar C(X, β) where
+instance [Star β] [InvolutiveStar β] [ContinuousStar β] : InvolutiveStar C(X, β) where
   star_involutive _ := ext fun _ => star_star _
 
-instance starAddMonoid [AddMonoid β] [ContinuousAdd β] [StarAddMonoid β] [ContinuousStar β] :
-    StarAddMonoid C(X, β) where
+instance starAddMonoid [AddMonoid β] [ContinuousAdd β] [Star β] [StarAddMonoid β]
+    [ContinuousStar β] : StarAddMonoid C(X, β) where
   star_add _ _ := ext fun _ => star_add _ _
 
-instance starMul [Mul β] [ContinuousMul β] [StarMul β] [ContinuousStar β] :
+instance starMul [Mul β] [ContinuousMul β] [Star β] [StarMul β] [ContinuousStar β] :
     StarMul C(X, β) where
   star_mul _ _ := ext fun _ => star_mul _ _
 
-instance [NonUnitalNonAssocSemiring β] [IsTopologicalSemiring β] [StarRing β] [ContinuousStar β] :
-    StarRing C(X, β) :=
+instance [NonUnitalNonAssocSemiring β] [IsTopologicalSemiring β] [Star β] [StarRing β]
+    [ContinuousStar β] : StarRing C(X, β) :=
   { ContinuousMap.starAddMonoid, ContinuousMap.starMul with }
 
 instance [Star R] [Star β] [SMul R β] [StarModule R β] [ContinuousStar β]
@@ -149,7 +149,8 @@ namespace Homeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable (𝕜 : Type*) [CommSemiring 𝕜]
-variable (A : Type*) [TopologicalSpace A] [Semiring A] [IsTopologicalSemiring A] [StarRing A]
+variable (A : Type*) [TopologicalSpace A] [Semiring A] [IsTopologicalSemiring A] [Star A]
+  [StarRing A]
 variable [ContinuousStar A] [Algebra 𝕜 A]
 
 /-- `ContinuousMap.compStarAlgHom'` as a `StarAlgEquiv` when the continuous map `f` is
@@ -176,7 +177,7 @@ variable [Algebra S R] [TopologicalSpace R] [IsTopologicalSemiring R]
 
 /-- Evaluation of continuous maps at a point, bundled as a star algebra homomorphism. -/
 @[simps!]
-def ContinuousMap.evalStarAlgHom [StarRing R] [ContinuousStar R] (x : X) :
+def ContinuousMap.evalStarAlgHom [Star R] [ContinuousStar R] (x : X) :
     C(X, R) →⋆ₐ[S] R :=
   { ContinuousMap.evalAlgHom S R x with
     map_star' := fun _ => rfl }

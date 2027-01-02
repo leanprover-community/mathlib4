@@ -376,31 +376,37 @@ instance instSMulCommClass' {M : Type*} [SMulZeroClass M R] [SMulCommClass M R R
 instance instIsScalarTower' {M : Type*} [SMulZeroClass M R] [IsScalarTower M R R]
     [ContinuousConstSMul M R] : IsScalarTower M C(X, R)₀ C(X, R)₀ := FunLike.isScalarTowerSelf
 
-instance instStarRing [StarRing R] [ContinuousStar R] : StarRing C(X, R)₀ where
+instance instStar [Star R] [StarRing R] [ContinuousStar R] : Star C(X, R)₀ where
   star f := ⟨star f.toContinuousMap, by simp⟩
+
+instance instStarRing [Star R] [StarRing R] [ContinuousStar R] : StarRing C(X, R)₀ where
   star_involutive _ := ext fun _ ↦ star_star _
   star_mul _ _ := ext fun _ ↦ star_mul ..
   star_add _ _ := ext fun _ ↦ star_add ..
 
-instance instStarModule [StarRing R] {M : Type*} [SMulZeroClass M R] [ContinuousConstSMul M R]
-    [Star M] [StarModule M R] [ContinuousStar R] : StarModule M C(X, R)₀ where
+instance instStarModule [Star R] [StarRing R] {M : Type*} [SMulZeroClass M R]
+    [ContinuousConstSMul M R] [Star M] [StarModule M R] [ContinuousStar R] :
+    StarModule M C(X, R)₀ where
   star_smul r f := ext fun x ↦ star_smul r (f x)
 
-@[simp] lemma coe_star [StarRing R] [ContinuousStar R] (f : C(X, R)₀) : ⇑(star f) = star ⇑f := rfl
+@[simp] lemma coe_star {R : Type*} [TopologicalSpace R] [CommSemiring R] [Star R] [StarRing R]
+    [ContinuousStar R] (f : C(X, R)₀) :
+    ⇑(star f) = star ⇑f := rfl
 
 @[simp]
-lemma ofZeroHom_star [DiscreteTopology X] [StarRing R] [ContinuousStar R] (f : ZeroHom X R) :
-    ofZeroHom (star f) = star (ofZeroHom f) :=
+lemma ofZeroHom_star {R : Type*} [TopologicalSpace R] [CommSemiring R]
+    [DiscreteTopology X] [Star R] [StarRing R] [ContinuousStar R]
+    (f : ZeroHom X R) : ofZeroHom (star f) = star (ofZeroHom f) :=
   rfl
 
-instance [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
+instance [Star R] [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
   star_trivial _ := DFunLike.ext _ _ fun _ ↦ star_trivial _
 
 instance instCanLift : CanLift C(X, R) C(X, R)₀ toContinuousMap (fun f ↦ f 0 = 0) where
   prf f hf := ⟨⟨f, hf⟩, rfl⟩
 
 /-- The coercion `C(X, R)₀ → C(X, R)` bundled as a non-unital star algebra homomorphism. -/
-def toContinuousMapHom [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ[R] C(X, R) where
+def toContinuousMapHom [Star R] [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ[R] C(X, R) where
   toFun f := f.toContinuousMap
   map_smul' _ _ := rfl
   map_zero' := rfl
@@ -409,11 +415,11 @@ def toContinuousMapHom [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ
   map_star' _ := rfl
 
 @[deprecated "This is proved by `simp`" (since := "2026-10-06")]
-lemma toContinuousMapHom_apply_apply [StarRing R] [ContinuousStar R] (f : C(X, R)₀) (a : X) :
-    (toContinuousMapHom f) a = f a :=
+lemma toContinuousMapHom_apply_apply [Star R] [StarRing R] [ContinuousStar R] (f : C(X, R)₀)
+    (a : X) : (toContinuousMapHom f) a = f a :=
   rfl
 
-@[simp] lemma coe_toContinuousMapHom [StarRing R] [ContinuousStar R] :
+@[simp] lemma coe_toContinuousMapHom [Star R] [StarRing R] [ContinuousStar R] :
     ⇑(toContinuousMapHom (X := X) (R := R)) = toContinuousMap :=
   rfl
 
@@ -472,7 +478,7 @@ end Ring
 section OfFun
 
 variable [DiscreteTopology X] [DecidableEq X]
-variable [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
+variable [CommSemiring R] [IsTopologicalSemiring R] [Star R] [StarRing R] [ContinuousStar R]
 
 variable (R) in
 /-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
@@ -541,8 +547,8 @@ section CompHoms
 
 variable {X Y M R S : Type*} [Zero X] [Zero Y] [CommSemiring M]
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace R] [TopologicalSpace S]
-  [CommSemiring R] [StarRing R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [CommSemiring S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S]
+  [CommSemiring R] [Star R] [StarRing R] [IsTopologicalSemiring R] [ContinuousStar R]
+  [CommSemiring S] [Star S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S]
   [Module M R] [Module M S] [ContinuousConstSMul M R] [ContinuousConstSMul M S]
 
 variable (R) in
@@ -624,7 +630,7 @@ noncomputable instance [NormedField 𝕜] [NormedCommRing R] [NormedAlgebra 𝕜
     NormedSpace 𝕜 C(α, R)₀ where
   norm_smul_le r f := norm_smul_le r f.toContinuousMap
 
-instance [NormedCommRing R] [StarRing R] [CStarRing R] : CStarRing C(α, R)₀ where
+instance [NormedCommRing R] [Star R] [StarRing R] [CStarRing R] : CStarRing C(α, R)₀ where
   norm_mul_self_le f := CStarRing.norm_mul_self_le f.toContinuousMap
 
 end Norm

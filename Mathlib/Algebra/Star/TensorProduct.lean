@@ -19,9 +19,8 @@ public section
 
 namespace TensorProduct
 variable {R A B : Type*}
-  [CommSemiring R] [StarRing R]
-  [AddCommMonoid A] [StarAddMonoid A] [Module R A] [StarModule R A]
-  [AddCommMonoid B] [StarAddMonoid B] [Module R B] [StarModule R B]
+  [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid A] [Star A] [StarAddMonoid A] [Module R A]
+  [StarModule R A] [AddCommMonoid B] [Star B] [StarAddMonoid B] [Module R B] [StarModule R B]
 
 instance : Star (A ⊗[R] B) where
   star x := congr (starLinearEquiv R) (starLinearEquiv R) x

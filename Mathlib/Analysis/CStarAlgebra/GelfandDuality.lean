@@ -380,9 +380,9 @@ namespace WeakDual
 namespace CharacterSpace
 
 variable {A B C 𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [StarRing A]
-variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [StarRing B]
-variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [StarRing C]
+variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [Star A]
+variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [Star B]
+variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [Star C]
 
 /-- The functorial map taking `ψ : A →⋆ₐ[ℂ] B` to a continuous function
 `characterSpace ℂ B → characterSpace ℂ A` obtained by pre-composition with `ψ`. -/

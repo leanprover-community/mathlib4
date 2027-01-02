@@ -977,8 +977,7 @@ variable (μ p) in
     ext f
     filter_upwards [(B (g + h)).coeFn_compLp f, (B g).coeFn_compLp f, (B h).coeFn_compLp f,
       Lp.coeFn_add ((B g).compLp f) ((B h).compLp f)] with x hx hg hh hadd
-    simp only [compLpₗ_apply, LinearMap.add_apply, hx, hadd]
-    simp only [map_add, add_apply, Pi.add_apply, hg, hh]
+    simp_all
   map_smul' c g := by
     ext f
     filter_upwards [(c • B g).coeFn_compLp f, (B g).coeFn_compLp f,
@@ -1152,7 +1151,7 @@ theorem meas_ge_le_mul_pow_eNorm (f : Lp E p μ) (hp_ne_zero : p ≠ 0) (hp_ne_t
 
 section Star
 
-variable {R : Type*} [NormedAddCommGroup R] [StarAddMonoid R] [NormedStarGroup R]
+variable {R : Type*} [NormedAddCommGroup R] [Star R] [StarAddMonoid R] [NormedStarGroup R]
 
 protected noncomputable instance {p : ℝ≥0∞} : Star (Lp R p μ) where
   star f := ⟨star (f : α →ₘ[μ] R),

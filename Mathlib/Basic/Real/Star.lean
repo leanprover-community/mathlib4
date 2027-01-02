@@ -14,9 +14,11 @@ public import Mathlib.Basic.Real.Basic
 
 public section
 
+instance : Star ℝ := trivialStar
+
 /-- The real numbers are a \*-ring, with the trivial \*-structure. -/
 instance : StarRing ℝ :=
-  starRingOfComm
+  starRing_trivialStar_of_comm
 
 instance : TrivialStar ℝ :=
   ⟨fun _ => rfl⟩

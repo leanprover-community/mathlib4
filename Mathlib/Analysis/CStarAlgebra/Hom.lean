@@ -21,8 +21,8 @@ public section
 
 open ContinuousFunctionalCalculus in
 lemma IsSelfAdjoint.map_spectrum_real {F 𝕜 A B : Type*} [RCLike 𝕜]
-    [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A] [Algebra 𝕜 A]
-    [Ring B] [StarRing B] [TopologicalSpace B] [Algebra ℝ B] [Algebra 𝕜 B]
+    [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A] [Algebra 𝕜 A]
+    [Ring B] [Star B] [StarRing B] [TopologicalSpace B] [Algebra ℝ B] [Algebra 𝕜 B]
     [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [ContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
     [IsScalarTower ℝ 𝕜 A] [IsScalarTower ℝ 𝕜 B]

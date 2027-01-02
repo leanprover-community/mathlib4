@@ -18,7 +18,9 @@ assert_not_exists Finset
 
 open scoped NNReal
 
-instance : StarRing ℝ≥0 := starRingOfComm
+instance : Star ℝ≥0 := trivialStar
+
+instance : StarRing ℝ≥0 := starRing_trivialStar_of_comm
 
 instance : TrivialStar ℝ≥0 where
   star_trivial _ := rfl

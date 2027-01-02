@@ -75,7 +75,7 @@ instance infty_smulCommClass {𝕜} [NormedRing 𝕜] [∀ i, Module 𝕜 (B i)]
 
 section StarRing
 
-variable [∀ i, StarRing (B i)] [∀ i, NormedStarGroup (B i)]
+variable [∀ i, Star (B i)] [∀ i, StarRing (B i)] [∀ i, NormedStarGroup (B i)]
 
 instance inftyStarRing : StarRing (lp B ∞) :=
   { lp.instStarAddMonoid with

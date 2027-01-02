@@ -17,7 +17,7 @@ TODO: consider defining `Star` versions of `RingCon`.
 public section
 
 section Ring
-variable {R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] {r : R → R → Prop}
+variable {R : Type*} [NonUnitalNonAssocSemiring R] [Star R] [StarRing R] {r : R → R → Prop}
 
 theorem RingConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     ⦃a b : R⦄ : Rel r a b → Rel r (star a) (star b)

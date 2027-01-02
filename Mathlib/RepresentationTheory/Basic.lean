@@ -236,9 +236,9 @@ theorem ofModule_asAlgebraHom_apply_apply (r : k[G])
       Representation.asAlgebraHom_single, Representation.ofModule,
       RestrictScalars.lsmul_apply_apply]
   · intro f g fw gw
-    simp only [fw, gw, map_add, add_smul, LinearMap.add_apply]
+    simp only [fw, gw, map_add, add_smul, add_apply]
   · intro r f w
-    simp only [w, map_smul, LinearMap.smul_apply, RestrictScalars.addEquiv_symm_map_smul_smul]
+    simp only [w, map_smul, smul_apply, RestrictScalars.addEquiv_symm_map_smul_smul]
 
 @[simp]
 theorem ofModule_asModule_act (g : G) (x : RestrictScalars k k[G] ρ.asModule) :
@@ -259,7 +259,7 @@ end
 @[simp]
 lemma single_smul (t : k) (g : G) (v : ρ.asModule) :
     MonoidAlgebra.single (g : G) t • v = t • ρ g (ρ.asModuleEquiv v) := by
-  rw [← LinearMap.smul_apply, ← asAlgebraHom_single, ← asModuleEquiv_map_smul]
+  rw [← smul_apply, ← asAlgebraHom_single, ← asModuleEquiv_map_smul]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -632,8 +632,8 @@ theorem tprod_apply (g : G) : (ρV ⊗ ρW) g = TensorProduct.map (ρV g) (ρW g
 theorem smul_tprod_one_asModule (r : k[G]) (x : V) (y : W) :
     r • (show (ρV.tprod 1).asModule from x ⊗ₜ y) = (r • show ρV.asModule from x) ⊗ₜ y := by
   change asAlgebraHom (ρV ⊗ 1) _ _ = asAlgebraHom ρV _ _ ⊗ₜ _
-  simp only [asAlgebraHom_def, lift_apply, Finsupp.sum, tprod_apply, one_apply, coe_sum, coe_smul,
-    Finset.sum_apply, Pi.smul_apply, map_tmul, one_apply_eq_self, sum_tmul]
+  simp only [asAlgebraHom_def, lift_apply, Finsupp.sum, tprod_apply, one_apply, sum_apply,
+    smul_apply, map_tmul, one_apply_eq_self, sum_tmul]
   rfl
 
 theorem smul_one_tprod_asModule (r : k[G]) (x : V) (y : W) :

@@ -953,7 +953,7 @@ instance [Star R] [ContinuousStar R] : Star (α →ₘ[μ] R) where
 lemma coeFn_star [Star R] [ContinuousStar R] (f : α →ₘ[μ] R) : ↑(star f) =ᵐ[μ] (star f : α → R) :=
   coeFn_comp _ (continuous_star) f
 
-instance [InvolutiveStar R] [ContinuousStar R] : InvolutiveStar (α →ₘ[μ] R) where
+instance [Star R] [InvolutiveStar R] [ContinuousStar R] : InvolutiveStar (α →ₘ[μ] R) where
   star_involutive f := comp_comp _ _ _ _ f |>.trans <| by simp [star_involutive.comp_self]
 
 instance [Star R] [TrivialStar R] [ContinuousStar R] : TrivialStar (α →ₘ[μ] R) where

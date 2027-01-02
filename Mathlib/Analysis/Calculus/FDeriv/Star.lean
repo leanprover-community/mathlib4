@@ -25,10 +25,10 @@ differentiable when `f` is (and giving a formula for its derivative).
 
 public section
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Star 𝕜] [StarRing 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [StarAddMonoid F] [NormedSpace 𝕜 F] [StarModule 𝕜 F]
-  [ContinuousStar F]
+variable {F : Type*} [NormedAddCommGroup F] [Star F] [StarAddMonoid F] [NormedSpace 𝕜 F]
+  [StarModule 𝕜 F] [ContinuousStar F]
 
 variable {f : E → F} {f' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
 
@@ -111,7 +111,7 @@ section NontrivialStar
 ## Composing on the left and right with `star`
 -/
 
-variable [StarAddMonoid E] [StarModule 𝕜 E] [ContinuousStar E] [NormedStarGroup 𝕜]
+variable [Star E] [StarAddMonoid E] [StarModule 𝕜 E] [ContinuousStar E] [NormedStarGroup 𝕜]
 
 /-- If `f` has derivative `f'` at `z`, then `star ∘ f ∘ star` has derivative `starL ∘ f' ∘ starL`
 at `star z`. -/

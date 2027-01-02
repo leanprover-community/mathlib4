@@ -17,7 +17,7 @@ star partial isometry. -/
 public section
 
 variable {R : Type*}
-  [NonUnitalRing R] [StarRing R] [PartialOrder R] [StarOrderedRing R] [IsProperStar R]
+  [NonUnitalRing R] [Star R] [StarRing R] [PartialOrder R] [StarOrderedRing R] [IsProperStar R]
 
 /-- In a star-ordered ring with a proper star, a nonnegative star partial isometry is a
 star projection. -/

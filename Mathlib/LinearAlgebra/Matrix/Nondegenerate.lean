@@ -106,7 +106,7 @@ section Finite
 variable [Finite k] [Finite l] [Finite m] [Finite n] {r : k → m} {c : l → n}
 
 @[simp]
-theorem separatingLeft_conjTranspose_iff [StarRing R] :
+theorem separatingLeft_conjTranspose_iff [Star R] [StarRing R] :
     Mᴴ.SeparatingLeft ↔ M.SeparatingRight := by
   have := Fintype.ofFinite m; have := Fintype.ofFinite n
   simp_rw [separatingLeft_def, separatingRight_def]
@@ -118,14 +118,14 @@ theorem separatingLeft_conjTranspose_iff [StarRing R] :
 alias ⟨_, SeparatingRight.separatingLeft_conjTranspose⟩ := separatingLeft_conjTranspose_iff
 
 @[simp]
-theorem separatingRight_conjTranspose_iff [StarRing R] :
+theorem separatingRight_conjTranspose_iff [Star R] [StarRing R] :
     Mᴴ.SeparatingRight ↔ M.SeparatingLeft := by
   rw [← separatingLeft_conjTranspose_iff, conjTranspose_conjTranspose]
 
 alias ⟨_, SeparatingLeft.separatingRight_conjTranspose⟩ := separatingRight_conjTranspose_iff
 
 @[simp]
-theorem nondegenerate_conjTranspose_iff [StarRing R] :
+theorem nondegenerate_conjTranspose_iff [Star R] [StarRing R] :
     Mᴴ.Nondegenerate ↔ M.Nondegenerate := by
   simp [nondegenerate_iff, and_comm]
 

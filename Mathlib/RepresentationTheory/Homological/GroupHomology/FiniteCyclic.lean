@@ -62,7 +62,7 @@ noncomputable def coinvariantsTensorResolutionIso (hg : ∀ x, x ∈ Subgroup.zp
     subst h
     by_cases hj : Even (j + 1)
     · simpa [hj, coinvariantsTensorMk, ofCoinvariantsTprodLeftRegular, Rep.norm,
-        Representation.norm, ← mul_apply_eq_comp, ← map_mul, mul_comm g⁻¹] using
+        Representation.norm, ← mul_apply_eq_comp, ← map_mul, mul_comm g⁻¹, FunLike.coe_sum] using
         Finset.sum_bijective _ (MulEquiv.inv G).bijective (by simp) (by simp)
     · simp [sub_hom, hj, Rep.applyAsHom, coinvariantsTensorMk, TensorProduct.tmul_sub,
         mul_comm g⁻¹]))

@@ -42,7 +42,7 @@ instance {R : Type v} [NonAssocSemiring R] [Star R] : PartialOrder (StarSubsemir
 
 initialize_simps_projections StarSubsemiring (carrier → coe, as_prefix coe)
 
-variable {R : Type v} [NonAssocSemiring R] [StarRing R]
+variable {R : Type v} [NonAssocSemiring R] [Star R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
@@ -77,9 +77,8 @@ instance subsemiringClass : SubsemiringClass (StarSubsemiring R) R where
   one_mem {s} := s.one_mem'
 
 -- this uses the `Star` instance `s` inherits from `StarMemClass (StarSubsemiring R A) A`
-instance starRing (s : StarSubsemiring R) : StarRing s :=
-  { StarMemClass.instStar s with
-    star_involutive := fun r => Subtype.ext (star_star (r : R))
+instance starRing [StarRing R] (s : StarSubsemiring R) : StarRing s :=
+  { star_involutive := fun r => Subtype.ext (star_star (r : R))
     star_mul := fun r₁ r₂ => Subtype.ext (star_mul (r₁ : R) (r₂ : R))
     star_add := fun r₁ r₂ => Subtype.ext (star_add (r₁ : R) (r₂ : R)) }
 
@@ -132,7 +131,7 @@ section Center
 
 /-- The center of a semiring `R` is the set of elements that commute and associate with everything
 in `R` -/
-def center (R) [NonAssocSemiring R] [StarRing R] : StarSubsemiring R where
+def center (R) [NonAssocSemiring R] [Star R] [StarRing R] : StarSubsemiring R where
   toSubsemiring := Subsemiring.center R
   star_mem' := Set.star_mem_center
 
@@ -143,7 +142,7 @@ end StarSubsemiring
 end StarSubsemiring
 section SubStarSemigroup
 
-variable (A) [Mul A] [StarMul A]
+variable (A) [Mul A] [Star A] [StarMul A]
 
 namespace SubStarSemigroup
 

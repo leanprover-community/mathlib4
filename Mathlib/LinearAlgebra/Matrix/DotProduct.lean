@@ -78,7 +78,7 @@ theorem dotProduct_self_eq_zero [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
 section StarOrderedRing
 
-variable [PartialOrder R] [NonUnitalRing R] [StarRing R] [StarOrderedRing R]
+variable [PartialOrder R] [NonUnitalRing R] [Star R] [StarRing R] [StarOrderedRing R]
 
 /-- Note that this applies to `ℂ` via `RCLike.toStarOrderedRing`. -/
 @[simp]

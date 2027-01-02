@@ -50,7 +50,7 @@ local notation "σ" => spectrum
 
 section RCLike
 
-variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
+variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [Star A] [StarRing A]
 variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 variable [StarModule 𝕜 A] {p : A → Prop} {p₁ : Unitization 𝕜 A → Prop}
 
@@ -224,7 +224,7 @@ section RCLikeUnitization
 
 open ContinuousMapZero
 
-variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
+variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [Star A] [StarRing A]
 variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 variable [StarModule 𝕜 A] {p : A → Prop} {p₁ : Unitization 𝕜 A → Prop}
 
@@ -335,7 +335,7 @@ end Unitization
 
 section StandardInstances
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A]
 
 instance Unitization.instContinuousFunctionalCalculusIsStarNormal [NormedSpace ℂ A]
     [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
@@ -389,7 +389,7 @@ end Unitization
 
 section StandardInstances
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A]
 
 instance Unitization.instClosedEmbeddingContinuousFunctionalCalculusIsStarNormal
     [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
@@ -415,7 +415,7 @@ end RCLikeUnitization
 
 section SelfAdjointNonUnital
 
-variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [Module ℂ A]
+variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [Star A] [StarRing A] [Module ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
   [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal]
 
@@ -454,7 +454,7 @@ end SelfAdjointNonUnital
 
 section SelfAdjointUnital
 
-variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [Algebra ℂ A]
   [ContinuousFunctionalCalculus ℂ A IsStarNormal]
 
 lemma IsSelfAdjoint.spectrumRestricts {a : A} (ha : IsSelfAdjoint a) :
@@ -476,9 +476,9 @@ end SelfAdjointUnital
 section Nonneg
 
 lemma CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts {A : Type*} [NonUnitalRing A]
-    [StarRing A] [TopologicalSpace A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
-    [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    {a : A} (ha₁ : IsSelfAdjoint a) (ha₂ : QuasispectrumRestricts a ContinuousMap.realToNNReal) :
+    [Star A] [StarRing A] [TopologicalSpace A] [Module ℝ A] [IsScalarTower ℝ A A]
+    [SMulCommClass ℝ A A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A}
+    (ha₁ : IsSelfAdjoint a) (ha₂ : QuasispectrumRestricts a ContinuousMap.realToNNReal) :
     ∃ x : A, IsSelfAdjoint x ∧ QuasispectrumRestricts x ContinuousMap.realToNNReal ∧ x * x = a := by
   use cfcₙ (√·) a, cfcₙ_predicate (√·) a
   constructor
@@ -492,7 +492,7 @@ lemma CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts {A : Type*} [No
     apply ha₂ x at hx
     simp [← sq, Real.sq_sqrt hx]
 
-variable {A : Type*} [NonUnitalRing A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
+variable {A : Type*} [NonUnitalRing A] [PartialOrder A] [Star A] [StarRing A] [StarOrderedRing A]
 variable [TopologicalSpace A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
@@ -531,7 +531,8 @@ end Nonneg
 
 section Nonneg
 
-variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] [TopologicalSpace A]
+variable {A : Type*} [Ring A] [PartialOrder A] [Star A] [StarRing A] [StarOrderedRing A]
+  [TopologicalSpace A]
 variable [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 open NNReal in
@@ -553,7 +554,7 @@ end Nonneg
 -/
 section RealEqComplex
 
-variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [Algebra ℂ A]
   [ContinuousFunctionalCalculus ℂ A IsStarNormal] [T2Space A]
 
 lemma cfcHom_real_eq_restrict {a : A} (ha : IsSelfAdjoint a) :
@@ -580,7 +581,7 @@ end RealEqComplex
 
 section RealEqComplexNonUnital
 
-variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [Module ℂ A]
+variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [Star A] [StarRing A] [Module ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [T2Space A]
   [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal]
 
@@ -609,7 +610,7 @@ section NNRealEqReal
 
 open scoped NNReal
 
-variable {A : Type*} [TopologicalSpace A] [Ring A] [PartialOrder A] [StarRing A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [PartialOrder A] [Star A] [StarRing A]
   [StarOrderedRing A] [Algebra ℝ A] [IsSemitopologicalRing A] [T2Space A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
@@ -635,7 +636,7 @@ section NNRealEqRealNonUnital
 
 open scoped NNReal
 
-variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialOrder A] [StarRing A]
+variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialOrder A] [Star A] [StarRing A]
   [StarOrderedRing A] [Module ℝ A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A]
   [SMulCommClass ℝ A A] [T2Space A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
