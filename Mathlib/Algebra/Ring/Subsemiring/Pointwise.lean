@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.GroupWithZero.Submonoid.Pointwise
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise instances on `Subsemiring`s
 
 This file provides the action `Subsemiring.PointwiseMulAction` which matches the action of
@@ -93,7 +90,7 @@ theorem smul_sup (a : M) (S T : Subsemiring R) : a • (S ⊔ T) = a • S ⊔ a
   map_sup _ _ _
 
 theorem smul_closure (a : M) (s : Set R) : a • closure s = closure (a • s) :=
-  RingHom.map_closureS _ _
+  map_closure _ _
 
 instance pointwise_central_scalar [MulSemiringAction Mᵐᵒᵖ R] [IsCentralScalar M R] :
     IsCentralScalar M (Subsemiring R) :=

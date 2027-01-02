@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.CategoryTheory.Action.Limits
 public import Mathlib.CategoryTheory.Galois.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Examples of Galois categories and fiber functors
 
@@ -114,7 +111,6 @@ theorem Action.pretransitive_of_isConnected (X : Action FintypeCat G)
     /- We show that the `G`-orbit of `x` is a non-initial subobject of `X` and hence by
     connectedness, the orbit equals `X.V`. -/
     let T : Set X.V := MulAction.orbit G x
-    have : Fintype T := Fintype.ofFinite T
     let : MulAction G (FintypeCat.of T) := inferInstanceAs <| MulAction G
       ↑(MulAction.orbit G x)
     let T' : Action FintypeCat G := Action.FintypeCat.ofMulAction G ↧T

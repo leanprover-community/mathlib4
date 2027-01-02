@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite modules over local rings
 
@@ -45,7 +42,7 @@ section
 
 variable [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
 
-open Function (Injective Surjective Exact)
+open Function (Surjective Exact)
 open IsLocalRing TensorProduct
 
 local notation "k" => ResidueField R
@@ -174,7 +171,7 @@ lemma exists_basis_of_basis_baseChange [Module.FinitePresentation R M]
   let i := Finsupp.linearCombination R v
   have hi : Surjective i := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
-    refine IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
+    exact IsLocalRing.span_eq_top_of_tmul_eq_basis (R := R) (f := v) bk
       (fun _ ↦ by simp [bk])
   have : Module.Finite R (LinearMap.ker i) :=
     .of_fg (Module.FinitePresentation.fg_ker i hi)
@@ -210,7 +207,7 @@ lemma exists_basis_of_basis_baseChange [Module.FinitePresentation R M]
       rw [LinearMap.baseChange_eq_lTensor]
       erw [← LinearMap.comp_apply (i.lTensor k), ← LinearMap.lTensor_comp]
       rw [(LinearMap.exact_subtype_ker_map i).linearMap_comp_eq_zero]
-      simp only [LinearMap.lTensor_zero, LinearMap.zero_apply, map_zero]
+      simp
   use Basis.ofRepr iequiv.symm
   intro j
   simp [iequiv, i]
@@ -247,7 +244,7 @@ injective, then `M` is free.
 theorem free_of_maximalIdeal_rTensor_injective [Module.FinitePresentation R M]
     (H : Function.Injective ((𝔪).subtype.rTensor M)) :
     Module.Free R M := by
-  obtain ⟨_, _, b, _⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
+  obtain ⟨_, -, b, -⟩ := exists_basis_of_span_of_maximalIdeal_rTensor_injective H id (by simp)
   exact Free.of_basis b
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -370,8 +367,7 @@ theorem IsLocalRing.split_injective_iff_lTensor_residueField_injective [IsLocalR
     have : Subsingleton (k ⊗[R] LinearMap.ker l) := by
       refine (subsingleton_iff_forall_eq 0).mpr fun y ↦ H (h ?_)
       rw [map_zero, map_zero, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp,
-        l.exact_subtype_ker_map.linearMap_comp_eq_zero, LinearMap.lTensor_zero,
-        LinearMap.zero_apply]
+        l.exact_subtype_ker_map.linearMap_comp_eq_zero, LinearMap.lTensor_zero, zero_apply]
     -- By Nakayama's lemma, `l` is injective.
     have : Function.Injective l := by
       rwa [← LinearMap.ker_eq_bot, ← Submodule.subsingleton_iff_eq_bot,
@@ -385,7 +381,7 @@ end
 
 namespace Module
 
-open Ideal TensorProduct Submodule
+open Ideal TensorProduct
 
 variable (R M) [Finite (MaximalSpectrum R)] [AddCommGroup M] [Module R M]
 

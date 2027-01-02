@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pseudofunctors to Cat
 
@@ -23,7 +20,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Bicategory
+open scoped Bicategory
 
 namespace Pseudofunctor
 

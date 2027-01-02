@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Tactic.Measurability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurable spaces and measurable functions
 
@@ -44,7 +41,7 @@ assert_not_exists Covariant MonoidWithZero
 
 open Set Function
 
-variable {α β γ δ : Type*} {ι : Sort*} {s t u : Set α}
+variable {α β γ : Type*} {ι : Sort*} {s : Set α}
 
 /-- A measurable space is a space equipped with a σ-algebra. -/
 @[class, wikidata Q3058218] structure MeasurableSpace (α : Type*) where

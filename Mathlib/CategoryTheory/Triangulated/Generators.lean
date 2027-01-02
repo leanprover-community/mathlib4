@@ -44,8 +44,8 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 
 ## References
 
-* [Bondal and Van den Bergh, _Generators and representability of functors in commutative and
-  noncommutative geometry_][bondal_vandenbergh_2003]
+* {cite "bondal_vandenbergh_2003"}[A. I. Bondal, M. Van den Bergh,
+  _Generators and representability of functors in commutative and noncommutative geometry_]
 * [Stacks 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
 -/
 
@@ -53,7 +53,7 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 
 namespace CategoryTheory.ObjectProperty
 
-open Category Limits Preadditive ZeroObject Pretriangulated Triangulated
+open Limits
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (P : ObjectProperty C)

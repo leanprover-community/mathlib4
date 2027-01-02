@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rees algebra
 
@@ -56,7 +53,7 @@ def reesAlgebra : Subalgebra R R[X] where
     exact Ideal.add_mem _ (hf i) (hg i)
   zero_mem' _ := Ideal.zero_mem _
   algebraMap_mem' r i := by
-    rw [algebraMap_apply, coeff_C]
+    rw [algebraMap_apply, coeff_C_apply]
     split_ifs with h
     · subst h
       simp
@@ -103,7 +100,7 @@ theorem adjoin_monomial_eq_reesAlgebra :
     Algebra.adjoin R (Submodule.map (monomial 1 : R →ₗ[R] R[X]) I : Set R[X]) = reesAlgebra I := by
   apply le_antisymm
   · apply Algebra.adjoin_le _
-    rintro _ ⟨r, hr, rfl⟩
+    rintro - ⟨r, hr, rfl⟩
     exact reesAlgebra.monomial_mem.mpr (by rwa [pow_one])
   · intro p hp
     rw [p.as_sum_support]
@@ -135,7 +132,6 @@ open TensorProduct in
 lemma tensorProduct_reesAlgebra_isNoetherian_of_fg [IsNoetherianRing (R ⧸ I)] (fg : I.FG) :
     IsNoetherianRing ((R ⧸ I) ⊗[R] (reesAlgebra I)) := by
   have : Algebra.FiniteType R (reesAlgebra I) := ⟨(reesAlgebra I).fg_top.mpr (reesAlgebra.fg fg)⟩
-  have := this.baseChange (R ⧸ I)
   exact Algebra.FiniteType.isNoetherianRing (R ⧸ I) _
 
 lemma isNoetherianRing_reesAlgebra_quotient [IsNoetherianRing (R ⧸ I)] (fg : I.FG) :

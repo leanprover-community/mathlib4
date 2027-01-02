@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for measurability of lattice operations
 
@@ -198,8 +195,6 @@ end MeasurableInf₂
 end Inf
 
 section SemilatticeSup
-
-open Finset
 
 variable {δ : Type*} [MeasurableSpace δ] [SemilatticeSup α] [MeasurableSup₂ α]
 

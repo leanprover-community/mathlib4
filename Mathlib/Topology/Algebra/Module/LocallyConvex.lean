@@ -10,9 +10,6 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 
 import Mathlib.Analysis.Convex.PathConnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally convex topological modules
 
@@ -41,9 +38,10 @@ public section
 
 assert_not_exists NormedSpace
 
-open TopologicalSpace Filter Set
+open Filter Set
 
-open Topology Pointwise
+open Topology
+open scoped Pointwise
 
 section Semimodule
 

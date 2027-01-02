@@ -9,9 +9,6 @@ public meta import Lean.Meta.Tactic.Symm
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `relSidesIfSymm?`
 -/
@@ -21,8 +18,6 @@ public meta section
 open Lean Meta Symm
 
 namespace Mathlib.Tactic
-
-open Lean.Elab.Tactic
 
 /-- If `e` is the form `@R .. x y`, where `R` is a symmetric
 relation, return `some (R, x, y)`.

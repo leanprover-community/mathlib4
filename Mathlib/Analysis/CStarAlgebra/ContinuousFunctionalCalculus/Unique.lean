@@ -9,9 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnit
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniqueness of the continuous functional calculus
 
@@ -31,8 +28,6 @@ opposed to simply appealing directly to Stone-Weierstrass to prove `StarAlgHom.e
 
 @[expose] public section
 
-open Topology
-
 section UniqueUnital
 
 section RCLike
@@ -40,21 +35,18 @@ section RCLike
 variable {𝕜 A : Type*} [RCLike 𝕜]
 
 instance (priority := 100) RCLike.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra 𝕜 A] :
-    ContinuousMap.UniqueHom 𝕜 A where
+    [T2Space A] [Ring A] [Star A] [Algebra 𝕜 A] : ContinuousMap.UniqueHom 𝕜 A where
   eq_of_continuous_of_map_id s _ φ ψ hφ hψ h :=
     ContinuousMap.starAlgHom_ext_map_X hφ hψ <| by
       convert h using 1
       all_goals exact congr_arg _ (by ext; simp)
 
 instance Real.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra ℝ A] :
-    ContinuousMap.UniqueHom ℝ A :=
+    [T2Space A] [Ring A] [Star A] [Algebra ℝ A] : ContinuousMap.UniqueHom ℝ A :=
   inferInstance
 
 instance Complex.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra ℂ A] :
-    ContinuousMap.UniqueHom ℂ A :=
+    [T2Space A] [Ring A] [Star A] [Algebra ℂ A] : ContinuousMap.UniqueHom ℂ A :=
   inferInstance
 
 end RCLike
@@ -106,7 +98,7 @@ lemma toNNReal_neg_one : (-1 : C(X, ℝ)).toNNReal = 0 := toNNReal_neg_algebraMa
 
 end ContinuousMap
 
-variable {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A]
+variable {A : Type*} [Ring A] [Star A] [StarRing A] [Algebra ℝ A]
 
 namespace StarAlgHom
 
@@ -144,7 +136,7 @@ noncomputable def realContinuousMapOfNNReal (φ : C(X, ℝ≥0) →⋆ₐ[ℝ≥
       lift -r to ℝ≥0 using hr with r
       simpa only [map_neg, ContinuousMap.toNNReal_neg_algebraMap, map_zero,
         ContinuousMap.toNNReal_algebraMap, zero_sub, neg_inj] using! AlgHomClass.commutes φ r
-  map_star' f := by simp only [star_trivial, star_sub, ← map_star]
+  map_star' f := by simp [← map_star]
 
 @[fun_prop]
 lemma continuous_realContinuousMapOfNNReal (φ : C(X, ℝ≥0) →⋆ₐ[ℝ≥0] A)
@@ -213,7 +205,7 @@ variable {𝕜 A : Type*} [RCLike 𝕜]
 
 open NonUnitalStarAlgebra in
 instance RCLike.uniqueNonUnitalContinuousFunctionalCalculus
-    [TopologicalSpace A] [T2Space A] [NonUnitalRing A] [StarRing A] [Module 𝕜 A]
+    [TopologicalSpace A] [T2Space A] [NonUnitalRing A] [Star A] [StarRing A] [Module 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] :
     ContinuousMapZero.UniqueHom 𝕜 A where
   eq_of_continuous_of_map_id s hs h0 φ ψ hφ hψ h := by
@@ -279,7 +271,7 @@ lemma toNNReal_add_add_neg_add_neg_eq (f g : C(X, ℝ)₀) :
 
 end ContinuousMapZero
 
-variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A]
+variable {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [Module ℝ A]
 
 namespace NonUnitalStarAlgHom
 
@@ -313,7 +305,7 @@ noncomputable def realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙ
     simp only [MonoidHom.id_apply]
     by_cases! hr : 0 ≤ r
     · lift r to ℝ≥0 using hr
-      simp only [← smul_def, toNNReal_smul, map_smul, toNNReal_neg_smul, smul_sub]
+      simp [← smul_def, smul_sub]
     · rw [← neg_pos] at hr
       rw [← neg_smul]
       nth_rw 1 [← neg_neg r]
@@ -322,7 +314,7 @@ noncomputable def realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙ
       simp only [neg_smul, ← smul_def, toNNReal_neg_smul, map_smul, toNNReal_smul, smul_sub,
         sub_neg_eq_add]
       rw [sub_eq_add_neg, add_comm]
-  map_star' f := by simp only [star_trivial, star_sub, ← map_star]
+  map_star' f := by simp [← map_star]
 
 @[fun_prop]
 lemma continuous_realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙₐ[ℝ≥0] A)
@@ -354,7 +346,7 @@ lemma realContinuousMapZeroOfNNReal_injective :
 
 end NonUnitalStarAlgHom
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 instance NNReal.instContinuousMapZero.UniqueHom
     [TopologicalSpace A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
@@ -368,7 +360,7 @@ instance NNReal.instContinuousMapZero.UniqueHom
     have e0' : e.symm.toContinuousMap 0 = 0 := e.symm_apply_eq.mpr e0
     have (ξ : C(s, ℝ≥0)₀ →⋆ₙₐ[ℝ≥0] A) (hξ : Continuous ξ) :
         (let ξ' := ξ.realContinuousMapZeroOfNNReal.comp <|
-          ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨e.toContinuousMap, e0⟩;
+          ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.toContinuousMap, e0⟩;
           Continuous ξ' ∧ ξ' (.id s') = ξ (.id s)) := by
       intro ξ'
       refine ⟨ξ.continuous_realContinuousMapZeroOfNNReal hξ |>.comp <| ?_, ?_⟩
@@ -382,9 +374,9 @@ instance NNReal.instContinuousMapZero.UniqueHom
     have h' := ContinuousMapZero.UniqueHom.eq_of_continuous_of_map_id
       s' _ _ hφ' hψ' (hφ_id ▸ hψ_id ▸ h)
     have h'' := congr($(h').comp <|
-      ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨e.symm.toContinuousMap, e0'⟩)
-    have : (ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨e.toContinuousMap, e0⟩).comp
-        (ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨e.symm.toContinuousMap, e0'⟩) =
+      ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.symm.toContinuousMap, e0'⟩)
+    have : (ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.toContinuousMap, e0⟩).comp
+        (ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.symm.toContinuousMap, e0'⟩) =
         NonUnitalStarAlgHom.id _ _ := by
       ext; simp
     simp only [NonUnitalStarAlgHom.comp_assoc, this, NonUnitalStarAlgHom.comp_id] at h''
@@ -399,11 +391,10 @@ section NonUnitalStarAlgHom
 open scoped ContinuousMapZero NonUnitalContinuousFunctionalCalculus
 
 variable {F R S A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
   [ContinuousStar R] [CommRing S] [Algebra R S]
-  [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
-  [IsScalarTower R A A] [SMulCommClass R A A]
-  [NonUnitalRing B] [StarRing B] [TopologicalSpace B] [Module R B]
+  [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A]
+  [SMulCommClass R A A] [NonUnitalRing B] [Star B] [StarRing B] [TopologicalSpace B] [Module R B]
   [IsScalarTower R B B] [SMulCommClass R B B]
   [Module S A] [Module S B] [IsScalarTower R S A] [IsScalarTower R S B]
   [NonUnitalContinuousFunctionalCalculus R A p] [NonUnitalContinuousFunctionalCalculus R B q]
@@ -425,7 +416,7 @@ lemma NonUnitalStarAlgHomClass.map_cfcₙ (φ : F) (f : R → R) (a : A)
   let ι : C(quasispectrum R (ψ a), quasispectrum R a)₀ :=
     ⟨⟨Set.inclusion h_spec, continuous_id.subtype_map h_spec⟩, rfl⟩
   suffices ψ.comp (cfcₙHom ha) =
-      (cfcₙHom hψa).comp (ContinuousMapZero.nonUnitalStarAlgHom_precomp R ι) by
+      (cfcₙHom hψa).comp (ContinuousMapZero.nonUnitalStarAlgHomPrecomp R ι) by
     have hf' : ContinuousOn f (quasispectrum R (ψ a)) := hf.mono h_spec
     rw [cfcₙ_apply .., cfcₙ_apply ..]
     exact DFunLike.congr_fun this _
@@ -435,7 +426,7 @@ lemma NonUnitalStarAlgHomClass.map_cfcₙ (φ : F) (f : R → R) (a : A)
     · simp [cfcₙHom_id]
     · congr
   all_goals
-    dsimp [ContinuousMapZero.nonUnitalStarAlgHom_precomp]
+    dsimp [ContinuousMapZero.nonUnitalStarAlgHomPrecomp]
     fun_prop
 
 /-- Non-unital star algebra homomorphisms commute with the non-unital continuous functional
@@ -453,11 +444,11 @@ section StarAlgHom
 open scoped ContinuousFunctionalCalculus
 
 variable {F R S A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A]
-  [Ring B] [StarRing B] [TopologicalSpace B] [Algebra R B]
-  [CommSemiring S] [Algebra R S] [Algebra S A] [Algebra S B] [IsScalarTower R S A]
-  [IsScalarTower R S B] [ContinuousFunctionalCalculus R A p] [ContinuousFunctionalCalculus R B q]
+  [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra R A] [Ring B]
+  [Star B] [StarRing B] [TopologicalSpace B] [Algebra R B] [CommSemiring S] [Algebra R S]
+  [Algebra S A] [Algebra S B] [IsScalarTower R S A] [IsScalarTower R S B]
+  [ContinuousFunctionalCalculus R A p] [ContinuousFunctionalCalculus R B q]
   [ContinuousMap.UniqueHom R B] [FunLike F A B] [AlgHomClass F S A B]
   [StarHomClass F A B]
 

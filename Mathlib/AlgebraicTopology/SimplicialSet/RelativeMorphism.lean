@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relative morphisms of simplicial sets
 
@@ -75,7 +72,7 @@ lemma map_coe {n : SimplexCategoryᵒᵖ} (a : A.obj n) :
   map_eq_of_mem _ _ _
 
 lemma image_le : A.image f.map ≤ B := by
-  rintro n _ ⟨a, ha, rfl⟩
+  rintro n - ⟨a, ha, rfl⟩
   have := f.map_coe ⟨a, ha⟩
   aesop
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the `𝔤₂` root system.
 
@@ -563,7 +560,7 @@ lemma mem_allRoots (i : ι) :
   have key : B.form (P.root i) = 0 := by
     ext x
     have hx : x ∈ span R {longRoot P, shortRoot P} := by simp
-    simp only [LinearMap.zero_apply]
+    simp only [zero_apply]
     induction hx using Submodule.span_induction with
     | zero => simp
     | mem => grind

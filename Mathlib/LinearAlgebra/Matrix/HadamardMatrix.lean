@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hadamard matrices
 
@@ -24,7 +21,7 @@ closure, the order identity `n = s * star s` from constant row or column sums, t
 
 ## References
 
-* {cite "deLauneyFlannery2011"}[W. de Launey and D. L. Flannery, _Algebraic Design Theory_]
+* {cite "deLauneyFlannery2011"}[W. de Launey, D. L. Flannery, _Algebraic Design Theory_]
 -/
 
 public section
@@ -38,7 +35,7 @@ open scoped Kronecker
 variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 section Semiring
-variable [Semiring R] [StarRing R]
+variable [Semiring R] [Star R] [StarRing R]
 
 /-- A square matrix over a `*`-semiring whose entries are unitary and whose rows and columns are
 orthogonal with respect to the conjugate transpose:
@@ -146,7 +143,7 @@ theorem IsHadamard.card_eq_star_mul_of_const_row_sum {s : R}
 end Semiring
 
 section CommSemiring
-variable [CommSemiring R] [StarRing R] {A : Matrix n n R}
+variable [CommSemiring R] [Star R] [StarRing R] {A : Matrix n n R}
 
 /--
 The transpose of a Hadamard matrix is Hadamard.
@@ -170,7 +167,7 @@ theorem isHadamard_transpose_iff : Aᵀ.IsHadamard ↔ A.IsHadamard :=
 end CommSemiring
 
 section Ring
-variable [Ring R] [StarRing R] {A : Matrix n n R}
+variable [Ring R] [Star R] [StarRing R] {A : Matrix n n R}
 
 /-- Negating a Hadamard matrix gives a Hadamard matrix. -/
 theorem IsHadamard.neg (hA : A.IsHadamard) : (-A).IsHadamard := by
@@ -184,7 +181,7 @@ theorem IsHadamard.neg_iff : (-A).IsHadamard ↔ A.IsHadamard :=
 end Ring
 
 section CommRing
-variable [CommRing R] [StarRing R] {A : Matrix n n R}
+variable [CommRing R] [Star R] [StarRing R] {A : Matrix n n R}
 
 /-- The Hadamard determinant identity: `det A * star (det A) = (card n)^(card n)`. -/
 theorem IsHadamard.det_mul_star_det (hA : A.IsHadamard) :

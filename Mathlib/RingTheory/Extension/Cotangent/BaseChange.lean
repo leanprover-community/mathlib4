@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Ideal.CotangentBaseChange
 import Mathlib.Algebra.FiveLemma
 import Mathlib.RingTheory.Kaehler.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change for the naive cotangent complex
 
@@ -168,13 +165,13 @@ lemma tensorToH1Cotangent_bijective_of_flat [Module.Flat R T] :
   · ext
     simp [CotangentSpace.map_cotangentComplex]
   · tauto
-  · simp only [LinearMap.exact_zero_iff_injective]
+  · simp only [FunLike.coe_zero, LinearMap.exact_zero_iff_injective]
     apply Module.Flat.lTensor_preserves_injective_linearMap
     exact h1Cotangentι_injective
   · apply Module.Flat.lTensor_exact
     exact P.exact_hCotangentι_cotangentComplex
   · tauto
-  · rw [LinearMap.exact_zero_iff_injective]
+  · rw [FunLike.coe_zero, LinearMap.exact_zero_iff_injective]
     simp only [LinearMap.coe_restrictScalars]
     exact h1Cotangentι_injective
   · apply exact_hCotangentι_cotangentComplex

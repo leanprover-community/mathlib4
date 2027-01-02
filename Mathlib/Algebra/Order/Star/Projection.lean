@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Orthogonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordering star projections in star-ordered rings
 
@@ -29,7 +26,7 @@ open scoped StarRing
 
 namespace IsStarProjection
 
-variable {R : Type*} [NonUnitalRing R] [StarRing R]
+variable {R : Type*} [NonUnitalRing R] [Star R] [StarRing R]
 
 section HasUniqueDiv
 

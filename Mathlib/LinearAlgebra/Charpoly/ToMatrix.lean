@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic polynomial
 
@@ -25,7 +22,7 @@ set_option doc.verso.suggestions false
 
 public section
 
-open Module Free Polynomial Matrix
+open Module Free Matrix
 
 universe u v w
 

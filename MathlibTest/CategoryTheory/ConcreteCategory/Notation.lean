@@ -17,9 +17,12 @@ import Mathlib.Topology.Category.Profinite.Basic
 import Mathlib.Topology.Category.Stonean.Basic
 import Mathlib.Topology.Category.TopCat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open CategoryTheory
 
-/-! ### Categories whose `of` is the structure constructor -/
+/-! # Categories whose `of` is the structure constructor -/
 
 example : CommRingCat := ↧ℤ
 example : RingCat := ↧ℤ
@@ -29,7 +32,7 @@ example : TopCat := ↧ℕ
 example : Lat := ↧ℕ
 example : BoolAlg := ↧Prop
 
-/-! ### Categories whose `of` is a def -/
+/-! # Categories whose `of` is a def -/
 
 example : GrpCat := ↧(Multiplicative ℤ)
 example : CommGrpCat := ↧(Multiplicative ℤ)
@@ -46,7 +49,7 @@ variable (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDi
 
 end
 
-/-! ### Parameterised categories
+/-! # Parameterised categories
 
 The parameters are recovered from the expected type.
 -/
@@ -60,12 +63,12 @@ example (R : Type) [Ring R] (M : Type) [AddCommGroup M] [Module R M] [Module.Fin
 example (R : Type) [CommRing R] (M : Type) [AddCommGroup M] [Module R M] [Coalgebra R M] :
     CoalgCat R := ↧M
 
-/-! ### Universes -/
+/-! # Universes -/
 
 example : CommRingCat.{7} := ↧(ULift.{7} ℤ)
 example (R : Type) [Ring R] (M : Type 5) [AddCommGroup M] [Module R M] : ModuleCat.{5} R := ↧M
 
-/-! ### `↧X` is syntactically `FooCat.of X`
+/-! # `↧X` is syntactically `FooCat.of X`
 
 `=ₛ` checks equality of the elaborated terms up to syntax, unlike `rfl`, which would only witness
 definitional equality.
@@ -77,13 +80,13 @@ definitional equality.
 -- `rw` needs the term to match `FooCat.of` syntactically.
 example : ((↧ℤ : CommRingCat) : Type) = ℤ := by rw [CommRingCat.coe_of]
 
-/-! ### The expected type may only be known after postponement -/
+/-! # The expected type may only be known after postponement -/
 
 example : ModuleCat ℤ := id ↧ℤ
 example (f : CommRingCat ⥤ TopCat) : TopCat := f.obj ↧ℤ
 example : (↧ℤ : CommRingCat) ⟶ ↧ℤ := CommRingCat.ofHom (RingHom.id _)
 
-/-! ### Error messages -/
+/-! # Error messages -/
 
 /-- error: `↧` failed: no bundling map found for the expected type
   ℕ
@@ -98,7 +101,7 @@ error: `↧` failed: the expected type must be known, but it is
 #guard_msgs in
 example := ↧ℤ
 
-/-! ### Delaborator
+/-! # Delaborator
 
 `CategoryTheory.delabOf` is opt-in per category.
 -/
@@ -151,7 +154,7 @@ set_option pp.notation false in
 
 end Delab
 
-/-! ### `⇓f` for `FooCat.ofHom f` -/
+/-! # `⇓f` for `FooCat.ofHom f` -/
 
 example : (↧ℤ : CommRingCat) ⟶ ↧ℤ := ⇓(RingHom.id _)
 example {R S : CommRingCat} (f : R →+* S) : R ⟶ S := ⇓f

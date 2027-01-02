@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.RingTheory.Congruence.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideal quotients
 
@@ -32,7 +29,7 @@ See `RingCon.Quotient` for quotients of (possibly non-commutative) semirings.
 
 open Set
 
-variable {ι ι' R : Type*} [Ring R] (I J : Ideal R) {a b : R}
+variable {ι ι' R : Type*} [Ring R] (I : Ideal R)
 
 namespace Ideal.Quotient
 
@@ -42,7 +39,7 @@ lemma mk_span_range (f : ι → R) [(span (range f)).IsTwoSided] (i : ι) :
   rw [Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span ⟨i, rfl⟩
 
-variable {I} {x y : R}
+variable {I}
 
 theorem zero_eq_one_iff : (0 : R ⧸ I) = 1 ↔ I = ⊤ :=
   eq_comm.trans <| (Submodule.Quotient.mk_eq_zero _).trans (eq_top_iff_one _).symm
@@ -95,10 +92,8 @@ instance isDomain [hI : I.IsPrime] : IsDomain (R ⧸ I) :=
 
 theorem isDomain_iff_prime : IsDomain (R ⧸ I) ↔ I.IsPrime := by
   refine ⟨fun H => ⟨zero_ne_one_iff.1 ?_, fun {x y} h => ?_⟩, fun h => inferInstance⟩
-  · have : Nontrivial (R ⧸ I) := ⟨H.toNontrivial.exists_pair_ne⟩
-    exact zero_ne_one
+  · exact zero_ne_one
   · simp only [← eq_zero_iff_mem, (mk I).map_mul] at h ⊢
-    have := @IsDomain.to_noZeroDivisors (R ⧸ I) _ H
     exact eq_zero_or_eq_zero_of_mul_eq_zero h
 
 set_option backward.isDefEq.respectTransparency false in
@@ -150,7 +145,7 @@ protected noncomputable abbrev field {R} [CommRing R] (I : Ideal R) [I.IsMaximal
     __ := Quotient.divisionRing I }
 
 /-- If the quotient by an ideal is a field, then the ideal is maximal. -/
-theorem maximal_of_isField {R} [CommRing R] (I : Ideal R) (hqf : IsField (R ⧸ I)) :
+theorem maximal_of_isField (hqf : IsField (R ⧸ I)) :
     I.IsMaximal := by
   apply Ideal.isMaximal_iff.2
   constructor
@@ -159,8 +154,8 @@ theorem maximal_of_isField {R} [CommRing R] (I : Ideal R) (hqf : IsField (R ⧸ 
     exact hxy (Ideal.Quotient.eq.2 (mul_one (x - y) ▸ I.mul_mem_left _ h))
   · intro J x hIJ hxnI hxJ
     rcases hqf.mul_inv_cancel (mt Ideal.Quotient.eq_zero_iff_mem.1 hxnI) with ⟨⟨y⟩, hy⟩
-    rw [← zero_add (1 : R), ← sub_self (x * y), sub_add]
-    exact J.sub_mem (J.mul_mem_right _ hxJ) (hIJ (Ideal.Quotient.eq.1 hy))
+    rw [← zero_add (1 : R), ← sub_self (y * x), sub_add]
+    exact J.sub_mem (J.mul_mem_left _ hxJ) (hIJ (Quotient.eq.1 (by simpa [hqf.mul_comm])))
 
 /-- The quotient of a ring by an ideal is a field iff the ideal is maximal. -/
 theorem maximal_ideal_iff_isField_quotient {R} [CommRing R] (I : Ideal R) :

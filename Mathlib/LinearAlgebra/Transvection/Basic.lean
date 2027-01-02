@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FixedSubmodule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transvections in a module
 
@@ -60,8 +57,6 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open LinearMap
-
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
   rfl
@@ -99,7 +94,7 @@ theorem comp_smul_smul {f : Dual R V} {v : V} {r s : R} :
       transvection f ((r + s + s * f v * r) • v) := by
   ext x
   simp only [LinearMap.comp_apply, apply, map_add, map_smul, add_assoc]
-  simp only [smul_add, ← mul_smul, ← add_smul, ← mul_add (f x), mul_assoc]
+  simp [← mul_smul, ← add_smul, ← mul_add (f x), mul_assoc]
 
 theorem eq_id_of_finrank_le_one
     {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
@@ -174,7 +169,7 @@ theorem trans_of_right_eq {f g : Dual R V} {v : V}
   ext; simp [comp_of_right_eq_apply hf]
 
 @[simp]
-theorem of_left_eq_zero (v : V) (hv := LinearMap.zero_apply v) :
+theorem of_left_eq_zero (v : V) (hv := zero_apply v) :
     transvection hv = refl R V := by
   ext; simp [transvection]
 
@@ -186,7 +181,7 @@ theorem of_right_eq_zero (f : Dual R V) (hf := f.map_zero) :
 theorem symm_eq {f : Dual R V} {v : V}
     (hv : f v = 0) (hv' : f (-v) = 0 := by simp [hv]) :
     (transvection hv).symm = transvection hv' := by
-  ext;
+  ext
   simp [symm_apply_eq, comp_of_left_eq_apply hv']
 
 theorem inv_eq {f : Dual R V} {v : V}
@@ -247,7 +242,7 @@ theorem symm_mem_transvections_iff {e : V ≃ₗ[R] V} :
     refine ⟨fun h ↦ ?_, this e⟩
     rw [← symm_symm e]
     exact this _ h
-  rintro _ ⟨f, v, hv, rfl⟩
+  rintro - ⟨f, v, hv, rfl⟩
   rw [transvection.symm_eq]
   apply mem_transvections
 
@@ -351,7 +346,7 @@ theorem dilatransvection.apply {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} {x 
 theorem dilatransvection_mem_dilatransvections {f : Dual R V} {v : V} {h : IsUnit (1 + f v)} :
     dilatransvection h ∈ dilatransvections R V := by
   simp only [dilatransvections, Set.mem_ofPred_eq]
-  refine ⟨f, v, by simp⟩
+  exact ⟨f, v, by simp⟩
 
 open scoped Pointwise in
 theorem dilatransvections_pow_mono :
@@ -377,7 +372,7 @@ theorem mem_dilatransvections_iff_rank {e : V ≃ₗ[K] V} :
     rintro ⟨f, v, he⟩
     apply le_trans (rank_mono (t := K ∙ v) ?_)
     · apply le_trans (rank_span_le _) (by simp)
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     simp [mem_span_singleton, he, LinearMap.transvection.apply]
   · intro he
     simp only [Set.mem_ofPred_eq]
@@ -426,8 +421,6 @@ theorem mem_dilatransvections_iff_rank_quotient {e : V ≃ₗ[K] V} :
     e ∈ dilatransvections K V ↔ Module.rank K (V ⧸ e.fixedSubmodule) ≤ 1 := by
   rw [mem_dilatransvections_iff_rank, ← (quotKerEquivRange _).rank_eq, ← fixedSubmodule_eq_ker]
 
-variable (e f : V ≃ₗ[K] V)
-
 /-- Characterization of transvections within dilatransvections. -/
 theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
     [Module.Finite K V] (e : V ≃ₗ[K] V) :
@@ -474,9 +467,8 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       use f, v, hfv
       rw [← LinearEquiv.toLinearMap_inj,
         ← sub_eq_zero, ← LinearMap.ker_eq_top, eq_top_iff, ← eq_top]
-      simp only [LinearEquiv.transvection.coe_toLinearMap,
-        sup_le_iff, Submodule.span_singleton_le_iff_mem, LinearMap.mem_ker, LinearMap.sub_apply,
-        coe_toLinearMap]
+      simp only [transvection.coe_toLinearMap, sup_le_iff, span_singleton_le_iff_mem, mem_ker,
+        sub_apply, coe_toLinearMap]
       constructor
       · intro x hx
         suffices f x = 0 by
@@ -485,7 +477,7 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       · simp_all [v, LinearMap.transvection.apply]
     suffices e w - w ∈ LinearMap.ker f by
       simp only [LinearMap.mem_ker, map_sub] at this
-      simp only [v, LinearMap.map_smul, map_sub, this, smul_zero]
+      simp [v, this]
     rw [← hf', ← Submodule.ker_mkQ e.fixedSubmodule, LinearMap.mem_ker]
     simp [Submodule.mkQ_apply, Submodule.Quotient.mk_sub, ← fixedReduce_mk, he']
 
@@ -495,7 +487,7 @@ end LinearEquiv.dilatransvections
 
 section baseChange
 
-open IsBaseChange LinearMap LinearEquiv Module
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -527,8 +519,6 @@ section
 variable {R V A : Type*} [CommRing R] [AddCommGroup V]
     [Module R V] [CommRing A] [Algebra R A]
     {f : Module.Dual R V} {v : V} (h : f v = 0)
-    {W : Type*} [AddCommMonoid W] [Module R W] [Module A W]
-  [IsScalarTower R A W] {ε : V →ₗ[R] W} (ibc : IsBaseChange A ε)
 
 theorem LinearEquiv.transvection.baseChange
     (hA : f.baseChange A (1 ⊗ₜ[R] v) = 0 := by simp [Algebra.algebraMap_eq_smul_one]) :
@@ -552,8 +542,6 @@ section determinant
 namespace LinearMap.transvection
 
 open Module
-
-open scoped TensorProduct
 
 section Field
 
@@ -608,8 +596,8 @@ private theorem det_ofField [FiniteDimensional K V] (f : Dual K V) (v : V) :
     simp only [map_add, Basis.repr_self, map_smul, add_apply, smul_apply, smul_eq_mul,
       Matrix.of_apply]
     rw [hv, Function.update_apply, Basis.repr_self, Pi.one_apply, hf]
-    simp only [LinearMap.smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul,
-      Finsupp.single_eq_same, mul_one]
+    simp only [smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul, Finsupp.single_eq_same,
+      mul_one]
     split_ifs with hxy hxi
     · simp [← hxy, hxi]
     · rw [Finsupp.single_eq_of_ne hxi]; simp [hxy]
@@ -631,7 +619,6 @@ See `LinearMap.transvection.det` for the general case.
 private theorem det_ofDomain [Free R V] [Module.Finite R V] [IsDomain R] (f : Dual R V) (v : V) :
     (transvection f v).det = 1 + f v := by
   let K := FractionRing R
-  let : Field K := inferInstance
   apply FaithfulSMul.algebraMap_injective R K
   have := det_ofField (f.baseChange K) (1 ⊗ₜ[R] v)
   rw [← transvection.baseChange, det_baseChange,
@@ -648,9 +635,7 @@ open IsBaseChange
   set n := finrank R V
   let S := MvPolynomial (Fin n ⊕ Fin n) ℤ
   let γ : S →+* R :=
-    (MvPolynomial.aeval (Sum.elim (fun i ↦ f (b i)) (fun i ↦ b.coord i v)) :
-      MvPolynomial (Fin n ⊕ Fin n) ℤ →ₐ[ℤ] R)
-  have : IsDomain S := inferInstance
+    (MvPolynomial.aeval (Sum.elim (fun i ↦ f (b i)) (fun i ↦ b.coord i v))).toRingHom
   let _ : Algebra S R := RingHom.toAlgebra γ
   let _ : Module S V := compHom V γ
   have _ : IsScalarTower S R V := IsScalarTower.of_compHom S R V

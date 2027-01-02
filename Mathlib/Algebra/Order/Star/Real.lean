@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.NNReal.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `ℝ` and `ℝ≥0` are \*-ordered rings. -/
 
 public section
@@ -34,7 +31,7 @@ instance NNReal.instStarOrderedRing : StarOrderedRing ℝ≥0 := by
   refine .of_le_iff fun x y ↦ ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨d, rfl⟩ := exists_add_of_le h
     refine ⟨sqrt d, ?_⟩
-    simp only [star_trivial, mul_self_sqrt]
+    simp
   · rintro ⟨p, -, rfl⟩
     exact le_self_add
 

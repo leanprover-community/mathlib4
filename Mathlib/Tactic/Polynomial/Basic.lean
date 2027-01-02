@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Tactic.Algebra.AlgebraNF
 public import Mathlib.Tactic.Polynomial.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomial
 
@@ -35,7 +32,7 @@ To add support for a new polynomial-like type, one needs to do three things:
   expression.
 -/
 
-open Lean Mathlib.Tactic Mathlib.Tactic.Algebra Parser.Tactic Elab Meta Qq
+open Lean Mathlib.Tactic.Algebra Parser.Tactic Elab Meta Qq
 
 public meta section
 
@@ -67,8 +64,6 @@ theorem map_algebraMap (r : R) :
   simp
 
 end Lemmas
-
-open Mathlib.Meta AtomM
 
 attribute [polynomial_pre] Polynomial.C_eq_algebraMap
   Polynomial.monomial_eq_smul Polynomial.map_add Polynomial.map_mul Polynomial.map_pow
@@ -178,7 +173,5 @@ macro "polynomial_nf!" loc:(location)? : tactic =>
   `(tactic| polynomial_nf ! $(loc)?)
 
 end Mathlib.Tactic.Polynomial
-
-open Polynomial
 
 end

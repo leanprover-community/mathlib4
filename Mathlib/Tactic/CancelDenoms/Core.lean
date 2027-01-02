@@ -14,9 +14,6 @@ public import Mathlib.Data.Tree.Basic
 public import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Util.SynthesizeUsing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A tactic for canceling numeric denominators
 

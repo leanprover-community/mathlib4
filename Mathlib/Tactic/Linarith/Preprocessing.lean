@@ -13,9 +13,6 @@ public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Linarith.Datatypes
 public import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linarith preprocessing
 
@@ -42,7 +39,6 @@ namespace Mathlib.Tactic.Linarith
 
 open Lean
 open Elab Tactic Meta
-open Qq
 open Std (TreeSet TreeMap)
 
 /-- Processor that recursively replaces `P ∧ Q` hypotheses with the pair `P` and `Q`. -/

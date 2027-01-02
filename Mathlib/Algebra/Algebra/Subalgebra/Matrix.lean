@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Data.Matrix.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrix subalgebras
 
@@ -24,7 +21,6 @@ In this file we define the subalgebra of square matrices with entries in some su
 @[expose] public section
 
 open Matrix
-open Algebra
 
 namespace Subalgebra
 

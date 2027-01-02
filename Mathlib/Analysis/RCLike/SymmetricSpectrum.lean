@@ -31,7 +31,7 @@ open scoped TensorProduct
 section map
 
 variable {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower ℝ 𝕜 ℂ]
-  [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A] [StarModule 𝕜 A]
+  [NonUnitalRing A] [Star A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A] [StarModule 𝕜 A]
 
 /- If `a` is a selfadjoint element of a symmetric star `𝕜`-algebra `A`, and `f : A → B` is a
 non-unital `𝕜`-algebra homomorphism into a unital `ℂ`-algebra `B`, then the `ℂ`-spectrum of `f a`
@@ -90,8 +90,8 @@ end map
 This version assumes the algebra is a symmetric star ring, as opposed to
 `IsSelfAdjoint.quasispectrumRestricts` which assumes it possesses a continuous functional
 calculus. -/
-theorem quasispectrumRestricts' {A : Type*} [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A]
-    [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℝ A] {a : A}
+theorem quasispectrumRestricts' {A : Type*} [NonUnitalRing A] [Star A] [StarRing A]
+    [IsSymmetricStarRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℝ A] {a : A}
     (ha : IsSelfAdjoint a) : QuasispectrumRestricts a re :=
   quasispectrumRestricts_map (NonUnitalAlgHom.id ℝ A) ha
 
@@ -99,8 +99,8 @@ theorem quasispectrumRestricts' {A : Type*} [NonUnitalRing A] [StarRing A] [IsSy
 
 This version assumes the algebra is a symmetric star ring, as opposed to
 `IsSelfAdjoint.spectrumRestricts` which assumes it possesses a continuous functional calculus. -/
-theorem spectrumRestricts' {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRing A] [Algebra ℂ A]
-    [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) : SpectrumRestricts a re :=
+theorem spectrumRestricts' {A : Type*} [Ring A] [Star A] [StarRing A] [IsSymmetricStarRing A]
+    [Algebra ℂ A] [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) : SpectrumRestricts a re :=
   quasispectrumRestricts' ha
 
 /- `quasispectrumRestricts_one_tmul` and `spectrumRestricts_one_tmul` could be generalized to
@@ -108,7 +108,7 @@ theorem spectrumRestricts' {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRin
 
 /-- The `ℂ`-quasispectrum of a selfadjoint element `a` of a non-unital symmetric star `ℝ`-algebra
 `A`, viewed as an element in the complexification `ℂ ⊗[ℝ] A`, is real. -/
-theorem quasispectrumRestricts_one_tmul {A : Type*} [NonUnitalRing A] [StarRing A]
+theorem quasispectrumRestricts_one_tmul {A : Type*} [NonUnitalRing A] [Star A] [StarRing A]
     [IsSymmetricStarRing A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
     [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) :
     QuasispectrumRestricts ((1 : ℂ) ⊗ₜ[ℝ] a) re :=
@@ -120,8 +120,8 @@ theorem quasispectrumRestricts_one_tmul {A : Type*} [NonUnitalRing A] [StarRing 
 
 /-- The `ℂ`-spectrum of a selfadjoint element `a` of a symmetric star `ℝ`-algebra
 `A`, viewed as an element in the complexification `ℂ ⊗[ℝ] A`, is real. -/
-theorem spectrumRestricts_one_tmul {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRing A]
-    [Algebra ℝ A] [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) :
+theorem spectrumRestricts_one_tmul {A : Type*} [Ring A] [Star A] [StarRing A]
+    [IsSymmetricStarRing A] [Algebra ℝ A] [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) :
     SpectrumRestricts ((1 : ℂ) ⊗ₜ[ℝ] a) re :=
   spectrumRestricts_map (Algebra.TensorProduct.includeRight : A →ₐ[ℝ] ℂ ⊗[ℝ] A) ha
 

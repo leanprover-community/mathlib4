@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # When a proper action is properly discontinuous
 
@@ -36,7 +33,7 @@ group action, proper action, properly discontinuous, compactly generated
 
 open scoped Pointwise
 
-open Prod Set
+open Set
 
 public section
 
@@ -48,7 +45,7 @@ the set of `g` such that `U` intersects `g • V` is compact.
 
 See `ProperSMul.isCompact_setOfPred_inter_nonempty` for a one-way implication with fewer conditions.
 
-**Note**: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
+*Note*: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
 make the proof work; but this follows from various more familiar conditions, such as
 `FirstCountableTopology X`. Importing `Mathlib.Topology.Sequences` makes this implication available.
 -/
@@ -58,7 +55,7 @@ the set of `g` such that `U` intersects `g +ᵥ V` is compact.
 
 See `ProperVAdd.isCompact_setOfPred_inter_nonempty` for a one-way implication with fewer conditions.
 
-**Note**: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
+*Note*: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
 make the proof work; but this follows from various more familiar conditions, such as
 `FirstCountableTopology X`. Importing `Mathlib.Topology.Sequences` makes this implication available.
 -/]

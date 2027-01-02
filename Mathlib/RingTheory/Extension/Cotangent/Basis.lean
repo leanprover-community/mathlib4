@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.LocalizationAway
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basis of cotangent space can be realized as a presentation
 
@@ -22,15 +19,15 @@ free on the images of the relations of `P'`.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/07CF
+* {url}`https://stacks.math.columbia.edu/tag/07CF`
 -/
 
-open scoped Pointwise
-open MvPolynomial TensorProduct
+open scoped Pointwise TensorProduct
+open MvPolynomial
 
 namespace Algebra.Generators
 
-variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {σ : Type*}
+variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 noncomputable section
 
@@ -64,11 +61,12 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The map `R[X₁, ..., Xₙ] → S` factors via `T`, because the `bᵢ` are in `I`. -/
 def hom : D.T →ₐ[R] S := Ideal.Quotient.liftₐ _ (aeval P.val) <| by
-  rw [← RingHom.coe_coe (aeval P.val)]
+  rw [← AlgHom.coe_toRingHom (aeval P.val)]
   simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le, Set.range_subset_iff]
   intro i
   simpa only [Generators.toExtension_Ring, Generators.toExtension_commRing, Function.comp_apply,
-    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply, RingHom.coe_coe] using (D.f _).property
+    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply, AlgHom.coe_toRingHom]
+    using (D.f _).property
 
 instance : Algebra D.T S := D.hom.toAlgebra
 
@@ -146,8 +144,8 @@ lemma tensorCotangentHom_tmul (x : D.presLeft.toExtension.ker) :
       .mk ⟨x.val, D.ker_presLeft_le x.property⟩ := by
   simp_rw +instances [tensorCotangentHom, LinearMap.liftBaseChange_tmul, one_smul, presLeft,
     Extension.Cotangent.map_mk, Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom,
-    toAlgHom_fhom, AlgHom.toRingHom_eq_coe, AlgHom.id_toRingHom, toExtension_Ring,
-    toExtension_commRing, toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
+    toAlgHom_fhom, AlgHom.toRingHom_id, toExtension_Ring, toExtension_commRing,
+    toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
 
 /-- The backwards direction of the isomorphism `S ⊗[T] J/J² ≃ₗ[S] I/I²`. -/
 def tensorCotangentInv : P.toExtension.Cotangent →ₗ[S] S ⊗[D.T] D.presLeft.toExtension.Cotangent :=
@@ -208,7 +206,7 @@ lemma map_ofComp_mk [Nontrivial S] :
   dsimp only [T, Generators.toExtension_Ring, Generators.toExtension_commRing] at this
   rw [pres, presLeft, presRight, Presentation.relation_comp_localizationAway_inl]
   · exact Generators.toAlgHom_ofComp_localizationAway _ _
-  · rw [Presentation.naive, Generators.naive_σ];
+  · rw [Presentation.naive, Generators.naive_σ]
     simp
   · rw [Presentation.naive, Generators.naive_σ]
     simp
@@ -240,7 +238,7 @@ def basisRight : Module.Basis Unit S D.presRight.toExtension.Cotangent :=
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -279,7 +277,7 @@ lemma basis_inl [Nontrivial S] :
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following two instances cannot be synthesized:
@@ -317,7 +315,7 @@ lemma basis_apply [Nontrivial S] (r : Unit ⊕ σ) :
   · rw [basis_inr, cotangentEquivProd_symm_apply, cotangentCompLocalizationAwayEquiv_symm_inl,
       basisLeft, Module.Basis.map_apply, tensorCotangentEquiv_symm_apply,
       LinearMap.liftBaseChange_tmul, one_smul, Extension.Cotangent.map_mk]
-    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom, AlgHom.toRingHom_eq_coe]
+    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom]
     congr! 2 with x
     simp [pres, Presentation.comp_relation_inr, kerGen, presLeft, Generators.toComp_toAlgHom]
     rfl
@@ -328,7 +326,7 @@ end
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

@@ -14,9 +14,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conformal maps between complex vector spaces
 
@@ -73,7 +70,7 @@ theorem isConformalMap_complex_linear {map : ℂ →L[ℂ] E} (nonzero : map ≠
     simpa only [ContinuousLinearMap.ext_ring_iff, Ne, norm_eq_zero] using! nonzero
   refine ⟨‖map 1‖, minor₁, ⟨‖map 1‖⁻¹ • ((map : ℂ →ₗ[ℂ] E) : ℂ →ₗ[ℝ] E), ?_⟩, ?_⟩
   · intro x
-    simp only [LinearMap.smul_apply]
+    simp only [smul_apply]
     have : x = x • (1 : ℂ) := by rw [smul_eq_mul, mul_one]
     nth_rw 1 [this]
     rw [LinearMap.coe_restrictScalars]
@@ -89,8 +86,6 @@ theorem isConformalMap_complex_linear_conj {map : ℂ →L[ℂ] E} (nonzero : ma
 end ConformalIntoComplexNormed
 
 section ConformalIntoComplexPlane
-
-open ContinuousLinearMap
 
 variable {g : ℂ →L[ℝ] ℂ}
 
@@ -173,8 +168,6 @@ end Conformality
 
 section CauchyRiemann
 
-open Complex
-
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {f : ℂ → E} {x : ℂ} {s : Set ℂ}
@@ -187,7 +180,7 @@ lemma real_linearMap_map_smul_complex {ℓ : ℂ →ₗ[ℝ] E} (h : ℓ I = I �
     ℓ (a • b) = a • ℓ b := by
   rw [← re_add_im a, ← re_add_im b, ← smul_eq_mul _ I, ← smul_eq_mul _ I]
   have t₀ : ((a.im : ℂ) • I) • (b.re : ℂ) = (↑(a.im * b.re) : ℂ) • I := by
-    simp only [smul_eq_mul, ofReal_mul, ← mul_assoc, mul_comm _ I]
+    simp [← mul_assoc, mul_comm _ I]
   have t₁ : ((a.im : ℂ) • I) • (b.im : ℂ) • I = (↑(- a.im * b.im) : ℂ) • (1 : ℂ) := by
     simp [mul_mul_mul_comm _ I]
   simp only [add_smul, smul_add, ℓ.map_add, t₀, t₁]
@@ -221,7 +214,7 @@ lemma ContinuousLinearMap.coe_complexOfReal {ℓ : ℂ →L[ℝ] E} (h) : ℓ.co
   rfl
 
 /--
-The **Cauchy-Riemann Equation**: A real-differentiable function `f` on `ℂ` is complex-differentiable
+The *Cauchy-Riemann Equation*: A real-differentiable function `f` on `ℂ` is complex-differentiable
 at `x` within `s` iff the derivative `fderivWithin ℝ f s x` maps `I` to
 `I • (fderivWithin ℝ f s x) 1`.
 -/
@@ -238,7 +231,7 @@ theorem differentiableWithinAt_complex_iff_differentiableWithinAt_real
     rfl
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 protected theorem HasFDerivWithinAt.complexOfReal {f' : ℂ →L[ℝ] E} (h₁ : HasFDerivWithinAt f f' s x)
@@ -247,7 +240,7 @@ protected theorem HasFDerivWithinAt.complexOfReal {f' : ℂ →L[ℝ] E} (h₁ :
   .of_restrictScalars ℝ h₁ rfl
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 theorem complexOfReal_fderivWithin (h₁ : DifferentiableWithinAt ℝ f s x)
@@ -258,7 +251,7 @@ theorem complexOfReal_fderivWithin (h₁ : DifferentiableWithinAt ℝ f s x)
   simpa [DFunLike.ext_iff]
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 theorem complexOfReal_hasDerivWithinAt (h₁ : DifferentiableWithinAt ℝ f s x)
@@ -268,7 +261,7 @@ theorem complexOfReal_hasDerivWithinAt (h₁ : DifferentiableWithinAt ℝ f s x)
   exact h₁.hasFDerivWithinAt.complexOfReal h₂
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals the real derivative.
 -/
 theorem complexOfReal_derivWithin (h₁ : DifferentiableWithinAt ℝ f s x)
@@ -277,7 +270,7 @@ theorem complexOfReal_derivWithin (h₁ : DifferentiableWithinAt ℝ f s x)
   HasDerivWithinAt.derivWithin (complexOfReal_hasDerivWithinAt h₁ h₂) hs
 
 /--
-The **Cauchy-Riemann Equation**: A real-differentiable function `f` on `ℂ` is complex-differentiable
+The *Cauchy-Riemann Equation*: A real-differentiable function `f` on `ℂ` is complex-differentiable
 at `x` if and only if the derivative `fderiv ℝ f x` maps `I` to `I • (fderiv ℝ f x) 1`.
 -/
 theorem differentiableAt_complex_iff_differentiableAt_real :
@@ -288,7 +281,7 @@ theorem differentiableAt_complex_iff_differentiableAt_real :
     ⟨(fderiv ℝ f x).complexOfReal h₂, rfl⟩⟩
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 protected theorem HasFDerivAt.complexOfReal_hasFDerivAt {f' : ℂ →L[ℝ] E}
@@ -297,7 +290,7 @@ protected theorem HasFDerivAt.complexOfReal_hasFDerivAt {f' : ℂ →L[ℝ] E}
   hasFDerivAt_of_restrictScalars ℝ h₁ rfl
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 theorem complexOfReal_hasDerivAt (h₁ : DifferentiableAt ℝ f x)
@@ -307,7 +300,7 @@ theorem complexOfReal_hasDerivAt (h₁ : DifferentiableAt ℝ f x)
   exact hasFDerivAt_of_restrictScalars ℝ h₁.hasFDerivAt rfl
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals the real derivative.
 -/
 theorem complexOfReal_deriv (h₁ : DifferentiableAt ℝ f x)
@@ -316,7 +309,7 @@ theorem complexOfReal_deriv (h₁ : DifferentiableAt ℝ f x)
   HasDerivAt.deriv (complexOfReal_hasDerivAt h₁ h₂)
 
 /--
-In cases where the **Cauchy-Riemann Equation** guarantees complex differentiability at `x`, the
+In cases where the *Cauchy-Riemann Equation* guarantees complex differentiability at `x`, the
 complex derivative equals `ContinuousLinearMap.complexOfReal` of the real derivative.
 -/
 theorem complexOfReal_fderiv (h₁ : DifferentiableAt ℝ f x)

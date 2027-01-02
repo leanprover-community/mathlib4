@@ -9,9 +9,6 @@ public meta import Lean.Elab.Tactic.RCases
 public import Mathlib.Data.PFunctor.Multivariate.M
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The final co-algebra of a multivariate qpf is again a qpf.
 
@@ -51,8 +48,6 @@ open MvFunctor
 namespace MvQPF
 
 open TypeVec MvPFunctor
-
-open MvFunctor (LiftP LiftR)
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 
@@ -415,7 +410,7 @@ end MvQPF
 
 namespace Mathlib.Tactic.MvBisim
 
-open Lean Expr Elab Term Tactic Meta Qq
+open Lean Expr Elab Term Tactic Meta
 
 /-- tactic for proof by bisimulation -/
 syntax "mv_bisim" (ppSpace colGt term) (" with" (ppSpace colGt binderIdent)+)? : tactic
@@ -474,9 +469,7 @@ end Mathlib.Tactic.MvBisim
 
 namespace MvQPF
 
-open TypeVec MvPFunctor
-
-open MvFunctor (LiftP LiftR)
+open TypeVec
 
 variable {n : ℕ} {F : TypeVec.{u} (n + 1) → Type u} [q : MvQPF F]
 
@@ -486,7 +479,7 @@ theorem corec_roll {α : TypeVec n} {X Y} {x₀ : X} (f : X → Y) (g : Y → F 
   rw [Ha, Hb, Cofix.dest_corec, Cofix.dest_corec, Function.comp_apply, Function.comp_apply]
   rw [MvFunctor.map_map, ← appendFun_comp_id]
   refine liftR_map_last _ _ _ _ ?_
-  intro a; refine ⟨a, rfl, rfl⟩
+  intro a; exact ⟨a, rfl, rfl⟩
 
 theorem Cofix.dest_corec' {α : TypeVec.{u} n} {β : Type u}
     (g : β → F (α.append1 (Cofix F α ⊕ β))) (x : β) :

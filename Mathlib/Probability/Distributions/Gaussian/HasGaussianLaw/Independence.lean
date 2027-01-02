@@ -12,9 +12,6 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Independence.CharacteristicFunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of Gaussian random variables
 
@@ -42,7 +39,7 @@ Gaussian random variable
 -/
 
 open MeasureTheory WithLp Complex Finset ContinuousLinearMap InnerProductSpace
-open scoped ENNReal NNReal RealInnerProductSpace
+open scoped RealInnerProductSpace
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 

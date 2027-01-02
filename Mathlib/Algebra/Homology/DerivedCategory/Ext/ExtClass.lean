@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Ext class of a short exact sequence
 
@@ -29,7 +26,7 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-open Localization Limits ZeroObject DerivedCategory Pretriangulated Abelian
+open Localization DerivedCategory Pretriangulated Abelian
 
 namespace ShortComplex
 

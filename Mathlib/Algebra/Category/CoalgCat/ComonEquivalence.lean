@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Coalgebra.TensorProduct
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category equivalence between `R`-coalgebras and comonoid objects in `R-Mod`
 
@@ -42,7 +39,7 @@ universe v u
 
 namespace CoalgCat
 
-open CategoryTheory MonoidalCategory ComonObj
+open CategoryTheory ComonObj
 
 variable {R : Type u} [CommRing R]
 
@@ -56,12 +53,12 @@ noncomputable instance (X : CoalgCat R) : ComonObj (ModuleCat.of R X) where
 
 /-- An `R`-coalgebra is a comonoid object in the category of `R`-modules. -/
 @[simps X]
-noncomputable def toComonObj (X : CoalgCat R) : Comon (ModuleCat R) := ⟨↧X⟩
+noncomputable def toComonObj (X : CoalgCat R) : Comon (ModuleCat.{u} R) := ⟨↧X⟩
 
 variable (R) in
 /-- The natural functor from `R`-coalgebras to comonoid objects in the category of `R`-modules. -/
 @[simps]
-def toComon : CoalgCat R ⥤ Comon (ModuleCat R) where
+def toComon : CoalgCat R ⥤ Comon (ModuleCat.{u} R) where
   obj X := toComonObj X
   map f :=
     { hom := ModuleCat.ofHom f.toCoalgHom'
@@ -72,14 +69,14 @@ def toComon : CoalgCat R ⥤ Comon (ModuleCat R) where
 /-- A comonoid object in the category of `R`-modules has a natural comultiplication
 and counit. -/
 @[simps]
-noncomputable instance ofComonObjCoalgebraStruct (X : ModuleCat R) [ComonObj X] :
+noncomputable instance ofComonObjCoalgebraStruct (X : ModuleCat.{u} R) [ComonObj X] :
     CoalgebraStruct R X where
   comul := Δ[X].hom
   counit := ε[X].hom
 
 /-- A comonoid object in the category of `R`-modules has a natural `R`-coalgebra
 structure. -/
-noncomputable def ofComonObj (X : ModuleCat R) [ComonObj X] : CoalgCat R :=
+noncomputable def ofComonObj (X : ModuleCat.{u} R) [ComonObj X] : CoalgCat R :=
   { ModuleCat.of R X with
     instCoalgebra :=
       { ofComonObjCoalgebraStruct X with
@@ -90,7 +87,7 @@ noncomputable def ofComonObj (X : ModuleCat R) [ComonObj X] : CoalgCat R :=
 variable (R)
 
 /-- The natural functor from comonoid objects in the category of `R`-modules to `R`-coalgebras. -/
-noncomputable def ofComon : Comon (ModuleCat R) ⥤ CoalgCat R where
+noncomputable def ofComon : Comon (ModuleCat.{u} R) ⥤ CoalgCat R where
   obj X := ofComonObj X.X
   map f :=
     { toCoalgHom' :=
@@ -101,7 +98,7 @@ noncomputable def ofComon : Comon (ModuleCat R) ⥤ CoalgCat R where
 /-- The natural category equivalence between `R`-coalgebras and comonoid objects in the
 category of `R`-modules. -/
 @[simps]
-def comonEquivalence : CoalgCat R ≌ Comon (ModuleCat R) where
+def comonEquivalence : CoalgCat R ≌ Comon (ModuleCat.{u} R) where
   functor := toComon R
   inverse := ofComon R
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _) fun _ => by rfl
@@ -125,7 +122,8 @@ variable {M N P Q : Type u} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P] [
 
 attribute [local instance] instMonoidalCategoryAux
 
-open MonoidalCategory ModuleCat.MonoidalCategory
+open ModuleCat.MonoidalCategory
+open scoped MonoidalCategory
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tensorObj_comul (K L : CoalgCat R) :

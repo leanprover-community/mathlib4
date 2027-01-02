@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Commuting with applications of the continuous functional calculus
 
 This file shows that if an element `b` commutes with both `a` and `star a`, then it commutes
@@ -40,7 +37,7 @@ section Unital
 
 section RCLike
 
-variable {p : A → Prop} [RCLike 𝕜] [Ring A] [StarRing A] [Algebra 𝕜 A]
+variable {p : A → Prop} [RCLike 𝕜] [Ring A] [Star A] [StarRing A] [Algebra 𝕜 A]
 variable [TopologicalSpace A] [ContinuousFunctionalCalculus 𝕜 A p]
   [IsSemitopologicalRing A] [T2Space A]
 
@@ -99,7 +96,7 @@ end RCLike
 
 section NNReal
 
-variable [Ring A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
+variable [Ring A] [Star A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
 variable [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [IsTopologicalRing A] [T2Space A]
 
 /-- A version of `Commute.cfc` or `IsSelfAdjoint.commute_cfc` which does not require any interaction
@@ -131,11 +128,11 @@ section NonUnital
 
 section RCLike
 
-variable {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [StarRing A]
+variable {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [Star A] [StarRing A]
 variable [Module 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p] [IsTopologicalRing A] [T2Space A]
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 open NonUnitalStarAlgebra.elemental in
 protected theorem Commute.cfcₙHom {a b : A} (ha : p a) (hb₁ : Commute a b)
@@ -188,7 +185,7 @@ end RCLike
 
 section NNReal
 
-variable [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
+variable [NonUnitalRing A] [Star A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
 variable [SMulCommClass ℝ A A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [IsTopologicalRing A] [T2Space A]
 

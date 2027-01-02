@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 import Lean.Meta.Match.MatcherInfo
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional functions on `Lean.Name`.
 
@@ -21,7 +18,7 @@ such as `mapPrefix`, `fromComponents`, `splitAt` and `isPrefixOf?`.
 
 public section
 
-open Lean Meta Elab
+open Lean Meta
 
 private def isBlackListed (declName : Name) : CoreM Bool := do
   if declName.toString.startsWith "Lean" then return true

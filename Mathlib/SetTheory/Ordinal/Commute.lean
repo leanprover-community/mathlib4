@@ -7,9 +7,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinal arithmetic commutativity
 
@@ -17,7 +14,7 @@ Results on the commutativity of ordinal arithmetic operations.
 
 ## References
 
-* {cite "sierpinski1958"}[Wacław Sierpiński, _Cardinal and Ordinal Numbers_]
+* {cite "sierpinski1958"}[W. Sierpiński, _Cardinal and Ordinal Numbers_]
 -/
 
 public section

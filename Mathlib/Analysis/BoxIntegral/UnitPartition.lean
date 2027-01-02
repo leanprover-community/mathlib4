@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.BoxIntegral.Integrability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unit Partition
 
@@ -87,7 +84,7 @@ end hasIntegralVertices
 
 namespace BoxIntegral.unitPartition
 
-open Bornology MeasureTheory Fintype BoxIntegral
+open Bornology MeasureTheory Fintype
 
 variable (n : ℕ)
 
@@ -319,7 +316,7 @@ open Submodule
 
 open scoped Pointwise
 
-variable (c : ℝ) (s : Set (ι → ℝ)) (F : (ι → ℝ) → ℝ)
+variable (s : Set (ι → ℝ)) (F : (ι → ℝ) → ℝ)
 
 -- The image of `ι → ℤ` inside `ι → ℝ`
 local notation "L" => span ℤ (Set.range (Pi.basisFun ℝ ι))

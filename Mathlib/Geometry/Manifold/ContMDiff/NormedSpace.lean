@@ -11,9 +11,6 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Geometry.Manifold.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Equivalence of smoothness with the basic definition for functions between vector spaces
 
 * `contMDiff_iff_contDiff`: for functions between vector spaces,
@@ -28,7 +25,7 @@ in the form of `LieAddGroup` and `ContMDiffSMul` instances.
 public section
 
 open Set ChartedSpace
-open scoped Topology Manifold
+open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a charted space `M` over the pair `(E, H)`.
@@ -148,7 +145,7 @@ nonrec theorem ContMDiffAt.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {x : M}
     CMDiffAt n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) x :=
   hf.clm_postcomp
 
-nonrec theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
+theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
     (hf : CMDiff[s] n f) :
     CMDiff[s] n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) := fun x hx ↦
   (hf x hx).clm_postcomp

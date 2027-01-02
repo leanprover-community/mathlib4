@@ -8,16 +8,12 @@ module
 
 public import Lean.Meta.AppBuilder
 public import Lean.Meta.Match.MatcherInfo
-public import Lean.ProjFns
 public import Lean.Structure
 
 import Lean.Meta.Transform
 -- Import this linter explicitly to ensure that
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Additional operations on Expr and related types
@@ -235,8 +231,6 @@ partial def hasInstanceBinderOf (p : Expr → Bool) (e : Expr) : Bool :=
 def letDepth : Expr → Nat
   | .letE _ _ _ b _ => b.letDepth + 1
   | _ => 0
-
-open Meta
 
 /-- Check that an expression contains no metavariables (after instantiation). -/
 -- There is a `TacticM` level version of this, but it's useful to have in `MetaM`.

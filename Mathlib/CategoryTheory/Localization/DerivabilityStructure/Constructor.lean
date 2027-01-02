@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructor for derivability structures
 
@@ -33,7 +30,7 @@ This statement is essentially Lemme 6.5 in
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

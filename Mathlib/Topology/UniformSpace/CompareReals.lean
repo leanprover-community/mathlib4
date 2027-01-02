@@ -9,9 +9,6 @@ public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.UniformSpace.AbsoluteValue
 public import Mathlib.Topology.UniformSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison of Cauchy reals and Bourbaki reals
 
@@ -48,7 +45,7 @@ does use ℝ).
 
 ## References
 
-* {cite "bourbaki1966"}[N. Bourbaki, _Topologie générale_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 
@@ -57,7 +54,7 @@ real numbers, completion, uniform spaces
 
 @[expose] public section
 
-open Set Function Filter CauSeq UniformSpace
+open UniformSpace
 
 /-- The metric space uniform structure on ℚ (which presupposes the existence
 of real numbers) agrees with the one coming directly from (abs : ℚ → ℚ). -/

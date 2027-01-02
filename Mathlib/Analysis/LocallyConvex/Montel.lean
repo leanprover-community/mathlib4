@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Montel spaces
 
@@ -33,7 +30,7 @@ space would be `[MontelSpace 𝕜 E] [BarrelledSpace 𝕜 E]`.
 
 @[expose] public section
 
-open Filter Set ContinuousLinearMap Bornology
+open Bornology
 
 section Definition
 
@@ -87,7 +84,7 @@ variable {E F : Type*}
   [AddCommGroup F] [Module 𝕜₂ F]
   [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜₂ F]
 
-open CompactConvergenceCLM
+open scoped CompactConvergenceCLM
 
 set_option backward.privateInPublic true in
 variable (σ E F) in

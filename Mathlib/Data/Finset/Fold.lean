@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Multiset.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fold operation for a commutative associative operation over a finset.
 -/

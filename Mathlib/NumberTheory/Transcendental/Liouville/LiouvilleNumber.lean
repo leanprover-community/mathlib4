@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Liouville constants
 
@@ -40,7 +37,7 @@ noncomputable section
 
 open scoped Nat
 
-open Real Finset
+open Finset
 
 /-- For a real number `m`, Liouville's constant is
 $$`

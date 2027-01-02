@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.LocalProperties.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `IsIntegrallyClosed` is a local property
 
@@ -27,7 +24,7 @@ public section
 
 open scoped nonZeroDivisors
 
-open Localization Ideal IsLocalization
+open Localization IsLocalization
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 

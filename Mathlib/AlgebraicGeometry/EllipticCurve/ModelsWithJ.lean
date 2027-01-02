@@ -12,7 +12,7 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
 This file defines the Weierstrass equation over a field with prescribed j-invariant,
 proved that it is an elliptic curve, and that its j-invariant is equal to the given value.
-It is a modification of [silverman2009], Chapter III, Proposition 1.4 (c).
+It is a modification of {cite "silverman2009"}[Silverman 2009], Chapter III, Proposition 1.4 (c).
 
 ## Main definitions
 
@@ -27,7 +27,7 @@ It is a modification of [silverman2009], Chapter III, Proposition 1.4 (c).
 
 ## References
 
-* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -38,7 +38,7 @@ elliptic curve, weierstrass equation, j invariant
 
 namespace WeierstrassCurve
 
-variable (R : Type*) [CommRing R] (W : WeierstrassCurve R)
+variable (R : Type*) [CommRing R]
 
 /-- The Weierstrass curve `Y² + Y = X³`. It is of j-invariant 0 if it is an elliptic curve. -/
 def ofJ0 : WeierstrassCurve R :=
@@ -67,8 +67,8 @@ lemma ofJ1728_Δ : (ofJ1728 R).Δ = -64 := by
 variable {R} (j : R)
 
 /-- The Weierstrass curve `Y² + (j - 1728)XY = X³ - 36(j - 1728)³X - (j - 1728)⁵`.
-It is a modification of the curve in [silverman2009], Chapter III, Proposition 1.4 (c) to avoid
-denominators. It is of j-invariant j if it is an elliptic curve. -/
+It is a modification of the curve in {cite "silverman2009"}[Silverman 2009], Chapter III,
+Proposition 1.4 (c) to avoid denominators. It is of j-invariant j if it is an elliptic curve. -/
 def ofJNe0Or1728 : WeierstrassCurve R :=
   ⟨j - 1728, 0, 0, -36 * (j - 1728) ^ 3, -(j - 1728) ^ 5⟩
 
@@ -80,7 +80,7 @@ lemma ofJNe0Or1728_Δ : (ofJNe0Or1728 j).Δ = j ^ 2 * (j - 1728) ^ 9 := by
   simp only [ofJNe0Or1728, Δ, b₂, b₄, b₆, b₈]
   ring1
 
-variable (R) [W.IsElliptic]
+variable (R)
 
 -- TODO: change to `[IsUnit ...]` once https://github.com/leanprover-community/mathlib4/issues/17458 is merged
 /-- When 3 is a unit, `Y² + Y = X³` is an elliptic curve.

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Radius of convergence of a power series
 
@@ -47,11 +44,12 @@ build the general theory. We do not define it here.
 
 noncomputable section
 
-variable {𝕜 𝕜' E F G : Type*}
+variable {𝕜 E F G : Type*}
 
-open NNReal Filter ENNReal Set Asymptotics
+open Filter ENNReal Set Asymptotics
+open scoped NNReal
 
-open scoped Topology Pointwise
+open scoped Topology
 
 namespace FormalMultilinearSeries
 
@@ -158,7 +156,6 @@ theorem radius_eq_top_of_forall_image_add_eq_zero (n : ℕ) (hn : ∀ m, p (m + 
 
 @[nontriviality]
 theorem radius_of_subsingleton_cod [Subsingleton F] : p.radius = ∞ :=
-  have : ∀ n, Subsingleton (E [×n]→L[𝕜] F) := fun _ ↦ DFunLike.subsingleton_cod
   p.radius_eq_top_of_eventually_eq_zero <| .of_forall fun _ ↦ Subsingleton.elim _ _
 
 @[nontriviality]

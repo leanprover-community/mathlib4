@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products in `Type`
 
@@ -22,8 +19,6 @@ and the terminal object.
 @[expose] public section
 
 universe v u
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits.Types
 
@@ -82,7 +77,7 @@ def isTerminalEquivUnique (X : Type u) : IsTerminal X ≃ Unique X :=
     (fun _ => IsTerminal.ofIso isTerminalPUnit (Equiv.toIso (Equiv.ofUnique _ _)))
 
 /-- A type is terminal if and only if it is isomorphic to `PUnit`. -/
-def isTerminalEquivIsoPUnit (X : Type u) : IsTerminal X ≃ (X ≅ PUnit) := by
+def isTerminalEquivIsoPUnit (X : Type u) : IsTerminal X ≃ (X ≅ PUnit) :=
   calc
     IsTerminal X ≃ Unique X := isTerminalEquivUnique _
     _ ≃ (X ≃ PUnit) := uniqueEquivEquivUnique _ _

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Generalized hypergeometric function
 
 In this file we define the generalized hypergeometric function as well as the Gaussian
@@ -63,11 +60,9 @@ namespace Complex
 
 open Filter
 
-open scoped Nat Real Topology
+open scoped Nat Topology
 
-variable {p q : ℕ}
-
-variable {a : Multiset ℂ} {b : Multiset ℂ} {n m : ℕ} {j k : ℂ}
+variable {a : Multiset ℂ} {b : Multiset ℂ} {n m : ℕ} {j : ℂ}
 
 /-- The coefficients of the regularized hypergeometric series. -/
 def regularizedHGFunCoeff (a : Multiset ℂ) (b : Multiset ℂ) (n : ℕ) : ℂ :=

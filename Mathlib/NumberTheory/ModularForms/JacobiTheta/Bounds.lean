@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotic bounds for Jacobi theta functions
 
@@ -40,7 +37,7 @@ hence Dirichlet L-functions, etc).
 
 @[expose] public section
 
-open Set Filter Topology Asymptotics Real
+open Set Filter Asymptotics Real
 
 noncomputable section
 

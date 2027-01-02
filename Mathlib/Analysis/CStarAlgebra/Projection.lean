@@ -9,9 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projections in C⋆-algebras
 
@@ -20,10 +17,8 @@ Here we collect results about projections specific to C⋆-algebras.
 
 public section
 
-open scoped CStarAlgebra
-
 section NonUnital
-variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [StarRing A]
+variable {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [Star A] [StarRing A]
 
 lemma isStarProjection_iff_quasispectrum_subset_and_isSelfAdjoint [Module ℝ A] [IsScalarTower ℝ A A]
     [SMulCommClass ℝ A A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {p : A} :
@@ -44,7 +39,7 @@ end Normal
 end NonUnital
 
 section Unital
-variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [Star A] [StarRing A]
 
 lemma isStarProjection_iff_spectrum_subset_and_isSelfAdjoint [Algebra ℝ A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {p : A} :

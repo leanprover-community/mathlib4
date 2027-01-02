@@ -9,9 +9,6 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise nat action library note
 
 This file contains a library note explaining how the pointwise `ℕ`- and `ℤ`-actions on `Set`,

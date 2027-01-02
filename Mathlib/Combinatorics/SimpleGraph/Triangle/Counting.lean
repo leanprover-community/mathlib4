@@ -11,9 +11,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 
 import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangle counting lemma
 
@@ -29,7 +26,7 @@ public section
 -- TODO: This instance is bad because it creates data out of a Prop
 attribute [-instance] decidableEq_of_subsingleton
 
-open Finset Fintype
+open Finset
 
 variable {α : Type*} (G : SimpleGraph α) [DecidableRel G.Adj] {ε : ℝ} {s t u : Finset α}
 
@@ -102,7 +99,7 @@ private lemma good_vertices_triangle_card [DecidableEq α] (dst : 2 * ε ≤ G.e
     (mul_le_mul_of_nonneg_left (mul_le_mul hY hZ (by positivity) (by positivity)) hε)
   ring
 
-/-- The **Triangle Counting Lemma**. If `G` is a graph and `s`, `t`, `u` are sets of vertices such
+/-- The *Triangle Counting Lemma*. If `G` is a graph and `s`, `t`, `u` are sets of vertices such
 that each pair is `ε`-uniform and `2 * ε`-dense, then a proportion of at least
 `(1 - 2 * ε) * ε ^ 3` of the triples `(a, b, c) ∈ s × t × u` are triangles. -/
 lemma triangle_counting'
@@ -131,7 +128,7 @@ lemma triangle_counting'
     refine (Nat.cast_le.2 <| card_union_le _ _).trans ?_
     rw [Nat.cast_add]
     gcongr
-  rintro a _ b _ t
+  rintro a - b - t
   rw [Function.onFun, Finset.disjoint_left]
   simp only [Prod.forall, mem_image, not_exists, Prod.mk_inj,
     exists_imp, and_imp, not_and]
@@ -149,7 +146,7 @@ private lemma triple_eq_triple_of_mem (hst : Disjoint s t) (hsu : Disjoint s u) 
 
 variable [Fintype α]
 
-/-- The **Triangle Counting Lemma**. If `G` is a graph and `s`, `t`, `u` are disjoint sets of
+/-- The *Triangle Counting Lemma*. If `G` is a graph and `s`, `t`, `u` are disjoint sets of
 vertices such that each pair is `ε`-uniform and `2 * ε`-dense, then `G` contains at least
 `(1 - 2 * ε) * ε ^ 3 * |s| * |t| * |u|` triangles. -/
 lemma triangle_counting

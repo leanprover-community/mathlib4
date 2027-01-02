@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weak limits
 
@@ -30,14 +27,14 @@ if it has weak kernels.
 
 ## References
 
-* {cite "freyd1966repabelian"}[Peter J Freyd, _Representations in Abelian categories_, p. 99]
+* {cite "freyd1966repabelian"}[P. J. Freyd, _Representations in Abelian categories_], p. 99
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory Category Limits
+open CategoryTheory Category
 
 variable {J : Type*} [Category* J] {K : Type*} [Category* K] {C : Type*}
     [Category* C] {F : Functor J C} {D : Type*} [Category* D] {G : Functor K D}

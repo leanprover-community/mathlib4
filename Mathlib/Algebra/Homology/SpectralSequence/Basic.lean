@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.SpectralSequence.ComplexShape
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral sequences
 
@@ -27,7 +24,7 @@ next page.
 
 namespace CategoryTheory
 
-open Category Limits
+open Category
 
 variable (C : Type*) [Category C] [Abelian C]
   {κ : Type*} (c : ℤ → ComplexShape κ) (r₀ : ℤ)

@@ -9,16 +9,13 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on `TrivSqZeroExt R M` related to the norm
 
 This file contains results about `NormedSpace.exp` for `TrivSqZeroExt`.
 
 It also contains a definition of the $`ℓ^1` norm,
-which defines $`\|r + m\| \coloneqq \|r\| + \|m\|`.
+which defines $`\|r + m\| := \|r\| + \|m\|`.
 This is not a particularly canonical choice of definition,
 but it is sufficient to provide a `NormedAlgebra` instance,
 and thus enables `NormedSpace.exp_add_of_commute` to be used on `TrivSqZeroExt`.
@@ -211,8 +208,7 @@ example :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem norm_def (x : tsze R M) : ‖x‖ = ‖fst x‖ + ‖snd x‖ := by
-  erw [WithLp.norm_seminormedAddCommGroupToProd]
-  rw [WithLp.prod_norm_eq_add (by simp)]
+  rw [WithLp.norm_seminormedAddCommGroupToProd, WithLp.prod_norm_eq_add (by simp)]
   simp only [WithLp.toLp_fst, ENNReal.toReal_one, Real.rpow_one, WithLp.toLp_snd, ne_eq,
     one_ne_zero, not_false_eq_true, div_self, fst, snd]
 

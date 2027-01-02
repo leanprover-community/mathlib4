@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.Graph.Basic
 public import Mathlib.Tactic.TFAE
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subgraphs of multigraphs
 
@@ -52,8 +49,6 @@ variable {α β : Type*} {x y u v : α} {e : β} {G G₁ G₂ H H₁ H₂ K : Gr
   {X : Set α}
 
 open Set
-
-open scoped Sym2
 
 namespace Graph
 

@@ -10,9 +10,6 @@ public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `abel` tactic
 
@@ -46,7 +43,8 @@ namespace Mathlib.Tactic.Abel
 
 meta section
 
-open Lean Elab Meta Tactic Qq
+open Lean Elab Meta Tactic
+open scoped Qq
 
 initialize registerTraceClass `abel
 initialize registerTraceClass `abel.detail

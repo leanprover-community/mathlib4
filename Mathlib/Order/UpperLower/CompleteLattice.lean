@@ -9,9 +9,6 @@ public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.UpperLower.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The complete lattice structure on `UpperSet`/`LowerSet`
 
@@ -20,7 +17,7 @@ pulled back across the canonical injection (`UpperSet.carrier`, `LowerSet.carrie
 
 ## Notes
 
-Upper sets are ordered by **reverse** inclusion. This convention is motivated by the fact that this
+Upper sets are ordered by *reverse* inclusion. This convention is motivated by the fact that this
 makes them order-isomorphic to lower sets and antichains, and matches the convention on `Filter`.
 -/
 
@@ -332,7 +329,7 @@ section Map
 
 variable [Preorder α] [Preorder β] [Preorder γ]
 
-variable {f : α ≃o β} {s t : UpperSet α} {a : α} {b : β}
+variable {f : α ≃o β} {s : UpperSet α} {b : β}
 
 /-- An order isomorphism of Preorders induces an order isomorphism of their upper sets. -/
 @[to_dual
@@ -370,7 +367,7 @@ theorem map_map (g : β ≃o γ) (f : α ≃o β) : map g (map f s) = map (f.tra
   ext
   simp
 
-variable (f s t)
+variable (f s)
 
 @[to_dual (attr := norm_cast)]
 theorem coe_map : (map f s : Set β) = f '' s :=

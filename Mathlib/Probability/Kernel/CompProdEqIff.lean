@@ -9,9 +9,6 @@ public import Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous
 
 import Mathlib.Probability.Kernel.Composition.WithDensity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Condition for two kernels to be equal almost everywhere
 
@@ -32,7 +29,6 @@ open scoped ENNReal
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {κ : Kernel α β}
-  {f : α → β → ℝ≥0∞}
 
 namespace ProbabilityTheory.Kernel
 

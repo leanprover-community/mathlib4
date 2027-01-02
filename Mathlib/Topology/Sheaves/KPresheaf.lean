@@ -12,9 +12,6 @@ public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.Topology.Sets.BaseChangeNhds
 public import Mathlib.Topology.Sheaves.Presheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # KPresheaves on a topological space
 
@@ -33,7 +30,7 @@ We also define the pushforward of a presheaf by a proper map.
 
 universe w v u
 
-open Topology CategoryTheory TopologicalSpace Opposite Limits Compacts
+open CategoryTheory TopologicalSpace Opposite Limits Compacts
 
 variable {A : Type u} [Category.{v} A] {X : TopCat.{w}}
 
@@ -404,7 +401,7 @@ namespace KPresheaf
 
 variable [HasFilteredColimitsOfSize.{w, w} A] [HasCofilteredLimitsOfSize.{w, w} A]
 
-open TopCat Presheaf Compacts Opens
+open Presheaf Opens
 
 namespace adjunction
 

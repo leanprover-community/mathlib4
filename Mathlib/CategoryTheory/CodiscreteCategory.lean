@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Codiscrete categories
 
@@ -118,8 +115,6 @@ end
 /-- A function induces a functor between codiscrete categories. -/
 def functorOfFun {A B : Type*} (f : A → B) : Codiscrete A ⥤ Codiscrete B :=
   functor (f ∘ Codiscrete.as)
-
-open Opposite
 
 /-- A codiscrete category is equivalent to its opposite category. -/
 def oppositeEquivalence (A : Type*) : (Codiscrete A)ᵒᵖ ≌ Codiscrete A where

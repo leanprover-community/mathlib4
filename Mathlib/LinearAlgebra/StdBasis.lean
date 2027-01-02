@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard basis
 
@@ -35,7 +32,7 @@ this is a basis over `Fin 3 → R`.
 
 @[expose] public section
 
-open Function LinearMap Module Set Submodule
+open Function Module Set Submodule
 
 namespace Pi
 variable {ι R M : Type*}
@@ -47,6 +44,7 @@ variable {η : Type*} {ιs : η → Type*} {Ms : η → Type*}
 theorem linearIndependent_single [Semiring R] [∀ i, AddCommMonoid (Ms i)] [∀ i, Module R (Ms i)]
     [DecidableEq η] (v : ∀ j, ιs j → Ms j) (hs : ∀ i, LinearIndependent R (v i)) :
     LinearIndependent R fun ji : Σ j, ιs j ↦ Pi.single ji.1 (v ji.1 ji.2) := by
+  -- faster than `exact`
   convert! (DFinsupp.linearIndependent_single _ hs).map_injOn _ DFinsupp.injective_pi_lapply.injOn
 
 theorem linearIndependent_single_one (ι R : Type*) [Semiring R] [DecidableEq ι] :
@@ -66,8 +64,6 @@ variable [Semiring R] [∀ i, AddCommMonoid (Ms i)] [∀ i, Module R (Ms i)]
 section Fintype
 
 variable [Fintype η]
-
-open LinearEquiv
 
 /--
 `Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
@@ -125,7 +121,7 @@ noncomputable def basisFun : Basis η R (η → R) :=
 @[simp]
 theorem basisFun_apply [DecidableEq η] (i) :
     basisFun R η i = Pi.single i 1 := by
-  simp only [basisFun, Basis.coe_ofEquivFun, LinearEquiv.refl_symm, LinearEquiv.refl_apply]
+  simp [basisFun]
 
 @[simp]
 theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x i := by simp [basisFun]
@@ -150,7 +146,7 @@ variable {η}
 noncomputable def spanSubset (s : Set η) : Submodule R (η → R) :=
   .span R (Pi.basisFun R η '' s)
 
-variable {R} {s : Set η}
+variable {R}
 
 lemma mem_spanSubset_iff {s : Set η} {v : η → R} :
     v ∈ spanSubset R s ↔ ∀ i ∉ s, v i = 0 := by

@@ -8,9 +8,7 @@ module
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
 /-!
 # The bialgebra structure on monoid algebras
@@ -28,11 +26,13 @@ coalgebra structure.
   `A[T;T⁻¹]` when `A` is an `R`-bialgebra.
 * `(Add)MonoidAlgebra.mapDomainBialgHomEquiv`: isomorphism between `R`-bialgebra homs `A[G] → A[H]`
   and groups homs `G → H` when `G` and `H` are an (add) group and `A` is an `R`-bialgebra.
+* `(Add)MonoidAlgebra.tensorBialgEquiv`: the bialgebra isomorphism `R[M] ⊗[R] R[N] ≃ R[M × N]`.
 -/
 
 public noncomputable section
 
-open TensorProduct Bialgebra Coalgebra Function WithConv
+open Bialgebra Coalgebra WithConv
+open scoped TensorProduct
 
 variable {R S A B G H I M N O : Type*}
 
@@ -72,7 +72,7 @@ instance instBialgebra : Bialgebra R A[M] where
       LinearMap.mul_apply', single_mul_single, comul_single, Bialgebra.comul_mul,
       ← (Coalgebra.Repr.arbitrary R b).eq, ← (Coalgebra.Repr.arbitrary R d).eq, Finset.sum_mul_sum,
       Algebra.TensorProduct.tmul_mul_tmul, map_sum, TensorProduct.map_tmul, lsingle_apply,
-      LinearMap.compl₁₂_apply, LinearMap.coe_sum, Finset.sum_apply,
+      LinearMap.compl₁₂_apply, sum_apply,
       Finset.sum_comm (s := (Coalgebra.Repr.arbitrary R b).index)]
 
 -- TODO: Generalise to `A[M] →ₐc[R] A[N]` under `Bialgebra R A`
@@ -155,6 +155,25 @@ def bialgEquivOfSubsingleton [Subsingleton M] : R[M] ≃ₐc[R] R where
     simp [Subsingleton.elim g 1]
   right_inv := (Bialgebra.counitAlgHom R R[M]).commutes
 
+variable (R) in
+/-- The tensor product of two monoid algebras is the monoid algebra of their product,
+as bialgebras. -/
+@[expose, to_additive (dont_translate := R)
+/-- The tensor product of two additive monoid algebras is the additive monoid algebra of their
+product, as bialgebras. -/]
+def tensorBialgEquiv : R[M] ⊗[R] R[N] ≃ₐc[R] R[M × N] :=
+  .ofAlgEquiv (tensorAlgEquiv R) (by ext <;> simp [one_def]) (by ext <;> simp [one_def])
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorBialgEquiv_single_tmul_single (m : M) (r₁ : R) (n : N) (r₂ : R) :
+    tensorBialgEquiv R (single m r₁ ⊗ₜ single n r₂) = single (m, n) (r₁ * r₂) :=
+  tensorEquiv_single_tmul_single ..
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorBialgEquiv_toAlgEquiv :
+    (tensorBialgEquiv R (M := M) (N := N) : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N]) = tensorAlgEquiv R :=
+  rfl
+
 lemma isGroupLikeElem_of (m : M) : IsGroupLikeElem R (of A M m) := isGroupLikeElem_single_one ..
 
 /-- The `R`-bialgebra map from the group algebra on the group-like elements of `A` to `A`. -/
@@ -223,11 +242,11 @@ lemma mapDomainBialgHom_mul (f g : M →* N) :
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f) (by simp)
-        (by simp)) (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (by simp)) (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end CommMonoid
 end CommSemiring
@@ -351,7 +370,7 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring S]
 
 section Semiring
-variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M] [AddMonoid N]
+variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M]
 
 /-- See {library_note}`partially-applied ext lemmas`. -/
 lemma bialgHom_ext' ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
@@ -393,17 +412,17 @@ def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) wh
 end CommSemiring
 
 section AddCommMonoid
-variable [AddCommMonoid M] [AddCommMonoid N]
+variable [AddCommMonoid M]
 
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f)
         (by ext; simp) (by ext; simp))
-        (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end AddCommMonoid
 end CommSemiring
@@ -434,7 +453,7 @@ end AddMonoidAlgebra
 
 namespace LaurentPolynomial
 
-open AddMonoidAlgebra
+open scoped AddMonoidAlgebra
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Bialgebra R A]
 

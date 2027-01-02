@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Ideal.Basic
 public import Mathlib.RingTheory.Multiplicity
 public import Mathlib.Tactic.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # More operations on modules and ideals
 -/
@@ -59,7 +56,7 @@ lemma span_singleton_toAddSubgroup_eq_zmultiples {M : Type*} [AddCommGroup M] (a
     (Ideal.span {a}).toAddSubgroup = AddSubgroup.zmultiples a :=
   Submodule.span_singleton_toAddSubgroup_eq_zmultiples _
 
-variable {R : Type u} {M : Type v} {M' F G : Type*}
+variable {R : Type u} {M : Type v} {M' : Type*}
 
 section Semiring
 
@@ -77,7 +74,7 @@ theorem smul_le_right : I • N ≤ N :=
 
 theorem map_le_smul_top (I : Ideal R) (f : R →ₗ[R] M) :
     Submodule.map f I ≤ I • (⊤ : Submodule R M) := by
-  rintro _ ⟨y, hy, rfl⟩
+  rintro - ⟨y, hy, rfl⟩
   rw [← mul_one y, ← smul_eq_mul, f.map_smul]
   exact smul_mem_smul hy mem_top
 
@@ -143,7 +140,7 @@ theorem mem_smul_span_singleton [I.IsTwoSided] {m : M} {x : M} :
         ⟨r * s, I.mul_mem_right _ hri, hs ▸ mul_smul r s m⟩)
       fun m1 m2 ⟨y1, hyi1, hy1⟩ ⟨y2, hyi2, hy2⟩ =>
       ⟨y1 + y2, I.add_mem hyi1 hyi2, by rw [add_smul, hy1, hy2]⟩,
-    fun ⟨_, hyi, hy⟩ => hy ▸ smul_mem_smul hyi (subset_span <| Set.mem_singleton m)⟩
+    fun ⟨_, hyi, hy⟩ => hy ▸ smul_mem_smul hyi (subset_span <| Set.mem_singleton_self m)⟩
 
 variable (S : Set R) (T : Set M)
 
@@ -151,7 +148,7 @@ theorem span_smul_span [(Ideal.span S).IsTwoSided] :
     Ideal.span S • span R T = span R (S • T) :=
   le_antisymm (smul_le.mpr fun r hr m hm ↦ by
     revert r
-    refine span_induction (fun m hm r hr ↦ span_induction
+    exact span_induction (fun m hm r hr ↦ span_induction
       (fun r hr ↦ subset_span ⟨r, hr, m, hm, rfl⟩)
       (by rw [zero_smul]; exact zero_mem _)
       (fun _ _ _ _ h₁ h₂ ↦ by rw [add_smul]; exact add_mem h₁ h₂)
@@ -209,15 +206,11 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
 
-open scoped Pointwise
-
 variable {I : Ideal R} {N : Submodule R M}
 
 theorem smul_eq_map₂ : I • N = Submodule.map₂ (LinearMap.lsmul R M) I N :=
   le_antisymm (smul_le.mpr fun _m hm _n ↦ Submodule.apply_mem_map₂ _ hm)
     (map₂_le.mpr fun _m hm _n ↦ smul_mem_smul hm)
-
-variable (S : Set R) (T : Set M)
 
 theorem ideal_span_singleton_smul (r : R) (N : Submodule R M) :
     (Ideal.span {r} : Ideal R) • N = r • N := by
@@ -230,7 +223,7 @@ theorem mem_of_span_eq_top_of_smul_pow_mem (M' : Submodule R M) (s : Set R) (hs 
     (x : M) (H : ∀ r : s, ∃ n : ℕ, ((r : R) ^ n : R) • x ∈ M') : x ∈ M' := by
   choose f hf using H
   apply M'.mem_of_span_top_of_smul_mem _ (Ideal.span_range_pow_eq_top s hs f)
-  rintro ⟨_, r, hr, rfl⟩
+  rintro ⟨-, r, hr, rfl⟩
   exact hf r
 
 open scoped Pointwise in
@@ -349,7 +342,7 @@ theorem iSup_mul {ι : Sort*} (J : ι → Ideal R) (I : Ideal R) :
 variable {I J K}
 
 theorem pow_le_pow_right {m n : ℕ} (h : m ≤ n) : I ^ n ≤ I ^ m := by
-  obtain _ | m := m
+  obtain - | m := m
   · rw [Submodule.pow_zero, one_eq_top]; exact le_top
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Submodule.pow_add _ m.add_one_ne_zero]
@@ -548,7 +541,7 @@ end Semiring
 section MulAndRadical
 
 variable {R : Type u} {ι : Type*} [CommSemiring R]
-variable {I J K L : Ideal R}
+variable {I J : Ideal R}
 
 theorem mul_mem_mul_rev {r s} (hr : r ∈ I) (hs : s ∈ J) : s * r ∈ I * J :=
   mul_comm r s ▸ mul_mem_mul hr hs
@@ -757,7 +750,7 @@ theorem isCoprime_span_singleton_iff (x y : R) :
   simp_rw [isCoprime_iff_codisjoint, codisjoint_iff, eq_top_iff_one, mem_span_singleton_sup,
     mem_span_singleton]
   constructor
-  · rintro ⟨a, _, ⟨b, rfl⟩, e⟩; exact ⟨a, b, mul_comm b y ▸ e⟩
+  · rintro ⟨a, -, ⟨b, rfl⟩, e⟩; exact ⟨a, b, mul_comm b y ▸ e⟩
   · rintro ⟨a, b, e⟩; exact ⟨a, _, ⟨b, rfl⟩, mul_comm y b ▸ e⟩
 
 theorem isCoprime_biInf {J : ι → Ideal R} {s : Finset ι}
@@ -775,7 +768,7 @@ theorem mul_eq_inf_of_isCoprime (coprime : IsCoprime I J) : I * J = I ⊓ J :=
 theorem mul_eq_inf_of_coprime (h : I ⊔ J = ⊤) : I * J = I ⊓ J :=
   mul_eq_inf_of_isCoprime (isCoprime_iff_sup_eq.mpr h)
 
-open Function
+open scoped Function
 theorem prod_eq_iInf_of_pairwise_isCoprime {s : Finset ι} {J : ι → Ideal R}
     (hp : (s : Set ι).Pairwise (IsCoprime on J)) :
     ∏ i ∈ s, J i = ⨅ i ∈ s, J i := by
@@ -953,7 +946,7 @@ theorem radical_eq_sInf (I : Ideal R) : radical I = sInf { J : Ideal R | I ≤ J
                 ⟨n + k, by
                   rw [pow_add, ← hpqrn, ← hcxq, ← hfgrk, ← hdyg, add_mul, mul_add (c * x),
                       mul_assoc c x (d * y), mul_left_comm x, ← mul_assoc]
-                  refine
+                  exact
                     m.add_mem (m.mul_mem_right _ hpm)
                     (m.add_mem (m.mul_mem_left _ hfm) (m.mul_mem_left _ hxym))⟩⟩
     hrm <|
@@ -1047,7 +1040,7 @@ theorem subset_union {R : Type u} [Ring R] {I J K : Ideal R} :
     (I : Set R) ⊆ J ∪ K ↔ I ≤ J ∨ I ≤ K :=
   AddSubgroupClass.subset_union
 
-/-- **Prime avoidance**: if an ideal `I` is contained in a finite union of ideals `f i`, all of
+/-- *Prime avoidance*: if an ideal `I` is contained in a finite union of ideals `f i`, all of
 which are prime except possibly `f a` and `f b`, then `I` is contained in one of them.
 
 Atiyah-Macdonald 1.11, Eisenbud 3.3, Matsumura Ex.1.6. -/
@@ -1201,7 +1194,7 @@ section Total
 
 variable (ι : Type*)
 variable (M : Type*) [AddCommGroup M] {R : Type*} [CommRing R] [Module R M] (I : Ideal R)
-variable (v : ι → M) (hv : Submodule.span R (Set.range v) = ⊤)
+variable (v : ι → M)
 
 /-- A variant of `Finsupp.linearCombination` that takes in vectors valued in `I`. -/
 noncomputable def finsuppTotal : (ι →₀ I) →ₗ[R] M :=
@@ -1319,8 +1312,6 @@ lemma smul_le_span (s : Set R) (I : Ideal R) : s • I ≤ Ideal.span s := by
   simp [← Submodule.set_smul_top_eq_span, smul_le_smul_left]
 
 variable {A B} [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
-
-open Submodule
 
 instance algebraIdeal : Algebra (Ideal R) (Submodule R A) where
   __ := moduleSubmodule

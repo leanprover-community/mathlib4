@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.LocallyConvex.Separation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interior and boundary of a manifold
 
@@ -20,11 +17,11 @@ Define the interior and boundary of a manifold.
 
 ## Main definitions
 
-- **IsInteriorPoint x**: `x ∈ M` is an interior point if, with `φ` being the preferred chart at `x`,
+* *IsInteriorPoint x*: `x ∈ M` is an interior point if, with `φ` being the preferred chart at `x`,
   `φ x` is an interior point of `φ.target`.
-- **IsBoundaryPoint x**: `x ∈ M` is a boundary point if `(extChartAt I x) x ∈ frontier (range I)`.
-- **interior I M** is the **interior** of `M`, the set of its interior points.
-- **boundary I M** is the **boundary** of `M`, the set of its boundary points.
+* *IsBoundaryPoint x*: `x ∈ M` is a boundary point if `(extChartAt I x) x ∈ frontier (range I)`.
+* *interior I M* is the *interior* of `M`, the set of its interior points.
+* *boundary I M* is the *boundary* of `M`, the set of its boundary points.
 
 ## Main results
 
@@ -105,7 +102,7 @@ lies on the boundary of the model space. -/
 def IsBoundaryPoint (x : M) := extChartAt I x x ∈ frontier (range I)
 
 variable (M) in
-/-- The **interior** of a manifold `M` is the set of its interior points. -/
+/-- The *interior* of a manifold `M` is the set of its interior points. -/
 protected def interior : Set M := { x : M | I.IsInteriorPoint x }
 
 lemma isInteriorPoint_iff {x : M} :
@@ -114,7 +111,7 @@ lemma isInteriorPoint_iff {x : M} :
     fun h ↦ OpenPartialHomeomorph.interior_extend_target_subset_interior_range _ h⟩
 
 variable (M) in
-/-- The **boundary** of a manifold `M` is the set of its boundary points. -/
+/-- The *boundary* of a manifold `M` is the set of its boundary points. -/
 protected def boundary : Set M := { x : M | I.IsBoundaryPoint x }
 
 lemma isBoundaryPoint_iff {x : M} : I.IsBoundaryPoint x ↔ extChartAt I x x ∈ frontier (range I) :=
@@ -555,8 +552,6 @@ end prod
 section disjointUnion
 
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
-
-open Topology
 
 lemma interiorPoint_inl (x : M) (hx : I.IsInteriorPoint x) :
     I.IsInteriorPoint (.inl x : M ⊕ M') := by

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The GNS (Gelfand-Naimark-Segal) construction
 
@@ -75,7 +72,7 @@ lemma toPreGNS_ofPreGNS (a : f.PreGNS) : f.toPreGNS (f.ofPreGNS a) = a := rfl
 @[simp]
 lemma ofPreGNS_toPreGNS (a : A) : f.ofPreGNS (f.toPreGNS a) = a := rfl
 
-variable [StarRing A] [StarOrderedRing A] [SelfAdjointDecompose A] [StarModule ℂ A]
+variable [Star A] [StarRing A] [StarOrderedRing A] [SelfAdjointDecompose A] [StarModule ℂ A]
     [IsScalarTower ℂ A A] (f : A →ₚ[ℂ] ℂ)
 
 /--

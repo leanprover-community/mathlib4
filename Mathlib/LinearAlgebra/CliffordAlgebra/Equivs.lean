@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Other constructions isomorphic to Clifford Algebras
 
@@ -68,8 +65,6 @@ open CliffordAlgebra
 
 namespace CliffordAlgebraRing
 
-open scoped ComplexConjugate
-
 variable {R : Type*} [CommRing R]
 
 @[simp]
@@ -88,9 +83,9 @@ instance : CommRing (CliffordAlgebra (0 : QuadraticForm R Unit)) where
 theorem reverse_apply (x : CliffordAlgebra (0 : QuadraticForm R Unit)) :
     x.reverse = x := by
   induction x using CliffordAlgebra.induction with
-  | algebraMap r => exact reverse.commutes _
-  | ι x => rw [ι_eq_zero, LinearMap.zero_apply, reverse.map_zero]
-  | mul x₁ x₂ hx₁ hx₂ => rw [reverse.map_mul, mul_comm, hx₁, hx₂]
+  | algebraMap r => exact reverse_algebraMap _
+  | ι x => rw [ι_eq_zero, zero_apply, reverse.map_zero]
+  | mul x₁ x₂ hx₁ hx₂ => rw [reverse_mul, mul_comm, hx₁, hx₂]
   | add x₁ x₂ hx₁ hx₂ => rw [reverse.map_add, hx₁, hx₂]
 
 @[simp]
@@ -200,9 +195,9 @@ instance : CommRing (CliffordAlgebra Q) where
 /-- `reverse` is a no-op over `CliffordAlgebraComplex.Q`. -/
 theorem reverse_apply (x : CliffordAlgebra Q) : x.reverse = x := by
   induction x using CliffordAlgebra.induction with
-  | algebraMap r => exact reverse.commutes _
+  | algebraMap r => exact reverse_algebraMap _
   | ι x => rw [reverse_ι]
-  | mul x₁ x₂ hx₁ hx₂ => rw [reverse.map_mul, mul_comm, hx₁, hx₂]
+  | mul x₁ x₂ hx₁ hx₂ => rw [reverse_mul, mul_comm, hx₁, hx₂]
   | add x₁ x₂ hx₁ hx₂ => rw [reverse.map_add, hx₁, hx₂]
 
 @[simp]
@@ -222,8 +217,6 @@ end CliffordAlgebraComplex
 namespace CliffordAlgebraQuaternion
 
 open scoped Quaternion
-
-open QuaternionAlgebra
 
 variable {R : Type*} [CommRing R] (c₁ c₂ : R)
 
@@ -331,8 +324,6 @@ end CliffordAlgebraQuaternion
 
 namespace CliffordAlgebraDualNumber
 
-open scoped DualNumber
-
 open DualNumber TrivSqZeroExt
 
 variable {R : Type*} [CommRing R]
@@ -341,29 +332,25 @@ theorem ι_mul_ι (r₁ r₂) : ι (0 : QuadraticForm R R) r₁ * ι (0 : Quadra
   rw [← mul_one r₁, ← mul_one r₂, ← smul_eq_mul r₁, ← smul_eq_mul r₂, map_smul, map_smul,
     smul_mul_smul_comm, ι_sq_scalar, zero_apply, map_zero, smul_zero]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The clifford algebra over a 1-dimensional vector space with 0 quadratic form is isomorphic to
 the dual numbers. -/
 protected def equiv : CliffordAlgebra (0 : QuadraticForm R R) ≃ₐ[R] R[ε] :=
   AlgEquiv.ofAlgHom
-    (CliffordAlgebra.lift (0 : QuadraticForm R R) ⟨inrHom R _, fun m => inr_mul_inr _ m m⟩)
+    (CliffordAlgebra.lift (0 : QuadraticForm R R) ⟨inrHom R _, fun m => by simp⟩)
     (DualNumber.lift ⟨
       (Algebra.ofId _ _, ι (R := R) _ 1),
       ι_mul_ι (1 : R) 1,
       fun _ => (Algebra.commutes _ _).symm⟩)
     (by ext : 1; simp) (by ext : 2; simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem equiv_ι (r : R) : CliffordAlgebraDualNumber.equiv (ι (R := R) _ r) = r • ε := by
   dsimp [CliffordAlgebraDualNumber.equiv, AlgEquiv.ofAlgHom]
   exact (lift_ι_apply _ _ r).trans (inr_eq_smul_eps _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem equiv_symm_eps :
     CliffordAlgebraDualNumber.equiv.symm (eps : R[ε]) = ι (0 : QuadraticForm R R) 1 := by
-  dsimp [CliffordAlgebraDualNumber.equiv, AlgEquiv.ofAlgHom]
-  exact DualNumber.lift_apply_eps _
+  simp [AlgEquiv.symm_apply_eq]
 
 end CliffordAlgebraDualNumber

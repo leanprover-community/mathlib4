@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Invertible.Defs
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The category of groups in a Cartesian monoidal category
@@ -465,7 +462,7 @@ noncomputable instance : HasZeroMorphisms (Grp C) where
 
 /-! ## `Grp C` is cartesian-monoidal -/
 
-variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
+variable [BraidedCategory C] {G H₁ H₂ : Grp C}
 
 @[to_additive (attr := simps! tensorObj_X tensorHom_hom)]
 instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Grp C) where
@@ -590,8 +587,6 @@ scoped[CategoryTheory.Obj] attribute [instance] CategoryTheory.Functor.grpObjObj
 
 @[to_additive (attr := reassoc, simp) neg_def]
 lemma obj.ι_def {G : C} [GrpObj G] : ι[F.obj G] = F.map ι := rfl
-
-open Monoidal
 
 variable (F) in
 /-- A finite-product-preserving functor takes group objects to group objects. -/

@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Polynomial.Inductions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Laurent polynomials
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the
@@ -92,7 +89,7 @@ abbrev LaurentPolynomial (R : Type*) [Semiring R] :=
 @[nolint docBlame]
 scoped[LaurentPolynomial] notation:9000 R "[T;T⁻¹]" => LaurentPolynomial R
 
-open LaurentPolynomial
+open scoped LaurentPolynomial
 
 @[ext]
 theorem LaurentPolynomial.ext [Semiring R] {p q : R[T;T⁻¹]} (h : ∀ a, p.coeff a = q.coeff a) :
@@ -645,8 +642,8 @@ end SMulWithZero
 
 section MulActionWithZero
 
-variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S] (f g : R[T;T⁻¹])
-  (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [MulActionWithZero R S] [Monoid S]
+  (x : Sˣ)
 
 @[simp]
 theorem smeval_T_pow (n : ℤ) (x : Sˣ) : (T n : R[T;T⁻¹]).smeval x = (x ^ n).val := by
@@ -660,7 +657,7 @@ end MulActionWithZero
 
 section Module
 
-variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x y : Sˣ)
+variable [Semiring R] [AddCommMonoid S] [Module R S] [Monoid S] (f g : R[T;T⁻¹]) (x : Sˣ)
 
 @[simp]
 theorem smeval_add : (f + g).smeval x = f.smeval x + g.smeval x := by

@@ -11,9 +11,6 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.Algebra.Indicator
 import Mathlib.Topology.Separation.DisjointCover
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform approximation by products
 
@@ -23,8 +20,6 @@ sums of functions of the form `f x * g y`.
 -/
 
 public section
-
-open UniformSpace
 
 open scoped Uniformity
 

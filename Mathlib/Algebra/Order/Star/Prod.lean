@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of star-ordered rings
 -/
@@ -22,7 +19,7 @@ variable {α β : Type*}
 open AddSubmonoid in
 instance Prod.instStarOrderedRing
     [NonUnitalSemiring α] [NonUnitalSemiring β] [PartialOrder α] [PartialOrder β]
-    [StarRing α] [StarRing β] [StarOrderedRing α] [StarOrderedRing β] :
+    [Star α] [StarRing α] [Star β] [StarRing β] [StarOrderedRing α] [StarOrderedRing β] :
     StarOrderedRing (α × β) where
   le_iff := Prod.forall.2 fun xa xy => Prod.forall.2 fun ya yb => by
     have :

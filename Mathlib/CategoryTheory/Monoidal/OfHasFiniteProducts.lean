@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The natural monoidal structure on any category with finite (co)products.
 
@@ -37,7 +34,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-variable (C : Type u) [Category.{v} C] {X Y : C}
+variable (C : Type u) [Category.{v} C]
 
 open CategoryTheory.Limits
 

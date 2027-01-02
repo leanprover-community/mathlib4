@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The vector bundle of continuous alternating multilinear maps
 
@@ -32,7 +29,6 @@ norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `Vecto
 noncomputable section
 
 open Bundle Set Topology
-open scoped Bundle
 
 /-!
 ## Continuous alternating map between fibers written in coordinates

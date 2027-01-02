@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trace of a matrix
 
@@ -25,8 +22,6 @@ matrix, trace, diagonal
 -/
 
 @[expose] public section
-
-open Matrix
 
 namespace Matrix
 
@@ -46,7 +41,7 @@ def trace (A : Matrix n n R) : R :=
 
 @[simp] lemma trace_diagonal {o} [Fintype o] [DecidableEq o] (d : o → R) :
     trace (diagonal d) = ∑ i, d i := by
-  simp only [trace, diag_apply, diagonal_apply_eq]
+  simp [trace]
 
 variable (n R)
 
@@ -73,7 +68,8 @@ theorem trace_transpose (A : Matrix n n R) : trace Aᵀ = trace A :=
   rfl
 
 @[simp]
-theorem trace_conjTranspose [StarAddMonoid R] (A : Matrix n n R) : trace Aᴴ = star (trace A) :=
+theorem trace_conjTranspose [Star R] [StarAddMonoid R] (A : Matrix n n R) :
+    trace Aᴴ = star (trace A) :=
   (star_sum _ _).symm
 
 variable (n α R)
@@ -92,7 +88,7 @@ def traceLinearMap [Semiring α] [Module α R] : Matrix n n R →ₗ[α] R where
   map_add' := trace_add
   map_smul' := trace_smul
 
-variable {n α R}
+variable {n R}
 
 @[simp]
 theorem trace_list_sum (l : List (Matrix n n R)) : trace l.sum = (l.map trace).sum :=

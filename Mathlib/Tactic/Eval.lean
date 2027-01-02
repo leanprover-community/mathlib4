@@ -8,9 +8,6 @@ module
 public meta import Qq.Macro
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `eval%` term elaborator
 
@@ -20,7 +17,8 @@ in the interpreter, and interpolates it into the expression.
 
 public meta section
 
-open Qq Lean Elab Term
+open Lean
+open scoped Qq
 
 namespace Mathlib.Meta
 

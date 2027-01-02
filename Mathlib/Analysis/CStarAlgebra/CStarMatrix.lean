@@ -11,9 +11,6 @@ public import Mathlib.Topology.UniformSpace.Matrix
 
 import Mathlib.Analysis.Matrix.Normed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices with entries in a C⋆-algebra
 
@@ -23,10 +20,10 @@ it the operator norm, and this norm makes `CStarMatrix n n A` a C⋆-algebra.
 
 ## Main declarations
 
-+ `CStarMatrix m n A`: the type copy
-+ `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
+* `CStarMatrix m n A`: the type copy
+* `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
     form a non-unital C⋆-algebra
-+ `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
+* `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
     unital C⋆-algebra
 
 ## Implementation notes
@@ -40,8 +37,7 @@ below for more details.
 
 @[expose] public section
 
-open scoped ComplexOrder Topology Uniformity Bornology Matrix NNReal InnerProductSpace
-  WithCStarModule
+open scoped Uniformity Matrix NNReal InnerProductSpace WithCStarModule
 
 /-- Type copy `Matrix m n A` meant for matrices with entries in a C⋆-algebra. This is
 a C⋆-algebra when `m = n`. -/
@@ -113,7 +109,7 @@ instance instStar [Star A] : Star (CStarMatrix n n A) where
 
 lemma star_eq_conjTranspose [Star A] {M : CStarMatrix n n A} : star M = M.conjTranspose := rfl
 
-instance instInvolutiveStar [InvolutiveStar A] : InvolutiveStar (CStarMatrix n n A) where
+instance instInvolutiveStar [Star A] [InvolutiveStar A] : InvolutiveStar (CStarMatrix n n A) where
   star_involutive := star_involutive (R := Matrix n n A)
 
 instance instInhabited [Inhabited A] : Inhabited (CStarMatrix m n A) :=
@@ -215,8 +211,12 @@ theorem zero_apply [Zero A] (i : m) (j : n) : (0 : CStarMatrix m n A) i j = 0 :=
     (-M) i j = -(M i j) := rfl
 
 @[simp]
-theorem conjTranspose_zero [AddMonoid A] [StarAddMonoid A] :
+theorem conjTranspose_zero [AddMonoid A] [Star A] [StarAddMonoid A] :
     conjTranspose (0 : CStarMatrix m n A) = 0 := by ext; simp
+
+@[simp]
+protected theorem map_zero_right [Zero B] (M : CStarMatrix m n A) : M.map (0 : A → B) = 0 := by
+  ext; simp
 
 /-! simp-normal form pulls `of` to the outside, to match the `Matrix` API. -/
 
@@ -242,7 +242,8 @@ theorem star_apply_of_isSelfAdjoint [Star A] {f : CStarMatrix n n A} (hf : IsSel
     {i j : n} : star (f i j) = f j i := by
   rw [← star_apply, IsSelfAdjoint.star_eq hf]
 
-instance instStarAddMonoid [AddMonoid A] [StarAddMonoid A] : StarAddMonoid (CStarMatrix n n A) where
+instance instStarAddMonoid [AddMonoid A] [Star A] [StarAddMonoid A] :
+    StarAddMonoid (CStarMatrix n n A) where
   star_add := star_add (R := Matrix n n A)
 
 instance instStarModule [Star R] [Star A] [SMul R A] [StarModule R A] :
@@ -260,6 +261,18 @@ def mapₗ [Semiring R] [Semiring S] {σ : R →+* S} [AddCommMonoid A] [AddComm
   toFun := fun M => M.map f
   map_add' M N := by ext; simp
   map_smul' r M := by ext; simp
+
+@[simp]
+protected theorem map_add [Add B] {M : CStarMatrix m n A} {f g : A → B} :
+    M.map (f + g) = M.map f + M.map g := by ext; simp
+
+@[simp]
+protected theorem map_sub [Sub B] {M : CStarMatrix m n A} {f g : A → B} :
+    M.map (f - g) = M.map f - M.map g := by ext; simp
+
+@[simp]
+protected theorem map_smul [SMul R B] {M : CStarMatrix m n A} {r : R} {f : A → B} :
+    M.map (r • f) = r • M.map f := by ext; simp
 
 section decidable
 
@@ -376,21 +389,21 @@ def ofMatrixRingEquiv [Fintype n] [AddCommMonoid A] [Mul A] :
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl }
 
-instance instStarRing [Fintype n] [NonUnitalSemiring A] [StarRing A] :
+instance instStarRing [Fintype n] [NonUnitalSemiring A] [Star A] [StarRing A] :
     StarRing (CStarMatrix n n A) := inferInstanceAs <| StarRing (Matrix n n A)
 
 instance instAlgebra [Fintype n] [DecidableEq n] [CommSemiring R] [Semiring A] [Algebra R A] :
     Algebra R (CStarMatrix n n A) := inferInstanceAs <| Algebra R (Matrix n n A)
 
 /-- `ofMatrix` bundled as a star algebra equivalence. -/
-def ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [NonUnitalNonAssocSemiring A] [StarRing A] :
+def ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [NonUnitalNonAssocSemiring A] [Star A] :
     Matrix n n A ≃⋆ₐ[ℂ] CStarMatrix n n A :=
   { ofMatrixRingEquiv with
     map_star' := fun _ => rfl
     map_smul' := fun _ _ => rfl }
 
 lemma ofMatrix_eq_ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [NonUnitalNonAssocSemiring A]
-    [StarRing A] :
+    [Star A] :
     (ofMatrix : Matrix n n A → CStarMatrix n n A)
       = (ofMatrixStarAlgEquiv : Matrix n n A → CStarMatrix n n A) := rfl
 

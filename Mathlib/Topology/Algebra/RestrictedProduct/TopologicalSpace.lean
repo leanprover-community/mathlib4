@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.Topology.Algebra.Group.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Restricted products of topological spaces, topological groups and rings
 
@@ -64,7 +61,7 @@ and that the topology for a general `𝓕` is indeed the expected inductive limi
   `Πʳ i, [R i, A i]_[𝓟 S] → Πʳ i, [R i, A i]_[𝓕]`, where `𝓕 ≤ 𝓟 S`.
 * `RestrictedProduct.continuous_dom`: a map from `Πʳ i, [R i, A i]_[𝓕]` is continuous
   _if and only if_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]` (with `𝓕 ≤ 𝓟 s`) is continuous.
-  * `RestrictedProduct.continuous_dom_prod_left`: assume that each `A i` is an **open** subset of
+  * `RestrictedProduct.continuous_dom_prod_left`: assume that each `A i` is an *open* subset of
     `R i`. Then, for any topological space `Y`, a map from `Y × Πʳ i, [R i, A i]` is continuous
     _if and only if_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite)
     is continuous.
@@ -105,9 +102,7 @@ variable (R : ι → Type*) (A : (i : ι) → Set (R i))
 
 namespace RestrictedProduct
 
-open scoped RestrictedProduct
-
-variable {𝓕 𝓖 : Filter ι}
+variable {𝓕 : Filter ι}
 
 section Topology
 /-!
@@ -145,7 +140,7 @@ these instances to principal and cofinite filters if necessary.
 ### Definition of the topology
 -/
 
-variable {R A R' A'}
+variable {R A}
 variable {𝓕 : Filter ι}
 variable [∀ i, TopologicalSpace (R i)]
 
@@ -301,7 +296,7 @@ theorem topologicalSpace_eq_iSup :
       .coinduced (inclusion R A hS) (topologicalSpace R A (𝓟 S)) := by
   simp_rw [topologicalSpace_eq_of_principal, topologicalSpace]
 
-/-- The **universal property** of the topology on the restricted product: a map from
+/-- The *universal property* of the topology on the restricted product: a map from
 `Πʳ i, [R i, A i]_[𝓕]` is continuous _iff_ its restriction to each `Πʳ i, [R i, A i]_[𝓟 s]`
 (with `𝓕 ≤ 𝓟 s`) is continuous.
 
@@ -333,14 +328,14 @@ section cofinite
 
 The classical restricted product, associated to the cofinite filter, satisfies more topological
 properties when each `A i` is an open subset of `R i`. The key fact is that each
-`Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) then embeds **as an open subset** in
+`Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) then embeds *as an open subset* in
 `Πʳ i, [R i, A i]`.
 
 This allows us to prove a "universal property with parameters", expressing that for any
 arbitrary topological space `X` (of "parameters"), the product `X × Πʳ i, [R i, A i]`
 is still the inductive limit of the `X × Πʳ i, [R i, A i]_[𝓟 S]` for `S` cofinite.
 
-This fact, which is **not true** for a general inductive limit, will allow us to prove continuity
+This fact, which is *not true* for a general inductive limit, will allow us to prove continuity
 of functions of two variables (e.g algebraic operations), which would otherwise be inaccessible.
 -/
 
@@ -429,7 +424,7 @@ instance [hAopen : Fact (∀ i, IsOpen (A i))] [∀ i, WeaklyLocallyCompactSpace
     .of_forall fun _ ↦ isCompact_iff_compactSpace.mpr inferInstance
 
 include hAopen in
-/-- The **universal property with parameters** of the topology on the restricted product:
+/-- The *universal property with parameters* of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `(Πʳ i, [R i, A i]) × Y` is continuous
 _iff_ its restriction to each `(Πʳ i, [R i, A i]_[𝓟 S]) × Y` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -450,7 +445,7 @@ theorem continuous_dom_prod_right {X Y : Type*} [TopologicalSpace X] [Topologica
 
 -- TODO: get from the previous one instead of copy-pasting
 include hAopen in
-/-- The **universal property with parameters** of the topology on the restricted product:
+/-- The *universal property with parameters* of the topology on the restricted product:
 for any topological space `Y` of "parameters", a map from `Y × Πʳ i, [R i, A i]` is continuous
 _iff_ its restriction to each `Y × Πʳ i, [R i, A i]_[𝓟 S]` (with `S` cofinite) is continuous. -/
 theorem continuous_dom_prod_left {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]

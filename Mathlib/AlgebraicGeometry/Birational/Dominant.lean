@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dominant rational maps
 
@@ -25,8 +22,6 @@ This file defines `RationalMap.IsDominant` and establishes its connection to
 public section
 
 universe u
-
-open CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -64,6 +59,13 @@ lemma isDominant_hom_iff_of_equiv (f g : X.PartialMap Y) (h : f.equiv g) :
   have e₂ := isDominant_hom_iff_isDominant_restrict_hom g W hW hWr
   dsimp only [restrict_domain, restrict_hom] at ⊢ e₁ e₂ h
   rw [e₁, h, ← e₂]
+
+/-- The preimage of a nonempty open under a dominant partial map is dense. -/
+lemma dense_ι_domain_image_preimage_hom [PreirreducibleSpace X] (f : X.PartialMap Y)
+    [IsDominant f.hom] {V : Y.Opens} (hV : (V : Set Y).Nonempty) :
+    Dense (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V : Set X) := by
+  apply (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V).is_open'.dense
+  simpa [← Set.nonempty_preimage_iff] using f.hom.denseRange.inter_open_nonempty _ V.is_open' hV
 
 end PartialMap
 

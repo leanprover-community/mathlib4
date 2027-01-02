@@ -12,9 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.PolynomialExp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinitely smooth transition function
 
@@ -32,7 +29,7 @@ cannot have:
 noncomputable section
 
 open scoped Topology
-open Polynomial Real Filter Set Function
+open Polynomial Real Filter Set
 
 /-- `expNegInvGlue` is the real function given by `x ↦ exp (-1/x)` for `x > 0` and `0`
 for `x ≤ 0`. It is a basic building block to construct smooth partitions of unity. Its main property

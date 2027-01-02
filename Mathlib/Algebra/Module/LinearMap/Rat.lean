@@ -9,16 +9,11 @@ module
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Module.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reinterpret an additive homomorphism as a `ℚ`-linear map.
 -/
 
 @[expose] public section
-
-open Function
 
 variable {M M₂ : Type*}
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Face.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The face lattice of a pointed cone
 
@@ -46,7 +43,7 @@ structure Face (C : PointedCone R M) extends PointedCone R M where
 
 namespace Face
 
-variable {C C₁ C₂ : PointedCone R M} {F F₁ F₂ : Face C}
+variable {C : PointedCone R M} {F F₁ F₂ : Face C}
 
 -- TODO: This would not be required if Lean allowed us to write:
 -- `structure Face (C : PointedCone R M) extends toPointedCone : PointedCone R M where`

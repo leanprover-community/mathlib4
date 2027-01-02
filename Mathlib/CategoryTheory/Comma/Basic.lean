@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Products.Unitor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comma categories
 
@@ -188,7 +185,7 @@ end
 
 section
 
-variable {L₁ L₂ L₃ : A ⥤ T} {R₁ R₂ R₃ : B ⥤ T}
+variable {L₁ L₂ L₃ : A ⥤ T} {R₁ : B ⥤ T}
 
 /-- Extract the isomorphism between the left objects from an isomorphism in the comma category. -/
 @[to_dual (attr := simps!)

@@ -5,13 +5,7 @@ Authors: Amelia Livingston
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Long exact sequence in group cohomology
@@ -186,8 +180,8 @@ theorem δ₁_apply
         ⟨cochainsMap_f_2_comp_cochainsIso₂ (MonoidHom.id G) X.f⟩).w) x g)
 
 /-- `S.map (cochainsFunctor k G)` is short exact in each degree. -/
-lemma map_cochainsFunctor_eval_shortExact (n : ℕ) :
-    ShortExact (X.map <| cochainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat k) (.up ℕ) n) :=
+lemma map_cochainsFunctor_eval_shortExact (n : ℕ) : ShortExact
+    (X.map <| cochainsFunctor k G ⋙ HomologicalComplex.eval (ModuleCat.{u} k) (.up ℕ) n) :=
   (map_cochainsFunctor_shortExact hX).map_of_exact (HomologicalComplex.eval ..)
 
 omit hX in

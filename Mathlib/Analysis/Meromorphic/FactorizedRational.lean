@@ -10,8 +10,7 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.FiniteSupport.Basic
 
 /-!
 # Factorized Rational Functions
@@ -69,7 +68,6 @@ lemma mulSupport (d : 𝕜 → ℤ) :
     use u
     simp_all [zero_zpow_eq_one₀]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 Helper Lemma: If the support of `d` is finite, then evaluation of functions commutes with finprod,
 and the function `factorizedRational d` equals `fun x ↦ ∏ᶠ u, (x - u) ^ d u`.
@@ -77,13 +75,7 @@ and the function `factorizedRational d` equals `fun x ↦ ∏ᶠ u, (x - u) ^ d 
 lemma finprod_eq_fun {d : 𝕜 → ℤ} (h : d.HasFiniteSupport) :
     factorizedRational d = fun x ↦ ∏ᶠ u, (x - u) ^ d u := by
   ext x
-  rw [factorizedRational, finprod_eq_prod_of_mulSupport_subset (s := h.toFinset),
-    finprod_eq_prod_of_mulSupport_subset (s := h.toFinset)]
-  · simp
-  · intro u
-    contrapose
-    simp_all
-  · simp [mulSupport d]
+  exact map_finprod (Pi.evalMonoidHom (fun _ : 𝕜 ↦ 𝕜) x) (by fun_prop)
 
 /--
 If the support of `d` is infinite, then the factorized rational function associated with `d` is the
@@ -107,19 +99,23 @@ theorem analyticAt {d : 𝕜 → ℤ} {x : 𝕜} (h : 0 ≤ d x) :
     rwa [sub_ne_zero]
 
 /--
+A factorized rational function vanishes at `x` if and only if `d` has finite support and the
+exponent `d x` is nonzero.
+-/
+theorem eq_zero_iff {d : 𝕜 → ℤ} {x : 𝕜} :
+    factorizedRational d x = 0 ↔ d.HasFiniteSupport ∧ d x ≠ 0 := by
+  by_cases h : d.HasFiniteSupport
+  · rw [finprod_eq_fun h, finprod_eq_zero_iff (by fun_prop)]
+    simp [sub_eq_zero, h]
+  · simp [eq_one_of_not_hasFiniteSupport, h]
+
+/--
 Factorized rational functions are non-zero wherever the exponent is zero.
 -/
 theorem ne_zero {d : 𝕜 → ℤ} {x : 𝕜} (h : d x = 0) :
     factorizedRational d x ≠ 0 := by
-  unfold factorizedRational
-  by_cases h₁ : (fun u ↦ (· - u) ^ d u).HasFiniteMulSupport
-  · rw [finprod_eq_prod _ h₁, Finset.prod_apply, Finset.prod_ne_zero_iff]
-    intro z hz
-    simp only [Pi.pow_apply, ne_eq]
-    by_cases h₂ : x = z <;> simp_all [zpow_ne_zero, sub_ne_zero]
-  · simp [finprod_of_infinite_mulSupport h₁]
+  simp [eq_zero_iff, h]
 
-set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
 /--
 Helper Lemma for Computations: Extract one factor out of a factorized rational function.
@@ -127,6 +123,7 @@ Helper Lemma for Computations: Extract one factor out of a factorized rational f
 lemma extractFactor {d : 𝕜 → ℤ} (u₀ : 𝕜) (hd : d.HasFiniteSupport) :
     factorizedRational d = ((· - u₀) ^ d u₀) * factorizedRational (update d u₀ 0) := by
   unfold factorizedRational
+  unfold HasFiniteSupport at hd
   by_cases h₁d : d u₀ = 0
   · simp [← eq_update_self_iff.2 h₁d, h₁d]
   · have : (fun u ↦ (fun x ↦ x - u) ^ d u).mulSupport ⊆ hd.toFinset := by
@@ -209,11 +206,55 @@ theorem meromorphicOrderAt_ne_top {z : 𝕜} (d : 𝕜 → ℤ) :
 /--
 If `D` is a divisor, then the divisor of the factorized rational function equals `D`.
 -/
-theorem divisor {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
+theorem divisor_eq {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
     MeromorphicOn.divisor (factorizedRational D) U = D := by
   ext z
   by_cases hz : z ∈ U
   <;> simp [(meromorphicNFOn D U).meromorphicOn, hz, meromorphicOrderAt_eq D hD]
+
+@[deprecated (since := "2026-12-25")]
+protected alias divisor := divisor_eq
+
+/--
+Formula for the logarithmic derivative of a factorized rational function at a point `x`
+outside the support of `d`.
+It is equal to the sum of `d y / (x - y)` over all `y` in the support of `d`.
+
+This version takes `s : Finset 𝕜` and uses the sum over `s` in the RHS.
+See `logDeriv_eq_finsum` for a version using `finsum`.
+-/
+theorem logDeriv_eq_sum {d : 𝕜 → ℤ} {s : Finset 𝕜} {x : 𝕜} (hx : d x = 0) (hs : d.support ⊆ s) :
+    logDeriv (factorizedRational d) x = ∑ y ∈ s, d y / (x - y) := by
+  rw [factorizedRational, finprod_eq_prod_of_mulSupport_subset (s := s),
+    logDeriv_prod (f := fun y ↦ ((· - y) ^ d y)), Finset.sum_congr rfl]
+  · intro y hy
+    rw [Pi.pow_def, logDeriv_fun_zpow (by fun_prop)]
+    simp [logDeriv, div_eq_mul_inv]
+  · simp [sub_eq_zero, hx]
+  · refine fun y hy ↦ .zpow (by fun_prop) ?_
+    rcases eq_or_ne x y with rfl | hne
+    · simp [hx]
+    · simp [hne, sub_eq_zero]
+  · simp_all [mulSupport]
+
+/--
+Formula for the logarithmic derivative of a factorized rational function at a point `x`
+outside the support of `d`.
+It is equal to the sum of `d y / (x - y)` over all `y` in the support of `d`.
+
+This is a `finsum` version. See also `FactorizedRational.logDeriv_eq_sum`
+for a version with a sum over a `Finset` in the RHS.
+-/
+theorem logDeriv_eq_finsum [CharZero 𝕜] {d : 𝕜 → ℤ} {x : 𝕜} (hx : d x = 0) :
+    logDeriv (factorizedRational d) x = ∑ᶠ y, d y / (x - y) := by
+  by_cases hd : d.support.Finite
+  · rw [logDeriv_eq_sum hx hd.coe_toFinset.ge, finsum_eq_sum_of_support_subset]
+    simp +contextual [subset_def]
+  · rw [factorizedRational, finprod_of_infinite_mulSupport, Pi.one_def, logDeriv_const,
+      finsum_of_infinite_support, Pi.zero_apply]
+    · refine Infinite.mono ?_ hd
+      simp +contextual [sub_eq_zero, not_imp_not, hx]
+    · rwa [mulSupport]
 
 open scoped Classical in
 private lemma mulSupport_update {d : 𝕜 → ℤ} {x : 𝕜}
@@ -285,7 +326,7 @@ theorem log_norm_meromorphicTrailingCoeffAt {d : 𝕜 → ℤ} {x : 𝕜} (h : d
     by_cases h : x = y
     · rw [h]
       simp_all
-    · simp_all [zpow_ne_zero, sub_ne_zero]
+    · simp_all [sub_ne_zero]
   rw [norm_prod, log_prod this]
   have : (fun u ↦ (d u) * log ‖x - u‖).support ⊆ h.toFinset := by
     intro u
@@ -385,8 +426,8 @@ zeros such that `f` is equivalent, modulo equality on codiscrete sets, to the pr
 factorized rational function associated with the divisor of `f`.
 -/
 theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicOn f U)
-    (h₂f : ∀ u : U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
-    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u : U, g u ≠ 0) ∧
+    (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
+    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
       f =ᶠ[codiscreteWithin U] factorizedRational (divisor f U) • g := by
   -- Take `g` as the inverse of the Laurent polynomial defined below, converted to a meromorphic
   -- function in normal form. Then check all the properties.
@@ -397,18 +438,18 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
   refine ⟨g, ?_, ?_, ?_⟩
   · -- AnalyticOnNhd 𝕜 g U
     rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_of_toMeromorphicNFOn (hφ.inv.smul h₁f),
-      divisor_smul hφ.inv h₁f _ (fun z hz ↦ h₂f ⟨z, hz⟩), divisor_inv,
-      Function.FactorizedRational.divisor h₃f, neg_add_cancel]
+      divisor_smul hφ.inv h₁f _ h₂f, divisor_inv,
+      divisor_eq h₃f, neg_add_cancel]
     intro z hz
     simpa [meromorphicOrderAt_inv] using meromorphicOrderAt_ne_top (divisor f U)
-  · -- ∀ (u : ↑U), g ↑u ≠ 0
-    intro ⟨u, hu⟩
+  · -- ∀ u ∈ U, g ↑u ≠ 0
+    intro u hu
     rw [← (hg hu).meromorphicOrderAt_eq_zero_iff, ← meromorphicOrderAt_congr
         (toMeromorphicNFOn_eq_self_on_nhdsNE (hφ.inv.smul h₁f) hu).symm,
       meromorphicOrderAt_smul (hφ u hu).inv (h₁f u hu), meromorphicOrderAt_inv,
       meromorphicOrderAt_eq _ h₃f]
     simp only [h₁f, hu, divisor_apply]
-    lift meromorphicOrderAt f u to ℤ using (h₂f ⟨u, hu⟩) with n hn
+    lift meromorphicOrderAt f u to ℤ using h₂f u hu with n hn
     rw [WithTop.untop₀_coe, ← WithTop.LinearOrderedAddCommGroup.coe_neg, ← WithTop.coe_add]
     simp
   · -- f =ᶠ[codiscreteWithin U] factorizedRational (divisor f U) • g
@@ -430,19 +471,19 @@ See `MeromorphicOn.extract_zeros_poles_log` for a variant where the first summan
 sum of logarithms.
 -/
 theorem MeromorphicOn.log_norm_extract_zeros_poles {f g : 𝕜 → E}
-    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u : U, g u ≠ 0)
+    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u ∈ U, g u ≠ 0)
     (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] (log ‖factorizedRational D ·‖) + (log ‖g ·‖) := by
   filter_upwards [h, D.eq_zero_codiscreteWithin, self_mem_codiscreteWithin U] with z hz h₂z h₃z
   simp [hz, norm_smul, log_mul (norm_ne_zero_iff.2 (FactorizedRational.ne_zero h₂z))
-    (norm_ne_zero_iff.2 (hg ⟨z, h₃z⟩))]
+    (norm_ne_zero_iff.2 (hg z h₃z))]
 
 /--
 In the setting of `MeromorphicOn.extract_zeros_poles`, the function `log ‖f‖` is equivalent, modulo
 equality on codiscrete subsets, to `∑ᶠ u, (divisor f U u * log ‖· - u‖) + log ‖g ·‖`.
 -/
 theorem MeromorphicOn.extract_zeros_poles_log {f g : 𝕜 → E} {D : Function.locallyFinsuppWithin U ℤ}
-    (hg : ∀ u : U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
+    (hg : ∀ u ∈ U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] ∑ᶠ u, (D u * log ‖· - u‖) + (log ‖g ·‖) :=
   (log_norm_extract_zeros_poles hg h).trans
     ((log_norm_eventuallyEq_codiscreteWithin D).add .rfl)

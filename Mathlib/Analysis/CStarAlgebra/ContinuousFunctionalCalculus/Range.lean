@@ -8,10 +8,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
 import Mathlib.Algebra.Order.Monoid.Submonoid
-import Mathlib.Topology.ContinuousMap.ContinuousSqrt
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Range of the continuous functional calculus
 
@@ -35,15 +31,12 @@ consequences thereof.
 
 public section
 
-open Topology
-
-open scoped CStarAlgebra
-
 section Unital
 
 section RCLike
 
-variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [Ring A] [StarRing A] [Algebra 𝕜 A]
+variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [Ring A] [Star A] [StarRing A]
+  [Algebra 𝕜 A]
 variable [TopologicalSpace A] [StarModule 𝕜 A]
 
 open StarAlgebra
@@ -58,7 +51,7 @@ theorem range_cfcHom {a : A} (ha : p a) :
     (cfcHom ha (R := 𝕜)).range = elemental 𝕜 a := by
   rw [StarAlgHom.range_eq_map_top, ← ContinuousMap.elemental_id_eq_top, StarAlgebra.elemental,
     ← StarSubalgebra.topologicalClosure_map _ _ (cfcHom_isClosedEmbedding ha (R := 𝕜)).isClosedMap
-      (cfcHom_continuous ha), StarAlgHom.map_adjoin]
+      (cfcHom_continuous ha), map_adjoin]
   congr
   simp
 
@@ -75,7 +68,7 @@ theorem range_cfcHom_le {a : A} (ha : p a) :
     (cfcHom ha (R := 𝕜)).range ≤ elemental 𝕜 a := by
   grw [StarAlgHom.range_eq_map_top, ← ContinuousMap.elemental_id_eq_top, StarAlgebra.elemental,
     StarSubalgebra.map_topologicalClosure_le _ _ (cfcHom_continuous ha (R := 𝕜)),
-    StarAlgHom.map_adjoin]
+    map_adjoin]
   simp [cfcHom_id ha, elemental]
 
 lemma range_cfc_subset {a : A} (ha : p a) : Set.range (cfc (R := 𝕜) · a) ⊆ elemental 𝕜 a := by
@@ -104,7 +97,7 @@ lemma cfc_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S A]
 end RCLike
 
 open scoped NNReal
-variable {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
+variable {A : Type*} [Ring A] [Star A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
 variable [IsTopologicalRing A]
 variable [T2Space A] [PartialOrder A] [StarOrderedRing A]
 
@@ -135,7 +128,7 @@ lemma range_cfc_nnreal
   apply subset_antisymm (range_cfc_nnreal_subset a ha)
   rw [range_cfc_nnreal_eq_image_cfc_real a ha, Set.ofPred_and, SetLike.setOfPred_mem_eq,
     ← range_cfc _ ha.isSelfAdjoint, Set.inter_comm, ← Set.image_preimage_eq_inter_range]
-  rintro _ ⟨f, hf, rfl⟩
+  rintro - ⟨f, hf, rfl⟩
   exact cfc_cases _ a f ⟨0, by simp, by simp⟩ fun hf' ha' ↦
     ⟨f, (cfc_nonneg_iff f a hf' ha').mp (by simpa), by simp [cfc_apply f a ha' hf']⟩
 
@@ -156,7 +149,7 @@ section NonUnital
 
 section RCLike
 
-variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [StarRing A]
+variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [Star A] [StarRing A]
 variable [Module 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [TopologicalSpace A]
 variable [ContinuousConstSMul 𝕜 A] [StarModule 𝕜 A] [IsTopologicalRing A] [ContinuousStar A]
 
@@ -172,7 +165,7 @@ theorem range_cfcₙHom {a : A} (ha : p a) :
   rw [← NonUnitalStarAlgebra.map_top, ← ContinuousMapZero.elemental_eq_top,
     NonUnitalStarAlgebra.elemental, ← NonUnitalStarSubalgebra.topologicalClosure_map _
     (cfcₙHom_isClosedEmbedding ha (R := 𝕜)).isClosedMap (cfcₙHom_continuous ha),
-    NonUnitalStarAlgHom.map_adjoin]
+    map_adjoin]
   congr
   simp
 
@@ -189,7 +182,7 @@ theorem range_cfcₙHom_le {a : A} (ha : p a) :
   grw [← NonUnitalStarAlgebra.map_top, ← ContinuousMapZero.elemental_eq_top,
     NonUnitalStarAlgebra.elemental,
     NonUnitalStarSubalgebra.map_topologicalClosure_le (R := 𝕜) _ (cfcₙHom_continuous ha),
-    NonUnitalStarAlgHom.map_adjoin]
+    map_adjoin]
   simp [cfcₙHom_id ha, elemental]
 
 theorem range_cfcₙ_subset {a : A} (ha : p a) : Set.range (cfcₙ (R := 𝕜) · a) ⊆ elemental 𝕜 a := by
@@ -220,7 +213,7 @@ lemma cfcₙ_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S
 end RCLike
 
 open scoped NNReal
-variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
+variable {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
 variable [SMulCommClass ℝ A A] [TopologicalSpace A]
 variable [IsTopologicalRing A] [T2Space A] [PartialOrder A]
 variable [StarOrderedRing A]
@@ -252,7 +245,7 @@ lemma range_cfcₙ_nnreal [NonUnitalClosedEmbeddingContinuousFunctionalCalculus 
   rw [range_cfcₙ_nnreal_eq_image_cfcₙ_real a ha, Set.ofPred_and, SetLike.setOfPred_mem_eq,
     ← range_cfcₙ _ ha.isSelfAdjoint, Set.inter_comm, ← Set.image_preimage_eq_inter_range]
   refine Set.Subset.antisymm (Set.image_mono (fun _ ↦ cfcₙ_nonneg)) ?_
-  rintro _ ⟨f, hf, rfl⟩
+  rintro - ⟨f, hf, rfl⟩
   simp only [Set.preimage_ofPred_eq, Set.mem_ofPred_eq, Set.mem_image] at hf ⊢
   by_cases h : ContinuousOn f (quasispectrum ℝ a) ∧ f 0 = 0 ∧ IsSelfAdjoint a
   · obtain ⟨h₁, h₂, h₃⟩ := h
@@ -277,7 +270,7 @@ end NonUnital
 
 section StarOrderedSubtype
 
-variable {𝕜 S A : Type*} [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
+variable {𝕜 S A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A]
     [ContinuousStar A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
     [IsTopologicalRing A] [PartialOrder A] [StarOrderedRing A]
     [RCLike 𝕜] [Module 𝕜 A] [IsScalarTower ℝ 𝕜 A] [ContinuousConstSMul ℝ A]

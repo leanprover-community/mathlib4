@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The right derivability structure attached to a model category
 
@@ -20,7 +17,7 @@ Corollaire 10.10 in {cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsini
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 universe v u
