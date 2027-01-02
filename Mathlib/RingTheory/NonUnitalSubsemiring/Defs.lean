@@ -139,7 +139,6 @@ lemma toAddSubmonoid_injective :
 
 instance : SetLike (NonUnitalSubsemiring R) R where
   coe s := s.carrier
-  coe_injective := SetLike.coe_injective.comp toAddSubmonoid_injective
 
 @[simp] lemma carrier_eq_coe (s : NonUnitalSubsemiring R) : s.carrier = s := rfl
 

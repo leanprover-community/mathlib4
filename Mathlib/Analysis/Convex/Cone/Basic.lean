@@ -83,7 +83,6 @@ lemma toPointedCone_inj : C₁.toPointedCone = C₂.toPointedCone ↔ C₁ = C�
 -- TODO: add `ConvexConeClass` that extends `SetLike` and replace the below instance
 instance : SetLike (ProperCone R E) E where
   coe C := C.carrier
-  coe_injective _ _ h := ProperCone.toPointedCone_injective <| SetLike.coe_injective h
 
 instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 

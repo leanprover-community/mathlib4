@@ -117,7 +117,6 @@ variable {k V P : Type*} [Ring k] [AddCommGroup V] [Module k V] [AffineSpace V P
 
 instance : SetLike (AffineSubspace k P) P where
   coe := carrier
-  coe_injective p q _ := by cases p; cases q; congr
 
 instance : PartialOrder (AffineSubspace k P) := .ofSetLike (AffineSubspace k P)
 

@@ -207,8 +207,8 @@ namespace SubMulAction
 variable [SMul R M]
 
 @[to_additive]
-instance : SetLike (SubMulAction R M) M :=
-  ⟨SubMulAction.carrier, fun p q h => by cases p; cases q; congr⟩
+instance : SetLike (SubMulAction R M) M where
+  coe := SubMulAction.carrier
 
 @[to_additive] instance : PartialOrder (SubMulAction R M) := .ofSetLike (SubMulAction R M)
 

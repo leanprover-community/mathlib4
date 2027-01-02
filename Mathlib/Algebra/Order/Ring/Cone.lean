@@ -53,7 +53,6 @@ add_decl_doc RingCone.toAddGroupCone
 @[deprecated "no replacement" (since := "2026-10-28")]
 instance RingCone.instSetLike (R : Type*) [Ring R] : SetLike (RingCone R) R where
   coe C := C.carrier
-  coe_injective p q h := by cases p; cases q; congr; exact SetLike.ext' h
 
 @[deprecated "no replacement" (since := "2026-10-28")]
 instance (R : Type*) [Ring R] : PartialOrder (RingCone R) := .ofSetLike (RingCone R)

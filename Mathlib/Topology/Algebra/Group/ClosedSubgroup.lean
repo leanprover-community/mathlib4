@@ -65,7 +65,6 @@ theorem toSubgroup_inj {H K : ClosedSubgroup G} : H.toSubgroup = K.toSubgroup â†
 @[to_additive]
 instance : SetLike (ClosedSubgroup G) G where
   coe U := U.toSubgroup
-  coe_injective _ _ h := toSubgroup_injective <| SetLike.ext' h
 
 @[to_additive] instance : PartialOrder (ClosedSubgroup G) := .ofSetLike (ClosedSubgroup G)
 

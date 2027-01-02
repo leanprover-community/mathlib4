@@ -61,10 +61,8 @@ variable (S : IntermediateField K L)
 
 namespace IntermediateField
 
-instance : SetLike (IntermediateField K L) L :=
-  ⟨fun S => S.toSubalgebra.carrier, by
-    rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp ⟩
+instance : SetLike (IntermediateField K L) L where
+  coe S := S.carrier
 
 instance : PartialOrder (IntermediateField K L) := .ofSetLike (IntermediateField K L)
 

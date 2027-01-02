@@ -76,9 +76,6 @@ variable [VAdd ιA ιM] [GradedSMul 𝒜 ℳ]
 
 instance : SetLike (HomogeneousSubmodule 𝒜 ℳ) M where
   coe X := X.toSubmodule
-  coe_injective := by
-    rintro ⟨p, hp⟩ ⟨q, hq⟩ (h : (p : Set M) = q)
-    simpa using h
 
 instance : PartialOrder (HomogeneousSubmodule 𝒜 ℳ) := .ofSetLike (HomogeneousSubmodule 𝒜 ℳ)
 
@@ -106,10 +103,6 @@ variable {𝒜 ℳ} in
 theorem HomogeneousSubmodule.toSubmodule_inj {p q : HomogeneousSubmodule 𝒜 ℳ} :
     p.toSubmodule = q.toSubmodule ↔ p = q :=
   (HomogeneousSubmodule.toSubmodule_injective 𝒜 ℳ).eq_iff
-
-instance HomogeneousSubmodule.setLike : SetLike (HomogeneousSubmodule 𝒜 ℳ) M where
-  coe p := p.toSubmodule
-  coe_injective _ _ h := HomogeneousSubmodule.toSubmodule_injective 𝒜 ℳ <| SetLike.coe_injective h
 
 @[ext]
 theorem HomogeneousSubmodule.ext

@@ -95,8 +95,8 @@ attribute [to_additive AddSubsemigroup] Subsemigroup
 namespace Subsemigroup
 
 @[to_additive]
-instance : SetLike (Subsemigroup M) M :=
-  ⟨Subsemigroup.carrier, fun p q h => by cases p; cases q; congr⟩
+instance : SetLike (Subsemigroup M) M where
+  coe := Subsemigroup.carrier
 
 @[to_additive] instance : PartialOrder (Subsemigroup M) := .ofSetLike (Subsemigroup M)
 

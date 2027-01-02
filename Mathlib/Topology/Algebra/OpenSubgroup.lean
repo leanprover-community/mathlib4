@@ -77,7 +77,6 @@ theorem toSubgroup_inj {U V : OpenSubgroup G} : (U : Subgroup G) = V ↔ U = V :
 @[to_additive]
 instance : SetLike (OpenSubgroup G) G where
   coe U := U.toSubgroup
-  coe_injective _ _ h := toSubgroup_injective <| SetLike.ext' h
 
 @[to_additive] instance : PartialOrder (OpenSubgroup G) := .ofSetLike (OpenSubgroup G)
 
@@ -514,7 +513,6 @@ theorem toSubgroup_inj : H.toSubgroup = K.toSubgroup ↔ H = K := by simp
 @[to_additive]
 instance : SetLike (OpenNormalSubgroup G) G where
   coe U := U.toOpenSubgroup
-  coe_injective _ _ h := toSubgroup_injective <| SetLike.ext' h
 
 @[to_additive] instance : PartialOrder (OpenNormalSubgroup G) := .ofSetLike (OpenNormalSubgroup G)
 

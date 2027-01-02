@@ -105,8 +105,8 @@ namespace Substructure
 
 attribute [coe] Substructure.carrier
 
-instance instSetLike : SetLike (L.Substructure M) M :=
-  ⟨Substructure.carrier, fun p q h => by cases p; cases q; congr⟩
+instance instSetLike : SetLike (L.Substructure M) M where
+  coe := Substructure.carrier
 
 instance : PartialOrder (L.Substructure M) := .ofSetLike (L.Substructure M)
 

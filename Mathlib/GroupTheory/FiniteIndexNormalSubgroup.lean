@@ -54,7 +54,6 @@ theorem toSubgroup_inj {H K : FiniteIndexNormalSubgroup G} :
 @[to_additive]
 instance : SetLike (FiniteIndexNormalSubgroup G) G where
   coe U := U.toSubgroup
-  coe_injective _ _ h := toSubgroup_injective <| SetLike.ext' h
 
 @[to_additive]
 instance : PartialOrder (FiniteIndexNormalSubgroup G) := .ofSetLike (FiniteIndexNormalSubgroup G)
