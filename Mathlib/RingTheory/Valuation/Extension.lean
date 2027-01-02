@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
+import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+
 /-!
 # Extension of Valuations
 

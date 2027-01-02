@@ -13,6 +13,7 @@ import Mathlib.FieldTheory.Minpoly.ConjRootClass
 import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
+import Mathlib.RingTheory.Localization.Integral
 
 /-!
 # The Lindemann-Weierstrass theorem
