@@ -6,7 +6,7 @@ Authors: Bhavik Mehta, Yaël Dillies
 module
 
 public import Mathlib.Analysis.RCLike.Extend
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Analysis.Convex.Gauge
@@ -42,9 +42,9 @@ public section
 
 assert_not_exists ContinuousLinearMap.hasOpNorm
 
-open Set
+open Filter Set
 
-open scoped Pointwise
+open scoped Pointwise Topology
 
 variable {𝕜 E : Type*}
 
@@ -66,13 +66,14 @@ theorem separate_convex_open_set [TopologicalSpace E] [AddCommGroup E] [IsTopolo
     have hφ₄ : ∀ x ∈ s, φ x < 1 := fun x hx =>
       (hφ₂ x).trans_lt (gauge_lt_one_of_mem_of_isOpen hs₂ hx)
     refine ⟨⟨φ, ?_⟩, hφ₃, hφ₄⟩
-    refine
-      φ.continuous_of_ne_zero_on_open _ (hs₂.vadd (-x₀)) (Nonempty.vadd_set ⟨0, hs₀⟩) ?_
-    rintro - ⟨x, hx, rfl⟩
-    change φ (-x₀ + x) ≠ 0
-    rw [map_add, map_neg]
-    specialize hφ₄ x hx
-    linarith
+    -- `φ` is continuous at `0`, since `-gauge s (-x) ≤ φ x ≤ gauge s x`
+    have hg : Tendsto (gauge s) (𝓝 0) (𝓝 0) := tendsto_gauge_nhds_zero (hs₂.mem_nhds hs₀)
+    have hg' : Tendsto (fun x ↦ -gauge s (-x)) (𝓝 0) (𝓝 0) := by
+      simpa using (hg.comp (continuous_neg.tendsto' (0 : E) 0 neg_zero)).neg
+    refine continuous_of_continuousAt_zero φ ?_
+    rw [ContinuousAt, map_zero]
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le hg' hg
+      (fun x ↦ neg_le.mp (by simpa using hφ₂ (-x))) hφ₂
   rintro ⟨x, hx⟩
   obtain ⟨y, rfl⟩ := Submodule.mem_span_singleton.1 hx
   rw [LinearPMap.mkSpanSingleton'_apply]
