@@ -211,38 +211,37 @@ theorem pow_eq_on_of_mem_supportFinset (h : ∀ x ∈ f.supportFinset ∩ g.supp
     pow_eq_on_of_mem_supportFinset
 
 theorem disjoint_iff_disjoint_supportFinset :
-    Disjoint f g ↔ _root_.Disjoint f.supportFinset g.supportFinset := by
-  simp [disjoint_iff_eq_or_eq, disjoint_iff, disjoint_iff, Finset.ext_iff,
-    imp_iff_not_or]
+    f.Disjoint g ↔ _root_.Disjoint f.supportFinset g.supportFinset := by
+  simp [disjoint_def, disjoint_iff, Finset.ext_iff, imp_iff_not_or]
 
 @[deprecated (since := "2026-11-16")] alias disjoint_iff_disjoint_support :=
     disjoint_iff_disjoint_supportFinset
 
-theorem Disjoint.disjoint_supportFinset (h : Disjoint f g) :
+theorem Disjoint.disjoint_supportFinset (h : f.Disjoint g) :
     _root_.Disjoint f.supportFinset g.supportFinset :=
   disjoint_iff_disjoint_supportFinset.1 h
 
 @[deprecated (since := "2026-11-16")] alias Disjoint.disjoint_support :=
     Disjoint.disjoint_supportFinset
 
-theorem Disjoint.supportFinset_mul (h : Disjoint f g) :
+theorem Disjoint.supportFinset_mul (h : f.Disjoint g) :
     (f * g).supportFinset = f.supportFinset ∪ g.supportFinset := by
   refine le_antisymm (supportFinset_mul_subset _ _) fun a => ?_
   rw [mem_union, mem_supportFinset_iff, mem_supportFinset_iff, mem_supportFinset_iff, mul_apply,
     ← not_and_or, not_imp_not]
-  exact
-    (h a).elim (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩) fun hg h =>
-      ⟨congr(f $hg).symm.trans h, hg⟩
+  exact (h.fixed a).elim
+    (fun hf h => ⟨hf, f.apply_eq_iff_eq.mp (h.trans hf.symm)⟩)
+    fun hg h => ⟨congr(f $hg).symm.trans h, hg⟩
 
 @[deprecated (since := "2026-11-16")] alias Disjoint.support_mul := Disjoint.supportFinset_mul
 
-theorem supportFinset_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Disjoint) :
+theorem supportFinset_prod_of_pairwise_disjoint (l : List (Perm α)) (h : l.Pairwise Perm.Disjoint) :
     l.prod.supportFinset = (l.map supportFinset).foldr (· ∪ ·) ⊥ := by
   induction l with
   | nil => simp
   | cons hd tl hl =>
     rw [List.pairwise_cons] at h
-    have : Disjoint hd tl.prod := disjoint_prod_right _ h.left
+    have : hd.Disjoint tl.prod := disjoint_prod_right _ h.left
     simp [this.supportFinset_mul, hl h.right]
 
 @[deprecated (since := "2026-11-16")] alias support_prod_of_pairwise_disjoint :=
@@ -337,12 +336,12 @@ theorem mem_supportFinset_swap_mul_imp_mem_supportFinset_ne {x y : α}
 @[deprecated (since := "2026-11-16")] alias mem_support_swap_mul_imp_mem_support_ne :=
     mem_supportFinset_swap_mul_imp_mem_supportFinset_ne
 
-theorem Disjoint.mem_imp (h : Disjoint f g) {x : α}
+theorem Disjoint.mem_imp (h : f.Disjoint g) {x : α}
     (hx : x ∈ f.supportFinset) : x ∉ g.supportFinset :=
   disjoint_left.mp h.disjoint_supportFinset hx
 
 theorem eq_on_supportFinset_mem_disjoint {l : List (Perm α)} (h : f ∈ l)
-    (hl : l.Pairwise Disjoint) :
+    (hl : l.Pairwise Perm.Disjoint) :
     ∀ x ∈ f.supportFinset, f x = l.prod x := by
   induction l with
   | nil => simp at h
@@ -360,16 +359,16 @@ theorem eq_on_supportFinset_mem_disjoint {l : List (Perm α)} (h : f ∈ l)
 @[deprecated (since := "2026-11-16")] alias eq_on_support_mem_disjoint :=
     eq_on_supportFinset_mem_disjoint
 
-theorem Disjoint.mono_supportFinset {x y : Perm α} (h : Disjoint f g)
+theorem Disjoint.mono_supportFinset {x y : Perm α} (h : f.Disjoint g)
     (hf : x.supportFinset ⊆ f.supportFinset)
-    (hg : y.supportFinset ⊆ g.supportFinset) : Disjoint x y := by
+    (hg : y.supportFinset ⊆ g.supportFinset) : x.Disjoint y := by
   rw [disjoint_iff_disjoint_supportFinset] at h ⊢
   exact h.mono hf hg
 
 @[deprecated (since := "2026-11-16")] alias Disjoint.mono := Disjoint.mono_supportFinset
 
 theorem supportFinset_subset_prod_of_mem {l : List (Perm α)} (h : f ∈ l)
-    (hl : l.Pairwise Disjoint) :
+    (hl : l.Pairwise Perm.Disjoint) :
     f.supportFinset ⊆ l.prod.supportFinset := by
   intro x hx
   rwa [mem_supportFinset_iff, ← eq_on_supportFinset_mem_disjoint h hl _ hx,

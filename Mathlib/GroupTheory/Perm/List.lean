@@ -5,6 +5,7 @@ Authors: Yakov Pechersky
 -/
 module
 
+public import Mathlib.Data.List.Rotate
 public import Mathlib.GroupTheory.Perm.Support.Basic
 public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
