@@ -87,12 +87,12 @@ theorem exp_blockDiagonal' [Algebra ℚ 𝔸] (v : ∀ i, Matrix (n' i) (n' i) �
     exp (blockDiagonal' v) = blockDiagonal' (exp v) := by
   simp_rw [exp_eq_tsum_rat, ← blockDiagonal'_pow, ← blockDiagonal'_smul, ← blockDiagonal'_tsum]
 
-theorem exp_conjTranspose [StarRing 𝔸] [ContinuousStar 𝔸] (A : Matrix m m 𝔸) :
+theorem exp_conjTranspose [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (A : Matrix m m 𝔸) :
     exp Aᴴ = (exp A)ᴴ :=
   (star_exp A).symm
 
-theorem IsHermitian.exp [StarRing 𝔸] [ContinuousStar 𝔸] {A : Matrix m m 𝔸} (h : A.IsHermitian) :
-    (exp A).IsHermitian :=
+theorem IsHermitian.exp [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] {A : Matrix m m 𝔸}
+    (h : A.IsHermitian) : (exp A).IsHermitian :=
   (exp_conjTranspose _).symm.trans <| congr_arg _ h
 
 theorem BlockTriangular.exp [LinearOrder α] [Algebra ℚ 𝔸] {M : Matrix m m 𝔸} {b : m → α}

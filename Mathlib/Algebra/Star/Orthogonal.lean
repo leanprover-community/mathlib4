@@ -35,7 +35,7 @@ open Finset
 
 section NonUnitalSemiring
 
-variable {R : Type*} [NonUnitalSemiring R] [StarRing R] {p q : R}
+variable {R : Type*} [NonUnitalSemiring R] [Star R] [StarRing R] {p q : R}
 
 lemma IsStarOrtho.commute_star (h : p ⋆⟂ q) : Commute p (star q) :=
   h.mul_star_eq_zero.trans h.star_mul_eq_zero.symm
@@ -179,12 +179,12 @@ lemma mul_star_self (h : p ⋆⟂ q) : (p * star p) ⋆⟂ (q * star q) :=
 lemma star_mul_self (h : p ⋆⟂ q) : (star p * p) ⋆⟂ (star q * q) :=
   h.star.mul h
 
-protected lemma map {S F : Type*} [NonUnitalSemiring S] [StarRing S] [FunLike F R S]
+protected lemma map {S F : Type*} [NonUnitalSemiring S] [Star S] [StarRing S] [FunLike F R S]
     [NonUnitalRingHomClass F R S] [StarHomClass F R S] (f : F) (h : p ⋆⟂ q) : f p ⋆⟂ f q where
   mul_star_eq_zero := by rw [← map_star, ← map_mul, h.mul_star_eq_zero, map_zero]
   star_mul_eq_zero := by rw [← map_star, ← map_mul, h.star_mul_eq_zero, map_zero]
 
-lemma map_iff {S F : Type*} [NonUnitalSemiring S] [StarRing S] [FunLike F R S]
+lemma map_iff {S F : Type*} [NonUnitalSemiring S] [Star S] [StarRing S] [FunLike F R S]
     [NonUnitalRingHomClass F R S] [StarHomClass F R S] {f : F} (hf : Function.Injective f) :
     f p ⋆⟂ f q ↔ p ⋆⟂ q where
   mp h := by constructor <;> apply hf <;> simp [map_star, h.mul_star_eq_zero, h.star_mul_eq_zero]
@@ -278,7 +278,7 @@ end NonUnitalSemiring
 
 section NonUnitalRing
 
-variable {R : Type*} [NonUnitalRing R] [StarRing R] {p q : R}
+variable {R : Type*} [NonUnitalRing R] [Star R] [StarRing R] {p q : R}
 
 namespace IsStarOrtho
 
@@ -305,7 +305,7 @@ end NonUnitalRing
 
 section Semiring
 
-variable {R : Type*} [Semiring R] [StarRing R] {p q : R}
+variable {R : Type*} [Semiring R] [Star R] [StarRing R] {p q : R}
 
 @[simp]
 lemma isStarOrtho_one_left : 1 ⋆⟂ q ↔ q = 0 := by
@@ -358,7 +358,7 @@ end Semiring
 
 section Ring
 
-variable {R : Type*} [Ring R] [StarRing R] {p : R}
+variable {R : Type*} [Ring R] [Star R] [StarRing R] {p : R}
 
 lemma IsStarProjection.isStarOrtho_one_sub (hp : IsStarProjection p) : p ⋆⟂ (1 - p) :=
   (hp.isSelfAdjoint.isStarOrtho_iff_mul_eq_zero hp.one_sub.isSelfAdjoint).mpr
@@ -371,7 +371,7 @@ end Ring
 
 section IsProperStar
 
-variable {R : Type*} [NonUnitalSemiring R] [StarRing R] [IsProperStar R]
+variable {R : Type*} [NonUnitalSemiring R] [Star R] [StarRing R] [IsProperStar R]
 
 @[simp]
 lemma isStarOrtho_self_iff (p : R) : p ⋆⟂ p ↔ p = 0 := by
@@ -430,7 +430,7 @@ end IsProperStar
 
 section Comm
 
-variable {R : Type*} [NonUnitalCommSemiring R] [StarRing R] [IsProperStar R] {a b : R}
+variable {R : Type*} [NonUnitalCommSemiring R] [Star R] [StarRing R] [IsProperStar R] {a b : R}
 
 /-- When the ring is commutative, `star a ⋆⟂ b ↔ a ⋆⟂ b`. -/
 lemma isStarOrtho_star_left_iff : star a ⋆⟂ b ↔ a ⋆⟂ b :=

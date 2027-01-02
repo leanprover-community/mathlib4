@@ -20,8 +20,9 @@ public section
 
 section Generic
 
-variable {R A : Type*} {p : A → Prop} [CommRing R] [StarRing R] [MetricSpace R]
-variable [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [StarRing A]
+variable {R A : Type*} {p : A → Prop} [CommRing R] [Star R] [StarRing R] [MetricSpace R]
+variable [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [Star A]
+  [StarRing A]
 variable [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
 lemma cfc_unitary_iff (f : R → R) (a : A) (ha : p a := by cfc_tac)
@@ -36,7 +37,7 @@ end Generic
 
 section Complex
 
-variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [Algebra ℂ A]
   [ContinuousFunctionalCalculus ℂ A IsStarNormal]
 
 lemma unitary_iff_isStarNormal_and_spectrum_subset_unitary {u : A} :

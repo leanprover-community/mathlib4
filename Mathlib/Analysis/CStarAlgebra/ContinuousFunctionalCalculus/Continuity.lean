@@ -70,9 +70,9 @@ section Left
 
 section Generic
 
-variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [TopologicalSpace A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
+variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
+    [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
 /-- If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and all
 these functions are continuous on the spectrum, then `fun x ↦ cfc (F x) a` tends
@@ -147,9 +147,9 @@ end Generic
 
 section Isometric
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [MetricSpace A] [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [MetricSpace A]
+    [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
 
 variable (R) in
 open UniformOnFun in
@@ -188,7 +188,7 @@ end Left
 section Right
 section RCLike
 
-variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NormedRing A] [StarRing A]
+variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NormedRing A] [Star A] [StarRing A]
     [NormedAlgebra 𝕜 A] [IsometricContinuousFunctionalCalculus 𝕜 A p]
     [ContinuousStar A]
 
@@ -404,9 +404,9 @@ end RCLike
 
 section NNReal
 
-variable {X A : Type*} [NormedRing A] [StarRing A]
-    [NormedAlgebra ℝ A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    [ContinuousStar A] [PartialOrder A] [StarOrderedRing A]
+variable {X A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A]
+    [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [ContinuousStar A] [PartialOrder A]
+    [StarOrderedRing A]
 
 variable (A) in
 /-- A version of `continuousOn_cfc` over `ℝ≥0` instead of `RCLike 𝕜`. -/
@@ -599,9 +599,9 @@ section Left
 
 section Generic
 
-variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R] [Nontrivial R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [TopologicalSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [TopologicalSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalContinuousFunctionalCalculus R A p]
 
 /-- If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and all
@@ -688,9 +688,9 @@ end Generic
 
 section Isometric
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R] [Nontrivial R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [MetricSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [MetricSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalIsometricContinuousFunctionalCalculus R A p]
 
 variable (R) in
@@ -731,7 +731,7 @@ end Left
 section Right
 section RCLike
 
-variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
+variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalNormedRing A] [Star A] [StarRing A]
     [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [ContinuousStar A]
     [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p]
 
@@ -957,8 +957,8 @@ end RCLike
 
 section NNReal
 
-variable {X A : Type*} [NonUnitalNormedRing A] [StarRing A]
-    [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [ContinuousStar A]
+variable {X A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
+    [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [ContinuousStar A]
     [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [PartialOrder A] [StarOrderedRing A]
 

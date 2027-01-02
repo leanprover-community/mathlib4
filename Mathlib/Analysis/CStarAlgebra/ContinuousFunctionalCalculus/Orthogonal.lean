@@ -29,7 +29,7 @@ public section
 
 open scoped StarRing
 
-variable {A : Type*} [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A]
   [IsSemitopologicalRing A] [T2Space A] {a b : A}
 
 namespace IsStarOrtho

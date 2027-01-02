@@ -35,21 +35,18 @@ section RCLike
 variable {𝕜 A : Type*} [RCLike 𝕜]
 
 instance (priority := 100) RCLike.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra 𝕜 A] :
-    ContinuousMap.UniqueHom 𝕜 A where
+    [T2Space A] [Ring A] [Star A] [Algebra 𝕜 A] : ContinuousMap.UniqueHom 𝕜 A where
   eq_of_continuous_of_map_id s _ φ ψ hφ hψ h :=
     ContinuousMap.starAlgHom_ext_map_X hφ hψ <| by
       convert h using 1
       all_goals exact congr_arg _ (by ext; simp)
 
 instance Real.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra ℝ A] :
-    ContinuousMap.UniqueHom ℝ A :=
+    [T2Space A] [Ring A] [Star A] [Algebra ℝ A] : ContinuousMap.UniqueHom ℝ A :=
   inferInstance
 
 instance Complex.instContinuousMapUniqueHom [TopologicalSpace A]
-    [T2Space A] [Ring A] [StarRing A] [Algebra ℂ A] :
-    ContinuousMap.UniqueHom ℂ A :=
+    [T2Space A] [Ring A] [Star A] [Algebra ℂ A] : ContinuousMap.UniqueHom ℂ A :=
   inferInstance
 
 end RCLike
@@ -101,7 +98,7 @@ lemma toNNReal_neg_one : (-1 : C(X, ℝ)).toNNReal = 0 := toNNReal_neg_algebraMa
 
 end ContinuousMap
 
-variable {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A]
+variable {A : Type*} [Ring A] [Star A] [StarRing A] [Algebra ℝ A]
 
 namespace StarAlgHom
 
@@ -208,7 +205,7 @@ variable {𝕜 A : Type*} [RCLike 𝕜]
 
 open NonUnitalStarAlgebra in
 instance RCLike.uniqueNonUnitalContinuousFunctionalCalculus
-    [TopologicalSpace A] [T2Space A] [NonUnitalRing A] [StarRing A] [Module 𝕜 A]
+    [TopologicalSpace A] [T2Space A] [NonUnitalRing A] [Star A] [StarRing A] [Module 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] :
     ContinuousMapZero.UniqueHom 𝕜 A where
   eq_of_continuous_of_map_id s hs h0 φ ψ hφ hψ h := by
@@ -274,7 +271,7 @@ lemma toNNReal_add_add_neg_add_neg_eq (f g : C(X, ℝ)₀) :
 
 end ContinuousMapZero
 
-variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A]
+variable {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [Module ℝ A]
 
 namespace NonUnitalStarAlgHom
 
@@ -394,11 +391,10 @@ section NonUnitalStarAlgHom
 open scoped ContinuousMapZero NonUnitalContinuousFunctionalCalculus
 
 variable {F R S A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
   [ContinuousStar R] [CommRing S] [Algebra R S]
-  [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
-  [IsScalarTower R A A] [SMulCommClass R A A]
-  [NonUnitalRing B] [StarRing B] [TopologicalSpace B] [Module R B]
+  [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A]
+  [SMulCommClass R A A] [NonUnitalRing B] [Star B] [StarRing B] [TopologicalSpace B] [Module R B]
   [IsScalarTower R B B] [SMulCommClass R B B]
   [Module S A] [Module S B] [IsScalarTower R S A] [IsScalarTower R S B]
   [NonUnitalContinuousFunctionalCalculus R A p] [NonUnitalContinuousFunctionalCalculus R B q]
@@ -448,11 +444,11 @@ section StarAlgHom
 open scoped ContinuousFunctionalCalculus
 
 variable {F R S A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A]
-  [Ring B] [StarRing B] [TopologicalSpace B] [Algebra R B]
-  [CommSemiring S] [Algebra R S] [Algebra S A] [Algebra S B] [IsScalarTower R S A]
-  [IsScalarTower R S B] [ContinuousFunctionalCalculus R A p] [ContinuousFunctionalCalculus R B q]
+  [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra R A] [Ring B]
+  [Star B] [StarRing B] [TopologicalSpace B] [Algebra R B] [CommSemiring S] [Algebra R S]
+  [Algebra S A] [Algebra S B] [IsScalarTower R S A] [IsScalarTower R S B]
+  [ContinuousFunctionalCalculus R A p] [ContinuousFunctionalCalculus R B q]
   [ContinuousMap.UniqueHom R B] [FunLike F A B] [AlgHomClass F S A B]
   [StarHomClass F A B]
 

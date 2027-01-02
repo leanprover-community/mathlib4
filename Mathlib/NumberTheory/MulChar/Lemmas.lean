@@ -45,21 +45,23 @@ variable {R R' : Type*} [CommRing R] [CommRing R']
 
 /-- Define the conjugation (`star`) of a multiplicative character by conjugating pointwise. -/
 @[simps!]
-def starComp [StarRing R'] (χ : MulChar R R') : MulChar R R' :=
+def starComp [Star R'] [StarRing R'] (χ : MulChar R R') : MulChar R R' :=
   χ.ringHomComp (starRingEnd R')
 
-instance instStarMul [StarRing R'] : StarMul (MulChar R R') where
+instance instStar [Star R'] [StarRing R'] : Star (MulChar R R') where
   star := starComp
-  star_involutive χ := by
-    ext1
-    simp [starComp_apply]
-  star_mul χ χ' := by
-    ext1
-    simp [starComp_apply, mul_comm]
 
 @[simp]
-lemma star_apply [StarRing R'] (χ : MulChar R R') (a : R) : (star χ) a = star (χ a) :=
+lemma star_apply [Star R'] [StarRing R'] (χ : MulChar R R') (a : R) : (star χ) a = star (χ a) :=
   rfl
+
+instance instStarMul [Star R'] [StarRing R'] : StarMul (MulChar R R') where
+  star_involutive χ := by
+    ext1
+    simp
+  star_mul χ χ' := by
+    ext1
+    simp [mul_comm]
 
 /-- The values of a multiplicative character on `R` are `n`th roots of unity, where `n = #Rˣ`. -/
 lemma apply_mem_rootsOfUnity [Fintype Rˣ] (a : Rˣ) {χ : MulChar R R'} :

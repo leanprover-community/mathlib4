@@ -514,8 +514,8 @@ open Real
 
 section NonUnitalCFC
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A] [SMulCommClass ℝ A A]
-  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma cfcₙ_rpowIntegrand₀₁_eq_cfcₙ_rpowIntegrand₀₁_one {p t : ℝ} (hp : p ∈ Ioo 0 1) (ht : 0 < t)
@@ -636,7 +636,7 @@ end NonUnitalCFC
 
 section UnitalCFC
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
   [StarOrderedRing A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable (A) in

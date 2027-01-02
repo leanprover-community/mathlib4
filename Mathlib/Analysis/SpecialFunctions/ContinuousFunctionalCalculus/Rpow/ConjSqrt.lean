@@ -23,7 +23,7 @@ open Ring
 
 public section ConjSqrt
 
-variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [PartialOrder A] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
   [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [SeparatelyContinuousMul A]
 

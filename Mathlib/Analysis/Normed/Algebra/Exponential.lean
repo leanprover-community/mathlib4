@@ -204,7 +204,7 @@ theorem exp_unop [T2Space 𝔸] (x : 𝔸ᵐᵒᵖ) :
     exp (MulOpposite.unop x) = MulOpposite.unop (exp x) := by
   induction x; simp
 
-theorem star_exp [T2Space 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (x : 𝔸) :
+theorem star_exp [T2Space 𝔸] [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (x : 𝔸) :
     star (exp x) = exp (star x) := by
   obtain _ | ⟨⟨_⟩⟩ := isEmpty_or_nonempty (Algebra ℚ 𝔸)
   · simp
@@ -221,7 +221,7 @@ theorem exp_mem
   exact tsum_mem h_closed fun i => SMulMemClass.smul_mem _ <| pow_mem h _
 
 @[aesop safe apply]
-theorem _root_.IsSelfAdjoint.exp [T2Space 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] {x : 𝔸}
+theorem _root_.IsSelfAdjoint.exp [T2Space 𝔸] [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] {x : 𝔸}
     (h : IsSelfAdjoint x) : IsSelfAdjoint (exp x) :=
   (star_exp x).trans <| h.symm ▸ rfl
 
@@ -535,7 +535,7 @@ theorem _root_.Ring.inverse_exp (x : 𝔸) : (exp x)⁻¹ʳ = exp (-x) :=
   letI := invertibleExp x
   Ring.inverse_invertible _
 
-theorem exp_mem_unitary_of_mem_skewAdjoint [StarRing 𝔸] [ContinuousStar 𝔸] {x : 𝔸}
+theorem exp_mem_unitary_of_mem_skewAdjoint [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] {x : 𝔸}
     (h : x ∈ skewAdjoint 𝔸) : exp x ∈ unitary 𝔸 := by
   rw [Unitary.mem_iff, star_exp, skewAdjoint.mem_iff.mp h, ←
     exp_add_of_commute (Commute.refl x).neg_left, ← exp_add_of_commute (Commute.refl x).neg_right,

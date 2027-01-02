@@ -31,8 +31,8 @@ namespace StarSubalgebra
 
 section TopologicalStarAlgebra
 
-variable {R A B : Type*} [CommSemiring R] [StarRing R]
-variable [TopologicalSpace A] [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
+variable {R A B : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [TopologicalSpace A] [Semiring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A]
 
 instance [IsTopologicalSemiring A] (s : StarSubalgebra R A) : IsTopologicalSemiring s :=
   s.toSubalgebra.topologicalSemiring
@@ -58,7 +58,7 @@ theorem isClosedEmbedding_inclusion {S₁ S₂ : StarSubalgebra R A} (h : S₁ �
             apply h h' ⟩ }
 
 variable [IsSemitopologicalSemiring A] [ContinuousStar A]
-variable [TopologicalSpace B] [Semiring B] [Algebra R B] [StarRing B]
+variable [TopologicalSpace B] [Semiring B] [Algebra R B] [Star B]
 
 /-- The closure of a star subalgebra in a topological star algebra as a star subalgebra. -/
 def topologicalClosure (s : StarSubalgebra R A) : StarSubalgebra R A :=
@@ -91,7 +91,7 @@ theorem isClosed_topologicalClosure (s : StarSubalgebra R A) :
     IsClosed (s.topologicalClosure : Set A) :=
   isClosed_closure
 
-instance {A : Type*} [UniformSpace A] [CompleteSpace A] [Semiring A] [StarRing A]
+instance {A : Type*} [UniformSpace A] [CompleteSpace A] [Semiring A] [Star A] [StarRing A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [Algebra R A] [StarModule R A]
     {S : StarSubalgebra R A} : CompleteSpace S.topologicalClosure :=
   isClosed_closure.completeSpace_coe
@@ -105,17 +105,20 @@ theorem topologicalClosure_mono : Monotone (topologicalClosure : _ → StarSubal
   fun _ S₂ h =>
   topologicalClosure_minimal (h.trans <| le_topologicalClosure S₂) (isClosed_topologicalClosure S₂)
 
-theorem topologicalClosure_map_le [StarModule R B] [IsSemitopologicalSemiring B] [ContinuousStar B]
+theorem topologicalClosure_map_le [StarRing B] [StarModule R B] [IsSemitopologicalSemiring B]
+    [ContinuousStar B]
     (s : StarSubalgebra R A) (φ : A →⋆ₐ[R] B) (hφ : IsClosedMap φ) :
     (map φ s).topologicalClosure ≤ map φ s.topologicalClosure :=
   hφ.closure_image_subset _
 
-theorem map_topologicalClosure_le [StarModule R B] [IsSemitopologicalSemiring B] [ContinuousStar B]
+theorem map_topologicalClosure_le [StarRing B] [StarModule R B] [IsSemitopologicalSemiring B]
+    [ContinuousStar B]
     (s : StarSubalgebra R A) (φ : A →⋆ₐ[R] B) (hφ : Continuous φ) :
     map φ s.topologicalClosure ≤ (map φ s).topologicalClosure :=
   image_closure_subset_closure_image hφ
 
-theorem topologicalClosure_map [StarModule R B] [IsSemitopologicalSemiring B] [ContinuousStar B]
+theorem topologicalClosure_map [StarRing B] [StarModule R B] [IsSemitopologicalSemiring B]
+    [ContinuousStar B]
     (s : StarSubalgebra R A) (φ : A →⋆ₐ[R] B) (hφ : IsClosedMap φ) (hφ' : Continuous φ) :
     (map φ s).topologicalClosure = map φ s.topologicalClosure :=
   SetLike.coe_injective <| hφ.closure_image_eq_of_continuous hφ' _
@@ -126,7 +129,8 @@ lemma topologicalClosure_adjoin_le_centralizer_centralizer [T2Space A] (s : Set 
     (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
 
-theorem _root_.Subalgebra.topologicalClosure_star_comm (s : Subalgebra R A) :
+theorem _root_.Subalgebra.topologicalClosure_star_comm {R : Type*} [CommSemiring R] [Star R]
+    [Algebra R A] [StarModule R A] (s : Subalgebra R A) :
     (star s).topologicalClosure = star s.topologicalClosure := by
   suffices ∀ t : Subalgebra R A, (star t).topologicalClosure ≤ star t.topologicalClosure from
     le_antisymm (this s) (by simpa only [star_star] using Subalgebra.star_mono (this (star s)))
@@ -151,9 +155,9 @@ open scoped IsMulCommutative in
 /-- If a star subalgebra of a topological star algebra is commutative, then so is its topological
 closure. See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
-abbrev commRingTopologicalClosure {R A} [CommRing R] [StarRing R] [TopologicalSpace A] [Ring A]
-    [Algebra R A] [StarRing A] [StarModule R A] [IsSemitopologicalRing A] [ContinuousStar A]
-    [T2Space A] (s : StarSubalgebra R A) (hs : ∀ x y : s, x * y = y * x) :
+abbrev commRingTopologicalClosure {R A} [CommRing R] [Star R] [StarRing R] [TopologicalSpace A]
+    [Ring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A] [IsSemitopologicalRing A]
+    [ContinuousStar A] [T2Space A] (s : StarSubalgebra R A) (hs : ∀ x y : s, x * y = y * x) :
     CommRing s.topologicalClosure :=
   fast_instance%
   have : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -195,10 +199,10 @@ namespace StarAlgebra
 
 open StarSubalgebra
 
-variable (R : Type*) {A B : Type*} [CommSemiring R] [StarRing R]
-variable [TopologicalSpace A] [Semiring A] [StarRing A] [IsSemitopologicalSemiring A]
+variable (R : Type*) {A B : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [TopologicalSpace A] [Semiring A] [Star A] [StarRing A] [IsSemitopologicalSemiring A]
 variable [ContinuousStar A] [Algebra R A] [StarModule R A]
-variable [TopologicalSpace B] [Semiring B] [StarRing B] [Algebra R B]
+variable [TopologicalSpace B] [Semiring B] [Star B] [Algebra R B]
 
 /-- The topological closure of the star subalgebra generated by a single element. -/
 def elemental (x : A) : StarSubalgebra R A :=
@@ -221,7 +225,7 @@ instance isMulCommutative [T2Space A] {x : A} [IsStarNormal x] :
 theorem isClosed (x : A) : IsClosed (elemental R x : Set A) :=
   isClosed_closure
 
-instance {A : Type*} [UniformSpace A] [CompleteSpace A] [Semiring A] [StarRing A]
+instance {A : Type*} [UniformSpace A] [CompleteSpace A] [Semiring A] [Star A] [StarRing A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [Algebra R A] [StarModule R A] (x : A) :
     CompleteSpace (elemental R x) :=
   isClosed_closure.completeSpace_coe

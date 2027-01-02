@@ -40,14 +40,14 @@ assert_not_exists ContinuousLinearMap.hasOpNorm
 local postfix:max "⋆" => star
 
 /-- A normed star group is a normed group with a compatible `star` which is isometric. -/
-class NormedStarGroup (E : Type*) [SeminormedAddCommGroup E] [StarAddMonoid E] : Prop where
+class NormedStarGroup (E : Type*) [SeminormedAddCommGroup E] [Star E] : Prop where
   norm_star_le : ∀ x : E, ‖x⋆‖ ≤ ‖x‖
 
 variable {𝕜 E : Type*}
 
 section NormedStarGroup
 
-variable [SeminormedAddCommGroup E] [StarAddMonoid E] [NormedStarGroup E]
+variable [SeminormedAddCommGroup E] [Star E] [StarAddMonoid E] [NormedStarGroup E]
 
 @[simp]
 lemma norm_star (x : E) : ‖x⋆‖ = ‖x‖ :=
@@ -102,14 +102,14 @@ open scoped Pointwise
 
 end NormedStarGroup
 
-instance RingHomIsometric.starRingEnd [NormedCommRing E] [StarRing E] [NormedStarGroup E] :
+instance RingHomIsometric.starRingEnd [NormedCommRing E] [Star E] [StarRing E] [NormedStarGroup E] :
     RingHomIsometric (starRingEnd E) :=
-  ⟨@norm_star _ _ _ _⟩
+  ⟨norm_star _⟩
 
 /-- A C⋆-ring is a normed star ring that satisfies the stronger condition `‖x‖ ^ 2 ≤ ‖x⋆ * x‖`
 for every `x`. Note that this condition actually implies equality, as is shown in
 `norm_star_mul_self` below. -/
-class CStarRing (E : Type*) [NonUnitalNormedRing E] [StarRing E] : Prop where
+class CStarRing (E : Type*) [NonUnitalNormedRing E] [Star E] : Prop where
   norm_mul_self_le : ∀ x : E, ‖x‖ * ‖x‖ ≤ ‖x⋆ * x‖
 
 instance : CStarRing ℝ where
@@ -120,8 +120,8 @@ namespace CStarRing
 section NonUnital
 
 lemma of_le_norm_mul_star_self
-    [NonUnitalNormedRing E] [StarRing E]
-    (h : ∀ x : E, ‖x‖ * ‖x‖ ≤ ‖x * x⋆‖) : CStarRing E :=
+    [NonUnitalNormedRing E] [Star E] [StarRing E] (h : ∀ x : E, ‖x‖ * ‖x‖ ≤ ‖x * x⋆‖) :
+    CStarRing E :=
   have : NormedStarGroup E :=
     { norm_star_le x := by
         obtain (hx | hx) := eq_zero_or_norm_pos x⋆
@@ -130,7 +130,7 @@ lemma of_le_norm_mul_star_self
           simpa [sq, mul_comm ‖x⋆‖] using h x⋆ |>.trans <| norm_mul_le _ _ }
   ⟨star_involutive.surjective.forall.mpr <| by simpa⟩
 
-variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
+variable [NonUnitalNormedRing E] [Star E] [StarRing E] [CStarRing E]
 
 -- see Note [lower instance priority]
 /-- In a C⋆-ring, star preserves the norm. -/
@@ -199,9 +199,9 @@ end NonUnital
 section ProdPi
 
 variable {ι R₁ R₂ : Type*} {R : ι → Type*}
-variable [NonUnitalNormedRing R₁] [StarRing R₁] [CStarRing R₁]
-variable [NonUnitalNormedRing R₂] [StarRing R₂] [CStarRing R₂]
-variable [∀ i, NonUnitalNormedRing (R i)] [∀ i, StarRing (R i)]
+variable [NonUnitalNormedRing R₁] [Star R₁] [StarRing R₁] [CStarRing R₁]
+variable [NonUnitalNormedRing R₂] [Star R₂] [StarRing R₂] [CStarRing R₂]
+variable [∀ i, NonUnitalNormedRing (R i)] [∀ i, Star (R i)] [∀ i, StarRing (R i)]
 
 /-- This instance exists to short circuit type class resolution because of problems with
 inference involving Π-types. -/
@@ -233,14 +233,15 @@ end ProdPi
 
 namespace MulOpposite
 
-instance {E : Type*} [NonUnitalNormedRing E] [StarRing E] [CStarRing E] : CStarRing Eᵐᵒᵖ where
+instance {E : Type*} [NonUnitalNormedRing E] [Star E] [StarRing E] [CStarRing E] :
+    CStarRing Eᵐᵒᵖ where
   norm_mul_self_le x := CStarRing.norm_self_mul_star (x := MulOpposite.unop x) |>.symm.le
 
 end MulOpposite
 
 section Unital
 
-variable [NormedRing E] [StarRing E] [CStarRing E]
+variable [NormedRing E] [Star E] [StarRing E] [CStarRing E]
 
 theorem norm_one [Nontrivial E] : ‖(1 : E)‖ = 1 := by
   have : 0 < ‖(1 : E)‖ := norm_pos_iff.mpr one_ne_zero
@@ -290,7 +291,7 @@ end CStarRing
 
 section Unitary
 
-variable [NormedRing E] [StarRing E] [CStarRing E]
+variable [NormedRing E] [Star E] [StarRing E] [CStarRing E]
 
 lemma isBounded_unitary : Bornology.IsBounded (unitary E : Set E) :=
   isBounded_iff_forall_norm_le.mpr ⟨1, fun _ hu ↦ CStarRing.norm_le_one_of_mem_unitary hu⟩
@@ -307,7 +308,7 @@ section SelfAdjoint
 
 section Unital
 
-variable [NormedRing E] [StarRing E] [CStarRing E]
+variable [NormedRing E] [Star E] [StarRing E] [CStarRing E]
 
 theorem IsSelfAdjoint.nnNorm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) :
     ‖x ^ 2 ^ n‖₊ = ‖x‖₊ ^ 2 ^ n := by
@@ -329,16 +330,15 @@ section NonUnital
 
 /-- This should be deprecated in favor of a version using `PNat` powers when we have those
 in semigroups. -/
-lemma IsSelfAdjoint.iterate_mul_self {R : Type*} [Mul R] [StarMul R] {x : R}
-    (hx : IsSelfAdjoint x) (n : ℕ) :
-    IsSelfAdjoint ((fun y ↦ y * y)^[n] x) := by
+lemma IsSelfAdjoint.iterate_mul_self {R : Type*} [Mul R] [Star R] [StarMul R]
+    {x : R} (hx : IsSelfAdjoint x) (n : ℕ) : IsSelfAdjoint ((fun y ↦ y * y)^[n] x) := by
   induction n with
   | zero => simpa
   | succ n ih =>
     rw [Function.iterate_succ_apply']
     simpa only [ih.star_eq] using IsSelfAdjoint.star_mul_self ((fun y ↦ y * y)^[n] x)
 
-variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
+variable [NonUnitalNormedRing E] [Star E] [StarRing E] [CStarRing E]
 
 /-- A non-unital version of `IsSelfAdjoint.nnNorm_pow_two_pow`.
 
@@ -361,8 +361,9 @@ lemma IsSelfAdjoint.norm_iterate_mul_self {x : E} (hx : IsSelfAdjoint x) (n : �
   congr(($(hx.nnNorm_iterate_mul_self n) : ℝ))
 
 lemma NonUnitalStarAlgHom.nnNorm_apply_le_of_isSelfAdjoint {F E' : Type*} [NonUnitalNormedRing E']
-    [StarRing E'] [CStarRing E'] [FunLike F E E'] [MulHomClass F E E'] [StarHomClass F E E'] (φ : F)
-    (h : ∀ x : E, IsSelfAdjoint x → ‖φ x‖₊ ≤ ‖x‖₊) (a : E) : ‖φ a‖₊ ≤ ‖a‖₊ := by
+    [Star E'] [StarRing E'] [CStarRing E'] [FunLike F E E'] [MulHomClass F E E']
+    [StarHomClass F E E'] (φ : F) (h : ∀ x : E, IsSelfAdjoint x → ‖φ x‖₊ ≤ ‖x‖₊) (a : E) :
+    ‖φ a‖₊ ≤ ‖a‖₊ := by
   rw [← sq_le_sq₀ (by positivity) (by positivity)]
   simpa [CStarRing.nnNorm_sq, map_star] using h _ <| .star_mul_self a
 
@@ -371,7 +372,7 @@ end NonUnital
 end SelfAdjoint
 
 section StarProjectionIsometry
-variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {e : E}
+variable [NonUnitalNormedRing E] [Star E] [StarRing E] [CStarRing E] {e : E}
 
 lemma IsStarProjection.eq_zero_or_norm_eq_one (he : IsStarProjection e) :
     e = 0 ∨ ‖e‖ = 1 := by
@@ -399,8 +400,8 @@ end StarProjectionIsometry
 
 section starₗᵢ
 
-variable [CommSemiring 𝕜] [StarRing 𝕜]
-variable [SeminormedAddCommGroup E] [StarAddMonoid E] [NormedStarGroup E]
+variable [CommSemiring 𝕜] [Star 𝕜] [StarRing 𝕜]
+variable [SeminormedAddCommGroup E] [Star E] [StarAddMonoid E] [NormedStarGroup E]
 variable [Module 𝕜 E] [StarModule 𝕜 E]
 
 variable (𝕜) in
@@ -434,12 +435,12 @@ end starₗᵢ
 
 namespace StarSubalgebra
 
-example {𝕜 A : Type*} [NormedField 𝕜] [StarRing 𝕜] [SeminormedRing A] [StarRing A]
+example {𝕜 A : Type*} [NormedField 𝕜] [Star 𝕜] [StarRing 𝕜] [SeminormedRing A] [Star A] [StarRing A]
     [NormedAlgebra 𝕜 A] [StarModule 𝕜 A] (S : StarSubalgebra 𝕜 A) :
     NormedAlgebra 𝕜 S := by infer_instance
 
-instance to_cstarRing {R A} [CommRing R] [StarRing R] [NormedRing A] [StarRing A] [CStarRing A]
-    [Algebra R A] [StarModule R A] (S : StarSubalgebra R A) : CStarRing S where
-  norm_mul_self_le x := @CStarRing.norm_mul_self_le A _ _ _ x
+instance to_cstarRing {R A} [CommRing R] [Star R] [StarRing R] [NormedRing A] [Star A] [StarRing A]
+    [CStarRing A] [Algebra R A] [StarModule R A] (S : StarSubalgebra R A) : CStarRing S where
+  norm_mul_self_le x := CStarRing.norm_mul_self_le (x : A)
 
 end StarSubalgebra

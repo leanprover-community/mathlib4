@@ -394,7 +394,7 @@ end NormedSpace
 
 section NormedStarGroup
 
-variable [∀ i, StarAddMonoid (E i)] [∀ i, NormedStarGroup (E i)]
+variable [∀ i, Star (E i)] [∀ i, StarAddMonoid (E i)] [∀ i, NormedStarGroup (E i)]
 
 theorem _root_.Memℓp.star_mem {f : Π i, E i} (hf : Memℓp f p) : Memℓp (star f) p := by
   rcases p.trichotomy with (rfl | rfl | hp)

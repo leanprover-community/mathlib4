@@ -54,11 +54,11 @@ set_option backward.isDefEq.respectTransparency.types false in
 calculus over the larger scalar ring descends to the smaller one. -/
 @[simps!]
 def starAlgHom {R : Type u} {S : Type v} {A : Type w} [Semifield R]
-    [StarRing R] [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Semifield S]
-    [StarRing S] [TopologicalSpace S] [IsTopologicalSemiring S] [ContinuousStar S] [Ring A]
-    [StarRing A] [Algebra R S] [Algebra R A] [Algebra S A]
-    [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S] {a : A}
-    (φ : C(spectrum S a, S) →⋆ₐ[S] A) {f : C(S, R)} (h : SpectrumRestricts a f) :
+    [Star R] [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Semifield S]
+    [Star S] [StarRing S] [TopologicalSpace S] [IsTopologicalSemiring S] [ContinuousStar S] [Ring A]
+    [Star A] [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [StarModule R S]
+    [ContinuousSMul R S] {a : A} (φ : C(spectrum S a, S) →⋆ₐ[S] A) {f : C(S, R)}
+    (h : SpectrumRestricts a f) :
     C(spectrum R a, R) →⋆ₐ[R] A :=
   (φ.restrictScalars R).comp <|
     (ContinuousMap.compStarAlgHom (spectrum S a) (.ofId R S) (algebraMapCLM R S).continuous).comp <|
@@ -67,9 +67,10 @@ def starAlgHom {R : Type u} {S : Type v} {A : Type w} [Semifield R]
           fun x (hx : x ∈ spectrum S a) => h.subset_preimage hx⟩
 
 variable {R S A : Type*} {p q : A → Prop}
-variable [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-variable [Semifield S] [StarRing S] [MetricSpace S] [IsTopologicalSemiring S] [ContinuousStar S]
-variable [Ring A] [StarRing A] [Algebra S A]
+variable [Semifield R] [Star R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
+variable [Semifield S] [Star S] [StarRing S] [MetricSpace S] [IsTopologicalSemiring S]
+  [ContinuousStar S]
+variable [Ring A] [Star A] [Algebra S A]
 variable [Algebra R S] [Algebra R A] [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S]
 
 lemma starAlgHom_id {a : A} {φ : C(spectrum S a, S) →⋆ₐ[S] A} {f : C(S, R)}
@@ -92,8 +93,6 @@ variable [TopologicalSpace A]
 
 section Generic
 
-variable [ContinuousFunctionalCalculus S A q]
-
 open ContinuousMap in
 lemma continuous_starAlgHom {a : A} {φ : C(spectrum S a, S) →⋆ₐ[S] A}
     (hφ : Continuous φ) {f : C(S, R)} (h : SpectrumRestricts a f) :
@@ -108,6 +107,8 @@ lemma isClosedEmbedding_starAlgHom {a : A} {φ : C(spectrum S a, S) →⋆ₐ[S]
   hφ.comp <| IsUniformEmbedding.isClosedEmbedding <| .comp
     (ContinuousMap.isUniformEmbedding_comp _ halg)
     (UniformEquiv.arrowCongr h.homeomorph.symm (.refl _) |>.isUniformEmbedding)
+
+variable [StarRing R] [StarRing A] [ContinuousFunctionalCalculus S A q]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Given a `ContinuousFunctionalCalculus S A q`. If we form the predicate `p` for `a : A`
@@ -173,7 +174,7 @@ lemma cfc_eq_restrict (f : C(S, R)) (halg : IsClosedEmbedding (algebraMap R S)) 
 
 end Generic
 
-variable [ClosedEmbeddingContinuousFunctionalCalculus S A q]
+variable [StarRing R] [StarRing A] [ClosedEmbeddingContinuousFunctionalCalculus S A q]
   [ContinuousMap.UniqueHom R A] [CompleteSpace R]
 
 open ContinuousFunctionalCalculus in
@@ -217,10 +218,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 continuous functional calculus over the larger scalar ring descends to the smaller one. -/
 @[simps!]
 def nonUnitalStarAlgHom {R : Type u} {S : Type v} {A : Type w} [Semifield R]
-    [StarRing R] [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Field S]
-    [StarRing S] [TopologicalSpace S] [IsTopologicalRing S] [ContinuousStar S] [NonUnitalRing A]
-    [StarRing A] [Algebra R S] [Module R A] [Module S A] [IsScalarTower S A A] [SMulCommClass S A A]
-    [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S] {a : A}
+    [Star R] [StarRing R] [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
+    [Field S] [Star S] [StarRing S] [TopologicalSpace S] [IsTopologicalRing S] [ContinuousStar S]
+    [NonUnitalRing A] [Star A] [Algebra R S] [Module R A] [Module S A] [IsScalarTower S A A]
+    [SMulCommClass S A A] [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S] {a : A}
     (φ : C(σₙ S a, S)₀ →⋆ₙₐ[S] A) {f : C(S, R)} (h : QuasispectrumRestricts a f) :
     C(σₙ R a, R)₀ →⋆ₙₐ[R] A :=
   (φ.restrictScalars R).comp <|
@@ -231,9 +232,10 @@ def nonUnitalStarAlgHom {R : Type u} {S : Type v} {A : Type w} [Semifield R]
           fun x (hx : x ∈ σₙ S a) => h.subset_preimage hx⟩, Subtype.ext h.map_zero⟩
 
 variable {R S A : Type*} {p q : A → Prop}
-variable [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-variable [Field S] [StarRing S] [MetricSpace S] [IsTopologicalRing S] [ContinuousStar S]
-variable [NonUnitalRing A] [StarRing A] [Module S A] [IsScalarTower S A A]
+variable [Semifield R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R]
+variable [Field S] [Star S] [StarRing S] [MetricSpace S] [IsTopologicalRing S] [ContinuousStar S]
+variable [NonUnitalRing A] [Star A] [Module S A] [IsScalarTower S A A]
 variable [SMulCommClass S A A]
 variable [Algebra R S] [Module R A] [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S]
 
@@ -259,8 +261,6 @@ variable [TopologicalSpace A]
 
 section Generic
 
-variable [NonUnitalContinuousFunctionalCalculus S A q]
-
 open ContinuousMapZero in
 lemma continuous_nonUnitalStarAlgHom {a : A} {φ : C(σₙ S a, S)₀ →⋆ₙₐ[S] A}
     (hφ : Continuous φ) {f : C(S, R)} (h : QuasispectrumRestricts a f) :
@@ -277,6 +277,7 @@ lemma isClosedEmbedding_nonUnitalStarAlgHom {a : A} {φ : C(σₙ S a, S)₀ →
     (ContinuousMapZero.isUniformEmbedding_comp _ halg)
     (UniformEquiv.arrowCongrLeft₀ h.homeomorph.symm this |>.isUniformEmbedding)
 
+variable [StarRing A] [NonUnitalContinuousFunctionalCalculus S A q]
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -344,7 +345,7 @@ lemma cfcₙ_eq_restrict (f : C(S, R)) (halg : IsClosedEmbedding (algebraMap R S
 
 end Generic
 
-variable [NonUnitalClosedEmbeddingContinuousFunctionalCalculus S A q]
+variable [StarRing A] [NonUnitalClosedEmbeddingContinuousFunctionalCalculus S A q]
   [IsScalarTower R A A] [SMulCommClass R A A]
   [ContinuousMapZero.UniqueHom R A] [CompleteSpace R]
 

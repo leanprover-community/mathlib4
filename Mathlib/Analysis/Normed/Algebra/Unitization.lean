@@ -361,7 +361,7 @@ lemma continuous_lift {φ : A →ₙₐ[𝕜] C} (hφ : Continuous φ) : Continu
 
 /-- The lift of a continuous non-unital star algebra homomorphism is continuous. -/
 @[fun_prop]
-lemma continuous_starLift [StarRing 𝕜] [StarRing A] [StarRing C] [StarModule 𝕜 C]
+lemma continuous_starLift [Star 𝕜] [StarRing 𝕜] [Star A] [Star C] [StarRing C] [StarModule 𝕜 C]
     {φ : A →⋆ₙₐ[𝕜] C} (hφ : Continuous φ) : Continuous (starLift φ) :=
   continuous_lift (φ := φ.toNonUnitalAlgHom) hφ
 

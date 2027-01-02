@@ -774,16 +774,28 @@ theorem _root_.Set.Infinite.exists_gt (hs : s.Infinite) : ∀ a, ∃ b ∈ s, a 
 theorem _root_.Set.infinite_iff_exists_gt [Nonempty α] : s.Infinite ↔ ∀ a, ∃ b ∈ s, a < b :=
   ⟨Set.Infinite.exists_gt, Set.infinite_of_forall_exists_gt⟩
 
+theorem _root_.Set.infinite_iff_exists_gt_mem (hs : s.Nonempty) :
+    s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, a < b := by
+  have : Nonempty α := hs.nonempty
+  exact ⟨fun h a _ ↦ s.infinite_iff_exists_gt.1 h a, fun h ↦ .of_forall_mem_exists_gt hs h⟩
+
 end LocallyFiniteOrderBot
 
 section LocallyFiniteOrderTop
 variable [LocallyFiniteOrderTop α] {s : Set α}
 
+@[to_dual existing _root_.Set.Infinite.exists_gt]
 theorem _root_.Set.Infinite.exists_lt (hs : s.Infinite) : ∀ a, ∃ b ∈ s, b < a :=
   not_bddBelow_iff.1 hs.not_bddBelow
 
+@[to_dual existing _root_.Set.infinite_iff_exists_gt]
 theorem _root_.Set.infinite_iff_exists_lt [Nonempty α] : s.Infinite ↔ ∀ a, ∃ b ∈ s, b < a :=
   ⟨Set.Infinite.exists_lt, Set.infinite_of_forall_exists_lt⟩
+
+@[to_dual existing _root_.Set.infinite_iff_exists_gt_mem]
+theorem _root_.Set.infinite_iff_exists_lt_mem (hs : s.Nonempty) :
+    s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, b < a :=
+  Set.infinite_iff_exists_gt_mem (α := αᵒᵈ) hs
 
 end LocallyFiniteOrderTop
 

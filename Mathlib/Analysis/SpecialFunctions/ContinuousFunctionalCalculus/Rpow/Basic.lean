@@ -74,7 +74,7 @@ namespace CFC
 
 section NonUnital
 
-variable {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A]
+variable {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [Star A] [StarRing A]
   [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
@@ -170,7 +170,7 @@ lemma nnrpow_inv_eq (a b : A) {x : ℝ≥0} (hx : x ≠ 0) (ha : 0 ≤ a := by c
 
 section prod
 
-variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [Star B] [StarRing B]
   [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B]
   [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [NonUnitalContinuousFunctionalCalculus ℝ (A × B) IsSelfAdjoint]
@@ -197,8 +197,8 @@ end prod
 section pi
 
 variable {ι : Type*} {C : ι → Type*} [∀ i, PartialOrder (C i)] [∀ i, NonUnitalRing (C i)]
-  [∀ i, TopologicalSpace (C i)] [∀ i, StarRing (C i)]
-  [∀ i, StarOrderedRing (C i)] [StarOrderedRing (∀ i, C i)]
+  [∀ i, TopologicalSpace (C i)] [∀ i, Star (C i)] [∀ i, StarRing (C i)] [∀ i, StarOrderedRing (C i)]
+  [StarOrderedRing (∀ i, C i)]
   [∀ i, Module ℝ (C i)] [∀ i, SMulCommClass ℝ (C i) (C i)] [∀ i, IsScalarTower ℝ (C i) (C i)]
   [∀ i, NonUnitalContinuousFunctionalCalculus ℝ (C i) IsSelfAdjoint]
   [NonUnitalContinuousFunctionalCalculus ℝ (∀ i, C i) IsSelfAdjoint]
@@ -302,7 +302,7 @@ lemma sqrt_eq_real_sqrt (a : A) (ha : 0 ≤ a := by cfc_tac) :
 
 section map
 
-variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [Star B] [StarRing B]
   [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
   [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
@@ -317,7 +317,7 @@ end map
 
 section prod
 
-variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [Star B] [StarRing B]
   [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
   [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [NonUnitalContinuousFunctionalCalculus ℝ (A × B) IsSelfAdjoint]
@@ -333,8 +333,8 @@ end prod
 section pi
 
 variable {ι : Type*} {C : ι → Type*} [∀ i, PartialOrder (C i)] [∀ i, NonUnitalRing (C i)]
-  [∀ i, TopologicalSpace (C i)] [∀ i, StarRing (C i)]
-  [∀ i, StarOrderedRing (C i)] [StarOrderedRing (∀ i, C i)]
+  [∀ i, TopologicalSpace (C i)] [∀ i, Star (C i)] [∀ i, StarRing (C i)] [∀ i, StarOrderedRing (C i)]
+  [StarOrderedRing (∀ i, C i)]
   [∀ i, Module ℝ (C i)] [∀ i, SMulCommClass ℝ (C i) (C i)] [∀ i, IsScalarTower ℝ (C i) (C i)]
   [∀ i, NonUnitalContinuousFunctionalCalculus ℝ (C i) IsSelfAdjoint]
   [NonUnitalContinuousFunctionalCalculus ℝ (∀ i, C i) IsSelfAdjoint]
@@ -402,7 +402,7 @@ end NonUnital
 
 section Unital
 
-variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [PartialOrder A] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
   [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 /- ## `rpow` -/
@@ -513,7 +513,7 @@ lemma rpow_neg_one_eq_inv (a : Aˣ) (ha : (0 : A) ≤ a := by cfc_tac) :
   refine a.inv_eq_of_mul_eq_one_left ?_ |>.symm
   simpa [rpow_one (a : A)] using rpow_neg_mul_rpow 1 (a.isStrictlyPositive_iff.mpr ha)
 
-lemma rpow_neg_one_eq_cfc_inv {A : Type*} [PartialOrder A] [NormedRing A] [StarRing A]
+lemma rpow_neg_one_eq_cfc_inv {A : Type*} [PartialOrder A] [NormedRing A] [Star A] [StarRing A]
     [StarOrderedRing A] [NormedAlgebra ℝ A]
     [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] (a : A) :
     a ^ (-1 : ℝ) = cfc (·⁻¹ : ℝ≥0 → ℝ≥0) a :=
@@ -575,7 +575,7 @@ lemma isUnit_rpow_iff (a : A) (y : ℝ) (hy : y ≠ 0) (ha : 0 ≤ a := by cfc_t
 section prod
 
 variable [IsSemitopologicalRing A] [T2Space A]
-variable {B : Type*} [PartialOrder B] [Ring B] [StarRing B] [TopologicalSpace B]
+variable {B : Type*} [PartialOrder B] [Ring B] [Star B] [StarRing B] [TopologicalSpace B]
   [StarOrderedRing B]
   [Algebra ℝ B] [ContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
   [ContinuousFunctionalCalculus ℝ (A × B) IsSelfAdjoint]
@@ -604,7 +604,7 @@ end prod
 section pi
 
 variable {ι : Type*} {C : ι → Type*} [∀ i, PartialOrder (C i)] [∀ i, Ring (C i)]
-  [∀ i, StarRing (C i)] [∀ i, TopologicalSpace (C i)] [∀ i, StarOrderedRing (C i)]
+  [∀ i, Star (C i)] [∀ i, StarRing (C i)] [∀ i, TopologicalSpace (C i)] [∀ i, StarOrderedRing (C i)]
   [StarOrderedRing (∀ i, C i)]
   [∀ i, Algebra ℝ (C i)] [∀ i, ContinuousFunctionalCalculus ℝ (C i) IsSelfAdjoint]
   [ContinuousFunctionalCalculus ℝ (∀ i, C i) IsSelfAdjoint]

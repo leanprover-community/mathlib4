@@ -22,7 +22,7 @@ open scoped NNReal
 section NonUnital
 
 variable {A : Type*} [NonUnitalRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
-variable [StarRing A] [TopologicalSpace A]
+variable [Star A] [StarRing A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 namespace CStarAlgebra
@@ -325,7 +325,7 @@ section Unital
 
 namespace CFC
 
-variable {A : Type*} [Ring A] [Algebra ℝ A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [Ring A] [Algebra ℝ A] [Star A] [StarRing A] [TopologicalSpace A]
 variable [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 variable [T2Space A]
 
@@ -367,7 +367,7 @@ end Unital
 section SpanNonneg
 
 variable {A : Type*} [NonUnitalRing A] [Module ℂ A] [SMulCommClass ℂ A A] [IsScalarTower ℂ A A]
-variable [StarRing A] [TopologicalSpace A] [StarModule ℂ A]
+variable [Star A] [StarRing A] [TopologicalSpace A] [StarModule ℂ A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 open Submodule Complex
