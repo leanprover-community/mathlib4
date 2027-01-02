@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Module.Equiv.Opposite
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.Torsion.Free
+public import Mathlib.Data.Nat.Cast.IsApply
 
 /-!
 # Endomorphisms of a module
@@ -95,9 +96,8 @@ instance : IsNatCastApplyEqSMul (End R M) where
 @[deprecated natCast_apply_eq_smul +typeChanged (since := "2026-10-26")]
 protected theorem natCast_apply (n : ℕ) (m : M) : (↑n : Module.End R M) m = n • m := rfl
 
-@[simp]
-theorem ofNat_apply (n : ℕ) [n.AtLeastTwo] (m : M) :
-    (ofNat(n) : Module.End R M) m = ofNat(n) • m := rfl
+@[deprecated (since := "2026-12-09")]
+protected alias ofNat_apply := ofNat_apply_eq_smul
 
 instance instRing : Ring (Module.End R N₁) where
   intCast z := z • (1 : N₁ →ₗ[R] N₁)
