@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conversion between `AddMonoidAlgebra` and homogeneous `DirectSum`
 
@@ -59,7 +56,7 @@ proofs. Recall that `AddMonoidAlgebra M ι` is defeq to `ι →₀ M` and `⨁ i
 
 variable {ι : Type*} {R : Type*} {M : Type*} {A : Type*}
 
-open DirectSum
+open scoped DirectSum
 
 /-! ### Basic definitions and lemmas -/
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled morphisms with continuous evaluation at a point
 
@@ -27,7 +24,6 @@ we may decide to generalize from `FunLike` to `DFunLike`.
 public section
 
 open scoped Topology
-open Filter
 
 /-- A typeclass saying that `F` is a type of bundled morphisms (in the sense of `DFunLike`)
 with a topology on `F` such that evaluation at a point is continuous in `f : F`. -/

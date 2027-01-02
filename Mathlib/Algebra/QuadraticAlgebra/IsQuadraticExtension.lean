@@ -10,9 +10,6 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.LinearAlgebra.Unimodular
 import Mathlib.RingTheory.Trace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic algebras and quadratic extensions
 

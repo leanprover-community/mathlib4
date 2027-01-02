@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Floor.Ring
 
 import Mathlib.Order.Interval.Finset.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results about big operators with values in floor rings
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homotopic maps induce isomorphic functors on the fundamental groupoid
 
@@ -31,7 +28,8 @@ for terms in `SSet.Homotopy f g` which involve a morphism `X ⊗ Δ[1] ⟶ Y`.
 
 universe u
 
-open CategoryTheory Simplicial
+open CategoryTheory
+open scoped Simplicial
 
 namespace SSet
 

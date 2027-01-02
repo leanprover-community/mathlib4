@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinary
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categories with chosen finite products
 
@@ -48,7 +45,8 @@ namespace CategoryTheory
 
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 
-open MonoidalCategory Limits
+open Limits
+open scoped MonoidalCategory
 
 /-- A monoidal category is semicartesian if the unit for the tensor product is a terminal object. -/
 class SemiCartesianMonoidalCategory (C : Type u) [Category.{v} C] extends MonoidalCategory C where
@@ -125,11 +123,11 @@ abbrev tensorHom (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : tensorObj ℬ X₁ X�
       (((ℬ X₁ X₂).cone.π.app ⟨.right⟩ : (ℬ X₁ X₂).cone.pt ⟶ X₂) ≫ g)).val
 
 lemma id_tensorHom_id (X Y : C) : tensorHom ℬ (𝟙 X) (𝟙 Y) = 𝟙 (tensorObj ℬ X Y) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp [tensorHom]
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp [tensorHom]
 
 lemma tensorHom_comp_tensorHom (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (g₁ : Y₁ ⟶ Z₁) (g₂ : Y₂ ⟶ Z₂) :
     tensorHom ℬ f₁ f₂ ≫ tensorHom ℬ g₁ g₂ = tensorHom ℬ (f₁ ≫ g₁) (f₂ ≫ g₂) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp [tensorHom]
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp [tensorHom]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma pentagon (W X Y Z : C) :
@@ -140,20 +138,20 @@ lemma pentagon (W X Y Z : C) :
         (BinaryFan.associatorOfLimitCone ℬ W X (tensorObj ℬ Y Z)).hom := by
   dsimp [tensorHom]
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩ <;> simp
+  rintro ⟨- | -⟩ <;> simp
 
 set_option backward.isDefEq.respectTransparency false in
 lemma triangle (X Y : C) :
     (BinaryFan.associatorOfLimitCone ℬ X 𝒯.cone.pt Y).hom ≫
         tensorHom ℬ (𝟙 X) (BinaryFan.leftUnitor 𝒯.isLimit (ℬ 𝒯.cone.pt Y).isLimit).hom =
       tensorHom ℬ (BinaryFan.rightUnitor 𝒯.isLimit (ℬ X 𝒯.cone.pt).isLimit).hom (𝟙 Y) :=
-  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨_ | _⟩ <;> simp
+  (ℬ _ _).isLimit.hom_ext <| by rintro ⟨- | -⟩ <;> simp
 
 lemma leftUnitor_naturality (f : X₁ ⟶ X₂) :
     tensorHom ℬ (𝟙 𝒯.cone.pt) f ≫ (BinaryFan.leftUnitor 𝒯.isLimit (ℬ 𝒯.cone.pt X₂).isLimit).hom =
@@ -171,10 +169,10 @@ lemma associator_naturality (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ 
       (BinaryFan.associatorOfLimitCone ℬ X₁ X₂ X₃).hom ≫ tensorHom ℬ f₁ (tensorHom ℬ f₂ f₃) := by
   dsimp [tensorHom]
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩
+  rintro ⟨- | -⟩
   · simp
   apply (ℬ _ _).isLimit.hom_ext
-  rintro ⟨_ | _⟩ <;> simp
+  rintro ⟨- | -⟩ <;> simp
 
 end ofChosenFiniteProducts
 
@@ -526,8 +524,6 @@ abbrev terminalComparison : F.obj (𝟙_ C) ⟶ 𝟙_ D := toUnit _
 lemma map_toUnit_comp_terminalComparison (A : C) :
     F.map (toUnit A) ≫ terminalComparison F = toUnit _ := toUnit_unique _ _
 
-open Limits
-
 /-- If `terminalComparison F` is an Iso, then `F` preserves terminal objects. -/
 lemma preservesLimit_empty_of_isIso_terminalComparison [IsIso (terminalComparison F)] :
     PreservesLimit (Functor.empty.{0} C) F := by
@@ -700,7 +696,6 @@ instance [∀ A B, IsIso (prodComparison F A B)] : IsIso (prodComparisonBifuncto
     fun _ ↦ by dsimp; apply NatIso.isIso_of_isIso_app
   apply NatIso.isIso_of_isIso_app
 
-open Limits
 section PreservesLimitPairs
 
 section
@@ -796,8 +791,6 @@ noncomputable def tensorLeftIsoProd [HasBinaryProducts C] (X : C) :
     (CartesianMonoidalCategory.tensorProductIsBinaryProduct X Y).conePointUniqueUpToIso
       (limit.isLimit _)
 
-open Limits
-
 variable {P : ObjectProperty C}
 
 -- TODO: Introduce `ClosedUnderFiniteProducts`?
@@ -824,7 +817,7 @@ instance fullSubcategory
 
 end CartesianMonoidalCategory
 
-open MonoidalCategory CartesianMonoidalCategory
+open CartesianMonoidalCategory
 
 variable
   {C : Type u₁} [Category.{v₁} C] [CartesianMonoidalCategory C]
@@ -833,7 +826,6 @@ variable
   (F : C ⥤ D) (G : D ⥤ E) {X Y Z : C}
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
-open Limits (PreservesFiniteProducts)
 
 namespace Functor.OplaxMonoidal
 variable [F.OplaxMonoidal]

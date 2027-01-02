@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.Retract
 import Mathlib.CategoryTheory.Abelian.CommSq
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The class of isomorphisms modulo a Serre class
 
@@ -38,7 +35,8 @@ universe v v' u u'
 
 namespace CategoryTheory
 
-open Category Limits ZeroObject MorphismProperty
+open Limits MorphismProperty
+open scoped ZeroObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   {D : Type u'} [Category.{v'} D] [Abelian D]

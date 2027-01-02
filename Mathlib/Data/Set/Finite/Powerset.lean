@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Powerset
 
 import Mathlib.Data.Set.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness of the powerset of a finite set
 
@@ -28,8 +25,6 @@ finite sets
 public section
 
 assert_not_exists IsOrderedRing MonoidWithZero
-
-open Set Function
 
 universe u v w x
 

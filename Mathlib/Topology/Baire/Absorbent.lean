@@ -8,11 +8,6 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Bornology.Absorbs
 
-import Mathlib.Topology.Baire.Lemmas
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absorbent sets in Baire spaces
 
@@ -23,7 +18,7 @@ nontrivial `cobounded` filter, a closed absorbent set has nonempty interior.
 public section
 
 open Set Filter Bornology
-open scoped Pointwise Topology
+open scoped Pointwise
 
 variable {G₀ E : Type*} [GroupWithZero G₀] [Bornology G₀] [TopologicalSpace E]
   [MulAction G₀ E] [ContinuousConstSMul G₀ E]

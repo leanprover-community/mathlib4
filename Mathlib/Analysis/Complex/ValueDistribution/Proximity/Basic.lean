@@ -19,22 +19,27 @@ The proximity function is a logarithmically weighted measure quantifying how wel
 function `f` approximates the constant function `a` on the circle of radius `R` in the complex
 plane.  The definition ensures that large values correspond to good approximation.
 
-See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_][MR3156076] for a detailed discussion.
+See Section VI.2 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
 -/
 
 open scoped Finset
 
 @[expose] public section
 
-open Filter Metric Real Set
+open Filter Metric
 
 namespace ValueDistribution
 
 variable
   {E : Type*} [NormedAddCommGroup E]
-  {f g : ℂ → E} {a : WithTop E} {a₀ : E}
+  {f : ℂ → E} {a : WithTop E} {a₀ : E}
 
 open Real
 
@@ -208,7 +213,7 @@ of `f` and `g`, respectively.
 -/
 theorem proximity_smul_top_le [NormedSpace ℂ E] {f₁ : ℂ → ℂ} {f₂ : ℂ → E} (h₁f₁ : Meromorphic f₁)
     (h₁f₂ : Meromorphic f₂) :
-    proximity (f₁ • f₂) ⊤ ≤ proximity f₁ ⊤ + proximity f₂ ⊤ := by
+    proximity (f₁ • f₂) ⊤ ≤ proximity f₁ ⊤ + proximity f₂ ⊤ :=
   calc proximity (f₁ • f₂) ⊤
     _ = circleAverage (fun x ↦ log⁺ (‖f₁ x‖ * ‖f₂ x‖)) 0 := by
       simp [proximity, norm_smul]
@@ -240,7 +245,7 @@ The proximity function `f * g` at `0` is less than or equal to the sum of the pr
 `f` and `g`, respectively.
 -/
 theorem proximity_mul_zero_le {f₁ f₂ : ℂ → ℂ} (h₁f₁ : Meromorphic f₁) (h₁f₂ : Meromorphic f₂) :
-    proximity (f₁ * f₂) 0 ≤ (proximity f₁ 0) + (proximity f₂ 0) := by
+    proximity (f₁ * f₂) 0 ≤ (proximity f₁ 0) + (proximity f₂ 0) :=
   calc proximity (f₁ * f₂) 0
     _ ≤ (proximity f₁⁻¹ ⊤) + (proximity f₂⁻¹ ⊤) := by
       rw [← proximity_inv, mul_inv]

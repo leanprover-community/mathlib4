@@ -17,7 +17,8 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section
@@ -449,7 +450,7 @@ namespace PrimrecPred
 
 open List Primrec
 
-variable {α : Type*} {p : α → Prop} {L : List α}
+variable {α : Type*} {p : α → Prop}
 
 variable [Primcodable α]
 
@@ -485,9 +486,9 @@ end PrimrecPred
 
 namespace PrimrecRel
 
-open Primrec List PrimrecPred
+open Primrec
 
-variable {α β : Type*} {R : α → β → Prop} {L : List α} {b : β}
+variable {α β : Type*} {R : α → β → Prop}
 
 variable [Primcodable α] [Primcodable β]
 
@@ -605,8 +606,6 @@ theorem fin_curry {n} {f : α → Fin n → σ} : Primrec f ↔ Primrec₂ f :=
 end Primrec
 
 namespace Nat
-
-open List.Vector
 
 /-- An alternative inductive definition of `Primrec` which
   does not use the pairing function on ℕ, and so has to

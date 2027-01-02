@@ -9,9 +9,6 @@ public import Batteries.Classes.RatCast
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic definitions around the rational numbers
 
@@ -25,7 +22,7 @@ This file is eligible to upstreaming to Batteries.
 @[inherit_doc] notation "ℚ" => Rat
 
 /-- Nonnegative rational numbers. -/
-def NNRat := Nonneg ℚ
+abbrev NNRat := Nonneg ℚ
 
 @[inherit_doc] notation "ℚ≥0" => NNRat
 

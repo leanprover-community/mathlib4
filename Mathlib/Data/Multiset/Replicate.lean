@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Multiset.AddSub
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Repeating elements in multisets
 
@@ -25,9 +22,9 @@ assert_not_exists Monoid
 
 universe v
 
-open List Nat Function
+open List Function
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*}
 
 namespace Multiset
 
@@ -111,7 +108,7 @@ theorem lt_replicate_succ {m : Multiset α} {x : α} {n : ℕ} :
 
 section
 
-variable [DecidableEq α] {s t u : Multiset α}
+variable [DecidableEq α]
 
 @[simp]
 theorem count_replicate_self (a : α) (n : ℕ) : count a (replicate n a) = n := by
@@ -134,8 +131,6 @@ end
 /-! ### Lift a relation to `Multiset`s -/
 
 section Rel
-
-variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
 
 theorem rel_replicate_left {m : Multiset α} {a : α} {r : α → α → Prop} {n : ℕ} :
     (replicate n a).Rel r m ↔ card m = n ∧ ∀ x, x ∈ m → r a x :=

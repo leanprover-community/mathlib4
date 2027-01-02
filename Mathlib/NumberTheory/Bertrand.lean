@@ -25,15 +25,17 @@ coefficient, and if the postulate does not hold, this upper bound conflicts with
 bound for large enough `n`. This proves the result holds for large enough `n`, and for smaller `n`
 an explicit list of primes is provided which covers the remaining cases.
 
-As in the [Metamath implementation][carneiro2015arithmetic], we rely on some optimizations from
-[Shigenori Tochiori][tochiori_bertrand]. In particular we use the cleaner bound on the central
-binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
+As in the {cite "carneiro2015arithmetic"}[Metamath implementation], we rely on some optimizations
+from {cite "tochiori_bertrand"}[Shigenori Tochiori]. In particular we use the cleaner bound on the
+central binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References
 
-* [M. Aigner and G. M. Ziegler _Proofs from THE BOOK_][aigner1999proofs]
-* [S. Tochiori, _Considering the Proof of “There is a Prime between n and 2n”_][tochiori_bertrand]
-* [M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's Postulate_][carneiro2015arithmetic]
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
+* {cite "tochiori_bertrand"}[S. Tochiori, _Considering the Proof of “There is a Prime between n and
+  2n”_]
+* {cite "carneiro2015arithmetic"}[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's
+  Postulate_]
 
 ## Tags
 
@@ -88,8 +90,7 @@ theorem real_main_inequality {x : ℝ} (x_large : (512 : ℝ) ≤ x) :
         ((strictConcaveOn_sqrt_mul_log_Ioi.concaveOn.comp_linearMap ((2 : ℝ) • LinearMap.id)))
         using 1
       ext x
-      simp only [Set.mem_Ioi, Set.mem_preimage, LinearMap.smul_apply,
-        LinearMap.id_coe, id_eq, smul_eq_mul]
+      simp only [Set.mem_Ioi, Set.mem_preimage, smul_apply, LinearMap.id_coe, id_eq, smul_eq_mul]
       rw [← mul_lt_mul_iff_right₀ (two_pos)]
       norm_num1
       rfl
@@ -193,7 +194,7 @@ theorem centralBinom_le_of_no_bertrand_prime (n : ℕ) (n_large : 2 < n)
 
 namespace Nat
 
-/-- Proves that **Bertrand's postulate** holds for all sufficiently large `n`.
+/-- Proves that *Bertrand's postulate* holds for all sufficiently large `n`.
 -/
 theorem exists_prime_lt_and_le_two_mul_eventually (n : ℕ) (n_large : 512 ≤ n) :
     ∃ p : ℕ, p.Prime ∧ n < p ∧ p ≤ 2 * n := by
@@ -218,7 +219,7 @@ theorem exists_prime_lt_and_le_two_mul_succ {n} (q) {p : ℕ} (prime_p : Nat.Pri
   grind
 
 /--
-**Bertrand's Postulate**: For any positive natural number, there is a prime which is greater than
+*Bertrand's Postulate*: For any positive natural number, there is a prime which is greater than
 it, but no more than twice as large.
 -/
 theorem exists_prime_lt_and_le_two_mul (n : ℕ) (hn0 : n ≠ 0) :

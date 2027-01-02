@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogeneous submodules of a graded module
 
@@ -27,7 +24,7 @@ For any `p : Submodule A M`:
 
 ## Implementation notes
 
-The **notion** of homogeneous submodule does not rely on a graded ring, only a decomposition of the
+The *notion* of homogeneous submodule does not rely on a graded ring, only a decomposition of the
 module. However, most interesting properties of homogeneous submodules do rely on the base ring
 being a graded ring. For technical reasons, we make `HomogeneousSubmodule` depend on a graded ring.
 For example, if the definition of a homogeneous submodule does not depend on a graded ring, the
@@ -41,7 +38,7 @@ graded algebra, homogeneous
 
 @[expose] public section
 
-open SetLike DirectSum Set
+open SetLike DirectSum
 
 variable {ιA ιM σA σM A M : Type*}
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.Normed.Module.WeakDual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The double dual of a normed space
 
@@ -34,7 +31,7 @@ the weak topology.
 
 ## References
 
-* {cite "conway1990"}[Conway, John B., A course in functional analysis]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 
@@ -45,7 +42,7 @@ double dual, inclusion, isometry, embedding, weak-star topology
 
 noncomputable section
 
-open Topology Bornology WeakDual
+open Topology Bornology
 
 universe u v
 

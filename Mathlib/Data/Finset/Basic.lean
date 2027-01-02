@@ -14,9 +14,6 @@ public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Order.Directed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic lemmas on finite sets
 
@@ -49,8 +46,6 @@ finite sets, finset
 -- Note that we cannot use `List.sublists` itself as that is defined very early.
 assert_not_exists List.sublistsLen Multiset.powerset CompleteLattice Monoid
 
-open Multiset Subtype Function
-
 universe u
 
 variable {α : Type*} {β : Type*}
@@ -64,7 +59,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Lattice
 
-variable [DecidableEq α] {s t u : Finset α} {a b : α}
+variable [DecidableEq α] {s t u : Finset α}
 
 /-! #### union -/
 
@@ -107,7 +102,7 @@ instance isDirected_subset : IsDirected (Finset α) (· ⊆ ·) := isDirected_le
 
 section Erase
 
-variable [DecidableEq α] {s t : Finset α} {a b : α}
+variable [DecidableEq α] {s t : Finset α} {a : α}
 
 @[simp]
 theorem erase_empty (a : α) : erase ∅ a = ∅ :=
@@ -302,7 +297,7 @@ theorem attach_eq_empty_iff {s : Finset α} : s.attach = ∅ ↔ s = ∅ := by
 /-! ### filter -/
 
 section Filter
-variable (p q : α → Prop) [DecidablePred p] [DecidablePred q] {s t : Finset α}
+variable (p q : α → Prop) [DecidablePred p] [DecidablePred q]
 
 theorem filter_singleton (a : α) : filter p {a} = if p a then {a} else ∅ := by grind
 
@@ -322,7 +317,7 @@ theorem disjoint_filter_filter' (s t : Finset α)
     {p q : α → Prop} [DecidablePred p] [DecidablePred q] (h : Disjoint p q) :
     Disjoint (s.filter p) (t.filter q) := by
   simp_rw [disjoint_left, mem_filter]
-  rintro a ⟨_, hp⟩ ⟨_, hq⟩
+  rintro a ⟨-, hp⟩ ⟨-, hq⟩
   rw [Pi.disjoint_iff] at h
   simpa [hp, hq] using h a
 
@@ -440,10 +435,6 @@ end Filter
 
 section Range
 
-open Nat
-
-variable {n m : ℕ}
-
 @[simp]
 theorem range_filter_eq {n m : ℕ} : (range n).filter (· = m) = if m < n then {m} else ∅ := by grind
 
@@ -461,7 +452,7 @@ end Finset
 
 namespace Multiset
 
-variable [DecidableEq α] {s t : Multiset α}
+variable [DecidableEq α] {s : Multiset α}
 
 @[simp]
 theorem toFinset_add (s t : Multiset α) : (s + t).toFinset = s.toFinset ∪ t.toFinset :=
@@ -492,7 +483,7 @@ end Multiset
 
 namespace List
 
-variable [DecidableEq α] {l l' : List α} {a : α} {s : Finset α}
+variable [DecidableEq α]
 
 @[simp]
 theorem toFinset_union (l l' : List α) : (l ∪ l').toFinset = l.toFinset ∪ l'.toFinset := by

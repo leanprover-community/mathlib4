@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exterior derivative of a differential form on a normed space
 
@@ -50,7 +47,7 @@ where $`\widehat{v_i}` means that we omit this element of the tuple, see `extDer
 
 @[expose] public section
 
-open Filter ContinuousAlternatingMap Set
+open ContinuousAlternatingMap Set
 open scoped Topology
 
 variable {𝕜 E F G : Type*}
@@ -58,7 +55,7 @@ variable {𝕜 E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
-  {n m : ℕ} {r : WithTop ℕ∞}
+  {n : ℕ} {r : WithTop ℕ∞}
   {ω ω₁ ω₂ : E → E [⋀^Fin n]→L[𝕜] F} {s t : Set E} {x : E}
 
 /-- Exterior derivative of a differential form.
@@ -160,7 +157,7 @@ theorem Filter.EventuallyEq.extDerivWithin_eq_of_mem (hs : ω₁ =ᶠ[𝓝[s] x]
 theorem Filter.EventuallyEq.extDerivWithin_eq_of_insert (hs : ω₁ =ᶠ[𝓝[insert x s] x] ω₂) :
     extDerivWithin ω₁ s x = extDerivWithin ω₂ s x := by
   apply Filter.EventuallyEq.extDerivWithin_eq (nhdsWithin_mono _ (subset_insert x s) hs)
-  exact (mem_of_mem_nhdsWithin (mem_insert x s) hs :)
+  exact (mem_of_mem_nhdsWithin (mem_insert_self x s) hs :)
 
 theorem Filter.EventuallyEq.extDerivWithin' (hs : ω₁ =ᶠ[𝓝[s] x] ω₂) (ht : t ⊆ s) :
     extDerivWithin ω₁ t =ᶠ[𝓝[s] x] extDerivWithin ω₂ t :=

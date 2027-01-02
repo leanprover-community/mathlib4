@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Category
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullbacks and pushouts in a monoidal category
 
@@ -30,13 +27,13 @@ universe v u
 
 namespace CategoryTheory.MonoidalCategory
 
-open Limits MonoidalCategory
+open Limits
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 namespace IsPushout
 
-variable {Z X Y P W : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+variable {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y}
     {inl : X ⟶ P} {inr : Y ⟶ P} (hP : IsPushout f g inl inr)
     {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k)
 
@@ -115,8 +112,8 @@ end IsPushout
 section Pushout
 
 variable [HasPushouts C]
-  {W X Y Z : C} {f : X ⟶ Y} {g : X ⟶ Z}
-  (h : Y ⟶ W) {Q : C}
+  {X Y Z : C} {f : X ⟶ Y} {g : X ⟶ Z}
+  {Q : C}
 
 @[reassoc]
 lemma Limits.pushout.whiskerLeft_condition :

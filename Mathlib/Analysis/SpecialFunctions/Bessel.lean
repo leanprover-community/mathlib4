@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bessel function
 
@@ -45,8 +42,6 @@ $`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 -/
 
 @[expose] public noncomputable section
-
-open Nat FormalMultilinearSeries
 
 namespace Complex
 

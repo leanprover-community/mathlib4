@@ -6,11 +6,9 @@ Authors: Yaël Dillies, Bhavik Mehta
 module
 
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.Ring.Rat
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Casting lemmas for non-negative rational numbers involving sums and products
 -/

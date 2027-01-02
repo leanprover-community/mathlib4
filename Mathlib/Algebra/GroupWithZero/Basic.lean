@@ -11,9 +11,6 @@ public import Mathlib.Algebra.GroupWithZero.NeZero
 public import Mathlib.Basic.Unique
 public import Mathlib.Tactic.Conv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Groups with an adjoined zero element
 
@@ -148,7 +145,7 @@ end
 
 section Nilpotent
 
-variable {R S : Type*} {x : R}
+variable {R : Type*} {x : R}
 
 /--
 An element is said to be nilpotent if some natural-number-power of it equals zero.

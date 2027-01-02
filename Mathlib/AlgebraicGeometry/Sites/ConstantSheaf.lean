@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaf of continuous maps associated to topological space
 
@@ -36,7 +33,7 @@ universe w' w v₂ u₂ v u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (T : Type v) [TopologicalSpace T]
+variable (T : Type v) [TopologicalSpace T]
 
 /--
 The yoneda embedding of `TopCat` precomposed with the forgetful functor from `Scheme`. This is the

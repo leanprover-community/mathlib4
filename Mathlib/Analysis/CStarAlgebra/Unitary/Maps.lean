@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Unitary maps in C⋆-algebras
 
 This file defines some basic maps by unitaries in C⋆-algebras. -/
@@ -17,7 +14,7 @@ This file defines some basic maps by unitaries in C⋆-algebras. -/
 @[expose] public section
 
 namespace Unitary
-variable {R A : Type*} [NormedRing A] [StarRing A] [CStarRing A] [Ring R] [Module R A]
+variable {R A : Type*} [NormedRing A] [Star A] [StarRing A] [CStarRing A] [Ring R] [Module R A]
 
 section mulLeft
 variable [SMulCommClass R A A]

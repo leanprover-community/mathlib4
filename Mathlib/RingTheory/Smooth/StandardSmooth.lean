@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard smooth algebras
 
@@ -58,7 +55,7 @@ in June 2024.
 
 universe t t' w w' u v
 
-open TensorProduct
+open scoped TensorProduct
 
 variable (n m : ℕ)
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measure theory in the product of groups
 
@@ -56,7 +53,7 @@ open Function MeasureTheory
 
 open Filter hiding map
 
-open scoped ENNReal Pointwise MeasureTheory
+open scoped ENNReal Pointwise
 
 variable (G : Type*) [MeasurableSpace G]
 variable [Group G] [MeasurableMul₂ G]

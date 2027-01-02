@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The low-degree cohomology of a `k`-linear `G`-representation
 
@@ -443,7 +440,7 @@ theorem coboundaries₁_ext {f₁ f₂ : coboundaries₁ A} (h : ∀ g : G, f₁
 
 variable (A) in
 lemma coboundaries₁_le_cocycles₁ : coboundaries₁ A ≤ cocycles₁ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₀₁_apply_mem_cocycles₁ x
 
 variable (A) in
@@ -477,7 +474,7 @@ theorem coboundaries₂_ext {f₁ f₂ : coboundaries₂ A} (h : ∀ g h : G, f�
 
 variable (A) in
 lemma coboundaries₂_le_cocycles₂ : coboundaries₂ A ≤ cocycles₂ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₁₂_apply_mem_cocycles₂ x
 
 variable (A) in
@@ -1003,7 +1000,7 @@ def H1IsoOfIsTrivial :
     H1 A ≅ ↧(Additive G →+ A) :=
   (HomologicalComplex.isoHomologyπ _ 0 1 (CochainComplex.prev_nat_succ 0) <| by
     ext; simp [inhomogeneousCochains.d, Unique.eq_default (α := Fin 0 → G),
-      CochainComplex.of.d, isTrivial_apply]).symm ≪≫
+      CochainComplex.of.d, isTrivial_apply, zero_apply (F := _ →ₗ[_] _)]).symm ≪≫
   isoCocycles₁ A ≪≫ cocycles₁IsoOfIsTrivial A
 
 @[reassoc (attr := simp), elementwise (attr := simp)]

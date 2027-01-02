@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Geometry.Convex.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Segments in convex spaces
 
@@ -28,14 +25,12 @@ contrast to `Set.Ico` and `Set.Ioc`. See also `Ioo_insert_left` and `Ioo_insert_
 
 namespace Convexity
 
-open Convexity Function
-
 @[expose] public section
 
 section Semiring
 
 variable (R) {X} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [ConvexSpace R X] {s : Set X}
-  {x y z : X}
+  {x y : X}
 
 /-- Segment in a convex space. -/
 def Icc (x y : X) : Set X :=

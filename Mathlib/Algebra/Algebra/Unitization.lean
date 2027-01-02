@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Star.StarProjection
 
 import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unitization of a non-unital algebra
 
@@ -586,33 +583,31 @@ theorem snd_star [Star R] [Star A] (x : Unitization R A) : (star x).snd = star x
   rfl
 
 @[simp]
-theorem inl_star [Star R] [AddMonoid A] [StarAddMonoid A] (r : R) :
+theorem inl_star [Star R] [AddMonoid A] [Star A] [StarAddMonoid A] (r : R) :
     inl (star r) = star (inl r : Unitization R A) :=
   Unitization.ext rfl (by simp only [snd_star, star_zero, snd_inl])
 
 @[simp, norm_cast]
-theorem inr_star [AddMonoid R] [StarAddMonoid R] [Star A] (a : A) :
+theorem inr_star [AddMonoid R] [Star R] [StarAddMonoid R] [Star A] (a : A) :
     ↑(star a) = star (a : Unitization R A) :=
   Unitization.ext (by simp only [fst_star, star_zero, fst_inr]) rfl
 
-instance instStarAddMonoid [AddMonoid R] [AddMonoid A] [StarAddMonoid R] [StarAddMonoid A] :
-    StarAddMonoid (Unitization R A) where
+instance instStarAddMonoid [AddMonoid R] [AddMonoid A] [Star R] [StarAddMonoid R] [Star A]
+    [StarAddMonoid A] : StarAddMonoid (Unitization R A) where
   star_involutive x := Unitization.ext (star_star x.fst) (star_star x.snd)
   star_add x y := Unitization.ext (star_add x.fst y.fst) (star_add x.snd y.snd)
 
-instance instStarModule [CommSemiring R] [StarRing R] [AddCommMonoid A] [StarAddMonoid A]
+instance instStarModule [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid A] [Star A]
     [Module R A] [StarModule R A] : StarModule R (Unitization R A) where
   star_smul _ _ := Unitization.ext (by simp) (by simp)
 
-instance instStarRing [CommSemiring R] [StarRing R] [NonUnitalNonAssocSemiring A] [StarRing A]
-    [Module R A] [StarModule R A] :
-    StarRing (Unitization R A) :=
-  fast_instance%
+instance instStarRing [CommSemiring R] [Star R] [StarRing R] [NonUnitalNonAssocSemiring A] [Star A]
+    [StarRing A] [Module R A] [StarModule R A] : StarRing (Unitization R A) :=
   { Unitization.instStarAddMonoid with
     star_mul x y := Unitization.ext
       (by simp [-star_mul']) (by simp [-star_mul', add_comm (star x.fst • star y.snd)]) }
 
-instance instIsProperStar [Semiring R] [StarAddMonoid R] [IsProperStar R]
+instance instIsProperStar [Semiring R] [Star R] [StarAddMonoid R] [IsProperStar R]
     [NonUnitalNonAssocSemiring A] [Star A] [IsProperStar A] [Module R A] :
     IsProperStar (Unitization R A) where
   eq_zero_of_star_mul_self_eq_zero {x} h := by
@@ -695,10 +690,20 @@ def inrNonUnitalAlgHom (R A : Type*) [CommSemiring R] [NonUnitalSemiring A] [Mod
   map_add' := inr_add R
   map_mul' := inr_mul R
 
+theorem inr_mul_left_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((a * ·)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_left_iterate_apply_self] using map_mul_left_iterate (inrNonUnitalAlgHom R A) a a n
+
+theorem inr_mul_right_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((· * a)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_right_iterate_apply_self] using map_mul_right_iterate (inrNonUnitalAlgHom R A) a a n
+
 /-- The coercion from a non-unital `R`-algebra `A` to its unitization `Unitization R A`
 realized as a non-unital star algebra homomorphism. -/
 @[simps! apply]
-def inrNonUnitalStarAlgHom (R A : Type*) [CommSemiring R] [StarAddMonoid R]
+def inrNonUnitalStarAlgHom (R A : Type*) [CommSemiring R] [Star R] [StarAddMonoid R]
     [NonUnitalSemiring A] [Star A] [Module R A] :
     A →⋆ₙₐ[R] Unitization R A where
   toNonUnitalAlgHom := inrNonUnitalAlgHom R A
@@ -707,7 +712,7 @@ def inrNonUnitalStarAlgHom (R A : Type*) [CommSemiring R] [StarAddMonoid R]
 /-- The star algebra equivalence obtained by restricting `Unitization.inrNonUnitalStarAlgHom`
 to its range. -/
 @[simps!]
-def inrRangeEquiv (R A : Type*) [CommSemiring R] [StarAddMonoid R] [NonUnitalSemiring A]
+def inrRangeEquiv (R A : Type*) [CommSemiring R] [Star R] [StarAddMonoid R] [NonUnitalSemiring A]
     [Star A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
     A ≃⋆ₐ[R] NonUnitalStarAlgHom.range (inrNonUnitalStarAlgHom R A) :=
   StarAlgEquiv.ofLeftInverse' (g := fun a ↦ a.snd) (snd_inr R ·)
@@ -773,15 +778,14 @@ def _root_.NonUnitalAlgHom.toAlgHom (φ : A →ₙₐ[R] C) : Unitization R A �
   commutes' := fun r => by
     simp only [algebraMap_eq_inl, fst_inl, snd_inl, φ.map_zero, add_zero]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Non-unital algebra homomorphisms from `A` into a unital `R`-algebra `C` lift uniquely to
 `Unitization R A →ₐ[R] C`. This is the universal property of the unitization. -/
 @[simps! apply symm_apply]
 def lift : (A →ₙₐ[R] C) ≃ (Unitization R A →ₐ[R] C) where
   toFun := NonUnitalAlgHom.toAlgHom
   invFun φ := φ.toNonUnitalAlgHom.comp (inrNonUnitalAlgHom R A)
-  left_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
-  right_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
+  left_inv φ := by ext; simp
+  right_inv φ := by ext; simp
 
 theorem lift_symm_apply_apply (φ : Unitization R A →ₐ[R] C) (a : A) :
     Unitization.lift.symm φ a = φ a :=
@@ -797,9 +801,9 @@ end AlgHom
 
 section StarAlgHom
 
-variable {R A C : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [StarRing A]
+variable {R A C : Type*} [CommSemiring R] [Star R] [StarRing R] [NonUnitalSemiring A] [Star A]
 variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
-variable [Semiring C] [Algebra R C] [StarRing C]
+variable [Semiring C] [Algebra R C] [Star C]
 
 /-- See {library_note}`partially-applied ext lemmas` -/
 @[ext]
@@ -809,7 +813,7 @@ theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
     φ = ψ :=
   Unitization.algHom_ext'' <| DFunLike.congr_fun h
 
-variable [StarModule R C]
+variable [StarRing C] [StarModule R C]
 
 /-- Non-unital star algebra homomorphisms from `A` into a unital star `R`-algebra `C` lift uniquely
 to `Unitization R A →⋆ₐ[R] C`. This is the universal property of the unitization. -/
@@ -841,10 +845,12 @@ end StarAlgHom
 
 section StarMap
 
-variable {R A B C : Type*} [CommSemiring R] [StarRing R]
-variable [NonUnitalSemiring A] [StarRing A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
-variable [NonUnitalSemiring B] [StarRing B] [Module R B] [SMulCommClass R B B] [IsScalarTower R B B]
-variable [NonUnitalSemiring C] [StarRing C] [Module R C] [SMulCommClass R C C] [IsScalarTower R C C]
+variable {R A B C : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [NonUnitalSemiring A] [Star A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable [NonUnitalSemiring B] [Star B] [StarRing B] [Module R B] [SMulCommClass R B B]
+  [IsScalarTower R B B]
+variable [NonUnitalSemiring C] [Star C] [StarRing C] [Module R C] [SMulCommClass R C C]
+  [IsScalarTower R C C]
 variable [StarModule R B] [StarModule R C]
 
 /--
@@ -909,7 +915,7 @@ end StarMap
 
 section IsSelfAdjointInl
 
-variable {R A : Type*} [Star R] [AddMonoid A] [StarAddMonoid A] {r : R}
+variable {R A : Type*} [Star R] [AddMonoid A] [Star A] [StarAddMonoid A] {r : R}
 
 @[simp]
 lemma isSelfAdjoint_inl : IsSelfAdjoint (inl r : Unitization R A) ↔ IsSelfAdjoint r := by
@@ -925,17 +931,19 @@ end IsSelfAdjointInl
 
 section StarNormal
 
-variable {R A : Type*} [Semiring R]
-variable [StarAddMonoid R] [Star A] {a : A}
+variable {R A : Type*}
+variable [Star R] [Star A] {a : A}
 
 @[simp]
-lemma isSelfAdjoint_inr : IsSelfAdjoint (a : Unitization R A) ↔ IsSelfAdjoint a := by
+lemma isSelfAdjoint_inr [Semiring R] [StarAddMonoid R] :
+    IsSelfAdjoint (a : Unitization R A) ↔ IsSelfAdjoint a := by
   simp only [isSelfAdjoint_iff, ← inr_star, inr_injective.eq_iff]
 
 alias ⟨_root_.IsSelfAdjoint.of_inr, _⟩ := isSelfAdjoint_inr
 
 variable (R) in
-lemma _root_.IsSelfAdjoint.inr (ha : IsSelfAdjoint a) : IsSelfAdjoint (a : Unitization R A) :=
+lemma _root_.IsSelfAdjoint.inr [Semiring R] [StarAddMonoid R] (ha : IsSelfAdjoint a) :
+    IsSelfAdjoint (a : Unitization R A) :=
   isSelfAdjoint_inr.mpr ha
 
 lemma isSelfAdjoint_iff_fst_snd {x : Unitization R A} :
@@ -947,7 +955,7 @@ lemma isSelfAdjoint_iff_snd [TrivialStar R] {x : Unitization R A} :
     IsSelfAdjoint x ↔ IsSelfAdjoint x.snd := by
   rw [isSelfAdjoint_iff_fst_snd, and_iff_right (.all _)]
 
-variable [AddCommMonoid A] [Mul A] [SMulWithZero R A]
+variable [Semiring R] [StarAddMonoid R] [AddCommMonoid A] [Mul A] [SMulWithZero R A]
 
 @[simp]
 lemma isStarNormal_inr : IsStarNormal (a : Unitization R A) ↔ IsStarNormal a := by
@@ -981,8 +989,8 @@ lemma isIdempotentElem_inr_iff (R : Type*) {A : Type*} [MulZeroClass R]
 alias ⟨_, IsIdempotentElem.inr⟩ := isIdempotentElem_inr_iff
 
 @[grind =]
-lemma isStarProjection_inr_iff {R A : Type*} [Semiring R] [StarRing R] [NonUnitalSemiring A]
-    [StarRing A] [Module R A] {p : A} :
+lemma isStarProjection_inr_iff {R A : Type*} [Semiring R] [Star R] [StarRing R]
+    [NonUnitalSemiring A] [Star A] [Module R A] {p : A} :
     IsStarProjection (p : Unitization R A) ↔ IsStarProjection p := by
   simp [isStarProjection_iff]
 

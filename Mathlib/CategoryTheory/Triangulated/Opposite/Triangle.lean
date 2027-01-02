@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.Basic
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangles in the opposite category of a (pre)triangulated category
 
@@ -25,14 +22,15 @@ between `(Triangle C)ᵒᵖ` and `Triangle Cᵒᵖ`, called
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
 
 namespace CategoryTheory.Pretriangulated
 
-open Category Limits Preadditive ZeroObject Pretriangulated.Opposite
+open Category
+open scoped Pretriangulated.Opposite
 
 variable (C : Type*) [Category* C] [HasShift C ℤ]
 
@@ -98,7 +96,7 @@ noncomputable def counitIso : inverse C ⋙ functor C ≅ 𝟭 _ :=
         ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc,
         opShiftFunctorEquivalence_counitIso_inv_app_shift, ← Functor.map_comp,
         Iso.hom_inv_id_app, Functor.map_id]
-      simp only [Functor.id_obj, comp_id])
+      simp)
     (by cat_disch)
 
 end TriangleOpEquivalence

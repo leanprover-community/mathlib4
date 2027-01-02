@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Permanent of a matrix
 
@@ -97,7 +94,7 @@ theorem permanent_smul (M : Matrix n n R) (c : R) :
   congr
   ext
   rw [mul_comm]
-  conv in ∏ _, c * _ => simp [mul_comm c];
+  conv in ∏ _, c * _ => simp [mul_comm c]
   exact prod_mul_pow_card.symm
 
 @[simp]

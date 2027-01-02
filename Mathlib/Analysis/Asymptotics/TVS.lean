@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Convex.EGauge
 import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 import Mathlib.Tactic.Peel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotics in a Topological Vector Space
 
@@ -65,7 +62,7 @@ and `Asymptotics.IsBigOTVS` was defined in a similar manner.
 
 @[expose] public section
 
-open Set Filter Asymptotics Metric
+open Set Filter Metric
 open scoped Topology Pointwise ENNReal NNReal
 
 namespace Asymptotics
@@ -139,7 +136,7 @@ variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
 theorem isLittleOTVS_iff_tendsto_div :
     f =o[𝕜; l] g ↔ ∀ U ∈ 𝓝 0, ∃ V ∈ 𝓝 0,
       Tendsto (fun x ↦ egauge 𝕜 U (f x) / egauge 𝕜 V (g x)) l (𝓝 0) := by
-  simp only [isLittleOTVS_iff, ← ENNReal.coe_zero, ENNReal.nhds_coe, ← NNReal.bot_eq_zero,
+  simp only [isLittleOTVS_iff, ← ENNReal.coe_zero, ENNReal.nhds_coe, ← bot_eq_zero (α := ℝ≥0),
     (nhds_bot_basis_Iic.map _).tendsto_right_iff]
   simp +contextual [ENNReal.div_le_iff_le_mul, pos_iff_ne_zero, EventuallyLE]
 
@@ -398,7 +395,7 @@ theorem isBigOTVS_map {k : β → α} {l : Filter β} :
   simp [isBigOTVS_iff, EventuallyLE]
 
 lemma IsLittleOTVS.mono (hf : f =o[𝕜; l₁] g) (h : l₂ ≤ l₁) : f =o[𝕜; l₂] g :=
-  ⟨fun U hU ↦ let ⟨V, hV0, hV⟩ := hf.exists_eventuallyLE_mul U hU;
+  ⟨fun U hU ↦ let ⟨V, hV0, hV⟩ := hf.exists_eventuallyLE_mul U hU
     ⟨V, hV0, fun ε hε ↦ (hV ε hε).filter_mono h⟩⟩
 
 lemma IsBigOTVS.mono (hf : f =O[𝕜; l₁] g) (h : l₂ ≤ l₁) : f =O[𝕜; l₂] g :=

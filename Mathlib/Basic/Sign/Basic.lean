@@ -12,9 +12,6 @@ public import Mathlib.Data.Fintype.BigOperators
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sign function
 
@@ -155,7 +152,7 @@ theorem sign_sum {ι : Type*} {s : Finset ι} {f : ι → α} (hs : s.Nonempty) 
 
 end LinearOrderedAddCommGroup
 
-open Finset Nat
+open Finset
 
 section exists_signed_sum
 

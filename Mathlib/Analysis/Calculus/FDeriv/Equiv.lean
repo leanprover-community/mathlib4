@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of a linear equivalence
 
@@ -27,7 +24,7 @@ The inverse function theorem is in `Mathlib/Analysis/Calculus/InverseFunctionThe
 
 public section
 
-open Filter Asymptotics ContinuousLinearMap Set NNReal
+open Filter Asymptotics Set
 
 open scoped Topology
 

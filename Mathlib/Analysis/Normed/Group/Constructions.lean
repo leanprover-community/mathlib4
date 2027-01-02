@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.ULift
 public import Mathlib.Analysis.Normed.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product of normed groups and other constructions
 
@@ -21,7 +18,7 @@ for type synonyms.
 
 public section
 
-open NNReal
+open scoped NNReal
 
 variable {ι ι' E F : Type*} {G : ι → Type*}
 

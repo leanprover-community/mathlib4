@@ -9,9 +9,6 @@ public import Mathlib.Order.Cover
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals as finsets
 
@@ -46,7 +43,7 @@ open Function OrderDual
 
 open scoped FinsetInterval
 
-variable {ι α : Type*} {a a₁ a₂ b b₁ b₂ c x : α}
+variable {ι α : Type*} {a a₁ a₂ b b₁ b₂ c : α}
 
 namespace Finset
 
@@ -106,10 +103,10 @@ theorem Ioo_eq_empty_of_le (h : b ≤ a) : Ioo a b = ∅ :=
   Ioo_eq_empty h.not_gt
 
 @[to_dual (rename := a ↔ b) right_mem_Icc]
-theorem left_mem_Icc : a ∈ Icc a b ↔ a ≤ b := by simp only [mem_Icc, true_and, le_rfl]
+theorem left_mem_Icc : a ∈ Icc a b ↔ a ≤ b := by simp
 
 @[to_dual (rename := a ↔ b) right_mem_Ioc]
-theorem left_mem_Ico : a ∈ Ico a b ↔ a < b := by simp only [mem_Ico, true_and, le_refl]
+theorem left_mem_Ico : a ∈ Ico a b ↔ a < b := by simp
 
 @[to_dual (rename := a ↔ b) right_notMem_Ico]
 theorem left_notMem_Ioc : a ∉ Ioc a b := fun h => lt_irrefl _ (mem_Ioc.1 h).1
@@ -311,7 +308,7 @@ theorem Ioi_top [OrderTop α] : Ioi (⊤ : α) = ∅ := Ioi_eq_empty.mpr isMax_t
 
 @[to_dual (attr := simp)]
 theorem Ici_bot [OrderBot α] [Fintype α] : Ici (⊥ : α) = univ := by
-  ext a; simp only [mem_Ici, bot_le, mem_univ]
+  ext a; simp
 
 @[to_dual (attr := simp)]
 lemma nonempty_Ici : (Ici a).Nonempty := ⟨a, mem_Ici.2 le_rfl⟩
@@ -777,16 +774,28 @@ theorem _root_.Set.Infinite.exists_gt (hs : s.Infinite) : ∀ a, ∃ b ∈ s, a 
 theorem _root_.Set.infinite_iff_exists_gt [Nonempty α] : s.Infinite ↔ ∀ a, ∃ b ∈ s, a < b :=
   ⟨Set.Infinite.exists_gt, Set.infinite_of_forall_exists_gt⟩
 
+theorem _root_.Set.infinite_iff_exists_gt_mem (hs : s.Nonempty) :
+    s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, a < b := by
+  have : Nonempty α := hs.nonempty
+  exact ⟨fun h a _ ↦ s.infinite_iff_exists_gt.1 h a, fun h ↦ .of_forall_mem_exists_gt hs h⟩
+
 end LocallyFiniteOrderBot
 
 section LocallyFiniteOrderTop
 variable [LocallyFiniteOrderTop α] {s : Set α}
 
+@[to_dual existing _root_.Set.Infinite.exists_gt]
 theorem _root_.Set.Infinite.exists_lt (hs : s.Infinite) : ∀ a, ∃ b ∈ s, b < a :=
   not_bddBelow_iff.1 hs.not_bddBelow
 
+@[to_dual existing _root_.Set.infinite_iff_exists_gt]
 theorem _root_.Set.infinite_iff_exists_lt [Nonempty α] : s.Infinite ↔ ∀ a, ∃ b ∈ s, b < a :=
   ⟨Set.Infinite.exists_lt, Set.infinite_of_forall_exists_lt⟩
+
+@[to_dual existing _root_.Set.infinite_iff_exists_gt_mem]
+theorem _root_.Set.infinite_iff_exists_lt_mem (hs : s.Nonempty) :
+    s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, b < a :=
+  Set.infinite_iff_exists_gt_mem (α := αᵒᵈ) hs
 
 end LocallyFiniteOrderTop
 

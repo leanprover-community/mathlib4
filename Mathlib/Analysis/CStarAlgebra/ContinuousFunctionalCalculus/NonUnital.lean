@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The continuous functional calculus for non-unital algebras
 
@@ -35,7 +32,7 @@ encoded in the `ContinuousMapZero.UniqueHom` class.
 * `NonUnitalContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A`
   satisfying `p a` has a non-unital star algebra homomorphism from the continuous `R`-valued
   functions on the `R`-quasispectrum of `a` vanishing at zero into the algebra `A`. This map is a
-  closed embedding, and satisfies the **spectral mapping theorem**.
+  closed embedding, and satisfies the *spectral mapping theorem*.
 * `cfcₙHom : p a → C(quasispectrum R a, R)₀ →⋆ₐ[R] A`: the underlying non-unital star algebra
   homomorphism for an element satisfying property `p`.
 * `cfcₙ : (R → R) → A → A`: an unbundled version of `cfcₙHom` which takes the junk value `0` when
@@ -71,8 +68,8 @@ Instead of directly providing the data we opt instead for a `Prop` class. In all
 the continuous functional calculus is uniquely determined, and utilizing this approach
 prevents diamonds or problems arising from multiple instances. -/
 class NonUnitalContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
-    [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
-    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
+    [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] : Prop where
   predicate_zero : p 0
   [compactSpace_quasispectrum : ∀ a : A, CompactSpace (σₙ R a)]
@@ -94,9 +91,10 @@ and the more common variant `cfcₙ_comp`.
 This class will have instances in each of the common cases `ℂ`, `ℝ` and `ℝ≥0` as a consequence of
 the Stone-Weierstrass theorem.
 -/
-class ContinuousMapZero.UniqueHom (R A : Type*) [CommSemiring R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : Prop where
+class ContinuousMapZero.UniqueHom (R A : Type*) [CommSemiring R] [Star R] [StarRing R]
+    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
+    Prop where
   eq_of_continuous_of_map_id (s : Set R) [CompactSpace s] [Fact (0 ∈ s)]
     (φ ψ : C(s, R)₀ →⋆ₙₐ[R] A) (hφ : Continuous φ) (hψ : Continuous ψ)
     (h : φ (.id s) = ψ (.id s)) :
@@ -108,8 +106,9 @@ instance {R A : Type*} [CommSemiring R] [NonUnitalRing A] [Module R A] [Nontrivi
 
 section Main
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R]
-variable [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [Star R] [StarRing R]
+  [MetricSpace R]
+variable [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A] [StarRing A]
 variable [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 variable [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p]
 
@@ -151,7 +150,7 @@ lemma cfcₙHom_injective : Function.Injective (cfcₙHom ha : C(σₙ R a, R)�
 lemma cfcₙHom_id : cfcₙHom ha (.id (σₙ R a)) = a :=
   (NonUnitalContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.2.1
 
-/-- The **spectral mapping theorem** for the non-unital continuous functional calculus. -/
+/-- The *spectral mapping theorem* for the non-unital continuous functional calculus. -/
 lemma cfcₙHom_map_quasispectrum (f : C(σₙ R a, R)₀) :
     σₙ R (cfcₙHom ha f) = Set.range f :=
   (NonUnitalContinuousFunctionalCalculus.exists_cfc_of_predicate a ha).choose_spec.2.2.2.1 f
@@ -233,8 +232,20 @@ lemma cfcₙ_def (f : R → R) (a : A) :
   (rfl)
 
 variable (f g : R → R) (a : A)
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac) (hf0 : f 0 = 0 := by cfc_zero_tac)
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (hg : ContinuousOn g (σₙ R a) := by cfc_cont_tac) (hg0 : g 0 = 0 := by cfc_zero_tac)
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (ha : p a := by cfc_tac)
 
 set_option backward.privateInPublic true in
@@ -246,7 +257,7 @@ lemma cfcₙ_apply_pi {ι : Type*} (f : ι → R → R) (a : A) (ha := by cfc_ta
     (hf0 : ∀ i, f i 0 = 0 := by cfc_zero_tac) :
     (fun i => cfcₙ (f i) a) = (fun i => cfcₙHom (a := a) ha ⟨⟨_, (hf i).domRestrict⟩, hf0 i⟩) := by
   ext i
-  simp only [cfcₙ_apply (f i) a (hf i) (hf0 i)]
+  simp [cfcₙ_apply (f i) a (hf i) (hf0 i)]
 
 lemma cfcₙ_apply_of_not_and_and {f : R → R} (a : A)
     (ha : ¬ (p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0)) :
@@ -336,7 +347,7 @@ lemma cfcₙ_id' : cfcₙ (fun x : R ↦ x) a = a := cfcₙ_id R a
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
 include ha hf hf0 in
-/-- The **spectral mapping theorem** for the non-unital continuous functional calculus. -/
+/-- The *spectral mapping theorem* for the non-unital continuous functional calculus. -/
 lemma cfcₙ_map_quasispectrum : σₙ R (cfcₙ f a) = f '' σₙ R a := by
   simp [cfcₙ_apply f a, cfcₙHom_map_quasispectrum (p := p)]
 
@@ -577,10 +588,11 @@ end Main
 
 section Semifield
 
-lemma CFC.mul_self_eq_zero_iff (R : Type*) {A : Type*} {p : A → Prop} [Semifield R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A]
-    [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
-    [NonUnitalContinuousFunctionalCalculus R A p] (a : A) (ha : p a := by cfc_tac) :
+lemma CFC.mul_self_eq_zero_iff (R : Type*) {A : Type*} {p : A → Prop} [Semifield R] [Star R]
+    [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A]
+    [Star A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A]
+    [SMulCommClass R A A] [NonUnitalContinuousFunctionalCalculus R A p] (a : A)
+    (ha : p a := by cfc_tac) :
     a * a = 0 ↔ a = 0 := by
   refine ⟨fun h ↦ ?_, by rintro rfl; simp⟩
   refine CFC.eq_zero_of_quasispectrum_eq_zero (R := R) a fun r hr ↦ ?_
@@ -591,12 +603,21 @@ end Semifield
 
 section Neg
 
-variable {R A : Type*} {p : A → Prop} [CommRing R] [Nontrivial R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [CommRing R] [Nontrivial R] [Star R] [StarRing R]
+  [MetricSpace R]
 variable [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A] [NonUnitalRing A]
-variable [StarRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+variable [Star A] [StarRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 variable [NonUnitalContinuousFunctionalCalculus R A p]
 variable (f g : R → R) (a : A)
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac) (hf0 : f 0 = 0 := by cfc_zero_tac)
+#adaptation_note
+/-- The autoParam in this `variable` generates a private helper declaration, so every public
+declaration using the variable needs `set_option backward.privateInPublic true in`; see
+https://github.com/leanprover/lean4/issues/14708. Once that is fixed, those `set_option`s can go. -/
 variable (hg : ContinuousOn g (σₙ R a) := by cfc_cont_tac) (hg0 : g 0 = 0 := by cfc_zero_tac)
 
 set_option backward.privateInPublic true in
@@ -634,9 +655,10 @@ section Order
 section Semiring
 
 variable {R A : Type*} {p : A → Prop} [CommSemiring R] [PartialOrder R] [Nontrivial R]
-variable [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
+variable [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
 variable [ContinuousSqrt R] [StarOrderedRing R] [NoZeroDivisors R]
-variable [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+variable [TopologicalSpace A] [NonUnitalRing A] [Star A] [StarRing A] [PartialOrder A]
+  [StarOrderedRing A]
 variable [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 variable [NonUnitalContinuousFunctionalCalculus R A p]
 
@@ -694,9 +716,10 @@ end Semiring
 section Ring
 
 variable {R A : Type*} {p : A → Prop} [CommRing R] [PartialOrder R] [Nontrivial R]
-variable [StarRing R] [MetricSpace R] [IsTopologicalRing R] [ContinuousStar R]
+variable [Star R] [StarRing R] [MetricSpace R] [IsTopologicalRing R] [ContinuousStar R]
 variable [ContinuousSqrt R] [StarOrderedRing R] [NoZeroDivisors R]
-variable [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+variable [TopologicalSpace A] [NonUnitalRing A] [Star A] [StarRing A] [PartialOrder A]
+  [StarOrderedRing A]
 variable [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 variable [NonUnitalContinuousFunctionalCalculus R A p] [NonnegSpectrumClass R A]
 
@@ -726,11 +749,9 @@ end Order
 
 section Superset
 
-open ContinuousMapZero
-
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [Star R] [StarRing R]
+    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
     [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p]
 
 /--
@@ -747,7 +768,7 @@ noncomputable def cfcₙHomSuperset {a : A} (ha : p a) {s : Set R} (hs : σₙ R
     haveI : Fact (0 ∈ s) := ⟨hs (quasispectrum.zero_mem R a)⟩
     C(s, R)₀ →⋆ₙₐ[R] A :=
   have : Fact (0 ∈ s) := ⟨hs (quasispectrum.zero_mem R a)⟩
-  cfcₙHom ha (R := R) |>.comp <| ContinuousMapZero.nonUnitalStarAlgHom_precomp R
+  cfcₙHom ha (R := R) |>.comp <| ContinuousMapZero.nonUnitalStarAlgHomPrecomp R
     ⟨⟨_, continuous_id.subtype_map hs⟩, rfl⟩
 
 lemma cfcₙHomSuperset_continuous {a : A} (ha : p a) {s : Set R} (hs : σₙ R a ⊆ s) :
@@ -770,17 +791,18 @@ The primary advantage of this is that one can conclude the range of this map is 
 closed star subalgebra generated by `a`. However, unless the topology on `A` is induced by a
 C⋆-norm, this is unlikely to occur. -/
 class NonUnitalClosedEmbeddingContinuousFunctionalCalculus (R A : Type*)
-    (p : outParam (A → Prop)) [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
-    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] extends
+    (p : outParam (A → Prop)) [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A] [StarRing A]
+    [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+    extends
     NonUnitalContinuousFunctionalCalculus R A p where
   isClosedEmbedding (a : A) (ha : p a) : Topology.IsClosedEmbedding (cfcₙHom (R := R) ha)
 
 open scoped NonUnitalContinuousFunctionalCalculus in
 lemma cfcₙHom_isClosedEmbedding {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R]
-    [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A]
-    [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
-    [instCFC : NonUnitalClosedEmbeddingContinuousFunctionalCalculus R A p]
+    [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
+    [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A]
+    [SMulCommClass R A A] [instCFC : NonUnitalClosedEmbeddingContinuousFunctionalCalculus R A p]
     {a : A} (ha : p a) :
     IsClosedEmbedding (cfcₙHom ha : C(σₙ R a, R)₀ →⋆ₙₐ[R] A) :=
   NonUnitalClosedEmbeddingContinuousFunctionalCalculus.isClosedEmbedding a ha
@@ -791,12 +813,13 @@ end IsClosedEmbedding
 
 section UnitalToNonUnital
 
-open ContinuousMapZero Set ContinuousMap
+open Set ContinuousMap
 
 open scoped Uniformity
 
-variable {R A : Type*} {p : A → Prop} [Semifield R] [StarRing R] [MetricSpace R]
-variable [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A] [TopologicalSpace A]
+variable {R A : Type*} {p : A → Prop} [Semifield R] [Star R] [StarRing R] [MetricSpace R]
+variable [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A]
+  [TopologicalSpace A]
 variable [Algebra R A]
 
 variable (R) in

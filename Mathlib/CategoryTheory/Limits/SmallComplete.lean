@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 import Mathlib.SetTheory.Cardinal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Any small complete category is a preorder
 
@@ -34,9 +31,9 @@ public section
 
 namespace CategoryTheory
 
-open Category Limits
+open Limits
 
-open Cardinal
+open scoped Cardinal
 
 universe u
 

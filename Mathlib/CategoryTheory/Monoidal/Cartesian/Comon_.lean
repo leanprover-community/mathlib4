@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comonoid objects in a Cartesian monoidal category.
 
@@ -20,7 +17,7 @@ to the category itself, via the forgetful functor.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory Limits ComonObj
+open CategoryTheory CartesianMonoidalCategory ComonObj
 
 universe v u
 

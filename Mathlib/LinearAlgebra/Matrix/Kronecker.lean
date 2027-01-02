@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kronecker product of matrices
 
@@ -224,7 +221,7 @@ theorem kroneckerMapBilinear_mul_mul [Semiring S] [Semiring R] [Fintype m] [Fint
   ext ⟨i, i'⟩ ⟨j, j'⟩
   simp only [kroneckerMapBilinear_apply_apply, Matrix.mul_apply, ← Finset.univ_product_univ,
     Finset.sum_product, kroneckerMap_apply]
-  simp_rw [map_sum f, LinearMap.sum_apply, map_sum, h_comm]
+  simp_rw [map_sum f, sum_apply, map_sum, h_comm]
 
 /--
 `trace` distributes over `Matrix.kroneckerMapBilinear`.
@@ -270,8 +267,6 @@ end KroneckerMap
 /-! ### Specialization to `Matrix.kroneckerMap (*)` -/
 
 section Kronecker
-
-open Matrix
 
 /-- The Kronecker product. This is just a shorthand for `kroneckerMap (*)`. Prefer the notation
 `⊗ₖ` rather than this definition. -/
@@ -408,11 +403,12 @@ theorem det_kronecker [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [C
   refine (det_kroneckerMapBilinear (Algebra.lmul ℕ R).toLinearMap mul_mul_mul_comm _ _).trans ?_
   simp
 
-theorem conjTranspose_kronecker [CommMagma R] [StarMul R] (x : Matrix l m R) (y : Matrix n p R) :
-    (x ⊗ₖ y)ᴴ = xᴴ ⊗ₖ yᴴ := by
+theorem conjTranspose_kronecker [CommMagma R] [Star R] [StarMul R] (x : Matrix l m R)
+    (y : Matrix n p R) : (x ⊗ₖ y)ᴴ = xᴴ ⊗ₖ yᴴ := by
   ext; simp
 
-theorem conjTranspose_kronecker' [Mul R] [StarMul R] (x : Matrix l m R) (y : Matrix n p R) :
+theorem conjTranspose_kronecker' [Mul R] [Star R] [StarMul R] (x : Matrix l m R)
+    (y : Matrix n p R) :
     (x ⊗ₖ y)ᴴ = (yᴴ ⊗ₖ xᴴ).submatrix Prod.swap Prod.swap := by
   ext; simp
 
@@ -423,8 +419,6 @@ end Kronecker
 section KroneckerTmul
 
 variable (R)
-
-open TensorProduct
 
 open Matrix TensorProduct
 
@@ -528,8 +522,8 @@ theorem trace_kroneckerTMul [Fintype m] [Fintype n] (A : Matrix m m α) (B : Mat
     trace (A ⊗ₖₜ[R] B) = trace A ⊗ₜ[R] trace B :=
   trace_kroneckerMapBilinear (TensorProduct.mk R α β) _ _
 
-theorem conjTranspose_kroneckerTMul [StarRing R] [StarAddMonoid α] [StarAddMonoid β]
-    [StarModule R α] [StarModule R β] (x : Matrix l m α) (y : Matrix n p β) :
+theorem conjTranspose_kroneckerTMul [Star R] [StarRing R] [Star α] [StarAddMonoid α] [Star β]
+    [StarAddMonoid β] [StarModule R α] [StarModule R β] (x : Matrix l m α) (y : Matrix n p β) :
     (x ⊗ₖₜ[R] y)ᴴ = xᴴ ⊗ₖₜ[R] yᴴ := by
   ext; simp
 

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.RingTheory.Valuation.RankOne
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Correspondence between nontrivial nonarchimedean norms and rank one valuations
 
@@ -36,7 +33,7 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 
 noncomputable section
 
-open Filter Set Valuation MonoidWithZeroHom
+open Filter Set Valuation
 
 open scoped NNReal
 
@@ -141,7 +138,7 @@ def absoluteValue (v : Valuation L Γ₀) [hv : RankLeOne v] : AbsoluteValue L �
   map_mul' := by simp [norm_def]
   nonneg'  := by simp [norm_def]
   eq_zero' := by simp [norm_def]
-  add_le' x y := by
+  add_le' x y :=
     calc
       v.norm (x + y) ≤ max (v.norm x) (v.norm y) := by
         simp [norm_def, hv.strictMono'.le_iff_le]
@@ -154,8 +151,6 @@ namespace Valued
 variable (L : Type*) [Field L] (Γ₀ : Type*) [LinearOrderedCommGroupWithZero Γ₀]
   [val : Valued L Γ₀] [hv : RankOne val.v]
 
-open Valuation
-
 /-- The normed field structure determined by a rank one valuation. -/
 @[instance_reducible]
 def toNormedField : NormedField L :=
@@ -163,7 +158,7 @@ def toNormedField : NormedField L :=
     norm := val.v.norm
     dist := fun x y => val.v.norm (x - y)
     dist_self := fun x => by
-      simp only [sub_self, Valuation.norm, Valuation.map_zero, hv.hom.map_zero, NNReal.coe_zero]
+      simp [Valuation.norm, Valuation.map_zero, hv.hom.map_zero]
     dist_comm := fun x y => by simp only [Valuation.norm]; rw [← neg_sub, Valuation.map_neg]
     dist_triangle := fun x y z => by
       simp only [← sub_add_sub_cancel x y z]
@@ -173,7 +168,7 @@ def toNormedField : NormedField L :=
     dist_eq := fun x y => by
       simp only [Valuation.norm]
       rw [← v.restrict.map_neg, neg_sub, sub_eq_add_neg, add_comm]
-    norm_mul := fun x y => by simp only [Valuation.norm, ← NNReal.coe_mul, map_mul]
+    norm_mul := fun x y => by simp [Valuation.norm, ← NNReal.coe_mul]
     toUniformSpace := Valued.toUniformSpace
     uniformity_dist := by
       have : Nonempty { ε : ℝ // ε > 0 } := nonempty_Ioi_subtype
@@ -214,8 +209,6 @@ scoped[Valued] attribute [instance] Valued.toNormedField
 scoped[NormedField] attribute [instance] NormedField.toValued
 
 section NormedField
-
-open scoped Valued
 
 protected lemma isNonarchimedean_norm : IsNonarchimedean ((‖·‖) : L → ℝ) :=
   Valuation.norm_add_le _

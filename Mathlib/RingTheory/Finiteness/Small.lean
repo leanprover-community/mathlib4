@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Smallness properties of modules and algebras -/
 
 public section
@@ -71,8 +68,6 @@ end Submodule
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
 namespace Algebra
-
-open MvPolynomial AlgHom
 
 instance small_adjoin [Small.{u} R] {s : Set S} [Small.{u} s] :
     Small.{u} (adjoin R s : Subalgebra R S) := by

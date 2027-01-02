@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The stupid truncation of homological complexes
 
@@ -21,7 +18,7 @@ which sends `K` to `K.stupidTrunc e` which is defined as `(K.restriction e).exte
 
 @[expose] public section
 
-open CategoryTheory Category Limits ZeroObject
+open CategoryTheory Limits
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 

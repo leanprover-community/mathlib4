@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Cos
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Enclosures of `π` for `interval_dyadic_real`
 

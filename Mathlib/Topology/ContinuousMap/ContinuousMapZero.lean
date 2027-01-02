@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.ZeroHom
 public import Mathlib.Topology.ContinuousMap.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous maps sending zero to zero
 
@@ -212,15 +209,15 @@ noncomputable def mkD [Zero X] (f : X → R) (default : C(X, R)₀) : C(X, R)₀
 
 lemma mkD_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : Continuous f) (hf₀ : f 0 = 0) :
     mkD f g = ⟨⟨f, hf⟩, hf₀⟩ := by
-  simp only [mkD, And.intro hf hf₀, true_and, ↓reduceDIte]
+  simp [mkD, And.intro hf hf₀, ↓reduceDIte]
 
 lemma mkD_of_not_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : ¬ Continuous f) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
 
 lemma mkD_of_not_zero [Zero X] {f : X → R} {g : C(X, R)₀} (hf : f 0 ≠ 0) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
 
 lemma mkD_apply_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} {x : X}
     (hf : Continuous f) (hf₀ : f 0 = 0) :
@@ -379,31 +376,37 @@ instance instSMulCommClass' {M : Type*} [SMulZeroClass M R] [SMulCommClass M R R
 instance instIsScalarTower' {M : Type*} [SMulZeroClass M R] [IsScalarTower M R R]
     [ContinuousConstSMul M R] : IsScalarTower M C(X, R)₀ C(X, R)₀ := FunLike.isScalarTowerSelf
 
-instance instStarRing [StarRing R] [ContinuousStar R] : StarRing C(X, R)₀ where
+instance instStar [Star R] [StarRing R] [ContinuousStar R] : Star C(X, R)₀ where
   star f := ⟨star f.toContinuousMap, by simp⟩
+
+instance instStarRing [Star R] [StarRing R] [ContinuousStar R] : StarRing C(X, R)₀ where
   star_involutive _ := ext fun _ ↦ star_star _
   star_mul _ _ := ext fun _ ↦ star_mul ..
   star_add _ _ := ext fun _ ↦ star_add ..
 
-instance instStarModule [StarRing R] {M : Type*} [SMulZeroClass M R] [ContinuousConstSMul M R]
-    [Star M] [StarModule M R] [ContinuousStar R] : StarModule M C(X, R)₀ where
+instance instStarModule [Star R] [StarRing R] {M : Type*} [SMulZeroClass M R]
+    [ContinuousConstSMul M R] [Star M] [StarModule M R] [ContinuousStar R] :
+    StarModule M C(X, R)₀ where
   star_smul r f := ext fun x ↦ star_smul r (f x)
 
-@[simp] lemma coe_star [StarRing R] [ContinuousStar R] (f : C(X, R)₀) : ⇑(star f) = star ⇑f := rfl
+@[simp] lemma coe_star {R : Type*} [TopologicalSpace R] [CommSemiring R] [Star R] [StarRing R]
+    [ContinuousStar R] (f : C(X, R)₀) :
+    ⇑(star f) = star ⇑f := rfl
 
 @[simp]
-lemma ofZeroHom_star [DiscreteTopology X] [StarRing R] [ContinuousStar R] (f : ZeroHom X R) :
-    ofZeroHom (star f) = star (ofZeroHom f) :=
+lemma ofZeroHom_star {R : Type*} [TopologicalSpace R] [CommSemiring R]
+    [DiscreteTopology X] [Star R] [StarRing R] [ContinuousStar R]
+    (f : ZeroHom X R) : ofZeroHom (star f) = star (ofZeroHom f) :=
   rfl
 
-instance [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
+instance [Star R] [StarRing R] [ContinuousStar R] [TrivialStar R] : TrivialStar C(X, R)₀ where
   star_trivial _ := DFunLike.ext _ _ fun _ ↦ star_trivial _
 
 instance instCanLift : CanLift C(X, R) C(X, R)₀ toContinuousMap (fun f ↦ f 0 = 0) where
   prf f hf := ⟨⟨f, hf⟩, rfl⟩
 
 /-- The coercion `C(X, R)₀ → C(X, R)` bundled as a non-unital star algebra homomorphism. -/
-def toContinuousMapHom [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ[R] C(X, R) where
+def toContinuousMapHom [Star R] [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ[R] C(X, R) where
   toFun f := f.toContinuousMap
   map_smul' _ _ := rfl
   map_zero' := rfl
@@ -412,11 +415,11 @@ def toContinuousMapHom [StarRing R] [ContinuousStar R] : C(X, R)₀ →⋆ₙₐ
   map_star' _ := rfl
 
 @[deprecated "This is proved by `simp`" (since := "2026-10-06")]
-lemma toContinuousMapHom_apply_apply [StarRing R] [ContinuousStar R] (f : C(X, R)₀) (a : X) :
-    (toContinuousMapHom f) a = f a :=
+lemma toContinuousMapHom_apply_apply [Star R] [StarRing R] [ContinuousStar R] (f : C(X, R)₀)
+    (a : X) : (toContinuousMapHom f) a = f a :=
   rfl
 
-@[simp] lemma coe_toContinuousMapHom [StarRing R] [ContinuousStar R] :
+@[simp] lemma coe_toContinuousMapHom [Star R] [StarRing R] [ContinuousStar R] :
     ⇑(toContinuousMapHom (X := X) (R := R)) = toContinuousMap :=
   rfl
 
@@ -475,7 +478,7 @@ end Ring
 section OfFun
 
 variable [DiscreteTopology X] [DecidableEq X]
-variable [CommSemiring R] [IsTopologicalSemiring R] [StarRing R] [ContinuousStar R]
+variable [CommSemiring R] [IsTopologicalSemiring R] [Star R] [StarRing R] [ContinuousStar R]
 
 variable (R) in
 /-- A function `f : X → R` on a discrete space `X`, as an element of `C(X, R)₀` by setting its
@@ -544,15 +547,15 @@ section CompHoms
 
 variable {X Y M R S : Type*} [Zero X] [Zero Y] [CommSemiring M]
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace R] [TopologicalSpace S]
-  [CommSemiring R] [StarRing R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [CommSemiring S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S]
+  [CommSemiring R] [Star R] [StarRing R] [IsTopologicalSemiring R] [ContinuousStar R]
+  [CommSemiring S] [Star S] [StarRing S] [IsTopologicalSemiring S] [ContinuousStar S]
   [Module M R] [Module M S] [ContinuousConstSMul M R] [ContinuousConstSMul M S]
 
 variable (R) in
 /-- The functor `C(·, R)₀` from topological spaces with zero (and `ContinuousMapZero` maps) to
 non-unital star algebras. -/
 @[simps]
-def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
+def nonUnitalStarAlgHomPrecomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
   toFun g := g.comp f
   map_zero' := rfl
   map_add' _ _ := rfl
@@ -560,11 +563,17 @@ def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(
   map_star' _ := rfl
   map_smul' _ _ := rfl
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp := nonUnitalStarAlgHomPrecomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp_apply := nonUnitalStarAlgHomPrecomp_apply
+
 variable (X) in
 /-- The functor `C(X, ·)₀` from non-unital topological star algebras (with non-unital continuous
 star homomorphisms) to non-unital star algebras. -/
 @[simps apply]
-def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
+def nonUnitalStarAlgHomPostcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
     C(X, R)₀ →⋆ₙₐ[M] C(X, S)₀ where
   toFun := .comp ⟨⟨φ, hφ⟩, by simp⟩
   map_zero' := ext <| by simp
@@ -573,6 +582,12 @@ def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ
   map_star' _ := ext <| by simp [map_star]
   map_smul' r f := ext <| by simp
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp := nonUnitalStarAlgHomPostcomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp_apply := nonUnitalStarAlgHomPostcomp_apply
+
 variable (R) in
 /-- Precomposition with a homeomorphism of the domains sending `0 : X` to `0 : Y` as a star
 algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
@@ -580,8 +595,8 @@ algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
 def starAlgEquivPrecomp (f : X ≃ₜ Y) (hf : f 0 = 0) :
     C(Y, R)₀ ≃⋆ₐ[R] C(X, R)₀ :=
   .ofNonUnitalStarAlgHom
-    (nonUnitalStarAlgHom_precomp R ⟨f.toContinuousMap, by simpa⟩)
-    (nonUnitalStarAlgHom_precomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.toContinuousMap, by simpa⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
     (by ext; simp) (by ext; simp)
 
 end CompHoms
@@ -615,7 +630,7 @@ noncomputable instance [NormedField 𝕜] [NormedCommRing R] [NormedAlgebra 𝕜
     NormedSpace 𝕜 C(α, R)₀ where
   norm_smul_le r f := norm_smul_le r f.toContinuousMap
 
-instance [NormedCommRing R] [StarRing R] [CStarRing R] : CStarRing C(α, R)₀ where
+instance [NormedCommRing R] [Star R] [StarRing R] [CStarRing R] : CStarRing C(α, R)₀ where
   norm_mul_self_le f := CStarRing.norm_mul_self_le f.toContinuousMap
 
 end Norm
@@ -624,7 +639,7 @@ end ContinuousMapZero
 
 namespace ContinuousMap
 
-open ContinuousMapZero
+open scoped ContinuousMapZero
 
 variable {X R : Type*} [TopologicalSpace X] [Zero X] [TopologicalSpace R]
 variable [AddCommGroup R] [IsTopologicalAddGroup R]

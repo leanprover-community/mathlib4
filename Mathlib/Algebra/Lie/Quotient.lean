@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Ideal
 public import Mathlib.Algebra.Lie.OfAssociative
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of Lie algebras and Lie modules
 
@@ -23,8 +20,8 @@ is a statement and proof of the universal property of these quotients.
 
 ## Main definitions
 
-  * `LieSubmodule.Quotient.lieQuotientLieModule`
-  * `LieSubmodule.Quotient.lieQuotientLieAlgebra`
+* `LieSubmodule.Quotient.lieQuotientLieModule`
+* `LieSubmodule.Quotient.lieQuotientLieAlgebra`
 
 ## Tags
 
@@ -82,7 +79,7 @@ theorem mk_eq_zero' {m : M} : mk (N := N) m = 0 ↔ m ∈ N :=
 theorem is_quotient_mk (m : M) : ⟦m⟧ = (mk m : M ⧸ N) :=
   rfl
 
-variable [LieAlgebra R L] [LieModule R L M] (I J : LieIdeal R L)
+variable [LieAlgebra R L] [LieModule R L M] (I : LieIdeal R L)
 
 /-- Given a Lie module `M` over a Lie algebra `L`, together with a Lie submodule `N ⊆ M`, there
 is a natural linear map from `L` to the endomorphisms of `M` leaving `N` invariant. -/

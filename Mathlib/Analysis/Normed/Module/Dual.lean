@@ -10,9 +10,6 @@ public import Mathlib.Analysis.LocallyConvex.Polar
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Analysis.RCLike.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polar sets in the strong dual of a normed space
 
@@ -25,7 +22,7 @@ In this file we study polar sets in the strong dual `StrongDual` of a normed spa
 
 ## References
 
-* {cite "conway1990"}[Conway, John B., A course in functional analysis]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 
@@ -42,7 +39,7 @@ namespace NormedSpace
 
 section PolarSets
 
-open Metric Set StrongDual
+open Metric Set
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]

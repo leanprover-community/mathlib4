@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.PEquiv
 public import Mathlib.Data.Matrix.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # partial equivalences for matrices
 
@@ -42,8 +39,6 @@ This file uses `ᵀ` for `Matrix.transpose`.
 assert_not_exists Field
 
 namespace PEquiv
-
-open Matrix
 
 universe u v
 

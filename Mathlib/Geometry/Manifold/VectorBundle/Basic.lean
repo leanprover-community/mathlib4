@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.
@@ -60,7 +57,6 @@ fields, etc.
 assert_not_exists mfderiv
 
 open Bundle Filter Set OpenPartialHomeomorph
-open Function (id_def)
 open scoped Manifold Topology ContDiff
 
 variable {n : ℕ∞ω} {𝕜 B F M : Type*} {E : B → Type*}
@@ -118,7 +114,7 @@ section
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] {EB : Type*}
   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
-  {IB : ModelWithCorners 𝕜 EB HB} (E' : B → Type*) [∀ x, Zero (E' x)] {EM : Type*}
+  {IB : ModelWithCorners 𝕜 EB HB} {EM : Type*}
   [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*} [TopologicalSpace HM]
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
 
@@ -602,35 +598,6 @@ end Bundle.Trivialization
 
 end
 
-/-! ### Core construction for `C^n` vector bundles -/
-
-namespace VectorBundleCore
-
-variable {F}
-variable {ι : Type*} (Z : VectorBundleCore 𝕜 B F ι)
-
-/-- Mixin for a `VectorBundleCore` stating that transition functions are `C^n`. -/
-class IsContMDiff (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) : Prop where
-  contMDiffOn_coordChange :
-    ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j)
-
-theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsContMDiff IB n] (i j : ι) :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j) :=
-  h.contMDiffOn_coordChange i j
-
-variable [Z.IsContMDiff IB n]
-
-/-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
-is a `C^n` vector bundle. -/
-instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB where
-  contMDiffOn_coordChangeL := by
-    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.contMDiffOn_coordChange IB i i').congr fun b hb ↦ ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
-
-end VectorBundleCore
-
 /-! ### The trivial `C^n` vector bundle -/
 
 /-- A trivial vector bundle over a manifold is a `C^n` vector bundle. -/
@@ -656,8 +623,6 @@ variable (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] (E₂ 
 variable [∀ x : B, TopologicalSpace (E₁ x)] [∀ x : B, TopologicalSpace (E₂ x)] [FiberBundle F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂]
   [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
-
-variable [IsManifold IB n B]
 
 /-- The direct sum of two `C^n` vector bundles over the same base is a `C^n` vector bundle. -/
 instance Bundle.Prod.contMDiffVectorBundle : ContMDiffVectorBundle n (F₁ × F₂) (E₁ ×ᵇ E₂) IB where
@@ -727,7 +692,7 @@ theorem contMDiffVectorBundle : @ContMDiffVectorBundle n
     _ _ F E _ _ _ _ _ _ IB _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle a.toVectorBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle; letI := a.toVectorBundle
   { contMDiffOn_coordChangeL := by
-      rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+      rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
       refine (a.contMDiffOn_contMDiffCoordChange he he').congr ?_
       intro b hb
       ext v
@@ -736,3 +701,31 @@ theorem contMDiffVectorBundle : @ContMDiffVectorBundle n
       exacts [rfl, hb] }
 
 end VectorPrebundle
+
+/-! ### Core construction for `C^n` vector bundles -/
+
+namespace VectorBundleCore
+
+variable {ι : Type*} (Z : VectorBundleCore 𝕜 B F ι)
+
+/-- Mixin for a `VectorBundleCore` stating that transition functions are `C^n`. -/
+class IsContMDiff (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) : Prop where
+  contMDiffOn_coordChange :
+    ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j)
+
+theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsContMDiff IB n] (i j : ι) :
+    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j) :=
+  h.contMDiffOn_coordChange i j
+
+variable [Z.IsContMDiff IB n]
+
+/-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
+is a `C^n` vector bundle. -/
+instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB where
+  contMDiffOn_coordChangeL := by
+    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
+    refine (Z.contMDiffOn_coordChange IB i i').congr fun b hb ↦ ?_
+    ext v
+    exact Z.localTriv_coordChange_eq i i' hb v
+
+end VectorBundleCore

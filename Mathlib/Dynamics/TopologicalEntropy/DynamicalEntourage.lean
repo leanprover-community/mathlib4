@@ -9,9 +9,6 @@ public import Mathlib.Topology.UniformSpace.Basic
 
 import Mathlib.Order.Lattice.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dynamical entourages
 
@@ -44,7 +41,7 @@ these dynamical entourages.
 
 namespace Dynamics
 
-open Prod Set UniformSpace
+open Prod Set
 open scoped SetRel Topology Uniformity
 
 variable {X : Type*} {T : X → X} {U V : SetRel X X} {m n : ℕ} {x y : X}

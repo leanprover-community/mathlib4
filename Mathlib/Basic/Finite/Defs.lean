@@ -11,9 +11,6 @@ public import Mathlib.Logic.Equiv.Defs
 
 import Mathlib.Tactic.CrossRefAttribute
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of the `Finite` typeclass
 
@@ -241,8 +238,6 @@ theorem Equiv.set_finite_iff {s : Set α} {t : Set β} (hst : s ≃ t) : s.Finit
 namespace Set
 
 /-! ### Infinite sets -/
-
-variable {s : Set α}
 
 theorem infinite_coe_iff {s : Set α} : Infinite s ↔ s.Infinite :=
   not_finite_iff_infinite.symm.trans finite_coe_iff.not

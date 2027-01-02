@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MatrixPolynomialAlgebra
 
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic polynomials and the Cayley-Hamilton theorem
 
@@ -38,7 +35,7 @@ universe u v w
 
 namespace Matrix
 
-open Finset Matrix Polynomial
+open Finset Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]
@@ -98,9 +95,9 @@ theorem matPolyEquiv_charmatrix : matPolyEquiv (charmatrix M) = X - C M := by
   by_cases h : i = j
   · subst h
     rw [charmatrix_apply_eq, coeff_sub]
-    simp only [coeff_X, coeff_C]
+    simp only [coeff_X_apply, coeff_C_apply]
     split_ifs <;> simp
-  · rw [charmatrix_apply_ne _ _ _ h, coeff_X, coeff_neg, coeff_C, coeff_C]
+  · rw [charmatrix_apply_ne _ _ _ h, coeff_X_apply, coeff_neg, coeff_C_apply, coeff_C_apply]
     split_ifs <;> simp [h]
 
 lemma charmatrix_submatrix {b : m → n} (hf : b.Injective) :

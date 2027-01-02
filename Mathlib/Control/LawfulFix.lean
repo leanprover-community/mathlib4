@@ -10,9 +10,6 @@ public import Mathlib.Order.OmegaCompletePartialOrder
 
 import Mathlib.Data.Stream.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lawful fixed point operators
 
@@ -44,7 +41,7 @@ class LawfulFix (α : Type*) [OmegaCompletePartialOrder α] extends Fix α where
 
 namespace Part
 
-open Nat Nat.Upto
+open Nat
 
 namespace Fix
 

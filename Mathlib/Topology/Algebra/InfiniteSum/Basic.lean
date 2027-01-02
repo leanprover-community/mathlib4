@@ -14,9 +14,6 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Order.Filter.AtTopBot.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas on infinite sums and products in topological monoids
 
@@ -28,7 +25,7 @@ Results requiring a group (rather than monoid) structure on the target should go
 
 public section
 
-open Filter Finset Function Topology SummationFilter
+open Filter Finset Function SummationFilter
 
 variable {α β γ : Type*}
 

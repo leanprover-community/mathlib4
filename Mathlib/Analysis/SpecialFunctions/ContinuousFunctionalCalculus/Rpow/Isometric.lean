@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Properties of `rpow` and `sqrt` over an algebra with an isometric CFC
 
 This file collects results about `CFC.rpow`, `CFC.nnrpow` and `CFC.sqrt` that use facts that
@@ -35,8 +32,8 @@ namespace CFC
 
 section nonunital
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A] [IsScalarTower ℝ A A]
-  [SMulCommClass ℝ A A] [PartialOrder A] [StarOrderedRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
+  [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma nnNorm_nnrPow (a : A) {r : ℝ≥0} (hr : 0 < r) (ha : 0 ≤ a := by cfc_tac) :
@@ -72,9 +69,8 @@ end nonunital
 
 section unital
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
-  [PartialOrder A] [StarOrderedRing A]
-  [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
+  [StarOrderedRing A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma nnNorm_rpow (a : A) {r : ℝ} (hr : 0 < r) (ha : 0 ≤ a := by cfc_tac) :
     ‖a ^ r‖₊ = ‖a‖₊ ^ r := by
@@ -98,7 +94,7 @@ end unital
 
 section cstar
 
-variable {A : Type*} [PartialOrder A] [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
+variable {A : Type*} [PartialOrder A] [NonUnitalNormedRing A] [Star A] [StarRing A] [CStarRing A]
     [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 

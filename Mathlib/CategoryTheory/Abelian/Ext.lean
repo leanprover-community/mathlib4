@@ -5,13 +5,8 @@ Authors: Kim Morrison, Adam Topaz
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.LinearYonedaObj
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
-public import Mathlib.CategoryTheory.Linear.Yoneda
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ext
@@ -40,12 +35,10 @@ the first argument of `(X, Y) ↦ ModuleCat.of R (unop X ⟶ Y)`
 (which is the second argument of `linearYoneda`).
 -/
 @[deprecated "Use `Abelian.Ext`" (since := "2026-10-25")]
-def Ext (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat R :=
+def Ext (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat.{v_1} R :=
   Functor.flip
     { obj := fun Y => (((linearYoneda R C).obj Y).rightOp.leftDerived n).leftOp
       map := fun f => ((((linearYoneda R C).map f).rightOp).leftDerived n).leftOp }
-
-open ZeroObject
 
 variable {R C}
 

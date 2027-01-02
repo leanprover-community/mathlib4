@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 
 import Mathlib.MeasureTheory.Measure.ContinuousPreimage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of `MeasureTheory.Lp.compMeasurePreserving`
 
@@ -29,8 +26,8 @@ Finally, we provide dot notation convenience lemmas.
 
 public section
 
-open Filter Set MeasureTheory
-open scoped ENNReal Topology symmDiff
+open Filter MeasureTheory
+open scoped ENNReal Topology
 
 variable {X Y : Type*}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [R1Space X]

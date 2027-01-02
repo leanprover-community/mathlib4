@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Notation
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Positive & negative parts
 
@@ -29,11 +26,11 @@ element in a lattice ordered group.
 
 ## References
 
-* {cite "birkhoff1942"}[Birkhoff, Lattice-ordered Groups]
-* {cite "bourbaki1981"}[Bourbaki, Algebra II]
-* {cite "fuchs1963"}[Fuchs, Partially Ordered Algebraic Systems]
-* {cite "zaanen1966"}[Zaanen, Lectures on "Riesz Spaces"]
-* {cite "banasiak"}[Banasiak, Banach Lattices in Applications]
+* {cite "birkhoff1942"}[G. Birkhoff, _Lattice-ordered Groups_]
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
+* {cite "fuchs1963"}[L. Fuchs, _Partially Ordered Algebraic Systems_]
+* {cite "zaanen1966"}[A. C. Zaanen, _Lectures on "Riesz Spaces"_]
+* {cite "banasiak"}[J. Banasiak, _Banach Lattices in Applications_]
 
 ## Tags
 
@@ -50,7 +47,7 @@ section Lattice
 variable [Lattice α]
 
 section DivInvMonoid
-variable [DivInvMonoid α] {a b : α}
+variable [DivInvMonoid α] {a : α}
 
 /-- The _positive part_ of an element `a` in a lattice ordered group is `a ⊔ 1`, denoted `a⁺ᵐ`. -/
 @[to_additive

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Defs
 
 import Mathlib.Algebra.HierarchyDesign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Commutative structures from unbundled commutativity
 
@@ -22,10 +19,6 @@ This file provides scoped instances that promote algebraic structures satisfying
 @[expose] public section
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
-
-open Function
-
-variable {G : Type*}
 
 namespace IsMulCommutative
 

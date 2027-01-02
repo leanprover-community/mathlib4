@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.Basic
 public import Mathlib.Data.Multiset.Dedup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deduplicating Multisets to make Finsets
 
@@ -104,7 +101,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {l l' : List α} {a : α} {s : Finset α}
+variable [DecidableEq α] {l l' : List α} {a : α}
 
 /-- `toFinset l` removes duplicates from the list `l` to produce a finset. -/
 def toFinset (l : List α) : Finset α :=
@@ -134,7 +131,7 @@ theorem toFinset_dedup : l.dedup.toFinset = l.toFinset :=
   Finset.eq_of_veq <| by simp
 
 theorem toFinset_surj_on : Set.SurjOn toFinset { l : List α | l.Nodup } Set.univ := by
-  rintro ⟨⟨l⟩, hl⟩ _
+  rintro ⟨⟨l⟩, hl⟩ -
   exact ⟨l, hl, (toFinset_eq hl).symm⟩
 
 theorem toFinset_surjective : Surjective (toFinset : List α → Finset α) := fun s =>

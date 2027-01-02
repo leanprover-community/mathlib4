@@ -10,9 +10,6 @@ public import Mathlib.Topology.InductiveDimension.Classes
 
 import Mathlib.Data.Nat.Cast.Order.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Small inductive dimension
 
@@ -23,7 +20,7 @@ topological space, and connects it to the `HasSmallInductiveDimensionLT` and
 
 public section
 
-open Set Topology TopologicalSpace
+open Set
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 

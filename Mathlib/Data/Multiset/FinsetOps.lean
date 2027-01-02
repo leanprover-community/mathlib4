@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Infix
 public import Mathlib.Data.Multiset.Dedup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preparations for defining operations on `Finset`.
 
@@ -39,7 +36,7 @@ def ndinsert (a : α) (s : Multiset α) : Multiset α :=
   Quot.liftOn s (fun l => (l.insert a : Multiset α)) fun _ _ p => Quot.sound (p.insert a)
 
 @[simp]
-theorem coe_ndinsert (a : α) (l : List α) : ndinsert a l = (insert a l : List α) :=
+theorem coe_ndinsert (a : α) (l : List α) : ndinsert a l = l.insert a :=
   rfl
 
 @[simp]

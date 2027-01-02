@@ -12,9 +12,6 @@ public import Mathlib.NumberTheory.LSeries.Basic
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The L-function of a Weierstrass curve
 
@@ -26,7 +23,7 @@ In this file, we define the L-function of a Weierstrass curve.
 
 ## References
 
-* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 -/
 
 @[expose] public section
@@ -64,7 +61,8 @@ end LocalField
 
 section NumberField
 
-open ArithmeticFunction IsDedekindDomain NumberField
+open ArithmeticFunction IsDedekindDomain
+open scoped NumberField
 
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 

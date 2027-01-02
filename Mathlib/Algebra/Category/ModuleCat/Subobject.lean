@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
 public import Mathlib.CategoryTheory.Subobject.Limits
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Subobjects in the category of `R`-modules
@@ -74,7 +71,7 @@ noncomputable def toKernelSubobject {M N : ModuleCat.{v} R} {f : M ⟶ N} :
   (kernelSubobjectIso f ≪≫ ModuleCat.kernelIsoKer f).inv.hom
 
 @[simp]
-theorem toKernelSubobject_arrow {M N : ModuleCat R} {f : M ⟶ N} (x : LinearMap.ker f.hom) :
+theorem toKernelSubobject_arrow {M N : ModuleCat.{v} R} {f : M ⟶ N} (x : LinearMap.ker f.hom) :
     (kernelSubobject f).arrow (toKernelSubobject x) = x.val := by
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/10959): the whole proof was just `simp [toKernelSubobject]`.
   simp [toKernelSubobject, -hom_comp, ← CategoryTheory.comp_apply]

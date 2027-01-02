@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transport a symmetric monoidal structure along an equivalence of categories
 -/
@@ -19,14 +16,12 @@ set_option doc.verso.suggestions false
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory Category Monoidal MonoidalCategory
+open CategoryTheory Category
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 
 namespace CategoryTheory.Monoidal
-
-open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 set_option backward.isDefEq.respectTransparency false in
 instance Transported.instBraidedCategory (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :

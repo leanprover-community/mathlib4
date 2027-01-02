@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.DivInvMonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Groups
 
@@ -20,8 +17,6 @@ defined in `Mathlib.Algebra.Group.DivInvMonoid`.
 @[expose] public section
 
 assert_not_exists MonoidWithZero DenselyOrdered Function.const_injective
-
-open Function
 
 variable {G : Type*}
 

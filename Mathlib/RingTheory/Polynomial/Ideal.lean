@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals in polynomial rings
 -/
@@ -19,8 +16,6 @@ set_option doc.verso.suggestions false
 public section
 
 open Polynomial
-
-open Finset
 
 universe u v w
 
@@ -32,7 +27,7 @@ theorem mem_span_C_X_sub_C_X_sub_C_iff_eval_eval_eq_zero {b : R[X]} {P : R[X][X]
     P ∈ Ideal.span {C (X - C a), X - C b} ↔ (P.eval b).eval a = 0 := by
   rw [Ideal.mem_span_pair]
   constructor <;> intro h
-  · rcases h with ⟨_, _, rfl⟩
+  · rcases h with ⟨-, -, rfl⟩
     simp
   · rcases dvd_iff_isRoot.mpr h with ⟨p, hp⟩
     rcases @X_sub_C_dvd_sub_C_eval _ b _ P with ⟨q, hq⟩
@@ -56,8 +51,6 @@ lemma ker_constantCoeff : RingHom.ker constantCoeff = .span {(X : R[X])} := by
 end Polynomial
 
 namespace Ideal
-
-open Polynomial
 
 /-- If `n` divides `g(a)`, then `g(θ)` belongs to the ideal spanned by `n` and `θ - a`. -/
 theorem mem_span_pair_sub_of_dvd_eval {R S : Type*} [CommRing R] [CommRing S] [Algebra S R]
@@ -83,7 +76,7 @@ lemma mem_ideal_map_adjoin [CommSemiring R] [Semiring S] [Algebra R S] (x : S) (
     induction H using Submodule.span_induction with
     | mem a ha =>
       obtain ⟨a, ha, rfl⟩ := ha
-      exact ⟨C a, fun i ↦ by rw [coeff_C]; aesop, aeval_C _ _⟩
+      exact ⟨C a, fun i ↦ by rw [coeff_C_apply]; aesop, aeval_C _ _⟩
     | zero => exact ⟨0, by simp, aeval_zero _⟩
     | add a b ha hb ha' hb' =>
       obtain ⟨a, ha, ha'⟩ := ha'

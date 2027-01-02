@@ -15,9 +15,6 @@ public import Mathlib.Tactic.MinImports
 meta import Lean.Elab.Command
 meta import Mathlib.Util.VersoRoles
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
 
@@ -111,7 +108,7 @@ public meta section
 
 namespace Mathlib.Tactic.ExtractGoal
 
-open Lean Elab Tactic Meta
+open Lean Elab Tactic
 
 /-- Have `extract_goal` extract the full local context. -/
 syntax star := "*"

@@ -6,12 +6,15 @@ Authors: Johan Commelin, Kim Morrison
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Test against slow typeclass synthesis
 
 This file tests against regression in typeclass synthesis speed.
 The tests below became fast by the fix in
-https://github.com/leanprover/lean4/pull/4085
+{url}`https://github.com/leanprover/lean4/pull/4085`
 -/
 
 section
@@ -43,8 +46,8 @@ section
 
 /-- info: Ring.toNonAssocRing.toNonUnitalNonAssocSemiring -/
 #guard_msgs in
-variable {A : Type} [NormedRing A] [NormedAlgebra ℂ A] [StarRing A]
-  [CStarRing A] [StarModule ℂ A] (x : A) in
+variable {A : Type} [NormedRing A] [NormedAlgebra ℂ A] [Star A] [StarRing A] [CStarRing A]
+  [StarModule ℂ A] (x : A) in
 #synth NonUnitalNonAssocSemiring (StarAlgebra.elemental ℂ x)
 
 end
@@ -74,8 +77,8 @@ variable {α m n : Type*}
 open Matrix in
 set_option synthInstance.maxHeartbeats 2000 in
 -- Initial issue: https://github.com/leanprover-community/mathlib4/issues/12231
-example [AddCommGroup α] [StarAddMonoid α] [Module ℚ α] (c : ℚ)
-    (M : Matrix m n α) : (c • M)ᴴ = c • Mᴴ := by simp
+example [AddCommGroup α] [Star α] [StarAddMonoid α] [Module ℚ α] (c : ℚ) (M : Matrix m n α) :
+    (c • M)ᴴ = c • Mᴴ := by simp
 
 end
 

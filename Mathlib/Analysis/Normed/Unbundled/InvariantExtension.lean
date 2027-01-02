@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Unbundled.FiniteExtension
 public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # algNormOfAlgEquiv and invariantExtension
 
@@ -45,8 +42,6 @@ algNormOfAlgEquiv, invariantExtension, norm, nonarchimedean
 -/
 
 @[expose] public section
-
-open scoped NNReal
 
 noncomputable section
 

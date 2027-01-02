@@ -11,9 +11,6 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.FoundationalLibraryNote
 public import Mathlib.Data.Nat.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic operations on the natural numbers
 
@@ -39,7 +36,7 @@ See {library_note}`foundational algebra order theory`.
 assert_not_exists Monoid
 
 namespace Nat
-variable {a b c m n k : ℕ} {p : ℕ → Prop}
+variable {a b c m n k : ℕ}
 
 /-! ## `succ`, `pred` -/
 

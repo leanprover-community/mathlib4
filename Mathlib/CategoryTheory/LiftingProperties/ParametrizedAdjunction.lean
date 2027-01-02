@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackObjObj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting properties and parametrized adjunctions
 
@@ -25,8 +22,6 @@ to `sq₁₃.π`: this is the lemma `ParametrizedAdjunction.hasLiftingProperty_i
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
-
-open Opposite
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃]

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representability of schemes is a local property
 
@@ -32,7 +29,7 @@ locally representable.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/01JJ
+* {url}`https://stacks.math.columbia.edu/tag/01JJ`
 -/
 
 @[expose] public section
@@ -62,7 +59,7 @@ variable (F : Sheaf Scheme.zariskiTopology.{u} (Type u))
 
 namespace LocalRepresentability
 
-variable {F f} (i j k : ι)
+variable {F f} (i j : ι)
 
 set_option backward.isDefEq.respectTransparency false in
 open Functor.relativelyRepresentable in

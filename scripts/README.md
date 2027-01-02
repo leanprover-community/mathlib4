@@ -334,7 +334,7 @@ please do not add new entries to these files. PRs removing (the need for) entrie
   (leanprover/lean4#12805 or later).
 
 **API surrounding CI**
-- `check-title-labels.lean` is used to check whether a PR title follows our [commit style conventions](https://leanprover-community.github.io/contribute/commit.html).
+- `check-title-labels.lean` is used to check whether a PR title follows our [commit style conventions](https://mathlib.org/contribute/commit.html).
 
 **Docker images**
 - `docker_build.sh` builds the `lean4`, `gitpod4`, and `gitpod4-blueprint` Docker images.

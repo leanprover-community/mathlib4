@@ -11,9 +11,6 @@ public import Mathlib.Data.ENat.Lattice
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.WithTop
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sum of suprema in `ENat`
 -/
@@ -24,11 +21,7 @@ assert_not_exists Field
 
 namespace ENat
 
-variable {a : ℕ∞} {p : ℕ}
-
 section OperationsAndInfty
-
-variable {α : Type*}
 
 @[simp]
 theorem toNat_prod {ι : Type*} {s : Finset ι} {f : ι → ℕ∞} :

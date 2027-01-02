@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dieudonné measure
 
@@ -33,7 +30,8 @@ public section
 
 namespace MeasureTheory.Dieudonne
 
-open Cardinal Order Set
+open Order Set
+open scoped Cardinal
 
 variable {α : Type*} {s : Set α} [LinearOrder α] [WellFoundedLT α] [h₀ : Fact (cof α ≠ ℵ₀)]
 include h₀

@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 
 import Mathlib.Geometry.Euclidean.Volume.MeasureSimplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Volume of a simplex
 
@@ -26,7 +23,7 @@ This file provides lemmas related to the volume of a simplex.
 
 public section
 
-open MeasureTheory Measure Module
+open MeasureTheory Module
 
 namespace Affine.Simplex
 

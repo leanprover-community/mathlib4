@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Regular.IsSMulRegular
 
 import Mathlib.RingTheory.Nakayama
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular sequences and weakly regular sequences
 
@@ -579,7 +576,7 @@ section Perm
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.Comp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility of kernels
 
@@ -34,15 +31,15 @@ that is, there is a positive probability of reaching any
 
 ## References
 
-* {cite "meyntweedie1993"}[Meyn, S.P. and Tweedie, R.L., _Markov Chains and Stochastic Stability_]
-* {cite "robertcasella2004"}[C Robert, G Casella, _Monte Carlo Statistical Methods_]
+* {cite "meyntweedie1993"}[S. P. Meyn, R. L. Tweedie, _Markov Chains and Stochastic Stability_]
+* {cite "robertcasella2004"}[C. Robert, G. Casella, _Monte Carlo Statistical Methods_]
 -/
 
 public section
 
 open MeasureTheory
 
-open scoped MeasureTheory ENNReal ProbabilityTheory
+open scoped ENNReal
 
 namespace ProbabilityTheory
 
@@ -62,7 +59,7 @@ class IsIrreducible (φ : Measure α) (κ : Kernel α α) : Prop where
 instance {φ : Measure α} [Subsingleton α] :
     IsIrreducible φ Kernel.id where
   irreducible s hs hsp a := by
-    use 1;
+    use 1
     have ha : a ∈ s :=
       Subsingleton.mem_iff_nonempty.mpr
         <| MeasureTheory.nonempty_of_measure_ne_zero (μ := φ) (ne_of_lt hsp).symm

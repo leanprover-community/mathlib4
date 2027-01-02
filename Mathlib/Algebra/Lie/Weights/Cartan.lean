@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.CartanSubalgebra
 public import Mathlib.Algebra.Lie.Weights.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weights and roots of Lie modules and Lie algebras with respect to Cartan subalgebras
 
@@ -23,11 +20,11 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## Main definitions
 
-  * `LieAlgebra.rootSpace`
-  * `LieAlgebra.corootSpace`
-  * `LieAlgebra.rootSpaceWeightSpaceProduct`
-  * `LieAlgebra.rootSpaceProduct`
-  * `LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`
+* `LieAlgebra.rootSpace`
+* `LieAlgebra.corootSpace`
+* `LieAlgebra.rootSpaceWeightSpaceProduct`
+* `LieAlgebra.rootSpaceProduct`
+* `LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan`
 -/
 
 @[expose] public section
@@ -115,13 +112,11 @@ def rootSpaceWeightSpaceProductAux {χ₁ χ₂ χ₃ : H → R} (hχ : χ₁ + 
       map_smul' := fun t m => by simp }
   map_add' x y := by
     ext m
-    simp only [LieSubmodule.coe_add, add_lie, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply,
-      AddMemClass.mk_add_mk]
+    simp
   map_smul' t x := by
     simp only [RingHom.id_apply]
     ext m
-    simp only [SetLike.val_smul, smul_lie, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply,
-      SetLike.mk_smul_mk]
+    simp
 
 /-- Given a nilpotent Lie subalgebra `H ⊆ L` together with `χ₁ χ₂ : H → R`, there is a natural
 `R`-bilinear product of root vectors and weight vectors, compatible with the actions of `H`. -/

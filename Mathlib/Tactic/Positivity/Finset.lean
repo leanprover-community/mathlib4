@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset  -- shake: keep (Q
 public import Mathlib.Data.Finset.Density  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.NormNum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Positivity extensions for finsets
 
@@ -123,7 +120,7 @@ meta def evalFinsetSum : PositivityExt where eval {u α} zα pα? e :=
     if let some p_pos' := p_pos' then
       return .positive p_pos'
     -- Fall back to showing that the sum is nonnegative
-    let _pα' ← synthInstanceQ q(AddLeftMono $α)
+    let _pα' ← synthInstanceQ q(IsOrderedAddMonoid $α)
     assertInstancesCommute
     return .nonnegative q(sum_nonneg fun i _ ↦ $pr i)
   | _ => throwError "not Finset.sum"

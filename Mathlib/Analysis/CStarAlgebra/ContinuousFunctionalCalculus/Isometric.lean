@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Isometric continuous functional calculus
 
 This file adds a class for an _isometric_ continuous functional calculus. This is separate from the
@@ -32,8 +29,8 @@ section Unital
 
 /-- An extension of the `ContinuousFunctionalCalculus` requiring that `cfcHom` is an isometry. -/
 class IsometricContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
-    [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-    [Ring A] [StarRing A] [MetricSpace A] [Algebra R A] : Prop
+    [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [Ring A] [Star A] [StarRing A] [MetricSpace A] [Algebra R A] : Prop
     extends ContinuousFunctionalCalculus R A p where
   isometric (a : A) (ha : p a) : Isometry (cfcHom ha (R := R))
 
@@ -41,9 +38,9 @@ section MetricSpace
 
 open scoped ContinuousFunctionalCalculus
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R]
-  [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-  [MetricSpace A] [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+  [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [MetricSpace A]
+  [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
 
 lemma isometry_cfcHom (a : A) (ha : p a := by cfc_tac) :
     Isometry (cfcHom (show p a from ha) (R := R)) :=
@@ -59,12 +56,12 @@ section NormedRing
 open scoped ContinuousFunctionalCalculus
 
 variable {𝕜 A : Type*} {p : outParam (A → Prop)}
-variable [RCLike 𝕜] [NormedRing A] [StarRing A] [NormedAlgebra 𝕜 A]
+variable [RCLike 𝕜] [NormedRing A] [Star A] [StarRing A] [NormedAlgebra 𝕜 A]
 variable [IsometricContinuousFunctionalCalculus 𝕜 A p]
 
 lemma norm_cfcHom (a : A) (f : C(σ 𝕜 a, 𝕜)) (ha : p a := by cfc_tac) :
     ‖cfcHom (show p a from ha) f‖ = ‖f‖ := by
-  refine isometry_cfcHom a |>.norm_map_of_map_zero (map_zero _) f
+  exact isometry_cfcHom a |>.norm_map_of_map_zero (map_zero _) f
 
 lemma nnNorm_cfcHom (a : A) (f : C(σ 𝕜 a, 𝕜)) (ha : p a := by cfc_tac) :
     ‖cfcHom (show p a from ha) f‖₊ = ‖f‖₊ :=
@@ -137,7 +134,7 @@ lemma norm_cfc_lt_iff (f : 𝕜 → 𝕜) (a : A) {c : ℝ} (hc : 0 < c)
     (ha : p a := by cfc_tac) : ‖cfc f a‖ < c ↔ ∀ x ∈ σ 𝕜 a, ‖f x‖ < c :=
   ⟨fun h _ hx ↦ norm_apply_le_norm_cfc f a hx hf ha |>.trans_lt h, norm_cfc_lt hc⟩
 
-open NNReal
+open scoped NNReal
 
 lemma nnNorm_cfc_le {f : 𝕜 → 𝕜} {a : A} (c : ℝ≥0) (h : ∀ x ∈ σ 𝕜 a, ‖f x‖₊ ≤ c) :
     ‖cfc f a‖₊ ≤ c :=
@@ -206,9 +203,11 @@ end NormedRing
 namespace SpectrumRestricts
 
 variable {R S A : Type*} {p q : A → Prop}
-variable [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-variable [Semifield S] [StarRing S] [MetricSpace S] [IsTopologicalSemiring S] [ContinuousStar S]
-variable [Ring A] [StarRing A] [Algebra S A]
+variable [Semifield R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R]
+variable [Semifield S] [Star S] [StarRing S] [MetricSpace S] [IsTopologicalSemiring S]
+  [ContinuousStar S]
+variable [Ring A] [Star A] [StarRing A] [Algebra S A]
 variable [Algebra R S] [Algebra R A] [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S]
 variable [MetricSpace A] [IsometricContinuousFunctionalCalculus S A q]
 variable [CompleteSpace R] [ContinuousMap.UniqueHom R A]
@@ -246,8 +245,8 @@ section NonUnital
 /-- An extension of the `NonUnitalContinuousFunctionalCalculus` requiring that `cfcₙHom` is an
 isometry. -/
 class NonUnitalIsometricContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
-    [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
-    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [MetricSpace A] [Module R A]
+    [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [NonUnitalRing A] [Star A] [StarRing A] [MetricSpace A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] : Prop
     extends NonUnitalContinuousFunctionalCalculus R A p where
   isometric (a : A) (ha : p a) : Isometry (cfcₙHom ha (R := R))
@@ -255,9 +254,10 @@ class NonUnitalIsometricContinuousFunctionalCalculus (R A : Type*) (p : outParam
 section MetricSpace
 
 variable {R A : Type*} {p : outParam (A → Prop)}
-variable [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+variable [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R]
+  [IsTopologicalSemiring R]
 variable [ContinuousStar R]
-variable [NonUnitalRing A] [StarRing A] [MetricSpace A] [Module R A]
+variable [NonUnitalRing A] [Star A] [StarRing A] [MetricSpace A] [Module R A]
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
 open scoped NonUnitalContinuousFunctionalCalculus
@@ -276,16 +276,16 @@ end MetricSpace
 section NormedRing
 
 variable {𝕜 A : Type*} {p : outParam (A → Prop)}
-variable [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
+variable [RCLike 𝕜] [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace 𝕜 A]
+  [IsScalarTower 𝕜 A A]
 variable [SMulCommClass 𝕜 A A]
 variable [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p]
 
-open NonUnitalIsometricContinuousFunctionalCalculus
 open scoped ContinuousMapZero NonUnitalContinuousFunctionalCalculus
 
 lemma norm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cfc_tac) :
     ‖cfcₙHom (show p a from ha) f‖ = ‖f‖ := by
-  refine isometry_cfcₙHom a |>.norm_map_of_map_zero (map_zero _) f
+  exact isometry_cfcₙHom a |>.norm_map_of_map_zero (map_zero _) f
 
 lemma nnNorm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cfc_tac) :
     ‖cfcₙHom (show p a from ha) f‖₊ = ‖f‖₊ :=
@@ -355,7 +355,7 @@ lemma norm_cfcₙ_lt_iff (f : 𝕜 → 𝕜) (a : A) (c : ℝ)
     (ha : p a := by cfc_tac) : ‖cfcₙ f a‖ < c ↔ ∀ x ∈ σₙ 𝕜 a, ‖f x‖ < c :=
   ⟨fun h _ hx ↦ norm_apply_le_norm_cfcₙ f a hx hf hf₀ ha |>.trans_lt h, norm_cfcₙ_lt⟩
 
-open NNReal
+open scoped NNReal
 
 lemma nnNorm_cfcₙ_le {f : 𝕜 → 𝕜} {a : A} {c : ℝ≥0} (h : ∀ x ∈ σₙ 𝕜 a, ‖f x‖₊ ≤ c) :
     ‖cfcₙ f a‖₊ ≤ c :=
@@ -414,7 +414,7 @@ lemma _root_.norm_cfcₙ_pow (a : A) (n : ℕ) (hn : n ≠ 0) (ha : p a := by cf
   refine le_antisymm (norm_cfcₙ_le fun x hx ↦ ?_) ?_
   · grw [norm_pow, norm_quasispectrum_le a hx]
   have ⟨⟨x, hx, hx'⟩, h₂⟩ := isGreatest_norm_quasispectrum (𝕜 := 𝕜) a ha
-  simp only [← hx', ← norm_pow, norm_apply_le_norm_cfcₙ (· ^ n) a hx]
+  simp [← hx', ← norm_pow, norm_apply_le_norm_cfcₙ (· ^ n) a hx]
 
 /- Replace this with a version of `CFC.norm_pow` for `PNat` powers when we have those
 for general semigroups. -/
@@ -431,12 +431,11 @@ end NormedRing
 
 namespace QuasispectrumRestricts
 
-open NonUnitalIsometricContinuousFunctionalCalculus
-
 variable {R S A : Type*} {p q : A → Prop}
-variable [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-variable [Field S] [StarRing S] [MetricSpace S] [IsTopologicalRing S] [ContinuousStar S]
-variable [NonUnitalRing A] [StarRing A] [Module S A] [IsScalarTower S A A]
+variable [Semifield R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R]
+variable [Field S] [Star S] [StarRing S] [MetricSpace S] [IsTopologicalRing S] [ContinuousStar S]
+variable [NonUnitalRing A] [Star A] [StarRing A] [Module S A] [IsScalarTower S A A]
 variable [SMulCommClass S A A]
 variable [Algebra R S] [Module R A] [IsScalarTower R S A] [StarModule R S] [ContinuousSMul R S]
 variable [IsScalarTower R A A] [SMulCommClass R A A]
@@ -476,13 +475,22 @@ The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual
 `CStarAlgebra` instance on `A`, whereas the one for `ℝ≥0` is simply inherited from an existing
 instance for `ℝ`.
+
+When `A` has a non-unital continuous functional calculus, the `Unitization 𝕜 A` (for
+`𝕜 := ℝ` or `𝕜 := ℂ`) has an isometric continuous functional calculus. This is useful for arguments
+involving the continuous functional calculus where we need to pass to the unitization, but we wish
+to remain agnostic about real or complex C⋆-algebras.
+
+In fact, whenever a complete Banach ⋆-`𝕜`-algebra with the C⋆-property has a continuous functional
+calculus it is automatically isometric. We don't record this as an instance because it would
+create a type class loop, thereby slowing down failing searches.
 -/
 
 section Instances
 
 section Unital
 
-variable {A : Type*} [NormedRing A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
+variable {A : Type*} [NormedRing A] [PartialOrder A] [Star A] [StarRing A] [StarOrderedRing A]
 variable [NormedAlgebra ℝ A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 open NNReal in
@@ -495,7 +503,8 @@ end Unital
 
 section NonUnital
 
-variable {A : Type*} [NonUnitalNormedRing A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [PartialOrder A] [Star A] [StarRing A]
+  [StarOrderedRing A]
 variable [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
 variable [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
@@ -507,17 +516,61 @@ instance Nonneg.instNonUnitalIsometricContinuousFunctionalCalculus :
 
 end NonUnital
 
+section CStarRing
+
+variable {𝕜 A : Type*} [RCLike 𝕜] {p : A → Prop}
+
+theorem IsometricContinuousFunctionalCalculus.of_cStarRing [NormedRing A] [Star A] [StarRing A]
+    [CStarRing A] [CompleteSpace A] [NormedAlgebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p] :
+    IsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcHom ha : C(σ 𝕜 a, 𝕜) →⋆ₐ[𝕜] A) (cfcHom_continuous ha) f) ?_
+    rw [f.norm_le (by positivity)]
+    exact fun r ↦ spectrum.norm_le_norm_of_mem <| cfcHom_map_spectrum ha f ▸ ⟨r, rfl⟩
+
+open ContinuousMapZero in
+theorem NonUnitalIsometricContinuousFunctionalCalculus.of_cStarRing [NonUnitalNormedRing A]
+    [Star A] [StarRing A] [CStarRing A] [CompleteSpace A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
+    [SMulCommClass 𝕜 A A] [NonUnitalContinuousFunctionalCalculus 𝕜 A p] :
+    NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcₙHom ha : C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] A) (cfcₙHom_continuous ha) f) ?_
+    rw [ContinuousMapZero.norm_def, f.toContinuousMap.norm_le (by positivity)]
+    exact fun r ↦ quasispectrum.norm_le_norm_of_mem <| cfcₙHom_map_quasispectrum ha f ▸ ⟨r, rfl⟩
+
+end CStarRing
+
+section Unitization
+
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [CStarRing A] [CompleteSpace A]
+
+instance [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
+    [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] :
+    IsometricContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
+  .of_cStarRing
+
+instance [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
+    [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
+    IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
+  .of_cStarRing
+
+end Unitization
+
 end Instances
 
 /-! ## Properties specific to `ℝ≥0` -/
 
 section NNReal
 
-open NNReal
+open scoped NNReal
 
 section Unital
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
 variable [StarOrderedRing A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma IsGreatest.nnNorm_cfc_nnreal [Nontrivial A] (f : ℝ≥0 → ℝ≥0) (a : A)
@@ -605,7 +658,7 @@ end Unital
 
 section NonUnital
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
 variable [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [PartialOrder A]
 variable [StarOrderedRing A] [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
@@ -694,7 +747,7 @@ end NNReal
 namespace IsometricContinuousFunctionalCalculus
 
 variable {𝕜 A : Type*} {p : outParam (A → Prop)}
-variable [RCLike 𝕜] [NormedRing A] [StarRing A] [NormedAlgebra 𝕜 A]
+variable [RCLike 𝕜] [NormedRing A] [Star A] [StarRing A] [NormedAlgebra 𝕜 A]
 variable [IsometricContinuousFunctionalCalculus 𝕜 A p]
 
 open scoped ContinuousFunctionalCalculus in

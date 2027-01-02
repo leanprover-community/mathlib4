@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Changing the index type of a matrix
 
@@ -34,8 +31,6 @@ matrix, reindex
 @[expose] public section
 
 namespace Matrix
-
-open Equiv Matrix
 
 variable {m n o : Type*} {m' n' o' : Type*} {m'' n'' : Type*}
 variable (R A : Type*)

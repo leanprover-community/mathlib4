@@ -10,9 +10,6 @@ public import Mathlib.Order.Interval.Set.OrdConnected
 
 import Mathlib.Data.Set.Lattice.Disjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order connected components of a set
 
