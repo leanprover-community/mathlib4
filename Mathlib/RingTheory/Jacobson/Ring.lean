@@ -677,7 +677,7 @@ end MvPolynomial
 
 lemma isJacobsonRing_of_finiteType {A B : Type*} [CommRing A] [CommRing B]
     [Algebra A B] [IsJacobsonRing A] [Algebra.FiniteType A B] : IsJacobsonRing B := by
-  obtain ⟨ι, hι, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial'.mp ‹_›
+  obtain ⟨ι, hι, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial_fintype.mp ‹_›
   exact isJacobsonRing_of_surjective ⟨f.toRingHom, hf⟩
 
 lemma RingHom.FiniteType.isJacobsonRing {A B : Type*} [CommRing A] [CommRing B]
@@ -688,7 +688,7 @@ lemma RingHom.FiniteType.isJacobsonRing {A B : Type*} [CommRing A] [CommRing B]
 lemma finite_of_finite_type_of_isJacobsonRing (R S : Type*) [CommRing R] [Field S]
     [Algebra R S] [IsJacobsonRing R] [Algebra.FiniteType R S] :
     Module.Finite R S := by
-  obtain ⟨ι, hι, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial'.mp ‹_›
+  obtain ⟨ι, hι, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial_fintype.mp ‹_›
   have : (algebraMap R S).IsIntegral := by
     rw [← f.comp_algebraMap]
     -- We need to write `f.toRingHom` instead of just `f`, to avoid unification issues.

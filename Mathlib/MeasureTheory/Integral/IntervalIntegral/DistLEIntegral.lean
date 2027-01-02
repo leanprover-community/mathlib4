@@ -188,7 +188,8 @@ theorem sub_isBigO_norm_rpow_add_one_of_fderiv (hr : 0 ≤ r)
   refine .of_bound C ?_
   rw [eventually_nhds_iff_ball]
   refine ⟨ε, hε₀, fun y hy ↦ ?_⟩
-  rw [Real.norm_of_nonneg (by positivity), Real.rpow_add_one' (by positivity) (by positivity),
+  rw [Real.norm_of_nonneg (by positivity),
+    Real.rpow_add_one_of_add_ne_zero (by positivity) (by positivity),
     ← mul_assoc]
   have hsub : closedBall a ‖y - a‖ ⊆ ball a ε :=
     closedBall_subset_ball (mem_ball_iff_norm.mp hy)

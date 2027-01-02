@@ -95,18 +95,15 @@ theorem condExpIndL1Fin_add (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) 
   grw [Lp.coeFn_add, MemLp.coeFn_toLp, MemLp.coeFn_toLp, MemLp.coeFn_toLp, condExpIndSMul_add,
     Lp.coeFn_add]
 
-theorem condExpIndL1Fin_smul (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (c : ℝ) (x : G) :
-    condExpIndL1Fin hm hs hμs (c • x) = c • condExpIndL1Fin hm hs hμs x := by
-  ext1
-  grw [Lp.coeFn_smul, condExpIndL1Fin_ae_eq_condExpIndSMul, condExpIndL1Fin_ae_eq_condExpIndSMul,
-    condExpIndSMul_smul, Lp.coeFn_smul]
-
-theorem condExpIndL1Fin_smul' [NormedSpace ℝ F] (hs : NullMeasurableSet s μ)
+theorem condExpIndL1Fin_smul [NormedSpace ℝ F] (hs : NullMeasurableSet s μ)
     (hμs : μ s ≠ ∞) (c : 𝕜) (x : F) :
     condExpIndL1Fin hm hs hμs (c • x) = c • condExpIndL1Fin hm hs hμs x := by
   ext1
   grw [Lp.coeFn_smul, condExpIndL1Fin_ae_eq_condExpIndSMul, condExpIndL1Fin_ae_eq_condExpIndSMul,
     condExpIndSMul_smul, Lp.coeFn_smul]
+
+@[deprecated (since := "2026-12-26")] alias condExpIndL1Fin_smul' :=
+  MeasureTheory.condExpIndL1Fin_smul
 
 theorem norm_condExpIndL1Fin_le (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (x : G) :
     ‖condExpIndL1Fin hm hs hμs x‖ ≤ μ.real s * ‖x‖ := by
@@ -173,7 +170,7 @@ theorem condExpIndL1_add (x y : G) :
   · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
     exact condExpIndL1Fin_add hs.nullMeasurableSet hμs x y
 
-theorem condExpIndL1_smul (c : ℝ) (x : G) :
+theorem condExpIndL1_smul [NormedSpace ℝ F] (c : 𝕜) (x : F) :
     condExpIndL1 hm μ s (c • x) = c • condExpIndL1 hm μ s x := by
   by_cases hs : MeasurableSet s
   swap; · simp_rw [condExpIndL1_of_not_measurableSet hs]; rw [smul_zero]
@@ -182,14 +179,7 @@ theorem condExpIndL1_smul (c : ℝ) (x : G) :
   · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
     exact condExpIndL1Fin_smul hs.nullMeasurableSet hμs c x
 
-theorem condExpIndL1_smul' [NormedSpace ℝ F] (c : 𝕜) (x : F) :
-    condExpIndL1 hm μ s (c • x) = c • condExpIndL1 hm μ s x := by
-  by_cases hs : MeasurableSet s
-  swap; · simp_rw [condExpIndL1_of_not_measurableSet hs]; rw [smul_zero]
-  by_cases hμs : μ s = ∞
-  · simp_rw [condExpIndL1_of_measure_eq_top hμs]; rw [smul_zero]
-  · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
-    exact condExpIndL1Fin_smul' hs.nullMeasurableSet hμs c x
+@[deprecated (since := "2026-12-26")] alias condExpIndL1_smul' := MeasureTheory.condExpIndL1_smul
 
 theorem norm_condExpIndL1_le (x : G) : ‖condExpIndL1 hm μ s x‖ ≤ μ.real s * ‖x‖ := by
   by_cases hs : MeasurableSet s
@@ -203,7 +193,7 @@ theorem norm_condExpIndL1_le (x : G) : ‖condExpIndL1 hm μ s x‖ ≤ μ.real 
     exact norm_condExpIndL1Fin_le hs.nullMeasurableSet hμs x
 
 theorem continuous_condExpIndL1 : Continuous fun x : G => condExpIndL1 hm μ s x :=
-  continuous_of_linear_of_bound condExpIndL1_add condExpIndL1_smul norm_condExpIndL1_le
+  continuous_of_linear_of_bound condExpIndL1_add (condExpIndL1_smul (𝕜 := ℝ)) norm_condExpIndL1_le
 
 theorem condExpIndL1_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSet t) (hμs : μ s ≠ ∞)
     (hμt : μ t ≠ ∞) (hst : Disjoint s t) (x : G) :
@@ -248,9 +238,11 @@ theorem condExpInd_empty : condExpInd G hm μ ∅ = (0 : G →L[ℝ] α →₁[�
   grw [condExpInd_ae_eq_condExpIndSMul hm MeasurableSet.empty (by simp), condExpIndSMul_empty,
     zero_apply, Lp.coeFn_zero, Lp.coeFn_zero]
 
-theorem condExpInd_smul' [NormedSpace ℝ F] (c : 𝕜) (x : F) :
+theorem condExpInd_smul [NormedSpace ℝ F] (c : 𝕜) (x : F) :
     condExpInd F hm μ s (c • x) = c • condExpInd F hm μ s x :=
-  condExpIndL1_smul' c x
+  condExpIndL1_smul c x
+
+@[deprecated (since := "2026-12-26")] alias condExpInd_smul' := MeasureTheory.condExpInd_smul
 
 theorem norm_condExpInd_apply_le (x : G) : ‖condExpInd G hm μ s x‖ ≤ μ.real s * ‖x‖ :=
   norm_condExpIndL1_le x
@@ -327,7 +319,7 @@ variable [CompleteSpace F']
 theorem condExpL1CLM_smul (c : 𝕜) (f : α →₁[μ] F') :
     condExpL1CLM F' hm μ (c • f) = c • condExpL1CLM F' hm μ f := by
   refine L1.setToL1_smul (dominatedFinMeasAdditive_condExpInd F' hm μ) ?_ c f
-  exact fun c s x => condExpInd_smul' c x
+  exact fun c s x => condExpInd_smul c x
 
 theorem condExpL1CLM_indicatorConstLp (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : F') :
     (condExpL1CLM F' hm μ) (indicatorConstLp 1 hs.nullMeasurableSet hμs x) =
@@ -515,7 +507,7 @@ theorem condExpL1_neg (f : α → F') : condExpL1 hm μ (-f) = -condExpL1 hm μ 
 
 theorem condExpL1_smul (c : 𝕜) (f : α → F') : condExpL1 hm μ (c • f) = c • condExpL1 hm μ f := by
   refine setToFun_smul _ ?_ c f
-  exact fun c _ x => condExpInd_smul' c x
+  exact fun c _ x => condExpInd_smul c x
 
 theorem condExpL1_sub (hf : Integrable f μ) (hg : Integrable g μ) :
     condExpL1 hm μ (f - g) = condExpL1 hm μ f - condExpL1 hm μ g :=

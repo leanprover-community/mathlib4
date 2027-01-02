@@ -386,20 +386,24 @@ lemma expChar_pow_pos (q : ℕ) [ExpChar R q] (n : ℕ) : 0 < q ^ n :=
 
 -- This could be an instance, but there are no `ExpChar R 1` instances in mathlib.
 /-- The characteristic is zero if the exponential characteristic is one. -/
-lemma charZero_of_expChar_one' [ExpChar R 1] : CharZero R :=
+lemma charZero_of_expChar_one [ExpChar R 1] : CharZero R :=
   (expChar_one_iff _).mp ‹_›
 
+@[deprecated (since := "2026-12-26")] alias charZero_of_expChar_one' := charZero_of_expChar_one
+
 /-- The exponential characteristic is one if the characteristic is zero. -/
-lemma char_zero_of_expChar_one (p : ℕ) [hp : CharP R p] [hq : ExpChar R 1] : p = 0 := by
+lemma char_eq_zero_of_expChar_one (p : ℕ) [hp : CharP R p] [hq : ExpChar R 1] : p = 0 := by
   cases hq
   · exact CharP.eq R hp (.ofCharZero R)
   · exact False.elim (Nat.not_prime_one ‹_›)
+
+@[deprecated (since := "2026-12-26")] alias char_zero_of_expChar_one := char_eq_zero_of_expChar_one
 
 /-- The exponential characteristic is one iff the characteristic is zero. -/
 lemma expChar_one_iff_char_zero (p q : ℕ) [CharP R p] [ExpChar R q] : q = 1 ↔ p = 0 := by
   constructor
   · rintro rfl
-    exact char_zero_of_expChar_one R p
+    exact char_eq_zero_of_expChar_one R p
   · rintro rfl
     exact expChar_one_of_char_zero R q
 

@@ -587,7 +587,7 @@ lemma hasSum_choose_mul_geometric_of_norm_lt_one' (k : ℕ) {r : R} (hr : ‖r�
           _ ≤ (2 * n) ^ k := Nat.choose_le_pow _ _
           _ = 2 ^ k * n ^ k := Nat.mul_pow 2 n k
       convert!
-        hasSum_sum_range_mul_of_summable_norm' I1 ih.summable
+        hasSum_sum_range_mul_of_summable_norm_of_summable I1 ih.summable
           (summable_norm_geometric_of_norm_lt_one hr) (summable_geometric_of_norm_lt_one hr) with
         n
       · have : ∑ i ∈ Finset.range (n + 1), ↑((i + k).choose k) * r ^ i * r ^ (n - i) =

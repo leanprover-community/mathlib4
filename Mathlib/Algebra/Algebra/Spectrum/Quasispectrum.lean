@@ -278,7 +278,8 @@ lemma isQuasiregular_iff_isUnit {R : Type*} [Ring R] {x : R} :
     noncomm_ring
 
 -- interestingly, this holds even in the semiring case.
-lemma isQuasiregular_iff_isUnit' (R : Type*) {A : Type*} [CommSemiring R] [NonUnitalSemiring A]
+lemma isQuasiregular_iff_isUnit_unitization (R : Type*) {A : Type*} [CommSemiring R]
+    [NonUnitalSemiring A]
     [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {x : A} :
     IsQuasiregular x ↔ IsUnit (1 + x : Unitization R A) := by
   refine ⟨?_, fun hx ↦ ?_⟩
@@ -286,7 +287,13 @@ lemma isQuasiregular_iff_isUnit' (R : Type*) {A : Type*} [CommSemiring R] [NonUn
     exact (Unitization.unitsFstOneMulEquivQuasiregular R).symm u |>.val.isUnit
   · exact ⟨(Unitization.unitsFstOneMulEquivQuasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
 
-alias ⟨IsQuasiregular.isUnit', _⟩ := isQuasiregular_iff_isUnit'
+@[deprecated (since := "2026-12-26")]
+alias isQuasiregular_iff_isUnit' := isQuasiregular_iff_isUnit_unitization
+
+alias ⟨IsQuasiregular.isUnit_unitization, _⟩ := isQuasiregular_iff_isUnit_unitization
+
+@[deprecated (since := "2026-12-26")]
+alias IsQuasiregular.isUnit' := IsQuasiregular.isUnit_unitization
 
 variable (R : Type*) {A : Type*} [CommSemiring R] [NonUnitalRing A]
   [Module R A]

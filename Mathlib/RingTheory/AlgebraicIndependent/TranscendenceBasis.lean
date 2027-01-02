@@ -454,7 +454,7 @@ theorem Polynomial.trdeg_of_isDomain [IsDomain R] : trdeg R (Polynomial R) = 1 :
 
 -- TODO: generalize to Nontrivial S
 theorem trdeg_lt_aleph0_of_finiteType [IsDomain R] [fin : FiniteType R S] : trdeg R S < ℵ₀ :=
-  have ⟨n, f, surj⟩ := FiniteType.iff_quotient_mvPolynomial''.mp fin
+  have ⟨n, f, surj⟩ := FiniteType.iff_quotient_mvPolynomial_fin.mp fin
   lift_lt.mp <| (lift_trdeg_le_of_surjective f surj).trans_lt <| by simp
 
 namespace Algebra.IsAlgebraic

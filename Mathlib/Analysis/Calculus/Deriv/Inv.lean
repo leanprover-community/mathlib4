@@ -113,17 +113,28 @@ theorem HasDerivAt.inv (hc : HasDerivAt c c' x) (hx : c x ≠ 0) :
   rw [← hasDerivWithinAt_univ] at *
   exact hc.inv hx
 
-@[to_fun derivWithin_fun_inv']
-theorem derivWithin_inv' (hc : DifferentiableWithinAt 𝕜 c s x) (hx : c x ≠ 0) :
+@[to_fun DifferentiableWithinAt.derivWithin_fun_inv]
+theorem DifferentiableWithinAt.derivWithin_inv (hc : DifferentiableWithinAt 𝕜 c s x)
+    (hx : c x ≠ 0) :
     derivWithin (c⁻¹) s x = -derivWithin c s x / c x ^ 2 := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.inv hx).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-@[to_fun (attr := simp) deriv_fun_inv'']
-theorem deriv_inv'' (hc : DifferentiableAt 𝕜 c x) (hx : c x ≠ 0) :
+@[deprecated (since := "2026-12-26")]
+alias derivWithin_inv' := DifferentiableWithinAt.derivWithin_inv
+
+@[deprecated (since := "2026-12-26")]
+alias derivWithin_fun_inv' := DifferentiableWithinAt.derivWithin_fun_inv
+
+@[to_fun (attr := simp) DifferentiableAt.deriv_fun_inv]
+theorem DifferentiableAt.deriv_inv (hc : DifferentiableAt 𝕜 c x) (hx : c x ≠ 0) :
     deriv (c⁻¹) x = -deriv c x / c x ^ 2 :=
   (hc.hasDerivAt.inv hx).deriv
+
+@[deprecated (since := "2026-12-26")] alias deriv_inv'' := DifferentiableAt.deriv_inv
+
+@[deprecated (since := "2026-12-26")] alias deriv_fun_inv'' := DifferentiableAt.deriv_fun_inv
 
 end Inverse
 

@@ -409,8 +409,10 @@ instance instUnique [IsEmpty α] : Unique (lp E p) where
   default := 0
   uniq _ := ext <| Subsingleton.elim _ _
 
-theorem eq_zero' [IsEmpty α] (f : lp E p) : f = 0 :=
+theorem eq_zero_of_isEmpty [IsEmpty α] (f : lp E p) : f = 0 :=
   Subsingleton.elim f 0
+
+@[deprecated (since := "2026-12-26")] alias eq_zero' := lp.eq_zero_of_isEmpty
 
 variable (E p) in
 @[deprecated FunLike.coe_zero +typeChanged (since := "2026-11-27")]

@@ -129,7 +129,7 @@ private theorem weightLaurent_eval (z : ℍ) {γ : GL (Fin 2) ℝ} (hγ : γ ∈
   | zero => simp
   | of k f =>
       simpa [weightLaurent, mul_comm (f z)] using
-        (SlashInvariantForm.slash_action_eqn'' f hγ z).symm
+        (SlashInvariantForm.apply_smul_eq_denom_zpow_mul f hγ z).symm
   | add F G hF hG => simpa using congrArg₂ (· + ·) hF hG
 
 private theorem weightLaurent_coeff (z : ℍ) (F : ⨁ k, ModularForm Γ k) (k : ℤ) :

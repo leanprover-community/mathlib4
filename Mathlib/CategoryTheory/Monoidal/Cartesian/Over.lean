@@ -228,24 +228,33 @@ lemma μ_pullback_left_snd (R S : Over X) :
   simp [CartesianMonoidalCategory.prodComparison]
 
 @[simp]
-lemma μ_pullback_left_fst_fst' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_fst_fst_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.fst (pullback.fst g₁ g₂ ≫ g₁) f ≫ pullback.fst g₁ g₂ =
         pullback.fst _ _ ≫ pullback.fst _ _ :=
   μ_pullback_left_fst_fst ..
 
+@[deprecated (since := "2026-12-26")]
+alias μ_pullback_left_fst_fst' := CategoryTheory.Over.μ_pullback_left_fst_fst_mk
+
 @[simp]
-lemma μ_pullback_left_fst_snd' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_fst_snd_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.fst (pullback.fst g₁ g₂ ≫ g₁) f ≫ pullback.snd g₁ g₂ =
         pullback.snd _ _ ≫ pullback.fst _ _ :=
   μ_pullback_left_fst_snd ..
 
+@[deprecated (since := "2026-12-26")]
+alias μ_pullback_left_fst_snd' := CategoryTheory.Over.μ_pullback_left_fst_snd_mk
+
 @[simp]
-lemma μ_pullback_left_snd' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_snd_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.snd (pullback.fst g₁ g₂ ≫ g₁) f =
         pullback.snd _ _ ≫ pullback.snd _ _ := μ_pullback_left_snd ..
+
+@[deprecated (since := "2026-12-26")]
+alias μ_pullback_left_snd' := CategoryTheory.Over.μ_pullback_left_snd_mk
 
 @[simp]
 lemma preservesTerminalIso_pullback (f : R ⟶ S) :
@@ -263,20 +272,28 @@ lemma prodComparisonIso_pullback_inv_left_fst_fst (f : X ⟶ Y) (A B : Over Y) :
   simp [CartesianMonoidalCategory.prodComparison, fst]
 
 @[simp]
-lemma prodComparisonIso_pullback_Spec_inv_left_fst_fst' (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
+lemma prodComparisonIso_pullback_inv_left_fst_fst_mk (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
     (prodComparisonIso (Over.pullback f) (.mk gA) (.mk gB)).inv.left ≫
       pullback.fst (pullback.fst gA gB ≫ gA) f ≫ pullback.fst _ _ =
         pullback.fst (pullback.snd gA f) (pullback.snd gB f) ≫ pullback.fst _ _ :=
   prodComparisonIso_pullback_inv_left_fst_fst ..
 
+@[deprecated (since := "2026-12-26")]
+alias prodComparisonIso_pullback_Spec_inv_left_fst_fst' :=
+  CategoryTheory.Over.prodComparisonIso_pullback_inv_left_fst_fst_mk
+
 @[simp]
-lemma prodComparisonIso_pullback_inv_left_fst_snd' (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
+lemma prodComparisonIso_pullback_inv_left_fst_snd_mk (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
     (prodComparisonIso (Over.pullback f) (.mk gA) (.mk gB)).inv.left ≫
       pullback.fst (pullback.fst gA gB ≫ gA) f ≫ pullback.snd _ _ =
         pullback.snd _ _ ≫ pullback.fst _ _ := by
   rw [← cancel_epi (prodComparisonIso (Over.pullback f) _ _).hom.left,
     Over.hom_left_inv_left_assoc]
   simp [CartesianMonoidalCategory.prodComparison, snd]
+
+@[deprecated (since := "2026-12-26")]
+alias prodComparisonIso_pullback_inv_left_fst_snd' :=
+  CategoryTheory.Over.prodComparisonIso_pullback_inv_left_fst_snd_mk
 
 @[simp]
 lemma prodComparisonIso_pullback_inv_left_snd (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :

@@ -71,16 +71,22 @@ theorem val_zero : ∀ {n}, (0 : ZMod n).val = 0
   | _ + 1 => rfl
 
 @[simp]
-theorem val_one' : (1 : ZMod 0).val = 1 :=
+theorem val_one_zmod_zero : (1 : ZMod 0).val = 1 :=
   rfl
 
-@[simp]
-theorem val_neg' {n : ZMod 0} : (-n).val = n.val :=
-  Int.natAbs_neg n
+@[deprecated (since := "2026-12-26")] alias val_one' := ZMod.val_one_zmod_zero
 
 @[simp]
-theorem val_mul' {m n : ZMod 0} : (m * n).val = m.val * n.val :=
+theorem val_neg_zmod_zero {n : ZMod 0} : (-n).val = n.val :=
+  Int.natAbs_neg n
+
+@[deprecated (since := "2026-12-26")] alias val_neg' := ZMod.val_neg_zmod_zero
+
+@[simp]
+theorem val_mul_zmod_zero {m n : ZMod 0} : (m * n).val = m.val * n.val :=
   Int.natAbs_mul m n
+
+@[deprecated (since := "2026-12-26")] alias val_mul' := ZMod.val_mul_zmod_zero
 
 @[simp]
 theorem val_natCast (n a : ℕ) : (a : ZMod n).val = a % n := by
@@ -645,12 +651,14 @@ theorem val_one (n : ℕ) [Fact (1 < n)] : (1 : ZMod n).val = 1 := by
   rw [val_one_eq_one_mod]
   exact Nat.mod_eq_of_lt Fact.out
 
-lemma val_one'' : ∀ {n}, n ≠ 1 → (1 : ZMod n).val = 1
+lemma val_one_of_ne_one : ∀ {n}, n ≠ 1 → (1 : ZMod n).val = 1
   | 0, _ => rfl
   | 1, hn => by cases hn rfl
   | n + 2, _ =>
     haveI : Fact (1 < n + 2) := ⟨by simp⟩
     ZMod.val_one _
+
+@[deprecated (since := "2026-12-26")] alias val_one'' := ZMod.val_one_of_ne_one
 
 theorem val_add {n : ℕ} [NeZero n] (a b : ZMod n) : (a + b).val = (a.val + b.val) % n := by
   cases n
@@ -749,7 +757,7 @@ theorem mul_inv_eq_gcd {n : ℕ} (a : ZMod n) : a * a⁻¹ = Nat.gcd a.val n := 
 @[simp] protected lemma inv_one (n : ℕ) : (1⁻¹ : ZMod n) = 1 := by
   obtain rfl | hn := eq_or_ne n 1
   · exact Subsingleton.elim _ _
-  · simpa [ZMod.val_one'' hn] using mul_inv_eq_gcd (1 : ZMod n)
+  · simpa [ZMod.val_one_of_ne_one hn] using mul_inv_eq_gcd (1 : ZMod n)
 
 @[simp, grind =]
 theorem natCast_mod (a : ℕ) (n : ℕ) : ((a % n : ℕ) : ZMod n) = a :=
