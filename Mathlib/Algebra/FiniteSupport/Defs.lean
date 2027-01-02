@@ -27,6 +27,13 @@ variable {α M : Type*} [One M]
 @[to_additive (attr := fun_prop) /-- The function `f` has finite support. -/]
 def HasFiniteMulSupport (f : α → M) : Prop := f.mulSupport.Finite
 
+@[to_additive]
+lemma HasFiniteMulSupport.finite_mulSupport {f : α → M} (hf : HasFiniteMulSupport f) :
+    f.mulSupport.Finite := hf
+
+@[to_additive]
+lemma hasFiniteMulSupport_iff {f : α → M} : HasFiniteMulSupport f ↔ f.mulSupport.Finite := .rfl
+
 @[to_additive (attr := fun_prop)]
 lemma hasFiniteMulSupport_one : HasFiniteMulSupport fun _ : α ↦ (1 : M) := by
   simp [HasFiniteMulSupport]
