@@ -414,7 +414,7 @@ end Subsemigroup
 
 namespace Subsemigroup
 
-variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
+variable [Mul M] [Mul N] (S : Subsemigroup M)
 
 /-- The top subsemigroup is isomorphic to the semigroup. -/
 @[to_additive (attr := simps)
@@ -534,7 +534,7 @@ namespace MulHom
 
 open Subsemigroup
 
-variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
+variable [Mul M] [Mul N] [Mul P]
 
 /-- The range of a semigroup homomorphism is a subsemigroup.
 See {library_note}`range copy pattern`. -/
@@ -682,7 +682,7 @@ namespace Subsemigroup
 
 open MulHom
 
-variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
+variable [Mul M] [Mul N] (S : Subsemigroup M)
 
 @[to_additive (attr := simp)]
 theorem srange_fst [Nonempty N] : (fst M N).srange = ⊤ :=

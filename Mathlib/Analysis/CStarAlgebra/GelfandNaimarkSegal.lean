@@ -72,7 +72,7 @@ lemma toPreGNS_ofPreGNS (a : f.PreGNS) : f.toPreGNS (f.ofPreGNS a) = a := rfl
 @[simp]
 lemma ofPreGNS_toPreGNS (a : A) : f.ofPreGNS (f.toPreGNS a) = a := rfl
 
-variable [StarRing A] [StarOrderedRing A] [SelfAdjointDecompose A] [StarModule ℂ A]
+variable [Star A] [StarRing A] [StarOrderedRing A] [SelfAdjointDecompose A] [StarModule ℂ A]
     [IsScalarTower ℂ A A] (f : A →ₚ[ℂ] ℂ)
 
 /--

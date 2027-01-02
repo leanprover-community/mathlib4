@@ -164,8 +164,9 @@ Instead of directly providing the data we opt instead for a `Prop` class. In all
 the continuous functional calculus is uniquely determined, and utilizing this approach
 prevents diamonds or problems arising from multiple instances. -/
 class ContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
-    [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-    [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] : Prop where
+    [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra R A] :
+    Prop where
   predicate_zero : p 0
   [compactSpace_spectrum (a : A) : CompactSpace (spectrum R a)]
   spectrum_nonempty [Nontrivial A] (a : A) (ha : p a) : (spectrum R a).Nonempty
@@ -194,20 +195,20 @@ from one on a larger ring (i.e., to go from a continuous functional calculus ove
 elements to one over `ℝ` for selfadjoint elements), and proving this additional property is
 preserved would be burdensome or impossible.
 -/
-class ContinuousMap.UniqueHom (R A : Type*) [CommSemiring R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [TopologicalSpace A] [Algebra R A] : Prop where
+class ContinuousMap.UniqueHom (R A : Type*) [CommSemiring R] [Star R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [TopologicalSpace A]
+    [Algebra R A] : Prop where
   eq_of_continuous_of_map_id (s : Set R) [CompactSpace s]
     (φ ψ : C(s, R) →⋆ₐ[R] A) (hφ : Continuous φ) (hψ : Continuous ψ)
     (h : φ (.restrict s <| .id R) = ψ (.restrict s <| .id R)) :
     φ = ψ
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R]
-variable [IsTopologicalSemiring R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [StarRing A]
-variable [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [MetricSpace R]
+variable [IsTopologicalSemiring R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [Star A]
+variable [Algebra R A]
 
-include instCFC in
-lemma ContinuousFunctionalCalculus.isCompact_spectrum (a : A) :
+lemma ContinuousFunctionalCalculus.isCompact_spectrum [StarRing R] [StarRing A]
+    [ContinuousFunctionalCalculus R A p] (a : A) :
     IsCompact (spectrum R a) :=
   isCompact_iff_compactSpace.mpr inferInstance
 
@@ -217,6 +218,8 @@ lemma StarAlgHom.ext_continuousMap [UniqueHom R A]
     (h : φ (.restrict (spectrum R a) <| .id R) = ψ (.restrict (spectrum R a) <| .id R)) :
     φ = ψ :=
   UniqueHom.eq_of_continuous_of_map_id (spectrum R a) φ ψ hφ hψ h
+
+variable [StarRing R] [StarRing A] [instCFC : ContinuousFunctionalCalculus R A p]
 
 section cfcHom
 
@@ -751,9 +754,9 @@ end Basic
 
 section Inv
 
-variable {R A : Type*} {p : A → Prop} [Semifield R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [Semifield R] [Star R] [StarRing R] [MetricSpace R]
 variable [IsTopologicalSemiring R] [ContinuousStar R] [TopologicalSpace A]
-variable [Ring A] [StarRing A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
+variable [Ring A] [Star A] [StarRing A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
 lemma isUnit_cfc_iff (f : R → R) (a : A) (hf : ContinuousOn f (spectrum R a) := by cfc_cont_tac)
     (ha : p a := by cfc_tac) : IsUnit (cfc f a) ↔ ∀ x ∈ spectrum R a, f x ≠ 0 := by
@@ -879,9 +882,9 @@ end Inv
 
 section Neg
 
-variable {R A : Type*} {p : A → Prop} [CommRing R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [CommRing R] [Star R] [StarRing R] [MetricSpace R]
 variable [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A]
-variable [Ring A] [StarRing A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
+variable [Ring A] [Star A] [StarRing A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
 #adaptation_note
 /-- The autoParam in this `variable` generates a private helper declaration, so every public
 declaration using the variable needs `set_option backward.privateInPublic true in`; see
@@ -925,9 +928,10 @@ section Order
 
 section Semiring
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [PartialOrder R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [PartialOrder R] [Star R] [StarRing R]
+  [MetricSpace R]
 variable [IsTopologicalSemiring R] [ContinuousStar R] [ContinuousSqrt R] [StarOrderedRing R]
-variable [TopologicalSpace A] [Ring A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+variable [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
 variable [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
 
 lemma cfcHom_mono {a : A} (ha : p a) {f g : C(spectrum R a, R)} (hfg : f ≤ g) :
@@ -1035,7 +1039,7 @@ section NNReal
 
 open scoped NNReal
 
-variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [PartialOrder A]
+variable {A : Type*} [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [PartialOrder A]
   [Algebra ℝ≥0 A] [ContinuousFunctionalCalculus ℝ≥0 A (0 ≤ ·)]
 
 lemma CFC.inv_nonneg_of_nonneg (a : Aˣ) (ha : (0 : A) ≤ a := by cfc_tac) : (0 : A) ≤ a⁻¹ :=
@@ -1048,9 +1052,10 @@ end NNReal
 
 section Ring
 
-variable {R A : Type*} {p : A → Prop} [CommRing R] [PartialOrder R] [StarRing R] [MetricSpace R]
+variable {R A : Type*} {p : A → Prop} [CommRing R] [PartialOrder R] [Star R] [StarRing R]
+  [MetricSpace R]
 variable [IsTopologicalRing R] [ContinuousStar R] [ContinuousSqrt R] [StarOrderedRing R]
-variable [TopologicalSpace A] [Ring A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+variable [TopologicalSpace A] [Ring A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
 variable [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
 variable [NonnegSpectrumClass R A]
 
@@ -1115,9 +1120,9 @@ end Order
 
 section Superset
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [TopologicalSpace A] [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
+    [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
 
 /--
 The composition of `cfcHom` with the natural embedding `C(s, R) → C(spectrum R a, R)`
@@ -1153,15 +1158,17 @@ star subalgebra generated by `a`. However, unless the topology on `A` is induced
 this is unlikely to occur.
 -/
 class ClosedEmbeddingContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Prop))
-    [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-    [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] extends
+    [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra R A]
+    extends
     ContinuousFunctionalCalculus R A p where
   isClosedEmbedding (a : A) (ha : p a) : Topology.IsClosedEmbedding (cfcHom (R := R) ha)
 
-lemma cfcHom_isClosedEmbedding {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R]
+lemma cfcHom_isClosedEmbedding {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R]
     [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [TopologicalSpace A] [Ring A]
-    [StarRing A] [Algebra R A] [instCFC : ClosedEmbeddingContinuousFunctionalCalculus R A p]
-    {a : A} (ha : p a) : IsClosedEmbedding (cfcHom ha : C(spectrum R a, R) →⋆ₐ[R] A) :=
+    [Star A] [StarRing A] [Algebra R A]
+    [instCFC : ClosedEmbeddingContinuousFunctionalCalculus R A p] {a : A} (ha : p a) :
+    IsClosedEmbedding (cfcHom ha : C(spectrum R a, R) →⋆ₐ[R] A) :=
   ClosedEmbeddingContinuousFunctionalCalculus.isClosedEmbedding a ha
 
 end IsClosedEmbedding

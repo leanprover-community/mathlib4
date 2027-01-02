@@ -51,8 +51,7 @@ In this file we prove the following facts:
 
 public section
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F]
-  [NormedSpace ℝ F]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Metric Set Asymptotics ContinuousLinearMap Filter
 
@@ -425,7 +424,7 @@ namespace Convex
 
 variable {𝕜 G : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
   [NormedSpace 𝕜 E] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
-  {f g : E → G} {C : ℝ} {s : Set E} {x y : E} {f' g' : E → E →L[𝕜] G} {φ : E →L[𝕜] G}
+  {f g : E → G} {C : ℝ} {s : Set E} {x y : E} {f' : E → E →L[𝕜] G} {φ : E →L[𝕜] G}
 
 instance (priority := 100) : PathConnectedSpace 𝕜 := by
   let : RCLike 𝕜 := IsRCLikeNormedField.rclike 𝕜

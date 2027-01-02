@@ -49,7 +49,7 @@ open LinearMap
 /-! ### Statements which hold over non-commutative rings. -/
 section
 variable {m n R : Type*}
-variable [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n] [Semiring R] [StarRing R]
+variable [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n] [Semiring R] [Star R] [StarRing R]
 
 /-- Diagonal matrices are unitary if their entries are. -/
 @[simp]
@@ -96,7 +96,7 @@ end
 section
 
 variable (n : Type u) [DecidableEq n] [Fintype n]
-variable (α : Type v) [CommRing α] [StarRing α]
+variable (α : Type v) [CommRing α] [Star α] [StarRing α]
 
 /-- `Matrix.unitaryGroup n` is the group of `n` by `n` matrices where the star-transpose is the
 inverse.
@@ -111,7 +111,7 @@ example : StarMul (unitaryGroup n α) := inferInstance
 end
 
 variable {n : Type u} [DecidableEq n] [Fintype n]
-variable {α : Type v} [CommRing α] [StarRing α] {A : Matrix n n α}
+variable {α : Type v} [CommRing α] [Star α] [StarRing α] {A : Matrix n n α}
 
 theorem mem_unitaryGroup_iff : A ∈ Matrix.unitaryGroup n α ↔ A * star A = 1 := by
   refine ⟨And.right, fun hA => ⟨?_, hA⟩⟩
@@ -129,7 +129,8 @@ theorem det_of_mem_unitary {A : Matrix n n α} (hA : A ∈ Matrix.unitaryGroup n
 
 section TensorProduct
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
-  [StarRing A] [StarRing B] [StarRing R] [StarModule R A] [StarModule R B]
+  [Star A] [StarRing A] [Star B] [StarRing B] [Star R] [StarRing R] [StarModule R A]
+  [StarModule R B]
 
 open scoped TensorProduct Kronecker
 
@@ -298,8 +299,10 @@ theorem mem_specialUnitaryGroup_iff :
     A ∈ specialUnitaryGroup n α ↔ A ∈ unitaryGroup n α ∧ A.det = 1 :=
   Iff.rfl
 
-instance : StarMul (specialUnitaryGroup n α) where
+instance : Star (specialUnitaryGroup n α) where
   star A := ⟨star A, by simpa using A.prop.1, by have := A.prop.2; simp_all [star_eq_conjTranspose]⟩
+
+instance : StarMul (specialUnitaryGroup n α) where
   star_mul A B := Subtype.ext <| star_mul A.val B.val
   star_involutive A := Subtype.ext <| star_involutive A.val
 
@@ -322,9 +325,9 @@ section OrthogonalGroup
 variable (n) (R : Type v) [CommRing R]
 
 -- TODO: will lemmas about `Matrix.orthogonalGroup` work without making
--- `starRingOfComm` a local instance? E.g., can we talk about unitary group and orthogonal group
--- at the same time?
-attribute [local instance] starRingOfComm
+-- `starRing_trivialStar_of_comm` a local instance? E.g., can we talk about unitary group and
+-- orthogonal group at the same time?
+attribute [local instance] trivialStar starRing_trivialStar_of_comm
 
 /-- `Matrix.orthogonalGroup n` is the group of `n` by `n` matrices where the transpose is the
 inverse. -/
@@ -344,7 +347,7 @@ section specialOrthogonalGroup
 
 variable (n) (R : Type v) [CommRing R]
 
-attribute [local instance] starRingOfComm
+attribute [local instance] trivialStar starRing_trivialStar_of_comm
 
 /-- `Matrix.specialOrthogonalGroup n` is the group of orthogonal `n` by `n` where the determinant
 is one. (This definition is only correct if 2 is invertible.) -/

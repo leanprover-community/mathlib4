@@ -187,7 +187,7 @@ end Semiring
 
 section DivisionSemiring
 variable [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [ConvexSpace K X]
-  {w : StdSimplex K X} {s t : Set X} {x y : X}
+  {s : Set X}
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Convexity of a set can be checked via binary combinations if the scalars form a division

@@ -117,7 +117,7 @@ attribute [instance] Functor.IsIso.faithful Functor.IsIso.full
 instance : (𝟭 C).IsIso where
   bijective_obj := Function.bijective_id
 
-variable [F.IsIso] [G.IsIso]
+variable [F.IsIso]
 
 /-- The bijection on objects induced by a functor that is an isomorphism of categories. -/
 noncomputable def objEquiv : C ≃ D := .ofBijective _ (F.bijective_obj)

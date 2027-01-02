@@ -32,7 +32,7 @@ open Unitization
 namespace ContinuousMapZero
 
 variable {X R : Type*} [TopologicalSpace X] [Zero X] [TopologicalSpace R]
-variable [CommRing R] [IsTopologicalRing R] [StarRing R] [ContinuousStar R]
+variable [CommRing R] [IsTopologicalRing R] [Star R] [StarRing R] [ContinuousStar R]
 
 variable (X R) in
 /--
@@ -95,7 +95,7 @@ end ContinuousMapZero
 namespace ContinuousMapZero
 
 variable {X 𝕜 : Type*} [TopologicalSpace X] [CompactSpace X] [Zero X]
-variable [NontriviallyNormedField 𝕜] [StarRing 𝕜] [ContinuousStar 𝕜]
+variable [NontriviallyNormedField 𝕜] [Star 𝕜] [StarRing 𝕜] [ContinuousStar 𝕜]
 
 @[fun_prop]
 lemma continuous_unitizationStarAlgEquiv : Continuous (unitizationStarAlgEquiv X 𝕜) :=

@@ -79,7 +79,7 @@ protected theorem mul_right_eq_iff_eq_mul_invOf
   rw [eq_comm, ← Matrix.mul_invOf_eq_iff_eq_mul_right, eq_comm]
 
 section ConjTranspose
-variable [StarRing α] (A : Matrix n n α)
+variable [Star α] [StarRing α] (A : Matrix n n α)
 
 /-- The conjugate transpose of an invertible matrix is invertible. -/
 instance invertibleConjTranspose [Invertible A] : Invertible Aᴴ := Invertible.star _

@@ -248,7 +248,7 @@ theorem colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree
     exact hw.not_colorable_succ
 
 section AES
-variable {i j n : ℕ} {d x v w₁ w₂ : α} {s t : Finset α}
+variable {i j : ℕ} {x v w₁ w₂ : α} {s t : Finset α}
 
 section Counting
 

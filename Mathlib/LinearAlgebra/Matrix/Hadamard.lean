@@ -164,8 +164,9 @@ theorem submatrix_hadamard {l o : Type*} [Mul α]
 theorem transpose_hadamard [Mul α] (A B : Matrix m n α) : (A ⊙ B)ᵀ = Aᵀ ⊙ Bᵀ :=
   ext fun _ _ => rfl
 
-theorem conjTranspose_hadamard [Mul α] [StarMul α] (A B : Matrix m n α) : (A ⊙ B)ᴴ = Bᴴ ⊙ Aᴴ :=
-  ext fun _ _ => StarMul.star_mul _ _
+theorem conjTranspose_hadamard [Mul α] [Star α] [StarMul α] (A B : Matrix m n α) :
+    (A ⊙ B)ᴴ = Bᴴ ⊙ Aᴴ :=
+  ext fun _ _ => star_mul _ _
 
 section single
 
@@ -186,7 +187,7 @@ end single
 section trace
 
 variable [Fintype m] [Fintype n]
-variable (R) [NonUnitalSemiring α]
+variable [NonUnitalSemiring α]
 
 theorem sum_hadamard_eq : (∑ i : m, ∑ j : n, (A ⊙ B) i j) = trace (A * Bᵀ) :=
   rfl

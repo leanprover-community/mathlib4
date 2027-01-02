@@ -304,9 +304,8 @@ lemma spectrum_star_mul_self_nonneg {b : A} : ∀ x ∈ spectrum ℝ (star b * b
   exact fun x hx ↦ negPart_eq_zero.mp <| eq_zero_of_pow_eq_zero (h_eqOn hx).symm
 
 lemma IsSelfAdjoint.coe_mem_spectrum_complex {A : Type*} [TopologicalSpace A] [Ring A]
-    [StarRing A] [Algebra ℂ A] [ContinuousFunctionalCalculus ℂ A IsStarNormal]
-    {a : A} {x : ℝ} (ha : IsSelfAdjoint a := by cfc_tac) :
-    (x : ℂ) ∈ spectrum ℂ a ↔ x ∈ spectrum ℝ a := by
+    [Star A] [StarRing A] [Algebra ℂ A] [ContinuousFunctionalCalculus ℂ A IsStarNormal] {a : A}
+    {x : ℝ} (ha : IsSelfAdjoint a := by cfc_tac) : (x : ℂ) ∈ spectrum ℂ a ↔ x ∈ spectrum ℝ a := by
   simp [← ha.spectrumRestricts.algebraMap_image]
 
 end SpectrumRestricts
@@ -361,7 +360,7 @@ def CStarAlgebra.spectralOrder : PartialOrder A where
 
 variable (A) in
 /-- The `CStarAlgebra.spectralOrder` on a C⋆-algebra is a `StarOrderedRing`. -/
-lemma CStarAlgebra.spectralOrderedRing : @StarOrderedRing A _ (CStarAlgebra.spectralOrder A) _ :=
+lemma CStarAlgebra.spectralOrderedRing : @StarOrderedRing A _ (CStarAlgebra.spectralOrder A) _ _ :=
   let _ := CStarAlgebra.spectralOrder A
   { le_iff := by
       intro x y
@@ -406,7 +405,7 @@ variable [NonUnitalCStarAlgebra A]
 open scoped NonUnitalContinuousFunctionalCalculus in
 /-- This lemma requires a lot from type class synthesis, and so one should instead favor the bespoke
 versions for `ℝ≥0`, `ℝ`, and `ℂ`. -/
-lemma Unitization.cfcₙ_eq_cfc_inr {R : Type*} [Semifield R] [StarRing R] [MetricSpace R]
+lemma Unitization.cfcₙ_eq_cfc_inr {R : Type*} [Semifield R] [Star R] [StarRing R] [MetricSpace R]
     [IsTopologicalSemiring R] [ContinuousStar R] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [Algebra R ℂ] [IsScalarTower R ℂ A]
     {p : A → Prop} {p' : A⁺¹ → Prop} [NonUnitalContinuousFunctionalCalculus R A p]

@@ -35,7 +35,8 @@ section Unital
 
 section RCLike
 
-variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [Ring A] [StarRing A] [Algebra 𝕜 A]
+variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [Ring A] [Star A] [StarRing A]
+  [Algebra 𝕜 A]
 variable [TopologicalSpace A] [StarModule 𝕜 A]
 
 open StarAlgebra
@@ -96,7 +97,7 @@ lemma cfc_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S A]
 end RCLike
 
 open scoped NNReal
-variable {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
+variable {A : Type*} [Ring A] [Star A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
 variable [IsTopologicalRing A]
 variable [T2Space A] [PartialOrder A] [StarOrderedRing A]
 
@@ -148,7 +149,7 @@ section NonUnital
 
 section RCLike
 
-variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [StarRing A]
+variable (𝕜 : Type*) {A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalRing A] [Star A] [StarRing A]
 variable [Module 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [TopologicalSpace A]
 variable [ContinuousConstSMul 𝕜 A] [StarModule 𝕜 A] [IsTopologicalRing A] [ContinuousStar A]
 
@@ -212,7 +213,7 @@ lemma cfcₙ_mem {𝕜' S : Type*} [Monoid 𝕜'] [MulAction 𝕜' A] [SetLike S
 end RCLike
 
 open scoped NNReal
-variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
+variable {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
 variable [SMulCommClass ℝ A A] [TopologicalSpace A]
 variable [IsTopologicalRing A] [T2Space A] [PartialOrder A]
 variable [StarOrderedRing A]
@@ -269,7 +270,7 @@ end NonUnital
 
 section StarOrderedSubtype
 
-variable {𝕜 S A : Type*} [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
+variable {𝕜 S A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A]
     [ContinuousStar A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
     [IsTopologicalRing A] [PartialOrder A] [StarOrderedRing A]
     [RCLike 𝕜] [Module 𝕜 A] [IsScalarTower ℝ 𝕜 A] [ContinuousConstSMul ℝ A]

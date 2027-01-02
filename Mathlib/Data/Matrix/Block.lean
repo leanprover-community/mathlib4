@@ -376,7 +376,7 @@ theorem blockDiagonal_transpose (M : o → Matrix m n α) :
   · rfl
 
 @[simp]
-theorem blockDiagonal_conjTranspose {α : Type*} [AddMonoid α] [StarAddMonoid α]
+theorem blockDiagonal_conjTranspose {α : Type*} [AddMonoid α] [Star α] [StarAddMonoid α]
     (M : o → Matrix m n α) : (blockDiagonal M)ᴴ = blockDiagonal fun k => (M k)ᴴ := by
   simp only [conjTranspose, blockDiagonal_transpose]
   rw [blockDiagonal_map _ star (star_zero α)]
@@ -500,7 +500,7 @@ theorem blockDiag_conjTranspose {α : Type*} [Star α]
 
 section Zero
 
-variable [Zero α] [Zero β]
+variable [Zero α]
 
 @[simp]
 theorem blockDiag_zero : blockDiag (0 : Matrix (m × o) (n × o) α) = 0 :=
@@ -632,7 +632,7 @@ theorem blockDiagonal'_transpose (M : ∀ i, Matrix (m' i) (n' i) α) :
   split_ifs <;> grind
 
 @[simp]
-theorem blockDiagonal'_conjTranspose {α} [AddMonoid α] [StarAddMonoid α]
+theorem blockDiagonal'_conjTranspose {α} [AddMonoid α] [Star α] [StarAddMonoid α]
     (M : ∀ i, Matrix (m' i) (n' i) α) : (blockDiagonal' M)ᴴ = blockDiagonal' fun k => (M k)ᴴ := by
   simp only [conjTranspose, blockDiagonal'_transpose]
   exact blockDiagonal'_map _ star (star_zero α)
@@ -762,7 +762,7 @@ theorem blockDiag'_conjTranspose {α : Type*} [Star α]
 
 section Zero
 
-variable [Zero α] [Zero β]
+variable [Zero α]
 
 @[simp]
 theorem blockDiag'_zero : blockDiag' (0 : Matrix (Σ i, m' i) (Σ i, n' i) α) = 0 :=
@@ -858,7 +858,7 @@ end Matrix
 
 section Maps
 
-variable {R α β ι : Type*}
+variable {R α β : Type*}
 
 lemma Matrix.map_toSquareBlock
     (f : α → β) {M : Matrix m m α} {ι} {b : m → ι} {i : ι} :

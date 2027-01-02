@@ -282,7 +282,7 @@ alias setOf_isUnit_inter_mul_comm := setOfPred_isUnit_inter_mul_comm
 
 section Star
 
-variable [InvolutiveStar R] [StarRing A] [StarModule R A]
+variable [Star R] [InvolutiveStar R] [Star A] [StarRing A] [StarModule R A]
 
 theorem star_mem_resolventSet_iff {r : R} {a : A} :
     star r ∈ resolventSet R a ↔ r ∈ resolventSet R (star a) := by

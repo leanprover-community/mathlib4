@@ -30,19 +30,20 @@ namespace Algebra
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {A : Type z} {B : Type*} {a b : R} {n : ℕ}
+variable {R : Type u} {A : Type z}
 
 section aeval
 
-variable [CommSemiring R] [Semiring A] [Semiring B]
-variable [Algebra R A] [Algebra R B]
-variable {p q : R[X]} (x : A)
+variable [CommSemiring R] [Semiring A]
+variable [Algebra R A]
+variable {p : R[X]} (x : A)
 
 @[simp]
 theorem _root_.Polynomial.adjoin_X : R[(X : R[X])] = ⊤ := by
   refine top_unique fun p _hp => ?_
   set S := R[(X : R[X])]
-  rw [← sum_monomial_eq p]; simp only [← smul_X_eq_monomial]
+  rw [← p.sum_coeff_monomial]
+  simp only [← smul_X_eq_monomial]
   exact S.sum_mem fun n _hn => S.smul_mem (S.pow_mem (subset_adjoin rfl) _) _
 
 variable (R)

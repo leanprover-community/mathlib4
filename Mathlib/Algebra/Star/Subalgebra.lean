@@ -23,8 +23,9 @@ The centralizer of a \*-closed set is a \*-subalgebra.
 universe u v
 
 /-- A \*-subalgebra is a subalgebra of a \*-algebra which is closed under `*`. -/
-structure StarSubalgebra (R : Type u) (A : Type v) [CommSemiring R] [StarRing R] [Semiring A]
-    [StarRing A] [Algebra R A] [StarModule R A] : Type v extends Subalgebra R A where
+structure StarSubalgebra (R : Type u) (A : Type v) [CommSemiring R] [Star R] [StarRing R]
+    [Semiring A] [Star A] [StarRing A] [Algebra R A] [StarModule R A] :
+    Type v extends Subalgebra R A where
   /-- The `carrier` is closed under the `star` operation. -/
   star_mem' {a} : a ∈ carrier → star a ∈ carrier
 
@@ -34,10 +35,10 @@ namespace StarSubalgebra
 -/
 add_decl_doc StarSubalgebra.toSubalgebra
 
-variable {R A B C : Type*} [CommSemiring R] [StarRing R]
-variable [Semiring A] [StarRing A] [Algebra R A] [StarModule R A]
-variable [Semiring B] [StarRing B] [Algebra R B] [StarModule R B]
-variable [Semiring C] [StarRing C] [Algebra R C] [StarModule R C]
+variable {R A B C : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [Semiring A] [Star A] [StarRing A] [Algebra R A] [StarModule R A]
+variable [Semiring B] [Star B] [StarRing B] [Algebra R B] [StarModule R B]
+variable [Semiring C] [Star C] [StarRing C] [Algebra R C] [StarModule R C]
 
 instance setLike : SetLike (StarSubalgebra R A) A where
   coe S := S.carrier
@@ -84,14 +85,13 @@ instance smulMemClass : SMulMemClass (StarSubalgebra R A) R A where
   smul_mem {s} r a (ha : a ∈ s.toSubalgebra) :=
     (SMulMemClass.smul_mem r ha : r • a ∈ s.toSubalgebra)
 
-instance subringClass {R A} [CommRing R] [StarRing R] [Ring A] [StarRing A] [Algebra R A]
-    [StarModule R A] : SubringClass (StarSubalgebra R A) A where
+instance subringClass {R A} [CommRing R] [Star R] [StarRing R] [Ring A] [Star A] [StarRing A]
+    [Algebra R A] [StarModule R A] : SubringClass (StarSubalgebra R A) A where
   neg_mem {s a} ha := show -a ∈ s.toSubalgebra from neg_mem ha
 
 -- this uses the `Star` instance `s` inherits from `StarMemClass (StarSubalgebra R A) A`
 instance starRing (s : StarSubalgebra R A) : StarRing s :=
-  { StarMemClass.instStar s with
-    star_involutive := fun r => Subtype.ext (star_star (r : A))
+  { star_involutive := fun r => Subtype.ext (star_star (r : A))
     star_mul := fun r₁ r₂ => Subtype.ext (star_mul (r₁ : A) (r₂ : A))
     star_add := fun r₁ r₂ => Subtype.ext (star_add (r₁ : A) (r₂ : A)) }
 
@@ -342,11 +342,11 @@ namespace Subalgebra
 
 open scoped Pointwise
 
-variable {R A : Type*} [CommSemiring R] [StarRing R]
-variable [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
+variable {R A : Type*} [CommSemiring R] [Star R]
+variable [Semiring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A]
 
 /-- The pointwise `star` of a subalgebra is a subalgebra. -/
-instance involutiveStar : InvolutiveStar (Subalgebra R A) where
+instance instStar : Star (Subalgebra R A) where
   star S :=
     { carrier := star S.carrier
       mul_mem' := fun {x y} hx hy => by
@@ -360,6 +360,8 @@ instance involutiveStar : InvolutiveStar (Subalgebra R A) where
       algebraMap_mem' := fun r => by
         simpa only [Set.mem_star, Subalgebra.mem_carrier, ← algebraMap_star_comm] using
           S.algebraMap_mem (star r) }
+
+instance involutiveStar : InvolutiveStar (Subalgebra R A) where
   star_involutive S :=
     Subalgebra.ext fun x =>
       ⟨fun hx => star_star x ▸ hx, fun hx => ((star_star x).symm ▸ hx : star (star x) ∈ S)⟩
@@ -383,6 +385,8 @@ theorem star_adjoin_comm (s : Set A) : star (Algebra.adjoin R s) = Algebra.adjoi
   have : ∀ t : Set A, Algebra.adjoin R (star t) ≤ star (Algebra.adjoin R t) := fun _ =>
     Algebra.adjoin_le fun _ hx => Algebra.subset_adjoin hx
   le_antisymm (by simpa only [star_star] using Subalgebra.star_mono (this (star s))) (this s)
+
+variable [StarRing R]
 
 /-- The `StarSubalgebra` obtained from `S : Subalgebra R A` by taking the smallest subalgebra
 containing both `S` and `star S`. -/
@@ -423,8 +427,8 @@ namespace StarAlgebra
 open scoped Pointwise
 open StarSubalgebra
 
-variable {R A : Type*} [CommSemiring R] [StarRing R]
-variable [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
+variable {R A : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [Semiring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A]
 variable (R)
 
 /-- The minimal star subalgebra that contains `s`. -/
@@ -618,11 +622,11 @@ end StarAlgebra
 
 namespace StarSubalgebra
 
-variable {R A B : Type*} [CommSemiring R] [StarRing R]
+variable {R A B : Type*} [CommSemiring R] [Star R] [StarRing R]
 
-variable [Semiring A] [Algebra R A] [StarRing A] [StarModule R A]
+variable [Semiring A] [Algebra R A] [Star A] [StarRing A] [StarModule R A]
 
-variable [Semiring B] [Algebra R B] [StarRing B] [StarModule R B]
+variable [Semiring B] [Algebra R B] [Star B] [StarRing B] [StarModule R B]
 
 instance completeLattice : CompleteLattice (StarSubalgebra R A) where
   __ := GaloisInsertion.liftCompleteLattice StarAlgebra.gi
@@ -730,12 +734,12 @@ namespace StarAlgHom
 
 open StarSubalgebra StarAlgebra
 
-variable {F R A B : Type*} [CommSemiring R] [StarRing R]
-variable [Semiring A] [Algebra R A] [StarRing A]
-variable [Semiring B] [Algebra R B] [StarRing B]
+variable {F R A B : Type*} [CommSemiring R] [Star R] [StarRing R]
+variable [Semiring A] [Algebra R A] [Star A]
+variable [Semiring B] [Algebra R B] [Star B]
 
 section
-variable [StarModule R A]
+variable [StarRing A] [StarModule R A]
 
 theorem ext_adjoin {s : Set A} [FunLike F (adjoin R s) B]
     [AlgHomClass F R (adjoin R s) B] [StarHomClass F (adjoin R s) B] {f g : F}
@@ -777,7 +781,7 @@ theorem ext_of_adjoin_eq_top [FunLike F A B] [AlgHomClass F R A B] [StarHomClass
   DFunLike.ext f g fun _x ↦
     StarAlgHom.adjoin_le_equalizer (.ofClass f) (.ofClass g) hs <| h.symm ▸ trivial
 
-variable [StarModule R B]
+variable [StarRing B] [StarModule R B]
 
 theorem _root_.StarAlgebra.map_adjoin (f : A →⋆ₐ[R] B) (s : Set A) :
     map f (adjoin R s) = adjoin R (f '' s) :=
@@ -803,7 +807,7 @@ theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
 
 end
 
-variable [StarModule R B]
+variable [StarRing B] [StarModule R B]
 /-- Restriction of the codomain of a `StarAlgHom` to a star subalgebra containing the range. -/
 protected def codRestrict (f : A →⋆ₐ[R] B) (S : StarSubalgebra R B) (hf : ∀ x, f x ∈ S) :
     A →⋆ₐ[R] S where
@@ -892,8 +896,8 @@ end Unital
 
 end RestrictScalars
 
-variable {R A : Type*} [CommSemiring R] [StarRing R] [Semiring A] [StarRing A] [Algebra R A]
-  [StarModule R A]
+variable {R A : Type*} [CommSemiring R] [Star R] [StarRing R] [Semiring A] [Star A] [StarRing A]
+  [Algebra R A] [StarModule R A]
 
 /-- Turn a non-unital star subalgebra containing `1` into a `StarSubalgebra`. -/
 def NonUnitalStarSubalgebra.toStarSubalgebra (S : NonUnitalStarSubalgebra R A) (h1 : 1 ∈ S) :

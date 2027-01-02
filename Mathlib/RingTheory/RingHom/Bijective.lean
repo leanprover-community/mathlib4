@@ -22,8 +22,6 @@ the ring hom property.
 
 public section
 
-variable {R S : Type*} [CommRing R] [CommRing S]
-
 namespace RingHom.Bijective
 
 lemma containsIdentities : ContainsIdentities (fun f ↦ Function.Bijective f) :=

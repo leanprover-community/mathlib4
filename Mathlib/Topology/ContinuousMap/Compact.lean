@@ -493,7 +493,8 @@ Furthermore, if `X` is compact and `β` is a C⋆-ring, then `C(X, β)` is a C�
 section NormedSpace
 
 variable {X : Type*} {β : Type*}
-variable [TopologicalSpace X] [SeminormedAddCommGroup β] [StarAddMonoid β] [NormedStarGroup β]
+variable [TopologicalSpace X] [SeminormedAddCommGroup β] [Star β] [StarAddMonoid β]
+  [NormedStarGroup β]
 
 theorem _root_.BoundedContinuousFunction.mkOfCompact_star [CompactSpace X] (f : C(X, β)) :
     mkOfCompact (star f) = star (mkOfCompact f) :=
@@ -511,7 +512,7 @@ section CStarRing
 variable {X : Type*} {β : Type*}
 variable [TopologicalSpace X] [CompactSpace X]
 
-instance [NonUnitalNormedRing β] [StarRing β] [CStarRing β] : CStarRing C(X, β) where
+instance [NonUnitalNormedRing β] [Star β] [StarRing β] [CStarRing β] : CStarRing C(X, β) where
   norm_mul_self_le f := by
     rw [← sq, ← Real.le_sqrt (norm_nonneg _) (norm_nonneg _),
       ContinuousMap.norm_le _ (Real.sqrt_nonneg _)]

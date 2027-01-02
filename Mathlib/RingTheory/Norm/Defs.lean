@@ -39,7 +39,6 @@ universe u v w
 
 variable {R S : Type*} [CommRing R] [Ring S]
 variable [Algebra R S]
-variable {K : Type*} [Field K]
 variable {ι : Type w}
 
 open Module

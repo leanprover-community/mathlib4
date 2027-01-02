@@ -50,7 +50,7 @@ open Filter TopologicalSpace Function Set
 
 open ENNReal Topology
 
-variable {α β X ι : Type*} [Countable ι]
+variable {α β X : Type*}
 
 namespace MeasureTheory
 
@@ -499,8 +499,8 @@ protected theorem star {R : Type*} [MeasurableSpace α] [Star R] [TopologicalSpa
     [ContinuousStar R] (f : α → R) (hf : StronglyMeasurable f) : StronglyMeasurable (star f) :=
   ⟨fun n => star (hf.approx n), fun x => (hf.tendsto_approx x).star⟩
 
-protected theorem star_iff {R : Type*} [MeasurableSpace α] [InvolutiveStar R] [TopologicalSpace R]
-    [ContinuousStar R] {f : α → R} :
+protected theorem star_iff {R : Type*} [MeasurableSpace α] [Star R] [InvolutiveStar R]
+    [TopologicalSpace R] [ContinuousStar R] {f : α → R} :
     StronglyMeasurable (star f) ↔ StronglyMeasurable f :=
   ⟨fun h ↦ by simpa using h.star, fun h ↦ h.star⟩
 

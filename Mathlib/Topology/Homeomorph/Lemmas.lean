@@ -23,11 +23,11 @@ assert_not_exists Module MonoidWithZero
 
 open Filter Function Set Topology
 
-variable {X Y W Z : Type*}
+variable {X Y Z : Type*}
 
 section
 
-variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace W] [TopologicalSpace Z]
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 namespace Homeomorph
 
@@ -179,7 +179,7 @@ def setCongr {s t : Set X} (h : s = t) : s ≃ₜ t where
 
 section prod
 
-variable (X Y W Z)
+variable (X Y)
 
 /-- `X × {*}` is homeomorphic to `X`. -/
 @[simps! symm_apply_snd]

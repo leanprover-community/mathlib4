@@ -76,7 +76,7 @@ theorem hasTrivialRadical_of_isIrreducible_of_isFaithful
   suffices t = 0 by simp [← toEnd_eq_zero_iff (R := k) (L := L) (M := M), ← ht, this]
   simpa [this, ← ht] using h
 
-variable {k L M}
+variable {L M}
 variable {R : Type*} [CommRing R] [LieAlgebra R L] [Module R M] [LieModule R L M]
 
 open LinearMap in

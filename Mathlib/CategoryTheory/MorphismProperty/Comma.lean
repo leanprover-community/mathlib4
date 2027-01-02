@@ -611,7 +611,6 @@ lemma Arrow.w {A B : P.Arrow Q W} (f : A ⟶ B) :
 section
 
 variable {P' Q' W' : MorphismProperty T} [Q'.IsMultiplicative] [W'.IsMultiplicative]
-    (hPP' : P ≤ P') (hQQ' : Q ≤ Q')
 
 /-- The natural inclusion induced by implications of morphism properties. -/
 abbrev Arrow.changeProp (hPP' : P ≤ P') (hQQ' : Q ≤ Q') (hWW' : W ≤ W') :
@@ -703,7 +702,7 @@ lemma Over.w {A B : P.Over Q X} (f : A ⟶ B) :
 
 section
 
-variable {P' Q' : MorphismProperty T} [Q'.IsMultiplicative] (hPP' : P ≤ P') (hQQ' : Q ≤ Q')
+variable {P' Q' : MorphismProperty T} [Q'.IsMultiplicative]
 
 variable (X) in
 /-- The natural inclusion induced by implications of morphism properties. -/

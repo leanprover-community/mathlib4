@@ -30,7 +30,7 @@ assert_not_exists Ring
 
 open Function
 
-variable {ι α β M N G k : Type*}
+variable {ι α β M N : Type*}
 
 namespace Finset
 

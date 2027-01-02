@@ -58,7 +58,7 @@ lemma _root_.IsUnit.isStrictlyPositive [LE A] [Monoid A] [Zero A]
     {a : A} (ha : IsUnit a) (ha₀ : 0 ≤ a) : IsStrictlyPositive a := iff_of_unital.mpr ⟨ha₀, ha⟩
 
 @[grind →]
-lemma isSelfAdjoint [Semiring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] {a : A}
+lemma isSelfAdjoint [Semiring A] [PartialOrder A] [Star A] [StarRing A] [StarOrderedRing A] {a : A}
     (ha : IsStrictlyPositive a) : IsSelfAdjoint a := ha.nonneg.isSelfAdjoint
 
 @[simp, grind .]
@@ -82,7 +82,7 @@ protected lemma of_subsingleton [PartialOrder A] [Monoid A] [Zero A] [Subsinglet
 end basic
 
 section StarOrderedRing
-variable [Semiring A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+variable [Semiring A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
 
 lemma _root_.IsUnit.isStrictlyPositive_star_right_conjugate_iff {u a : A} (hu : IsUnit u) :
     IsStrictlyPositive (u * a * star u) ↔ IsStrictlyPositive a := by
