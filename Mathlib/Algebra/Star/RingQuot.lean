@@ -22,7 +22,7 @@ variable {R : Type u} [Semiring R] (r : R → R → Prop)
 
 section StarRing
 
-variable [StarRing R]
+variable [Star R] [StarRing R]
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 theorem Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
@@ -42,20 +42,27 @@ private def star' (hr : ∀ a b, r a b → r (star a) (star b)) : RingQuot r →
 private theorem star'_quot (hr : ∀ a b, r a b → r (star a) (star b)) {a} :
     (star' r hr ⟨Quot.mk _ a⟩ : RingQuot r) = ⟨Quot.mk _ (star a)⟩ := rfl
 
-/-- Transfer a `StarRing` instance through a quotient, if the quotient is invariant to `star` -/
+/-- Transfer a `Star` instance through a quotient, if the quotient is invariant to `star` -/
 @[instance_reducible]
-def starRing {R : Type u} [Semiring R] [StarRing R] (r : R → R → Prop)
-    (hr : ∀ a b, r a b → r (star a) (star b)) : StarRing (RingQuot r) where
+protected def star {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
+    (hr : ∀ a b, r a b → r (star a) (star b)) : Star (RingQuot r) where
   star := star' r hr
-  star_involutive := by
-    rintro ⟨⟨⟩⟩
-    simp [star'_quot]
-  star_mul := by
-    rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp [star'_quot, mul_quot, star_mul]
-  star_add := by
-    rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp [star'_quot, add_quot, star_add]
+
+/-- Transfer a `StarRing` instance through a quotient, if the quotient is invariant to `star` -/
+protected lemma starRing {R : Type u} [Semiring R] [Star R] [StarRing R] (r : R → R → Prop)
+    (hr : ∀ a b, r a b → r (star a) (star b)) :
+    letI := RingQuot.star r hr
+    StarRing (RingQuot r) :=
+  letI := RingQuot.star r hr
+  { star_involutive := by
+      rintro ⟨⟨⟩⟩
+      simp [star, star'_quot]
+    star_mul := by
+      rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
+      simp [star, star'_quot, mul_quot, star_mul]
+    star_add := by
+      rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
+      simp [star, star'_quot, add_quot, star_add] }
 
 end StarRing
 

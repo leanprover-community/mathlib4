@@ -17,7 +17,7 @@ public import Mathlib.Topology.Algebra.Star
 
 public section
 
-variable {R : Type*} [Monoid R] [StarMul R] [TopologicalSpace R]
+variable {R : Type*} [Monoid R] [Star R] [StarMul R] [TopologicalSpace R]
 
 instance [ContinuousStar R] : ContinuousStar (unitary R) where
   continuous_star := continuous_induced_rng.mpr continuous_subtypeVal.star

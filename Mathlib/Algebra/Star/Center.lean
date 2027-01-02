@@ -14,7 +14,7 @@ public section
 
 open scoped Pointwise
 
-variable {R : Type*} [Mul R] [StarMul R] {a : R} {s : Set R}
+variable {R : Type*} [Mul R] [Star R] [StarMul R] {a : R} {s : Set R}
 
 theorem Set.star_mem_center (ha : a ∈ Set.center R) : star a ∈ Set.center R where
   comm := by simpa only [star_mul, star_star] using! fun g =>

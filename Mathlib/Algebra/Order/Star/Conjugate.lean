@@ -39,7 +39,8 @@ namespace StarOrderedRing
 
 section NonUnital
 
-variable {R : Type*} [NonUnitalSemiring R] [StarRing R] [PartialOrder R] [StarOrderedRing R]
+variable {R : Type*} [NonUnitalSemiring R] [Star R] [StarRing R] [PartialOrder R]
+  [StarOrderedRing R]
 
 /-- The map `x ↦ r * x * star r` as an order homomorphism in a star-ordered ring. -/
 @[simps]
@@ -61,7 +62,7 @@ end NonUnital
 
 section Unital
 
-variable {R : Type*} [Semiring R] [StarRing R] [PartialOrder R] [StarOrderedRing R]
+variable {R : Type*} [Semiring R] [Star R] [StarRing R] [PartialOrder R] [StarOrderedRing R]
 
 @[simp]
 lemma conjOrderHom_one : conjOrderHom (1 : R) = .id := by ext; simp
@@ -128,8 +129,8 @@ end Unital
 
 section PositiveLinearMap
 
-variable (S : Type*) {R : Type*} [Semiring S] [NonUnitalSemiring R] [StarRing R] [PartialOrder R]
-  [StarOrderedRing R] [Module S R] [SMulCommClass S R R] [IsScalarTower S R R]
+variable (S : Type*) {R : Type*} [Semiring S] [NonUnitalSemiring R] [Star R] [StarRing R]
+  [PartialOrder R] [StarOrderedRing R] [Module S R] [SMulCommClass S R R] [IsScalarTower S R R]
 
 /-- The map `x ↦ r * x * star r` as a positive linear map in a star-ordered ring. -/
 @[simps! toLinearMap apply]

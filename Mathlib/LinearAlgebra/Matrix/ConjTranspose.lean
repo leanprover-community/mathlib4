@@ -46,8 +46,7 @@ scoped postfix:1024 "ᴴ" => Matrix.conjTranspose
 
 @[simp]
 lemma conjTranspose_single [DecidableEq n] [DecidableEq m] [AddMonoid α]
-    [StarAddMonoid α] (i : m) (j : n) (a : α) :
-    (single i j a)ᴴ = single j i (star a) := by
+    [Star α] [StarAddMonoid α] (i : m) (j : n) (a : α) : (single i j a)ᴴ = single j i (star a) := by
   change (single i j a).transpose.map starAddEquiv = single j i (star a)
   simp
 
@@ -56,12 +55,12 @@ section Diagonal
 variable [DecidableEq n]
 
 @[simp]
-theorem diagonal_conjTranspose [AddMonoid α] [StarAddMonoid α] (v : n → α) :
+theorem diagonal_conjTranspose [AddMonoid α] [Star α] [StarAddMonoid α] (v : n → α) :
     (diagonal v)ᴴ = diagonal (star v) := by
   rw [conjTranspose, diagonal_transpose, diagonal_map (star_zero _)]
   rfl
 
-theorem map_diagonal_star [AddMonoid α] [StarAddMonoid α] (x : n → α) :
+theorem map_diagonal_star [AddMonoid α] [Star α] [StarAddMonoid α] (x : n → α) :
     (diagonal x).map star = diagonal (star x) := diagonal_map (star_zero _)
 
 end Diagonal
@@ -83,7 +82,7 @@ variable [Fintype m]
 
 section StarRing
 
-variable [NonUnitalSemiring α] [StarRing α] (v w : m → α)
+variable [NonUnitalSemiring α] [Star α] [StarRing α] (v w : m → α)
 
 theorem star_dotProduct_star : star v ⬝ᵥ star w = star (w ⬝ᵥ v) := by simp [dotProduct]
 
@@ -99,31 +98,31 @@ section NonUnitalSemiring
 
 variable [NonUnitalSemiring α]
 
-theorem star_mulVec [Fintype n] [StarRing α] (M : Matrix m n α) (v : n → α) :
+theorem star_mulVec [Fintype n] [Star α] [StarRing α] (M : Matrix m n α) (v : n → α) :
     star (M *ᵥ v) = star v ᵥ* Mᴴ :=
   funext fun _ => (star_dotProduct_star _ _).symm
 
-theorem star_vecMul [Fintype m] [StarRing α] (M : Matrix m n α) (v : m → α) :
+theorem star_vecMul [Fintype m] [Star α] [StarRing α] (M : Matrix m n α) (v : m → α) :
     star (v ᵥ* M) = Mᴴ *ᵥ star v :=
   funext fun _ => (star_dotProduct_star _ _).symm
 
-theorem mulVec_conjTranspose [Fintype m] [StarRing α] (A : Matrix m n α) (x : m → α) :
+theorem mulVec_conjTranspose [Fintype m] [Star α] [StarRing α] (A : Matrix m n α) (x : m → α) :
     Aᴴ *ᵥ x = star (star x ᵥ* A) :=
   funext fun _ => star_dotProduct _ _
 
-theorem vecMul_conjTranspose [Fintype n] [StarRing α] (A : Matrix m n α) (x : n → α) :
+theorem vecMul_conjTranspose [Fintype n] [Star α] [StarRing α] (A : Matrix m n α) (x : n → α) :
     x ᵥ* Aᴴ = star (A *ᵥ star x) :=
   funext fun _ => dotProduct_star _ _
 
 end NonUnitalSemiring
 
 @[simp]
-theorem conjTranspose_vecMulVec [Mul α] [StarMul α] (w : m → α) (v : n → α) :
+theorem conjTranspose_vecMulVec [Mul α] [Star α] [StarMul α] (w : m → α) (v : n → α) :
     (vecMulVec w v)ᴴ = vecMulVec (star v) (star w) :=
   ext fun _ _ => star_mul _ _
 
-@[simp] theorem map_vecMulVec_star [Mul α] [StarMul α] (w : m → α) (v : n → α) :
-    (vecMulVec w v).map star = (vecMulVec (star v) (star w))ᵀ := by
+@[simp] theorem map_vecMulVec_star [Mul α] [Star α] [StarMul α] (w : m → α)
+    (v : n → α) : (vecMulVec w v).map star = (vecMulVec (star v) (star w))ᵀ := by
   rw [← conjTranspose_vecMulVec]; rfl
 
 section ConjTranspose
@@ -138,11 +137,11 @@ theorem conjTranspose_apply [Star α] (M : Matrix m n α) (i j) :
   rfl
 
 @[simp]
-theorem conjTranspose_conjTranspose [InvolutiveStar α] (M : Matrix m n α) : Mᴴᴴ = M :=
+theorem conjTranspose_conjTranspose [Star α] [InvolutiveStar α] (M : Matrix m n α) : Mᴴᴴ = M :=
   Matrix.ext <| by simp
 
 variable (n α) in
-theorem conjTranspose_involutive [InvolutiveStar α] :
+theorem conjTranspose_involutive [Star α] [InvolutiveStar α] :
     (conjTranspose : Matrix n n α → Matrix n n α).Involutive :=
   conjTranspose_conjTranspose
 
@@ -158,111 +157,111 @@ theorem conjTranspose_transpose_eq_transpose_conjTranspose [Star α] (M : Matrix
     Mᵀᴴ = Mᴴᵀ :=
   rfl
 
-theorem conjTranspose_injective [InvolutiveStar α] :
+theorem conjTranspose_injective [Star α] [InvolutiveStar α] :
     Function.Injective (conjTranspose : Matrix m n α → Matrix n m α) :=
   (map_injective star_injective).comp transpose_injective
 
-@[simp] theorem conjTranspose_inj [InvolutiveStar α] {A B : Matrix m n α} : Aᴴ = Bᴴ ↔ A = B :=
+@[simp] theorem conjTranspose_inj [Star α] [InvolutiveStar α] {A B : Matrix m n α} :
+    Aᴴ = Bᴴ ↔ A = B :=
   conjTranspose_injective.eq_iff
 
 @[simp]
-theorem conjTranspose_eq_diagonal [DecidableEq n] [AddMonoid α] [StarAddMonoid α]
+theorem conjTranspose_eq_diagonal [DecidableEq n] [AddMonoid α] [Star α] [StarAddMonoid α]
     {M : Matrix n n α} {v : n → α} :
     Mᴴ = diagonal v ↔ M = diagonal (star v) :=
   (conjTranspose_involutive n α).eq_iff.trans <| by rw [diagonal_conjTranspose]
 
-@[simp] theorem map_star_eq_diagonal [DecidableEq n] [AddMonoid α] [StarAddMonoid α]
+@[simp] theorem map_star_eq_diagonal [DecidableEq n] [AddMonoid α] [Star α] [StarAddMonoid α]
     {M : Matrix n n α} {v : n → α} : M.map star = diagonal v ↔ M = diagonal (star v) :=
   map_involutive star_involutive |>.eq_iff.trans <| by rw [map_diagonal_star]
 
 @[simp]
-theorem conjTranspose_zero [AddMonoid α] [StarAddMonoid α] : (0 : Matrix m n α)ᴴ = 0 :=
+theorem conjTranspose_zero [AddMonoid α] [Star α] [StarAddMonoid α] : (0 : Matrix m n α)ᴴ = 0 :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_eq_zero [AddMonoid α] [StarAddMonoid α] {M : Matrix m n α} :
+theorem conjTranspose_eq_zero [AddMonoid α] [Star α] [StarAddMonoid α] {M : Matrix m n α} :
     Mᴴ = 0 ↔ M = 0 := by
   rw [← conjTranspose_inj (A := M), conjTranspose_zero]
 
-@[simp] theorem map_star_eq_zero [AddMonoid α] [StarAddMonoid α] {M : Matrix m n α} :
+@[simp] theorem map_star_eq_zero [AddMonoid α] [Star α] [StarAddMonoid α] {M : Matrix m n α} :
     M.map star = 0 ↔ M = 0 := by simp [← ext_iff]
 
 @[simp]
-theorem conjTranspose_one [DecidableEq n] [NonAssocSemiring α] [StarRing α] :
+theorem conjTranspose_one [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α] :
     (1 : Matrix n n α)ᴴ = 1 := by
   simp [conjTranspose]
 
 @[simp]
-theorem conjTranspose_eq_one [DecidableEq n] [NonAssocSemiring α] [StarRing α] {M : Matrix n n α} :
-    Mᴴ = 1 ↔ M = 1 :=
+theorem conjTranspose_eq_one [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α]
+    {M : Matrix n n α} : Mᴴ = 1 ↔ M = 1 :=
   (conjTranspose_involutive n α).eq_iff.trans <| by rw [conjTranspose_one]
 
-@[simp] theorem map_star_eq_one [DecidableEq n] [NonAssocSemiring α] [StarRing α]
+@[simp] theorem map_star_eq_one [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α]
     {M : Matrix n n α} : M.map star = 1 ↔ M = 1 :=
   map_involutive star_involutive |>.eq_iff.trans <| by simp
 
 @[simp]
-theorem conjTranspose_natCast [DecidableEq n] [NonAssocSemiring α] [StarRing α] (d : ℕ) :
+theorem conjTranspose_natCast [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α] (d : ℕ) :
     (d : Matrix n n α)ᴴ = d := by
   simp [conjTranspose, Matrix.map_natCast, diagonal_natCast]
 
 @[simp]
-theorem map_natCast_star [DecidableEq n] [NonAssocSemiring α] [StarRing α] (d : ℕ) :
+theorem map_natCast_star [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α] (d : ℕ) :
     (d : Matrix n n α).map star = d := by simp [Matrix.map_natCast, diagonal_natCast]
 
 @[simp]
-theorem conjTranspose_eq_natCast [DecidableEq n] [NonAssocSemiring α] [StarRing α]
+theorem conjTranspose_eq_natCast [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α]
     {M : Matrix n n α} {d : ℕ} :
     Mᴴ = d ↔ M = d :=
   (conjTranspose_involutive n α).eq_iff.trans <| by rw [conjTranspose_natCast]
 
-@[simp] theorem map_star_eq_natCast [DecidableEq n] [NonAssocSemiring α] [StarRing α]
+@[simp] theorem map_star_eq_natCast [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α]
     {M : Matrix n n α} {d : ℕ} : M.map star = d ↔ M = d :=
   (map_involutive star_involutive).eq_iff.trans <| by rw [map_natCast_star]
 
 @[simp]
-theorem conjTranspose_ofNat [DecidableEq n] [NonAssocSemiring α] [StarRing α] (d : ℕ)
+theorem conjTranspose_ofNat [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α] (d : ℕ)
     [d.AtLeastTwo] : (ofNat(d) : Matrix n n α)ᴴ = OfNat.ofNat d :=
   conjTranspose_natCast _
 
-@[simp] theorem map_ofNat_star [DecidableEq n] [NonAssocSemiring α] [StarRing α] (d : ℕ)
+@[simp] theorem map_ofNat_star [DecidableEq n] [NonAssocSemiring α] [Star α] [StarRing α] (d : ℕ)
     [d.AtLeastTwo] : (ofNat(d) : Matrix n n α).map star = OfNat.ofNat d := map_natCast_star _
 
 @[simp]
-theorem conjTranspose_eq_ofNat [DecidableEq n] [Semiring α] [StarRing α]
-    {M : Matrix n n α} {d : ℕ} [d.AtLeastTwo] :
-    Mᴴ = ofNat(d) ↔ M = OfNat.ofNat d :=
+theorem conjTranspose_eq_ofNat [DecidableEq n] [Semiring α] [Star α] [StarRing α] {M : Matrix n n α}
+    {d : ℕ} [d.AtLeastTwo] : Mᴴ = ofNat(d) ↔ M = OfNat.ofNat d :=
   conjTranspose_eq_natCast
 
-@[simp] theorem map_star_eq_ofNat [DecidableEq n] [Semiring α] [StarRing α] {M : Matrix n n α}
-    {d : ℕ} [d.AtLeastTwo] : M.map star = ofNat(d) ↔ M = OfNat.ofNat d := map_star_eq_natCast
+@[simp] theorem map_star_eq_ofNat [DecidableEq n] [Semiring α] [Star α] [StarRing α]
+    {M : Matrix n n α} {d : ℕ} [d.AtLeastTwo] :
+    M.map star = ofNat(d) ↔ M = OfNat.ofNat d := map_star_eq_natCast
 
 @[simp]
-theorem conjTranspose_intCast [DecidableEq n] [Ring α] [StarRing α] (d : ℤ) :
+theorem conjTranspose_intCast [DecidableEq n] [Ring α] [Star α] [StarRing α] (d : ℤ) :
     (d : Matrix n n α)ᴴ = d := by
   simp [conjTranspose, Matrix.map_intCast, diagonal_intCast]
 
-@[simp] theorem map_intCast_star [DecidableEq n] [Ring α] [StarRing α] (d : ℤ) :
+@[simp] theorem map_intCast_star [DecidableEq n] [Ring α] [Star α] [StarRing α] (d : ℤ) :
     (d : Matrix n n α).map star = d := by simp [Matrix.map_intCast, diagonal_intCast]
 
 @[simp]
-theorem conjTranspose_eq_intCast [DecidableEq n] [Ring α] [StarRing α]
-    {M : Matrix n n α} {d : ℤ} :
-    Mᴴ = d ↔ M = d :=
+theorem conjTranspose_eq_intCast [DecidableEq n] [Ring α] [Star α] [StarRing α] {M : Matrix n n α}
+    {d : ℤ} : Mᴴ = d ↔ M = d :=
   (conjTranspose_involutive n α).eq_iff.trans <|
     by rw [conjTranspose_intCast]
 
-@[simp] theorem map_star_eq_intCast [DecidableEq n] [Ring α] [StarRing α]
+@[simp] theorem map_star_eq_intCast [DecidableEq n] [Ring α] [Star α] [StarRing α]
     {M : Matrix n n α} {d : ℤ} : M.map star = d ↔ M = d :=
   (map_involutive star_involutive).eq_iff.trans <| by rw [map_intCast_star]
 
 @[simp]
-theorem conjTranspose_add [AddMonoid α] [StarAddMonoid α] (M N : Matrix m n α) :
+theorem conjTranspose_add [AddMonoid α] [Star α] [StarAddMonoid α] (M N : Matrix m n α) :
     (M + N)ᴴ = Mᴴ + Nᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_sub [AddGroup α] [StarAddMonoid α] (M N : Matrix m n α) :
+theorem conjTranspose_sub [AddGroup α] [Star α] [StarAddMonoid α] (M N : Matrix m n α) :
     (M - N)ᴴ = Mᴴ - Nᴴ :=
   Matrix.ext <| by simp
 
@@ -289,66 +288,67 @@ theorem conjTranspose_smul_non_comm [Star R] [Star α] [SMul R α] [SMul Rᵐᵒ
     (c • M)ᴴ = MulOpposite.op (star c) • Mᴴ :=
   Matrix.ext <| by simp [h]
 
-theorem conjTranspose_smul_self [Mul α] [StarMul α] (c : α) (M : Matrix m n α) :
+theorem conjTranspose_smul_self [Mul α] [Star α] [StarMul α] (c : α) (M : Matrix m n α) :
     (c • M)ᴴ = MulOpposite.op (star c) • Mᴴ :=
   conjTranspose_smul_non_comm c M star_mul
 
-theorem conjTranspose_nsmul [AddMonoid α] [StarAddMonoid α] (c : ℕ) (M : Matrix m n α) :
+theorem conjTranspose_nsmul [AddMonoid α] [Star α] [StarAddMonoid α] (c : ℕ) (M : Matrix m n α) :
     (c • M)ᴴ = c • Mᴴ := by
   simp
 
-theorem conjTranspose_zsmul [AddGroup α] [StarAddMonoid α] (c : ℤ) (M : Matrix m n α) :
+theorem conjTranspose_zsmul [AddGroup α] [Star α] [StarAddMonoid α] (c : ℤ) (M : Matrix m n α) :
     (c • M)ᴴ = c • Mᴴ := by
   simp
 
 @[simp]
-theorem conjTranspose_natCast_smul [Semiring R] [AddCommMonoid α] [StarAddMonoid α] [Module R α]
-    (c : ℕ) (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
+theorem conjTranspose_natCast_smul [Semiring R] [AddCommMonoid α] [Star α] [StarAddMonoid α]
+    [Module R α] (c : ℕ) (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_ofNat_smul [Semiring R] [AddCommMonoid α] [StarAddMonoid α] [Module R α]
-    (c : ℕ) [c.AtLeastTwo] (M : Matrix m n α) :
+theorem conjTranspose_ofNat_smul [Semiring R] [AddCommMonoid α] [Star α] [StarAddMonoid α]
+    [Module R α] (c : ℕ) [c.AtLeastTwo] (M : Matrix m n α) :
     ((ofNat(c) : R) • M)ᴴ = (OfNat.ofNat c : R) • Mᴴ :=
   conjTranspose_natCast_smul c M
 
 @[simp]
-theorem conjTranspose_intCast_smul [Ring R] [AddCommGroup α] [StarAddMonoid α] [Module R α] (c : ℤ)
-    (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
+theorem conjTranspose_intCast_smul [Ring R] [AddCommGroup α] [Star α] [StarAddMonoid α] [Module R α]
+    (c : ℤ) (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_inv_natCast_smul [DivisionSemiring R] [AddCommMonoid α] [StarAddMonoid α]
-    [Module R α] (c : ℕ) (M : Matrix m n α) : ((c : R)⁻¹ • M)ᴴ = (c : R)⁻¹ • Mᴴ :=
+theorem conjTranspose_inv_natCast_smul [DivisionSemiring R] [AddCommMonoid α] [Star α]
+    [StarAddMonoid α] [Module R α] (c : ℕ) (M : Matrix m n α) : ((c : R)⁻¹ • M)ᴴ = (c : R)⁻¹ • Mᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_inv_ofNat_smul [DivisionSemiring R] [AddCommMonoid α] [StarAddMonoid α]
-    [Module R α] (c : ℕ) [c.AtLeastTwo] (M : Matrix m n α) :
+theorem conjTranspose_inv_ofNat_smul [DivisionSemiring R] [AddCommMonoid α] [Star α]
+    [StarAddMonoid α] [Module R α] (c : ℕ) [c.AtLeastTwo] (M : Matrix m n α) :
     ((ofNat(c) : R)⁻¹ • M)ᴴ = (OfNat.ofNat c : R)⁻¹ • Mᴴ :=
   conjTranspose_inv_natCast_smul c M
 
 @[simp]
-theorem conjTranspose_inv_intCast_smul [DivisionRing R] [AddCommGroup α] [StarAddMonoid α]
+theorem conjTranspose_inv_intCast_smul [DivisionRing R] [AddCommGroup α] [Star α] [StarAddMonoid α]
     [Module R α] (c : ℤ) (M : Matrix m n α) : ((c : R)⁻¹ • M)ᴴ = (c : R)⁻¹ • Mᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_ratCast_smul [DivisionRing R] [AddCommGroup α] [StarAddMonoid α] [Module R α]
-    (c : ℚ) (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
+theorem conjTranspose_ratCast_smul [DivisionRing R] [AddCommGroup α] [Star α] [StarAddMonoid α]
+    [Module R α] (c : ℚ) (M : Matrix m n α) : ((c : R) • M)ᴴ = (c : R) • Mᴴ :=
   Matrix.ext <| by simp
 
-theorem conjTranspose_rat_smul [AddCommGroup α] [StarAddMonoid α] [Module ℚ α] (c : ℚ)
+theorem conjTranspose_rat_smul [AddCommGroup α] [Star α] [StarAddMonoid α] [Module ℚ α] (c : ℚ)
     (M : Matrix m n α) : (c • M)ᴴ = c • Mᴴ :=
   Matrix.ext <| by simp
 
 @[simp]
-theorem conjTranspose_mul [Fintype n] [NonUnitalNonAssocSemiring α] [StarRing α] (M : Matrix m n α)
-    (N : Matrix n l α) : (M * N)ᴴ = Nᴴ * Mᴴ :=
+theorem conjTranspose_mul [Fintype n] [NonUnitalNonAssocSemiring α] [Star α] [StarRing α]
+    (M : Matrix m n α) (N : Matrix n l α) : (M * N)ᴴ = Nᴴ * Mᴴ :=
   Matrix.ext <| by simp [Matrix.mul_apply]
 
 @[simp]
-theorem conjTranspose_neg [AddGroup α] [StarAddMonoid α] (M : Matrix m n α) : (-M)ᴴ = -Mᴴ :=
+theorem conjTranspose_neg [AddGroup α] [Star α] [StarAddMonoid α] (M : Matrix m n α) :
+    (-M)ᴴ = -Mᴴ :=
   Matrix.ext <| by simp
 
 theorem conjTranspose_map [Star α] [Star β] {A : Matrix m n α} (f : α → β)
@@ -364,7 +364,8 @@ variable (m n α)
 
 /-- `Matrix.conjTranspose` as an `AddEquiv` -/
 @[simps apply]
-def conjTransposeAddEquiv [AddMonoid α] [StarAddMonoid α] : Matrix m n α ≃+ Matrix n m α where
+def conjTransposeAddEquiv [AddMonoid α] [Star α] [StarAddMonoid α] :
+    Matrix m n α ≃+ Matrix n m α where
   toFun := conjTranspose
   invFun := conjTranspose
   left_inv := conjTranspose_conjTranspose
@@ -372,21 +373,21 @@ def conjTransposeAddEquiv [AddMonoid α] [StarAddMonoid α] : Matrix m n α ≃+
   map_add' := conjTranspose_add
 
 @[simp]
-theorem conjTransposeAddEquiv_symm [AddMonoid α] [StarAddMonoid α] :
+theorem conjTransposeAddEquiv_symm [AddMonoid α] [Star α] [StarAddMonoid α] :
     (conjTransposeAddEquiv m n α).symm = conjTransposeAddEquiv n m α :=
   rfl
 
 variable {m n α}
 
-theorem conjTranspose_list_sum [AddMonoid α] [StarAddMonoid α] (l : List (Matrix m n α)) :
+theorem conjTranspose_list_sum [AddMonoid α] [Star α] [StarAddMonoid α] (l : List (Matrix m n α)) :
     l.sumᴴ = (l.map conjTranspose).sum :=
   map_list_sum (conjTransposeAddEquiv m n α) l
 
-theorem conjTranspose_multiset_sum [AddCommMonoid α] [StarAddMonoid α]
+theorem conjTranspose_multiset_sum [AddCommMonoid α] [Star α] [StarAddMonoid α]
     (s : Multiset (Matrix m n α)) : s.sumᴴ = (s.map conjTranspose).sum :=
   (conjTransposeAddEquiv m n α).toAddMonoidHom.map_multiset_sum s
 
-theorem conjTranspose_sum [AddCommMonoid α] [StarAddMonoid α] {ι : Type*} (s : Finset ι)
+theorem conjTranspose_sum [AddCommMonoid α] [Star α] [StarAddMonoid α] {ι : Type*} (s : Finset ι)
     (M : ι → Matrix m n α) : (∑ i ∈ s, M i)ᴴ = ∑ i ∈ s, (M i)ᴴ :=
   map_sum (conjTransposeAddEquiv m n α) _ s
 
@@ -394,14 +395,14 @@ variable (m n R α)
 
 /-- `Matrix.conjTranspose` as a `LinearMap` -/
 @[simps apply]
-def conjTransposeLinearEquiv [CommSemiring R] [StarRing R] [AddCommMonoid α] [StarAddMonoid α]
-    [Module R α] [StarModule R α] : Matrix m n α ≃ₗ⋆[R] Matrix n m α where
+def conjTransposeLinearEquiv [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid α] [Star α]
+    [StarAddMonoid α] [Module R α] [StarModule R α] : Matrix m n α ≃ₗ⋆[R] Matrix n m α where
   __ := conjTransposeAddEquiv m n α
   map_smul' := conjTranspose_smul
 
 @[simp]
-theorem conjTransposeLinearEquiv_symm [CommSemiring R] [StarRing R] [AddCommMonoid α]
-    [StarAddMonoid α] [Module R α] [StarModule R α] :
+theorem conjTransposeLinearEquiv_symm [CommSemiring R] [Star R] [StarRing R] [AddCommMonoid α]
+    [Star α] [StarAddMonoid α] [Module R α] [StarModule R α] :
     (conjTransposeLinearEquiv m n R α).symm = conjTransposeLinearEquiv n m R α :=
   rfl
 
@@ -420,18 +421,19 @@ theorem star_eq_conjTranspose [Star α] (M : Matrix m m α) : star M = Mᴴ :=
 theorem star_apply [Star α] (M : Matrix n n α) (i j) : (star M) i j = star (M j i) :=
   rfl
 
-instance [InvolutiveStar α] : InvolutiveStar (Matrix n n α) where
+instance [Star α] [InvolutiveStar α] : InvolutiveStar (Matrix n n α) where
   star_involutive := conjTranspose_conjTranspose
 
 /-- When `α` is a \*-additive monoid, `Matrix.star` is also a \*-additive monoid. -/
-instance [AddMonoid α] [StarAddMonoid α] : StarAddMonoid (Matrix n n α) where
+instance [AddMonoid α] [Star α] [StarAddMonoid α] : StarAddMonoid (Matrix n n α) where
   star_add := conjTranspose_add
 
 instance [Star α] [Star β] [SMul α β] [StarModule α β] : StarModule α (Matrix n n β) where
   star_smul := conjTranspose_smul
 
 /-- When `α` is a \*-(semi)ring, `Matrix.star` is also a \*-(semi)ring. -/
-instance [Fintype n] [NonUnitalNonAssocSemiring α] [StarRing α] : StarRing (Matrix n n α) where
+instance [Fintype n] [NonUnitalNonAssocSemiring α] [Star α] [StarRing α] :
+    StarRing (Matrix n n α) where
   star_add := conjTranspose_add
   star_mul := conjTranspose_mul
 
@@ -449,18 +451,18 @@ theorem conjTranspose_reindex [Star α] (eₘ : m ≃ l) (eₙ : n ≃ o) (M : M
 variable (m α) in
 /-- `Matrix.conjTranspose` as a `StarRingEquiv` to the opposite ring -/
 @[simps!]
-def conjTransposeRingEquiv [NonUnitalNonAssocSemiring α] [StarRing α] [Fintype m] :
+def conjTransposeRingEquiv [NonUnitalNonAssocSemiring α] [Star α] [StarRing α] [Fintype m] :
     Matrix m m α ≃⋆+* (Matrix m m α)ᵐᵒᵖ where
   __ := (conjTransposeAddEquiv m m α).trans MulOpposite.opAddEquiv
   map_mul' M N := (congrArg MulOpposite.op <| conjTranspose_mul M N).trans <| MulOpposite.op_mul ..
   map_star' _ := rfl
 
 @[simp]
-theorem conjTranspose_pow [Semiring α] [StarRing α] [Fintype m] [DecidableEq m] (M : Matrix m m α)
-    (k : ℕ) : (M ^ k)ᴴ = Mᴴ ^ k :=
+theorem conjTranspose_pow [Semiring α] [Star α] [StarRing α] [Fintype m] [DecidableEq m]
+    (M : Matrix m m α) (k : ℕ) : (M ^ k)ᴴ = Mᴴ ^ k :=
   MulOpposite.op_injective <| map_pow (conjTransposeRingEquiv m α) M k
 
-theorem conjTranspose_list_prod [Semiring α] [StarRing α] [Fintype m] [DecidableEq m]
+theorem conjTranspose_list_prod [Semiring α] [Star α] [StarRing α] [Fintype m] [DecidableEq m]
     (l : List (Matrix m m α)) : l.prodᴴ = (l.map conjTranspose).reverse.prod :=
   (conjTransposeRingEquiv m α).unop_map_list_prod l
 
@@ -468,8 +470,7 @@ variable (n α) in
 /-- `Matrix.conjTranspose` as a `StarAlgEquiv` to the opposite ring -/
 @[simps!]
 def conjTransposeAlgEquiv [Fintype n] [Star R] [TrivialStar R] [NonUnitalNonAssocSemiring α]
-    [StarRing α] [SMul R α] [StarModule R α] :
-    Matrix n n α ≃⋆ₐ[R] (Matrix n n α)ᵐᵒᵖ where
+    [Star α] [StarRing α] [SMul R α] [StarModule R α] : Matrix n n α ≃⋆ₐ[R] (Matrix n n α)ᵐᵒᵖ where
   __ := conjTransposeRingEquiv n α
   map_smul' r M := by simp
 

@@ -529,7 +529,7 @@ The `StarAddMonoid` and `NormedStarGroup` classes on `C₀(X, β)` are inherited
 counterparts on `X →ᵇ β`. Ultimately, when `β` is a C⋆-ring, then so is `C₀(X, β)`.
 -/
 
-variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
+variable [TopologicalSpace β] [AddMonoid β] [Star β] [StarAddMonoid β] [ContinuousStar β]
 
 instance instStar : Star C₀(X, β) where
   star f :=
@@ -553,7 +553,7 @@ end Star
 
 section NormedStar
 
-variable [NormedAddCommGroup β] [StarAddMonoid β] [NormedStarGroup β]
+variable [NormedAddCommGroup β] [Star β] [StarAddMonoid β] [NormedStarGroup β]
 
 instance instNormedStarGroup : NormedStarGroup C₀(X, β) where
   norm_star_le f := (norm_star f.toBCF :).le
@@ -562,7 +562,7 @@ end NormedStar
 
 section StarModule
 
-variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [StarAddMonoid β] [TopologicalSpace β]
+variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [Star β] [StarAddMonoid β] [TopologicalSpace β]
   [ContinuousStar β] [SMulWithZero 𝕜 β] [ContinuousConstSMul 𝕜 β] [StarModule 𝕜 β]
 
 instance instStarModule : StarModule 𝕜 C₀(X, β) where
@@ -572,7 +572,7 @@ end StarModule
 
 section StarRing
 
-variable [NonUnitalSemiring β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
+variable [NonUnitalSemiring β] [Star β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
   [IsTopologicalSemiring β]
 
 instance instStarRing : StarRing C₀(X, β) :=
@@ -583,7 +583,8 @@ end StarRing
 
 section CStarRing
 
-instance instCStarRing [NonUnitalNormedRing β] [StarRing β] [CStarRing β] : CStarRing C₀(X, β) where
+instance instCStarRing [NonUnitalNormedRing β] [Star β] [StarRing β] [CStarRing β] :
+    CStarRing C₀(X, β) where
   norm_mul_self_le f := CStarRing.norm_mul_self_le (x := f.toBCF)
 
 end CStarRing

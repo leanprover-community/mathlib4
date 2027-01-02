@@ -338,8 +338,8 @@ end MulOpposite
 
 section ContinuousStar
 
-variable [AddCommMonoid α] [TopologicalSpace α] [StarAddMonoid α] [ContinuousStar α] {f : β → α}
-  {a : α}
+variable [AddCommMonoid α] [TopologicalSpace α] [Star α] [StarAddMonoid α] [ContinuousStar α]
+  {f : β → α} {a : α}
 
 theorem HasSum.star (h : HasSum f a L) : HasSum (fun b ↦ star (f b)) (star a) L := by
   simpa only using! h.map (starAddEquiv : α ≃+ α) continuous_star
@@ -361,7 +361,8 @@ theorem summable_star_iff' : Summable (star f) L ↔ Summable f L :=
 theorem tsum_star [T2Space α] : star (∑'[L] b, f b) = ∑'[L] b, star (f b) :=
   Function.LeftInverse.map_tsum (g := starAddEquiv) f continuous_star continuous_star star_star
 
-theorem isClosed_setOfPred_isSelfAdjoint [T2Space α] : IsClosed {a : α | IsSelfAdjoint a} :=
+theorem isClosed_setOfPred_isSelfAdjoint {α : Type*} [TopologicalSpace α] [Star α]
+    [ContinuousStar α] [T2Space α] : IsClosed {a : α | IsSelfAdjoint a} :=
   isClosed_eq continuous_star continuous_id
 
 theorem HasSum.isSelfAdjoint [T2Space α] [L.NeBot] (hf : HasSum f a L)

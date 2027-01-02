@@ -354,7 +354,7 @@ theorem _root_.Rat.cast_det {F : Type*} [Field F] [CharZero F] (M : Matrix n n �
 end HomMap
 
 @[simp]
-theorem det_conjTranspose [StarRing R] (M : Matrix m m R) : det Mᴴ = star (det M) :=
+theorem det_conjTranspose [Star R] [StarRing R] (M : Matrix m m R) : det Mᴴ = star (det M) :=
   ((starRingEnd R).map_det _).symm.trans congr(star $M.det_transpose)
 
 section Prod

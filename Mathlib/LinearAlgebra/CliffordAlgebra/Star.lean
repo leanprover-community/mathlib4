@@ -31,15 +31,17 @@ variable {Q : QuadraticForm R M}
 
 namespace CliffordAlgebra
 
-instance instStarRing : StarRing (CliffordAlgebra Q) where
+instance instStar : Star (CliffordAlgebra Q) where
   star x := reverse (involute x)
-  star_involutive x := by
-    simp [reverse_involute_commute.eq]
-  star_mul x y := by simp
-  star_add x y := by simp
 
 theorem star_def (x : CliffordAlgebra Q) : star x = reverse (involute x) :=
   rfl
+
+instance instStarRing : StarRing (CliffordAlgebra Q) where
+  star_involutive x := by
+    simp [star_def, reverse_involute_commute.eq]
+  star_mul x y := by simp [star_def]
+  star_add x y := by simp [star_def]
 
 theorem star_def' (x : CliffordAlgebra Q) : star x = involute (reverse x) :=
   reverse_involute _

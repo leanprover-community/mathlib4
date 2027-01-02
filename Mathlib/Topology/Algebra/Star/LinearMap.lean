@@ -27,10 +27,10 @@ this instance on `WithConv (E →L[R] F)`.
 public section
 
 namespace ContinuousLinearMap
-variable {R E F : Type*} [Semiring R] [InvolutiveStar R]
-  [AddCommMonoid E] [Module R E] [StarAddMonoid E] [StarModule R E]
-  [AddCommMonoid F] [Module R F] [StarAddMonoid F] [StarModule R F]
-  [TopologicalSpace E] [TopologicalSpace F] [ContinuousStar E] [ContinuousStar F]
+variable {R E F : Type*} [Semiring R] [Star R] [InvolutiveStar R] [AddCommMonoid E] [Module R E]
+  [Star E] [StarAddMonoid E] [StarModule R E] [AddCommMonoid F] [Module R F] [Star F]
+  [StarAddMonoid F] [StarModule R F] [TopologicalSpace E] [TopologicalSpace F] [ContinuousStar E]
+  [ContinuousStar F]
 
 open WithConv
 
@@ -62,13 +62,13 @@ instance intrinsicInvolutiveStar : InvolutiveStar (WithConv (E →L[R] F)) where
 instance intrinsicStarAddMonoid [ContinuousAdd F] : StarAddMonoid (WithConv (E →L[R] F)) where
   star_add x y := by ext; simp
 
-theorem intrinsicStar_comp {G : Type*} [AddCommMonoid G] [Module R G] [StarAddMonoid G]
+theorem intrinsicStar_comp {G : Type*} [AddCommMonoid G] [Module R G] [Star G] [StarAddMonoid G]
     [StarModule R G] [TopologicalSpace G] [ContinuousStar G] (f : WithConv (E →L[R] F))
     (g : WithConv (G →L[R] E)) :
     star (toConv (f.ofConv ∘L g.ofConv)) = toConv ((star f).ofConv ∘L (star g).ofConv) := by
   ext; simp
 
-theorem intrinsicStar_comp' {G : Type*} [AddCommMonoid G] [Module R G] [StarAddMonoid G]
+theorem intrinsicStar_comp' {G : Type*} [AddCommMonoid G] [Module R G] [Star G] [StarAddMonoid G]
     [StarModule R G] [TopologicalSpace G] [ContinuousStar G] (f : E →L[R] F) (g : G →L[R] E) :
     star (toConv (f ∘L g)) = toConv ((star (toConv f)).ofConv ∘L (star (toConv g)).ofConv) := by
   ext; simp
@@ -78,8 +78,8 @@ theorem intrinsicStar_comp' {G : Type*} [AddCommMonoid G] [Module R G] [StarAddM
 @[simp] theorem intrinsicStar_zero : star (toConv (0 : E →L[R] F)) = toConv 0 := by ext; simp
 
 section starAddMonoidSemiring
-variable {S : Type*} [Semiring S] [StarAddMonoid S] [StarModule S S] [Module S E] [StarModule S E]
-  [TopologicalSpace S] [ContinuousStar S]
+variable {S : Type*} [Semiring S] [Star S] [StarAddMonoid S] [StarModule S S] [Module S E]
+  [StarModule S E] [TopologicalSpace S] [ContinuousStar S]
 
 @[simp] theorem intrinsicStar_toSpanSingleton [ContinuousSMul S E] (a : E) :
     star (toConv (toSpanSingleton S a)) = toConv (toSpanSingleton S (star a)) := by ext; simp
@@ -94,8 +94,8 @@ end starAddMonoidSemiring
 instance intrinsicStarModule [SMulCommClass R R F] [ContinuousConstSMul R F] :
     StarModule R (WithConv (E →L[R] F)) where star_smul _ _ := by ext; simp
 
-lemma intrinsicStar_eq_comp {R : Type*} [CommSemiring R] [StarRing R] [Module R E] [StarModule R E]
-    [Module R F] [StarModule R F] (f : WithConv (E →L[R] F)) :
+lemma intrinsicStar_eq_comp {R : Type*} [CommSemiring R] [Star R] [StarRing R] [Module R E]
+    [StarModule R E] [Module R F] [StarModule R F] (f : WithConv (E →L[R] F)) :
     star f = toConv
       ((starL R).toContinuousLinearMap.comp (f.ofConv.comp (starL R).toContinuousLinearMap)) := rfl
 

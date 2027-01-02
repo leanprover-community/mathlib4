@@ -30,31 +30,33 @@ namespace Pi
 instance [∀ i, Star (f i)] [∀ i, TrivialStar (f i)] : TrivialStar (∀ i, f i) where
   star_trivial _ := funext fun _ => star_trivial _
 
-instance [∀ i, InvolutiveStar (f i)] : InvolutiveStar (∀ i, f i) where
+instance [∀ i, Star (f i)] [∀ i, InvolutiveStar (f i)] : InvolutiveStar (∀ i, f i) where
   star_involutive _ := funext fun _ => star_star _
 
-instance [∀ i, Mul (f i)] [∀ i, StarMul (f i)] : StarMul (∀ i, f i) where
+instance [∀ i, Mul (f i)] [∀ i, Star (f i)] [∀ i, StarMul (f i)] :
+    StarMul (∀ i, f i) where
   star_mul _ _ := funext fun _ => star_mul _ _
 
-instance [∀ i, AddMonoid (f i)] [∀ i, StarAddMonoid (f i)] : StarAddMonoid (∀ i, f i) where
+instance [∀ i, AddMonoid (f i)] [∀ i, Star (f i)] [∀ i, StarAddMonoid (f i)] :
+    StarAddMonoid (∀ i, f i) where
   star_add _ _ := funext fun _ => star_add _ _
 
-instance [∀ i, NonUnitalNonAssocSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
-  where star_add _ _ := funext fun _ => star_add _ _
+instance [∀ i, NonUnitalNonAssocSemiring (f i)] [∀ i, Star (f i)] [∀ i, StarRing (f i)] :
+    StarRing (∀ i, f i) where
 
 instance {R : Type w} [∀ i, SMul R (f i)] [Star R] [∀ i, Star (f i)]
     [∀ i, StarModule R (f i)] : StarModule R (∀ i, f i) where
   star_smul r x := funext fun i => star_smul r (x i)
 
-theorem single_star [∀ i, AddMonoid (f i)] [∀ i, StarAddMonoid (f i)] [DecidableEq I] (i : I)
-    (a : f i) : Pi.single i (star a) = star (Pi.single i a) :=
+theorem single_star [∀ i, AddMonoid (f i)] [∀ i, Star (f i)] [∀ i, StarAddMonoid (f i)]
+    [DecidableEq I] (i : I) (a : f i) : Pi.single i (star a) = star (Pi.single i a) :=
   single_op (fun i => @star (f i) _) (fun _ => star_zero _) i a
 
 open scoped ComplexConjugate
 
 @[simp]
-lemma conj_apply {ι : Type*} {α : ι → Type*} [∀ i, CommSemiring (α i)] [∀ i, StarRing (α i)]
-    (f : ∀ i, α i) (i : ι) : conj f i = conj (f i) := rfl
+lemma conj_apply {ι : Type*} {α : ι → Type*} [∀ i, CommSemiring (α i)] [∀ i, Star (α i)]
+    [∀ i, StarRing (α i)] (f : ∀ i, α i) (i : ι) : conj f i = conj (f i) := rfl
 
 end Pi
 
@@ -62,7 +64,7 @@ namespace IsStarOrtho
 
 open scoped StarRing
 
-variable [∀ i, NonUnitalSemiring (f i)] [∀ i, StarRing (f i)]
+variable [∀ i, NonUnitalSemiring (f i)] [∀ i, Star (f i)] [∀ i, StarRing (f i)]
 
 lemma pi_iff {x y : ∀ i, f i} : x ⋆⟂ y ↔ ∀ i, x i ⋆⟂ y i := by
   aesop (add simp [isStarOrtho_iff, funext_iff])

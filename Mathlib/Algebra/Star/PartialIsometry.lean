@@ -48,7 +48,7 @@ variable (R) in
   simp [isStarPartialIsometry_iff]
 
 variable (R) in
-@[simp] protected lemma one [MulOneClass R] [StarMul R] : IsStarPartialIsometry (1 : R) :=
+@[simp] protected lemma one [MulOneClass R] [Star R] [StarMul R] : IsStarPartialIsometry (1 : R) :=
   (IsStarProjection.one R).isStarPartialIsometry
 
 section map
@@ -67,14 +67,14 @@ alias ⟨of_map, _⟩ := Function.Injective.isStarPartialIsometry_iff
 
 end map
 
-@[simp] lemma _root_.isStarPartialIsometry_neg_iff [NonUnitalNonAssocRing R] [StarAddMonoid R] :
-    IsStarPartialIsometry (-x) ↔ IsStarPartialIsometry x := by
+@[simp] lemma _root_.isStarPartialIsometry_neg_iff [NonUnitalNonAssocRing R] [Star R]
+    [StarAddMonoid R] : IsStarPartialIsometry (-x) ↔ IsStarPartialIsometry x := by
   simp [isStarPartialIsometry_iff, star_neg, neg_mul]
 
 protected alias ⟨_, neg⟩ := isStarPartialIsometry_neg_iff
 
 section Semigroup
-variable [Semigroup R] [StarMul R]
+variable [Semigroup R] [Star R] [StarMul R]
 
 protected lemma star (hx : IsStarPartialIsometry x) :
     IsStarPartialIsometry (star x) := by
@@ -114,12 +114,12 @@ lemma of_mul_star_self_eq_one [Star R] (hx : x * star x = 1) :
     IsStarPartialIsometry x := by
   simp [isStarPartialIsometry_iff, hx]
 
-lemma of_mem_unitary [StarMul R] (hx : x ∈ unitary R) :
+lemma of_mem_unitary [Star R] [StarMul R] (hx : x ∈ unitary R) :
     IsStarPartialIsometry x :=
   of_star_mul_self_eq_one (Unitary.mem_iff.mp hx).1
 
-lemma _root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit [StarMul R] :
-    x ∈ unitary R ↔ IsStarPartialIsometry x ∧ IsUnit x := by
+lemma _root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit [Star R]
+    [StarMul R] : x ∈ unitary R ↔ IsStarPartialIsometry x ∧ IsUnit x := by
   refine ⟨fun h ↦ ⟨.of_mem_unitary h, isUnit_of_mem_unitary h⟩, fun ⟨hx, hu⟩ ↦ ?_⟩
   rw [hu.mem_unitary_iff_star_mul_self, ← hu.mul_eq_left, ← mul_assoc, hx.mul_star_mul_self]
 
@@ -127,7 +127,7 @@ end Monoid
 end IsStarPartialIsometry
 
 section IsProperStar
-variable [NonUnitalRing R] [StarRing R] [IsProperStar R]
+variable [NonUnitalRing R] [Star R] [StarRing R] [IsProperStar R]
 
 lemma isStarPartialIsometry_iff_isStarProjection_star_mul_self :
     IsStarPartialIsometry x ↔ IsStarProjection (star x * x) := by

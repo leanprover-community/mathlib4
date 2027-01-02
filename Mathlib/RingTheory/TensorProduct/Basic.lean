@@ -683,7 +683,8 @@ lemma LinearMap.mulRight_tmul (a : A) (b : B) :
   ext; simp
 
 namespace TensorProduct
-variable [StarRing R] [StarRing A] [StarRing B] [StarModule R A] [StarModule R B]
+variable [Star R] [StarRing R] [Star A] [StarRing A] [Star B] [StarRing B] [StarModule R A]
+  [StarModule R B]
 
 noncomputable instance : StarMul (A ⊗[R] B) where
   star_mul x y :=
