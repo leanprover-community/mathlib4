@@ -236,6 +236,42 @@ lemma isCardinalPresentable_iff_of_isEquivalence
   · intro
     infer_instance
 
+instance (X : C) [LocallySmall.{w} C] [IsCardinalPresentable X κ] :
+    (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ where
+  preservesColimitOfShape J _ _ :=
+    have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall X κ J
+    have := preservesColimitsOfShape_of_natIso (J := J)
+      (shrinkCoyonedaObjCompUliftFunctorIso (op X)).symm
+    preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
+
+lemma isCardinalPresentable_iff_isCardinalAccessible_shrinkCoyoneda_obj [LocallySmall.{w} C] :
+    IsCardinalPresentable X κ ↔ (shrinkCoyoneda.{w}.obj (op X)).IsCardinalAccessible κ := by
+  refine ⟨fun _ ↦ inferInstance, fun _ ↦ ⟨fun J _ _ ↦ ?_⟩⟩
+  have := (shrinkCoyoneda.{w}.obj (op X)).preservesColimitsOfShape_of_isCardinalAccessible κ J
+  have := preservesColimitsOfShape_of_natIso (J := J)
+    (shrinkCoyonedaObjCompUliftFunctorIso (op X))
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor
+
+instance (X : C) [LocallySmall.{w} C] :
+    PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkYoneda.{w}.obj X))) :=
+  have e : coyoneda.obj (op (shrinkYoneda.{w}.obj X)) ≅
+      (evaluation ..).obj (op X) ⋙ uliftFunctor.{u₁} :=
+    NatIso.ofComponents (fun P ↦ (shrinkYonedaEquiv.trans Equiv.ulift.symm).toIso)
+  preservesColimits_of_natIso e.symm
+
+instance (X : Cᵒᵖ) [LocallySmall.{w} C] :
+    PreservesColimitsOfSize.{w, w} (coyoneda.obj (op (shrinkCoyoneda.{w}.obj X))) :=
+  have e : coyoneda.obj (op (shrinkCoyoneda.{w}.obj X)) ≅
+      (evaluation ..).obj X.unop ⋙ uliftFunctor.{u₁} :=
+    NatIso.ofComponents (fun _ ↦ (shrinkCoyonedaEquiv.trans Equiv.ulift.symm).toIso)
+  preservesColimits_of_natIso e.symm
+
+example (X : C) [LocallySmall.{w} C] :
+    IsCardinalPresentable (shrinkYoneda.{w}.obj X) κ := inferInstance
+
+example (X : Cᵒᵖ) [LocallySmall.{w} C] :
+    IsCardinalPresentable (shrinkCoyoneda.{w}.obj X) κ := inferInstance
+
 variable {X κ} in
 open IsFiltered in
 lemma IsCardinalPresentable.mk
@@ -466,6 +502,15 @@ lemma isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj :
 instance [IsCardinalPresentable X κ] :
     (uliftCoyoneda.{t}.obj (op X)).IsCardinalAccessible κ :=
   (isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{t} X κ).1 inferInstance
+
+lemma isCardinalPresentable_of_full_of_faithful
+    (F : C ⥤ D) [F.Full] [F.Faithful]
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [F.IsCardinalAccessible κ]
+    (X : C) (hX : IsCardinalPresentable (F.obj X) κ := by infer_instance) :
+    IsCardinalPresentable X κ := by
+  rw [isCardinalPresentable_iff_isCardinalAccessible_uliftCoyoneda_obj.{v₂}]
+  exact Functor.isCardinalAccessible_of_natIso
+    ((Functor.FullyFaithful.ofFullyFaithful F).homNatIso' X) κ
 
 end
 
