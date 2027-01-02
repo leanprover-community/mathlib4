@@ -310,8 +310,6 @@ the statement of `compare_comp_eq_compare` is the commutativity of the right tri
 -/
 theorem compare_comp_eq_compare (Y : Type uγ) [TopologicalSpace Y]
     [T3Space Y] {f : X → Y} (cont_f : Continuous f) :
-    letI := pkg.uniformStruct.toTopologicalSpace
-    letI := pkg'.uniformStruct.toTopologicalSpace
     (∀ a : pkg.space,
       Filter.Tendsto f (Filter.comap pkg.coe (𝓝 a)) (𝓝 ((pkg.isDenseInducing.extend f) a))) →
       pkg.isDenseInducing.extend f ∘ pkg'.compare pkg = pkg'.isDenseInducing.extend f := by

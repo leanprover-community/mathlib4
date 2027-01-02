@@ -514,8 +514,6 @@ def radical (I : IdealSheafData X) : IdealSheafData X :=
   mkOfMemSupportIff
   (fun U ↦ (I.ideal U).radical)
   (fun U f ↦
-    letI : Algebra Γ(X, U) Γ(X, X.affineBasicOpen f) :=
-      (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom.toAlgebra
     have : IsLocalization.Away f Γ(X, X.basicOpen f) :=
       U.property.isLocalization_of_eq_basicOpen _ _ rfl
     (IsLocalization.map_radical (.powers f) Γ(X, X.basicOpen f) (I.ideal U)).trans
@@ -579,8 +577,7 @@ noncomputable nonrec def vanishingIdeal (Z : Closeds X) : IdealSheafData X :=
           (Spec.map (X.presheaf.map (homOfLE _).op) x) ?_
         rwa [Set.mem_preimage, ← Scheme.Hom.comp_apply,
           IsAffineOpen.map_fromSpec _ (X.affineBasicOpen f).property]
-      · let : Algebra Γ(X, U) Γ(X, X.affineBasicOpen f) := F.hom.toAlgebra
-        have : IsLocalization.Away f Γ(X, X.basicOpen f) :=
+      · have : IsLocalization.Away f Γ(X, X.basicOpen f) :=
           U.property.isLocalization_of_eq_basicOpen _ _ rfl
         intro x hx
         dsimp only at hx ⊢

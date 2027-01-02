@@ -156,8 +156,6 @@ instance {G : Type*} [Group G] [Finite G] :
 /-- Fiber functors reflect monomorphisms. -/
 instance : ReflectsMonomorphisms F := ReflectsMonomorphisms.mk <| by
   intro X Y f _
-  have : IsIso (pullback.fst (F.map f) (F.map f)) :=
-    isIso_fst_of_mono (F.map f)
   have : IsIso (F.map (pullback.fst f f)) := by
     rw [← PreservesPullback.iso_hom_fst]
     exact IsIso.comp_isIso
