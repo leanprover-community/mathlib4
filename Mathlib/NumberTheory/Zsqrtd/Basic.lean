@@ -42,6 +42,15 @@ section
 
 variable {d : ℤ}
 
+/-- The equivalence between `ℤ√d` and `ℤ × ℤ`. -/
+@[simps apply]
+def equivIntProd (d : ℤ) : ℤ√d ≃ ℤ × ℤ where
+  toFun z := ⟨z.re, z.im⟩
+  invFun p := ⟨p.1, p.2⟩
+
+instance (d : ℤ) : Denumerable (ℤ√d) :=
+  .ofEquiv _ <| equivIntProd d
+
 /-- Convert an integer to a `ℤ√d` -/
 def ofInt (n : ℤ) : ℤ√d :=
   ⟨n, 0⟩
