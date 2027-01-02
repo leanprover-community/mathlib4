@@ -1379,6 +1379,9 @@ Q1131601:
 
 Q1134296:
   title: Supporting hyperplane theorem
+  decl: Convex.exists_supporting_hyperplane
+  authors: Campbell Bradley
+  date: 2026
 
 Q1134776:
   title: Dilworth's theorem
