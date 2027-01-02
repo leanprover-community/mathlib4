@@ -7,6 +7,7 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 
+import Mathlib.Algebra.CharP.Reduced
 import Mathlib.LinearAlgebra.Matrix.CharP
 
 /-!

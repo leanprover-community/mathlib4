@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.Algebra.Group.EvenFunction
+public import Mathlib.Data.Fintype.Parity
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 

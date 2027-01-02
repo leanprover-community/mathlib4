@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
 import Mathlib.RingTheory.HopkinsLevitzki
+import Mathlib.RingTheory.IntegralDomain
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.Topology.Algebra.Module.Basic

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.CharP.IntermediateField
 public import Mathlib.FieldTheory.IsSepClosed
 
+import Mathlib.Algebra.CharP.Reduced
+
 /-!
 # Basic results about purely inseparable extensions
 

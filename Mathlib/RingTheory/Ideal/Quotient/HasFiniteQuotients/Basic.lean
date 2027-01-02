@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+import Mathlib.RingTheory.IntegralDomain
+
 /-! # Rings with finite quotients
 
 A commutative ring is said to have finite quotients if, for any nonzero ideal `I` of `R`, the

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.RingTheory.Trace.Basic
 
+import Mathlib.Data.Nat.Cast.Field
 import Mathlib.RingTheory.Norm.Transitivity
 
 /-!
