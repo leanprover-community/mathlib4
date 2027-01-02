@@ -516,15 +516,15 @@ end CompleteLattice
 
 section CompleteLatticeRing
 
-variable {R : Type*} [Semiring R] [CompleteLattice R] [IsQuantale R] [TopologicalSpace R]
+variable {R : Type*} [Semiring R] [CompleteLattice R] [HasMulResidual R] [TopologicalSpace R]
     [CanonicallyOrderedAdd R] [SupConvergenceClass R] [T2Space R]
 
 theorem mul_tsum (c : R) (f : α → R) : c * (∑' a, f a) = ∑' a, (c * f a) := by
-  rw [tsum_eq_iSup_sum, tsum_eq_iSup_sum, Quantale.mul_iSup_distrib,
+  rw [tsum_eq_iSup_sum, tsum_eq_iSup_sum, HasMulResidual.mul_iSup,
     iSup_congr (fun _ ↦ Finset.mul_sum ..)]
 
 theorem tsum_mul (c : R) (f : α → R) : (∑' a, f a) * c = ∑' a, (f a * c) := by
-  rw [tsum_eq_iSup_sum, tsum_eq_iSup_sum, Quantale.iSup_mul_distrib,
+  rw [tsum_eq_iSup_sum, tsum_eq_iSup_sum, HasMulResidual.iSup_mul,
     iSup_congr (fun _ ↦ Finset.sum_mul ..)]
 
 end CompleteLatticeRing
