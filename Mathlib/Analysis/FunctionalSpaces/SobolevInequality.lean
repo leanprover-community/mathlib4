@@ -585,9 +585,9 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_eq_inner {u : E → F'}
         norm_cast at this ⊢
       simp_rw [eLpNormLESNormFDerivOfEqInnerConst, γ]
       refold_let n n' C
-      rw [NNReal.coe_mul, NNReal.coe_mk, Real.coe_toNNReal', mul_eq_mul_left_iff, eq_comm,
-        max_eq_left_iff]
+      rw [NNReal.coe_mul, Real.coe_toNNReal', mul_eq_mul_left_iff, eq_comm]
       left
+      simp only [NNReal.coe_mk, max_eq_left_iff]
       positivity
 
 variable (F) in

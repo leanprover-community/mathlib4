@@ -138,9 +138,6 @@ end Pos
 
 section NNReal
 
-instance : MetricSpace ℝ≥0 :=
-  inferInstanceAs <| MetricSpace (Nonneg ℝ)
-
 theorem NNReal.isUniformEmbedding_coe : IsUniformEmbedding NNReal.toReal :=
   Nonneg.isUniformEmbedding_val
 

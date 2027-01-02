@@ -101,7 +101,6 @@ lemma norm_nnratCast (q : ℚ≥0) : ‖(q : ℝ)‖ = q := norm_of_nonneg q.cas
 @[simp 1100, norm_cast]
 lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : ℝ)‖₊ = q := by
   simp [nnNorm]
-  rfl
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_nnratCast := nnNorm_nnRatCast
 

@@ -440,7 +440,7 @@ lemma exists_measure_rpow_eq_integral_rpowIntegrand₁₂ (hp : p ∈ Ioo 1 2) :
     exact Integrable.smul_measure_nnreal <| integrableOn_rpowIntegrand₁₂ hp hx
   · rw [Measure.restrict_smul, integral_smul_nnreal_measure,
       rpow_eq_const_mul_integral_rpowIntegrand₁₂ hp hx]
-    simp [C, NNReal.smul_def]
+    simp [C]
 
 end OneTwo
 
@@ -503,7 +503,7 @@ lemma exists_measure_rpow_eq_integral_rpowIntegrandNeg (hp : p ∈ Ioo (-1) 0) :
     exact Integrable.smul_measure_nnreal <| integrableOn_rpowIntegrandNeg hp hx
   · rw [Measure.restrict_smul, integral_smul_nnreal_measure,
       rpow_eq_const_mul_integral_rpowIntegrandNeg hp hx]
-    simp [C, NNReal.smul_def]
+    simp [C]
 
 end NegOneZero
 

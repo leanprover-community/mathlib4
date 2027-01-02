@@ -221,7 +221,7 @@ lemma coe_ne_coe : (p : ℝ≥0∞) ≠ q ↔ p ≠ q := coe_inj.not
 theorem range_coe' : range ofNNReal = Iio ∞ := WithTop.range_coe
 theorem range_coe : range ofNNReal = {∞}ᶜ := (isCompl_range_some_none ℝ≥0).symm.compl_eq.symm
 
-instance : NNRatCast ℝ≥0∞ where
+noncomputable instance : NNRatCast ℝ≥0∞ where
   nnratCast r := ofNNReal r
 
 @[norm_cast]
@@ -267,7 +267,7 @@ theorem coe_nnreal_eq (r : ℝ≥0) : (r : ℝ≥0∞) = ENNReal.ofReal r := by
   rw [ENNReal.ofReal, Real.toNNReal_coe]
 
 theorem ofReal_eq_coe_nnreal {x : ℝ} (h : 0 ≤ x) :
-    ENNReal.ofReal x = ofNNReal (NNReal.mk x h) :=
+    ENNReal.ofReal x = ofNNReal (.mk x h) :=
   (coe_nnreal_eq ⟨x, h⟩).symm
 
 theorem ofNNReal_toNNReal (x : ℝ) : (Real.toNNReal x : ℝ≥0∞) = ENNReal.ofReal x := rfl
@@ -565,7 +565,7 @@ theorem toReal_natCast (n : ℕ) : (n : ℝ≥0∞).toReal = n := by
 
 lemma toNNReal_natCast_eq_toNNReal (n : ℕ) :
     (n : ℝ≥0∞).toNNReal = (n : ℝ).toNNReal := by
-  rw [Real.toNNReal_of_nonneg (by positivity), ENNReal.toNNReal_natCast, mk_natCast]
+  simp [Real.toNNReal_of_nonneg n.cast_nonneg]
 
 theorem le_coe_iff : a ≤ ↑r ↔ ∃ p : ℝ≥0, a = p ∧ p ≤ r := WithTop.le_coe_iff
 

@@ -65,7 +65,7 @@ variable {ι : Type*} {f : Filter ι} {u : ι → ℝ≥0}
 
 @[simp, norm_cast] lemma isBoundedUnder_le_toReal :
     IsBoundedUnder (· ≤ ·) f (fun i ↦ (u i : ℝ)) ↔ IsBoundedUnder (· ≤ ·) f u := by
-  simp only [IsBoundedUnder, IsBounded, eventually_map, ← coe_le_coe, NNReal.exists, coe_mk]
+  simp only [IsBoundedUnder, IsBounded, eventually_map, ← coe_le_coe, Nonneg.exists, coe_mk]
   constructor
   · rintro ⟨b, hb⟩
     exact ⟨b.toNNReal, by simp, by filter_upwards [hb]; simp +contextual⟩
@@ -74,7 +74,7 @@ variable {ι : Type*} {f : Filter ι} {u : ι → ℝ≥0}
 
 @[simp, norm_cast] lemma isBoundedUnder_ge_toReal :
     IsBoundedUnder (· ≥ ·) f (fun i ↦ (u i : ℝ)) ↔ IsBoundedUnder (· ≥ ·) f u := by
-  simp only [IsBoundedUnder, IsBounded, eventually_map, ← coe_le_coe, NNReal.exists, coe_mk]
+  simp only [IsBoundedUnder, IsBounded, eventually_map, ← coe_le_coe, Nonneg.exists, coe_mk]
   constructor
   · rintro ⟨b, hb⟩
     exact ⟨b.toNNReal, by simp, by simpa⟩
@@ -83,8 +83,8 @@ variable {ι : Type*} {f : Filter ι} {u : ι → ℝ≥0}
 
 @[simp, norm_cast] lemma isCoboundedUnder_le_toReal [f.NeBot] :
     IsCoboundedUnder (· ≤ ·) f (fun i ↦ (u i : ℝ)) ↔ IsCoboundedUnder (· ≤ ·) f u := by
-  simp only [IsCoboundedUnder, IsCobounded, eventually_map, ← coe_le_coe, NNReal.forall,
-    NNReal.exists]
+  simp only [IsCoboundedUnder, IsCobounded, eventually_map, ← coe_le_coe, Nonneg.forall,
+    Nonneg.exists]
   constructor
   · rintro ⟨b, hb⟩
     exact ⟨b.toNNReal, by simp, fun x _ ↦ by simpa [*] using hb _⟩
@@ -93,8 +93,8 @@ variable {ι : Type*} {f : Filter ι} {u : ι → ℝ≥0}
 
 @[simp, norm_cast] lemma isCoboundedUnder_ge_toReal :
     IsCoboundedUnder (· ≥ ·) f (fun i ↦ (u i : ℝ)) ↔ IsCoboundedUnder (· ≥ ·) f u := by
-  simp only [IsCoboundedUnder, IsCobounded, eventually_map, ← coe_le_coe, NNReal.forall,
-    NNReal.exists]
+  simp only [IsCoboundedUnder, IsCobounded, eventually_map, ← coe_le_coe, Nonneg.forall,
+    Nonneg.exists]
   constructor
   · rintro ⟨b, hb⟩
     exact ⟨b, hb _ (by simp), fun x _ ↦ hb _⟩
@@ -129,7 +129,7 @@ lemma toReal_liminf : liminf (fun i ↦ (u i : ℝ)) f = liminf u f := by
   refine eq_of_forall_le_iff fun c ↦ ?_
   rw [← Real.toNNReal_le_iff_le_coe, le_liminf_iff (by simpa) ⟨0, by simp⟩, le_liminf_iff]
   simp only [← coe_lt_coe, Real.coe_toNNReal', lt_sup_iff, or_imp, isEmpty_Prop, not_lt,
-    zero_le_coe, IsEmpty.forall_iff, and_true, NNReal.forall, coe_mk, forall_comm (α := _ ≤ _)]
+    zero_le_coe, IsEmpty.forall_iff, and_true, Nonneg.forall, coe_mk, forall_comm (α := _ ≤ _)]
   refine forall₂_congr fun r hr ↦ ?_
   simpa using (le_or_gt 0 r).imp_right fun hr ↦ .of_forall fun i ↦ hr.trans_le (by simp)
 
@@ -143,7 +143,7 @@ lemma toReal_limsup : limsup (fun i ↦ (u i : ℝ)) f = limsup u f := by
   refine eq_of_forall_le_iff fun c ↦ ?_
   rw [← Real.toNNReal_le_iff_le_coe, le_limsup_iff (by simpa) (by simpa), le_limsup_iff ‹_›]
   simp only [← coe_lt_coe, Real.coe_toNNReal', lt_sup_iff, or_imp, isEmpty_Prop, not_lt,
-    zero_le_coe, IsEmpty.forall_iff, and_true, NNReal.forall, coe_mk, forall_comm (α := _ ≤ _)]
+    zero_le_coe, IsEmpty.forall_iff, and_true, Nonneg.forall, coe_mk, forall_comm (α := _ ≤ _)]
   refine forall₂_congr fun r hr ↦ ?_
   simpa using (le_or_gt 0 r).imp_right fun hr ↦ .of_forall fun i ↦ hr.trans_le (by simp)
 

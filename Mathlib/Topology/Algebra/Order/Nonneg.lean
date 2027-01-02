@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Algebra.Order.Nonneg.Interval
+public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Lattice
@@ -45,5 +47,9 @@ instance [Semiring α] [PartialOrder α] [IsOrderedRing α] [IsTopologicalSemiri
 instance [Zero α] [SemilatticeSup α] [Sub α] [ContinuousSub α] [ContinuousSup α] :
     ContinuousSub (Nonneg α) :=
   ⟨((continuous_val.fst'.sub continuous_val.snd').sup continuous_const).nonnegMk _⟩
+
+instance {β : Type*} [Semiring α] [PartialOrder α] [SMul α β] [TopologicalSpace β]
+    [ContinuousSMul α β] : ContinuousSMul (Nonneg α) β :=
+  ⟨continuous_val.fst'.smul continuous_snd⟩
 
 end Nonneg

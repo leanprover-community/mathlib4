@@ -212,7 +212,7 @@ noncomputable
 instance : Module ℚ (DivisibleHull M) where
   one_smul x := by
     induction x with | mk m s
-    simp [qsmul_of_nonneg zero_le_one, nnqsmul_mk]
+    simp [qsmul_of_nonneg zero_le_one]
   zero_smul := zero_qsmul
   smul_zero a := by simp [qsmul_def]
   smul_add a x y := by simp [qsmul_def, smul_add]

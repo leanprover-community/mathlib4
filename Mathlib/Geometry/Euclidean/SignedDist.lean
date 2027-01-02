@@ -187,7 +187,7 @@ lemma signedDist_eq_dist_iff_vsub_mem_span : signedDist v p q = dist p q ↔ q -
   rw [inner_eq_norm_mul_iff_real]
   simp only [smul_def]
   refine ⟨fun h => ?_, fun ⟨c, h⟩ => ?_⟩
-  · simp only [NNReal.exists, coe_mk, exists_prop]
+  · simp only [Nonneg.exists, coe_mk, exists_prop]
     use ‖v‖⁻¹ * ‖q -ᵥ p‖
     constructor
     · positivity

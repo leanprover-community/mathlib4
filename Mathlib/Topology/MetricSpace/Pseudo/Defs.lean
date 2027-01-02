@@ -672,7 +672,7 @@ theorem isBounded_iff_exists_ge {s : Set X} (c : ℝ) :
 
 theorem isBounded_iff_nnDist {s : Set X} :
     IsBounded s ↔ ∃ C : ℝ≥0, ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → nnDist x y ≤ C := by
-  simp only [isBounded_iff_exists_ge 0, NNReal.exists, ← NNReal.coe_le_coe, ← dist_nnDist,
+  simp only [isBounded_iff_exists_ge 0, Nonneg.exists, ← NNReal.coe_le_coe, ← dist_nnDist,
     NNReal.coe_mk, exists_prop]
 
 @[deprecated (since := "2026-11-07")] alias isBounded_iff_nndist := isBounded_iff_nnDist
