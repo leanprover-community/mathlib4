@@ -235,15 +235,22 @@ theorem withDensity_tsum {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0�
     μ.withDensity (∑' n, f n) = sum fun n => μ.withDensity (f n) :=
   withDensity_tsum₀ fun i ↦ (h i).aemeasurable
 
-theorem withDensity_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
+theorem withDensity_indicator₀ {s : Set α} (hs : NullMeasurableSet s μ) (f : α → ℝ≥0∞) :
     μ.withDensity (s.indicator f) = (μ.restrict s).withDensity f := by
-  ext1 t ht
-  rw [withDensity_apply _ ht, lintegral_indicator hs, restrict_comm hs, ←
-    withDensity_apply _ ht]
+  ext t ht
+  simp [ht, setLIntegral_indicator₀ f (hs.mono restrict_le_self), inter_comm]
+
+theorem withDensity_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
+    μ.withDensity (s.indicator f) = (μ.restrict s).withDensity f :=
+  withDensity_indicator₀ hs.nullMeasurableSet f
+
+theorem withDensity_indicator_one₀ {s : Set α} (hs : NullMeasurableSet s μ) :
+    μ.withDensity (s.indicator 1) = μ.restrict s := by
+  rw [withDensity_indicator₀ hs, withDensity_one]
 
 theorem withDensity_indicator_one {s : Set α} (hs : MeasurableSet s) :
-    μ.withDensity (s.indicator 1) = μ.restrict s := by
-  rw [withDensity_indicator hs, withDensity_one]
+    μ.withDensity (s.indicator 1) = μ.restrict s :=
+  withDensity_indicator_one₀ hs.nullMeasurableSet
 
 theorem withDensity_ofReal_mutuallySingular {f : α → ℝ} (hf : Measurable f) :
     (μ.withDensity fun x => ENNReal.ofReal <| f x) ⟂ₘ
