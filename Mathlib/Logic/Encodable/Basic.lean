@@ -6,6 +6,7 @@ Authors: Leonardo de Moura, Mario Carneiro
 module
 
 public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.ENat.Defs
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
@@ -162,6 +163,44 @@ theorem decode_option_zero [Encodable α] : (decode 0 : Option (Option α)) = so
 @[simp]
 theorem decode_option_succ [Encodable α] (n) :
     (decode (succ n) : Option (Option α)) = (decode n).map some :=
+  rfl
+
+@[to_dual]
+instance _root_.WithBot.encodable [Encodable α] : Encodable (WithBot α) := Option.encodable
+
+@[to_dual (attr := simp)]
+theorem encode_withBot_bot [Encodable α] : encode (⊥ : WithBot α) = 0 :=
+  rfl
+
+@[to_dual (attr := simp)]
+theorem encode_withBot_coe [Encodable α] (a : α) : encode (a : WithBot α) = succ (encode a) :=
+  rfl
+
+@[to_dual (attr := simp)]
+theorem decode_withBot_zero [Encodable α] : (decode 0 : Option (WithBot α)) = some ⊥ :=
+  rfl
+
+@[to_dual (attr := simp) decode_withTop_succ]
+theorem decode_withBot_succ [Encodable α] (n) :
+    (decode (succ n) : Option (WithBot α)) = (decode n).map some :=
+  rfl
+
+instance _root_.ENat.encodable : Encodable ℕ∞ := Option.encodable
+
+@[simp]
+theorem encode_enat_top : encode (⊤ : ℕ∞) = 0 :=
+  rfl
+
+@[simp]
+theorem encode_enat_natCast (n : ℕ) : encode (n : ℕ∞) = n + 1 :=
+  rfl
+
+@[simp]
+theorem decode_enat_zero : (decode 0 : Option ℕ∞) = some ⊤ :=
+  rfl
+
+@[simp]
+theorem decode_enat_succ (n : ℕ) : (decode (succ n) : Option ℕ∞) = (decode n).map some :=
   rfl
 
 /-- Failsafe variant of `decode`. `decode₂ α n` returns the preimage of `n` under `encode` if it
