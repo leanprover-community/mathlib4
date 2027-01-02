@@ -962,3 +962,18 @@ lemma MvPolynomial.rename_toMvPolynomial (f : σ → τ) (a : σ) (p : R[X]) :
   congr($(rename_comp_toMvPolynomial ..) p)
 
 end toMvPolynomial
+
+lemma MvPolynomial.natDegree_aeval_le {σ R S : Type*} [CommSemiring R] [CommSemiring S]
+    [Algebra R S] {m n : ℕ} {F : MvPolynomial σ R} (hF : F.totalDegree ≤ m)
+    {f : σ → Polynomial S} (hf : ∀ i, (f i).natDegree ≤ n) :
+    (MvPolynomial.aeval f F).natDegree ≤ m * n := by
+  rw [← Polynomial.totalDegree_toMvPolynomial _ (), ← AlgHom.restrictScalars_apply R,
+    comp_aeval_apply]
+  exact MvPolynomial.totalDegree_aeval_le hF (by simpa using hf)
+
+@[deprecated MvPolynomial.natDegree_aeval_le +typeChanged (since := "2026-12-29")]
+lemma MvPolynomial.aeval_natDegree_le {σ R : Type*} [CommSemiring R] {m n : ℕ}
+    (F : MvPolynomial σ R) (hF : F.totalDegree ≤ m)
+    (f : σ → Polynomial R) (hf : ∀ i, (f i).natDegree ≤ n) :
+    (MvPolynomial.aeval f F).natDegree ≤ m * n :=
+  natDegree_aeval_le hF hf

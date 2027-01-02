@@ -596,6 +596,17 @@ lemma totalDegree_renameEquiv (f : σ ≃ τ) (p : MvPolynomial σ R) :
     (renameEquiv R f p).totalDegree = p.totalDegree :=
   (totalDegree_rename_le f p).antisymm (le_trans (by simp) (totalDegree_rename_le f.symm _))
 
+lemma totalDegree_aeval_le {κ : Type*} {m n : ℕ} [CommSemiring S] [Algebra R S]
+    {p : MvPolynomial σ R} (hp : p.totalDegree ≤ m) {f : σ → MvPolynomial κ S}
+    (hf : ∀ i, (f i).totalDegree ≤ n) :
+    (p.aeval f).totalDegree ≤ m * n := by
+  simp_rw [totalDegree, Finset.sup_le_iff, Finsupp.sum] at hp
+  rw [aeval_def, eval₂_eq]
+  refine totalDegree_finsetSum_le fun i hi ↦ ?_
+  grw [algebraMap_apply, totalDegree_mul, totalDegree_C, zero_add, totalDegree_finsetProd,
+    Finset.sum_le_sum fun j hj ↦ (totalDegree_pow _ (i j)).trans (Nat.mul_le_mul_left _ (hf j)),
+    ← Finset.sum_mul, hp i hi]
+
 end TotalDegree
 
 section degreesLE
