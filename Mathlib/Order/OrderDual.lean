@@ -238,4 +238,12 @@ lemma hnot_def [HNot β] (a : α) :
     letI := e.hnot
     ￢a = e.symm (￢e a) := rfl
 
+/-- Transfer `DMNot` across an `Equiv`. -/
+protected abbrev dmnot [DMNot β] : DMNot α where
+  dmnot a := e.symm (∼e a)
+
+lemma dmnot_def [DMNot β] (a : α) :
+    letI := e.dmnot
+    ∼a = e.symm (∼e a) := rfl
+
 end Equiv

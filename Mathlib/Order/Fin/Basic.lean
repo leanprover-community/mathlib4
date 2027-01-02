@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Order.IsBotOne
 public import Mathlib.Data.Fin.Embedding
 public import Mathlib.Data.Fin.Rev
-public import Mathlib.Order.Heyting.Basic
+public import Mathlib.Order.DeMorgan.Heyting
 public import Mathlib.Order.Hom.Basic
 
 /-!
@@ -71,6 +71,36 @@ instance instBoundedOrder [NeZero n] : BoundedOrder (Fin n) where
 instance instBiheytingAlgebra [NeZero n] : BiheytingAlgebra (Fin n) :=
   LinearOrder.toBiheytingAlgebra (Fin n)
 
+instance instDeMorganBiheytingAlgebra [NeZero n] : DeMorganBiheytingAlgebra (Fin n) where
+  dmnot := rev
+  dmnot_dmnot := rev_rev
+  dmnot_sup i j := by obtain _ | _ := le_total i j <;> simp_all
+
+instance instKleeneLattice [NeZero n] : KleeneLattice (Fin n) where
+  inf_dmnot_self_le_sup i j := by obtain _ | _ := le_total i j <;> simp_all
+
+instance instDeMorganBooleanAlgebraFin1 : DeMorganBooleanAlgebra (Fin 1) where
+  inf_compl_le_bot := by simp
+  top_le_sup_compl := by simp
+
+instance instDeMorganBooleanAlgebraFin2 : DeMorganBooleanAlgebra (Fin 2) where
+  inf_compl_le_bot := by simp
+  top_le_sup_compl i := by
+    simp [Top.top, compl, Bot.bot]
+    by_cases h : i = 0
+    · simp_all
+    · simp_all; omega
+  sdiff_eq i j := by
+    simp [sdiff, Bot.bot, compl]
+    by_cases h : j = 0
+    · simp_all
+    · simp_all; omega
+  himp_eq i j := by
+    simp [himp, Top.top, compl, Bot.bot]
+    by_cases h : i = 0
+    · simp_all; omega
+    · simp_all; omega
+
 /- There is a slight asymmetry here, in the sense that `0` is of type `Fin n` when we have
 `[NeZero n]` whereas `last n` is of type `Fin (n + 1)`. To address this properly would
 require a change to std4, defining `NeZero n` and thus re-defining `last n`
@@ -87,6 +117,9 @@ instance instPartialOrder : PartialOrder (Fin n) := inferInstance
 instance instLattice : Lattice (Fin n) := inferInstance
 instance instHeytingAlgebra [NeZero n] : HeytingAlgebra (Fin n) := inferInstance
 instance instCoheytingAlgebra [NeZero n] : CoheytingAlgebra (Fin n) := inferInstance
+instance instDeMorganAlgebra [NeZero n] : DeMorganAlgebra (Fin n) := inferInstance
+instance instBooleanAlgebraFin1 : BooleanAlgebra (Fin 1) := inferInstance
+instance instBooleanAlgebraFin2 : BooleanAlgebra (Fin 2) := inferInstance
 
 /-! ### Miscellaneous lemmas -/
 
@@ -100,6 +133,12 @@ lemma top_eq_last (n : ℕ) : ⊤ = Fin.last n := rfl
 
 theorem rev_zero_eq_top (n : ℕ) [NeZero n] : rev (0 : Fin n) = ⊤ := rfl
 theorem rev_last_eq_bot (n : ℕ) : rev (last n) = ⊥ := by rw [rev_last, bot_eq_zero]
+
+theorem rev_max [NeZero n] {i j : Fin n} : rev (max i j) = min (rev i) (rev j) := dmnot_sup
+theorem rev_min [NeZero n] {i j : Fin n} : rev (min i j) = max (rev i) (rev j) := dmnot_inf
+
+theorem min_rev_self_le_max [NeZero n] (i j : Fin n) : min i (rev i) ≤ max j (rev j) :=
+  inf_dmnot_self_le_sup i j
 
 @[simp]
 theorem succ_top (n : ℕ) [NeZero n] : (⊤ : Fin n).succ = ⊤ := by
