@@ -159,23 +159,34 @@ theorem minimal_bot_lt_iff : Minimal (⊥ < ·) a ↔ IsAtom a := by
 theorem minimal_not_isMin_iff : Minimal (¬IsMin ·) a ↔ IsAtom a := by
   simpa using minimal_ne_bot_iff
 
+@[to_dual]
+protected lemma IsAtom.disjoint_iff (h : IsAtom a) : Disjoint a b ↔ ¬a ≤ b where
+  mp hdisj hle := h.ne_bot <| hdisj.eq_bot_of_le hle
+  mpr hab _ ha hb := ((h.ne_iff_eq_bot ha).mp (hab <| · ▸ hb)).le
+
 end PartialOrder
+
+section DistribLattice
+variable [DistribLattice α] [OrderBot α] {a b c : α}
+
+@[to_dual inf_le]
+protected lemma IsAtom.le_sup (ha : IsAtom a) : a ≤ b ⊔ c ↔ a ≤ b ∨ a ≤ c := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.elim le_sup_of_le_left le_sup_of_le_right⟩
+  by_contra!
+  refine ha.disjoint_iff.mp ?_ h
+  exact .sup_right (ha.disjoint_iff.mpr this.1) (ha.disjoint_iff.mpr this.2)
+
+end DistribLattice
 
 section Frame
 variable [Frame α] {f : ι → α} {s : Set α} {a : α}
 
 @[to_dual iInf_le]
 protected lemma IsAtom.le_iSup (ha : IsAtom a) : a ≤ iSup f ↔ ∃ i, a ≤ f i := by
-  refine ⟨?_, fun ⟨i, hi⟩ => le_trans hi (le_iSup _ _)⟩
-  change (a ≤ ⨆ i, f i) → _
-  refine fun h => of_not_not fun ha' => ?_
-  push Not at ha'
-  have ha'' : Disjoint a (⨆ i, f i) :=
-    disjoint_iSup_iff.2 fun i => fun x hxa hxf => le_bot_iff.2 <| of_not_not fun hx =>
-      have hxa : x < a := (le_iff_eq_or_lt.1 hxa).resolve_left (by rintro rfl; exact ha' _ hxf)
-      hx (ha.2 _ hxa)
-  obtain rfl := le_bot_iff.1 (ha'' le_rfl h)
-  exact ha.1 rfl
+  refine ⟨fun h ↦ ?_, fun ⟨i, hi⟩ ↦ le_iSup_of_le i hi⟩
+  by_contra! ha'
+  refine ha.disjoint_iff.mp (disjoint_iSup_iff.2 fun i x hxa hxf ↦ ?_) h
+  exact Eq.le <| ha.2 x <| hxa.lt_of_ne (ha' i <| hxf.trans_eq' ·)
 
 @[to_dual sInf_le]
 protected lemma IsAtom.le_sSup (ha : IsAtom a) : a ≤ sSup s ↔ ∃ b ∈ s, a ≤ b := by
