@@ -375,9 +375,10 @@ theorem conductor_changeLevel {m : ℕ} [NeZero m] (hm : n ∣ m) :
 /-- The primitive character of `changeLevel hm χ` is equal to the primitive character of `χ`.
 This is stated as a pointwise equality because the equality of Dirichlet characters does
 not typecheck. -/
-theorem primitiveCharacter_changeLevel_apply [Nontrivial R] {m : ℕ} [NeZero m] (hm : n ∣ m)
+theorem primitiveCharacter_changeLevel_apply {m : ℕ} [NeZero m] (hm : n ∣ m)
     (χ : DirichletCharacter R n) (a : ℤ) :
     (changeLevel hm χ).primitiveCharacter a = χ.primitiveCharacter a := by
+  nontriviality R
   by_cases ha : IsCoprime a χ.conductor
   · suffices changeLevel (dvd_of_eq <| conductor_changeLevel ..)
         (changeLevel hm χ).primitiveCharacter = χ.primitiveCharacter by
@@ -510,7 +511,7 @@ noncomputable def subgroupOfPrimitiveMapToOne [NeZero n] (p : ℕ) [hp : Fact p.
       (changeLevel (Nat.ordCompl_dvd n p))
 
 @[simp]
-theorem mem_subgroupOfPrimitiveMapToOne_iff [NeZero n] [Nontrivial R] (p : ℕ) [hp : Fact p.Prime] :
+theorem mem_subgroupOfPrimitiveMapToOne_iff [NeZero n] (p : ℕ) [hp : Fact p.Prime] :
     χ ∈ subgroupOfPrimitiveMapToOne R n p ↔ χ.primitiveCharacter p = 1 := by
   have hcop := Nat.coprime_ordCompl hp.out (NeZero.ne n)
   simp only [subgroupOfPrimitiveMapToOne, Subgroup.mem_map, mem_annihilator_iff,
@@ -521,6 +522,9 @@ theorem mem_subgroupOfPrimitiveMapToOne_iff [NeZero n] [Nontrivial R] (p : ℕ) 
     rw [primitiveCharacter_changeLevel_apply, primitiveCharacter_apply_of_isCoprime, hψ]
     exact Nat.isCoprime_iff_coprime.mpr hcop
   · have hdvd : χ.conductor ∣ n / p ^ n.factorization p := by
+      cases subsingleton_or_nontrivial R
+      · have : χ = 1 := DFunLike.ext _ _ fun _ ↦ Subsingleton.elim _ _
+        simp [this, conductor_one]
       apply Nat.dvd_ordCompl_of_dvd_not_dvd χ.conductor_dvd_level
       simp [← hp.out.coprime_iff_not_dvd, ← Nat.isCoprime_iff_coprime,
         ← apply_ne_zero_iff (χ := χ.primitiveCharacter), h]
