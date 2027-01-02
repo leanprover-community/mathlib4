@@ -112,7 +112,7 @@ jobs:
       # must be used from the get-mathlib-ci checkout (`uses: ./ci-tools/.github/actions/<name>`).
       # A `leanprover-community/mathlib-ci/...@<sha>` pin in a workflow file can't be bumped from
       # here: the app has no `workflows` permission, so GitHub would refuse the push.
-      # validate_mathlib_ci_paths.yml allows such pins only for the actions it lists.
+      # See the list of exceptions in the validate-action-pins job in actionlint.yml.
       - name: Update mathlib-ci ref in get-mathlib-ci action
         if: ${{ !contains(steps.PR.outputs.pr_labels, 'ready-to-merge') }}
         id: update-mathlib-ci-ref
