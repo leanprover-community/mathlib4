@@ -21,7 +21,7 @@ namespace Complex
 /-- The function `tan` is meromorphic in normal form on `Set.univ`. -/
 theorem meromorphicNFOn_tan : MeromorphicNFOn tan Set.univ := by
   intro x _
-  refine MeromorphicNFOn.div analyticAt_sin analyticAt_cos.meromorphicNFAt ?_
+  refine analyticAt_sin.div_meromorphicNFAt analyticAt_cos.meromorphicNFAt ?_
   grind [sin_sq_add_cos_sq]
 
 /-- The function `tan` is meromorphic at any `z`. -/
@@ -36,7 +36,7 @@ theorem meromorphic_tan : Meromorphic tan := meromorphicAt_tan
 /-- The function `tanh` is meromorphic in normal form on `Set.univ`. -/
 theorem meromorphicNFOn_tanh : MeromorphicNFOn tanh Set.univ := by
   intro x _
-  refine MeromorphicNFOn.div analyticAt_sinh analyticAt_cosh.meromorphicNFAt ?_
+  refine analyticAt_sinh.div_meromorphicNFAt analyticAt_cosh.meromorphicNFAt ?_
   grind [cosh_sq_sub_sinh_sq]
 
 /-- The function `tanh` is meromorphic at any `z`. -/
