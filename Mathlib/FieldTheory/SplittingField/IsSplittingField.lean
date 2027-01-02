@@ -38,17 +38,25 @@ variable {F : Type u} (K : Type v) (L : Type w)
 
 namespace Polynomial
 
-variable [Field K] [Field L] [Field F] [Algebra K L]
+variable [CommRing K] [CommRing L] [CommRing F] [Algebra K L] [IsDomain L]
 
 /-- Typeclass characterising splitting fields. -/
 @[stacks 09HV "Predicate version"]
 class IsSplittingField (f : K[X]) : Prop where
+  faithful' : FaithfulSMul K L
   splits' : Splits (f.map (algebraMap K L))
   adjoin_rootSet' : Algebra.adjoin K (f.rootSet L : Set L) = ⊤
 
 namespace IsSplittingField
 
 variable {K}
+
+theorem faithful (f : K[X]) [IsSplittingField K L f] : FaithfulSMul K L :=
+  faithful' f
+
+theorem isDomain (f : K[X]) [IsSplittingField K L f] : IsDomain K :=
+  have := faithful L f
+  IsDomain.of_faithfulSMul K L
 
 theorem splits (f : K[X]) [IsSplittingField K L f] : Splits (f.map (algebraMap K L)) :=
   splits'
@@ -61,40 +69,47 @@ section ScalarTower
 
 variable [Algebra F K] [Algebra F L] [IsScalarTower F K L]
 
-instance map (f : F[X]) [IsSplittingField F L f] : IsSplittingField K L (f.map <| algebraMap F K) :=
-  ⟨by rw [map_map, ← IsScalarTower.algebraMap_eq]; exact splits L f,
-    Subalgebra.restrictScalars_injective F <| by
+instance map (f : F[X]) [IsSplittingField F L f] [FaithfulSMul K L] :
+    IsSplittingField K L (f.map <| algebraMap F K) where
+  faithful' := inferInstance
+  splits' := by rw [map_map, ← IsScalarTower.algebraMap_eq]; exact splits L f
+  adjoin_rootSet' := Subalgebra.restrictScalars_injective F <| by
       rw [rootSet, aroots, map_map, ← IsScalarTower.algebraMap_eq, Subalgebra.restrictScalars_top,
         eq_top_iff, ← adjoin_rootSet L f, Algebra.adjoin_le_iff]
-      exact fun x hx => @Algebra.subset_adjoin K _ _ _ _ _ _ hx⟩
+      exact fun x hx => @Algebra.subset_adjoin K _ _ _ _ _ _ hx
 
 theorem splits_iff (f : K[X]) [IsSplittingField K L f] :
     Splits f ↔ (⊤ : Subalgebra K L) = ⊥ where
   mp h := by
-    rw [eq_bot_iff, ← adjoin_rootSet L f, rootSet, aroots, h.roots_map, Algebra.adjoin_le_iff]
-    intro y hy
-    classical
-    rw [Multiset.toFinset_map, Finset.mem_coe, Finset.mem_image] at hy
-    obtain ⟨x : K, -, hxy : algebraMap K L x = y⟩ := hy
-    rw [← hxy]
-    exact SetLike.mem_coe.2 <| Subalgebra.algebraMap_mem _ _
+    have := faithful L f
+    have := isDomain L f
+    rw [eq_bot_iff, ← adjoin_rootSet L f, ← (h.map (algebraMap K K)).image_rootSet_algebraMap,
+      Algebra.adjoin_le_iff]
+    simp
   mpr h := by
-    rw [← Polynomial.map_id (p := f), ← RingEquiv.toRingHom_refl, ← RingEquiv.self_trans_symm
-      (RingEquiv.ofBijective _ <| Algebra.bijective_algebraMap_iff.2 h),
-      RingEquiv.toRingHom_trans, ← map_map]
-    apply (splits L f).map
+    have := faithful L f
+    refine (splits L f).of_splits_algebraMap fun x hx ↦ ?_
+    rw [RingHom.mem_range', ← Algebra.mem_bot, ← h]
+    exact Algebra.mem_top
 
 theorem IsScalarTower.splits (f : F[X]) [IsSplittingField K L (mapAlg F K f)] :
     Splits (mapAlg F L f) := by
   rw [mapAlg_comp K L f, mapAlg_eq_map]
   apply IsSplittingField.splits
 
-theorem mul (f g : F[X]) (hf : f ≠ 0) (hg : g ≠ 0) [IsSplittingField F K f]
+theorem mul (f g : F[X]) (hf : f ≠ 0) (hg : g ≠ 0) [IsDomain K] [IsSplittingField F K f]
     [IsSplittingField K L (g.map <| algebraMap F K)] : IsSplittingField F L (f * g) := by
+  have := faithful K f
+  have := faithful L (g.map (algebraMap F K))
+  have := FaithfulSMul.trans F K L
+  have := isDomain K f
   constructor
+  · infer_instance
   · rw [Polynomial.map_mul, IsScalarTower.algebraMap_eq F K L, ← map_map, ← map_map]
     exact Splits.mul ((splits K f).map _) (splits L (g.map (algebraMap F K)))
   · classical
+    rw [rootSet, aroots_mul (mul_ne_zero hf hg)] -- add rootSet_mul
+    simp
     rw [rootSet, aroots_mul (mul_ne_zero hf hg),
       Multiset.toFinset_add, Finset.coe_union, Algebra.adjoin_union_eq_adjoin_adjoin,
       aroots_def, aroots_def, IsScalarTower.algebraMap_eq F K L, ← map_map, (splits K f).roots_map,
