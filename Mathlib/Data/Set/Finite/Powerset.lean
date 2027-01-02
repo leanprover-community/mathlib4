@@ -28,7 +28,7 @@ assert_not_exists IsOrderedRing MonoidWithZero
 
 universe u v w x
 
-variable {α : Type u}
+variable {α : Type u} {s : Set α}
 
 namespace Set
 
@@ -49,9 +49,18 @@ theorem Finite.finite_subsets {α : Type u} {a : Set α} (h : a.Finite) : { b | 
   simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe, Finset.mem_powerset, Finset.coeEmb]
   exact ⟨(h.subset hs).toFinset, by simp [show s ⊆ a from hs], by simp⟩
 
-protected theorem Finite.powerset {s : Set α} (h : s.Finite) : (𝒫 s).Finite :=
+protected theorem Finite.powerset (h : s.Finite) : (𝒫 s).Finite :=
   h.finite_subsets
 
 end SetFiniteConstructors
+
+protected theorem Infinite.powerset (h : s.Infinite) : (𝒫 s).Infinite :=
+  infinite_coe_iff.1 <| (Equiv.infinite_iff <| Equiv.Set.powerset s).2 h.to_subtype.set
+
+theorem finite_powerset_iff : (𝒫 s).Finite ↔ s.Finite :=
+  ⟨fun h => by by_contra!; simp_all [Infinite.powerset], Finite.powerset⟩
+
+theorem infinite_powerset_iff : (𝒫 s).Infinite ↔ s.Infinite := by
+  simp [← not_finite, finite_powerset_iff]
 
 end Set
