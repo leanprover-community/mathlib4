@@ -270,18 +270,18 @@ section
 
 instance toSemiring {R A} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
     Semiring S :=
-  S.toSubsemiring.toSemiring
+  SubsemiringClass.toSemiring S
 
 instance toCommSemiring {R A} [CommSemiring R] [CommSemiring A] [Algebra R A] (S : Subalgebra R A) :
     CommSemiring S :=
-  S.toSubsemiring.toCommSemiring
+  SubsemiringClass.toCommSemiring S
 
 instance toRing {R A} [CommRing R] [Ring A] [Algebra R A] (S : Subalgebra R A) : Ring S :=
-  S.toSubring.toRing
+  SubringClass.toRing S
 
 instance toCommRing {R A} [CommRing R] [CommRing A] [Algebra R A] (S : Subalgebra R A) :
     CommRing S :=
-  S.toSubring.toCommRing
+  SubringClass.toCommRing S
 
 end
 
