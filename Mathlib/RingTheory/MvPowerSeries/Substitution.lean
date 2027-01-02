@@ -705,6 +705,12 @@ theorem coeff_rescale (f : MvPowerSeries σ R) (a : σ → R) (n : σ →₀ ℕ
     coeff n (rescale a f) = (n.prod fun s m ↦ a s ^ m) * f.coeff n := by
   simp [rescale, coeff_apply]
 
+@[simp]
+theorem constantCoeff_rescale (f : MvPowerSeries σ R) (a : σ → R) :
+    constantCoeff (rescale a f) = constantCoeff f := by
+  rw [← coeff_zero_eq_constantCoeff, coeff_rescale]
+  simp
+
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem rescale_zero :

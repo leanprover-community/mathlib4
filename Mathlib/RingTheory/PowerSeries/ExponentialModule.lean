@@ -109,8 +109,7 @@ protected theorem rescale (a : A) {f : R⟦X⟧} (hf : IsExponential f) :
   refine ⟨fun p q ↦ ?_, ?_⟩
   · simp [mul_mul_mul_comm, ← hf.1 p q]
     ring
-  · rw [← coeff_zero_eq_constantCoeff, coeff_rescale]
-    simp [hf.2]
+  · simp [hf.2]
 
 protected theorem rescale_add (r s : R) {f : R⟦X⟧} (hf : IsExponential f) :
     rescale (r + s) f = rescale r f * rescale s f := by
