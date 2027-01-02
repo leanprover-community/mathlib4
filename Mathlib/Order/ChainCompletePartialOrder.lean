@@ -62,6 +62,9 @@ class ChainCompletePartialOrder extends PartialOrder α where
 
 open ChainCompletePartialOrder
 
+theorem IsLUB.cSup [ChainCompletePartialOrder α] (c : NonemptyChain α) : IsLUB c (cSup c) :=
+  ⟨(le_cSup _ · ·), (cSup_le _ · ·)⟩
+
 instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
   ωSup c := cSup (.mk (Set.range c) (Set.range_nonempty c) c.isLEChain_range)
   le_ωSup _ i := le_cSup _ _ (Set.mem_range_self i)

@@ -55,6 +55,10 @@ theorem IsVertexCover.mono {c : Set V} (hG : G ≤ G') (hc : IsVertexCover G' c)
     IsVertexCover G c :=
   fun _ _ hadj ↦ hc (hG hadj)
 
+theorem IsVertexCover.exists_mem_of_mem_edgeSet {c : Set V} (hc : G.IsVertexCover c) {e : Sym2 V}
+    (he : e ∈ G.edgeSet) : ∃ v ∈ c, v ∈ e :=
+  e.ind (fun u v he ↦ hc he |>.elim (⟨u, ·, by simp⟩) (⟨v, ·, by simp⟩)) he
+
 /-- A set `c` is a vertex cover iff the complement of `c` is an independent set. -/
 @[simp]
 theorem isIndepSet_compl_iff_isVertexCover {c : Set V} : G.IsIndepSet cᶜ ↔ IsVertexCover G c := by

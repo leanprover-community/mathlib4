@@ -1195,13 +1195,15 @@ lemma exists_le_of_small {ι : Type*} [Small.{u} ι] (κ : ι → Cardinal.{u}) 
   simpa [T] using Cardinal.mk_le_of_injective
     (sigma_mk_injective (β := fun i ↦ (κ ((equivShrink _).symm i)).ord.ToType))
 
-lemma mk_Iio_le_lift (κ : Cardinal.{u}) :
-    Cardinal.mk (Set.Iio κ) ≤ Cardinal.lift.{u + 1} κ := by
+lemma mk_Iio_le_lift (κ : Cardinal.{u}) : #(Iio κ) ≤ Cardinal.lift.{u + 1} κ := by
   conv_rhs => rw [← card_ord κ, ← cardinalMk_Iio]
   rw [Cardinal.le_def]
   exact ⟨⟨fun ⟨a, ha⟩ ↦ ⟨a.ord, by simpa⟩, fun _ _ h ↦ by aesop⟩⟩
 
 @[deprecated (since := "2026-10-20")] alias mk_iio_le_lift := mk_Iio_le_lift
+
+theorem mk_Iic_le_lift_add_one (κ : Cardinal.{u}) : #(Iic κ) ≤ lift.{u + 1} κ + 1 := by
+  grw [← mk_Iio_add_one, mk_Iio_le_lift]
 
 end Cardinal
 

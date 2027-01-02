@@ -1,17 +1,19 @@
 /-
 Copyright (c) 2020 Alena Gusakov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Alena Gusakov, Arthur Paulino, Kyle Miller, Pim Otte
+Authors: Alena Gusakov, Arthur Paulino, Kyle Miller, Pim Otte, Snir Broshi
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import Mathlib.Combinatorics.SimpleGraph.VertexCover
 
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Functor
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
 # Matchings
@@ -48,7 +50,7 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 assert_not_exists Field TwoSidedIdeal
 
-open Function
+open Function Cardinal
 
 namespace SimpleGraph
 variable {V W : Type*} {G G' : SimpleGraph V} {M M' : Subgraph G} {u v w : V}
@@ -59,7 +61,26 @@ namespace Subgraph
 The subgraph `M` of `G` is a matching if every vertex of `M` is incident to exactly one edge in `M`.
 We say that the vertices in `M.support` are _matched_ or _saturated_.
 -/
+@[wikidata Q1065144]
 def IsMatching (M : Subgraph G) : Prop := ∀ ⦃v⦄, v ∈ M.verts → ∃! w, M.Adj v w
+
+theorem isMatching_iff_existsUnique_adj : M.IsMatching ↔ ∀ v ∈ M.verts, ∃! u, M.Adj v u :=
+  .rfl
+
+theorem IsMatching.existsUnique_mem_edgeSet (hM : M.IsMatching) (hv : v ∈ M.verts) :
+    ∃! e ∈ M.edgeSet, v ∈ e := by
+  have ⟨u, hadj, hunique⟩ := hM hv
+  refine ⟨s(v, u), ⟨hadj, Sym2.mem_mk_left v u⟩, Sym2.ind fun u' v' ⟨hadj', hmem⟩ ↦ ?_⟩
+  rcases Sym2.mem_iff.mp hmem with rfl | rfl
+  · rw [hunique v' hadj']
+  · rw [Sym2.eq_swap, hunique u' hadj'.symm]
+
+theorem isMatching_iff_existsUnique_mem_edgeSet :
+    M.IsMatching ↔ ∀ v ∈ M.verts, ∃! e ∈ M.edgeSet, v ∈ e := by
+  refine ⟨fun h _ ↦ h.existsUnique_mem_edgeSet, fun h v hv ↦ ?_⟩
+  obtain ⟨e, ⟨heM, u, rfl⟩, hunique⟩ := h v hv
+  refine ⟨u, heM, fun w hvw ↦ ?_⟩
+  grind [hunique s(v, w) ⟨hvw, Sym2.mem_mk_left v w⟩]
 
 /-- An equivalence between the vertices of a matching and its darts -/
 @[simps]
@@ -91,6 +112,14 @@ theorem IsMatching.mem_coe_toEdge (h : M.IsMatching) {v : V} (hv : v ∈ M.verts
     v ∈ (h.toEdge ⟨v, hv⟩ : Sym2 V) :=
   ⟨h hv |>.choose, rfl⟩
 
+@[simp]
+theorem IsMatching.toEdge_eq_iff (h : M.IsMatching) {v : M.verts} {e : M.edgeSet} :
+    h.toEdge v = e ↔ v.val ∈ e.val := by
+  refine ⟨(· ▸ h.mem_coe_toEdge v.property), ?_⟩
+  obtain ⟨e, he⟩ := e
+  rintro ⟨u, rfl⟩
+  exact h.toEdge_eq_of_adj he
+
 set_option backward.isDefEq.respectTransparency.types false in
 theorem IsMatching.toEdge_preimage_singleton (h : M.IsMatching) (huv : M.Adj u v) :
     h.toEdge ⁻¹' {⟨s(u, v), huv⟩} = {⟨u, huv.fst_mem⟩, ⟨v, huv.snd_mem⟩} := by
@@ -120,16 +149,24 @@ lemma IsMatching.not_adj_left_of_ne (hM : M.IsMatching) (hvw : v ≠ w) (huv : M
 lemma IsMatching.not_adj_right_of_ne (hM : M.IsMatching) (huv : u ≠ v) (huw : M.Adj u w) :
     ¬M.Adj v w := fun hvw ↦ huv <| hM.eq_of_adj_right huw hvw
 
-theorem IsMatching.cardinalMk_verts (h : M.IsMatching) :
-    Cardinal.mk M.verts = 2 * Cardinal.mk M.edgeSet := by
+theorem IsMatching.support_eq_verts (h : M.IsMatching) : M.support = M.verts := by
+  refine M.support_subset_verts.antisymm fun v hv => ?_
+  obtain ⟨w, hvw, -⟩ := h hv
+  exact ⟨_, hvw⟩
+
+theorem IsMatching.cardinalMk_verts (h : M.IsMatching) : #M.verts = 2 * #M.edgeSet := by
   rw [h.toDart.cardinal_eq, cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet,
-    ← image_coe_edgeSet_coe, Cardinal.mk_image_eq <| Sym2.map.injective Subtype.val_injective]
+    ← image_coe_edgeSet_coe, mk_image_eq <| Sym2.map.injective Subtype.val_injective]
 
 theorem IsMatching.encard_verts (h : M.IsMatching) : M.verts.encard = 2 * M.edgeSet.encard := by
-  simp [← ENat.card_coe_set_eq, ← Cardinal.toENat_mk, h.cardinalMk_verts]
+  simp [← ENat.card_coe_set_eq, ← toENat_mk, h.cardinalMk_verts]
 
 theorem IsMatching.ncard_verts (h : M.IsMatching) : M.verts.ncard = 2 * M.edgeSet.ncard := by
   simp [Set.ncard_def, h.encard_verts]
+
+/-- Matchings have size at most `|V| / 2`. -/
+theorem IsMatching.two_mul_cardinalMk_edgeSet_le (h : M.IsMatching) : 2 * #M.edgeSet ≤ #V := by
+  grw [← h.cardinalMk_verts, mk_set_le]
 
 lemma IsMatching.sup (hM : M.IsMatching) (hM' : M'.IsMatching)
     (hd : Disjoint M.support M'.support) : (M ⊔ M').IsMatching := by
@@ -166,6 +203,27 @@ lemma IsMatching.iSup {ι : Sort _} {f : ι → Subgraph G} (hM : (i : ι) → (
   · have := hd heq
     simp only [Set.disjoint_left] at this
     simpa [(mem_support _).mpr ⟨w, hw.1⟩, (mem_support _).mpr ⟨y, hi'⟩] using @this v
+
+theorem IsMatching.sSup_of_directedOn {s : Set G.Subgraph} (hM : ∀ M ∈ s, M.IsMatching)
+    (h : DirectedOn (· ≤ ·) s) : (sSup s).IsMatching := by
+  rintro v ⟨_, ⟨i, rfl⟩, _, ⟨hi, rfl⟩, hv⟩
+  have ⟨u, hivu, _⟩ := hM i hi hv
+  refine ⟨u, ⟨i, hi, hivu⟩, fun w ⟨j, hj, hjvw⟩ ↦ ?_⟩
+  have ⟨k, hk, hik, hjk⟩ := h i hi j hj
+  exact (hM k hk <| hik.left hv).unique (hjk.right hjvw) (hik.right hivu)
+
+theorem IsMatching.iSup_of_directedOn {ι : Sort*} {f : ι → G.Subgraph} (hM : ∀ i, (f i).IsMatching)
+    (h : DirectedOn (· ≤ ·) (.range f)) : (⨆ i, f i).IsMatching :=
+  .sSup_of_directedOn (by simpa) h
+
+theorem IsMatching.biSup_of_directedOn {ι : Type*} {s : Set ι} {f : ι → G.Subgraph}
+    (hM : ∀ i ∈ s, (f i).IsMatching) (h : DirectedOn (· ≤ ·) (f '' s)) :
+    (⨆ i ∈ s, f i).IsMatching := by
+  simpa [sSup_image] using IsMatching.sSup_of_directedOn (by simpa) h
+
+@[simp]
+protected theorem IsMatching.bot : IsMatching (G := G) ⊥ :=
+  nofun
 
 lemma IsMatching.subgraphOfAdj (h : G.Adj v w) : (G.subgraphOfAdj h).IsMatching := by
   intro _ hv
@@ -243,20 +301,115 @@ theorem IsMatching.injOn_edgeSet : (Set.ofPred IsMatching).InjOn (edgeSet (G := 
 theorem IsMatching.strictMonoOn_edgeSet : StrictMonoOn (edgeSet (G := G)) (Set.ofPred IsMatching) :=
   edgeSet_monotone.monotoneOn _ |>.strictMonoOn_of_injOn injOn_edgeSet
 
+theorem IsMatching.cardinalMk_edgeSet_le_cardinalMk_verts (h : M.IsMatching) :
+    #M.edgeSet ≤ #M.verts := by
+  grw [h.cardinalMk_verts, ← le_mul_left two_ne_zero]
+
+theorem IsMatching.cardinalMk_edgeSet_le_of_isVertexCover (hM : M.IsMatching) {c : Set V}
+    (hc : G.IsVertexCover c) : #M.edgeSet ≤ #c := by
+  grw [← mk_le_mk_of_subset <| c.inter_subset_left (t := M.verts)]
+  refine mk_le_of_surjective (f := hM.toEdge ∘ Set.inclusion c.inter_subset_right) fun e ↦ ?_
+  have ⟨v, hvc, hve⟩ := hc.exists_mem_of_mem_edgeSet <| M.edgeSet_subset e.property
+  exact ⟨⟨v, hvc, M.mem_verts_of_mem_edge e.property hve⟩, hM.toEdge_eq_iff.mpr hve⟩
+
+/-- A subgraph is a maximal matching if it is a matching and it is maximal among all matchings,
+with respect to the usual ordering: adding any other edge to the matching does not result in a
+matching. -/
+@[wikidata Q130504053]
+def IsMaximalMatching (M : G.Subgraph) : Prop :=
+  Maximal IsMatching M
+
+/-- A subgraph is a maximum matching if it is a matching and it contains the most edges among all
+matchings. -/
+@[wikidata Q65088751]
+def IsMaximumMatching (M : G.Subgraph) : Prop :=
+  MaximalFor IsMatching (#·.edgeSet) M
+
+theorem IsMaximalMatching.isMatching (h : M.IsMaximalMatching) : M.IsMatching :=
+  h.prop
+
+theorem IsMaximumMatching.isMatching (h : M.IsMaximumMatching) : M.IsMatching :=
+  h.prop
+
+theorem maximal_IsMatching_iff : Maximal IsMatching M ↔ M.IsMaximalMatching :=
+  .rfl
+
+theorem maximalFor_IsMatching_cardinalMk_edgeSet_iff :
+    MaximalFor IsMatching (#·.edgeSet) M ↔ M.IsMaximumMatching :=
+  .rfl
+
+theorem maximalFor_IsMatching_cardinalMk_verts_iff :
+    MaximalFor IsMatching (#·.verts) M ↔ M.IsMaximumMatching := by
+  refine and_congr_right fun h ↦ forall₂_congr fun M' h' ↦ ?_
+  beta_reduce
+  rw [h.cardinalMk_verts, h'.cardinalMk_verts, ← Nat.cast_two]
+  simp_rw [natCast_mul_le_natCast_mul two_ne_zero]
+
+theorem IsMaximalMatching.isVertexCover_verts (h : M.IsMaximalMatching) :
+    G.IsVertexCover M.verts := by
+  intro u v hadj
+  by_contra!
+  apply this.left
+  refine (h.le_of_ge (h.isMatching.sup (.subgraphOfAdj hadj) ?_) le_sup_left).left (by simp)
+  simpa [h.isMatching.support_eq_verts]
+
+/-- A maximal matching is at least half the size of any matching, and in particular any maximum
+matching: it is within a factor of two of being a maximum matching. -/
+theorem IsMaximalMatching.le_two_mul_cardinalMk_edgeSet (h : M.IsMaximalMatching)
+    (h' : M'.IsMatching) : #M'.edgeSet ≤ 2 * #M.edgeSet := by
+  rw [← h.isMatching.cardinalMk_verts]
+  exact h'.cardinalMk_edgeSet_le_of_isVertexCover h.isVertexCover_verts
+
+theorem IsMaximumMatching.isMaximalMatching (h : M.IsMaximumMatching) (hfin : M.edgeSet.Finite) :
+    M.IsMaximalMatching := by
+  refine h.maximal_of_strictMonoOn <| mk_strictMonoOn.comp IsMatching.strictMonoOn_edgeSet ?_
+  exact fun _ h' ↦ hfin.finite_of_encard_le <| toENat.monotone' <| h.le h'
+
+theorem IsMaximalMatching.isMaximumMatching (h : M.IsMaximalMatching) (hinf : M.edgeSet.Infinite) :
+    M.IsMaximumMatching := by
+  refine ⟨h.isMatching, fun M' h' _ ↦ ?_⟩
+  beta_reduce
+  grw [h.le_two_mul_cardinalMk_edgeSet h', mul_eq_right ?_ ?_ two_ne_zero]
+  all_goals grw [← aleph0_le_mk_set.mpr hinf]
+  exact ofNat_le_aleph0
+
+theorem IsMatching.exists_ge_isMaximalMatching (h : M.IsMatching) :
+    ∃ M' ≥ M, M'.IsMaximalMatching := by
+  refine DirSupClosed.exists_ge_maximal (s := .ofPred IsMatching) (fun _ hsub _ hdir _ hlub ↦ ?_) h
+  rw [← hlub.sSup_eq]
+  exact .sSup_of_directedOn hsub hdir
+
+variable (G) in
+theorem _root_.SimpleGraph.exists_isMaximalMatching : ∃ M : G.Subgraph, M.IsMaximalMatching :=
+  IsMatching.bot.exists_ge_isMaximalMatching.imp fun _ ↦ And.right
+
+variable (G) in
+theorem _root_.SimpleGraph.exists_isMaximumMatching : ∃ M : G.Subgraph, M.IsMaximumMatching := by
+  have ⟨M, h⟩ := G.exists_isMaximalMatching
+  rcases M.edgeSet.finite_or_infinite with hfin | hinf
+  · refine Set.Finite.exists_maximalFor' _ (.ofPred IsMatching) ?_ ⟨M, h.isMatching⟩
+    refine Set.Finite.subset (s := .Iic (2 * #M.edgeSet)) ?_ ?_
+    · grw [← mk_set_lt_aleph0_iff, mk_Iic_le_lift_add_one, add_lt_aleph0_iff]
+      simp [-lift_mul, mul_lt_aleph0 ofNat_lt_aleph0 hfin.mk_lt_aleph0]
+    · rw [← h.isMatching.cardinalMk_verts, Set.image_subset_iff]
+      exact fun _ h' ↦ h'.cardinalMk_edgeSet_le_of_isVertexCover h.isVertexCover_verts
+  · exact ⟨M, h.isMaximumMatching hinf⟩
+
 /--
 The subgraph `M` of `G` is a perfect matching on `G` if it's a matching and every vertex `G` is
 matched.
 -/
 def IsPerfectMatching (M : G.Subgraph) : Prop := M.IsMatching ∧ M.IsSpanning
 
-theorem IsMatching.support_eq_verts (h : M.IsMatching) : M.support = M.verts := by
-  refine M.support_subset_verts.antisymm fun v hv => ?_
-  obtain ⟨w, hvw, -⟩ := h hv
-  exact ⟨_, hvw⟩
+theorem IsPerfectMatching.isMatching (h : M.IsPerfectMatching) : M.IsMatching :=
+  h.left
+
+theorem IsPerfectMatching.isSpanning (h : M.IsPerfectMatching) : M.IsSpanning :=
+  h.right
 
 theorem isMatching_iff_forall_degree [∀ v, Fintype (M.neighborSet v)] :
     M.IsMatching ↔ ∀ v : V, v ∈ M.verts → M.degree v = 1 := by
-  simp only [degree_eq_one_iff_existsUnique_adj, IsMatching]
+  simp_rw [degree_eq_one_iff_existsUnique_adj, isMatching_iff_existsUnique_adj]
 
 theorem IsMatching.even_card [Fintype M.verts] (h : M.IsMatching) : Even M.verts.toFinset.card := by
   classical
@@ -265,12 +418,28 @@ theorem IsMatching.even_card [Fintype M.verts] (h : M.IsMatching) : Even M.verts
   rw [← two_mul, ← M.coe.sum_degrees_eq_twice_card_edges]
   simp [h, Finset.card_univ]
 
+theorem isPerfectMatching_iff_isMatching_and_isSpanning :
+    M.IsPerfectMatching ↔ M.IsMatching ∧ M.IsSpanning :=
+  .rfl
+
 theorem isPerfectMatching_iff : M.IsPerfectMatching ↔ ∀ v, ∃! w, M.Adj v w := by
   refine ⟨?_, fun hm => ⟨fun v _ => hm v, fun v => ?_⟩⟩
   · rintro ⟨hm, hs⟩ v
     exact hm (hs v)
   · obtain ⟨w, hw, -⟩ := hm v
     exact M.edge_vert hw
+
+alias ⟨IsPerfectMatching.existsUnique_adj, _⟩ := isPerfectMatching_iff
+
+theorem isPerfectMatching_iff_existsUnique_mem_edgeSet :
+    M.IsPerfectMatching ↔ ∀ v, ∃! e ∈ M.edgeSet, v ∈ e := by
+  refine ⟨fun h v ↦ h.isMatching.existsUnique_mem_edgeSet <| h.isSpanning v, fun h ↦ ?_⟩
+  refine ⟨isMatching_iff_existsUnique_mem_edgeSet.mpr fun v _ ↦ h v, fun v ↦ ?_⟩
+  have ⟨e, ⟨he, hv⟩, _⟩ := h v
+  exact mem_verts_of_mem_edge he hv
+
+alias ⟨IsPerfectMatching.existsUnique_mem_edgeSet, _⟩ :=
+  isPerfectMatching_iff_existsUnique_mem_edgeSet
 
 theorem isPerfectMatching_iff_forall_degree [∀ v, Fintype (M.neighborSet v)] :
     M.IsPerfectMatching ↔ ∀ v, M.degree v = 1 := by
@@ -297,6 +466,15 @@ lemma IsPerfectMatching.induce_connectedComponent_isMatching (h : M.IsPerfectMat
 lemma IsPerfectMatching.toSubgraph_iff (h : M.spanningCoe ≤ G') :
     (G'.toSubgraph M.spanningCoe h).IsPerfectMatching ↔ M.IsPerfectMatching := by
   simp only [isPerfectMatching_iff, toSubgraph_adj, spanningCoe_adj]
+
+theorem IsPerfectMatching.isMaximalMatching (h : M.IsPerfectMatching) : M.IsMaximalMatching := by
+  refine ⟨h.isMatching, fun M' h' hle ↦ ⟨fun v _ ↦ h.isSpanning v, fun u v hadj ↦ ?_⟩⟩
+  have ⟨w, huw, _⟩ := h.existsUnique_adj u
+  rwa [h' hadj.fst_mem |>.unique hadj <| hle.right huw]
+
+theorem IsPerfectMatching.isMaximumMatching (h : M.IsPerfectMatching) : M.IsMaximumMatching := by
+  refine maximalFor_IsMatching_cardinalMk_verts_iff.mp ⟨h.isMatching, fun M' h' hle ↦ ?_⟩
+  simpa [h.isSpanning.verts_eq_univ] using mk_monotone M'.verts.subset_univ
 
 end Subgraph
 

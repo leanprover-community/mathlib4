@@ -5,8 +5,10 @@ Authors: Christopher Hoskin, Violeta Hernández Palacios
 -/
 module
 
+public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Order.Zorn
 
 import Mathlib.Data.Set.Lattice.Bounded
 
@@ -323,6 +325,21 @@ protected lemma DirSupInaccOn.Ioi (a : α) : DirSupInaccOn D (Ioi a) :=
   DirSupInacc.Ioi a |>.dirSupInaccOn
 
 end LinearOrder
+
+section ChainCompletePartialOrder
+open ChainCompletePartialOrder
+variable [ChainCompletePartialOrder α]
+
+theorem DirSupClosed.exists_ge_maximal (hs : DirSupClosed s) {a : α} (ha : a ∈ s) :
+    ∃ b ≥ a, Maximal (· ∈ s) b := by
+  refine zorn_le_nonempty₀ s (fun c hsub hchain u hmem ↦ ⟨cSup ⟨c, ⟨u, hmem⟩, hchain⟩, ?_⟩) a ha
+  exact ⟨hs hsub ⟨u, hmem⟩ hchain.directedOn <| .cSup ⟨c, _, _⟩, (le_cSup _ · ·)⟩
+
+theorem DirSupClosed.exists_maximal (h : DirSupClosed s) (hne : s.Nonempty) :
+    ∃ a, Maximal (· ∈ s) a :=
+  hne.elim fun _ ha ↦ h.exists_ge_maximal ha |>.imp fun _ ↦ And.right
+
+end ChainCompletePartialOrder
 
 section CompleteLattice
 variable [CompleteLattice α]
