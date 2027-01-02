@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Set.Basic
 
-import Batteries.Tactic.Congr
+meta import Batteries.Tactic.Congr
 import Mathlib.Data.Option.Basic
 
 /-!

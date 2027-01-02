@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Jeremy Avigad, Simon Hudon
 -/
 module
 
-public import Batteries.Tactic.GeneralizeProofs
+public meta import Batteries.Tactic.GeneralizeProofs
 public import Mathlib.Basic.Rel
 public import Mathlib.Data.Part
 

@@ -6,7 +6,7 @@ Authors: Floris van Doorn
 
 module
 
-public import Lean.Meta.Tactic.Grind.RegisterCommand
+public meta import Lean.Meta.Tactic.Grind.RegisterCommand
 public import Std.Data.HashSet.Basic
 
 import Mathlib.Init

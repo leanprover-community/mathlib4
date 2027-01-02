@@ -9,7 +9,7 @@ public meta import Lean.Meta.Tactic.Cases
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.Push
 
-import all Lean.MetavarContext -- for `mkAuxMVarType`
+meta import all Lean.MetavarContext -- for `mkAuxMVarType`
 
 /-!
 # Without loss of generality tactic

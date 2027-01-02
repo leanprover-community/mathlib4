@@ -6,6 +6,7 @@ Jovan Gerbscheid
 -/
 module
 
+public meta import Batteries.Tactic.Trans
 public meta import Lean.Compiler.NoncomputableAttr
 public meta import Lean.Elab.App
 public meta import Lean.Meta.CoeAttr
@@ -14,7 +15,6 @@ public meta import Lean.Meta.Tactic.Rfl
 public meta import Lean.Meta.Tactic.Symm
 public meta import Mathlib.Lean.Meta.Simp
 public meta import Mathlib.Lean.Name
-public import Batteries.Tactic.Trans
 public import Mathlib.Tactic.Eqns
 public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Tactic.Translate.Expr

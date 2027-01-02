@@ -13,7 +13,6 @@ public meta import Mathlib.Tactic.FunProp.Types
 public import Mathlib.Tactic.FunProp.Decl
 public import Mathlib.Tactic.FunProp.Types
 
-import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
 /-!
 # `fun_prop` environment extensions storing theorems for `fun_prop`
