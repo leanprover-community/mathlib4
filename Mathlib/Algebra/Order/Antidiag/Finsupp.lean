@@ -87,14 +87,14 @@ theorem mem_finsuppAntidiag_insert {a : ι} {s : Finset ι}
       intro x hx
       rw [update_of_ne (ne_of_mem_of_not_mem hx h) n1 ⇑g]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem finsuppAntidiag_insert {a : ι} {s : Finset ι}
     (h : a ∉ s) (n : μ) :
     finsuppAntidiag (insert a s) n = (antidiagonal n).biUnion
       (fun p : μ × μ =>
         (finsuppAntidiag s p.snd).attach.map
-        ⟨fun f => Finsupp.update f.val a p.fst,
-        (fun ⟨f, hf⟩ ⟨g, hg⟩ hfg => Subtype.ext <| by
+        ⟨fun f => Finsupp.update f.val a p.fst, by
+          rintro ⟨f, hf⟩ ⟨g, hg⟩ hfg
+          refine Subtype.ext ?_
           simp only [mem_finsuppAntidiag] at hf hg
           simp only [DFunLike.ext_iff] at hfg ⊢
           intro x
@@ -102,7 +102,7 @@ theorem finsuppAntidiag_insert {a : ι} {s : Finset ι}
           · replace hf := mt (hf.2 ·) h
             replace hg := mt (hg.2 ·) h
             rw [notMem_support_iff.mp hf, notMem_support_iff.mp hg]
-          · simpa only [coe_update, Function.update, dite_eq_right hx] using hfg x)⟩) := by
+          · simpa only [coe_update, Function.update, dite_eq_right hx] using hfg x⟩) := by
   ext f
   rw [mem_finsuppAntidiag_insert h, mem_biUnion]
   simp_rw [mem_map, mem_attach, true_and, Subtype.exists, Embedding.coeFn_mk, exists_prop, and_comm,

@@ -84,6 +84,9 @@ and `R` is the coefficient ring. -/
 def MvPowerSeries (σ : Type*) (R : Type*) :=
   (σ →₀ ℕ) → R
 
+/-- Constructor for multivariate formal power series. -/
+def MvPowerSeries.mk {σ R : Type*} (f : (σ →₀ ℕ) → R) : MvPowerSeries σ R := f
+
 namespace MvPowerSeries
 
 open Finsupp
@@ -138,6 +141,10 @@ def coeff (n : σ →₀ ℕ) : MvPowerSeries σ R →ₗ[R] R :=
 theorem coeff_apply (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff d f = f d :=
   rfl
 
+@[simp]
+theorem coeff_mk (f : (σ →₀ ℕ) → R) (n : σ →₀ ℕ) : coeff n (mk f) = f n :=
+  rfl
+
 /-- Two multivariate formal power series are equal if all their coefficients are equal. -/
 @[ext]
 theorem ext {φ ψ : MvPowerSeries σ R} (h : ∀ n : σ →₀ ℕ, coeff n φ = coeff n ψ) : φ = ψ :=
@@ -147,18 +154,16 @@ theorem ext {φ ψ : MvPowerSeries σ R} (h : ∀ n : σ →₀ ℕ, coeff n φ 
 if and only if all their coefficients are equal. -/
 add_decl_doc MvPowerSeries.ext_iff
 
-set_option backward.isDefEq.respectTransparency false in
 theorem monomial_def [DecidableEq σ] (n : σ →₀ ℕ) :
     monomial n = LinearMap.single R (fun _ ↦ R) n := by
-  rw [monomial]
+  unfold monomial
   -- unify the `Decidable` arguments
-  convert rfl
+  rw [Subsingleton.elim (Classical.decEq σ) ‹_›]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem coeff_monomial [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
     coeff m (monomial n a) = if m = n then a else 0 := by
-  dsimp only [coeff, MvPowerSeries]
-  rw [monomial_def, LinearMap.proj_apply (i := m), LinearMap.single_apply, Pi.single_apply]
+  rw [monomial_def]
+  apply Pi.single_apply
 
 @[simp]
 theorem coeff_monomial_same (n : σ →₀ ℕ) (a : R) : coeff n (monomial n a) = a := by
@@ -212,7 +217,7 @@ instance : AddMonoidWithOne (MvPowerSeries σ R) where
 
 instance : Mul (MvPowerSeries σ R) :=
   letI := Classical.decEq σ
-  ⟨fun φ ψ n => ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ⟩
+  ⟨fun φ ψ ↦ .mk fun n ↦ ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ⟩
 
 theorem coeff_mul [DecidableEq σ] :
     coeff n (φ * ψ) = ∑ p ∈ antidiagonal n, coeff p.1 φ * coeff p.2 ψ := by
@@ -508,7 +513,7 @@ variable {S T : Type*} [AddMonoid R] [AddMonoid S] [AddMonoid T] (f : R →+ S) 
 /-- The additive map between multivariate formal power series obtained by applying an additive
 map `f : R →+ S` to each coefficient. -/
 def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
-  toFun φ n := f (φ n)
+  toFun φ := .mk fun n ↦ f (φ n)
   map_zero' := funext fun _ => f.map_zero
   map_add' _ _ := funext fun _ => f.map_add _ _
 
@@ -671,7 +676,7 @@ variable [Ring R] (p : MvPowerSeries σ R) (T : Subring R) (hp : ∀ n, p.coeff 
 /-- Given a multivariate formal power series `p` and a subring `T` that contains the
 coefficients of `p`, return the corresponding multivariate formal power series
 whose coefficients are in `T`. -/
-def toSubring : MvPowerSeries σ T := fun n => ⟨p.coeff n, hp n⟩
+def toSubring : MvPowerSeries σ T := mk fun n ↦ ⟨p.coeff n, hp n⟩
 
 @[simp]
 theorem coeff_toSubring {n : σ →₀ ℕ} : (p.toSubring T hp).coeff n = p.coeff n := rfl
@@ -695,61 +700,18 @@ section Semiring
 
 variable [Semiring R]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     (X s : MvPowerSeries σ R) ^ n ∣ φ ↔ ∀ m : σ →₀ ℕ, m s < n → coeff m φ = 0 := by
-  classical
   constructor
   · rintro ⟨φ, rfl⟩ m h
-    rw [coeff_mul, Finset.sum_eq_zero]
-    rintro ⟨i, j⟩ hij
-    rw [coeff_X_pow, ite_eq_right, zero_mul]
-    contrapose! h
-    dsimp at h
-    subst i
-    rw [mem_antidiagonal] at hij
-    rw [← hij, add_apply, Finsupp.single_eq_same]
-    exact Nat.le_add_right n _
+    rw [X_pow_eq, coeff_monomial_mul, ite_eq_right (by simpa using h)]
   · intro h
-    refine ⟨fun m => coeff (m + single s n) φ, ?_⟩
+    refine ⟨mk fun m ↦ coeff (m + single s n) φ, ?_⟩
     ext m
-    by_cases H : m - single s n + single s n = m
-    · rw [coeff_mul, Finset.sum_eq_single (single s n, m - single s n)]
-      · rw [coeff_X_pow, ite_eq_left rfl, one_mul]
-        simpa using! congr(coeff $H.symm φ)
-      · rintro ⟨i, j⟩ hij hne
-        rw [mem_antidiagonal] at hij
-        rw [coeff_X_pow]
-        split_ifs with hi
-        · exfalso
-          apply hne
-          rw [← hij, ← hi, Prod.mk_inj]
-          refine ⟨rfl, ?_⟩
-          ext t
-          simp only [add_tsub_cancel_left]
-        · exact zero_mul _
-      · intro hni
-        exfalso
-        apply hni
-        rwa [mem_antidiagonal, add_comm]
-    · rw [h, coeff_mul, Finset.sum_eq_zero]
-      · rintro ⟨i, j⟩ hij
-        rw [mem_antidiagonal] at hij
-        rw [coeff_X_pow]
-        split_ifs with hi
-        · exfalso
-          apply H
-          rw [← hij, hi]
-          ext
-          rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left,
-            add_comm]
-        · exact zero_mul _
-      · contrapose! H
-        ext t
-        by_cases hst : s = t
-        · subst t
-          simpa using! tsub_add_cancel_of_le H
-        · simp [hst]
+    rw [X_pow_eq, coeff_monomial_mul]
+    split_ifs with hm
+    · rw [one_mul, coeff_mk, tsub_add_cancel_of_le hm]
+    · exact h m (by simpa using hm)
 
 theorem X_dvd_iff {s : σ} {φ : MvPowerSeries σ R} :
     (X s : MvPowerSeries σ R) ∣ φ ↔ ∀ m : σ →₀ ℕ, m s = 0 → coeff m φ = 0 := by
@@ -766,7 +728,6 @@ open Finset
 
 variable {R : Type*} [CommSemiring R] {ι : Type*}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Coefficients of a product of power series -/
 theorem coeff_prod [DecidableEq ι] [DecidableEq σ]
     (f : ι → MvPowerSeries σ R) (d : σ →₀ ℕ) (s : Finset ι) :
@@ -921,13 +882,13 @@ variable {σ : Type*} {R : Type*} [CommSemiring R] (φ ψ : MvPolynomial σ R)
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 @[coe]
 def toMvPowerSeries : MvPolynomial σ R → MvPowerSeries σ R :=
-  fun φ n => φ.coeff n
+  fun φ ↦ MvPowerSeries.mk (φ.coeff ·)
 
 /-- The natural inclusion from multivariate polynomials into multivariate formal power series. -/
 instance coeToMvPowerSeries : Coe (MvPolynomial σ R) (MvPowerSeries σ R) :=
   ⟨toMvPowerSeries⟩
 
-theorem coe_def : (φ : MvPowerSeries σ R) = fun n => φ.coeff n :=
+theorem coe_def : (φ : MvPowerSeries σ R) = .mk (φ.coeff ·) :=
   rfl
 
 @[simp]
