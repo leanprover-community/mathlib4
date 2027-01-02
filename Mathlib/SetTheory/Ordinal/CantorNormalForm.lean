@@ -141,6 +141,12 @@ theorem cantorNF_of_lt {b o : Ordinal} (ho : o ≠ 0) (hb : o < b) : cantorNF b 
 @[deprecated (since := "2026-11-12")]
 alias CNF.of_lt := cantorNF_of_lt
 
+@[simp]
+theorem cantorNF_one_right (b : Ordinal) : cantorNF b 1 = [(0, 1)] := by
+  obtain hb | hb := le_or_gt b 1
+  · exact cantorNF_of_le_one hb one_ne_zero
+  · exact cantorNF_of_lt one_ne_zero hb
+
 /-- Evaluating the Cantor normal form of an ordinal returns the ordinal. -/
 theorem foldr_cantorNF (b o : Ordinal) :
     (cantorNF b o).foldr (fun p r ↦ b ^ p.1 * p.2 + r) 0 = o := by
@@ -258,6 +264,15 @@ theorem cantorCoeff_of_notMem {b o e : Ordinal} (h : e ∉ (cantorNF b o).map Pr
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_of_notMem_CNF := cantorCoeff_of_notMem
 
+theorem cantorCoeff_lt_left {b : Ordinal} (hb : 1 < b) (o e : Ordinal) : cantorCoeff b o e < b := by
+  by_cases he : e ∈ (cantorNF b o).map Prod.fst
+  · rw [List.mem_map, Prod.exists] at he
+    obtain ⟨e, c, h, rfl⟩ := he
+    rw [cantorCoeff_of_mem h]
+    exact snd_lt_of_mem_cantorNF hb h
+  · rw [cantorCoeff_of_notMem he]
+    exact hb.pos
+
 theorem cantorCoeff_eq_zero_of_lt {b o e : Ordinal} (h : o < b ^ e) : cantorCoeff b o e = 0 := by
   apply cantorCoeff_of_notMem
   rw [mem_map]
@@ -283,6 +298,11 @@ theorem cantorCoeff_zero_right (b : Ordinal) : cantorCoeff b 0 = 0 := by
 
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_zero_right := cantorCoeff_zero_right
+
+@[simp]
+theorem cantorCoeff_one_right (b : Ordinal) : cantorCoeff b 1 = single 0 1 := by
+  simp_rw [cantorCoeff, cantorNF_one_right]
+  exact singleton_lookupFinsupp ..
 
 theorem cantorCoeff_of_le_one {b : Ordinal} (hb : b ≤ 1) : cantorCoeff b = single 0 := by
   ext o a
@@ -314,6 +334,22 @@ theorem cantorCoeff_one_left : cantorCoeff 1 = single 0 :=
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_one_left := cantorCoeff_one_left
 
+theorem cantorCoeff_of_lt {b o : Ordinal} (hb : o < b) : cantorCoeff b o = single 0 o := by
+  obtain rfl | ho := eq_or_ne o 0
+  · simp
+  · simp_rw [cantorCoeff, cantorNF_of_lt ho hb]
+    exact singleton_lookupFinsupp ..
+
+theorem support_cantorCoeff_subset_Iio {b o e : Ordinal} (h : o < b ^ e) :
+    ↑(cantorCoeff b o).support ⊆ Set.Iio e := by
+  obtain rfl | hb := eq_zero_or_pos b
+  · grw [zero_opow_le] at h
+    simp_all
+  · intro x
+    rw [SetLike.mem_coe, mem_support_iff, Set.mem_Iio]
+    contrapose!
+    exact fun hx ↦ cantorCoeff_eq_zero_of_lt (h.trans_le (opow_le_opow_right hb hx))
+
 theorem cantorCoeff_opow_mul_add {b e x y : Ordinal} (hxb : x < b) (hy : y < b ^ e) :
     cantorCoeff b (b ^ e * x + y) = single e x + cantorCoeff b y := by
   obtain rfl | hx := eq_or_ne x 0
@@ -338,10 +374,19 @@ theorem cantorCoeff_opow_mul_add {b e x y : Ordinal} (hxb : x < b) (hy : y < b ^
       rw [mem_map, cantorNF_opow_mul_add hx hxb hy]
       simpa [he] using h
 
--- TODO: `cantorCoeff_opow_mul`, `cantorCoeff_opow_add`, `cantorCoeff_opow`.
-
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_opow_mul_add := cantorCoeff_opow_mul_add
+
+theorem cantorCoeff_opow_mul {b e x : Ordinal} (hxb : x < b) :
+    cantorCoeff b (b ^ e * x) = single e x := by
+  simpa using cantorCoeff_opow_mul_add hxb (opow_pos e hxb.pos)
+
+theorem cantorCoeff_opow_add {b e y : Ordinal} (hb : 1 < b) (hxb : y < b ^ e) :
+    cantorCoeff b (b ^ e + y) = single e 1 + cantorCoeff b y := by
+  simpa using cantorCoeff_opow_mul_add hb hxb
+
+theorem cantorCoeff_opow {b e : Ordinal} (hb : 1 < b) : cantorCoeff b (b ^ e) = single e 1 := by
+  simpa using cantorCoeff_opow_mul hb
 
 /-! ### Evaluate a Cantor normal form -/
 
