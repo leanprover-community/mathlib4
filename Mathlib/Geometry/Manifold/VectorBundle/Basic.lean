@@ -458,7 +458,7 @@ fiberwise linear. -/
 instance ContMDiffFiberwiseLinear.hasGroupoid :
     HasGroupoid (TotalSpace F E) (contMDiffFiberwiseLinear B F IB n) where
   compatible := by
-    rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+    rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
     have : MemTrivializationAtlas e := ⟨he⟩
     have : MemTrivializationAtlas e' := ⟨he'⟩
     rw [mem_contMDiffFiberwiseLinear_iff]
@@ -627,7 +627,7 @@ variable [∀ x : B, TopologicalSpace (E₁ x)] [∀ x : B, TopologicalSpace (E�
 /-- The direct sum of two `C^n` vector bundles over the same base is a `C^n` vector bundle. -/
 instance Bundle.Prod.contMDiffVectorBundle : ContMDiffVectorBundle n (F₁ × F₂) (E₁ ×ᵇ E₂) IB where
   contMDiffOn_coordChangeL := by
-    rintro _ _ ⟨e₁, e₂, i₁, i₂, rfl⟩ ⟨e₁', e₂', i₁', i₂', rfl⟩
+    rintro - - ⟨e₁, e₂, i₁, i₂, rfl⟩ ⟨e₁', e₂', i₁', i₂', rfl⟩
     refine ContMDiffOn.congr ?_ (e₁.coordChangeL_prod 𝕜 e₁' e₂ e₂')
     refine ContMDiffOn.clm_prodMap ?_ ?_
     · refine (contMDiffOn_coordChangeL e₁ e₁').mono ?_
@@ -719,13 +719,17 @@ theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsCont
 
 variable [Z.IsContMDiff IB n]
 
+/-- If a `VectorBundleCore` has `C^n` coordinate changes, then so does the corresponding
+`VectorPrebundle`. -/
+instance isContMDiff_toVectorPrebundle : Z.toVectorPrebundle.IsContMDiff IB n where
+  exists_contMDiffCoordChange := by
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
+    exact ⟨Z.coordChange i j, Z.contMDiffOn_coordChange IB i j,
+      fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
+
 /-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
 is a `C^n` vector bundle. -/
-instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB where
-  contMDiffOn_coordChangeL := by
-    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.contMDiffOn_coordChange IB i i').congr fun b hb ↦ ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
+instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB :=
+  Z.toVectorPrebundle.contMDiffVectorBundle IB
 
 end VectorBundleCore

@@ -775,6 +775,62 @@ instance addCommGroupFiber (x : B) : AddCommGroup (Z.Fiber x) :=
 instance moduleFiber (x : B) : Module R (Z.Fiber x) :=
   inferInstanceAs <| Module R F
 
+/-- The local trivializations of a vector bundle core, as pretrivializations. -/
+def localPretriv (i : ι) : Pretrivialization F (π F Z.Fiber) :=
+  Z.toFiberBundleCore.localPretriv i
+
+@[simp, mfld_simps]
+theorem localPretriv_baseSet (i : ι) : (Z.localPretriv i).baseSet = Z.baseSet i := rfl
+
+theorem localPretriv_apply (i : ι) (p : TotalSpace F Z.Fiber) :
+    Z.localPretriv i p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
+  rfl
+
+theorem localPretriv_symm_apply (i : ι) {b : B} (hb : b ∈ Z.baseSet i) (v : F) :
+    (Z.localPretriv i).symm b v = Z.coordChange i (Z.indexAt b) b v := by
+  rw [Pretrivialization.symm_apply _ hb]
+  rfl
+
+/-- The coordinate change between `Z.localPretriv i` and `Z.localPretriv j` is
+`Z.coordChange i j`. -/
+theorem localPretriv_coordChange (i j : ι) {b : B} (hb : b ∈ Z.baseSet i ∩ Z.baseSet j)
+    (v : F) : (Z.localPretriv j ⟨b, (Z.localPretriv i).symm b v⟩).2 = Z.coordChange i j b v := by
+  rw [Z.localPretriv_symm_apply i hb.1, localPretriv_apply, Z.coordChange_comp]
+  exact ⟨⟨hb.1, Z.mem_baseSet_at b⟩, hb.2⟩
+
+instance localPretriv.isLinear (i : ι) : (Z.localPretriv i).IsLinear R where
+  linear b _ := (Z.coordChange (Z.indexAt b) i b : F →ₗ[R] F).isLinear
+
+/-- The vector prebundle defined by a vector bundle core. Its pretrivializations are
+`Z.localPretriv i`, `i : ι`. -/
+def toVectorPrebundle : VectorPrebundle R F Z.Fiber where
+  pretrivializationAtlas := range Z.localPretriv
+  pretrivialization_linear' := by
+    rintro - ⟨i, rfl⟩
+    infer_instance
+  pretrivializationAt b := Z.localPretriv (Z.indexAt b)
+  mem_base_pretrivializationAt := Z.mem_baseSet_at
+  pretrivialization_mem_atlas _ := mem_range_self _
+  exists_coordChange := by
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
+    exact ⟨Z.coordChange i j, Z.continuousOn_coordChange i j,
+      fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
+  totalSpaceMk_isInducing := Z.toFiberBundleCore.toFiberPrebundle.totalSpaceMk_isInducing
+
+@[simp]
+theorem toVectorPrebundle_pretrivializationAtlas :
+    Z.toVectorPrebundle.pretrivializationAtlas = range Z.localPretriv :=
+  rfl
+
+@[simp]
+theorem toVectorPrebundle_pretrivializationAt (b : B) :
+    Z.toVectorPrebundle.pretrivializationAt b = Z.localPretriv (Z.indexAt b) :=
+  rfl
+
+theorem toVectorPrebundle_toFiberPrebundle :
+    Z.toVectorPrebundle.toFiberPrebundle = Z.toFiberBundleCore.toFiberPrebundle :=
+  rfl
+
 /-- The projection from the total space of a fiber bundle core, on its base. -/
 @[reducible, simp, mfld_simps]
 protected def proj : TotalSpace F Z.Fiber → B :=
@@ -798,7 +854,7 @@ theorem mem_trivChange_source (i j : ι) (p : B × F) :
 /-- Topological structure on the total space of a vector bundle created from core, designed so
 that all the local trivialization are continuous. -/
 instance toTopologicalSpace : TopologicalSpace Z.TotalSpace :=
-  fast_instance% Z.toFiberBundleCore.toTopologicalSpace
+  Z.toFiberBundleCore.toTopologicalSpace
 
 variable (b : B) (a : F)
 
@@ -888,15 +944,19 @@ instance fiberBundle : FiberBundle F Z.Fiber :=
 
 protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
 
-instance vectorBundle : VectorBundle R F Z.Fiber where
-  trivialization_linear' := by
-    rintro - ⟨i, rfl⟩
-    apply localTriv.isLinear
-  continuousOn_coordChange' := by
-    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.continuousOn_coordChange i i').congr fun b hb => ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
+instance vectorBundle : VectorBundle R F Z.Fiber :=
+  Z.toVectorPrebundle.toVectorBundle
+
+theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
+    e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e :=
+  Z.toFiberBundleCore.mem_trivializationAtlas_iff e
+
+theorem localTriv_mem_trivializationAtlas (i : ι) :
+    Z.localTriv i ∈ trivializationAtlas F Z.Fiber :=
+  Z.toFiberBundleCore.localTriv_mem_trivializationAtlas i
+
+instance memTrivializationAtlas_localTriv (i : ι) : MemTrivializationAtlas (Z.localTriv i) :=
+  ⟨Z.localTriv_mem_trivializationAtlas i⟩
 
 /-- The projection on the base of a vector bundle created from core is continuous -/
 @[continuity]
