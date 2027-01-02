@@ -9,7 +9,7 @@ module
 public import Mathlib.Tactic.Translate.Core
 
 /-!
-# The `@[to_additive]` attribute.
+# The `@[to_additive]` attribute
 
 The `@[to_additive]` attribute is used to translate multiplicative declarations to their
 additive equivalent. See the docstrings of `to_additive` for more information.
