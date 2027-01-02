@@ -268,6 +268,20 @@ protected abbrev IsEmpty.toLocallyFiniteOrderTop [Preorder α] [IsEmpty α] :
   finset_mem_Ici := isEmptyElim
   finset_mem_Ioi := isEmptyElim
 
+instance : LocallyFiniteOrder Empty :=
+  IsEmpty.toLocallyFiniteOrder
+
+@[to_dual]
+instance : LocallyFiniteOrderTop Empty :=
+  IsEmpty.toLocallyFiniteOrderTop
+
+instance : LocallyFiniteOrder PEmpty :=
+  IsEmpty.toLocallyFiniteOrder
+
+@[to_dual]
+instance : LocallyFiniteOrderTop PEmpty :=
+  IsEmpty.toLocallyFiniteOrderTop
+
 /-! ## Intervals as finsets -/
 
 namespace Finset
@@ -585,6 +599,79 @@ abbrev Fintype.toLocallyFiniteOrder [Fintype α] [DecidableLT α] [DecidableLE �
   finset_mem_Ico a b x := by simp only [Set.mem_toFinset, Set.mem_Ico]
   finset_mem_Ioc a b x := by simp only [Set.mem_toFinset, Set.mem_Ioc]
   finset_mem_Ioo a b x := by simp only [Set.mem_toFinset, Set.mem_Ioo]
+
+/--
+A type with at most one element is locally finite.
+
+This is not an instance as it would not be defeq to more specific instances.
+-/
+abbrev LocallyFiniteOrder.ofSubsingleton [Subsingleton α] : LocallyFiniteOrder α where
+  finsetIcc a _ := {a}
+  finsetIco _ _ := ∅
+  finsetIoc _ _ := ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by
+    obtain rfl := Subsingleton.elim a x
+    simp
+  finset_mem_Ico a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+  finset_mem_Ioc a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+  finset_mem_Ioo a b x := by
+    obtain rfl := Subsingleton.elim a x
+    obtain rfl := Subsingleton.elim a b
+    simp
+
+/--
+A type with a unique term is locally finite.
+
+This is not an instance as it would not be defeq to more specific instances.
+-/
+abbrev LocallyFiniteOrder.ofUnique [Unique α] : LocallyFiniteOrder α where
+  finsetIcc _ _ := {default}
+  finsetIco _ _ := ∅
+  finsetIoc _ _ := ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ico _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ioc _ _ _ := by simp [Unique.eq_default]
+  finset_mem_Ioo _ _ _ := by simp [Unique.eq_default]
+
+instance PUnit.instLocallyFiniteOrder : LocallyFiniteOrder PUnit :=
+  .ofUnique
+
+@[to_dual]
+instance PUnit.instLocallyFiniteOrderTop : LocallyFiniteOrderTop PUnit :=
+  inferInstance
+
+instance Bool.instLocallyFiniteOrder : LocallyFiniteOrder Bool where
+  finsetIcc a b :=
+    match a, b with
+    | false, true  => {false, true}
+    | false, false => {false}
+    | true , true  => {true}
+    | true , false => ∅
+  finsetIco a b :=
+    match a, b with
+    | false, true  => {false}
+    | _    , _     => ∅
+  finsetIoc a b :=
+    match a, b with
+    | false, true  => {true}
+    | _    , _     => ∅
+  finsetIoo _ _ := ∅
+  finset_mem_Icc a b x := by decide +revert
+  finset_mem_Ico a b x := by decide +revert
+  finset_mem_Ioc a b x := by decide +revert
+  finset_mem_Ioo a b x := by decide +revert
+
+@[to_dual]
+instance Bool.instLocallyFiniteOrderTop : LocallyFiniteOrderTop Bool :=
+  inferInstance
 
 instance : Subsingleton (LocallyFiniteOrder α) :=
   Subsingleton.intro fun h₀ h₁ => by
