@@ -39,7 +39,7 @@ The type of continuous additive monoid homomorphisms from `A` to `B`.
 
 When possible, instead of parametrizing results over `(f : ContinuousAddMonoidHom A B)`,
 you should parametrize
-over `(F : Type*) [FunLike F A B] [ContinuousMapClass F A B] [AddMonoidHomClass F A B] (f : F)`.
+over `(F : Type*) [FunLike F A B] [ContinuousMapClass F] [AddMonoidHomClass F A B] (f : F)`.
 
 When you extend this structure,
 make sure to extend `ContinuousMapClass` and/or `AddMonoidHomClass`, if needed.
@@ -52,7 +52,7 @@ The type of continuous monoid homomorphisms from `A` to `B`.
 
 When possible, instead of parametrizing results over `(f : ContinuousMonoidHom A B)`,
 you should parametrize
-over `(F : Type*) [FunLike F A B] [ContinuousMapClass F A B] [MonoidHomClass F A B] (f : F)`.
+over `(F : Type*) [FunLike F A B] [ContinuousMapClass F] [MonoidHomClass F A B] (f : F)`.
 
 When you extend this structure,
 make sure to extend `ContinuousMapClass` and/or `MonoidHomClass`, if needed.
@@ -95,7 +95,7 @@ instance instMonoidHomClass : MonoidHomClass (A →ₜ* B) A B where
   map_one f := f.map_one'
 
 @[to_additive]
-instance instContinuousMapClass : ContinuousMapClass (A →ₜ* B) A B where
+instance instContinuousMapClass : ContinuousMapClass (A →ₜ* B) where
   map_continuous f := f.continuous_toFun
 
 @[to_additive (attr := simp)]
@@ -111,11 +111,11 @@ section
 
 variable {F : Type*} [FunLike F A B]
 
-/-- Turn an element of a type `F` satisfying `MonoidHomClass F A B` and `ContinuousMapClass F A B`
+/-- Turn an element of a type `F` satisfying `MonoidHomClass F A B` and `ContinuousMapClass F`
 into a `ContinuousMonoidHom`. -/
 @[to_additive /-- Turn an element of a type `F` satisfying
-`AddMonoidHomClass F A B` and `ContinuousMapClass F A B` into a `ContinuousAddMonoidHom`. -/]
-protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) : A →ₜ* B :=
+`AddMonoidHomClass F A B` and `ContinuousMapClass F` into a `ContinuousAddMonoidHom`. -/]
+protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F] (f : F) : A →ₜ* B :=
   { MonoidHom.ofClass f with
     continuous_toFun := by dsimp; fun_prop }
 
@@ -123,21 +123,21 @@ protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) 
   ContinuousMonoidHom.ofClass
 
 @[to_additive (attr := simp)]
-protected lemma coe_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
+protected lemma coe_ofClass [MonoidHomClass F A B] [ContinuousMapClass F] (f : F) :
     ⇑(ContinuousMonoidHom.ofClass f) = f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] protected alias coe_coe :=
   ContinuousMonoidHom.coe_ofClass
 
 @[to_additive (attr := simp)]
-lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
+lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F] (f : F) :
     (ContinuousMonoidHom.ofClass f : A →* B) = f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias
     toMonoidHom_toContinuousMonoidHom := toMonoidHom_ofClass
 
 @[to_additive (attr := simp)]
-lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B]
+lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F]
     (f : F) : (ContinuousMonoidHom.ofClass f).toContinuousMap = .ofClass f := rfl
 
 @[to_additive (attr := deprecated (since := "2026-11-24"))] alias

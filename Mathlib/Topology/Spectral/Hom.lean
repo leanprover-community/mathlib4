@@ -97,7 +97,7 @@ protected def SpectralMap.ofClass [TopologicalSpace X] [TopologicalSpace Y] [Fun
 
 -- See note [lower instance priority]
 instance (priority := 100) SpectralMapClass.toContinuousMapClass [TopologicalSpace X]
-    [TopologicalSpace Y] [FunLike F X Y] [SpectralMapClass F X Y] : ContinuousMapClass F X Y :=
+    [TopologicalSpace Y] [FunLike F X Y] [SpectralMapClass F X Y] : ContinuousMapClass F :=
   { ‹SpectralMapClass F X Y› with map_continuous := fun f => (map_spectral f).continuous }
 
 /-! ### Spectral maps -/

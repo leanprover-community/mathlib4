@@ -339,7 +339,7 @@ theorem ediam_image (s : Set X) : Metric.ediam (f '' s) = Metric.ediam s :=
 theorem ediam_range : Metric.ediam (range f) = Metric.ediam (univ : Set X) :=
   (IsometryClass.isometry f).ediam_range
 
-instance toContinuousMapClass : ContinuousMapClass F X Y where
+instance toContinuousMapClass : ContinuousMapClass F where
   map_continuous := IsometryClass.continuous
 
 end

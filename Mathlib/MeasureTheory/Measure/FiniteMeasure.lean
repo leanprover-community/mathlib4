@@ -832,7 +832,7 @@ lemma continuous_iff_forall_continuousMap_continuous_integral :
 
 variable [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {F : Type*}
 
-lemma continuous_lintegral_continuousMap [FunLike F X ℝ≥0] [ContinuousMapClass F X ℝ≥0] (f : F) :
+lemma continuous_lintegral_continuousMap [FunLike F X ℝ≥0] [ContinuousMapClass F] (f : F) :
     Continuous fun μ : FiniteMeasure X ↦ ∫⁻ x, f x ∂μ :=
   continuous_iff_forall_continuousMap_continuous_lintegral.1 continuous_id ⟨f, map_continuous f⟩
 
@@ -844,7 +844,7 @@ variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurable
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} {F : Filter ι} {μs : ι → FiniteMeasure X} {ν : FiniteMeasure X}
   {T : Type*} [FunLike T X E] [BoundedContinuousMapClass T X E]
-  {T' : Type*} [FunLike T' X E] [ContinuousMapClass T' X E]
+  {T' : Type*} [FunLike T' X E] [ContinuousMapClass T']
 
 /-- This lemma is superseded by `tendsto_integral_of_continuous_of_norm_le`. -/
 private lemma tendsto_integral_of_continuous_of_norm_le_of_real (C : ℝ) (f : X → ℝ)
