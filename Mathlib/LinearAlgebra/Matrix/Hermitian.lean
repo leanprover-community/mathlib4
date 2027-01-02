@@ -310,7 +310,7 @@ theorem isHermitian_mul_mul_conjTranspose [Fintype m] {A : Matrix m m α} (B : M
 
 lemma IsHermitian.commute_iff [Fintype n] {A B : Matrix n n α}
     (hA : A.IsHermitian) (hB : B.IsHermitian) : Commute A B ↔ (A * B).IsHermitian :=
-  hA.isSelfAdjoint.commute_iff hB.isSelfAdjoint
+  (hA.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hB.isSelfAdjoint).symm
 
 lemma IsHermitian.star_dotProduct_mulVec_comm [Fintype n] {A : Matrix n n α}
     (hA : A.IsHermitian) (x y : n → α) :
