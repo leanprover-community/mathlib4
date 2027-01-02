@@ -82,6 +82,7 @@ attribute [norm_cast] coe_mulSupport AddSubmonoid.coe_support
 @[to_additive (attr := simp)]
 theorem mem_mulSupport {x} : x ∈ M.mulSupport ↔ x ∈ M ∧ x⁻¹ ∈ M := .rfl
 
+variable (M) in
 @[to_additive (attr := simp)]
 theorem mulSupport_toSubmonoid : M.mulSupport.toSubmonoid = M ⊓ M⁻¹ := rfl
 
@@ -105,27 +106,25 @@ theorem IsMulPointed.eq_one_of_mem_of_inv_mem (hM : M.IsMulPointed)
     {x : G} (hx₁ : x ∈ M) (hx₂ : x⁻¹ ∈ M) : x = 1 := hM hx₁ hx₂ (mul_inv_cancel x)
 
 @[to_additive]
-lemma isMulPointed_iff_eq_one_of_mem_of_inv_mem : M.IsMulPointed ↔ ∀ x ∈ M, x⁻¹ ∈ M → x = 1 where
+lemma isMulPointed_iff_inv : M.IsMulPointed ↔ ∀ x ∈ M, x⁻¹ ∈ M → x = 1 where
   mp hM _ := hM.eq_one_of_mem_of_inv_mem
   mpr h x hx y hy hxy := h x hx <| by rwa [inv_eq_of_mul_eq_one_right hxy]
 
-@[to_additive] alias ⟨_, IsMulPointed.of_mem_inv_mem⟩ := isMulPointed_iff_eq_one_of_mem_of_inv_mem
+@[to_additive]
+theorem isMulPointed_iff_mulSupport_eq_bot : M.IsMulPointed ↔ M.mulSupport = ⊥ := by
+  simp_rw [Subgroup.ext_iff, isMulPointed_iff_inv, mem_mulSupport]
+  grind [one_mem, inv_one, Subgroup.mem_bot]
 
 namespace IsMulPointed
+
+@[to_additive] alias ⟨_, of_inv⟩ := isMulPointed_iff_inv
+@[to_additive] alias ⟨_, of_mulSupport_eq_bot⟩ := isMulPointed_iff_mulSupport_eq_bot
+@[to_additive (attr := simp)] alias ⟨mulSupport_eq_bot, _⟩ := isMulPointed_iff_mulSupport_eq_bot
 
 @[to_additive (attr := deprecated (since := "2026-09-28"))]
 alias eq_one_of_mem_of_inv_mem₂ := eq_one_of_mem_of_inv_mem
 
-@[to_additive (attr := deprecated (since := "2026-09-28"))] alias mk := of_mem_inv_mem
-
-@[to_additive]
-theorem _root_.isMulPointed_iff_mulSupport_eq_bot : M.IsMulPointed ↔ M.mulSupport = ⊥ := by
-  simp_rw [Subgroup.ext_iff, isMulPointed_iff_eq_one_of_mem_of_inv_mem, mem_mulSupport]
-  grind [one_mem, inv_one, Subgroup.mem_bot]
-
-@[to_additive (attr := simp)] alias ⟨mulSupport_eq_bot, _⟩ := isMulPointed_iff_mulSupport_eq_bot
-
-@[to_additive] alias ⟨_, of_mulSupport_eq_bot⟩ := isMulPointed_iff_mulSupport_eq_bot
+@[to_additive (attr := deprecated (since := "2026-09-28"))] alias mk := of_inv
 
 end IsMulPointed
 
@@ -150,8 +149,7 @@ theorem of_le {N : Submonoid G} (hM : M.IsMulSpanning) (h : M ≤ N) : N.IsMulSp
 @[to_additive]
 theorem maximal_isMulPointed (hMp : M.IsMulPointed) (hMs : M.IsMulSpanning) :
     Maximal IsMulPointed M := by
-  grind [Maximal, le_iff_mem_imp_mem, isMulPointed_iff_eq_one_of_mem_of_inv_mem, IsMulSpanning,
-    inv_one]
+  grind [Maximal, le_iff_mem_imp_mem, isMulPointed_iff_inv, IsMulSpanning, inv_one]
 
 end IsMulSpanning
 
