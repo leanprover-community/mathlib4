@@ -66,7 +66,7 @@ algebra of germs along that filter. If `U` is preconnected with at least two poi
 field, the function field of `U`, see `MeromorphicOn.FunctionRing.instField`.
 -/
 def functionRing : Subalgebra 𝕜 (Germ (codiscreteWithin U) 𝕜') :=
-  (subalgebra 𝕜 𝕜' U).map (Germ.coeAlgHom 𝕜 _)
+  (subalgebra 𝕜 𝕜' U).map (Product.coeAlgHom 𝕜 _)
 
 /--
 A germ belongs to the ring of meromorphic functions modulo equality along `codiscreteWithin U` iff
@@ -91,7 +91,7 @@ represents in the ring of meromorphic functions modulo equality along `codiscret
 -/
 @[simps!]
 def toFunctionRingAlgHom : subalgebra 𝕜 𝕜' U →ₐ[𝕜] functionRing 𝕜 𝕜' U :=
-  ((Germ.coeAlgHom 𝕜 _).comp (subalgebra 𝕜 𝕜' U).val).codRestrict _
+  ((Product.coeAlgHom 𝕜 _).comp (subalgebra 𝕜 𝕜' U).val).codRestrict _
     fun f ↦ coe_mem_functionRing f.property
 
 /--
@@ -118,7 +118,7 @@ hypotheses on `U`. The same holds for quotients and integer powers.
 noncomputable instance : Inv (functionRing 𝕜 𝕜' U) where
   inv a := ⟨(a : Germ (codiscreteWithin U) 𝕜')⁻¹, by
     obtain ⟨f, hf, hfa⟩ := mem_functionRing_iff.1 a.property
-    exact mem_functionRing_iff.2 ⟨f⁻¹, hf.inv, by rw [Germ.coe_inv, hfa]⟩⟩
+    exact mem_functionRing_iff.2 ⟨f⁻¹, hf.inv, by simp [hfa]⟩⟩
 
 @[simp, norm_cast]
 theorem coe_inv (a : functionRing 𝕜 𝕜' U) :
@@ -193,7 +193,7 @@ protected theorem mul_inv_cancel (hU : IsPreconnected U) {a : functionRing 𝕜 
   have h0 : ¬ f =ᶠ[codiscreteWithin U] 0 := fun h ↦ ha (Subtype.ext (hfa ▸ Germ.coe_eq.2 h))
   apply Subtype.ext
   push_cast
-  rw [← hfa, ← Germ.coe_inv, ← Germ.coe_mul]
+  simp_rw [← hfa, ← Product.coe_inv, ← Product.coe_mul, ← Product.coe_one]
   exact Germ.coe_eq.2 (hf.mul_inv_eventuallyEq hU h0)
 
 /--
