@@ -156,6 +156,34 @@ lemma whiskerLeft_μ_comp_μ (X Y Z : C) :
       μ F X Y ▷ F.obj Z ≫ μ F (X ⊗ Y) Z ≫ F.map (α_ X Y Z).hom := by
   rw [associativity, Iso.inv_hom_id_assoc]
 
+variable {F} in
+/-- A functor that is isomorphic to a lax monoidal functor is lax monoidal. -/
+@[instance_reducible, simps]
+def ofIso {G : C ⥤ D} (e : F ≅ G) : G.LaxMonoidal where
+  ε := ε F ≫ e.hom.app _
+  μ X Y := (e.inv.app _ ⊗ₘ e.inv.app _) ≫ μ F X Y ≫ e.hom.app _
+  μ_natural_left f Y := by
+    rw [whiskerRight_comp_tensorHom_assoc, e.inv.naturality, ← tensorHom_comp_whiskerRight_assoc,
+      μ_natural_left_assoc, e.hom.naturality, assoc, assoc]
+  μ_natural_right X f := by
+    rw [whiskerLeft_comp_tensorHom_assoc, e.inv.naturality, ← tensorHom_comp_whiskerLeft_assoc,
+      μ_natural_right_assoc, e.hom.naturality, assoc, assoc]
+  associativity X Y Z := by
+    rw [assoc, assoc, whiskerRight_comp_tensorHom_assoc, whiskerLeft_comp_tensorHom_assoc,
+      assoc, assoc, assoc, assoc, e.hom_inv_id_app, e.hom_inv_id_app, comp_id, comp_id,
+      ← tensorHom_comp_whiskerRight_assoc, ← tensorHom_comp_whiskerLeft_assoc,
+      ← e.hom.naturality, associativity_assoc, associator_naturality_assoc]
+  left_unitality X := by
+    rw [assoc, assoc, whiskerRight_comp_tensorHom_assoc, assoc, e.hom_inv_id_app, comp_id,
+      ε_tensorHom_comp_μ_assoc, ← e.hom.naturality]
+    simp
+  right_unitality X := by
+    rw [assoc, assoc, whiskerLeft_comp_tensorHom_assoc, assoc, e.hom_inv_id_app, comp_id,
+      tensorHom_ε_comp_μ_assoc, ← e.hom.naturality]
+    simp
+
+end
+
 /--
 Copy of a lax monoidal structure with new `ε` and `μ` fields equal to the old ones.
 
@@ -167,8 +195,6 @@ def copy {F : C ⥤ D} (hF : F.LaxMonoidal) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (hε : ε' = ε F := by cat_disch) (hμ : μ' = μ F := by cat_disch) : F.LaxMonoidal where
   ε := ε'
   μ := μ'
-
-end
 
 section
 
@@ -283,6 +309,7 @@ class OplaxMonoidal (F : C ⥤ D) where
 namespace OplaxMonoidal
 
 attribute [reassoc (attr := simp)] δ_natural_left δ_natural_right
+attribute [reassoc] oplax_associativity oplax_left_unitality oplax_right_unitality
 
 @[reassoc (attr := simp)]
 alias associativity := oplax_associativity
@@ -342,6 +369,32 @@ lemma δ_comp_whiskerLeft_δ (X Y Z : C) :
     δ F X (Y ⊗ Z) ≫ F.obj X ◁ δ F Y Z = F.map (α_ X Y Z).inv ≫
       δ F (X ⊗ Y) Z ≫ δ F X Y ▷ F.obj Z ≫ (α_ (F.obj X) (F.obj Y) (F.obj Z)).hom := by
   rw [associativity, ← F.map_comp_assoc, Iso.inv_hom_id, Functor.map_id, Category.id_comp]
+
+variable {F} in
+/-- A functor that is isomorphic to an oplax monoidal functor is oplax monoidal. -/
+@[instance_reducible, simps]
+def ofIso {G : C ⥤ D} (e : F ≅ G) : G.OplaxMonoidal where
+  η := e.inv.app _ ≫ η F
+  δ X Y := e.inv.app _ ≫ δ F X Y ≫ (e.hom.app _ ⊗ₘ e.hom.app _)
+  δ_natural_left f Y := by
+    rw [assoc, assoc, tensorHom_comp_whiskerRight, ← e.hom.naturality,
+      ← whiskerRight_comp_tensorHom, δ_natural_left_assoc, e.inv.naturality_assoc]
+  δ_natural_right X f := by
+    rw [assoc, assoc, tensorHom_comp_whiskerLeft, ← e.hom.naturality,
+      ← whiskerLeft_comp_tensorHom, δ_natural_right_assoc, e.inv.naturality_assoc]
+  oplax_associativity X Y Z := by
+    rw [assoc, assoc, assoc, assoc, tensorHom_comp_whiskerRight_assoc, tensorHom_comp_whiskerLeft,
+      e.hom_inv_id_app_assoc, e.hom_inv_id_app_assoc, ← whiskerRight_comp_tensorHom_assoc,
+      ← whiskerLeft_comp_tensorHom, associator_naturality, associativity_assoc,
+      e.inv.naturality_assoc]
+  oplax_left_unitality X := by
+    rw [assoc, assoc, tensorHom_comp_whiskerRight, e.hom_inv_id_app_assoc, δ_comp_η_tensorHom,
+      e.inv.naturality_assoc]
+    simp
+  oplax_right_unitality X := by
+    rw [assoc, assoc, tensorHom_comp_whiskerLeft, e.hom_inv_id_app_assoc, δ_comp_tensorHom_η,
+      e.inv.naturality_assoc]
+    simp
 
 end
 
@@ -1310,7 +1363,7 @@ variable {C D}
 /--
 Auxiliary definition for `Functor.Monoidal.transport`
 -/
-@[simps!]
+@[simps!, deprecated "No replacement, see `Functor.Monoidal.transport`" (since := "2026-12-10")]
 def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMonoidal where
   εIso := εIso F ≪≫ i.app _
   μIso X Y := tensorIso (i.symm.app _) (i.symm.app _) ≪≫ μIso F X Y ≪≫ i.app _
@@ -1351,8 +1404,9 @@ def coreMonoidalTransport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.CoreMon
 Transport the structure of a monoidal functor along a natural isomorphism of functors.
 -/
 @[instance_reducible]
-def transport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.Monoidal :=
-  (coreMonoidalTransport i).toMonoidal
+def transport {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : G.Monoidal where
+  toLaxMonoidal := .ofIso i
+  toOplaxMonoidal := .ofIso i
 
 @[reassoc]
 lemma transport_ε {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) : letI := transport i
@@ -1373,7 +1427,7 @@ lemma transport_μ {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) (X Y : C) : letI :
 lemma transport_δ {F G : C ⥤ D} [F.Monoidal] (i : F ≅ G) (X Y : C) : letI := transport i
     OplaxMonoidal.δ G X Y =
       i.inv.app (X ⊗ Y) ≫ OplaxMonoidal.δ F X Y ≫ (i.hom.app X ⊗ₘ i.hom.app Y) :=
-  coreMonoidalTransport_μIso_inv _ _ _
+  rfl
 
 end Functor.Monoidal
 
