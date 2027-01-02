@@ -72,7 +72,9 @@ this file uses `E → E →L[𝕜] F` instead of continuous alternating maps for
 
 ### Differentiability assumptions
 
-The definitions in this file make sense if the path is a piecewise $`C^1` curve.
+The definitions in this file make sense if the path is a piecewise $`C^1` curve or, more generally,
+an absolutely continuous a.e. differentiable path,
+see `Mathlib/MeasureTheory/Integral/CurveIntegral/AbsolutelyContinuous.lean`.
 Poincaré lemma (formalization WIP, see #24019) implies that for a closed 1-form on an open set `U`,
 the integral depends on the homotopy class of the path only,
 thus we can define the integral along a continuous path
