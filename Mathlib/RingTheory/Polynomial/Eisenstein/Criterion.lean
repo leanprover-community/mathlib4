@@ -104,8 +104,8 @@ private lemma generalizedEisenstein_aux {q f g : R[X]} {p : ℕ}
     exact hg_div
   by_contra hg'
   apply hgP
-  rw [hg, leadingCoeff, coeff_add, ← hg, coeff_C_apply, ite_eq_right hg', zero_add,
-    mem_ker, ← coeff_map, hr, coeff_zero]
+  rw [hg, leadingCoeff, AddMonoidAlgebra.coeff_add_apply, ← hg, coeff_C_apply, ite_eq_right hg',
+    zero_add, mem_ker, ← coeff_map, hr, coeff_zero]
 
 /--
 A generalized Eisenstein criterion

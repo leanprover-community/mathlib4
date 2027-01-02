@@ -25,7 +25,7 @@ and thus works for polynomials over semirings as well as rings.
 
 noncomputable section
 
-open Finset
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
@@ -158,7 +158,8 @@ theorem eraseLead_add_of_degree_lt_left {p q : R[X]} (pq : q.degree < p.degree) 
   by_cases nd : n = p.natDegree
   · rw [nd, eraseLead_coeff, ite_eq_left (natDegree_add_eq_left_of_degree_lt pq).symm]
     simpa using (coeff_eq_zero_of_degree_lt (lt_of_lt_of_le pq degree_le_natDegree)).symm
-  · rw [eraseLead_coeff, coeff_add, coeff_add, eraseLead_coeff, ite_eq_right, ite_eq_right nd]
+  · rw [eraseLead_coeff, coeff_add_apply, coeff_add_apply, eraseLead_coeff, ite_eq_right,
+      ite_eq_right nd]
     rintro rfl
     exact nd (natDegree_add_eq_left_of_degree_lt pq)
 
@@ -172,7 +173,8 @@ theorem eraseLead_add_of_degree_lt_right {p q : R[X]} (pq : p.degree < q.degree)
   by_cases nd : n = q.natDegree
   · rw [nd, eraseLead_coeff, ite_eq_left (natDegree_add_eq_right_of_degree_lt pq).symm]
     simpa using (coeff_eq_zero_of_degree_lt (lt_of_lt_of_le pq degree_le_natDegree)).symm
-  · rw [eraseLead_coeff, coeff_add, coeff_add, eraseLead_coeff, ite_eq_right, ite_eq_right nd]
+  · rw [eraseLead_coeff, coeff_add_apply, coeff_add_apply, eraseLead_coeff, ite_eq_right,
+      ite_eq_right nd]
     rintro rfl
     exact nd (natDegree_add_eq_right_of_degree_lt pq)
 

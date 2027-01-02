@@ -180,7 +180,7 @@ theorem isNonarchimedean_gaussNorm (hna : IsNonarchimedean v) {c : ℝ} (hc : 0 
   calc
   v ((p + q).coeff i) * c ^ i
     ≤ max (v (p.coeff i)) (v (q.coeff i)) * c ^ i := by
-    rw [coeff_add]
+    rw [AddMonoidAlgebra.coeff_add_apply]
     gcongr
     exact hna (p.coeff i) (q.coeff i)
   _ = max (v (p.coeff i) * c ^ i) (v (q.coeff i) * c ^ i) := by

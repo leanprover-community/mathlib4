@@ -527,7 +527,7 @@ def liftPolyₗ {T : Type*} [AddCommGroup T] [Module R T] (g : R[X] →ₗ[R] T)
 def coeff : S →ₗ[R] ℕ → R :=
   h.liftPolyₗ
     { toFun p := ⇑p.coeff
-      map_add' p q := funext (Polynomial.coeff_add p q)
+      map_add' p q := by simp
       map_smul' c p := funext fun _ ↦ AddMonoidAlgebra.coeff_smul_apply c p _ }
 
 theorem coeff_apply_lt (z : S) (i : ℕ) (hi : i < natDegree f) :

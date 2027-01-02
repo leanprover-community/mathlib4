@@ -46,12 +46,7 @@ set_option backward.privateInPublic.warn false in
 /-- The `n`th truncation of a formal power series to a polynomial. -/
 def trunc (n : ℕ) : R⟦X⟧ →ₗ[R] R[X] where
   toFun := truncAux n
-  map_add' φ ψ := by
-    ext m
-    simp only [coeff_truncAux, Polynomial.coeff_add]
-    split_ifs with H
-    · rfl
-    · rw [zero_add]
+  map_add' φ ψ := by aesop (add simp [coeff_truncAux])
   map_smul' t φ := by ext; simp [truncAux, Finsupp.single_apply]
 
 lemma trunc_apply (n : ℕ) (φ : R⟦X⟧) :

@@ -34,6 +34,7 @@ variable [Semiring R] {p q : R[X]}
 
 section Coeff
 
+@[deprecated AddMonoidAlgebra.coeff_add_apply +typeChanged (since := "2026-12-31")]
 theorem coeff_add (p q : R[X]) (n : ℕ) : coeff (p + q) n = coeff p n + coeff q n := rfl
 
 @[deprecated AddMonoidAlgebra.coeff_smul_apply +typeChanged (since := "2026-09-03")]
@@ -63,7 +64,7 @@ variable (R) in
 /-- The nth coefficient, as a linear map. -/
 def lcoeff (n : ℕ) : R[X] →ₗ[R] R where
   toFun p := coeff p n
-  map_add' p q := coeff_add p q n
+  map_add' p q := coeff_add_apply p q n
   map_smul' _ _ := coeff_smul_apply ..
 
 @[simp]
@@ -111,7 +112,7 @@ def constantCoeff : R[X] →+* R where
   map_one' := AddMonoidAlgebra.coeff_one_zero
   map_mul' := mul_coeff_zero
   map_zero' := coeff_zero 0
-  map_add' p q := coeff_add p q 0
+  map_add' p q := coeff_add_apply p q 0
 
 lemma constantCoeff_surjective : Function.Surjective (constantCoeff (R := R)) :=
   fun x ↦ ⟨C x, by simp⟩
@@ -174,7 +175,7 @@ section Fewnomials
 theorem support_binomial {k m : ℕ} (hkm : k ≠ m) {x y : R} (hx : x ≠ 0) (hy : y ≠ 0) :
     support (C x * X ^ k + C y * X ^ m) = {k, m} := by
   apply subset_antisymm (support_binomial_subset k m x y)
-  simp_rw [insert_subset_iff, singleton_subset_iff, mem_support_iff, coeff_add, coeff_C_mul,
+  simp_rw [insert_subset_iff, singleton_subset_iff, mem_support_iff, coeff_add_apply, coeff_C_mul,
     coeff_X_pow_self, mul_one, coeff_X_pow_apply, ite_eq_right hkm, ite_eq_right hkm.symm, mul_zero,
     zero_add, add_zero, Ne, hx, hy, not_false_eq_true, and_true]
 
@@ -182,7 +183,7 @@ theorem support_trinomial {k m n : ℕ} (hkm : k < m) (hmn : m < n) {x y z : R} 
     (hy : y ≠ 0) (hz : z ≠ 0) :
     support (C x * X ^ k + C y * X ^ m + C z * X ^ n) = {k, m, n} := by
   apply subset_antisymm (support_trinomial_subset k m n x y z)
-  simp_rw [insert_subset_iff, singleton_subset_iff, mem_support_iff, coeff_add, coeff_C_mul,
+  simp_rw [insert_subset_iff, singleton_subset_iff, mem_support_iff, coeff_add_apply, coeff_C_mul,
     coeff_X_pow_self, mul_one, coeff_X_pow_apply, ite_eq_right hkm.ne, ite_eq_right hkm.ne',
     ite_eq_right hmn.ne, ite_eq_right hmn.ne', ite_eq_right (hkm.trans hmn).ne,
     ite_eq_right (hkm.trans hmn).ne', mul_zero, add_zero, zero_add, Ne, hx, hy, hz,
@@ -311,7 +312,7 @@ theorem smul_eq_C_mul (a : R) : a • p = C a * p := by simp [← coeff_inj, Fin
 theorem update_eq_add_sub_coeff {R : Type*} [Ring R] (p : R[X]) (n : ℕ) (a : R) :
     p.update n a = p + Polynomial.C (a - p.coeff n) * Polynomial.X ^ n := by
   ext
-  rw [coeff_update_apply, coeff_add, coeff_C_mul_X_pow]
+  rw [coeff_update_apply, coeff_add_apply, coeff_C_mul_X_pow]
   split_ifs with h <;> simp [h]
 
 end Coeff
