@@ -28,7 +28,7 @@ gives better definitional equalities.
 
 public noncomputable section
 
-variable {E F : Type*}
+variable {D E F : Type*}
 
 variable [NormedAddCommGroup E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -269,6 +269,16 @@ theorem toLpₗᵢ_symm_apply (f : Lp F p (volume : Measure E)) :
 instance : CompleteSpace H^{s, p}(E, F) :=
   (toLpₗᵢ E F s p).toIsometryEquiv.completeSpace
 
+variable [AddCommGroup D] [Module ℂ D] [TopologicalSpace D]
+
+/-- Construct a continuous linear map from a topological vector space `D` to `H^{s,p}`. -/
+def mkCLM (A : D → 𝓢'(E, F)) (B : D →L[ℂ] Lp F p (volume : Measure E))
+    (h : ∀ x, besselPotential E F s (A x) = B x) : D →L[ℂ] H^{s, p}(E, F) where
+  toFun x := ⟨A x, B x, h x⟩
+  map_add' x w := injective_toLp E F s p (map_add B x w)
+  map_smul' c x := injective_toLp E F s p (map_smul B c x)
+  cont := (toLpₗᵢ E F s p).comp_continuous_iff.mp B.continuous
+
 end NormedSpace
 
 section InnerProductSpace
@@ -290,6 +300,78 @@ instance (s : ℝ) : InnerProductSpace ℂ H^{s}(E, F) where
 end InnerProductSpace
 
 end BesselPotentialSpace
+
+namespace SchwartzMap
+
+section NormedSpace
+
+variable [NormedSpace ℂ F]
+
+open scoped BesselPotentialSpace
+
+variable {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
+
+variable (E F s p) in
+/-- The embedding of Schwartz functions into the Sobolev space. -/
+def toBesselPotentialSpace : 𝓢(E, F) →L[ℂ] H^{s, p}(E, F) :=
+  BesselPotentialSpace.mkCLM
+    (toTemperedDistributionCLM E F volume)
+    (toLpCLM ℂ F p (volume : Measure E) ∘L
+      fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))))
+    (by simpa [besselPotential] using
+      fourierMultiplierCLM_toTemperedDistributionCLM_eq (by fun_prop))
+
+@[simp]
+theorem toDistr_toBesselPotentialSpace (f : 𝓢(E, F)) :
+    (f.toBesselPotentialSpace E F s p).toDistr = f := by rfl
+
+@[simp]
+theorem toLp_toBesselPotentialSpace (f : 𝓢(E, F)) :
+    (f.toBesselPotentialSpace E F s p).toLp =
+      (f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2)))).toLp p := by rfl
+
+theorem toLp_toBesselPotentialSpace_eq_toLp_of_eq_zero (f : 𝓢(E, F)) (hs : s = 0) :
+    (f.toBesselPotentialSpace E F s p).toLp = f.toLp p := by simp [hs]
+
+theorem norm_toBesselPotentialSpace (f : 𝓢(E, F)) :
+    ‖f.toBesselPotentialSpace E F s p‖ = ‖f.fourierMultiplierCLM F
+    (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2))) |>.toLp p‖ := by
+  simp [← BesselPotentialSpace.norm_toLp_eq]
+
+variable (E F s) in
+theorem denseRange_toBesselPotentialSpace (hp : p ≠ ⊤) :
+    DenseRange (toBesselPotentialSpace E F s p) := by
+  rw [← (BesselPotentialSpace.toLpₗᵢ E F s p).denseRange_comp_iff]
+  apply (denseRange_toLpCLM hp).comp _ (by fun_prop)
+  simp only [ContinuousLinearMap.coe_coe]
+  apply Function.Surjective.denseRange
+  intro f
+  use f.fourierMultiplierCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (-s / 2) : ℝ))
+  rw [fourierMultiplierCLM_fourierMultiplierCLM_apply (by fun_prop) (by fun_prop)]
+  convert DFunLike.ext_iff.mp (fourierMultiplierCLM_const (1 : ℂ)) f
+  · rw [Pi.mul_apply]
+    norm_cast
+    rw [← Real.rpow_add (by positivity)]
+    ring_nf
+    simp
+  · simp
+
+end NormedSpace
+
+section InnerProductSpace
+
+variable [InnerProductSpace ℂ F]
+
+variable {s : ℝ}
+
+/-- The Sobolev norm is given by `‖(1 + |x| ^ 2) ^ (s / 2) • 𝓕 f ξ‖`. -/
+theorem norm_toSobolev_eq_smulLeftCLM_fourier (f : 𝓢(E, F)) : ‖f.toBesselPotentialSpace E F s 2‖ =
+    ‖(𝓕 f).smulLeftCLM F (fun x ↦ Complex.ofReal ((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ)) |>.toLp 2‖ := by
+  rw [norm_toBesselPotentialSpace, fourierMultiplierCLM_apply, norm_fourierInv_toL2_eq]
+
+end InnerProductSpace
+
+end SchwartzMap
 
 namespace TemperedDistribution
 
