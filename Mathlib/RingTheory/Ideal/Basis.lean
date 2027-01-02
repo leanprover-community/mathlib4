@@ -62,3 +62,20 @@ theorem Basis.mem_ideal_iff {ι R S : Type*} [CommSemiring R] [Semiring S] [Alge
 theorem Basis.mem_ideal_iff' {ι R S : Type*} [Fintype ι] [CommSemiring R] [Semiring S] [Algebra R S]
     {I : Ideal S} (b : Basis ι R I) {x : S} : x ∈ I ↔ ∃ c : ι → R, x = ∑ i, c i • (b i : S) :=
   (b.map ((I.restrictScalarsEquiv R _ _).restrictScalars R).symm).mem_submodule_iff'
+
+namespace Module.Basis
+
+/-- The coordinates of `v` in a basis `b` generate the ideal of values taken at `v` by the linear
+functionals on `M`. In particular this ideal does not depend on `b`. -/
+theorem span_repr_eq_range_applyₗ {ι R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
+    (b : Basis ι R M) {v : M} :
+    Ideal.span (.range <| b.repr v) = LinearMap.range (LinearMap.applyₗ v) := by
+  refine le_antisymm (Ideal.span_le.mpr ?_) ?_
+  · rintro - ⟨i, rfl⟩
+    exact ⟨b.coord i, rfl⟩
+  · rintro - ⟨f, rfl⟩
+    simpa [← congr_arg f <| b.linearCombination_repr v, Finsupp.linearCombination_apply,
+      map_finsuppSum] using Submodule.finsuppSum_mem R _ _ _ fun i _ ↦
+        Ideal.span _ |>.mul_mem_right (f _) Ideal.mem_span_range_self
+
+end Module.Basis
