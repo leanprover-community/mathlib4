@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel, Anatole Dedecker
 module
 
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.RingTheory.Finiteness.Cofinite
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.Determinant
@@ -14,7 +15,6 @@ public import Mathlib.Topology.Maps.Strict.Basic
 
 import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.Normed.Module.Span
-import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
