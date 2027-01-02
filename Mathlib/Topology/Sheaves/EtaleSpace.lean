@@ -144,6 +144,24 @@ noncomputable def homeomorph (U : Opens X)
     rw [← F.germ_res_apply ιWU z hz, hW, F.germ_res_apply]
 
 /--
+Let `F` be a presheaf on `X`, let `s` be a set in `X`.
+Suppose that for each `x ∈ s`, there exists an open neighborhood `U ∋ x` such that for each `y ∈ U`,
+the map `Presheaf.germ F U y hyU` from sections of `F` over `U` to the stalk at `y`
+is bijective.
+
+Then the projection from the etale space of `F` to the base is a covering map on `s`.
+-/
+theorem isCoveringMapOn_base {s : Set X}
+    (hF_bij : ∀ x ∈ s, ∃ (U : Opens X), x ∈ U ∧ ∀ y (hyU : y ∈ U), Bijective (F.germ U y hyU)) :
+    IsCoveringMapOn (base (F := F)) s := by
+  refine fun x hx ↦
+    .to_isEvenlyCovered_preimage (I := WithDiscreteTopology (ToType (F.stalk x))) ?_
+  use inferInstance
+  rcases hF_bij x hx with ⟨U, hxU, hU_bij⟩
+  use U, hxU, U.isOpen, U.isOpen.preimage (continuous_base F), homeomorph U hU_bij x hxU
+  simp
+
+/--
 Let `F` be a presheaf with the following property.
 
 For each `x`, there exists an open neighborhood `U ∋ x` such that for each `y ∈ U`,
@@ -154,12 +172,8 @@ Then the projection from the etale space of `F` to the base is a covering map.
 -/
 theorem isCoveringMap_base
     (hF_bij : ∀ x, ∃ (U : Opens X), x ∈ U ∧ ∀ y (hyU : y ∈ U), Bijective (F.germ U y hyU)) :
-    IsCoveringMap (base (F := F)) := by
-  refine fun x ↦ .to_isEvenlyCovered_preimage (I := WithDiscreteTopology (ToType (F.stalk x))) ?_
-  use inferInstance
-  rcases hF_bij x with ⟨U, hxU, hU_bij⟩
-  use U, hxU, U.isOpen, U.isOpen.preimage (continuous_base F), homeomorph U hU_bij x hxU
-  simp
+    IsCoveringMap (base (F := F)) :=
+  isCoveringMap_iff_isCoveringMapOn_univ.mpr <| isCoveringMapOn_base fun x _ ↦ hF_bij x
 
 end EtaleSpace
 
