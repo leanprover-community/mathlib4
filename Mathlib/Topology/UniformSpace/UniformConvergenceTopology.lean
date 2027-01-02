@@ -484,8 +484,8 @@ protected def uniformEquivProdArrow [UniformSpace γ] : (α →ᵤ β × γ) ≃
     simp_rw [UniformFun]
     rw [← uniformity_comap]
     congr
-    unfold instUniformSpaceProd
-    rw [UniformSpace.comap_inf, ← UniformSpace.comap_comap, ← UniformSpace.comap_comap]
+    rw [instUniformSpaceProd_eq_inf, instUniformSpaceProd_eq_inf, UniformSpace.comap_inf,
+      ← UniformSpace.comap_comap, ← UniformSpace.comap_comap]
     have := (@UniformFun.inf_eq α (β × γ)
       (UniformSpace.comap Prod.fst ‹_›) (UniformSpace.comap Prod.snd ‹_›)).symm
     rwa [UniformFun.comap_eq, UniformFun.comap_eq] at this

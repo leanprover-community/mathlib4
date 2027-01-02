@@ -175,7 +175,7 @@ theorem prod_topology {X Y : TopCat.{u}} :
         induced (Limits.prod.snd : X ⨯ Y ⟶ _) Y.str := by
   let homeo := homeoOfIso (prodIsoProd X Y)
   refine homeo.isInducing.eq_induced.trans ?_
-  change induced homeo (_ ⊓ _) = _
+  refine (congrArg (induced homeo) instTopologicalSpaceProd_eq_inf).trans ?_
   simp [induced_compose]
   rfl
 

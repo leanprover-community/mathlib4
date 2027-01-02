@@ -56,8 +56,9 @@ lemma IsUltraUniformity.inf {u u' : UniformSpace X} (h : @IsUltraUniformity _ u)
 nonarchimedean uniformity. -/
 instance IsUltraUniformity.prod [UniformSpace X] [UniformSpace Y]
     [IsUltraUniformity X] [IsUltraUniformity Y] :
-    IsUltraUniformity (X × Y) :=
-  .inf (.comap ‹_› _) (.comap ‹_› _)
+    IsUltraUniformity (X × Y) := by
+  rw [instUniformSpaceProd_eq_inf]
+  exact .inf (.comap ‹_› _) (.comap ‹_› _)
 
 lemma IsUltraUniformity.iInf {ι : Type*} {U : (i : ι) → UniformSpace X}
     (hU : ∀ i, @IsUltraUniformity X (U i)) :
