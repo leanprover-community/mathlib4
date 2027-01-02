@@ -112,6 +112,9 @@ order, depending on the repo:
 | any fork (PRs)                          | `master`, `forks`     |
 | downstream with mathlib as a dependency | `master`              |
 
+Inside `forks`, a read tries the shared scope of the repo, for files that are
+valid at every commit of the repo, and then the checked-out commit.
+
 Override the read chain with `--cache-from=LIST`:
 
 ```bash

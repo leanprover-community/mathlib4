@@ -14,9 +14,9 @@ set_option doc.verso.suggestions false
 # Cache locations
 
 A location is a root URL and an optional scope. A scope names a repo and,
-optionally, a commit. Files use the scope as a directory under `f`. A commit
-marker uses the same scope as a file under `m`. Flat locations and repo
-scopes without a commit have no marker.
+optionally, a commit or the shared scope of the repo (`sharedScope`). Files use
+the scope as a directory under `f`. A commit marker uses the same scope as a
+file under `m`. Only a scope with a commit has a marker.
 
 `Container.location` selects the layout of a known container.
 `Location.ofEndpoint` selects the layout of a user-supplied endpoint.
@@ -31,7 +31,11 @@ public section
 
 namespace Cache.Requests
 
-/-- The repo namespace, optionally restricted to a commit. -/
+/-- The name of the shared scope of a repo: files that are valid at every commit of the repo.
+A commit SHA has only hex digits, so it is never equal to this name. -/
+def sharedScope : String := "shared"
+
+/-- The repo namespace, optionally restricted to a commit or to `sharedScope`. -/
 structure Scope where
   repo : String
   sha? : Option String
@@ -68,7 +72,7 @@ def filesDir (location : Location) : String :=
 def fileURL (location : Location) (fileName : String) : String :=
   s!"{location.root}/{location.filesDir}/{fileName}"
 
-/-- The commit SHA for read messages and summaries, if the scope names one. -/
+/-- The commit SHA or `sharedScope`, for read messages and summaries. -/
 def sha? (location : Location) : Option String :=
   location.scope?.bind (·.sha?)
 
@@ -83,12 +87,12 @@ structure Marker where
 def Marker.url (marker : Marker) : String :=
   s!"{marker.root}/{marker.path}"
 
-/-- Derive the marker an upload writes after its files. Flat locations and
-repo scopes without a SHA have no marker. A commit scope is a directory
-under `f` and a marker file under `m`. -/
+/-- Derive the marker an upload writes after its files. Only a scope with a
+commit has a marker: it is a directory under `f` and a marker file under `m`. -/
 def marker? (location : Location) : Option Marker := do
   let scope ← location.scope?
   let sha ← scope.sha?
+  guard (sha != sharedScope)
   return { root := location.root, path := s!"m/{scope.path}", sha }
 
 /-- The URL of the location's marker, if present. -/
