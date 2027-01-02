@@ -421,7 +421,7 @@ theorem map_mono {S₁ S₂ : Subalgebra R A} {f : A →ₐ[R] B} : S₁ ≤ S�
 
 theorem map_injective {f : A →ₐ[R] B} (hf : Function.Injective f) : Function.Injective (map f) :=
   fun _S₁ _S₂ ih =>
-  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| Set.ext <| SetLike.ext_iff.mp ih
+  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| SetLike.ext'_iff.mp ih
 
 @[simp]
 theorem map_id (S : Subalgebra R A) : S.map (AlgHom.id R A) = S :=

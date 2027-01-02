@@ -10,6 +10,8 @@ public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Monotonicity.Attr
 public import Mathlib.Tactic.SetLike
 
+import Mathlib.Tactic.TermCongr
+
 /-!
 # Typeclass for types with a set-like extensionality property
 
@@ -203,13 +205,6 @@ theorem ext' (h : (p : Set B) = q) : p = q :=
 theorem ext'_iff : p = q ↔ (p : Set B) = q :=
   coe_set_eq.symm
 
-/-- Note: implementers of `SetLike` must copy this lemma in order to tag it with `@[ext]`. -/
-theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
-  coe_injective <| Set.ext h
-
-theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q :=
-  coe_injective.eq_iff.symm.trans Set.ext_iff
-
 @[simp, push]
 theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   Iff.rfl
@@ -271,6 +266,38 @@ grind_pattern [membership] mem_of_le_of_mem => S ≤ T, x ∈ T
 instance (α : Type*) : IsMemLE (Set α) α where
   le_iff_mem_imp_mem := .rfl
 
+/-- `IsMemExt A` states that a value of type `A` is determined by its elements. The main purpose of
+this class is to allow generalizing over both `SetLike` and `Set`. -/
+class IsMemExt (A : Type*) {B : outParam Type*} [Membership B A] where
+  protected mem_ext {p q : A} (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q
+
+lemma mem_ext_iff {A B : Type*} [Membership B A] [IsMemExt A] {p q : A} :
+    p = q ↔ (∀ x, x ∈ p ↔ x ∈ q) :=
+  ⟨by simp +contextual, IsMemExt.mem_ext⟩
+
+alias ⟨_, mem_ext⟩ := mem_ext_iff
+
+instance {α : Type*} : IsMemExt (Set α) where
+  mem_ext := Set.ext
+
+instance {A B : Type*} [SetLike A B] : IsMemExt A where
+  mem_ext h := SetLike.coe_injective <| Set.ext h
+
+-- Lower priority so that the `SetLike` instance is tried first
+instance (priority := low) {A B : Type*} [Membership B A] [PartialOrder A] [IsMemLE A B] :
+    IsMemExt A where
+  mem_ext h := by simp [le_antisymm_iff, le_iff_mem_imp_mem, h]
+
+/-- Note: implementers of `SetLike` must copy this lemma in order to tag it with `@[ext]`. -/
+alias SetLike.ext := mem_ext
+alias SetLike.ext_iff := mem_ext_iff
+
+/-- Construct a `SetLike` instance from an existing `Membership` instance. -/
+@[instance_reducible]
+def SetLike.ofMembership {A B : Type*} [Membership B A] [IsMemExt A] : SetLike A B where
+  coe s := {x | x ∈ s}
+  coe_injective := private fun _ _ h => mem_ext fun x => congr(x ∈ $h).to_iff
+
 section default
 
 variable (A : Type*) {B : Type*}
@@ -299,13 +326,13 @@ A preorder defined this way automatically makes available an instance of `IsMemL
   le_trans _ _ _ h₁ h₂ _ h₃ := h₂ (h₁ h₃)
 
 /--
-The partial order induced from a `SetLike` instance by inclusion.
+The partial order induced from a `Membership` instance by inclusion.
 
 A partial order defined this way automatically makes available an instance of `IsMemLE`.
 -/
-@[reducible] def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A where
+@[reducible] def PartialOrder.ofSetLike [Membership B A] [IsMemExt A] : PartialOrder A where
   __ := Preorder.ofMembership A
-  __ := PartialOrder.lift (SetLike.coe : A → Set B) SetLike.coe_injective
+  le_antisymm _ _  h₁ h₂ := mem_ext fun _ => ⟨(mem_of_le_of_mem h₁ ·), (mem_of_le_of_mem h₂ ·)⟩
 
 end default
 

@@ -345,7 +345,7 @@ theorem map_mono {S₁ S₂ : NonUnitalSubalgebra R A} {f : A →ₙₐ[R] B} :
 theorem map_injective {f : A →ₙₐ[R] B} (hf : Function.Injective f) :
     Function.Injective (map f : NonUnitalSubalgebra R A → NonUnitalSubalgebra R B) :=
   fun _S₁ _S₂ ih =>
-  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| Set.ext <| SetLike.ext_iff.mp ih
+  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| SetLike.ext'_iff.mp ih
 
 @[simp]
 theorem map_id (S : NonUnitalSubalgebra R A) : map (NonUnitalAlgHom.id R A) S = S :=
