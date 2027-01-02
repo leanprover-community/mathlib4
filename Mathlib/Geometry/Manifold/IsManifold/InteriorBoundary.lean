@@ -31,9 +31,9 @@ Define the interior and boundary of a manifold.
 * `ModelWithCorners.Boundaryless.boundary_eq_empty` and `of_boundary_eq_empty`:
   `M` is boundaryless if and only if its boundary is empty
 
-* `isInteriorPoint_iff_of_mem_atlas`: a point is an interior point iff any given chart around it
-  sends it to the interior of the model; that is, the notion of interior is independent of choices
-  of charts
+* `isInteriorPoint_iff_of_mem_maximalAtlas`: a point is an interior point iff any given chart in the
+  maximal atlas around it sends it to the interior of the model; that is, the notion of interior is
+  independent of choices of charts
 * `ModelWithCorners.isOpen_interior`, `ModelWithCorners.isClosed_boundary`: the interior is open and
   the boundary is closed. This is currently only proven for C¹ manifolds.
 
@@ -245,32 +245,33 @@ lemma _root_.DifferentiableAt.mem_interior_convex_of_surjective_fderiv
   rw [fderiv_comp _ (by fun_prop) hf, ContinuousLinearMap.fderiv] at h
   exact DFunLike.congr_fun h
 
+open IsManifold
+
 variable {n : WithTop ℕ∞} [IsManifold I n M] {e e' : OpenPartialHomeomorph M H} {x : M}
 
 /--
-For any two charts `e`, `e'` around a point `x` in a C¹ manifold, if `e` maps `x` to the
-interior of the model space, `e'` does too - in other words, the notion of interior points does not
-depend on any choice of charts.
+For any two charts `e`, `e'` in the maximal atlas around a point `x` in a C¹ manifold, if `e` maps
+`x` to the interior of the model space, `e'` does too - in other words, the notion of interior
+points does not depend on any choice of charts.
 
 Note that in general, this is actually quite nontrivial; that is why are focusing only on C¹
 manifolds here. For merely topological finite-dimensional manifolds the proof involves singular
 homology, and for infinite-dimensional topological manifolds I don't even know if this lemma holds.
 -/
-lemma mem_interior_range_of_mem_interior_range_of_mem_atlas (hn : n ≠ 0)
-    (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) (hex : x ∈ e.source) (hex' : x ∈ e'.source)
+lemma mem_interior_extend_target_of_mem_maximalAtlas (hn : n ≠ 0)
+    (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M)
+    (hex : x ∈ e.source) (hex' : x ∈ e'.source)
     (hx : e.extend I x ∈ interior (e.extend I).target) :
     e'.extend I x ∈ interior (e'.extend I).target := by
   /- Since transition maps are diffeomorphisms, it suffices to show that if `e'` were to send `x`
   to the boundary of `range I`, the differential of the transition map `φ` from `e` to `e'` at `x`
   could not be surjective. -/
   let φ := I.extendCoordChange e e'
-  have hφ : ContDiffOn 𝕜 n φ φ.source := contDiffOn_extendCoordChange
-    (IsManifold.subset_maximalAtlas he) (IsManifold.subset_maximalAtlas he')
+  have hφ : ContDiffOn 𝕜 n φ φ.source := contDiffOn_extendCoordChange he he'
   suffices h : Function.Surjective (fderivWithin 𝕜 φ φ.source (e.extend I x)) →
       e'.extend I x ∈ interior (range I) by
     refine e'.mem_interior_extend_target (by simp [hex']) <| h ?_
-    exact (isInvertible_fderivWithin_extendCoordChange hn (IsManifold.subset_maximalAtlas he)
-      (IsManifold.subset_maximalAtlas he') <| by simp [hex, hex']).surjective
+    exact (isInvertible_fderivWithin_extendCoordChange hn he he' <| by simp [hex, hex']).surjective
   intro hφx'
   /- Reduce the situation to the real case, then apply
   `DifferentiableAt.mem_interior_convex_of_surjective_fderiv`. -/
@@ -290,52 +291,93 @@ lemma mem_interior_range_of_mem_interior_range_of_mem_atlas (hn : n ≠ 0)
   exact hφ.mem_interior_convex_of_surjective_fderiv hφx I.convex_range I.isClosed_range
     I.nonempty_interior (φ.mapsTo.mono_right <| by simp [φ, inter_assoc]) hφx'
 
-/-- For any two charts `e`, `e'` around a point `x` in a C¹ manifold, `e` maps `x` to the interior
-of the model space iff `e'` does. - in other words, the notion of interior points does not
-depend on any choice of charts. -/
-lemma mem_interior_range_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (he' : e' ∈ atlas H M)
+/-- For any two charts `e`, `e'` in the maximal atlas around a point `x` in a C¹ manifold,
+`e` maps `x` to the interior of the model space iff `e'` does - in other words, the notion of
+interior points does not depend on any choice of charts. -/
+lemma mem_interior_extend_target_iff_of_mem_maximalAtlas (hn : n ≠ 0)
+    (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M)
     (hex : x ∈ e.source) (hex' : x ∈ e'.source) :
     e.extend I x ∈ interior (e.extend I).target ↔
     e'.extend I x ∈ interior (e'.extend I).target := by
-  constructor <;> apply mem_interior_range_of_mem_interior_range_of_mem_atlas hn <;> assumption
+  constructor <;> apply mem_interior_extend_target_of_mem_maximalAtlas hn <;> assumption
 
 /-- A point `x` in a C¹ manifold is an interior point if and only if it gets mapped to the interior
-of the model space by any given chart - in other words, the notion of interior points does not
-depend on any choice of charts. -/
-lemma isInteriorPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx : x ∈ e.source) :
+of the model space by any given chart in the maximal atlas - in other words, the notion of
+interior points does not depend on any choice of charts. -/
+lemma isInteriorPoint_iff_of_mem_maximalAtlas (hn : n ≠ 0) (he : e ∈ maximalAtlas I n M)
+    (hx : x ∈ e.source) :
     I.IsInteriorPoint x ↔ e.extend I x ∈ interior (e.extend I).target := by
   rw [isInteriorPoint_iff]
-  exact mem_interior_range_iff_of_mem_atlas hn (chart_mem_atlas H x) he (mem_chart_source H x) hx
+  exact mem_interior_extend_target_iff_of_mem_maximalAtlas hn (chart_mem_maximalAtlas x) he
+    (mem_chart_source H x) hx
 
 /--
 A point `x` in a C¹ manifold is a boundary point if and only if it gets mapped to the boundary
-of the model space by any given chart - in other words, the notion of boundary points does not
-depend on any choice of charts.
+of the model space by any given chart in the maximal atlas - in other words, the notion of
+boundary points does not depend on any choice of charts.
 
-Also see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+Also see `ModelWithCorners.isInteriorPoint_iff_of_mem_maximalAtlas`.
 -/
-lemma isBoundaryPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx : x ∈ e.source) :
+lemma isBoundaryPoint_iff_of_mem_maximalAtlas (hn : n ≠ 0) (he : e ∈ maximalAtlas I n M)
+    (hx : x ∈ e.source) :
     I.IsBoundaryPoint x ↔ e.extend I x ∈ frontier (e.extend I).target := by
   rw [← not_iff_not, ← I.isInteriorPoint_iff_not_isBoundaryPoint,
-    I.isInteriorPoint_iff_of_mem_atlas hn he hx, mem_interior_iff_notMem_frontier]
+    I.isInteriorPoint_iff_of_mem_maximalAtlas hn he hx, mem_interior_iff_notMem_frontier]
   exact (e.extend I).mapsTo <| e.extend_source (I := I) ▸ hx
+
+/-- A version of `isInteriorPoint_iff_of_mem_maximalAtlas` for preferred charts. -/
+lemma isInteriorPoint_iff_extChartAt (hn : n ≠ 0) {y : M} (hx : x ∈ (chartAt H y).source) :
+    I.IsInteriorPoint x ↔ extChartAt I y x ∈ interior (extChartAt I y).target :=
+  isInteriorPoint_iff_of_mem_maximalAtlas hn (chart_mem_maximalAtlas y) hx
+
+/-- A version of `isBoundaryPoint_iff_of_mem_maximalAtlas` for preferred charts. -/
+lemma isBoundaryPoint_iff_extChartAt (hn : n ≠ 0) {y : M} (hx : x ∈ (chartAt H y).source) :
+    I.IsBoundaryPoint x ↔ extChartAt I y x ∈ frontier (extChartAt I y).target :=
+  isBoundaryPoint_iff_of_mem_maximalAtlas hn (chart_mem_maximalAtlas y) hx
+
+@[deprecated mem_interior_extend_target_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+lemma mem_interior_range_of_mem_interior_range_of_mem_atlas (hn : n ≠ 0)
+    (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) (hex : x ∈ e.source) (hex' : x ∈ e'.source)
+    (hx : e.extend I x ∈ interior (e.extend I).target) :
+    e'.extend I x ∈ interior (e'.extend I).target :=
+  mem_interior_extend_target_of_mem_maximalAtlas hn (subset_maximalAtlas he)
+    (subset_maximalAtlas he') hex hex' hx
+
+@[deprecated mem_interior_extend_target_iff_of_mem_maximalAtlas +typeChanged
+  (since := "2026-12-23")]
+lemma mem_interior_range_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (he' : e' ∈ atlas H M)
+    (hex : x ∈ e.source) (hex' : x ∈ e'.source) :
+    e.extend I x ∈ interior (e.extend I).target ↔
+    e'.extend I x ∈ interior (e'.extend I).target :=
+  mem_interior_extend_target_iff_of_mem_maximalAtlas hn (subset_maximalAtlas he)
+    (subset_maximalAtlas he') hex hex'
+
+@[deprecated isInteriorPoint_iff_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+lemma isInteriorPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx : x ∈ e.source) :
+    I.IsInteriorPoint x ↔ e.extend I x ∈ interior (e.extend I).target :=
+  isInteriorPoint_iff_of_mem_maximalAtlas hn (subset_maximalAtlas he) hx
+
+@[deprecated isBoundaryPoint_iff_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+lemma isBoundaryPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx : x ∈ e.source) :
+    I.IsBoundaryPoint x ↔ e.extend I x ∈ frontier (e.extend I).target :=
+  isBoundaryPoint_iff_of_mem_maximalAtlas hn (subset_maximalAtlas he) hx
 
 /--
 The interior of any C¹ manifold is open.
 
 This is currently only proven for C¹ manifolds, but holds at least for finite-dimensional
-topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_maximalAtlas`.
 -/
 protected lemma isOpen_interior (hn : n ≠ 0) : IsOpen (I.interior M) := by
   refine isOpen_iff_forall_mem_open.2 fun x hx ↦ ⟨_, ?_, isOpen_extChartAt_preimage (I := I) x
     isOpen_interior, mem_chart_source H x, isInteriorPoint_iff.1 hx⟩
-  exact fun y hy ↦ (I.isInteriorPoint_iff_of_mem_atlas hn (chart_mem_atlas H x) hy.1).2 hy.2
+  exact fun y hy ↦ (I.isInteriorPoint_iff_extChartAt hn hy.1).2 hy.2
 
 /--
 The boundary of any C¹ manifold is closed.
 
 This is currently only proven for C¹ manifolds, but holds at least for finite-dimensional
-topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`.
+topological manifolds too; see `ModelWithCorners.isInteriorPoint_iff_of_mem_maximalAtlas`.
 -/
 protected lemma isClosed_boundary (hn : n ≠ 0) : IsClosed (I.boundary M) := by
   rw [← I.compl_interior, isClosed_compl_iff]
