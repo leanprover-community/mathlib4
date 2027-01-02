@@ -5,8 +5,10 @@ Authors: Zayn Blore
 -/
 module
 
-public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Independence
+public import Mathlib.LinearAlgebra.Projectivization.Subspace
 public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Connected.PathConnected
 
 /-!
 # The quotient topology on projective space
@@ -27,6 +29,10 @@ by units of `K` is continuous on `V`.
   `mk' K` is.
 * `Projectivization.continuous_mk`, `Projectivization.continuous_map`: `Projectivization.mk`
   and `Projectivization.map` are continuous.
+* `Projectivization.Subspace.isPathConnected`: over a path-connected `K`, a nonempty projective
+  subspace is path-connected.
+* `Projectivization.instPathConnectedSpace`: over a path-connected `K`, `ℙ K V` is path-connected
+  when `V` is nontrivial.
 -/
 
 @[expose] public section
@@ -73,6 +79,52 @@ theorem continuous_map {σ : K →+* L} {f : V →ₛₗ[σ] W} (hf : Function.I
   continuous_iff.2 <| continuous_mk (hfc.comp continuous_subtypeVal) _
 
 end Map
+
+section PathConnected
+
+omit [TopologicalSpace V] in
+/-- The line through representatives of two distinct points of `ℙ K V` avoids `0`. -/
+theorem smul_sub_add_ne_zero {u v : V} (hu : u ≠ 0) (hv : v ≠ 0)
+    (huv : mk K u hu ≠ mk K v hv) (t : K) : t • (v - u) + u ≠ 0 := by
+  have hli := (independent_mk_iff_LinearIndependent hu hv).1 ((independent_pair_iff_ne _ _).2 huv)
+  intro h
+  have h' : (1 - t) • u + t • v = 0 := by
+    rw [← h, sub_smul, one_smul, smul_sub]
+    abel
+  obtain ⟨h₁, rfl⟩ := LinearIndependent.pair_iff.1 hli _ _ h'
+  simp at h₁
+
+variable [TopologicalSpace K] [PathConnectedSpace K] [ContinuousAdd V] [ContinuousSMul K V]
+
+/-- A nonempty projective subspace is path-connected. -/
+theorem Subspace.isPathConnected {s : Subspace K V} (hs : s ≠ ⊥) :
+    IsPathConnected (s : Set (ℙ K V)) := by
+  rw [isPathConnected_iff]
+  refine ⟨Set.ne_empty_iff_nonempty.1 fun h ↦ hs (SetLike.coe_injective h), fun p hp q hq ↦ ?_⟩
+  induction p using ind with | h u hu =>
+  induction q using ind with | h v hv =>
+  obtain huv | huv := eq_or_ne (Projectivization.mk K u hu) (Projectivization.mk K v hv)
+  · exact huv ▸ JoinedIn.refl hp
+  have hu' : u ∈ s.submodule := (s.mem_submodule_iff hu).2 hp
+  have hv' : v ∈ s.submodule := (s.mem_submodule_iff hv).2 hq
+  let γ : Path (0 : K) 1 := PathConnectedSpace.somePath 0 1
+  let δ : Path (Projectivization.mk K u hu) (Projectivization.mk K v hv) :=
+    { toFun t := Projectivization.mk K _ (smul_sub_add_ne_zero hu hv huv (γ t))
+      continuous_toFun := continuous_mk (by fun_prop) _
+      source' := by simp
+      target' := by simp }
+  exact ⟨δ, fun t ↦ (s.mem_submodule_iff _).1 <|
+    add_mem (Submodule.smul_mem _ _ (sub_mem hv' hu')) hu'⟩
+
+variable (K V) in
+/-- Projective space of a nontrivial topological vector space over a path-connected topological
+division ring is path-connected. -/
+instance instPathConnectedSpace [Nontrivial V] : PathConnectedSpace (ℙ K V) := by
+  rw [pathConnectedSpace_iff_univ]
+  exact Subspace.isPathConnected (s := (⊤ : Subspace K V)) fun h ↦
+    Set.univ_nonempty.ne_empty (congrArg SetLike.coe h)
+
+end PathConnected
 
 variable [ContinuousConstSMul Kˣ V]
 
