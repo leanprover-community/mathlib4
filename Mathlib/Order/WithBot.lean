@@ -545,6 +545,10 @@ lemma unbotA_lt_iff [Nonempty α] (hx : x ≠ ⊥) : x.unbotA < a ↔ x < a := b
 lemma map_lt_map_iff [LT β] (f : α → β) (hf : ∀ {a b}, f a < f b ↔ a < b) :
     x.map f < y.map f ↔ x < y := by cases x <;> cases y <;> simp [hf]
 
+@[to_dual forall_lt_top]
+theorem forall_bot_lt {p : WithBot α → Prop} : (∀ a, ⊥ < a → p a) ↔ (∀ a : α, p a) := by
+  simp [WithBot.bot_lt_iff_ne_bot, forall_ne_bot]
+
 end LT
 
 @[to_dual]

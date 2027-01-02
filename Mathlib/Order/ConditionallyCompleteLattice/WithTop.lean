@@ -242,7 +242,7 @@ theorem coe_iSup [SupSet α] (f : ι → α) (h : BddAbove (Set.range f)) :
 
 end Preorder
 
-variable [ConditionallyCompleteLinearOrderBot α]
+variable [ConditionallyCompleteLinearOrder α] [OrderBot α]
 
 /-- The `sSup` of a non-empty set is its least upper bound for a conditionally
 complete lattice with a top. -/
@@ -252,6 +252,7 @@ theorem isLUB_sSup' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
   refine isLUB_sSup_of_preimage fun hs₁ hs₂ ↦ isLUB_csSup (hs.preimage' ?_) hs₂
   rwa [subset_range_some_iff]
 
+@[to_dual]
 theorem isLUB_sSup (s : Set (WithTop α)) : IsLUB s (sSup s) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
   · simp [sSup]
@@ -265,6 +266,7 @@ theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
   refine isGLB_sInf_of_preimage (fun hs' ↦ isGLB_csInf ?_ (bddBelow_preimage_coe.mpr hs)) hs
   rwa [nonempty_preimage_some_iff]
 
+@[to_dual]
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
   isGLB_sInf' (OrderBot.bddBelow _)
 
@@ -273,6 +275,14 @@ instance : CompleteLinearOrder (WithTop α) where
   __ := linearOrder.toBiheytingAlgebra
   isLUB_sSup := isLUB_sSup
   isGLB_sInf := isGLB_sInf
+
+@[to_dual existing]
+instance _root_.WithBot.instCompleteLinearOrder {α : Type*} [ConditionallyCompleteLinearOrder α]
+    [OrderTop α] : CompleteLinearOrder (WithBot α) where
+  __ := WithBot.linearOrder
+  __ := WithBot.linearOrder.toBiheytingAlgebra
+  isLUB_sSup := WithBot.isLUB_sSup
+  isGLB_sInf := WithBot.isGLB_sInf
 
 /-- A version of `WithTop.coe_sSup'` with a more convenient but less general statement. -/
 @[norm_cast]
@@ -319,11 +329,6 @@ instance [CompleteLattice α] : CompleteLattice (WithTop α) where
     s.eq_empty_or_nonempty.elim (by simp [·]) (csSup_le · has)⟩
   isGLB_sInf s := ⟨fun _ ↦ csInf_le (OrderBot.bddBelow _), fun _ hsa ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (le_csInf · hsa)⟩
-
-instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
-  __ := WithBot.linearOrder
-  __ := WithBot.linearOrder.toBiheytingAlgebra
-  __ := show CompleteLattice (WithBot α) from inferInstance
 
 @[to_dual]
 instance WithTop.conditionallyCompleteLinearOrder [ConditionallyCompleteLinearOrder α] :
