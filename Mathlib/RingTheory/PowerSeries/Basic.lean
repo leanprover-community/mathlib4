@@ -944,6 +944,7 @@ variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : R⟦
 instance algebraPolynomial : Algebra R[X] A⟦X⟧ :=
   (Polynomial.coeToPowerSeries.algHom A).toAlgebra
 
+@[nolint instanceDiamonds]
 instance algebraPowerSeries : Algebra R⟦X⟧ A⟦X⟧ :=
   (map (algebraMap R A)).toAlgebra
 
