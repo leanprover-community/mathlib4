@@ -150,27 +150,45 @@ def escapeFormatting (str : String) : String :=
     -- Therefore, let's just escape everything and be sure it won't be misinterpreted.
     if c.isAscii && !c.isAlphanum then acc.push '\\' |>.push c else acc.push c
 
+/-- Find the current docstring of `decl`, including the changes made by previous attributes.
+
+If `decl` is a theorem, then Lean may elaborate its proof and add its docstring on a separate
+environment branch. By default, docstring lookup returns the state of that branch, which doesn't
+include the changes made by the attributes, because they run on the main branch.
+Therefore, we look at the current branch first. -/
+private def findCurrentDocString? (decl : Name) : CoreM (Option (String ⊕ VersoDocString)) := do
+  let env ← getEnv
+  if let some doc := docStringExt.find? (asyncMode := .local) env decl then
+    return some (.inl doc)
+  if let some doc := versoDocStringExt.find? (asyncMode := .local) env decl then
+    return some (.inr doc)
+  findInternalDocString? env decl
+
 /-- Append a cross-reference link to the docstring of `decl` and record it in `tagExt`.
 This is the database-agnostic core of every cross-reference attribute's `add` handler.
 
-TODO: due to the docstring extension being `.async .asyncEnv`, this can only add new docstrings
-and not replace them. We do not know a good alternative.
-See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323`
+It should be called after the docstring of `decl` was added, i.e., from an attribute with
+`applicationTime := .afterCompilation`. Otherwise, the docstring will overwrite the link.
+
+If `decl` is a theorem, then the link may be invisible in the rest of the current file,
+see `findCurrentDocString?`. It is visible in the files that import it, including the online docs.
 -/
 def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : CoreM Unit := do
-  let oldDoc := (← findDocString? (← getEnv) decl).getD ""
   let commentInDoc := if comment.isEmpty then "" else s!" ({comment})"
   let link := s!"[{db.label} {escapeFormatting idStr}]({db.url idStr}){commentInDoc}"
-  let newDoc := "\n\n".intercalate ([oldDoc, link].filter (· != ""))
-  if doc.verso.get (← getOptions) then Meta.MetaM.run' <| Term.TermElabM.run' <| do
-    -- Verso docstrings expect to be elaborated in the context of an existing declaration.
-    -- Since these attributes are elaborated async, the declaration won't be in the environment yet,
-    -- and so in that case we instead elaborate in the context of the current function.
-    let decl' := if (← getEnv).contains decl then decl else decl_name%
-    let { toVersoDocString, deferredChecks } ← versoDocStringOfText decl' (mkNullNode #[]) newDoc
-    addVersoDocStringCore decl toVersoDocString deferredChecks
-  else
-    addDocStringCore decl newDoc
+  let addVerso (oldDoc : VersoDocString) : CoreM Unit :=
+    Meta.MetaM.run' <| Term.TermElabM.run' do
+      let { toVersoDocString := linkDoc, deferredChecks } ←
+        versoDocStringOfText decl (mkNullNode #[]) link
+      -- Append to the elaborated docstring instead of elaborating it again from its Markdown
+      -- rendering, because the latter loses information.
+      addVersoDocStringCore decl { oldDoc with text := oldDoc.text ++ linkDoc.text } deferredChecks
+  match ← findCurrentDocString? decl with
+  | some (.inl oldDoc) => addDocStringCore decl s!"{oldDoc.trimAsciiEnd}\n\n{link}"
+  | some (.inr oldDoc) => addVerso oldDoc
+  | none =>
+    if doc.verso.get (← getOptions) then addVerso { text := #[], subsections := #[] }
+    else addDocStringCore decl link
   addTagEntry decl db idStr comment
 
 open Parser
@@ -516,8 +534,8 @@ initialize Lean.registerBuiltinAttribute {
       | `(attr| kerodon $tag $[$comment]?) => pure (Database.kerodon, tag, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc db decl (← tag.getStacksTag) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 /-! ## Wikidata attribute -/
@@ -538,8 +556,8 @@ initialize Lean.registerBuiltinAttribute {
       | `(attr| wikidata $id $[$comment]?) => pure (id, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc .wikidata decl (← id.getWikidataId) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 /-! ## LMFDB attribute -/
@@ -558,8 +576,8 @@ initialize Lean.registerBuiltinAttribute {
       | `(attr| lmfdb $id $[$comment]?) => pure (id, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc .lmfdb decl (← id.getLmfdbId) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 /-! ## π-Base attribute -/
@@ -601,8 +619,8 @@ initialize Lean.registerBuiltinAttribute {
         pure (id, topic, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc (.pibase topic) decl (← id.getPibaseId) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 /-! ## DLMF attribute -/
@@ -621,8 +639,8 @@ initialize Lean.registerBuiltinAttribute {
       | `(attr| dlmf $id $[$comment]?) => pure (id, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc .dlmf decl (← id.getDlmfId) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 /-! ## OEIS attribute -/
@@ -643,8 +661,8 @@ initialize Lean.registerBuiltinAttribute {
       | `(attr| oeis $id $[$comment]?) => pure (id, comment)
       | _ => throwUnsupportedSyntax
     addCrossRefDoc .oeis decl (← id.getOeisId) ((comment.map (·.getString)).getD "")
-  -- docstrings are immutable once an asynchronous elaboration task has been started
-  applicationTime := .beforeElaboration
+  -- the docstring of the declaration must be added before we append a link to it
+  applicationTime := .afterCompilation
 }
 
 end Mathlib.CrossRef
