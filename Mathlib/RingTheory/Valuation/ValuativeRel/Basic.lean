@@ -84,9 +84,11 @@ class ValuativeRel (R : Type*) [Semiring R] where
 
 macro_rules | `($a ≤ᵥ $b) => `(binrel% ValuativeRel.vle $a $b)
 
+variable {R Γ : Type*}
+
 namespace Valuation
 
-variable {R Γ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ]
+variable [Ring R] [LinearOrderedCommMonoidWithZero Γ]
   (v : Valuation R Γ)
 
 /-- We say that a valuation `v` is `Compatible` if the relation `x ≤ᵥ y`
@@ -210,6 +212,7 @@ instance : @Trans R R R veq vle vle where
 instance : @Trans R R R vle veq vle where
   trans := vle_of_vle_of_veq
 
+@[gcongr strict]
 lemma vlt_of_vlt_of_vle (h1 : x <ᵥ y) (h2 : y ≤ᵥ z) : x <ᵥ z :=
   fun h ↦ (h1 (vle_trans h2 h)).elim
 
@@ -219,6 +222,10 @@ lemma vlt_of_vle_of_vlt (h1 : x ≤ᵥ y) (h2 : y <ᵥ z) : x <ᵥ z :=
   fun h ↦ (h2 (vle_trans h h1)).elim
 
 alias vle.trans_vlt := vlt_of_vle_of_vlt
+
+@[gcongr strict]
+lemma vlt_of_vle_of_vlt' (h2 : y <ᵥ z) (h1 : x ≤ᵥ y) : x <ᵥ z :=
+  vlt_of_vle_of_vlt h1 h2
 
 instance : @Trans R R R vlt vle vlt where
   trans := vlt_of_vlt_of_vle
@@ -250,6 +257,20 @@ instance : @Trans R R R vlt veq vlt where
 @[gcongr]
 theorem vlt_imp_vlt_of_vle_of_vle (h1 : x ≤ᵥ x') (h2 : y' ≤ᵥ y) : x' <ᵥ y' → x <ᵥ y :=
   (h1.trans_vlt <| ·.trans_vle h2)
+
+end ValuativeRel
+
+namespace Mathlib.Tactic.GCongr
+
+/-- See if the term is `a <ᵥ b` and the goal is `a ≤ᵥ b`. -/
+@[gcongr_forward] meta def exactVLeOfVEq : ForwardExt where
+  eval h goal := do goal.assignIfDefEq (← Lean.Meta.mkAppM ``ValuativeRel.vle_of_veq #[h])
+
+end Mathlib.Tactic.GCongr
+
+namespace ValuativeRel
+
+variable {R : Type*} [Semiring R] [ValuativeRel R] {x x' y y' z : R}
 
 @[gcongr]
 lemma mul_vle_mul {x x' y y' : R} (h1 : x ≤ᵥ y) (h2 : x' ≤ᵥ y') : x * x' ≤ᵥ y * y' :=
