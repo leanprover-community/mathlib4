@@ -200,12 +200,19 @@ theorem singularPart_le (μ ν : Measure α) : μ.singularPart ν ≤ μ := by
   · rw [singularPart, dite_eq_right hl]
     exact Measure.zero_le μ
 
+instance [TopologicalSpace α] [OuterRegular μ] [SigmaFinite μ] : OuterRegular (μ.singularPart ν) :=
+  .of_le <| μ.singularPart_le ν
+
 theorem withDensity_rnDeriv_le (μ ν : Measure α) : ν.withDensity (μ.rnDeriv ν) ≤ μ := by
   by_cases hl : HaveLebesgueDecomposition μ ν
   · conv_rhs => rw [haveLebesgueDecomposition_add μ ν]
     exact Measure.le_add_left le_rfl
   · rw [rnDeriv, dite_eq_right hl, withDensity_zero]
     exact Measure.zero_le μ
+
+instance [TopologicalSpace α] [OuterRegular μ] [SigmaFinite μ] :
+    OuterRegular (ν.withDensity (μ.rnDeriv ν)) :=
+  .of_le <| μ.withDensity_rnDeriv_le ν
 
 lemma _root_.AEMeasurable.singularPart {β : Type*} {_ : MeasurableSpace β} {f : α → β}
     (hf : AEMeasurable f μ) (ν : Measure α) :
