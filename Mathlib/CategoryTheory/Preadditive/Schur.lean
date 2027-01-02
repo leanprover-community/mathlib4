@@ -60,10 +60,11 @@ theorem isIso_iff_ne_zero [HasKernels C] {X Y : C} [Simple X] [Simple Y] (f : X 
 
 @[deprecated (since := "2026-10-13")] alias isIso_iff_nonzero := isIso_iff_ne_zero
 
+-- See note [instance argument order]
 open scoped Classical in
 /-- In any preadditive category with kernels,
 the endomorphisms of a simple object form a division ring. -/
-noncomputable instance [HasKernels C] {X : C} [Simple X] : DivisionRing (End X) where
+noncomputable instance {X : C} [Simple X] [HasKernels C] : DivisionRing (End X) where
   inv f := if h : f.asHom = 0 then 0 else haveI := isIso_of_hom_simple h; .of (inv f.asHom)
   exists_pair_ne := ⟨1, 0, by simp⟩
   inv_zero := by simp
