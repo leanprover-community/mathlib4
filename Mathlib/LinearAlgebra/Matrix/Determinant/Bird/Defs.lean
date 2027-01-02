@@ -30,6 +30,10 @@ This determinant algorithm comes from
 ## Main lemmas
 
 The lemmas in this file are unfolding equations.
+
+## References
+
+* {cite "bird2011"}[R. S. Bird, _A simple division-free algorithm for computing determinants_]
 -/
 
 public section

@@ -39,6 +39,10 @@ The theorem names `paper_eq1`, ..., `paper_eq5` follow Bird's numbering.
 
 * `BirdDet.birdDetSpec_eq_det`: `Matrix.det` computes the same determinant as `BirdDet.Spec.birdDet`
 * `BirdDet.det_eq_birdDet`: `Matrix.det` computes the same determinant as `BirdDet.birdDet`
+
+## References
+
+* {cite "bird2011"}[R. S. Bird, _A simple division-free algorithm for computing determinants_]
 -/
 
 namespace BirdDet

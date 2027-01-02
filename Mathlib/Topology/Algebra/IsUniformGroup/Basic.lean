@@ -23,6 +23,10 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
   quotients of first countable topological groups by normal subgroups are themselves complete, for
   the left uniformity. We also give versions for the right uniformity. In particular,
   the quotient of a Banach space by a subspace is complete.
+
+## References
+
+* {cite "bourbaki1966b"}[N. Bourbaki, _General Topology, Part 2_]
 -/
 
 @[expose] public section

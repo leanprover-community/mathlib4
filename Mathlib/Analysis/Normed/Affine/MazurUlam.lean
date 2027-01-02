@@ -24,6 +24,10 @@ affine. We formalize it in three definitions:
 The formalization is based on {cite "Vaisala_2003"}[Jussi Väisälä, _A Proof of the Mazur-Ulam
 Theorem_].
 
+## References
+
+* {cite "Vaisala_2003"}[J. Väisälä, _A Proof of the Mazur-Ulam Theorem_]
+
 ## Tags
 
 isometry, affine map, linear map

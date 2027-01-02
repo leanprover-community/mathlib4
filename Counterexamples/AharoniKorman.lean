@@ -69,6 +69,10 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
   (`not_S_mapsTo_previous`).
 * But as `f` maps each element of `S \ (C ∩ level n)` to `level (n - 1) ∪ level n ∪ level (n + 1)`,
   we have a contradiction (`no_spinalMap`), and therefore show that no spinal map exists.
+
+## References
+
+* {cite "hollom2025"}[L. Hollom, _A resolution of the Aharoni-Korman conjecture_]
 -/
 
 @[expose] public section

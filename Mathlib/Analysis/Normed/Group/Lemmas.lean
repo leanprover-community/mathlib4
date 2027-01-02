@@ -17,6 +17,10 @@ This file contains further lemmas about normed groups, requiring heavier imports
 ## TODO
 
 * Move lemmas from `Basic` to other places, including this file.
+
+## References
+
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 -/
 
 public section

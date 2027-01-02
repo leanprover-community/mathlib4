@@ -26,6 +26,13 @@ complexity issue.
 This file formalises a much simpler embedding, independently found by Moritz Firsching [in July 2016](https://mathoverflow.net/q/244604)
 and Jeremy Tan [in August 2025](https://github.com/Parcly-Taxel/Shibuya/commit/b5c86cbf1c8b2e1211b160f266480e7115a7e43a).
 Its coordinates are polynomials in the unique real root of `2c^3 + 3c + 1`.
+
+## References
+
+* {cite "chvatal1972"}[V. Chvátal, D. A. Klarner, D. E. Knuth, _Selected Combinatorial Research
+  Problems_]
+* {cite "gerbracht2009"}[E. Gerbracht, _Eleven Unit Distance Embeddings of the Heawood Graph_]
+* {cite "hong2014"}[J. H. Hong, D. Ismailescu, _On the Euclidean dimension of graphs_]
 -/
 
 @[expose] public section

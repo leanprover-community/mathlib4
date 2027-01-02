@@ -20,18 +20,25 @@ The first set, with two axioms, was proven equivalent by Robert Veroff:
 1. `|` is commutative
 2. `∀ a b c, a | b | (a | (b | c)) = a`
 
-Instead of deriving Sheffer's 1913 axioms as done in [the original paper](veroff),
+Instead of deriving Sheffer's 1913 axioms as done in {cite "veroff"}[the original paper],
 we derive a `BooleanAlgebra` instance directly: `aᶜ := a | a`, `a ≤ b := aᶜ = a | b`,
 `a ⊔ b := aᶜ | bᶜ`, `a ⊓ b = (a | b)ᶜ`, `⊤ = a | aᶜ` and `⊥ = ⊤ᶜ`.
 
 The second set consists of just the single axiom `∀ a b c, a | (b | a | a) | (b | (c | a)) = b`.
 Its equivalence was conjectured by Stephen Wolfram and proved by William McCune et al.
 shortly after Veroff's result. We reduce to Veroff's axioms rather than Sheffer's 1913 axioms,
-following [the original paper's](mccune) Otter derivation of commutativity closely
+following {cite "mccune"}[the original paper's] Otter derivation of commutativity closely
 (with certain steps condensed), after which the other axiom becomes very easy to derive.
 
 Both axiom sets are minimal in the sense that for any set using fewer total Sheffer strokes,
 non-Boolean algebra models exist.
+
+## References
+
+* {cite "mccune"}[W. McCune, R. Veroff, B. Fitelson, K. Harris, A. Feist, L. Wos, _Short Single
+  Axioms for Boolean Algebra_]
+* {cite "veroff"}[R. Veroff, _A Shortest 2-Basis for Boolean Algebra in Terms of the Sheffer
+  Stroke_]
 -/
 
 @[expose] public section

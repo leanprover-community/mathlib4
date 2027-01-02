@@ -25,6 +25,10 @@ algebras.
   construction is irreducible.
 * `RootPairing.GeckConstruction.instHasTrivialRadical`: the Geck construction yields semisimple
   Lie algebras.
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
 -/
 
 public section

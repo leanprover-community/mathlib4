@@ -81,6 +81,10 @@ The following notations are localized in the scope `Convolution`:
   (see e.g. {cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)], 255K)
 * Prove properties about the convolution if both functions are rapidly decreasing.
 * Use `@[to_additive]` everywhere (this likely requires changes in `to_additive`)
+
+## References
+
+* {cite "fremlin_vol2"}[D. H. Fremlin, _Measure Theory. Volume 2_]
 -/
 
 assert_not_exists ContDiffAt HasDerivAt

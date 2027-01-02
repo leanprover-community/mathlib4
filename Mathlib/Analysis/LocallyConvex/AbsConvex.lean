@@ -31,6 +31,10 @@ topological vector space has a basis consisting of absolutely convex sets.
 * `closedAbsConvexHull_closure_eq_closedAbsConvexHull` : the closed absolutely convex hull of the
   closure of `s` equals the closed absolutely convex hull of `s`;
 
+## References
+
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
+
 ## Tags
 
 disks, convex, balanced
