@@ -253,7 +253,7 @@ A class to indicate that the order on a type corresponds to set inclusion.
 
 An instance of this class is automatically available on any order defined via `LE.ofMembership`.
 -/
-class IsMemLE (A : Type*) (B : outParam Type*) [Membership B A] [LE A] where
+class IsMemLE (A : Type*) {B : outParam Type*} [Membership B A] [LE A] where
   /-- The order corresponds to set inclusion. -/
   le_iff_mem_imp_mem {S T : A} : S ≤ T ↔ ∀ ⦃x⦄, x ∈ S → x ∈ T
 
@@ -268,7 +268,7 @@ export IsMemLE (le_iff_mem_imp_mem)
 
 grind_pattern [membership] mem_of_le_of_mem => S ≤ T, x ∈ T
 
-instance (α : Type*) : IsMemLE (Set α) α where
+instance (α : Type*) : IsMemLE (Set α) where
   le_iff_mem_imp_mem := .rfl
 
 section default
@@ -285,7 +285,7 @@ An order defined this way automatically makes available an instance of `IsMemLE`
 
 @[deprecated (since := "2026-09-01")] alias LE.ofSetLike := LE.ofMembership
 
-instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
+instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A :=
   letI := LE.ofMembership A; { le_iff_mem_imp_mem := .rfl }
 
 /--
@@ -313,17 +313,17 @@ section Membership
 
 variable {A B : Type*} [Membership B A]
 
-theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A B] {p q : A} :
+theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A] {p q : A} :
     ¬p ≤ q ↔ ∃ x ∈ p, x ∉ q := by simp [le_iff_mem_imp_mem]
 
 -- Intended to fire on goals of the form `p ≤ q`.
 -- `grind` moves the goal to the set of false statements.
 grind_pattern [membership] not_le_iff_exists_mem_notMem => p ≤ q where guard ¬p ≤ q
 
-theorem lt_iff_le_and_exists_mem_notMem [Preorder A] [IsMemLE A B] {p q : A} :
+theorem lt_iff_le_and_exists_mem_notMem [Preorder A] [IsMemLE A] {p q : A} :
     p < q ↔ p ≤ q ∧ ∃ x ∈ q, x ∉ p := by rw [lt_iff_le_not_ge, not_le_iff_exists_mem_notMem]
 
-theorem exists_mem_notMem_of_lt [Preorder A] [IsMemLE A B] {p q : A} (h : p < q) :
+theorem exists_mem_notMem_of_lt [Preorder A] [IsMemLE A] {p q : A} (h : p < q) :
     ∃ x ∈ q, x ∉ p := (lt_iff_le_and_exists_mem_notMem.mp h).2
 
 end Membership
@@ -348,7 +348,7 @@ variable {A B : Type*} [SetLike A B]
 
 section LE
 
-variable [LE A] [IsMemLE A B] {p q : A}
+variable [LE A] [IsMemLE A] {p q : A}
 
 @[simp, norm_cast, gcongr] lemma coe_subset_coe : (p : Set B) ⊆ q ↔ p ≤ q :=
   (le_iff_mem_imp_mem (A := A)).symm
@@ -357,7 +357,7 @@ end LE
 
 section Preorder
 
-variable [Preorder A] [IsMemLE A B]
+variable [Preorder A] [IsMemLE A]
 
 @[gcongr, mono]
 theorem coe_mono : Monotone (SetLike.coe : A → Set B) := fun _ _ => coe_subset_coe.mpr
@@ -366,7 +366,7 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder A] [IsMemLE A B] {p q : A}
+variable [PartialOrder A] [IsMemLE A] {p q : A}
 
 @[simp, norm_cast, gcongr] lemma coe_ssubset_coe : (p : Set B) ⊂ q ↔ p < q := by
   rw [ssubset_iff_subset_ne, lt_iff_le_and_ne, coe_subset_coe, SetLike.coe_ne_coe]

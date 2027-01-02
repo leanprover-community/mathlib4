@@ -81,7 +81,7 @@ instance : LE (PreAbstractSimplicialComplex ι) where
 instance : LT (PreAbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsMemLE (PreAbstractSimplicialComplex ι) (Finset ι) where
+instance : IsMemLE (PreAbstractSimplicialComplex ι) where
   le_iff_mem_imp_mem := .rfl
 
 instance : PartialOrder (PreAbstractSimplicialComplex ι) :=
@@ -204,7 +204,7 @@ instance : LE (AbstractSimplicialComplex ι) where
 instance : LT (AbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsMemLE (AbstractSimplicialComplex ι) (Finset ι) where
+instance : IsMemLE (AbstractSimplicialComplex ι) where
   le_iff_mem_imp_mem := .rfl
 
 instance : PartialOrder (AbstractSimplicialComplex ι) :=
