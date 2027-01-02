@@ -203,8 +203,6 @@ lemma IsSelfAdjoint.of_ge {x y : R} (h : x ≤ y) (hx : IsSelfAdjoint x) : IsSel
   rintro - ⟨s, rfl⟩
   simp
 
-@[deprecated (since := "2026-06-12")] alias IsSelfAdjoint.mono := IsSelfAdjoint.of_ge
-
 @[aesop 10% apply, grind ←]
 lemma IsSelfAdjoint.of_nonneg {x : R} (hx : 0 ≤ x) : IsSelfAdjoint x :=
   .of_ge hx <| .zero R
@@ -547,8 +545,6 @@ lemma IsSelfAdjoint.map' {F E R : Type*} [AddCommGroup E] [PartialOrder E] [Star
   have h₁ := OrderHomClass.mono f hb
   have h₂ := OrderHomClass.mono f hc
   cfc_tac
-
-@[deprecated (since := "2026-06-12")] alias map_isSelfAdjoint := IsSelfAdjoint.map'
 
 end OrderClass
 

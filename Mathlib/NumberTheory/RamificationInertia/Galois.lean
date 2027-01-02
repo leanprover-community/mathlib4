@@ -213,9 +213,6 @@ theorem ramificationIdxIn_mul_ramificationIdxIn [Flat B C] :
   rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC,
     ramificationIdxIn_eq_ramificationIdx P Q GBC, ← ramificationIdx_tower P Q]
 
-@[deprecated (since := "2026-06-18")] alias ramificationIdxIn_mul_ramificationIdxIn' :=
-  ramificationIdxIn_mul_ramificationIdxIn
-
 include GAC GBC in
 theorem ramificationIdxIn_above_le [Module.Finite A C] [Flat B C] :
     P.ramificationIdxIn C ≤ p.ramificationIdxIn C := by

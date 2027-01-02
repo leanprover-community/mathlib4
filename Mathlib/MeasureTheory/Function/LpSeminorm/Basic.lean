@@ -442,8 +442,6 @@ theorem eLpNorm_mono_ae {f : α → F} {g : α → G} (hf : AEStronglyMeasurable
     eLpNorm f p μ ≤ eLpNorm g p μ :=
   eLpNorm_mono_eNorm_ae hf (by simpa only [eNorm_le_iff_norm_le] using h)
 
-@[deprecated (since := "2026-06-24")] alias eLpNorm_mono_ae' := eLpNorm_mono_eNorm_ae
-
 theorem eLpNorm_mono_ae_real {f : α → F} {g : α → ℝ} (hf : AEStronglyMeasurable f μ)
     (h : ∀ᵐ x ∂μ, ‖f x‖ ≤ g x) :
     eLpNorm f p μ ≤ eLpNorm g p μ :=

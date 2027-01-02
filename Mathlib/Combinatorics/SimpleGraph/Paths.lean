@@ -252,10 +252,6 @@ protected lemma IsPath.cons {p : Walk G v w} (hp : p.IsPath) (hu : u ∉ p.suppo
 theorem isPath_iff_nil {u : V} {p : G.Walk u u} : p.IsPath ↔ p.Nil := by
   cases p <;> simp [IsPath.nil]
 
-@[deprecated isPath_iff_nil +typeChanged (since := "2026-06-01")]
-theorem isPath_iff_eq_nil {u : V} {p : G.Walk u u} : p.IsPath ↔ p = nil := by
-  simp
-
 theorem IsPath.nil_iff_eq {u v : V} {p : G.Walk u v} (hp : p.IsPath) : p.Nil ↔ u = v := by
   refine ⟨fun ⟨⟩ ↦ rfl, ?_⟩
   rintro rfl
@@ -362,8 +358,6 @@ theorem not_isCircuit_nil {u : V} : ¬(nil : G.Walk u u).IsCircuit :=
 @[simp]
 theorem not_isCycle_nil {u : V} : ¬(nil : G.Walk u u).IsCycle :=
   (·.ne_nil rfl)
-
-@[deprecated (since := "2026-06-16")] alias IsCycle.not_of_nil := not_isCycle_nil
 
 lemma IsCircuit.ne_bot : ∀ {p : G.Walk u u}, p.IsCircuit → G ≠ ⊥
   | cons h _, hp => by rintro rfl; exact h
@@ -985,9 +979,6 @@ lemma length_le_bypass_length_iff (p : G.Walk u v) :
   ⟨fun h ↦ ext_support <| p.support_bypass_sublist_support.eq_of_length_le <| by simpa using h,
     fun hp ↦ (congrArg length hp).ge⟩
 
-@[deprecated (since := "2026-06-18")]
-alias bypass_eq_self_of_length_le_length_bypass := length_le_bypass_length_iff
-
 @[simp]
 lemma bypass_cons_nil (hadj : G.Adj u v) : (cons hadj nil).bypass = cons hadj nil := by
   grind [bypass, support_nil, SimpleGraph.irrefl]
@@ -1127,12 +1118,7 @@ theorem isTrail_map_iff_of_injective (hinj : Function.Injective f) :
     (p.map f).IsTrail ↔ p.IsTrail := by
   rw [isTrail_def, isTrail_def, edges_map, List.nodup_map_iff <| Sym2.map.injective hinj]
 
-@[deprecated (since := "2026-06-16")]
-alias map_isTrail_iff_of_injective := isTrail_map_iff_of_injective
-
 alias ⟨_, IsTrail.map⟩ := isTrail_map_iff_of_injective
-
-@[deprecated (since := "2026-06-16")] alias map_isTrail_of_injective := IsTrail.map
 
 protected theorem IsPath.of_map (hp : (p.map f).IsPath) : p.IsPath := by
   rw [isPath_def]
@@ -1143,12 +1129,7 @@ theorem isPath_map_iff_of_injective (hinj : Function.Injective f) :
     (p.map f).IsPath ↔ p.IsPath := by
   rw [isPath_def, isPath_def, support_map, List.nodup_map_iff hinj]
 
-@[deprecated (since := "2026-06-16")]
-alias map_isPath_iff_of_injective := isPath_map_iff_of_injective
-
 alias ⟨_, IsPath.map⟩ := isPath_map_iff_of_injective
-
-@[deprecated (since := "2026-06-16")] alias map_isPath_of_injective := IsPath.map
 
 protected theorem IsCircuit.of_map {p : G.Walk u u} (hp : (p.map f).IsCircuit) : p.IsCircuit := by
   rw [isCircuit_def, ne_eq, eq_nil_iff_nil]
@@ -1172,9 +1153,6 @@ theorem isCycle_map_iff_of_injective {p : G.Walk u u} (hinj : Function.Injective
   rw [isCycle_def, isCycle_def, isTrail_map_iff_of_injective hinj, ne_eq, ne_eq, eq_nil_iff_nil,
     eq_nil_iff_nil, nil_map_iff, support_map, ← List.map_tail, List.nodup_map_iff hinj]
 
-@[deprecated (since := "2026-06-16")]
-alias map_isCycle_iff_of_injective := isCycle_map_iff_of_injective
-
 alias ⟨_, IsCycle.map⟩ := isCycle_map_iff_of_injective
 
 @[simp]
@@ -1182,16 +1160,12 @@ theorem isTrail_mapLe {G G' : SimpleGraph V} (h : G ≤ G') {u v : V} {p : G.Wal
     (p.mapLe h).IsTrail ↔ p.IsTrail :=
   isTrail_map_iff_of_injective Function.injective_id
 
-@[deprecated (since := "2026-06-16")] alias mapLe_isTrail := isTrail_mapLe
-
 alias ⟨IsTrail.of_mapLe, IsTrail.mapLe⟩ := isTrail_mapLe
 
 @[simp]
 theorem isPath_mapLe {G G' : SimpleGraph V} (h : G ≤ G') {u v : V} {p : G.Walk u v} :
     (p.mapLe h).IsPath ↔ p.IsPath :=
   isPath_map_iff_of_injective Function.injective_id
-
-@[deprecated (since := "2026-06-16")] alias mapLe_isPath := isPath_mapLe
 
 alias ⟨IsPath.of_mapLe, IsPath.mapLe⟩ := isPath_mapLe
 
@@ -1206,8 +1180,6 @@ alias ⟨IsCircuit.of_mapLe, IsCircuit.mapLe⟩ := isCircuit_mapLe
 theorem isCycle_mapLe {G G' : SimpleGraph V} (h : G ≤ G') {u : V} {p : G.Walk u u} :
     (p.mapLe h).IsCycle ↔ p.IsCycle :=
   isCycle_map_iff_of_injective Function.injective_id
-
-@[deprecated (since := "2026-06-16")] alias mapLe_isCycle := isCycle_mapLe
 
 alias ⟨IsCycle.of_mapLe, IsCycle.mapLe⟩ := isCycle_mapLe
 

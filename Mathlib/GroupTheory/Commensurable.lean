@@ -41,17 +41,6 @@ open scoped Pointwise
 
 variable {G G' : Type*} [Group G] [Group G'] {H K L : Subgroup G}
 
-/-- Equivalence of `K / (H ⊓ K)` with `gKg⁻¹/ (gHg⁻¹ ⊓ gKg⁻¹)` -/
-@[deprecated "This technical lemma is no longer necessary for the proof of `commensurable_conj`."
-(since := "2026-06-25")]
-def Subgroup.quotConjEquiv (H K : Subgroup G) (g : ConjAct G) :
-    K ⧸ H.subgroupOf K ≃ (g • K : Subgroup G) ⧸ (g • H).subgroupOf (g • K) :=
-  Quotient.congr (K.equivSMul g).toEquiv fun a b ↦ by
-    dsimp
-    rw [← Quotient.eq'', ← Quotient.eq'', QuotientGroup.eq, QuotientGroup.eq,
-      mem_subgroupOf, mem_subgroupOf, ← map_inv, ← map_mul, equivSMul_apply_coe]
-    exact smul_mem_pointwise_smul_iff.symm
-
 /-- Two subgroups `H K` of `G` are commensurable if `H ⊓ K` has finite index in both `H` and `K`. -/
 @[to_additive /-- Two subgroups `H K` of `G` are commensurable if `H ⊓ K` has finite index in both
 `H` and `K`. -/]
@@ -122,19 +111,13 @@ protected theorem smul {Φ : Type*} [Group Φ] [MulDistribMulAction Φ G] (φ : 
     (h : H.Commensurable K) : Commensurable (φ • H) (φ • K) :=
   h.map _
 
-@[deprecated (since := "2026-06-25")] alias conj := Subgroup.Commensurable.smul
-
 theorem smul_iff {Φ : Type*} [Group Φ] [MulDistribMulAction Φ G] {φ : Φ} :
     Commensurable (φ • H) (φ • K) ↔ Commensurable H K :=
   ⟨fun h ↦ by simpa using h.smul φ⁻¹, .smul φ⟩
 
-@[deprecated (since := "2026-06-25")] alias commensurable_conj := Subgroup.Commensurable.smul_iff
-
 theorem inv_smul_iff {Φ : Type*} [Group Φ] [MulDistribMulAction Φ G] {φ : Φ} :
     Commensurable (φ⁻¹ • H) K ↔ Commensurable H (φ • K) := by
   simpa using smul_iff (H := H) (K := φ • K) (φ := φ⁻¹)
-
-@[deprecated (since := "2026-06-25")] alias commensurable_inv := inv_smul_iff
 
 /-- For `H` a subgroup of `G`, this is the subgroup of all elements `g : G`
 such that `Commensurable (g H g⁻¹) H` -/
@@ -144,21 +127,9 @@ def commensurator (H : Subgroup G) : Subgroup G where
   mul_mem' {g h} hg hh := by simpa [mul_smul] using (hh.smul (MulAut.conj g)).trans hg
   inv_mem' h := by simpa [inv_smul_iff] using h.symm
 
-/-- For `H` a subgroup of `G`, this is the subgroup of all elements `g : conjAut G`
-such that `Commensurable (g • H) H` -/
-@[deprecated "Use `Subgroup.Commensurable.commensurator` instead." (since := "2026-06-25")]
-def commensurator' (H : Subgroup G) : Subgroup (ConjAct G) :=
-  (commensurator H).map ConjAct.toConjAct.toMonoidHom
-
 @[simp]
 theorem commensurator_mem_iff (H : Subgroup G) (g : G) :
     g ∈ commensurator H ↔ Commensurable (MulAut.conj g • H) H := Iff.rfl
-
-@[deprecated "Use `commensurator_mem_iff` instead." (since := "2026-06-25")]
-theorem commensurator'_mem_iff (H : Subgroup G) (g : ConjAct G) :
-    g ∈ commensurator' H ↔ Commensurable (g • H) H := by
-  rw [commensurator', map_equiv_eq_comap_symm']
-  rfl
 
 theorem eq (hk : Commensurable H K) : commensurator H = commensurator K :=
   Subgroup.ext fun x =>

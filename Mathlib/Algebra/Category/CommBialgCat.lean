@@ -143,8 +143,6 @@ def ofIsoSelf (M : CommBialgCat.{v} R) : of R M ≅ M where
   hom := 𝟙 M
   inv := 𝟙 M
 
-@[deprecated (since := "2026-06-09")] alias ofSelfIso := ofIsoSelf
-
 /-- Build an isomorphism in the category `CommBialgCat R` from a `BialgEquiv` between
 `Bialgebra`s. -/
 @[simps]

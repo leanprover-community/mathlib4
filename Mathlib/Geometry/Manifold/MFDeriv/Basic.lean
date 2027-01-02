@@ -735,9 +735,6 @@ theorem hasMFDerivWithinAt_sdiff_singleton (y : M) :
     HasMFDerivAt[s \ {y}] f x f' ↔ HasMFDerivAt[s] f x f' := by
   rw [← hasMFDerivWithinAt_insert, insert_sdiff_singleton, hasMFDerivWithinAt_insert]
 
-@[deprecated (since := "2026-06-03")]
-alias hasMFDerivWithinAt_diff_singleton := hasMFDerivWithinAt_sdiff_singleton
-
 theorem mfderivWithin_eq_mfderiv (hs : UniqueMDiffAt[s] x) (h : MDiffAt f x) :
     mfderiv[s] f x = mfderiv% f x := by
   rw [← mfderivWithin_univ]

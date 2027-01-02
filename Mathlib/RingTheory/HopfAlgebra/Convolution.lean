@@ -64,8 +64,6 @@ lemma antipode_comp_mul_comp_comm :
 lemma antipode_mul_antidistrib (a b : A) : antipode R (a * b) = antipode R b * antipode R a := by
   congrm $antipode_comp_mul_comp_comm (b ⊗ₜ a)
 
-@[deprecated (since := "2026-06-05")] alias antipode_mul := antipode_mul_antidistrib
-
 variable (R A) in
 /-- The antipode of a commutative Hopf algebra as an anti-algebra hom. -/
 @[expose, simps!]

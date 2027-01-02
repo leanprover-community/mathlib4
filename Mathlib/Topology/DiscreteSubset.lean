@@ -70,9 +70,6 @@ theorem isDiscrete_iff_forall_mem_exists_isOpen {s : Set Y} :
     IsDiscrete s ↔ ∀ y ∈ s, ∃ u, IsOpen u ∧ u ∩ s = {y} := by
   rw [isDiscrete_iff_discreteTopology, discreteTopology_subtype_iff']
 
-@[deprecated (since := "2026-06-24")]
-alias isDiscrete_iff_forall_exists_isOpen := isDiscrete_iff_forall_mem_exists_isOpen
-
 /-- A set `s` is discrete iff for every `t ⊆ s` there is an open `u` with `u ∩ s = t`.
 See `isDiscrete_iff_forall_mem_exists_isOpen` for a similar version of this with singletons. -/
 theorem isDiscrete_iff_forall_subset_exists_isOpen {s : Set X} :
@@ -537,9 +534,6 @@ theorem finite_sdiff_of_mem_codiscreteWithin (hK : IsCompact K) (hs : s ∈ codi
   rw [mem_codiscreteWithin_accPt] at hs
   contrapose! hs
   exact Set.Infinite.exists_accPt_of_subset_isCompact hs hK (sep_subset _ _)
-
-@[deprecated (since := "2026-06-03")]
-alias finite_diff_of_mem_codiscreteWithin := finite_sdiff_of_mem_codiscreteWithin
 
 theorem cofinite_inf_le_codiscreteWithin (hK : IsCompact K) :
     cofinite ⊓ 𝓟 K ≤ codiscreteWithin K := by

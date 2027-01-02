@@ -234,12 +234,8 @@ theorem union_ae_eq_right : s ∪ t =ᵐ[μ] t ↔ μ (s \ t) = 0 := by
 theorem sdiff_ae_eq_self : s \ t =ᵐ[μ] s ↔ μ (s ∩ t) = 0 := by
   simp [eventuallySubset_antisymm_iff, ae_subset]
 
-@[deprecated (since := "2026-06-03")] alias diff_ae_eq_self := sdiff_ae_eq_self
-
 theorem sdiff_null_ae_eq_self (ht : μ t = 0) : s \ t =ᵐ[μ] s :=
   sdiff_ae_eq_self.mpr (measure_mono_null inter_subset_right ht)
-
-@[deprecated (since := "2026-06-03")] alias diff_null_ae_eq_self := sdiff_null_ae_eq_self
 
 theorem ae_eq_set {s t : Set α} : s =ᵐ[μ] t ↔ μ (s \ t) = 0 ∧ μ (t \ s) = 0 := by
   simp [eventuallySubset_antisymm_iff, ae_subset]
@@ -267,8 +263,6 @@ theorem ae_eq_set_union {s' t' : Set α} (h : s =ᵐ[μ] t) (h' : s' =ᵐ[μ] t'
 theorem ae_eq_set_sdiff {s' t' : Set α} (h : s =ᵐ[μ] t) (h' : s' =ᵐ[μ] t') :
     s \ s' =ᵐ[μ] t \ t' :=
   h.diff h'
-
-@[deprecated (since := "2026-06-03")] alias ae_eq_set_diff := ae_eq_set_sdiff
 
 open scoped symmDiff in
 theorem ae_eq_set_symmDiff {s' t' : Set α} (h : s =ᵐ[μ] t) (h' : s' =ᵐ[μ] t') :

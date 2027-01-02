@@ -309,9 +309,6 @@ theorem supportFinset_sdiff_subset_supportFinset_swap_mul (f : Perm α) (x y : �
 @[deprecated (since := "2026-11-16")] alias support_swap_mul_ge_support_sdiff :=
     supportFinset_sdiff_subset_supportFinset_swap_mul
 
-@[deprecated (since := "2026-06-03")]
-alias support_swap_mul_ge_support_diff := supportFinset_sdiff_subset_supportFinset_swap_mul
-
 theorem supportFinset_swap_mul_eq (f : Perm α) (x : α) (h : f (f x) ≠ x) :
     (swap x (f x) * f).supportFinset = f.supportFinset \ {x} := by
   by_cases hx : f x = x

@@ -69,6 +69,3 @@ theorem IsGδ.baireSpace_of_t2Space_locallyCompactSpace (hG : IsGδ s) : BaireSp
     fun x => ⟨⟨x, subset_closure x.property⟩, x.property⟩, by grind, by grind⟩, by fun_prop,
     by fun_prop⟩
   exact h_homeo.baireSpace
-
-@[deprecated (since := "2026-06-04")]
-alias IsGδ.of_t2Space_locallyCompactSpace := IsGδ.baireSpace_of_t2Space_locallyCompactSpace

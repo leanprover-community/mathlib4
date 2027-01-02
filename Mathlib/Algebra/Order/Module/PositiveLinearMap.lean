@@ -49,9 +49,6 @@ variable {F R E₁ E₂ : Type*} [Semiring R]
 protected def PositiveLinearMap.ofClass (f : F) : E₁ →ₚ[R] E₂ :=
   { (f : E₁ →ₗ[R] E₂), OrderHom.ofClass f with }
 
-@[deprecated (since := "2026-06-10")]
-alias PositiveLinearMapClass.toPositiveLinearMap := PositiveLinearMap.ofClass
-
 /-- A type of additive group homomorphisms that map nonnegative elements to nonnegative elements
 is also a type of order homomorphisms. -/
 lemma OrderHomClass.of_addMonoidHom {F' E₁' E₂' : Type*} [FunLike F' E₁' E₂'] [AddGroup E₁']

@@ -41,10 +41,6 @@ theorem toLinearEquiv_starL : (starL R : A ≃L⋆[R] A).toLinearEquiv = starLin
 theorem symm_starL : (starL R : A ≃L⋆[R] A).symm = starL R :=
   rfl
 
-@[deprecated "Use `symm_starL` and `starL_apply` instead" (since := "2026-06-03")]
-theorem starL_symm_apply (x : A) : (starL R).symm x = starAddEquiv.symm x := by
-  simp
-
 variable [TrivialStar R]
 
 -- TODO: this could be replaced with something like `(starL R).restrict_scalarsₛₗ h` if we
@@ -67,10 +63,6 @@ def starL' : A ≃L[R] A :=
 @[simp]
 theorem symm_starL' : (starL' R : A ≃L[R] A).symm = starL' R :=
   rfl
-
-@[deprecated "Use `symm_starL'` and `starL'_apply` instead" (since := "2026-06-03")]
-theorem starL'_symm_apply (x : A) : (starL' R).symm x = starAddEquiv.symm x := by
-  simp
 
 end starL
 

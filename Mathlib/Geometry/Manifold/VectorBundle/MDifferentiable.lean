@@ -736,8 +736,6 @@ lemma contMDiffAt_extend {x : M} (σ₀ : V x) : CMDiffAt k (T% (extend F σ₀)
     simp [extend, t, hx, w]
   · exact FiberBundle.mem_baseSet_trivializationAt' x
 
-@[deprecated (since := "2026-06-30")] alias contMDiffAt_extend' := contMDiffAt_extend
-
 lemma exists_mdifferentiableOn_extend [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
     [ContMDiffVectorBundle 1 F V I] {x₀ : M} (σ₀ : V x₀) :
     ∃ s ∈ 𝓝 x₀, MDiff[s] (T% (extend F σ₀)) := by

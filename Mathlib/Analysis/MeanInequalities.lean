@@ -235,9 +235,6 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_pos' (w z : ι → ℝ) (hw : �
         intro x hx
         simp [log_injOn_pos (hz' j hj) (hz' x hx), h j hj, h x hx]
 
-@[deprecated (since := "2026-06-07")]
-alias geom_mean_eq_arith_mean_weighted_iff' := geom_mean_eq_arith_mean_weighted_iff_of_pos'
-
 /-- *AM-GM inequality - equality condition*: This theorem provides the equality condition for the
 weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
@@ -253,9 +250,6 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
     geom_mean_eq_arith_mean_weighted_iff_of_pos' _ w z (by grind)
       (sum_filter_ne_zero _ |>.trans hw') (hz _ <| mem_of_mem_filter · ·)
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
-
-@[deprecated (since := "2026-06-07")]
-alias geom_mean_eq_arith_mean_weighted_iff := geom_mean_eq_arith_mean_weighted_iff_of_nonneg'
 
 /-- *AM-GM inequality - equality condition*.
 The condition is that all elements of `z` are equal to each other;

@@ -215,9 +215,6 @@ theorem mk (h : ∀ x : X, ∃ e : OpenPartialHomeomorph X Y, x ∈ e.source ∧
   isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.mpr
     (IsLocalHomeomorphOn.mk f Set.univ fun x _hx ↦ h x)
 
-@[deprecated (since := "2026-06-06")]
-alias Homeomorph.isLocalHomeomorph := _root_.Homeomorph.isLocalHomeomorph
-
 variable {g f}
 
 lemma isLocallyInjective (hf : IsLocalHomeomorph f) : IsLocallyInjective f :=

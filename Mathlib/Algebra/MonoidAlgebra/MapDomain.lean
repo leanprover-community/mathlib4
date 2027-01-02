@@ -209,8 +209,6 @@ def mapDomainAddEquiv (e : M ≃ N) : R[M] ≃+ R[N] where
 lemma coeff_mapDomainAddEquiv (e : M ≃ N) (x : R[M]) :
     (mapDomainAddEquiv R e x).coeff = equivMapDomain e x.coeff := by ext; simp [mapDomainAddEquiv]
 
-@[deprecated (since := "2026-06-18")] alias mapDomainAddEquiv_apply := coeff_mapDomainAddEquiv
-
 @[to_additive (attr := simp)]
 lemma mapDomainAddEquiv_single (e : M ≃ N) (r : R) (m : M) :
     mapDomainAddEquiv R e (single m r) = single (e m) r := by simp [mapDomainAddEquiv]
@@ -242,8 +240,6 @@ def mapAddEquiv (e : R ≃+ S) : R[M] ≃+ S[M] where
 @[to_additive (attr := simp)]
 lemma coeff_mapAddEquiv (e : R ≃+ S) (x : R[M]) (m : M) :
     (mapAddEquiv M e x).coeff m = e (x.coeff m) := by simp [mapAddEquiv]
-
-@[deprecated (since := "2026-06-18")] alias mapAddEquiv_apply := coeff_mapAddEquiv
 
 @[to_additive (attr := simp)]
 lemma mapAddEquiv_single (e : R ≃+ S) (r : R) (m : M) :
@@ -314,8 +310,6 @@ lemma coe_mapRingHom (f : R →+* S) : ⇑(mapRingHom M f) = map f := rfl
 lemma coeff_mapRingHom (f : R →+* S) (x : R[M]) (m : M) :
     (mapRingHom M f x).coeff m = f (x.coeff m) := by simp [mapRingHom]
 
-@[deprecated (since := "2026-06-18")] alias mapRingHom_apply := coeff_mapRingHom
-
 @[to_additive (attr := simp)]
 lemma mapRingHom_single (f : R →+* S) (a : M) (b : R) :
     mapRingHom M f (single a b) = single a (f b) := by simp [mapRingHom]
@@ -344,8 +338,6 @@ def mapDomainRingEquiv (e : M ≃* N) : R[M] ≃+* R[N] :=
 @[to_additive (attr := simp)]
 lemma coeff_mapDomainRingEquiv (e : M ≃* N) (x : R[M]) :
     (mapDomainRingEquiv R e x).coeff = equivMapDomain e x.coeff := coeff_mapDomainAddEquiv ..
-
-@[deprecated (since := "2026-06-18")] alias mapDomainRingEquiv_apply := coeff_mapDomainRingEquiv
 
 @[to_additive (attr := simp)]
 lemma mapDomainRingEquiv_single (e : M ≃* N) (r : R) (m : M) :
@@ -376,8 +368,6 @@ def mapRingEquiv (e : R ≃+* S) : R[M] ≃+* S[M] :=
 @[to_additive (attr := simp)]
 lemma coeff_mapRingEquiv (e : R ≃+* S) (x : R[M]) (m : M) :
     (mapRingEquiv M e x).coeff m = e (x.coeff m) := by simp [mapRingEquiv]
-
-@[deprecated (since := "2026-06-18")] alias mapRingEquiv_apply := coeff_mapRingEquiv
 
 @[to_additive (attr := simp)]
 lemma mapRingEquiv_single (e : R ≃+* S) (r : R) (m : M) :

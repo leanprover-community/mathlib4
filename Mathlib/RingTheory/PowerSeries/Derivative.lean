@@ -212,44 +212,4 @@ theorem derivative_subst [CommRing R] {f g : R⟦X⟧} (hg : HasSubst g) :
   simp only [coeff_subst' hg, coeff_derivative, coeff_coe, coeff_trunc]
   exact finsum_congr fun d ↦ by split_ifs <;> simp (disch := grind [Finset.mem_antidiagonal]) [hm]
 
-section deprecated
-
-variable [CommSemiring R]
-
-/--
-The formal derivative of a power series in one variable.
-This is defined here as a function, but will be packaged as a
-derivation `derivative` on `R⟦X⟧`.
--/
-@[deprecated derivative +typeChanged (since := "2026-06-26")]
-noncomputable def derivativeFun (f : R⟦X⟧) := derivative.toFun f
-
-@[deprecated "Use Derivation.map_add" (since := "2026-06-26")]
-theorem derivativeFun_add (f g : R⟦X⟧) :
-    derivativeFun (f + g) = derivativeFun f + derivativeFun g :=
-  derivative.map_add f g
-
-@[deprecated "Use Derivation.leibniz" (since := "2026-06-26")]
-theorem derivativeFun_mul (f g : R⟦X⟧) :
-    derivativeFun (f * g) = f • g.derivativeFun + g • f.derivativeFun :=
-  derivative.leibniz f g
-
-@[deprecated "Use Derivation.map_one_eq_zero" (since := "2026-06-26")]
-theorem derivativeFun_one : derivativeFun (1 : R⟦X⟧) = 0 :=
-  derivative.map_one_eq_zero
-
-@[deprecated "Use Derivation.map_smul" (since := "2026-06-26")]
-theorem derivativeFun_smul (r : R) (f : R⟦X⟧) : derivativeFun (r • f) = r • derivativeFun f :=
-  derivative.map_smul r f
-
-@[deprecated (since := "2026-06-26")] alias derivativeFun_C := derivative_C
-
-@[deprecated (since := "2026-06-26")] alias coeff_derivativeFun := coeff_derivative
-
-@[deprecated (since := "2026-06-26")] alias derivativeFun_coe := derivative_coe
-
-@[deprecated (since := "2026-06-26")] alias trunc_derivativeFun := trunc_derivative
-
-end deprecated
-
 end PowerSeries

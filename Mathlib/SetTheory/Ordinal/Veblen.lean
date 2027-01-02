@@ -545,10 +545,6 @@ theorem epsilon_zero_eq_nfp : ε₀ = nfp (fun a ↦ ω ^ a) 0 := by
 theorem epsilon_add_one_eq_nfp (o : Ordinal) : ε_ (o + 1) = nfp (fun a ↦ ω ^ a) (ε_ o + 1) := by
   simp [epsilon_eq_deriv, deriv_add_one]
 
-@[deprecated epsilon_add_one_eq_nfp +typeChanged (since := "2026-06-18")]
-theorem epsilon_succ_eq_nfp (o : Ordinal) : ε_ (succ o) = nfp (fun a ↦ ω ^ a) (succ (ε_ o)) := by
-  simpa [succ_eq_add_one] using epsilon_add_one_eq_nfp o
-
 theorem epsilon_zero_le_of_omega0_opow_le (h : ω ^ o ≤ o) : ε₀ ≤ o := by
   rw [epsilon_zero_eq_nfp]
   exact nfp_le_fp (fun _ _ ↦ (opow_le_opow_iff_right one_lt_omega0).2) zero_le h
@@ -655,10 +651,6 @@ theorem gamma_zero_eq_nfp : Γ₀ = nfp (veblen · 0) 0 :=
 
 theorem gamma_add_one_eq_nfp (o : Ordinal) : Γ_ (o + 1) = nfp (veblen · 0) (Γ_ o + 1) := by
   simp [gamma, deriv_add_one]
-
-@[deprecated gamma_add_one_eq_nfp +typeChanged (since := "2026-06-18")]
-theorem gamma_succ_eq_nfp (o : Ordinal) : Γ_ (succ o) = nfp (veblen · 0) (succ (Γ_ o)) := by
-  simpa [succ_eq_add_one] using gamma_add_one_eq_nfp o
 
 theorem gamma_zero_le_of_veblen_le (h : veblen o 0 ≤ o) : Γ₀ ≤ o := by
   rw [gamma_zero_eq_nfp]

@@ -40,8 +40,6 @@ lemma smul_dvd_smul [Monoid α] [Monoid β] [SMul α β] [IsScalarTower α β β
 def IsDvdSequence [Dvd α] [Dvd β] (f : α → β) : Prop :=
   ∀ a b, a ∣ b → f a ∣ f b
 
-@[deprecated (since := "2026-06-30")] alias IsDivSequence := IsDvdSequence
-
 namespace IsDvdSequence
 
 variable (α) in
@@ -71,9 +69,6 @@ protected theorem comp [Dvd α] [Dvd β] [Dvd γ] {f : α → β} {g : β → γ
   fun _ _ ↦ hg _ _ ∘ hf _ _
 
 end IsDvdSequence
-
-@[deprecated (since := "2026-06-30")] alias IsDivSequence.smul := IsDvdSequence.smul
-@[deprecated (since := "2026-06-30")] alias isDivSequence_id := IsDvdSequence.id
 
 namespace Nat
 

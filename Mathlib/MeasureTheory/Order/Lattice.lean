@@ -122,14 +122,10 @@ variable [MeasurableSup₂ M]
 theorem Measurable.sup (hf : Measurable f) (hg : Measurable g) : Measurable (f ⊔ g) :=
   measurable_sup.comp (hf.prodMk hg)
 
-@[deprecated (since := "2026-06-26")] alias Measurable.sup' := Measurable.sup
-
 @[to_fun (attr := fun_prop)]
 theorem AEMeasurable.sup (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     AEMeasurable (f ⊔ g) μ :=
   measurable_sup.comp_aemeasurable (hf.prodMk hg)
-
-@[deprecated (since := "2026-06-26")] alias AEMeasurable.sup' := AEMeasurable.sup
 
 instance (priority := 100) MeasurableSup₂.toMeasurableSup : MeasurableSup M where
 
@@ -176,14 +172,10 @@ variable [MeasurableInf₂ M]
 theorem Measurable.inf (hf : Measurable f) (hg : Measurable g) : Measurable (f ⊓ g) :=
   measurable_inf.comp (hf.prodMk hg)
 
-@[deprecated (since := "2026-06-26")] alias Measurable.inf' := Measurable.inf
-
 @[to_fun (attr := fun_prop)]
 theorem AEMeasurable.inf (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     AEMeasurable (f ⊓ g) μ :=
   measurable_inf.comp_aemeasurable (hf.prodMk hg)
-
-@[deprecated (since := "2026-06-26")] alias AEMeasurable.inf' := AEMeasurable.inf
 
 instance (priority := 100) MeasurableInf₂.to_hasMeasurableInf : MeasurableInf M where
 

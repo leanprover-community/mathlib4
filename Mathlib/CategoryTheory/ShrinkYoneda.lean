@@ -527,10 +527,6 @@ noncomputable def shrinkCoyonedaObjCompUliftFunctorIso (X : Cᵒᵖ) :
       obtain ⟨g, rfl⟩ := shrinkYonedaObjObjEquiv.symm.surjective g
       simp [shrinkYonedaObjObjEquiv, shrinkYoneda])
 
-@[deprecated (since := "2026-06-25")]
-alias shrinkYonedaCompEvaluationCompUliftFunctorIsoUliftFunctor :=
-  shrinkCoyonedaObjCompUliftFunctorIso
-
 /-- For `Y : C`, the functor `shrinkYoneda.{w}.obj Y` followed by
 `uliftFunctor.{v}` identifies to `yoneda.obj Y` followed by `uliftFunctor.{w}`. -/
 noncomputable def shrinkYonedaObjCompUliftFunctorIso (Y : C) :

@@ -383,17 +383,11 @@ theorem insert_iInter (x : β) (t : ι → Set β) : insert x (⋂ i, t i) = ⋂
 theorem iUnion_sdiff (s : Set β) (t : ι → Set β) : (⋃ i, t i) \ s = ⋃ i, t i \ s := by
   simp only [sdiff_eq, iUnion_inter]
 
-@[deprecated (since := "2026-06-03")] alias iUnion_diff := iUnion_sdiff
-
 theorem sdiff_iUnion [Nonempty ι] (s : Set β) (t : ι → Set β) : (s \ ⋃ i, t i) = ⋂ i, s \ t i := by
   simp only [sdiff_eq, compl_iUnion, inter_iInter]
 
-@[deprecated (since := "2026-06-03")] alias diff_iUnion := sdiff_iUnion
-
 theorem sdiff_iInter (s : Set β) (t : ι → Set β) : (s \ ⋂ i, t i) = ⋃ i, s \ t i := by
   simp only [sdiff_eq, compl_iInter, inter_iUnion]
-
-@[deprecated (since := "2026-06-03")] alias diff_iInter := sdiff_iInter
 
 section SymmDiff
 
