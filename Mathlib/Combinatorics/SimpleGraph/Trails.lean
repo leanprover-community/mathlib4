@@ -5,8 +5,7 @@ Authors: Kyle Miller, Snir Broshi
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Trails and Eulerian trails
@@ -17,8 +16,8 @@ as Eulerian circuits).
 ## Main definitions
 
 * `SimpleGraph.Walk.IsEulerian` is the predicate that a trail is an Eulerian trail.
-* `SimpleGraph.Walk.IsTrail.even_countP_edges_iff` gives a condition on the number of edges
-  in a trail that can be incident to a given vertex.
+* `SimpleGraph.Walk.even_countP_edges_iff` gives a condition on the number of edges
+  in a walk that can be incident to a given vertex.
 * `SimpleGraph.Walk.IsEulerian.even_degree_iff` gives a condition on the degrees of vertices
   when there exists an Eulerian trail.
 * `SimpleGraph.Walk.IsEulerian.card_odd_degree` gives the possible numbers of odd-degree
@@ -48,11 +47,13 @@ abbrev IsTrail.edgesFinset (h : p.IsTrail) : Finset (Sym2 V) :=
 
 variable [DecidableEq V]
 
-theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
+theorem even_countP_edges_iff {x : V} :
     Even (p.edges.countP fun e ↦ x ∈ e) ↔ u ≠ v → x ≠ u ∧ x ≠ v := by
   induction p with
   | nil => simp
-  | cons huv p ih => grind [isTrail_cons, edges_cons, G.irrefl]
+  | cons huv p ih => grind [edges_cons]
+
+@[deprecated (since := "2026-12-13")] alias IsTrail.even_countP_edges_iff := even_countP_edges_iff
 
 /-- An _Eulerian trail_ (also known as an "Eulerian path") is a walk
 `p` that visits every edge exactly once.  The lemma `IsEulerian.isTrail` shows
@@ -164,7 +165,7 @@ theorem IsEulerian.isChordless {u v : V} {p : G.Walk u v} (hp : p.IsEulerian) : 
 theorem IsEulerian.even_degree_iff (ht : p.IsEulerian) [Fintype (G.neighborSet w)] :
     Even (G.degree w) ↔ u ≠ v → w ≠ u ∧ w ≠ v := by
   have := ht.fintypeEdgeSet
-  rw [← ht.isTrail.even_countP_edges_iff, ← Multiset.coe_countP, Multiset.countP_eq_card_filter,
+  rw [← p.even_countP_edges_iff, ← Multiset.coe_countP, Multiset.countP_eq_card_filter,
     ← card_incidenceFinset_eq_degree, incidenceFinset_eq_filter, ← ht.edgesFinset_eq]
   simp [Finset.card_def]
 
@@ -181,6 +182,27 @@ theorem IsEulerian.card_odd_degree [Fintype V] [DecidableRel G.Adj] (ht : p.IsEu
   rw [← Set.toFinset_card]
   apply ht.card_filter_odd_degree
   simp
+
+theorem isEulerian_mapToSubgraph {u v} {p : G.Walk u v} :
+    p.mapToSubgraph.IsEulerian ↔ p.IsTrail := by
+  rw [isEulerian_iff, isTrail_mapToSubgraph]
+  refine ⟨And.left, fun h ↦ ⟨h, fun e he ↦ ?_⟩⟩
+  simpa [← edgeSet_mapToSubgraph] using he
+
+omit [DecidableEq V] in
+theorem IsTrail.even_ncard_neighborSet_toSubgraph_iff {u v} {p : G.Walk u v}
+    (hp : p.IsTrail) (w : V) : Even (p.toSubgraph.neighborSet w).ncard ↔ u ≠ v → w ≠ u ∧ w ≠ v := by
+  by_cases! hw : w ∉ p.toSubgraph.verts
+  · grind [Subgraph.neighborSet_eq_empty_of_notMem_verts, Set.ncard_empty,
+      start_mem_verts_toSubgraph, end_mem_verts_toSubgraph]
+  have : Fintype p.toSubgraph.verts := Set.Finite.fintype <| by simp
+  classical
+  simpa using p.isEulerian_mapToSubgraph.mpr hp |>.even_degree_iff (w := ⟨w, hw⟩)
+
+omit [DecidableEq V] in
+theorem IsTrail.even_ncard_neighborSet_toSubgraph {u} {p : G.Walk u u}
+    (hp : p.IsTrail) (v : V) : Even (p.toSubgraph.neighborSet v).ncard :=
+  hp.even_ncard_neighborSet_toSubgraph_iff v |>.mpr <| by simp
 
 end Walk
 
@@ -249,5 +271,44 @@ theorem IsEulerian.even_degree (h : G.IsEulerian) [Fintype (G.neighborSet v)] :
     Even (G.degree v) :=
   let := Classical.decEq V
   h.elim (by simp [·.even_degree_iff])
+
+theorem Connected.exists_isEulerian_of_even_degree [Fintype V] [DecidableRel G.Adj]
+    (hcon : G.Connected) (h : ∀ v, Even (G.degree v)) : G.IsEulerian := by
+  have : Nonempty V := hcon.nonempty
+  -- Take a longest trail `p` in `G` from `u` to `v`.
+  have ⟨u, v, p, hp, hmax⟩ := Walk.exists_isTrail_forall_isTrail_length_le_length G
+  -- Since `p` is a trail, it is Eulerian in its own subgraph.
+  -- So if the endpoints of `p` differ, then the degree of `u` in `p.toSubgraph` must be odd,
+  -- but we know that `u` has even degree so there must be some edge adjacent to `u` in `G` but not
+  -- in `p` and so we can extend `p` contradicting its maximality.
+  have : u ≠ v → p.toSubgraph.neighborSet u ⊂ G.neighborSet u := by
+    grind [hp.even_ncard_neighborSet_toSubgraph_iff, ncard_neighborSet, Subgraph.neighborSet_subset]
+  have : u ≠ v → ∃ w, G.Adj u w ∧ s(w, u) ∉ p.edges := by
+    grind [Walk.adj_toSubgraph_iff_mem_edges, Subgraph.mem_neighborSet, mem_neighborSet]
+  have huv : u = v := by
+    by_contra! hne
+    have ⟨w, hadj, hmem⟩ := this hne
+    grind [hp.cons hadj.symm hmem, Walk.length_cons]
+  subst huv
+  -- Now that we've shown that `p` is a closed trail, to show it is Eulerian it suffices to show it
+  -- contains every edge. Suppose for the sake of contradiction that `p` misses an edge `(u', v')`.
+  classical
+  refine ⟨u, p, p.isEulerian_iff.mpr ⟨hp, Sym2.ind fun u' v' he ↦ ?_⟩⟩
+  by_contra hep
+  -- We can assume without loss of generality that this missed edge is incident to `p`:
+  wlog hv' : v' ∈ p.support
+  · -- Otherwise, since the graph is preconnected there must be a walk from `u` to `v'`.
+    have ⟨p'⟩ := hcon u v'
+    -- This walk starts with a vertex in `p` and ends at a vertex not in `p`,
+    -- so there must exist a boundary dart `d` with one endpoint in `p` and the other not in `p`.
+    have ⟨d, hd, hd₁, hd₂⟩ := p'.exists_boundary_dart {v | v ∈ p.support} p.start_mem_support hv'
+    -- Thus the edge it represents is also not in `p`, so we can work with it instead of `(u', v')`.
+    have hd : s(d.snd, d.fst) ∉ p.edges := fun hmem ↦ hd₂ <| p.fst_mem_support_of_mem_edges hmem
+    grind [this (he := d.adj.symm)]
+  -- We now have an edge `(u', v')` not in `p` such that `v'` is in `p`, so we can rotate `p` and
+  -- extend it with that edge, contradicting the maximality of `p`.
+  let p' := p.rotate v' hv' |>.cons he
+  have : p'.IsTrail := hp.rotate hv' |>.cons he <| by simpa [p.rotate_edges v' hv' |>.mem_iff]
+  grind [Walk.length_cons, Walk.length_rotate]
 
 end SimpleGraph
