@@ -118,6 +118,9 @@ def center (R) [NonUnitalNonAssocSemiring R] [Star R] [StarRing R] :
   toNonUnitalSubsemiring := NonUnitalSubsemiring.center R
   star_mem' := Set.star_mem_center
 
+instance (R) [NonUnitalNonAssocSemiring R] [Star R] [StarRing R] : StarRing (Center R) where
+  star_add := by simp
+
 end Center
 
 end NonUnitalStarSubsemiring

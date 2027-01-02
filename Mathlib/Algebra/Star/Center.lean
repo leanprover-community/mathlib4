@@ -44,3 +44,13 @@ theorem Set.star_mem_centralizer (ha : a ∈ Set.centralizer (s ∪ star s)) :
     star a ∈ Set.centralizer (s ∪ star s) :=
   Set.star_mem_centralizer'
     (fun _x hx => hx.elim (fun hx => Or.inr <| Set.star_mem_star.mpr hx) Or.inl) ha
+
+instance : Star (Center R) where
+  star z := Center.mk (star z.val) (Set.star_mem_center z.prop)
+
+@[simp] lemma Center.coe_star (a : Center R) :
+    (star a).val = star a.val := rfl
+
+instance : StarMul (Center R) where
+  star_involutive _ := by simp
+  star_mul := by simp
