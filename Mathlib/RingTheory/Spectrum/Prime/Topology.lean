@@ -281,7 +281,9 @@ theorem discreteTopology_iff_finite_and_krullDimLE_zero : DiscreteTopology (Prim
     Finite (PrimeSpectrum R) ∧ Ring.KrullDimLE 0 R :=
   ⟨fun _ ↦ ⟨finite_of_compact_of_discrete, .mk₀ fun I h ↦ isClosed_singleton_iff_isMaximal ⟨I, h⟩
     |>.mp <| discreteTopology_iff_forall_isClosed.mp ‹_› _⟩, fun ⟨_, _⟩ ↦
-    .of_finite_of_isClosed_singleton fun p ↦ (isClosed_singleton_iff_isMaximal p).mpr inferInstance⟩
+    have : T1Space (PrimeSpectrum R) :=
+      ⟨fun p ↦ (isClosed_singleton_iff_isMaximal p).mpr inferInstance⟩
+    inferInstance⟩
 
 /-- The prime spectrum of a semiring has discrete Zariski topology iff there are only
 finitely many maximal ideals and their intersection is contained in the nilradical. -/
