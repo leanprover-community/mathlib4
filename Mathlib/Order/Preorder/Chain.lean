@@ -25,7 +25,7 @@ This file defines chains for an arbitrary relation and flags for an order.
 ## Notes
 
 Originally ported from Isabelle/HOL. The
-[original file](https://isabelle.in.tum.de/dist/library/HOL/HOL/Zorn.html) was written by Jacques D.
+[original file](https://isabelle.in.tum.de/library/HOL/HOL/Zorn.html) was written by Jacques D.
 Fleuriot, Tobias Nipkow, Christian Sternagel.
 -/
 

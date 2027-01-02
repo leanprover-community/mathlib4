@@ -18,8 +18,8 @@ This file defines the derivative of a function `f : 𝕜 → F` where `𝕜` is 
 normed field and `F` is a normed space over this field. The derivative of
 such a function `f` at a point `x` is given by an element `f' : F`.
 
-The theory is developed analogously to the [Fréchet
-derivatives](./fderiv.html). We first introduce predicates defined in terms
+The theory is developed analogously to the Fréchet derivatives in
+`Mathlib/Analysis/Calculus/FDeriv/Basic.lean`. We first introduce predicates defined in terms
 of the corresponding predicates for Fréchet derivatives:
 
 * `HasDerivAtFilter f f' L` states that the function `f` has the

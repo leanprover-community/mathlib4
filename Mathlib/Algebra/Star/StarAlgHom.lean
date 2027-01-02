@@ -460,7 +460,7 @@ end Unital
 
 /-! ### Operations on the product type
 
-Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg). -/
+Note that this is copied from `Mathlib/Algebra/Algebra/NonUnitalHom.lean`. -/
 
 namespace NonUnitalStarAlgHom
 

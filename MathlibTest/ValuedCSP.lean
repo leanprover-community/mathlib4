@@ -14,7 +14,7 @@ set_option doc.verso.suggestions false
 # VCSP examples
 
 This file shows two simple examples of General-Valued Constraint Satisfaction Problems (see
-[ValuedCSP definition](Mathlib/Combinatorics/Optimization/ValuedCSP.lean)).
+`Mathlib/Combinatorics/Optimization/ValuedCSP.lean`).
 The first example is an optimization problem. The second example is a decision problem.
 -/
 

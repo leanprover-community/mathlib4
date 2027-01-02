@@ -27,7 +27,7 @@ based on Don Knuth's account of the story
 ({url}`https://www.cs.stanford.edu/~knuth/papers/huang.pdf`),
 using the Lean theorem prover ({url}`https://leanprover.github.io/`),
 by Leonardo de Moura at Microsoft Research, and his collaborators
-({url}`https://leanprover.github.io/people/`),
+({url}`https://web.archive.org/web/20230604031654/https://leanprover.github.io/people/`),
 and using Lean's user maintained mathematics library
 ({url}`https://github.com/leanprover-community/mathlib`).
 

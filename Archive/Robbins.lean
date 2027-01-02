@@ -27,7 +27,7 @@ With the axioms on `⊔` this had been shown by Edward Huntington to be equivale
 just before Robbins made his conjecture.
 
 The formalisation in this file largely follows Matthew Wampler-Doty's [Isabelle formalisation](https://www.isa-afp.org/entries/Robbins-Conjecture.html),
-which in turn follows Allen L. Mann's [A Complete Proof of the Robbins Conjecture](https://math.colgate.edu/~amann/MA/robbins_complete.pdf).
+which in turn follows Allen L. Mann's [A Complete Proof of the Robbins Conjecture](https://web.archive.org/web/20241113144212/https://math.colgate.edu/~amann/MA/robbins_complete.pdf).
 Some differences include:
 
 * For ease of typing and clarity around negations, algebraic notation is used for Robbins algebras:
