@@ -367,7 +367,6 @@ theorem abs_sum_of_nonneg {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrdere
     (hf : ∀ i ∈ s, 0 ≤ f i) : |∑ i ∈ s, f i| = ∑ i ∈ s, f i := by
   rw [abs_of_nonneg (Finset.sum_nonneg hf)]
 
-set_option linter.deprecated false in
 @[deprecated abs_sum_of_nonneg +typeChanged (since := "2026-09-01")]
 theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
     {f : ι → G} {s : Finset ι}

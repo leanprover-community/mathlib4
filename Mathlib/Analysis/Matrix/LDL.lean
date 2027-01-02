@@ -32,9 +32,6 @@ open Module
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {n : Type*} [LinearOrder n] [LocallyFiniteOrderBot n]
 
-section set_options
-
-set_option quotPrecheck false
 local notation "⟪" x ", " y "⟫ₑ" => inner 𝕜 (WithLp.toLp 2 x) (WithLp.toLp 2 y)
 
 open Matrix InnerProductSpace
@@ -118,5 +115,3 @@ theorem LDL.lower_conj_diag : LDL.lower hS * LDL.diag hS * (LDL.lower hS)ᴴ = S
     Matrix.inv_mul_eq_iff_eq_mul_of_invertible (LDL.lowerInv hS),
     Matrix.mul_inv_eq_iff_eq_mul_of_invertible]
   exact LDL.diag_eq_lowerInv_conj hS
-
-end set_options

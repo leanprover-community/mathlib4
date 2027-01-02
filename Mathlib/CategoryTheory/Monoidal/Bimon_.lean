@@ -207,9 +207,6 @@ def equivMonComonCounitIsoAppXAux (M : Mon (Comon C)) :
 set_option backward.isDefEq.respectTransparency false in
 instance (M : Mon (Comon C)) : IsComonHom (equivMonComonCounitIsoAppXAux M).hom where
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary definition for `equivMonComonCounitIsoApp`. -/
 @[simps!]
 def equivMonComonCounitIsoAppX (M : Mon (Comon C)) :

@@ -127,9 +127,6 @@ variable (C) in
 def firstMap₃ : functor₂₃₁ C ⟶ functor₂₃₁' C where
   app _ := { app _ := { app _ := (α_ _ _ _).hom } }
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The top right map in the forward hexagon identity. -/
 @[simps!]
 def secondMap₁ (β : curriedTensor C ≅ (curriedTensor C).flip) : functor₁₂₃ C ⟶ functor₂₁₃ C :=
@@ -142,9 +139,6 @@ variable (C) in
 def secondMap₂ : functor₂₁₃ C ⟶ functor₂₁₃' C where
   app _ := { app _ := { app _ := (α_ _ _ _).hom } }
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The bottom right map in the forward hexagon identity. -/
 @[simps!]
 def secondMap₃ (β : curriedTensor C ≅ (curriedTensor C).flip) : functor₂₁₃' C ⟶ functor₂₃₁' C :=
@@ -178,9 +172,6 @@ firstMap₂ |            |secondMap₂            |             |
 ```
 -/
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The middle left map in the reverse hexagon identity. -/
 @[simps!]
 def firstMap₂ (β : curriedTensor C ≅ (curriedTensor C).flip) : functor₁₂₃ C ⟶ functor₃₁₂' C :=
@@ -193,9 +184,6 @@ variable (C) in
 def firstMap₃ : functor₃₁₂' C ⟶ functor₃₁₂ C :=
   flip₂₃Functor.map ((flipFunctor _ _ _).map (curriedAssociatorNatIso C).inv)
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The top right map in the reverse hexagon identity. -/
 @[simps!]
 def secondMap₁ (β : curriedTensor C ≅ (curriedTensor C).flip) : functor₁₂₃' C ⟶ functor₁₃₂' C :=
@@ -208,9 +196,6 @@ variable (C) in
 def secondMap₂ : functor₁₃₂' C ⟶ functor₁₃₂ C where
   app _ := { app _ := { app _ := (α_ _ _ _).inv } }
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The bottom right map in the reverse hexagon identity. -/
 @[simps!]
 def secondMap₃ (β : curriedTensor C ≅ (curriedTensor C).flip) : functor₁₃₂ C ⟶ functor₃₁₂ C :=

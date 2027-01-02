@@ -253,7 +253,6 @@ theorem toEmbeddingOfEqTop_apply {f : M ≃ₚ[L] N} (h : f.dom = ⊤) (m : M) :
   cases h
   rfl
 
-set_option linter.style.nameCheck false in
 /-- Given a partial equivalence which has the whole structure as domain and
   as codomain, returns the corresponding equivalence. -/
 def toEquivOfEqTop {f : M ≃ₚ[L] N} (h_dom : f.dom = ⊤)

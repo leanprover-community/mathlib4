@@ -55,7 +55,6 @@ variable {C : Type u₁} {D : Type u₂}
 variable [Category.{v₁} C] [Category.{v₁} D]
 variable {G : D ⥤ C} {F : C ⥤ D} (adj : F ⊣ G)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The "main pair" for an algebra `(A, α)` is the pair of morphisms `(F α, ε_FA)`. It is always a
 reflexive pair, and will be used to construct the left adjoint to the comparison functor and show it
 is an equivalence.
@@ -83,7 +82,6 @@ def comparisonLeftAdjointObj (A : adj.toMonad.Algebra)
   coequalizer (F.map A.a) (adj.counit.app _)
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /--
 We have a bijection of homsets which will be used to construct the left adjoint to the comparison
 functor.
@@ -145,7 +143,6 @@ theorem comparisonAdjunction_unit_f_aux
         (coequalizer.π (F.map A.a) (adj.counit.app (F.obj A.A))) :=
   congr((adj.homEquiv ..) $(Category.comp_id _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- This is a cofork which is helpful for establishing monadicity: the morphism from the Beck
 coequalizer to this cofork is the unit for the adjunction on the comparison functor.
 -/
@@ -392,7 +389,6 @@ instance [PreservesColimitOfIsReflexivePair G] : ∀ X : Algebra adj.toMonad,
 
 variable [PreservesColimitOfIsReflexivePair G]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Reflexive (crude) monadicity theorem. If `G` has a right adjoint, `D` has and `G` preserves
 reflexive coequalizers and `G` reflects isomorphisms, then `G` is monadic.
 -/
