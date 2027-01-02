@@ -17,6 +17,10 @@ This file defines the edge cuts and bridges of a graph.
 * `IsEdgeCut`: a set of edges between a set of vertices and its complement.
 * `IsBridge`: an edge that forms a singleton edge cut (an isthmus / bridge edge).
 * `IsBond`: a bond of a graph is a minimal nonempty edge cut.
+
+## References
+
+* {cite "diestel2025"}[R. Diestel, _Graph Theory_]
 -/
 
 public section
@@ -162,7 +166,7 @@ end IsBridge
 section IsBond
 
 /-- A bond of a graph is a minimal nonempty edge-cut; see
-{cite "diestel2025"}[Diestel, _Graph Theory_, Section 1.9]. -/
+{cite "diestel2025"}[Diestel, _Graph Theory_], Section 1.9. -/
 @[expose]
 def IsBond (G : Graph α β) (F : Set β) : Prop := Minimal (fun F ↦ G.IsEdgeCut F ∧ F.Nonempty) F
 

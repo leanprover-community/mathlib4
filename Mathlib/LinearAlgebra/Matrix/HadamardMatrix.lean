@@ -42,11 +42,11 @@ orthogonal with respect to the conjugate transpose:
 `A * Aᴴ = n • 1` and `Aᴴ * A = n • 1`.
 
 Over a commutative ring in which the order is regular, the one-sided condition from
-{cite "deLauneyFlannery2011"}[Definition 2.3.1] implies this predicate by
-`IsHadamard.of_mul_conjTranspose`; over a ring with trivial star (e.g. `ℝ`, `ℤ`), the entry
+Definition 2.3.1 in {cite "deLauneyFlannery2011"}[de Launey–Flannery 2011] implies this predicate
+by `IsHadamard.of_mul_conjTranspose`; over a ring with trivial star (e.g. `ℝ`, `ℤ`), the entry
 condition becomes `A i j = 1 ∨ A i j = -1`. Over `ℂ`, the entry condition becomes `‖A i j‖ = 1`,
 generalizing the fourth-root complex Hadamard matrices of
-{cite "deLauneyFlannery2011"}[Definition 2.7.1]. -/
+Definition 2.7.1 in {cite "deLauneyFlannery2011"}[de Launey–Flannery 2011]. -/
 @[mk_iff] structure IsHadamard (A : Matrix n n R) : Prop where
   apply_mem (i j : n) : A i j ∈ unitary R
   mul_conjTranspose : A * Aᴴ = (Fintype.card n : R) • (1 : Matrix n n R)
@@ -110,8 +110,8 @@ is regular in `R`.
 
 The row-sum form is `IsHadamard.card_eq_star_mul_of_const_row_sum`; over a ring with trivial
 star the conclusion becomes `(Fintype.card n : R) = s ^ 2`, a slightly stronger form of
-{cite "deLauneyFlannery2011"}[Theorem 2.3.7]: only a constant sum hypothesis on one side is needed
-under the two-sided orthogonality condition. -/
+Theorem 2.3.7 in {cite "deLauneyFlannery2011"}[de Launey–Flannery 2011]: only a constant sum
+hypothesis on one side is needed under the two-sided orthogonality condition. -/
 theorem IsHadamard.card_eq_mul_star_of_const_col_sum {s : R}
     (hA : A.IsHadamard) (hcard : IsRegular (Fintype.card n : R))
     (hcol : ∀ j, ∑ i, A i j = s) : (Fintype.card n : R) = s * star s := by
@@ -132,7 +132,8 @@ theorem IsHadamard.card_eq_mul_star_of_const_col_sum {s : R}
     simpa [pow_two] using hleft.symm.trans hright
 
 /-- A Hadamard matrix with constant row sum `s` has order `star s * s`, provided the order
-is regular in `R`. This generalizes {cite "deLauneyFlannery2011"}[Theorem 2.3.7]. -/
+is regular in `R`. This generalizes Theorem 2.3.7 in
+{cite "deLauneyFlannery2011"}[de Launey–Flannery 2011]. -/
 theorem IsHadamard.card_eq_star_mul_of_const_row_sum {s : R}
     (hA : A.IsHadamard) (hcard : IsRegular (Fintype.card n : R))
     (hrow : ∀ i, ∑ j, A i j = s) : (Fintype.card n : R) = star s * s := by
@@ -211,7 +212,8 @@ theorem IsHadamard.isRegular_det (hA : A.IsHadamard)
 /-- Build a Hadamard matrix from the one-sided row-orthogonality condition, provided the order is
 regular in `R`.
 
-This is the matrix form of {cite "deLauneyFlannery2011"}[Theorem 2.3.6]. -/
+This is the matrix form of Theorem 2.3.6 in
+{cite "deLauneyFlannery2011"}[de Launey–Flannery 2011]. -/
 theorem IsHadamard.of_mul_conjTranspose
     (hentry : ∀ i j, A i j ∈ unitary R)
     (hmul : A * Aᴴ = (Fintype.card n : R) • (1 : Matrix n n R))
@@ -239,7 +241,8 @@ end CommRing
 
 /-- An integer Hadamard matrix of order greater than two has order divisible by four.
 
-This is the standard divisibility obstruction in {cite "deLauneyFlannery2011"}[Section 2.3]. -/
+This is the standard divisibility obstruction in Section 2.3 of
+{cite "deLauneyFlannery2011"}[de Launey–Flannery 2011]. -/
 theorem IsHadamard.four_dvd_card {A : Matrix n n ℤ}
     (hA : A.IsHadamard) (hcard : 2 < Fintype.card n) : 4 ∣ Fintype.card n := by
   have hpm : ∀ i j, A i j = 1 ∨ A i j = -1 := fun i j =>

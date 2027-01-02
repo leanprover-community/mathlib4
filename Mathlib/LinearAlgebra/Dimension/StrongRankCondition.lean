@@ -41,6 +41,11 @@ For modules over rings with invariant basis number
 
 * `Algebra.IsQuadraticExtension`: An extension of rings `R ⊆ S` is quadratic if `S` is a
   free `R`-algebra of rank `2`.
+
+## References
+
+* {cite "lazarus1973"}[M. Lazarus, _Les familles libres maximales d'un module ont-elles même
+  cardinal ?_]
 -/
 
 @[expose] public section
@@ -296,7 +301,7 @@ if `b` is an infinite basis for a module `M`,
 then every maximal linearly independent set has the same cardinality as `b`.
 
 This proof (along with some of the lemmas above) comes from
-{cite "lazarus1973"}[Les familles libres maximales d'un module ont-elles le meme cardinal?]
+{cite "lazarus1973"}[_Les familles libres maximales d'un module ont-elles même cardinal ?_]
 -/
 theorem maximal_linearIndependent_eq_infinite_basis {ι : Type w} (b : Basis ι R M) [Infinite ι]
     {κ : Type w} (v : κ → M) (i : LinearIndependent R v) (m : i.Maximal) : #κ = #ι := by

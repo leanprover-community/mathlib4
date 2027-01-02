@@ -24,7 +24,7 @@ relations:
 This concept appears not to have a name in the informal literature and so we call it simply a basis.
 With further axioms (constraining the structure constants which appear in products of the form
 `⁅e i, e j⁆`, `⁅f i, f j⁆`) one obtains the concept of a Weyl or Chevalley basis.
-See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §4, §6)].
+See e.g., {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], Chapter V, §4, §6.
 
 ## Main definitions / results:
 
@@ -36,6 +36,11 @@ See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. 
 
 * Show that every semisimple Lie algebra has a basis.
 * Define Weyl, Chevalley bases.
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section
@@ -215,7 +220,7 @@ private lemma iSup_cartan_borelLower_borelUpper_eq_top_aux
       · rw [← lie_skew, neg_mem_iff]
         exact LieSubmodule.mem_sup_right <| LieSubalgebra.lie_mem _ hyu hv
 
-/-- Lemma 4.5 from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 4.5 from {cite "Geck2017"}[Geck 2017]. -/
 lemma iSup_cartan_borelLower_borelUpper_eq_top :
     iSup ![H.toLieSubmodule, b.borelLower, b.borelUpper] = ⊤ := by
   suffices H.toLieSubmodule ⊔ b.borelLower ⊔ b.borelUpper = ⊤ by simpa
@@ -329,7 +334,7 @@ lemma linearIndependent_baseSupp [IsDomain R] [CharZero R] :
 
 variable [IsDomain R] [CharZero R]
 
-/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck 2017]. -/
 lemma borelUpper_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelUpper ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • b.baseSupp i) := by
@@ -373,7 +378,7 @@ lemma borelUpper_le_biSup :
     convert mem_biSup_genWeightSpace_of hs hu hv
     rw [iSup_subtype', iSup_subtype', ← e.iSup_comp]; rfl
 
-/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck 2017]. -/
 lemma borelLower_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelLower ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • (-b.baseSupp) i) := by

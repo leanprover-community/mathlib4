@@ -43,7 +43,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 * `TensorProduct.map_ker` computes the kernel of `TensorProduct.map f g'`
   in the presence of two short exact sequences.
 
-The proofs are those of {cite "bourbaki1989"}[Bourbaki 1989] (chap. 2, §3, n°6)
+The proofs are those of {cite "bourbaki1989"}[Bourbaki 1998] (chap. 2, §3, n°6)
 
 ## Algebras
 
@@ -81,6 +81,7 @@ to compute some kernels.
 ## References
 
 * {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_]
+* {cite "Grillet-1969b"}[P.-A. Grillet, _The tensor product of commutative semigroups_]
 -/
 
 @[expose] public section

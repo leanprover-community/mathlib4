@@ -138,6 +138,10 @@ results in a two-sided derivatives for `x ∈ Set.Ioo a b` and one-sided derivat
 Other instances could be added when needed (in that case, one also needs to add instances for
 `Filter.IsMeasurablyGenerated` and `Filter.TendstoIxxClass`).
 
+## References
+
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
+
 ## Tags
 
 integral, fundamental theorem of calculus, FTC-1, FTC-2
@@ -950,7 +954,7 @@ that `∫ x in a..b, f' x = f b - f a` under suitable assumptions.
 
 The most classical version of this theorem assumes that `f'` is continuous. However, this is
 unnecessarily strong: the result holds if `f'` is just integrable. We prove the strong version,
-following {cite "rudin1987"}[Rudin, _Real and Complex Analysis_ (Theorem 7.21)]. The proof is first
+following {cite "rudin1987"}[Rudin, _Real and Complex Analysis_], Theorem 7.21. The proof is first
 given for real-valued functions, and then deduced for functions with a general target space. For
 a real-valued function `g`, it suffices to show that `g b - g a ≤ (∫ x in a..b, g' x) + ε` for all
 positive `ε`. To prove this, choose a lower-semicontinuous function `G'` with `g' < G'` and with

@@ -15,7 +15,7 @@ import Mathlib.Topology.MetricSpace.Sequences
 /-!
 # smoothingSeminorm
 
-In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Proposition 1.3.2/1]: if `μ` is a
+In this file, we prove {cite "bosch-guntzer-remmert"}[BGR], Proposition 1.3.2/1: if `μ` is a
 nonarchimedean seminorm on a commutative ring `R`, then
 `iInf (fun (n : PNat), (μ(x ^ (n : ℕ))) ^ (1 / (n : ℝ)))` is a power-multiplicative nonarchimedean
 seminorm on `R`.

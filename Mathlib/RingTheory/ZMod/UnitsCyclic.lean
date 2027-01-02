@@ -46,8 +46,12 @@ The case of prime numbers is also an instance:
   `(ZMod (2 ^ n))ˣ` by `⟨-1⟩`, which is thus cyclic
   (`ZMod.isCyclic_units_two_pow_quotient_neg_one`).
 
-The proofs mostly follow {cite "IrelandRosen1990"}[Ireland and Rosen,
-  _A classical introduction to modern number theory_, chapter 4].
+The proofs mostly follow {cite "IrelandRosen1990"}[Ireland–Rosen 1990], Chapter 4.
+
+## References
+
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number
+  theory_]
 -/
 
 public section

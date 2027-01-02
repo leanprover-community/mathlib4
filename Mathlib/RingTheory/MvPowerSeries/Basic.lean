@@ -71,6 +71,10 @@ Unfortunately there is not yet enough API to show that they are the completion
 of the ring of multivariate polynomials. However, we provide most of the infrastructure
 that is needed to do this. Once I-adic completion (topological or algebraic) is available
 it should not be hard to fill in the details.
+
+## References
+
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
 -/
 
 @[expose] public section
@@ -826,7 +830,7 @@ theorem monomial_pow (m : σ →₀ ℕ) (a : R) (n : ℕ) :
 
 /-- Vanishing of coefficients of powers of multivariate power series
 when the constant coefficient is nilpotent
-{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, proposition 3] -/
+{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_], Chapter 4, §4, n°2, proposition 3 -/
 theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : ℕ}
     (hf : constantCoeff f ^ m = 0) {d : σ →₀ ℕ} {n : ℕ} (hn : m + degree d ≤ n) :
     coeff d (f ^ n) = 0 := by

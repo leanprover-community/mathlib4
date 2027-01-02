@@ -25,6 +25,10 @@ locally totally split.
 * `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`: If `S` is finite étale over `R` of
   some constant rank, there exists a faithfully flat, finite étale `R`-algebra `T` such that
   `T ⊗[R] S` is finite split.
+
+## References
+
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 universe u
@@ -140,7 +144,7 @@ If `S` is finite étale over `R` of (constant) rank `n`, there exists
 a finite faithfully flat, étale `R`-algebra `T` such that `T ⊗[R] S` is split of rank `n`
 over `T`.
 This is the commutative algebra version of
-{cite "lenstraGSchemes"}[Lenstra, Galois theory for schemes, 5.10].
+{cite "lenstraGSchemes"}[Lenstra, _Galois theory for schemes_], 5.10.
 -/
 lemma exists_tensorProduct_of_etale [Etale R S] [Module.Finite R S] {n : ℕ}
     (hn : Module.rankAtStalk (R := R) S = n) :

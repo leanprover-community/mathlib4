@@ -57,7 +57,7 @@ instance : IsGrothendieckAbelian.{u + 1} (Sheaf (ProEt.topology X) Ab.{u + 1}) :
 /--
 The sheaf of continuous maps `U ↦ C(U, ℤ_[ℓ])` on the pro-étale site. This the coefficient
 sheaf for `ℓ`-adic cohomology.
-{cite "proetale2015"}[Definition 6.8.1.]
+See Definition 6.8.1 in {cite "proetale2015"}[Bhatt–Scholze 2015].
 -/
 noncomputable def ellAdicSheaf (ℓ : ℕ) [Fact ℓ.Prime] :
     Sheaf (ProEt.topology X) Ab.{u} :=

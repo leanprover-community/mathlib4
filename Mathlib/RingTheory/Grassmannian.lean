@@ -32,7 +32,7 @@ In the literature, two conventions exist:
 
 For the purposes of Algebraic Geometry, the first definition here cannot be generalised to obtain
 a scheme to represent the functor, which is why the second definition is the one chosen by
-{cite "grothendieck-1971"}[Grothendieck, EGA I.9.7.3] (Springer edition only), and in EGA V.11
+{cite "grothendieck-1971"}[Grothendieck, EGA I], 9.7.3 (Springer edition only), and in EGA V.11
 (unpublished).
 
 The first definition in the stated generality (i.e. over a field `F`, and finite-dimensional vector
@@ -50,6 +50,11 @@ to `G(n - k, V; F)` and also to `G(k, V →ₗ[F] F; F)`, where `n` is the dimen
   will correspond to an affine open chart in the Grassmannian.
 * Grassmannians for schemes and quasi-coherent sheaf of modules.
 * Representability of `Module.Grassmannian.functor R M k`.
+
+## References
+
+* {cite "grothendieck-1971"}[A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I. Le
+  langage des schémas_]
 -/
 
 public section

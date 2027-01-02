@@ -10,8 +10,8 @@ public import Mathlib.CategoryTheory.Subobject.Basic
 /-!
 # Subobjects presheaf
 
-Following Section I.3 of {cite "maclanemoerdijk1992"}[Sheaves in Geometry and Logic], we define the
-subobjects presheaf `Subobject.presheaf C` mapping any object `X` to its type of subobjects
+Following Section I.3 of {cite "maclanemoerdijk1992"}[_Sheaves in Geometry and Logic_], we define
+the subobjects presheaf `Subobject.presheaf C` mapping any object `X` to its type of subobjects
 `Subobject X`.
 
 ## Main definitions

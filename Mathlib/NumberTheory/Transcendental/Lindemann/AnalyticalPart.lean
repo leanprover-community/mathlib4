@@ -18,7 +18,11 @@ import Mathlib.Topology.Algebra.Polynomial
 /-!
 # Analytic part of the Lindemann-Weierstrass theorem
 
-The proof is partially based on {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_].
+The proof is partially based on {cite "jacobson1974"}[Jacobson, _Basic Algebra I_], 4.12.
+
+## References
+
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_]
 -/
 
 noncomputable section

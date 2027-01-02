@@ -34,6 +34,10 @@ not. There are at least two ways to deal with this:
 
 It is not really clear which is the better approach but here we opt for approach (b) as it seems
 to yield slightly more general results.
+
+## References
+
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section
@@ -50,7 +54,7 @@ variable [CommRing R] [Module R M] [Module R N] (P : RootPairing ι R M N)
   {S : Type*} [LinearOrder S] [AddCommGroup S] [IsOrderedAddMonoid S] (f : M →+ S)
 
 /-- This is
-{cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §9, Lemma 3)]. -/
+{cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], Chapter V, §9, Lemma 3. -/
 lemma baseOf_pairwise_pairing_le_zero [CharZero R] [IsDomain R] [P.IsCrystallographic]
     (hf : ∀ i, f (P.root i) ≠ 0) :
     (baseOf P.root f).Pairwise fun i j ↦ P.pairingIn ℤ i j ≤ 0 := by

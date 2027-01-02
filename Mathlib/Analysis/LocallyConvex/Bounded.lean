@@ -578,7 +578,7 @@ variable {𝕜 : Type*} {E : Type*} [Zero E] [UniformSpace E] [SeminormedRing �
 instance [CompleteSpace E] : QuasiCompleteSpace 𝕜 E where
   quasiComplete _ _ := IsClosed.isComplete
 
-/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_, III §1.6] -/
+/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_], III §1.6 -/
 theorem isCompact_closure_of_totallyBounded_quasiComplete {E : Type*} {𝕜 : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul 𝕜 E]
     [QuasiCompleteSpace 𝕜 E] {s : Set E} (hs : TotallyBounded s) : IsCompact (closure s) :=

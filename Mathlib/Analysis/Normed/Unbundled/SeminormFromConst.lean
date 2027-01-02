@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 /-!
 # SeminormFromConst
 
-In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Proposition 1.3.2/2] : starting from a
+In this file, we prove {cite "bosch-guntzer-remmert"}[BGR], Proposition 1.3.2/2: starting from a
 power-multiplicative seminorm on a commutative ring `R` and a nonzero `c : R`, we create a new
 power-multiplicative seminorm for which `c` is multiplicative.
 

@@ -46,7 +46,7 @@ are monotone and preserve limits of countable chains (`OmegaCompletePartialOrder
 A Scott continuous function between `OmegaCompletePartialOrder`s is always
 `OmegaCompletePartialOrder.Continuous'` (`OmegaCompletePartialOrder.ScottContinuous.continuous'`).
 The converse is true in some special cases, but not in general
-({cite "abramsky_gabbay_maibaum_1994"}[Domain Theory, 2.2.4]).
+({cite "abramsky_gabbay_maibaum_1994"}[_Domain Theory_], 2.2.4).
 
 ## References
 

@@ -17,6 +17,10 @@ This file contains further lemmas about normed groups, requiring heavier imports
 ## TODO
 
 * Move lemmas from `Basic` to other places, including this file.
+
+## References
+
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 -/
 
 public section
@@ -42,7 +46,7 @@ open Metric
 
 /-- Let `G` be a seminormed group. If a subgroup `H` is `ε`-dense for
 some `ε < 1`, that is `infDist g H ≤ ε * ‖g‖` for every `g : G`, then `H` is
-dense. This is {cite "bosch-guntzer-remmert"}[BGR, Prop 1.1.4./2]. -/
+dense. This is {cite "bosch-guntzer-remmert"}[BGR], Proposition 1.1.4/2. -/
 @[to_additive]
 lemma Subgroup.dense_of_infDist_le {G : Type*} [SeminormedGroup G]
     (H : Subgroup G) (ε : ℝ) (h1 : 0 < ε) (h2 : ε < 1)

@@ -61,7 +61,7 @@ we define the functor in the other direction
 `Γ₂ : Karoubi (ChainComplex C ℕ) ⥤ Karoubi (SimplicialObject C)` as the formal
 extension of a functor `Γ₀ : ChainComplex C ℕ ⥤ SimplicialObject C` which is
 defined similarly as in {cite "goerss-jardine-2009"}[_Simplicial Homotopy Theory_ by
-Goerss-Jardine]. In `Degeneracies.lean`, we show that `PInfty` vanishes on the image of degeneracy
+Goerss–Jardine]. In `Degeneracies.lean`, we show that `PInfty` vanishes on the image of degeneracy
 operators, which is one of the key properties that makes it possible to construct
 the isomorphism `N₂Γ₂ : Γ₂ ⋙ N₂ ≅ 𝟭 (Karoubi (ChainComplex C ℕ))`.
 

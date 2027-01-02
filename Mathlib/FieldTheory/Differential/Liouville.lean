@@ -15,7 +15,7 @@ import Mathlib.FieldTheory.Galois.Basic
 # Liouville's theorem
 
 A proof of Liouville's theorem. Follows
-{cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite terms].
+{cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite terms_].
 
 ## Liouville field extension
 
@@ -28,6 +28,10 @@ literature, and we introduce it as part of the formalization of Liouville's theo
 * `IsLiouville`: A field extension being Liouville
 * `isLiouville_of_finiteDimensional`: all finite-dimensional field extensions
   (of a field with characteristic 0) are Liouville.
+
+## References
+
+* {cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite terms_]
 -/
 
 public section

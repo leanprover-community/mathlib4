@@ -28,12 +28,17 @@ Preliminary work is done in the dependency `RingTheory.WittVector.MulCoeff`
 to isolate the `n+1`st coefficients of `x` and `y` in the `n+1`st coefficient of `x*y`.
 
 This construction is described in Dupuis, Lewis, and Macbeth,
-{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
+{cite "dupuis-lewis-macbeth2022"}[_Formalized functional analysis with semilinear maps_].
 We approximately follow an approach sketched on MathOverflow:
 {url}`https://mathoverflow.net/questions/62468/about-frobenius-of-witt-vectors`
 
 The result is a dependency for the proof of `WittVector.isocrystal_classification`,
 the classification of one-dimensional isocrystals over an algebraically closed field.
+
+## References
+
+* {cite "dupuis-lewis-macbeth2022"}[F. Dupuis, R. Y. Lewis, H. Macbeth, _Formalized functional
+  analysis with semilinear maps_]
 -/
 
 @[expose] public section

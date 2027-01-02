@@ -24,6 +24,10 @@ satisfying relations associated to the Cartan matrix of the input root system.
 * `RootPairing.GeckConstruction.lie_h_f`: an interaction relation between different `sl₂` triples.
 * `RootPairing.GeckConstruction.lie_e_f_ne`: an interaction relation between different `sl₂`
   triples.
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
 -/
 
 public section
@@ -39,7 +43,7 @@ variable {ι R M N : Type*} [CommRing R] [IsDomain R] [CharZero R]
 
 attribute [local simp] Ring.lie_def Matrix.mul_apply Matrix.one_apply Matrix.diagonal_apply
 
-/-- Lemma 3.3 (a) from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 3.3 (a) from {cite "Geck2017"}[Geck 2017]. -/
 lemma lie_h_e :
     ⁅h j, e i⁆ = b.cartanMatrix i j • e i := by
   classical
@@ -66,7 +70,7 @@ lemma lie_h_e :
     simp only [pairingIn_eq_add_of_root_eq_add hkil, Int.cast_add]
     ring
 
-/-- Lemma 3.3 (b) from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 3.3 (b) from {cite "Geck2017"}[Geck 2017]. -/
 lemma lie_h_f :
     ⁅h j, f i⁆ = -b.cartanMatrix i j • f i := by
   classical
@@ -134,7 +138,7 @@ private lemma lie_e_f_same_aux (k : ι) (hki : k ≠ i) (hki' : k ≠ P.reflecti
     exact ⟨P.chainBotCoeff_eq_zero_iff.mpr <| Or.inr fun ⟨x, hx⟩ ↦ h₁ x <| by simp [hx],
            P.chainTopCoeff_eq_zero_iff.mpr <| Or.inr fun ⟨x, hx⟩ ↦ h₂ x <| by simp [hx]⟩
 
-/-- Lemma 3.4 from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 3.4 from {cite "Geck2017"}[Geck 2017]. -/
 lemma lie_e_f_same :
     ⁅e i, f i⁆ = h i := by
   let := P.indexNeg
@@ -259,7 +263,7 @@ private lemma lie_e_f_ne_aux₂ :
       Matrix.transpose_mul, Matrix.mul_apply', lie_e_f_ne_aux₁ hij.symm]
     simp
 
-/-- Lemma 3.5 from {cite "Geck2017"}[Geck]. -/
+/-- Lemma 3.5 from {cite "Geck2017"}[Geck 2017]. -/
 lemma lie_e_f_ne [P.IsReduced] [P.IsIrreducible] :
     ⁅e i, f j⁆ = 0 := by
   have hij' : (i : ι) ≠ (j : ι) := hij ∘ SetLike.coe_eq_coe.mp

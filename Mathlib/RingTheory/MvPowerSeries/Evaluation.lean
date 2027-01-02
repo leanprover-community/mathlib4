@@ -36,6 +36,10 @@ Under `Continuous φ` and `HasEval a`, the following lemmas furnish the properti
 * `MvPowerSeries.uniformContinuous_eval₂`: uniform continuity of the evaluation
 * `MvPowerSeries.continuous_eval₂`: continuity of the evaluation
 * `MvPowerSeries.eval₂_eq_tsum`: the evaluation is given by the sum of its monomials, evaluated.
+
+## References
+
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
 -/
 
 @[expose] public section
@@ -88,7 +92,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
     (c : σ → S) {x : σ → S} (hx : HasEval x) : HasEval (x * c) :=
   mul_comm x c ▸ HasEval.mul_left c hx
 
-/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra II_], Chapter 4, §4, n°3, Prop. 4 (i) (a & b). -/
 theorem HasEval.map (hφ : Continuous φ) {a : σ → R} (ha : HasEval a) :
     HasEval (fun s ↦ φ (a s)) where
   hpow s := (ha.hpow s).map hφ

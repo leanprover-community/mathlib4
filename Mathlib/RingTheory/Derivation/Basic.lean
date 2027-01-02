@@ -35,6 +35,10 @@ and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
 ## Future project
 
 * Generalize derivations into bimodules.
+
+## References
+
+* {cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite terms_]
 -/
 
 @[expose] public section
@@ -384,8 +388,8 @@ variable {F : Type*} [FunLike F A M] [AlgHomClass F R A M]
 /--
 Lift a derivation via an algebra homomorphism `f` with a right inverse such that
 `f(x) = 0 → f(d(x)) = 0`. This gives the derivation `f ∘ d ∘ f⁻¹`.
-This is needed for an argument in {cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite
-terms].
+This is needed for an argument in {cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite
+terms_].
 -/
 def liftOfRightInverse {f : F} {f_inv : M → A} (hf : Function.RightInverse f_inv f)
     ⦃d : Derivation R A A⦄ (hd : ∀ x, f x = 0 → f (d x) = 0) : Derivation R M M where

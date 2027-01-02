@@ -20,6 +20,10 @@ for any real or complex `z`. Our proof closely follows the article
 strategy is to prove a recurrence relation for the integrals
 `∫ x in 0..π/2, cos 2 z x * cos x ^ (2 * n)`, generalising the arguments used to prove Wallis' limit
 formula for `π`.
+
+## References
+
+* {cite "salwinski2018"}[D. Salwinski, _Euler's sine product formula: an elementary proof_]
 -/
 
 public section

@@ -47,6 +47,10 @@ non-Riemann filter (e.g., Henstock-Kurzweil and McShane).
 
 * `ℝⁿ`: local notation for `ι → ℝ`
 
+## References
+
+* {cite "Gordon55"}[R. A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_]
+
 ## Tags
 
 integral
@@ -397,7 +401,7 @@ to be a function `r` such that
   the integral of `f` over `I` by at most `ε`.
 
 The proof is mostly based on
-{cite "Gordon55"}[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
+{cite "Gordon55"}[R. A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
 -/
 namespace Integrable
 

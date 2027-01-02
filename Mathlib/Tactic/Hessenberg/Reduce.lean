@@ -16,7 +16,7 @@ lower triangular matrix `L` and an upper Hessenberg matrix `H` such that `Aσ * 
 
 ## Implementation notes
 
-`reduce` follows steps 1 to 4 of {cite "cohen1993"}[Cohen], Algorithm 2.2.9.
+`reduce` follows steps 1 to 4 of {cite "cohen1993"}[Cohen 1993], Algorithm 2.2.9.
 
 ## References
 

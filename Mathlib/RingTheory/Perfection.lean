@@ -22,6 +22,10 @@ given a valuation to `ℝ≥0`.
 ## TODO
 
 Define the valuation on the tilt, and define a characteristic predicate for the tilt.
+
+## References
+
+* {cite "scholze2011perfectoid"}[P. Scholze, _Perfectoid spaces_]
 -/
 
 @[expose] public section

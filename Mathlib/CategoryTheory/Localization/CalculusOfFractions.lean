@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Localization.Opposite
 /-!
 # Calculus of fractions
 
-Following the definitions by {cite "gabriel-zisman-1967"}[Gabriel and Zisman],
+Following the definitions by {cite "gabriel-zisman-1967"}[Gabriel–Zisman 1967],
 given a morphism property `W : MorphismProperty C` on a category `C`,
 we introduce the class `W.HasLeftCalculusOfFractions`. The main
 result `Localization.exists_leftFraction` is that if `L : C ⥤ D`

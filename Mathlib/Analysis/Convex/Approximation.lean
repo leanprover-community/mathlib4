@@ -15,7 +15,7 @@ import Mathlib.Topology.Semicontinuity.Lindelof
 
 In this file we show that a convex lower-semicontinuous function is the upper envelope of a family
 of continuous affine linear functions. We follow the proof in
-{cite "bourbaki1987"}[N. Bourbaki, _Topological vector spaces_, Chapter II, §5].
+{cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_], Chapter II, §5.
 
 ## Main Statement
 
@@ -26,6 +26,10 @@ of continuous affine linear functions. We follow the proof in
   `φ : E → ℝ` that is convex and lower-semicontinuous on a closed convex subset `s` is the supremum
   of a family of countably many functions that are the restrictions to `s` of continuous affine
   linear functions.
+
+## References
+
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 -/
 
 public section

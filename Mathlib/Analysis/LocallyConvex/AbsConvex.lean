@@ -31,6 +31,10 @@ topological vector space has a basis consisting of absolutely convex sets.
 * `closedAbsConvexHull_closure_eq_closedAbsConvexHull` : the closed absolutely convex hull of the
   closure of `s` equals the closed absolutely convex hull of `s`;
 
+## References
+
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
+
 ## Tags
 
 disks, convex, balanced
@@ -341,7 +345,7 @@ lemma zero_mem_absConvexHull {s : Set E} [SeminormedRing 𝕜] [PartialOrder �
     [Module 𝕜 E] [Nonempty s] : 0 ∈ absConvexHull 𝕜 s :=
   balanced_absConvexHull.zero_mem (Nonempty.mono subset_absConvexHull Set.Nonempty.of_subtype)
 
-/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_, III §1.6] -/
+/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_], III §1.6 -/
 theorem isCompact_closedAbsConvexHull_of_totallyBounded {E : Type*} [AddCommGroup E] [Module ℝ E]
     [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
     [QuasiCompleteSpace ℝ E] {s : Set E} (ht : TotallyBounded s) :

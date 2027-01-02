@@ -42,7 +42,7 @@ namespace AlgebraicGeometry.Scheme
 /--
 Big pro-étale site: the pro-étale precoverage on the category of schemes given
 by fpqc covers of weakly étale morphisms.
-{cite "proetale2015"}[Definition 4.1.1]
+See Definition 4.1.1 in {cite "proetale2015"}[Bhatt–Scholze 2015].
 -/
 def proetalePrecoverage : Precoverage Scheme.{u} :=
   propQCPrecoverage weaklyEtale
@@ -87,7 +87,7 @@ instance {S : Scheme.{u}} (𝒰 : S.Cover (precoverage weaklyEtale)) (i : 𝒰.I
 The (small) pro-étale site of a scheme `S`: Its objects are the schemes weakly étale over `S`.
 We prefer to work with weakly étale morphisms instead of pro-étale morphisms, since the property
 of being pro-étale is not well-behaved: it is not local on the target.
-{cite "proetale2015"}[Definition 4.1.1]
+See Definition 4.1.1 in {cite "proetale2015"}[Bhatt–Scholze 2015].
 -/
 @[stacks 098K]
 protected def ProEt (S : Scheme.{u}) : Type _ :=
