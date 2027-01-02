@@ -49,7 +49,7 @@ open scoped unitInterval
 
 namespace ProbabilityTheory
 variable {R Ω : Type*} [MeasurableSpace R] [AddMonoidWithOne R] {m : MeasurableSpace Ω}
-  {P : Measure Ω} {X : Ω → R} {n : ℕ} {p : I}
+  {P : Measure Ω} {n : ℕ} {p : I}
 
 /-- The binomial probability distribution with parameter `p`. -/
 @[expose]

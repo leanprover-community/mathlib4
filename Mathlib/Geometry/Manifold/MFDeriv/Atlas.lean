@@ -116,7 +116,7 @@ theorem mdifferentiable_of_mem_maximalAtlas (h : e ∈ IsManifold.maximalAtlas I
     e.MDifferentiable I I :=
   ⟨mdifferentiableOn_of_mem_maximalAtlas h, mdifferentiableOn_symm_of_mem_maximalAtlas h⟩
 
-variable [IsManifold I 1 M] [IsManifold I' 1 M'] [IsManifold I'' 1 M'']
+variable [IsManifold I 1 M]
 
 theorem mdifferentiableAt_chart {x y : M} (hy : y ∈ (chartAt H x).source) :
     MDiffAt (chartAt H x) y :=

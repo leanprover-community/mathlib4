@@ -68,7 +68,7 @@ end
 
 namespace Equiv
 
-variable {R L' L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] (e : L' ≃ L)
+variable {L' L : Type*} [LieRing L] (e : L' ≃ L)
 
 /-- Transfer `LieRing` across an `Equiv` -/
 @[deprecated AddEquiv.lieRing +typeChanged (since := "2026-07-30")]

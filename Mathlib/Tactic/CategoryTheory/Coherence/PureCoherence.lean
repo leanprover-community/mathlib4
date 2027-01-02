@@ -48,7 +48,7 @@ structure Normalize.Result where
 
 open MonadMor₂Iso
 
-variable {ρ : Type} [Context ρ] [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
+variable {ρ : Type} [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
 
 /-- Meta version of `CategoryTheory.FreeBicategory.normalizeIso`. -/
 def normalize (p : NormalizedHom) (f : Mor₁) :

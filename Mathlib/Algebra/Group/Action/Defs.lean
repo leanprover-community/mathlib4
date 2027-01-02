@@ -407,7 +407,7 @@ lemma Commute.smul_left [Mul α] [SMulCommClass M α α] [IsScalarTower M α α]
 end
 
 section
-variable [Monoid M] [MulAction M α] {a : M}
+variable [Monoid M] [MulAction M α]
 
 @[to_additive]
 lemma smul_smul (a₁ a₂ : M) (b : α) : a₁ • a₂ • b = (a₁ * a₂) • b := (mul_smul _ _ _).symm

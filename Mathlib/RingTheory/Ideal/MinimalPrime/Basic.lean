@@ -32,7 +32,7 @@ assert_not_exists Localization -- See `Mathlib/RingTheory/Ideal/MinimalPrime/Loc
 
 section
 
-variable {R S : Type*} [CommSemiring R] [CommSemiring S] (I J : Ideal R)
+variable {R : Type*} [CommSemiring R] (I J : Ideal R)
 
 /-- `IsMinimalPrime I p` says that `p` is a minimal prime over `I`. -/
 protected def Ideal.IsMinimalPrime (p : Ideal R) : Prop := Minimal (fun q ↦ q.IsPrime ∧ I ≤ q) p
@@ -123,7 +123,7 @@ end
 
 section
 
-variable {R : Type*} [CommSemiring R] {I J : Ideal R}
+variable {R : Type*} [CommSemiring R] {I : Ideal R}
 
 theorem Ideal.minimalPrimes_eq_subsingleton (hI : I.IsPrimary) : I.minimalPrimes = {I.radical} := by
   ext J

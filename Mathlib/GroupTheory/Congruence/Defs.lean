@@ -165,8 +165,6 @@ theorem rel_mk {s : Setoid M} {h a b} : Con.mk s h a b ↔ r a b :=
 instance instMembershipProd : Membership (M × M) (Con M) :=
   ⟨fun c x => c x.1 x.2⟩
 
-variable {c}
-
 /-- The map sending a congruence relation to its underlying binary relation is injective. -/
 @[to_additive /-- The map sending an additive congruence relation to its underlying binary relation
 is injective. -/]
@@ -181,8 +179,6 @@ theorem ext {c d : Con M} (H : ∀ x y, c x y ↔ d x y) : c = d :=
 @[to_additive /-- Two additive congruence relations are equal iff their underlying binary relations
 are equal. -/]
 theorem coe_inj {c d : Con M} : ⇑c = ⇑d ↔ c = d := DFunLike.coe_injective.eq_iff
-
-variable (c)
 
 -- Quotients
 /-- Defining the quotient by a congruence relation of a type with a multiplication. -/
@@ -495,8 +491,6 @@ theorem sSup_eq_conGen (S : Set (Con M)) :
   rw [sSup_def]
   congr! with x y
   simp
-
-variable (c)
 
 /-- Given types with multiplications `M, N` and a congruence relation `c` on `N`, a
 multiplication-preserving map `f : M → N` induces a congruence relation on `f`'s domain

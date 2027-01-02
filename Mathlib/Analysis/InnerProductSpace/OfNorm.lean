@@ -226,7 +226,7 @@ theorem nonempty_innerProductSpace : Nonempty (InnerProductSpace 𝕜 E) :=
       add_left := add_left
       smul_left := fun _ _ _ => innerProp _ _ _ }⟩
 
-variable {𝕜 E}
+variable {E}
 variable [NormedSpace ℝ E]
 
 -- TODO: Replace `InnerProductSpace.toUniformConvexSpace`

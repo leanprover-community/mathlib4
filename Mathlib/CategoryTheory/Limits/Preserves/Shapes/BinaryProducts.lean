@@ -34,7 +34,7 @@ namespace CategoryTheory.Limits
 
 section
 
-variable {P X Y Z : C} (f : P ⟶ X) (g : P ⟶ Y)
+variable {P X Y : C} (f : P ⟶ X) (g : P ⟶ Y)
 
 /--
 The map of a binary fan is a limit iff the fork consisting of the mapped morphisms is a limit. This

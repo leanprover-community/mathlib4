@@ -88,7 +88,7 @@ public lemma hodgeStar_basis_exteriorPower [Nontrivial R] {ι : Type*} [LinearOr
   refine LinearMap.ext_basis (c.exteriorPower k) (b.exteriorPower k) fun I J ↦ ?_
   have : Disjoint I.val J.valᶜ ↔ J = I := by
     rw [disjoint_compl_right_iff, ← powersetCard.eq_iff_subset, eq_comm]
-  simp only [LinearMap.smul_apply, LinearMap.compl₂_apply, LinearEquiv.coe_toLinearMap]
+  simp only [smul_apply, LinearMap.compl₂_apply, LinearEquiv.coe_toLinearMap]
   rw [hodgeStar_basis_exteriorPower B hB vol hkl b c hc J (powersetCard.compl hkl' J) (by simp),
     map_zsmul_unit, map_smul, wedgePairing_basis_exteriorPower]
   simp only [B.exteriorPower_apply_basis_exteriorPower k b c hc, Basis.dualBasis_apply_self,

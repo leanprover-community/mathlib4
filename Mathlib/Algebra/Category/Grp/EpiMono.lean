@@ -323,8 +323,6 @@ end AddGrpCat
 
 namespace GrpCat
 
-variable {A B : GrpCat.{u}} (f : A ⟶ B)
-
 @[to_additive AddGrpCat.forget_grp_preserves_mono]
 instance forget_grp_preserves_mono : (forget GrpCat).PreservesMonomorphisms where
   preserves f e := by rwa [mono_iff_injective, ← CategoryTheory.ofHom_mono_iff_injective] at e

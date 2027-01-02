@@ -36,7 +36,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 namespace TopCat
 
 variable {C : Type u} [Category.{v} C]
-variable {X : TopCat.{w}} (F : Presheaf C X) {ι : Type v} (U : ι → Opens X)
+variable {X : TopCat.{w}}
 
 namespace Presheaf
 

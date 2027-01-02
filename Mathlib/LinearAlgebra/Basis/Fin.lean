@@ -20,15 +20,12 @@ noncomputable section
 
 universe u
 
-variable {ι : Type*} {ι' : Type*} {R : Type*} {R₂ : Type*} {M : Type*} {M' : Type*}
+variable {R : Type*} {M : Type*}
 
 namespace Module
 
-variable {v : ι → M}
-variable [Ring R] [CommRing R₂] [AddCommGroup M]
-variable [Module R M] [Module R₂ M]
-variable {x y : M}
-variable (b : Basis ι R M)
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 namespace Basis
 

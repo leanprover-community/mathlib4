@@ -28,7 +28,7 @@ variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 section Disjoint
 
-variable {s t : Set α}
+variable {t : Set α}
 
 namespace Set
 

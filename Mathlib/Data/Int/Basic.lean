@@ -23,7 +23,7 @@ depending on Mathlib definitions.
 public section
 
 namespace Int
-variable {a b c m n : ℤ}
+variable {a m n : ℤ}
 
 attribute [gcongr] ofNat_le
 

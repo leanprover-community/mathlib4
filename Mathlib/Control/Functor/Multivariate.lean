@@ -35,7 +35,7 @@ variable {n : ℕ}
 
 namespace MvFunctor
 
-variable {α : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
+variable {F : TypeVec.{u} n → Type v} [MvFunctor F]
 
 /-- predicate lifting over multivariate functors -/
 def LiftP {α : TypeVec n} (P : ∀ i, α i → Prop) (x : F α) : Prop :=

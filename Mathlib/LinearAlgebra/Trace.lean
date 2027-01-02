@@ -113,7 +113,7 @@ theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g 
   · let ⟨s, ⟨b⟩⟩ := H
     simp_rw [trace_eq_matrix_trace R b, LinearMap.toMatrix_mul]
     apply Matrix.trace_mul_comm
-  · rw [trace, dite_eq_right H, LinearMap.zero_apply, LinearMap.zero_apply]
+  · rw [trace, dite_eq_right H, zero_apply, zero_apply]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
@@ -218,13 +218,13 @@ theorem trace_prodMap :
   refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
-variable {R M N P}
+variable {R M N}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
   simpa using congr($(trace_prodMap R M N) (f, g))
 
-variable (R M N P)
+variable (R M N)
 
 open TensorProduct Function
 
@@ -250,7 +250,7 @@ theorem trace_comp_comm :
     comp_dualTensorHom, LinearMapClass.map_smul, trace_eq_contract_apply,
     contractLeft_apply, smul_eq_mul, mul_comm]
 
-variable {R M N P}
+variable {R M N}
 
 @[simp]
 theorem trace_transpose' (f : M →ₗ[R] M) :
@@ -301,8 +301,7 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
     rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
       LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
-  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
-      LinearMap.zero_apply]
+  · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, zero_apply, zero_apply]
     rintro ⟨s, ⟨b⟩⟩
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩

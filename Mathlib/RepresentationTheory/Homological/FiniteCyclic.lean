@@ -47,7 +47,7 @@ open CategoryTheory Finsupp
 
 namespace Representation.FiniteCyclicGroup
 
-variable {k G V : Type*} [CommRing k] [Group G] {V : Type*} [AddCommGroup V]
+variable {k G : Type*} [CommRing k] [Group G] {V : Type*} [AddCommGroup V]
   [Module k V] (ρ : Representation k G V) (g : G)
 
 variable [Finite G] in

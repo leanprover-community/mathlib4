@@ -68,8 +68,6 @@ theorem sUnion_finite_eq_univ {X : Type*} : ⋃₀ {(s : Set X) | Set.Finite s} 
 
 /-! ### Infinite sets -/
 
-variable {s : Set α}
-
 /-! ### Order properties -/
 
 @[to_dual]

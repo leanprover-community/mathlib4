@@ -60,6 +60,19 @@ We use this to prove several versions of the Borel isomorphism theorem.
   are Borel isomorphic.
 * `PolishSpace.Equiv.measurableEquiv` : Any two standard Borel spaces of the same cardinality
   are Borel isomorphic.
+
+Finally, we study uncountable measurable sets and Bernstein sets.
+
+* `MeasurableSet.continuum_le_mk_of_not_countable`: A measurable uncountable subset of a standard
+  Borel space has at least continuum many points.
+* `MeasurableSet.exists_isClosed_subset_not_countable`: A measurable uncountable subset of a Polish
+  space contains an uncountable closed set.
+* `isBernsteinSet_measurableSet_iff_isClosed`: In a Polish space, being a Bernstein set for
+  measurable sets and for closed sets are equivalent.
+* `IsBernsteinSet.not_measurableSet`: In an uncountable measurable space, a Bernstein set for
+  measurable sets is not measurable.
+* `exists_isBernsteinSet_measurableSet`: Existence of a Bernstein set for measurable sets in a
+  standard Borel space.
 -/
 
 @[expose] public section
@@ -1219,3 +1232,54 @@ noncomputable def Equiv.measurableEquiv (e : α ≃ β) : α ≃ᵐ β := by
   rwa [e.countable_iff] at h
 
 end PolishSpace
+
+/-! ### Bernstein sets -/
+
+section Bernstein
+
+variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
+
+open Cardinal in
+/-- Any measurable uncountable subset of a standard Borel space has at least continuum many
+points. -/
+lemma MeasurableSet.continuum_le_mk_of_not_countable {s : Set X} (hs : MeasurableSet s)
+    (hs' : ¬ s.Countable) : 𝔠 ≤ #s := by
+  have := hs.standardBorel
+  simpa using (lift_mk_eq'.2 ⟨(measurableEquivNatBoolOfNotCountable hs').toEquiv⟩).ge
+
+lemma MeasurableSet.exists_isClosed_subset_not_countable {X : Type*} [TopologicalSpace X]
+    [PolishSpace X] [MeasurableSpace X] [BorelSpace X] {s : Set X} (hs : MeasurableSet s)
+    (hs' : ¬ s.Countable) : ∃ P ⊆ s, IsClosed P ∧ ¬ P.Countable := by
+  obtain ⟨f, hfs, hf, hfinj⟩ : ∃ f : (ℕ → Bool) → X, range f ⊆ s ∧ Continuous f ∧ Injective f := by
+    obtain ⟨t', ht', _, hs'', -⟩ := hs.isClopenable
+    obtain ⟨f, hfs, hf, hfinj⟩ := hs''.exists_nat_bool_injection_of_not_countable hs'
+    exact ⟨f, hfs, continuous_le_rng ht' hf, hfinj⟩
+  have : Uncountable (ℕ → Bool) := by
+    simpa [← Cardinal.aleph0_lt_mk_iff] using Cardinal.aleph0_lt_continuum
+  refine ⟨range f, hfs, (isCompact_range hf).isClosed, fun h ↦ ?_⟩
+  exact not_countable_univ (α := ℕ → Bool) <| by simpa using h.preimage_of_injOn hfinj.injOn
+
+lemma isBernsteinSet_measurableSet_iff_isClosed {X : Type*} [TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] {T : Set X} :
+    IsBernsteinSet MeasurableSet T ↔ IsBernsteinSet IsClosed T where
+  mp := .anti fun _ ↦ IsClosed.measurableSet
+  mpr hT := hT.of_forall_exists_subset fun _ ↦ MeasurableSet.exists_isClosed_subset_not_countable
+
+lemma IsBernsteinSet.not_measurableSet {X : Type*} [MeasurableSpace X] [Uncountable X] {T : Set X}
+    (hT : IsBernsteinSet MeasurableSet T) : ¬ MeasurableSet T := by
+  intro hTm
+  refine not_countable_univ (α := X) ?_
+  rw [← union_compl_self T]
+  exact (hT.countable_of_subset hTm subset_rfl).union
+    (hT.compl.countable_of_subset hTm.compl subset_rfl)
+
+variable (α) in
+/-- *Existence of a Bernstein set*: every standard Borel space has a Bernstein set for measurable
+sets.
+
+See `exists_isBernsteinSet_isClosed` for the version about closed sets in Polish spaces. -/
+theorem exists_isBernsteinSet_measurableSet : ∃ T : Set X, IsBernsteinSet MeasurableSet T := by
+  let := upgradeStandardBorel X
+  simpa only [isBernsteinSet_measurableSet_iff_isClosed] using exists_isBernsteinSet_isClosed X
+
+end Bernstein

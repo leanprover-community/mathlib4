@@ -24,7 +24,7 @@ open Real Finset Set
 ## Definitions
 -/
 namespace Real
-variable {x y z : ℝ}
+variable {x y : ℝ}
 
 /-- The real power function `x ^ y`, defined as the real part of the complex power function.
 For `x > 0`, it is equal to `exp (y log x)`. For `x = 0`, one sets `0 ^ 0=1` and `0 ^ y=0` for
@@ -980,8 +980,6 @@ end Complex
 -/
 
 namespace Real
-
-variable {x : ℝ}
 
 section Sqrt
 

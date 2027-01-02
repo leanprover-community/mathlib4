@@ -59,7 +59,7 @@ attribute [local trans] Subset.trans Superset.trans
 
 section Lattice
 
-variable [DecidableEq α] {s t u : Finset α} {a b : α}
+variable [DecidableEq α] {s t u : Finset α}
 
 /-! #### union -/
 
@@ -102,7 +102,7 @@ instance isDirected_subset : IsDirected (Finset α) (· ⊆ ·) := isDirected_le
 
 section Erase
 
-variable [DecidableEq α] {s t : Finset α} {a b : α}
+variable [DecidableEq α] {s t : Finset α} {a : α}
 
 @[simp]
 theorem erase_empty (a : α) : erase ∅ a = ∅ :=
@@ -297,7 +297,7 @@ theorem attach_eq_empty_iff {s : Finset α} : s.attach = ∅ ↔ s = ∅ := by
 /-! ### filter -/
 
 section Filter
-variable (p q : α → Prop) [DecidablePred p] [DecidablePred q] {s t : Finset α}
+variable (p q : α → Prop) [DecidablePred p] [DecidablePred q]
 
 theorem filter_singleton (a : α) : filter p {a} = if p a then {a} else ∅ := by grind
 
@@ -435,8 +435,6 @@ end Filter
 
 section Range
 
-variable {n m : ℕ}
-
 @[simp]
 theorem range_filter_eq {n m : ℕ} : (range n).filter (· = m) = if m < n then {m} else ∅ := by grind
 
@@ -454,7 +452,7 @@ end Finset
 
 namespace Multiset
 
-variable [DecidableEq α] {s t : Multiset α}
+variable [DecidableEq α] {s : Multiset α}
 
 @[simp]
 theorem toFinset_add (s t : Multiset α) : (s + t).toFinset = s.toFinset ∪ t.toFinset :=
@@ -485,7 +483,7 @@ end Multiset
 
 namespace List
 
-variable [DecidableEq α] {l l' : List α} {a : α} {s : Finset α}
+variable [DecidableEq α]
 
 @[simp]
 theorem toFinset_union (l l' : List α) : (l ∪ l').toFinset = l.toFinset ∪ l'.toFinset := by

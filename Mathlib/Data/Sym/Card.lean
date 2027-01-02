@@ -61,8 +61,6 @@ namespace Sym
 
 section Sym
 
-variable (α) (n : ℕ)
-
 /-- Over `Fin (n + 1)`, the multisets of size `k + 1` containing `0` are equivalent to those of size
 `k`, as demonstrated by respectively erasing or appending `0`. -/
 protected def e1 {n k : ℕ} : { s : Sym (Fin (n + 1)) (k + 1) // ↑0 ∈ s } ≃ Sym (Fin n.succ) k where

@@ -104,8 +104,7 @@ section
 
 universe w
 
-variable {R M : Type*} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
-  [Module R N]
+variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 theorem isNoetherian_iff : IsNoetherian R M ↔ WellFoundedGT (Submodule R M) := by
   refine .trans ?_ (wellFoundedGT_characterisations.out 1 4).symm

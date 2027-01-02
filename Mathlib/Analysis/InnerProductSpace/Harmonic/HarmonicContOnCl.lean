@@ -21,7 +21,7 @@ variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f f₁ f₂ : E → F}
-  {x : E} {s : Set E} {c : ℝ}
+  {x : E} {s : Set E}
 
 open Metric
 
