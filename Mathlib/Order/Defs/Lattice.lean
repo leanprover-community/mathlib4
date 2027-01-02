@@ -276,39 +276,46 @@ end Lattice
 ### Distributive lattices
 -/
 
+variable (α) in
 /-- A distributive lattice is a lattice that satisfies any of four
 equivalent distributive properties (of `sup` over `inf` or `inf` over `sup`,
 on the left or right).
 
-The definition here chooses `le_sup_inf`: `(x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ (y ⊓ z)`. To prove distributivity
-from the dual law, use `DistribLattice.ofInfSupLe`.
+Although `DistribLattice` has fields for both `le_sup_inf` and `inf_sup_le`,
+when defining a `DistribLattice` instance only one of the fields must be provided,
+and the other is filled in automatically.
 
 A classic example of a distributive lattice
 is the lattice of subsets of a set, and in fact this example is
 generic in the sense that every distributive lattice is realizable
 as a sublattice of a powerset lattice.
 -/
-class DistribLattice (α) extends Lattice α where
+class DistribLattice extends Lattice α where
   /-- The infimum distributes over the supremum -/
-  protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z
-
-to_dual_for DistribLattice.le_sup_inf := by
-  grw [← DistribLattice.le_sup_inf]
-  apply le_inf
-  · grw [← le_sup_right, inf_le_left]
-  · grw [sup_comm (min x y) z, ← DistribLattice.le_sup_inf, sup_comm z y,
-      inf_le_inf_right _ le_sup_right]
+  -- use `:= (by tacs)` instead of `:= by tacs` to make an `optParam` instead of an `autoParam`
+  protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z := (by
+    intro x y z
+    grw [inf_sup_le]
+    apply _root_.sup_le
+    · grw [_root_.inf_le_right, ← _root_.le_sup_left]
+    · grw [inf_comm (x ⊔ y) z, inf_sup_le, inf_comm z y, _root_.inf_le_right])
+  /-- The supremum distributes over the infimum -/
+  protected inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c := (by
+    intro a b c
+    grw [← le_sup_inf]
+    apply _root_.le_inf
+    · grw [← _root_.le_sup_right, _root_.inf_le_left]
+    · grw [sup_comm (a ⊓ b) c, ← le_sup_inf, sup_comm c b, ← _root_.le_sup_right])
 
 -- See note [reducible non-instances]
 /-- Prove distributivity of an existing lattice from the dual distributive law. -/
-@[to_dual existing mk]
+@[deprecated DistribLattice.mk +typeChanged (since := "2026-10-06")]
 abbrev DistribLattice.ofInfSupLe
     [Lattice α] (inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c) : DistribLattice α where
-  le_sup_inf x y z := by
-    grw [inf_sup_le]
-    apply sup_le
-    · grw [inf_le_right, ← le_sup_left]
-    · grw [inf_comm, inf_sup_le, inf_comm z y, inf_le_right]
+  inf_sup_le
+
+attribute [to_dual existing DistribLattice.inf_sup_le] DistribLattice.le_sup_inf
+attribute [to_dual self (reorder := le_sup_inf inf_sup_le)] DistribLattice.mk
 
 section DistribLattice
 
