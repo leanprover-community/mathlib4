@@ -5291,6 +5291,7 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.Coevaluation
+public import Mathlib.LinearAlgebra.Complex.BaseChange
 public import Mathlib.LinearAlgebra.Complex.Determinant
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.Complex.Module
@@ -5378,6 +5379,17 @@ public import Mathlib.LinearAlgebra.FreeProduct.Basic
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Goursat
+public import Mathlib.LinearAlgebra.HodgeTheory.Complex.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Prod
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Tate
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Twist
+public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
+public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Complexified
+public import Mathlib.LinearAlgebra.HodgeTheory.Hom
+public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
+public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Dual
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.JordanChevalley
@@ -5540,6 +5552,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import Mathlib.LinearAlgebra.Quotient.Card
 public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.LinearAlgebra.Quotient.OppModulo
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import Mathlib.LinearAlgebra.Ray
 public import Mathlib.LinearAlgebra.Reflection
@@ -6544,6 +6557,7 @@ public import Mathlib.Order.Max
 public import Mathlib.Order.MinMax
 public import Mathlib.Order.Minimal
 public import Mathlib.Order.ModularLattice
+public import Mathlib.Order.ModularLattice.OppModulo
 public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.Monotone.Extension
@@ -7484,6 +7498,7 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeHom
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeRightExact
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial

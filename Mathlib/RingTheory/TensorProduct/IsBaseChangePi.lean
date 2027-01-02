@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
@@ -17,6 +18,10 @@ This file proves that several constructions in linear algebra
 commute with base change, as expressed by `IsBaseChange`.
 
 * `IsBaseChange.prodMap`, `IsBaseChange.pi`: binary and finite products.
+* `IsBaseChange.semilinearMap_prodMap`: the base change of a ring endomorphism is componentwise on
+  binary products.
+* An instance `Module.BaseChange A (M × N) B (M' × N')`: the chosen base change of a product is
+  the product of the chosen base changes.
 
 In particular, localization of modules commutes with binary and finite products.
 
@@ -147,4 +152,48 @@ theorem finsuppPow (ibc : IsBaseChange S ε) :
 
 end DirectSum
 
+section Semilinear
+
+variable {A B M N M' N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
+  [AddCommMonoid M] [Module A M] [AddCommMonoid N] [Module A N] [Module B N]
+  [IsScalarTower A B N] {f : M →ₗ[A] N} (h : IsBaseChange B f)
+  {σ : B →+* B} (hσ : ∀ a : A, σ (algebraMap A B a) = algebraMap A B a)
+  [AddCommMonoid M'] [Module A M'] [AddCommMonoid N'] [Module A N'] [Module B N']
+  [IsScalarTower A B N'] {f' : M' →ₗ[A] N'} (h' : IsBaseChange B f')
+
+/-- The base change of `σ` on a product is componentwise. -/
+@[simp]
+theorem semilinearMap_prodMap (x : N × N') :
+    (prodMap f f' h h').semilinearMap hσ x = (h.semilinearMap hσ x.1, h'.semilinearMap hσ x.2) := by
+  induction x using (prodMap f f' h h').inductionOn with
+  | tmul m =>
+    rw [semilinearMap_eq]
+    simp only [LinearMap.prodMap_apply, semilinearMap_eq]
+  | smul b x ih => simp [map_smulₛₗ, ih]
+  | add x y hx hy => simp [hx, hy]
+
+end Semilinear
+
 end IsBaseChange
+
+namespace Module.BaseChange
+
+variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
+  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
+  [IsScalarTower A B M'] [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
+  [Module B N'] [IsScalarTower A B N'] [BaseChange A M B M'] [BaseChange A N B N']
+
+/-- The product `M' × N'` of base changes is a base change of `M × N`, with structure map
+`ι × ι`. -/
+instance : BaseChange A (M × N) B (M' × N') where
+  toLinearMap := (ι A B : M →ₗ[A] M').prodMap (ι A B : N →ₗ[A] N')
+  isBaseChange' := .prodMap _ _ (isBaseChange A M B M') (isBaseChange A N B N')
+
+@[simp]
+theorem ι_prod (x : M × N) :
+    ι A B (M' := M' × N') x = (ι A B (M' := M') x.1, ι A B (M' := N') x.2) := rfl
+
+theorem ι_prod_eq_prodMap :
+    ι A B (M := M × N) (M' := M' × N') = (ι A B (M' := M')).prodMap (ι A B (M' := N')) := rfl
+
+end Module.BaseChange
