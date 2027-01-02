@@ -173,8 +173,7 @@ theorem exists_ne_odd_degree_of_exists_odd_degree [Fintype V] [DecidableRel G.Ad
 theorem cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet :
     Cardinal.mk G.Dart = 2 * Cardinal.mk G.edgeSet := by
   rw [edgeSet, edgeSetEmbedding, OrderEmbedding.coe_ofMapLEIff]
-  have := G.loopless
-  rw [← Sym2.cardinalMk_prod_eq_two_mul_cardinalMk_fromRel G.symm]
+  rw [← Sym2.cardinalMk_prod_eq_two_mul_cardinalMk_fromRel G.symm_adj]
   apply Cardinal.mk_congr
   exact ⟨fun d ↦ ⟨d.toProd, d.adj⟩, fun z ↦ ⟨z.val, z.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
