@@ -248,6 +248,13 @@ lemma MeasurableSet.singleton [MeasurableSpace α] [MeasurableSingletonClass α]
     MeasurableSet {a} :=
   measurableSet_singleton a
 
+/-- A countable set is measurable if all of its points are. If all points of the space are
+measurable, use `Set.Countable.measurableSet`. -/
+theorem Set.Countable.measurableSet_of_singleton [MeasurableSpace α] {s : Set α}
+    (hs : s.Countable) (h : ∀ a ∈ s, MeasurableSet {a}) : MeasurableSet s := by
+  rw [← biUnion_of_singleton s]
+  exact .biUnion hs h
+
 section MeasurableSingletonClass
 
 variable [MeasurableSpace α] [MeasurableSingletonClass α]
@@ -278,9 +285,8 @@ theorem Set.Finite.measurableSet {s : Set α} (hs : s.Finite) : MeasurableSet s 
 protected theorem Finset.measurableSet (s : Finset α) : MeasurableSet (↑s : Set α) :=
   s.finite_toSet.measurableSet
 
-theorem Set.Countable.measurableSet {s : Set α} (hs : s.Countable) : MeasurableSet s := by
-  rw [← biUnion_of_singleton s]
-  exact .biUnion hs fun b _ => .singleton b
+theorem Set.Countable.measurableSet {s : Set α} (hs : s.Countable) : MeasurableSet s :=
+  hs.measurableSet_of_singleton fun b _ => .singleton b
 
 end MeasurableSingletonClass
 
