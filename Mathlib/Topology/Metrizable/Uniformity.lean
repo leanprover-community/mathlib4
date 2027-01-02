@@ -236,6 +236,35 @@ protected theorem UniformSpace.metrizable_uniformity (X : Type*) [UniformSpace X
     rwa [← NNReal.coe_two, ← NNReal.coe_div, ← NNReal.coe_pow, NNReal.coe_le_coe, pow_succ,
       mul_one_div, div_le_iff₀ zero_lt_two, div_mul_cancel₀ _ two_ne_zero, hle_d]
 
+/-- Any entourage `U` of a uniform space is an entourage of some coarser uniformity which is
+countably generated, hence pseudometrizable. -/
+lemma UniformSpace.exists_ge_isCountablyGenerated {X : Type*} [u : UniformSpace X] {U : SetRel X X}
+    (hU : U ∈ 𝓤 X) :
+    ∃ u' : UniformSpace X, u ≤ u' ∧ IsCountablyGenerated 𝓤[u'] ∧ U ∈ 𝓤[u'] := by
+  -- Choose symmetric entourages `V (n + 1)` such that `V (n + 1) ○ V (n + 1) ⊆ V n` and `V 0 = U`.
+  choose! next hmem hsymm hcomp using fun (S : SetRel X X) (hS : S ∈ 𝓤 X) ↦
+    comp_symm_mem_uniformity_sets hS
+  let V (n : ℕ) : SetRel X X := next^[n] U
+  have hV (n : ℕ) : V (n + 1) = next (V n) := iterate_succ_apply' ..
+  have hVmem (n : ℕ) : V n ∈ 𝓤 X := by
+    induction n with
+    | zero => exact hU
+    | succ n ih => exact hV n ▸ hmem _ ih
+  have hVcomp (n : ℕ) : V (n + 1) ○ V (n + 1) ⊆ V n := hV n ▸ hcomp _ (hVmem n)
+  have hVsucc (n : ℕ) : V (n + 1) ⊆ V n := (subset_comp_self_of_mem_uniformity (hVmem _)).trans
+    (hVcomp n)
+  have hle (n : ℕ) : ⨅ n, 𝓟 (V n) ≤ 𝓟 (V n) := iInf_le ..
+  refine ⟨.ofCore
+    { uniformity := ⨅ n, 𝓟 (V n)
+      refl := le_iInf fun n ↦ le_principal_iff.2 <| refl_le_uniformity (hVmem n)
+      symm := tendsto_iInf.2 fun n ↦ tendsto_principal.2 <|
+        mem_of_superset (le_principal_iff.1 (hle (n + 1))) fun x hx ↦
+          hVsucc n <| (hV n ▸ hsymm _ (hVmem n)).symm _ _ hx
+      comp := le_iInf fun n ↦ le_principal_iff.2 <|
+        mem_of_superset (mem_lift' <| le_principal_iff.1 (hle (n + 1))) (hVcomp n) },
+    le_iInf fun n ↦ le_principal_iff.2 (hVmem n), isCountablyGenerated_seq V,
+    le_principal_iff.1 (hle 0)⟩
+
 /-- A `PseudoMetricSpace` instance compatible with a given `UniformSpace` structure. -/
 -- see note [reducible non-instances]
 protected noncomputable abbrev UniformSpace.pseudoMetricSpace (X : Type*) [UniformSpace X]

@@ -12,7 +12,9 @@ public import Mathlib.Topology.EMetricSpace.Basic
 /-!
 # (Extended) metric spaces are paracompact
 
-In this file we provide two instances:
+In this file we prove that every open cover of a `PseudoEMetricSpace` has a locally finite
+`σ`-disjoint open refinement, see `Metric.exists_locallyFinite_pairwise_disjoint_refinement`, and
+deduce two instances:
 
 * `EMetric.instParacompactSpace`: a `PseudoEMetricSpace` is paracompact; formalization is based
   on {cite "MR0236876"}[Rudin 1969];
@@ -35,16 +37,20 @@ public section
 
 variable {X : Type*}
 
-open ENNReal Set
+open ENNReal Function Set
 
 open scoped Topology
 
 namespace Metric
 
--- See note [lower instance priority]
-/-- A `PseudoEMetricSpace` is always a paracompact space.
+/-- **Stone's theorem**: every open cover of a `PseudoEMetricSpace` has an open refinement which is
+both locally finite and `σ`-disjoint, i.e. a countable union of families of pairwise disjoint sets.
 Formalization is based on {cite "MR0236876"}[Rudin 1969]. -/
-instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : ParacompactSpace X := by
+theorem exists_locallyFinite_pairwise_disjoint_refinement [PseudoEMetricSpace X] {ι : Type*}
+    {s : ι → Set X} (ho : ∀ i, IsOpen (s i)) (hcov : ⋃ i, s i = univ) :
+    ∃ D : ℕ → ι → Set X, (∀ n i, IsOpen (D n i)) ∧ (∀ x, ∃ n i, x ∈ D n i) ∧
+      (∀ n i, D n i ⊆ s i) ∧ (∀ n, Pairwise (Disjoint on D n)) ∧
+      LocallyFinite fun ni : ℕ × ι ↦ D ni.1 ni.2 := by
   /- We start with trivial observations about `1 / 2 ^ k`. Here and below we use `1 / 2 ^ k` in
     the comments and `2⁻¹ ^ k` in the code. -/
   have pow_pos : ∀ k : ℕ, (0 : ℝ≥0∞) < 2⁻¹ ^ k := fun k =>
@@ -53,12 +59,10 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : Paracom
     pow_le_pow_right_of_le_one (ENNReal.inv_le_one.2 ENNReal.one_lt_two.le) h
   have h2pow : ∀ n : ℕ, 2 * (2⁻¹ : ℝ≥0∞) ^ (n + 1) = 2⁻¹ ^ n := fun n => by
     simp [pow_succ', ← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ofNat_ne_top]
-  -- Consider an open covering `S : Set (Set X)`
-  refine ⟨fun ι s ho hcov => ?_⟩
   simp only [iUnion_eq_univ_iff] at hcov
-  -- choose a well-founded order on `S`
+  -- choose a well-founded order on `ι`
   obtain ⟨_, wf⟩ := exists_wellFoundedLT ι
-  -- Let `ind x` be the minimal index `s : S` such that `x ∈ s`.
+  -- Let `ind x` be the minimal index `i : ι` such that `x ∈ s i`.
   let ind (x : X) : ι := wellFounded_lt.min { i : ι | x ∈ s i } (hcov x)
   have mem_ind (x) : x ∈ s (ind x) := wellFounded_lt.min_mem {i : ι | x ∈ s i} (hcov x)
   have notMem_of_lt_ind {x i} (hlt : i < ind x) (hxi : x ∈ s i) : False :=
@@ -109,13 +113,20 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : Paracom
     rintro ⟨y, rfl, hsub, -, hyx⟩
     refine hsub (hyx.trans_le <| le_mul_of_one_le_left' ?_)
     norm_num1
-  -- Let us show the rest of the properties. Since the definition expects a family indexed
-  -- by a single parameter, we use `ℕ × ι` as the domain.
-  refine ⟨ℕ × ι, fun ni => D ni.1 ni.2, fun _ => Dopen _ _, ?_, ?_, fun ni => ⟨ni.2, HDS _ _⟩⟩
-  -- The sets `D n i` cover the whole space as we proved earlier
-  · refine iUnion_eq_univ_iff.2 fun x ↦ ?_
-    rcases Dcov x with ⟨n, i, h⟩
-    exact ⟨⟨n, i⟩, h⟩
+  refine ⟨D, Dopen, Dcov, HDS, fun n i j hij ↦ ?_, ?_⟩
+  -- For fixed `n`, the sets `D n i` are pairwise disjoint: if `y ∈ D n i ∩ D n j` with `i < j`,
+  -- then the centers of the corresponding balls are at distance less than `3 / 2 ^ n`.
+  · wlog h : i < j generalizing i j
+    · exact (this j i hij.symm (hij.lt_or_gt.resolve_left h)).symm
+    refine disjoint_left.2 fun y hyi hyj ↦ ?_
+    obtain ⟨x, rfl, hsub, -, hyx⟩ := memD.1 hyi
+    obtain ⟨z, rfl, -, -, hyz⟩ := memD.1 hyj
+    refine notMem_of_lt_ind h (hsub ?_)
+    calc
+      edist z x ≤ edist y z + edist y x := edist_triangle_left _ _ _
+      _ < 2⁻¹ ^ n + 2⁻¹ ^ n := ENNReal.add_lt_add hyz hyx
+      _ = 2 * 2⁻¹ ^ n := (two_mul _).symm
+      _ ≤ 3 * 2⁻¹ ^ n := by gcongr; norm_num
   /- Let us prove that the covering `D n i` is locally finite. Take a point `x` and choose
     `n`, `i` so that `x ∈ D n i`. Since `D n i` is an open set, we can choose `k` so that
     `B = ball x (1 / 2 ^ (n + k + 1)) ⊆ D n i`. -/
@@ -167,6 +178,16 @@ instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : Paracom
     simp only [mem_iUnion]
     refine ⟨I.1, ?_, I.2, hI, rfl⟩
     exact not_lt.1 fun hlt => (Hgt I.1 hlt I.2).le_bot hI.choose_spec
+
+-- See note [lower instance priority]
+/-- A `PseudoEMetricSpace` is always a paracompact space. -/
+instance (priority := 100) instParacompactSpace [PseudoEMetricSpace X] : ParacompactSpace X where
+  locallyFinite_refinement ι s ho hcov := by
+    obtain ⟨D, hDo, hDcov, hDs, -, hD⟩ := exists_locallyFinite_pairwise_disjoint_refinement ho hcov
+    refine ⟨ℕ × ι, fun ni ↦ D ni.1 ni.2, fun _ ↦ hDo _ _, iUnion_eq_univ_iff.2 fun x ↦ ?_, hD,
+      fun ni ↦ ⟨ni.2, hDs _ _⟩⟩
+    obtain ⟨n, i, h⟩ := hDcov x
+    exact ⟨(n, i), h⟩
 
 theorem t4Space [EMetricSpace X] : T4Space X := inferInstance
 
