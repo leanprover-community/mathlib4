@@ -43,7 +43,7 @@ lemma volume_apply {s : Set I} : volume s = volume (Subtype.val '' s) :=
   measurableEmbedding_subtypeVal.comap_apply ..
 
 lemma measurePreserving_subtypeVal : MeasurePreserving ((↑) : I → ℝ) volume (volume.restrict I) :=
-  MeasureTheory.measurePreserving_subtypeVal measurableSet_Icc
+  MeasureTheory.measurePreserving_subtypeVal measurableSet_Icc.nullMeasurableSet
 
 @[deprecated (since := "2026-11-10")] alias measurePreserving_coe := measurePreserving_subtypeVal
 
@@ -68,7 +68,7 @@ lemma symm_symmMeasurableEquiv : symmMeasurableEquiv.symm = symmMeasurableEquiv 
 lemma coe_symmMeasurableEquiv : symmMeasurableEquiv = σ := rfl
 
 lemma measurePreserving_symm : MeasurePreserving symm volume volume where
-  measurable := measurable_symm
+  aemeasurable := measurable_symm.aemeasurable
   map_eq := by
     ext s hs
     apply symmMeasurableEquiv.map_apply _ |>.trans

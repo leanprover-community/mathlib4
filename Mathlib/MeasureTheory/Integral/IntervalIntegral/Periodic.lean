@@ -152,7 +152,7 @@ noncomputable def measurableEquivIco (a : ℝ) : AddCircle T ≃ᵐ Ico a (a + T
 lemma measurePreserving_equivIoc {a : ℝ} :
     MeasurePreserving (equivIoc T a) volume (Measure.comap Subtype.val volume) := by
   have h := (measurableEquivIoc T a).measurable
-  refine ⟨h, ?_⟩
+  refine ⟨h.aemeasurable, ?_⟩
   ext s hs
   rw [comap_apply _ Subtype.val_injective (fun _ ↦ measurableSet_Ioc.subtype_image) _ hs,
     map_apply (by measurability) hs, add_projection_respects_measure T a (by exact h hs)]
@@ -228,7 +228,7 @@ lemma MeasureTheory.MemLp.memLp_liftIoc {T : ℝ} [hT : Fact (0 < T)] {t : ℝ} 
       MemLp (AddCircle.liftIoc T t f) p := by
   simp only [AddCircle.liftIoc, Set.domRestrict_def, Function.comp_def]
   apply hLp.comp_measurePreserving
-  refine .comp (measurePreserving_subtypeVal measurableSet_Ioc) ?_
+  refine .comp (measurePreserving_subtypeVal measurableSet_Ioc.nullMeasurableSet) ?_
   exact AddCircle.measurePreserving_equivIoc T
 
 namespace UnitAddCircle

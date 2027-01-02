@@ -34,7 +34,9 @@ variable (X μ) in
 /-- The predicate `HasLaw X μ P` registers the fact that the random variable `X` has law `μ` under
 the measure `P`, in other words that `P.map X = μ`. We also require `X` to be `AEMeasurable`,
 to allow for nice interactions with operations on the codomain of `X`. See for instance
-`HasLaw.comp`, `IndepFun.hasLaw_mul` and `IndepFun.hasLaw_add`. -/
+`HasLaw.comp`, `IndepFun.hasLaw_mul` and `IndepFun.hasLaw_add`.
+
+This is equivalent to `MeasurePreserving X P μ`, see `hasLaw_iff_measurePreserving`. -/
 @[fun_prop]
 structure HasLaw (P : Measure Ω := by volume_tac) : Prop where
   protected aemeasurable : AEMeasurable X P := by fun_prop
@@ -76,15 +78,18 @@ lemma hasLaw_congr (hXY : X =ᵐ[P] Y) : HasLaw X μ P ↔ HasLaw Y μ P where
   mp h := h.congr hXY.symm
   mpr h := h.congr hXY
 
+@[fun_prop]
 lemma _root_.MeasureTheory.MeasurePreserving.hasLaw (h : MeasurePreserving X P μ) :
     HasLaw X μ P where
-  aemeasurable := h.measurable.aemeasurable
+  aemeasurable := h.aemeasurable
   map_eq := h.map_eq
 
-lemma HasLaw.measurePreserving (h₁ : HasLaw X μ P) (h₂ : Measurable X) :
-    MeasurePreserving X P μ where
-  measurable := h₂
+lemma HasLaw.measurePreserving (h₁ : HasLaw X μ P) : MeasurePreserving X P μ where
+  aemeasurable := h₁.aemeasurable
   map_eq := h₁.map_eq
+
+lemma hasLaw_iff_measurePreserving : HasLaw X μ P ↔ MeasurePreserving X P μ :=
+  ⟨HasLaw.measurePreserving, MeasurePreserving.hasLaw⟩
 
 @[to_fun (attr := simp)]
 protected lemma HasLaw.id : HasLaw id μ μ where

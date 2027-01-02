@@ -221,7 +221,7 @@ lemma variance_eval_multivariateGaussian (hS : S.PosSemidef) (i : ι) :
 lemma measurePreserving_inner_multivariateGaussian (hS : S.PosSemidef) (t : EuclideanSpace ℝ ι) :
     MeasurePreserving (fun x ↦ ⟪t, x⟫) (multivariateGaussian μ S)
       (gaussianReal ⟪t, μ⟫ (t ⬝ᵥ S *ᵥ t).toNNReal) where
-  measurable := by fun_prop
+  aemeasurable := by fun_prop
   map_eq := by
     rw [← coe_innerSL_apply, IsGaussian.map_eq_gaussianReal]
     congr
@@ -234,7 +234,7 @@ lemma measurePreserving_inner_multivariateGaussian (hS : S.PosSemidef) (t : Eucl
 lemma measurePreserving_eval_multivariateGaussian (hS : S.PosSemidef) {i : ι} :
     MeasurePreserving (fun x ↦ x i) (multivariateGaussian μ S)
       (gaussianReal (μ i) (S i i).toNNReal) where
-  measurable := by fun_prop
+  aemeasurable := by fun_prop
   map_eq := by
     rw [← EuclideanSpace.coe_proj, IsGaussian.map_eq_gaussianReal,
       ContinuousLinearMap.integral_comp_id_comm]
@@ -255,7 +255,7 @@ lemma measurePreserving_restrict₂_multivariateGaussian {ι : Type*} [Decidable
       (multivariateGaussian (μ.restrict₂ hJI)
         (S.submatrix (fun i : J ↦ ⟨i.val, hJI i.property⟩)
           (fun i : J ↦ ⟨i.val, hJI i.property⟩))) where
-  measurable := by fun_prop
+  aemeasurable := by fun_prop
   map_eq := by
     apply IsGaussian.ext
     · simp only [id_eq, integral_id_multivariateGaussian]
