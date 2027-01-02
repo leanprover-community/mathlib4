@@ -537,6 +537,7 @@ Q530152:
 
 Q535366:
   title: Montel's theorem
+  decl: Complex.isCompact_closure_iff_isVonNBounded
 
 Q536640:
   title: Hall's marriage theorem
