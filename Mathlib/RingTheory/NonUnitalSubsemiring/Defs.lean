@@ -228,10 +228,6 @@ theorem mk'_toAddSubmonoid {s : Set R} {sg : Subsemigroup R} (hg : ↑sg = s) {s
     (ha : ↑sa = s) : (NonUnitalSubsemiring.mk' s sg hg sa ha).toAddSubmonoid = sa :=
   SetLike.coe_injective ha.symm
 
-end NonUnitalSubsemiring
-
-namespace NonUnitalSubsemiring
-
 variable (s : NonUnitalSubsemiring R)
 
 theorem coe_zero : ((0 : s) : R) = (0 : R) :=

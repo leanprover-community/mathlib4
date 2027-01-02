@@ -213,12 +213,9 @@ def comp.get (P₂ : PFunctor.{uA₂, uB₂}) (P₁ : PFunctor.{uA₁, uB₁}) {
     P₂ (P₁ α) :=
   .mk x.fst.1 fun a₂ => .mk (x.fst.2 a₂) fun a₁ => x.snd ⟨a₂, a₁⟩
 
-end PFunctor
-
 /-
 Lifting predicates and relations.
 -/
-namespace PFunctor
 
 variable {P : PFunctor.{uA, uB}}
 

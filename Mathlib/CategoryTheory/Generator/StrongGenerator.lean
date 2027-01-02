@@ -97,10 +97,6 @@ lemma exists_of_mono_not_isIso {X Y : C} (i : X ⟶ Y) [Mono i] (hi : ¬ IsIso i
 
 end
 
-end IsStrongGenerator
-
-namespace IsStrongGenerator
-
 lemma mk_of_exists_extremalEpi
     (hS : ∀ (X : C), ∃ (ι : Type w) (s : ι → C) (_ : ∀ i, P (s i)) (c : Cofan s) (_ : IsColimit c)
       (p : c.pt ⟶ X), ExtremalEpi p) :

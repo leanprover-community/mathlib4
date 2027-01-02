@@ -406,10 +406,6 @@ theorem map_surjective_of_surjective (hg : Surjective g) (k : LocalizationMap (S
 
 end LocalizationMap
 
-end Submonoid
-
-namespace Submonoid
-
 namespace LocalizationMap
 
 variable (f : S.LocalizationMap N) {T : Submonoid P}

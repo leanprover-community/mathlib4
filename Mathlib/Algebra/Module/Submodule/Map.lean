@@ -516,10 +516,6 @@ lemma map_toAddSubgroup (f : M →ₗ[R] M₂) (p : Submodule R M) :
 
 end AddCommGroup
 
-end Submodule
-
-namespace Submodule
-
 variable {K : Type*} {V : Type*} {V₂ : Type*}
 variable [Semifield K]
 variable [AddCommMonoid V] [Module K V]
@@ -564,10 +560,6 @@ def comapSubtypeEquivOfLe {p q : Submodule R M} (hpq : p ≤ q) : comap q.subtyp
   map_smul' _ _ := rfl
 
 end Module
-
-end Submodule
-
-namespace Submodule
 
 variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂]

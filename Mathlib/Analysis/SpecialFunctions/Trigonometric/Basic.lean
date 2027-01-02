@@ -110,10 +110,6 @@ theorem continuous_sinh : Continuous sinh :=
 theorem continuous_cosh : Continuous cosh :=
   Complex.continuous_re.comp (Complex.continuous_cosh.comp Complex.continuous_ofReal)
 
-end Real
-
-namespace Real
-
 theorem exists_cos_eq_zero : 0 ∈ cos '' Icc (1 : ℝ) 2 :=
   intermediate_value_Icc' (by simp) continuousOn_cos
     ⟨le_of_lt cos_two_neg, le_of_lt cos_one_pos⟩

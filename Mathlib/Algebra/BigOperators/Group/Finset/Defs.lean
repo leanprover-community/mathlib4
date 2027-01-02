@@ -427,10 +427,6 @@ theorem _root_.Equiv.Perm.prod_comp' (σ : Equiv.Perm ι) (s : Finset ι) (f : �
 
 end CommMonoid
 
-end Finset
-
-namespace Finset
-
 section CommMonoid
 
 variable [CommMonoid M]

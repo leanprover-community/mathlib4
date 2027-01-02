@@ -477,10 +477,6 @@ lemma ofIso_compatibility :
 
 end CommShift
 
-end Functor
-
-namespace Functor
-
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E] {A : Type*}
 
 section hasShiftOfFullyFaithful

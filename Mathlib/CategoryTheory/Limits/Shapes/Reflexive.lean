@@ -315,10 +315,6 @@ instance inclusionWalkingReflexivePair_final : Functor.Final inclusionWalkingRef
 
 end WalkingParallelPair
 
-end Limits
-
-namespace Limits
-
 open WalkingReflexivePair
 
 variable {C : Type u} [Category.{v} C]

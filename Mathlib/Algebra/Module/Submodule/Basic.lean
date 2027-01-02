@@ -157,10 +157,6 @@ theorem ne_zero_of_ortho {x : M} {N : Submodule R M}
 
 end IsDomain
 
-end Submodule
-
-namespace Submodule
-
 variable [DivisionSemiring S] [Semiring R] [AddCommMonoid M] [Module R M]
 variable [SMul S R] [Module S M] [IsScalarTower S R M]
 variable (p : Submodule R M) {s : S} {x : M}
