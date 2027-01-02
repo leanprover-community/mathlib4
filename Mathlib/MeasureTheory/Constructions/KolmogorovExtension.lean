@@ -69,14 +69,14 @@ lemma innerRegular_projectiveFamilyContent (hP : IsProjectiveMeasureFamily P)
 theorem projectiveFamilyContent_iUnion_eq_tsum_of_innerRegular (hP : IsProjectiveMeasureFamily P)
     (hP_inner : ∀ J, (P J).InnerRegularWRT (fun s ↦ IsCompact s ∧ IsClosed s) MeasurableSet)
     ⦃f : ℕ → Set (Π i, α i)⦄ (hf : ∀ i, f i ∈ measurableCylinders α)
-    (hf_Union : (⋃ i, f i) ∈ measurableCylinders α)
+    (hf_iUnion : (⋃ i, f i) ∈ measurableCylinders α)
     (h_disj : Pairwise (Disjoint on f)) :
     projectiveFamilyContent hP (⋃ i, f i) = ∑' i, projectiveFamilyContent hP (f i) :=
   addContent_iUnion_eq_sum_of_innerRegular isSetRing_measurableCylinders
     (projectiveFamilyContent hP) (fun _ _ ↦ projectiveFamilyContent_ne_top hP)
     (isCompactSystem_closedCompactCylinders α)
     (fun _ ↦ mem_measurableCylinders_of_mem_closedCompactCylinders)
-    (fun _ ↦ innerRegular_projectiveFamilyContent hP hP_inner) hf hf_Union h_disj
+    (fun _ ↦ innerRegular_projectiveFamilyContent hP hP_inner) hf hf_iUnion h_disj
 
 /-- If the measures `P J` are inner regular with respect to compact closed sets, then the content
 `projectiveFamilyContent hP` is σ-subadditive. -/
@@ -98,11 +98,11 @@ variable [∀ i, TopologicalSpace (α i)] [∀ i, SecondCountableTopology (α i)
 /-- The content `projectiveFamilyContent hP` is σ-additive. -/
 theorem projectiveFamilyContent_iUnion_eq_tsum (hP : IsProjectiveMeasureFamily P)
     ⦃f : ℕ → Set (Π i, α i)⦄
-    (hf : ∀ i, f i ∈ measurableCylinders α) (hf_Union : (⋃ i, f i) ∈ measurableCylinders α)
+    (hf : ∀ i, f i ∈ measurableCylinders α) (hf_iUnion : (⋃ i, f i) ∈ measurableCylinders α)
     (h_disj : Pairwise (Disjoint on f)) :
     projectiveFamilyContent hP (⋃ i, f i) = ∑' i, projectiveFamilyContent hP (f i) :=
   projectiveFamilyContent_iUnion_eq_tsum_of_innerRegular hP
-    (fun J ↦ innerRegular_isCompact_isClosed_measurableSet_of_finite (P J)) hf hf_Union h_disj
+    (fun J ↦ innerRegular_isCompact_isClosed_measurableSet_of_finite (P J)) hf hf_iUnion h_disj
 
 /-- The content `projectiveFamilyContent hP` is σ-subadditive. -/
 theorem isSigmaSubadditive_projectiveFamilyContent (hP : IsProjectiveMeasureFamily P) :

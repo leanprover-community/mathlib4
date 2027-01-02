@@ -461,9 +461,9 @@ variable (κ)
 theorem isSigmaSubadditive_trajContent {a : ℕ} (x₀ : Π i : Iic a, X i) :
     (trajContent κ x₀).IsSigmaSubadditive := by
   refine isSigmaSubadditive_of_addContent_iUnion_eq_tsum
-    isSetRing_measurableCylinders (fun f hf hf_Union hf' ↦ ?_)
+    isSetRing_measurableCylinders (fun f hf hf_iUnion hf' ↦ ?_)
   refine addContent_iUnion_eq_sum_of_tendsto_zero isSetRing_measurableCylinders
-    (trajContent κ x₀) (fun _ _ ↦ trajContent_ne_top) ?_ hf hf_Union hf'
+    (trajContent κ x₀) (fun _ _ ↦ trajContent_ne_top) ?_ hf hf_iUnion hf'
   exact fun s hs anti_s inter_s ↦ trajContent_tendsto_zero hs anti_s inter_s x₀
 
 /-- This function is the kernel given by the Ionescu-Tulcea theorem. It is shown below that it
