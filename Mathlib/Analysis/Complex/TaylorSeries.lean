@@ -74,6 +74,32 @@ lemma taylorSeries_eq_on_ball' {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (M
   convert! taylorSeries_eq_on_ball hf hz using 3 with n
   rw [mul_right_comm, smul_eq_mul, smul_eq_mul, mul_assoc]
 
+include hf hz in
+/-- `hasSum_taylorSeries_on_ball` specialized to `f c = 0`. -/
+lemma hasSum_taylorSeries_on_ball_of_eq_zero (hf0 : f c = 0) :
+    HasSum (fun n : ℕ ↦ ((n + 1) ! : ℂ)⁻¹ • (z - c) ^ (n + 1) • iteratedDeriv (n + 1) f c)
+      (f z) := by
+  simpa [hf0] using (hasSum_nat_add_iff' 1).mpr (hasSum_taylorSeries_on_ball hf hz)
+
+include hf hz in
+/-- The iterated derivatives of a function that is complex differentiable on an open ball
+are given by evaluating the iterated derivatives of its Taylor series. -/
+lemma hasSum_taylorSeries_iteratedDeriv_on_ball (m : ℕ) :
+    HasSum (fun n : ℕ ↦ (n ! : ℂ)⁻¹ • (z - c) ^ n • iteratedDeriv (n + m) f c)
+      (iteratedDeriv m f z) := by
+  have h : DifferentiableOn ℂ (iteratedDeriv m f) (Metric.ball c r) := by
+    rw [iteratedDeriv_eq_iterate]
+    exact ((hf.analyticOnNhd Metric.isOpen_ball).iterated_deriv m).differentiableOn
+  simpa only [iteratedDeriv_eq_iterate, Function.iterate_add_apply] using
+    hasSum_taylorSeries_on_ball h hz
+
+include hf hz in
+/-- The derivative of a function that is complex differentiable on an open ball
+is given by evaluating the derivative of its Taylor series. -/
+lemma hasSum_taylorSeries_deriv_on_ball :
+    HasSum (fun n : ℕ ↦ (n ! : ℂ)⁻¹ • (z - c) ^ n • iteratedDeriv (n + 1) f c) (deriv f z) := by
+  simpa only [iteratedDeriv_one] using hasSum_taylorSeries_iteratedDeriv_on_ball hf hz 1
+
 end ball
 
 section emetric
