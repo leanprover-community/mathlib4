@@ -15,6 +15,7 @@ public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Maps.Strict.Basic
 
+import Mathlib.Analysis.Normed.Field.ProperSpace
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
@@ -675,24 +676,50 @@ theorem isNormableSpace_of_finiteDimensional [FiniteDimensional 𝕜 E] : IsNorm
   exact this.isNormableSpace
 
 /--
-If `K` is a complete field and `V` is a finite-dimensional vector space over `K` (equipped with
-any topology so that `V` is a topological `K`-module, meaning `[IsTopologicalAddGroup V]`
-and `[ContinuousSMul K V]`), and `K` is locally compact, then `V` is locally compact.
+If `K` is a locally compact field and `V` is a finite-dimensional vector space over `K`
+(equipped with any topology so that `V` is a topological `K`-module,
+meaning `[IsTopologicalAddGroup V]` and `[ContinuousSMul K V]`), then `V` is locally compact.
 
 This is not an instance because `K` cannot be inferred.
 -/
-theorem LocallyCompactSpace.of_finiteDimensional_of_complete (K V : Type*)
-    [NontriviallyNormedField K] [CompleteSpace K] [LocallyCompactSpace K]
+theorem LocallyCompactSpace.of_finiteDimensional (K V : Type*)
+    [NontriviallyNormedField K] [LocallyCompactSpace K]
     [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
     [Module K V] [ContinuousSMul K V] [FiniteDimensional K V] :
-    LocallyCompactSpace V :=
+    LocallyCompactSpace V := by
   -- Reduce to `SeparationQuotient V`, which is a `T2Space`.
   suffices LocallyCompactSpace (SeparationQuotient V) from
     SeparationQuotient.isInducing_mk.locallyCompactSpace <|
       SeparationQuotient.range_mk (X := V) ▸ isClosed_univ.isLocallyClosed
   let ⟨_, ⟨b⟩⟩ := Basis.exists_basis K (SeparationQuotient V)
   have := FiniteDimensional.fintypeBasisIndex b
-  b.equivFun.toContinuousLinearEquiv.toHomeomorph.isOpenEmbedding.locallyCompactSpace
+  have : CompleteSpace K :=
+    IsLeftUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace K
+  exact b.equivFun.toContinuousLinearEquiv.toHomeomorph.isOpenEmbedding.locallyCompactSpace
+
+@[deprecated (since := "2026-12-31")]
+alias LocallyCompactSpace.of_finiteDimensional_of_complete :=
+  LocallyCompactSpace.of_finiteDimensional
+
+/--
+If `K` is a locally compact field and `V` is a finite-dimensional vector space over `K`
+(equipped with any topology so that `V` is a topological `K`-module,
+meaning `[IsTopologicalAddGroup V]` and `[ContinuousSMul K V]`), then `V` is second countable.
+
+This is not an instance because `K` cannot be inferred.
+-/
+theorem SecondCountableTopology.of_finiteDimensional (K V : Type*)
+    [NontriviallyNormedField K] [LocallyCompactSpace K]
+    [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V]
+    [Module K V] [ContinuousSMul K V] [FiniteDimensional K V] :
+    SecondCountableTopology V := by
+  have : ProperSpace K := .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace K
+  let e : (Fin (Module.finrank K V) → K) ≃ₗ[K] V := (Module.finBasis K V).equivFun.symm
+  have he : Continuous e := e.toLinearMap.continuous_of_finiteDimensional
+  have : SeparableSpace V := e.surjective.denseRange.separableSpace he
+  have : IsNormableSpace K V := isNormableSpace_of_finiteDimensional
+  let : SeminormedAddCommGroup V := IsNormableSpace.toSeminormedAddCommGroup K V
+  infer_instance
 
 section Riesz
 

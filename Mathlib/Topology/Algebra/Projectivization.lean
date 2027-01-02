@@ -83,4 +83,8 @@ theorem isOpenMap_mk' : IsOpenMap (mk' K : {v : V // v ≠ 0} → ℙ K V) := fu
 theorem isOpenQuotientMap_mk' : IsOpenQuotientMap (mk' K : {v : V // v ≠ 0} → ℙ K V) :=
   ⟨Quotient.mk''_surjective, continuous_mk', isOpenMap_mk'⟩
 
+instance [SecondCountableTopology V] : SecondCountableTopology (ℙ K V) := by
+  let : SecondCountableTopology {v : V | v ≠ 0} := by infer_instance
+  exact isOpenQuotientMap_mk'.secondCountableTopology
+
 end Projectivization
