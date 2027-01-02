@@ -2257,7 +2257,9 @@ public import Mathlib.Analysis.Normed.Algebra.GelfandMazur
 public import Mathlib.Analysis.Normed.Algebra.GelfandRadius
 public import Mathlib.Analysis.Normed.Algebra.Logarithm
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Normed.Algebra.PowerBounded
 public import Mathlib.Analysis.Normed.Algebra.QuaternionExponential
+public import Mathlib.Analysis.Normed.Algebra.RangeBounded
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
 public import Mathlib.Analysis.Normed.Algebra.Ultra
@@ -2386,8 +2388,10 @@ public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
+public import Mathlib.Analysis.Normed.Operator.PowerBounded
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.Analysis.Normed.Operator.Quotient
+public import Mathlib.Analysis.Normed.Operator.RangeBounded
 public import Mathlib.Analysis.Normed.Order.Hom.Basic
 public import Mathlib.Analysis.Normed.Order.Hom.Ultra
 public import Mathlib.Analysis.Normed.Order.Lattice
@@ -8271,6 +8275,8 @@ public import Mathlib.Topology.Bornology.Basic
 public import Mathlib.Topology.Bornology.BoundedOperation
 public import Mathlib.Topology.Bornology.Constructions
 public import Mathlib.Topology.Bornology.Hom
+public import Mathlib.Topology.Bornology.MonoidHom
+public import Mathlib.Topology.Bornology.PowerBounded
 public import Mathlib.Topology.Bornology.Real
 public import Mathlib.Topology.CWComplex.Abstract.Basic
 public import Mathlib.Topology.CWComplex.Classical.Basic
