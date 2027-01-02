@@ -34,6 +34,8 @@ universe w
 
 namespace CategoryTheory.ObjectProperty
 
+open Opposite
+
 variable {C : Type*} [Category* C]
 
 /-- For a property of object `P : ObjectProperty C` and a regular cardinal `κ`,
@@ -91,5 +93,13 @@ instance {D : Type*} [Category* D] (F : D ⥤ C) [F.IsCardinalAccessible κ] :
     infer_instance
 
 end IsClosedUnderCardinalFilteredColimits
+
+lemma isCardinalPresentable_of_fullSubcategory
+    {P : ObjectProperty C} (X : P.FullSubcategory)
+    (κ : Cardinal.{w}) [Fact κ.IsRegular] [HasCardinalFilteredColimits C κ]
+    [P.IsClosedUnderCardinalFilteredColimits κ]
+    (hX : IsCardinalPresentable X.obj κ := by infer_instance) :
+    IsCardinalPresentable X κ :=
+  isCardinalPresentable_of_full_of_faithful P.ι κ _ hX
 
 end CategoryTheory.ObjectProperty

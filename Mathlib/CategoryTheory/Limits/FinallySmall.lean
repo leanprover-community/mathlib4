@@ -263,6 +263,35 @@ theorem initiallySmall_iff_exists_small_weakly_initial_set [IsCofilteredOrEmpty 
   rcases h with ⟨s, hs, hs'⟩
   exact initiallySmall_of_small_weakly_initial_set s hs'
 
+variable {J} in
+theorem initiallySmall_of_forall_exists_hom
+    {ι : Type*} [Small.{w} ι] [IsCofilteredOrEmpty J] [LocallySmall.{w} J]
+    {K : ι → Type*} [∀ i, Category* (K i)]
+    [∀ i, InitiallySmall.{w} (K i)] (F : ∀ i, K i ⥤ J)
+    (hF : ∀ j, ∃ i k, Nonempty ((F i).obj k ⟶ j)) :
+    InitiallySmall.{w} J := by
+  rw [initiallySmall_iff_of_isCofiltered]
+  refine ⟨.ofObj fun x : Σ i, InitialModel.{w} (K i) ↦
+    (F x.1).obj ((fromInitialModel.{w} (K x.1)).obj x.2), inferInstance, ?_⟩
+  rw [ObjectProperty.initial_ι_iff_of_isCofilteredOrEmpty]
+  intro j
+  obtain ⟨i, k, ⟨f⟩⟩ := hF j
+  obtain ⟨g⟩ : Nonempty (CostructuredArrow (fromInitialModel.{w} (K i)) k) :=
+    IsConnected.is_nonempty
+  exact ⟨_, ObjectProperty.ofObj_apply _ ⟨i, g.left⟩, ⟨(F i).map g.hom ≫ f⟩⟩
+
+variable {J} in
+theorem finallySmall_of_forall_exists_hom
+    {ι : Type*} [Small.{w} ι] [IsFilteredOrEmpty J] [LocallySmall.{w} J]
+    {K : ι → Type*} [∀ i, Category* (K i)]
+    [∀ i, FinallySmall.{w} (K i)] (F : ∀ i, K i ⥤ J)
+    (hF : ∀ j, ∃ i k, Nonempty (j ⟶ (F i).obj k)) :
+    FinallySmall.{w} J := by
+  rw [← initiallySmall_op_iff J]
+  refine initiallySmall_of_forall_exists_hom (fun i ↦ (F i).op) (fun ⟨j⟩ ↦ ?_)
+  obtain ⟨i, k, ⟨f⟩⟩ := hF j
+  exact ⟨i, _, ⟨f.op⟩⟩
+
 end WeaklyInitial
 
 namespace Limits
