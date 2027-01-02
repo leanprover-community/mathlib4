@@ -45,7 +45,7 @@ from functools import total_ordering
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-# Unicode symbols (matching downstream-tags.py pattern)
+# Unicode symbols
 TICK = "\u2705"   # Check mark button
 CROSS = "\u274c"  # Cross mark
 WARN = "\u26a0\ufe0f"   # Warning
