@@ -27,7 +27,6 @@ and provides basic API.
 variable {𝕜 A : Type*}
 
 open scoped NNReal
-open CFC
 
 namespace CFC
 
@@ -35,8 +34,8 @@ section NonUnital
 
 section Real
 
-variable [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
-  [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
+variable [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A] [Module ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A]
 
@@ -56,6 +55,19 @@ lemma abs_star (a : A) (ha : IsStarNormal a := by cfc_tac) : abs (star a) = abs 
 @[simp, grind =]
 lemma abs_zero : abs (0 : A) = 0 := by
   simp [abs]
+
+section map
+
+variable {F B : Type*} [IsSemitopologicalRing A] [T2Space A] [PartialOrder B] [NonUnitalRing B]
+  [TopologicalSpace B] [Star B] [StarRing B] [Module ℝ B] [SMulCommClass ℝ B B]
+  [IsScalarTower ℝ B B] [StarOrderedRing B]
+  [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint] [IsSemitopologicalRing B] [T2Space B]
+  [FunLike F A B] [NonUnitalRingHomClass F A B] [StarHomClass F A B]
+
+lemma map_abs (f : F) (a : A) : f (abs a) = abs (f a) := by
+  rw [abs, map_sqrt .., map_mul, map_star, abs]
+
+end map
 
 /-- The function `a ↦ 2⁻¹ • (abs a + a)`. On self-adjoint elements it coincides with `a⁺`
 (see `CFC.halfAbsAddSelf_eq_posPart`), but unlike `a ↦ a⁺` it is continuous on all of `A`
@@ -192,11 +204,10 @@ section RCLike
 
 variable {p : A → Prop} [RCLike 𝕜]
   [NonUnitalRing A] [TopologicalSpace A] [Module 𝕜 A]
-  [StarRing A] [PartialOrder A] [StarOrderedRing A]
-  [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
-  [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
+  [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A] [IsScalarTower 𝕜 A A]
+  [SMulCommClass 𝕜 A A] [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
 
-open ComplexOrder
+open scoped ComplexOrder
 
 lemma _root_.cfcₙ_norm_sq_nonneg (f : 𝕜 → 𝕜) (a : A) : 0 ≤ cfcₙ (fun z ↦ star (f z) * (f z)) a :=
   cfcₙ_nonneg fun _ _ ↦ star_mul_self_nonneg _
@@ -244,7 +255,7 @@ section Unital
 
 section Real
 
-variable [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A]
+variable [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A]
   [IsTopologicalRing A] [T2Space A]
@@ -287,10 +298,8 @@ end Real
 section RCLike
 
 variable {p : A → Prop} [RCLike 𝕜]
-  [Ring A] [TopologicalSpace A] [StarRing A] [PartialOrder A]
-  [StarOrderedRing A] [Algebra 𝕜 A]
-  [ContinuousFunctionalCalculus 𝕜 A p]
-  [Algebra ℝ A] [IsTopologicalRing A] [T2Space A]
+  [Ring A] [TopologicalSpace A] [Star A] [StarRing A] [PartialOrder A] [StarOrderedRing A]
+  [Algebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p] [Algebra ℝ A] [IsTopologicalRing A] [T2Space A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable [StarModule 𝕜 A] [StarModule ℝ A] [IsScalarTower ℝ 𝕜 A] in
@@ -316,8 +325,8 @@ end Unital
 
 section Isometric
 
-variable [NonUnitalNormedRing A] [StarRing A] [ContinuousStar A]
-  [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
+variable [NonUnitalNormedRing A] [Star A] [StarRing A] [ContinuousStar A] [NormedSpace ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A] [CompleteSpace A]
 
@@ -336,12 +345,10 @@ section CStar
 
 /- This section requires `A` to be a `CStarRing` -/
 
-variable [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
-  [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
+variable [NonUnitalNormedRing A] [Star A] [StarRing A] [CStarRing A] [NormedSpace ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A]
-
-open CFC
 
 @[simp, grind =]
 lemma abs_eq_zero_iff {a : A} : abs a = 0 ↔ a = 0 := by

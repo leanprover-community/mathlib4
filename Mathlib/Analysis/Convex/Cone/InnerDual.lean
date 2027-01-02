@@ -38,15 +38,13 @@ Furthermore, the strict version `{y | ∀ x ∈ s, 0 < ⟪x, y⟫}` is a candida
 
 @[expose] public section
 
-open Set LinearMap Pointwise
-open scoped RealInnerProductSpace
+open Set
+open scoped RealInnerProductSpace Pointwise
 
-variable {R E F : Type*}
+variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-  {s t : Set E} {x x₀ y : E}
-
-open Function
+  {s t : Set E} {x₀ y : E}
 
 namespace ProperCone
 

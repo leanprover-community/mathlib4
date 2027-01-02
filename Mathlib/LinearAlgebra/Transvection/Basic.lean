@@ -57,8 +57,6 @@ def transvection (f : Dual R V) (v : V) : V →ₗ[R] V where
 
 namespace transvection
 
-open LinearMap
-
 theorem apply (f : Dual R V) (v x : V) :
     transvection f v x = x + f x • v :=
   rfl
@@ -171,7 +169,7 @@ theorem trans_of_right_eq {f g : Dual R V} {v : V}
   ext; simp [comp_of_right_eq_apply hf]
 
 @[simp]
-theorem of_left_eq_zero (v : V) (hv := LinearMap.zero_apply v) :
+theorem of_left_eq_zero (v : V) (hv := zero_apply v) :
     transvection hv = refl R V := by
   ext; simp [transvection]
 
@@ -183,7 +181,7 @@ theorem of_right_eq_zero (f : Dual R V) (hf := f.map_zero) :
 theorem symm_eq {f : Dual R V} {v : V}
     (hv : f v = 0) (hv' : f (-v) = 0 := by simp [hv]) :
     (transvection hv).symm = transvection hv' := by
-  ext;
+  ext
   simp [symm_apply_eq, comp_of_left_eq_apply hv']
 
 theorem inv_eq {f : Dual R V} {v : V}
@@ -423,8 +421,6 @@ theorem mem_dilatransvections_iff_rank_quotient {e : V ≃ₗ[K] V} :
     e ∈ dilatransvections K V ↔ Module.rank K (V ⧸ e.fixedSubmodule) ≤ 1 := by
   rw [mem_dilatransvections_iff_rank, ← (quotKerEquivRange _).rank_eq, ← fixedSubmodule_eq_ker]
 
-variable (e f : V ≃ₗ[K] V)
-
 /-- Characterization of transvections within dilatransvections. -/
 theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
     [Module.Finite K V] (e : V ≃ₗ[K] V) :
@@ -471,9 +467,8 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       use f, v, hfv
       rw [← LinearEquiv.toLinearMap_inj,
         ← sub_eq_zero, ← LinearMap.ker_eq_top, eq_top_iff, ← eq_top]
-      simp only [LinearEquiv.transvection.coe_toLinearMap,
-        sup_le_iff, Submodule.span_singleton_le_iff_mem, LinearMap.mem_ker, LinearMap.sub_apply,
-        coe_toLinearMap]
+      simp only [transvection.coe_toLinearMap, sup_le_iff, span_singleton_le_iff_mem, mem_ker,
+        sub_apply, coe_toLinearMap]
       constructor
       · intro x hx
         suffices f x = 0 by
@@ -492,7 +487,7 @@ end LinearEquiv.dilatransvections
 
 section baseChange
 
-open IsBaseChange LinearMap LinearEquiv Module
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -524,8 +519,6 @@ section
 variable {R V A : Type*} [CommRing R] [AddCommGroup V]
     [Module R V] [CommRing A] [Algebra R A]
     {f : Module.Dual R V} {v : V} (h : f v = 0)
-    {W : Type*} [AddCommMonoid W] [Module R W] [Module A W]
-  [IsScalarTower R A W] {ε : V →ₗ[R] W} (ibc : IsBaseChange A ε)
 
 theorem LinearEquiv.transvection.baseChange
     (hA : f.baseChange A (1 ⊗ₜ[R] v) = 0 := by simp [Algebra.algebraMap_eq_smul_one]) :
@@ -549,8 +542,6 @@ section determinant
 namespace LinearMap.transvection
 
 open Module
-
-open scoped TensorProduct
 
 section Field
 
@@ -605,8 +596,8 @@ private theorem det_ofField [FiniteDimensional K V] (f : Dual K V) (v : V) :
     simp only [map_add, Basis.repr_self, map_smul, add_apply, smul_apply, smul_eq_mul,
       Matrix.of_apply]
     rw [hv, Function.update_apply, Basis.repr_self, Pi.one_apply, hf]
-    simp only [LinearMap.smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul,
-      Finsupp.single_eq_same, mul_one]
+    simp only [smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul, Finsupp.single_eq_same,
+      mul_one]
     split_ifs with hxy hxi
     · simp [← hxy, hxi]
     · rw [Finsupp.single_eq_of_ne hxi]; simp [hxy]

@@ -53,7 +53,6 @@ free group, Newman's diamond lemma, Church-Rosser theorem
 @[expose] public section
 
 open Relation
-open scoped List
 
 universe u v w
 
@@ -309,7 +308,7 @@ theorem inv_of_red_of_ne {x1 b1 x2 b2} (H1 : (x1, b1) ≠ (x2, b2))
     rw [red_iff_irreducible H1] at h₁
     rwa [h₁] at h₂
 
-open List -- for <+ notation
+open scoped List -- for <+ notation
 
 @[to_additive]
 theorem Step.sublist (H : Red.Step L₁ L₂) : L₂ <+ L₁ := by
@@ -459,7 +458,7 @@ def FreeGroup (α : Type u) : Type u :=
 
 namespace FreeGroup
 
-variable {L L₁ L₂ L₃ : List (α × Bool)}
+variable {L L₁ L₂ : List (α × Bool)}
 
 /-- The canonical map from `List (α × Bool)` to the free group on `α`. -/
 @[to_additive /-- The canonical map from `List (α × Bool)` to the free additive group on `α`. -/]
@@ -649,7 +648,7 @@ theorem mk_eq_inv_of (x : α) : mk [(x, false)] = (of x)⁻¹ := rfl
 
 section lift
 
-variable {β : Type v} [Group β] (f : α → β) {x : FreeGroup α}
+variable {β : Type v} [Group β] (f : α → β)
 
 /-- Given `f : α → β` with `β` a group, the canonical map `List (α × Bool) → β` -/
 @[to_additive /-- Given `f : α → β` with `β` an additive group, the canonical map
@@ -738,7 +737,7 @@ end lift
 
 section Map
 
-variable {β : Type v} (f : α → β) {x y : FreeGroup α}
+variable {β : Type v} (f : α → β)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Any function from `α` to `β` extends uniquely to a group homomorphism from the free group over
@@ -850,7 +849,7 @@ end Map
 
 section Prod
 
-variable [Group α] (x : FreeGroup α)
+variable [Group α]
 
 /-- If `α` is a group, then any function from `α` to `α` extends uniquely to a homomorphism from the
 free group over `α` to `α`. This is the multiplicative version of `FreeGroup.sum`. -/
@@ -858,8 +857,6 @@ free group over `α` to `α`. This is the multiplicative version of `FreeGroup.s
   to an additive homomorphism from the additive free group over `α` to `α`. -/]
 def prod : FreeGroup α →* α :=
   lift id
-
-variable {x y}
 
 @[to_additive (attr := simp)]
 theorem prod_mk : prod (mk L) = List.prod (L.map fun x => cond x.2 x.1 x.1⁻¹) :=

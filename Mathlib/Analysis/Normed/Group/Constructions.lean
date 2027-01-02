@@ -18,7 +18,7 @@ for type synonyms.
 
 public section
 
-open NNReal
+open scoped NNReal
 
 variable {ι ι' E F : Type*} {G : ι → Type*}
 

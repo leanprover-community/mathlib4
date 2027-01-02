@@ -185,8 +185,8 @@ theorem antilipschitzWith_addEquiv :
         rw [norm_algebraMap', (AddMonoidHomClass.isometry_iff_norm (mul 𝕜 A)).mp (isometry_mul 𝕜 A)]
       _ ≤ _ := (add_le_add (le_max_left _ _) (le_max_right _ _)).trans_eq (two_mul _).symm
 
-open Bornology Filter
-open scoped Uniformity Topology
+open Bornology
+open scoped Uniformity
 
 theorem uniformity_eq_aux :
     𝓤[instUniformSpaceProd.comap <| addEquiv 𝕜 A] = 𝓤 (Unitization 𝕜 A) := by
@@ -361,7 +361,7 @@ lemma continuous_lift {φ : A →ₙₐ[𝕜] C} (hφ : Continuous φ) : Continu
 
 /-- The lift of a continuous non-unital star algebra homomorphism is continuous. -/
 @[fun_prop]
-lemma continuous_starLift [StarRing 𝕜] [StarRing A] [StarRing C] [StarModule 𝕜 C]
+lemma continuous_starLift [Star 𝕜] [StarRing 𝕜] [Star A] [Star C] [StarRing C] [StarModule 𝕜 C]
     {φ : A →⋆ₙₐ[𝕜] C} (hφ : Continuous φ) : Continuous (starLift φ) :=
   continuous_lift (φ := φ.toNonUnitalAlgHom) hφ
 

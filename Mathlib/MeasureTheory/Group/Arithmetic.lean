@@ -523,7 +523,7 @@ instance Pi.instMeasurableConstSMul {ι : Type*} {α : ι → Type*} [∀ i, SMu
 /-- If a scalar is central, then its right action is measurable when its left action is. -/
 @[to_additive /-- If a vector is central, then its right action is measurable when its left
 action is. -/]
-nonrec instance MulOpposite.instMeasurableConstSMul [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α]
+instance MulOpposite.instMeasurableConstSMul [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α]
     [MeasurableConstSMul M α] : MeasurableConstSMul Mᵐᵒᵖ α where
   measurable_const_smul := by simpa using measurable_const_smul
 
@@ -620,7 +620,7 @@ theorem measurableSMul₂_iterateMulAct : MeasurableSMul₂ (IterateMulAct f) α
 end IterateMulAct
 
 section MulAction
-variable {G G₀ M β α : Type*} [MeasurableSpace β] [MeasurableSpace α] {f : α → β} {μ : Measure α}
+variable {G₀ M β α : Type*} [MeasurableSpace β] [MeasurableSpace α] {f : α → β} {μ : Measure α}
 
 section Group
 variable {G : Type*} [Group G] [MulAction G β] [MeasurableConstSMul G β]

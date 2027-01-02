@@ -209,7 +209,7 @@ instance isZeroOrProbabilityMeasureSMul :
   have : IsFiniteMeasure μ := ⟨h⟩
   infer_instance
 
-variable [IsZeroOrProbabilityMeasure μ] {p : α → Prop} {f : β → α}
+variable [IsZeroOrProbabilityMeasure μ]
 
 variable (μ) in
 lemma eq_zero_or_isProbabilityMeasure : μ = 0 ∨ IsProbabilityMeasure μ := by

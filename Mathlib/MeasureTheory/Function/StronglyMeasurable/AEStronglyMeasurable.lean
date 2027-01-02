@@ -44,9 +44,10 @@ measurable functions, as a basis for the Bochner integral.
 
 @[expose] public section
 
-open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
+open Filter TopologicalSpace Function Set MeasureTheory.Measure
 
-open ENNReal Topology MeasureTheory NNReal
+open Topology
+open scoped ENNReal
 
 variable {α β X ι : Type*} [Countable ι]
 
@@ -401,7 +402,7 @@ protected theorem star {R : Type*} [TopologicalSpace R] [Star R] [ContinuousStar
   ⟨star (hf.mk f), hf.stronglyMeasurable_mk.star, hf.ae_eq_mk.star⟩
 
 @[simp] protected theorem star_iff
-    {R : Type*} [TopologicalSpace R] [InvolutiveStar R] [ContinuousStar R] {f : α → R} :
+    {R : Type*} [TopologicalSpace R] [Star R] [InvolutiveStar R] [ContinuousStar R] {f : α → R} :
     AEStronglyMeasurable (star f) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h ↦ by simpa using h.star, fun h ↦ h.star⟩
 

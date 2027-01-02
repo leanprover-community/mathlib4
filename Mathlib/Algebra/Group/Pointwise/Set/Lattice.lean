@@ -58,7 +58,7 @@ end Inv
 /-! ### Set addition/multiplication -/
 section Mul
 
-variable {ι : Sort*} {κ : ι → Sort*} [Mul α] {s t : Set α} {a b : α}
+variable {ι : Sort*} {κ : ι → Sort*} [Mul α] {s t : Set α}
 
 @[to_additive]
 theorem iUnion_mul_left_image : ⋃ a ∈ s, (a * ·) '' t = s * t :=
@@ -126,7 +126,7 @@ end Mul
 
 section Div
 
-variable {ι : Sort*} {κ : ι → Sort*} [Div α] {s t : Set α} {a : α}
+variable {ι : Sort*} {κ : ι → Sort*} [Div α] {s t : Set α}
 
 @[to_additive]
 theorem iUnion_div_left_image : ⋃ a ∈ s, (a / ·) '' t = s / t :=
@@ -194,7 +194,7 @@ end Div
 
 section SMul
 
-variable {ι : Sort*} {κ : ι → Sort*} [SMul α β] {s : Set α} {t : Set β} {a : α}
+variable {ι : Sort*} {κ : ι → Sort*} [SMul α β] {s : Set α} {t : Set β}
 
 @[to_additive] lemma iUnion_smul_left_image : ⋃ a ∈ s, a • t = s • t := iUnion_image_left _
 
@@ -255,7 +255,7 @@ lemma iUnion_smul_set (s : Set α) (t : Set β) : ⋃ a ∈ s, a • t = s • t
 end SMul
 
 section SMulSet
-variable {ι : Sort*} {κ : ι → Sort*} [SMul α β] {s t : Set β} {a : α}
+variable {ι : Sort*} {κ : ι → Sort*} [SMul α β]
 
 @[to_additive]
 lemma smul_set_iUnion (a : α) (s : ι → Set β) : a • ⋃ i, s i = ⋃ i, a • s i :=
@@ -282,7 +282,6 @@ lemma smul_set_iInter₂_subset (a : α) (t : ∀ i, κ i → Set β) :
     a • ⋂ i, ⋂ j, t i j ⊆ ⋂ i, ⋂ j, a • t i j := image_iInter₂_subset ..
 
 end SMulSet
-variable {s : Set α} {t : Set β} {a : α}
 
 section SDiv
 variable {ι : Sort*} {κ : ι → Sort*} [SDiv α β] {s t : Set β} {a : α}

@@ -60,7 +60,7 @@ universe u u' v
 
 variable {l : Type*} {m : Type u} {n : Type u'} {α : Type v}
 
-open Matrix Equiv Equiv.Perm Finset
+open Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
@@ -151,7 +151,7 @@ end Invertible
 section Inv
 
 variable [Fintype n] [DecidableEq n] [CommRing α]
-variable (A : Matrix n n α) (B : Matrix n n α)
+variable (A : Matrix n n α)
 
 theorem isUnit_det_transpose (h : IsUnit A.det) : IsUnit Aᵀ.det := by
   rw [det_transpose]
@@ -195,7 +195,7 @@ theorem nonsing_inv_eq_ringInverse : A⁻¹ = A⁻¹ʳ := by
 theorem transpose_nonsing_inv : A⁻¹ᵀ = Aᵀ⁻¹ := by
   rw [inv_def, inv_def, transpose_smul, det_transpose, adjugate_transpose]
 
-theorem conjTranspose_nonsing_inv [StarRing α] : A⁻¹ᴴ = Aᴴ⁻¹ := by
+theorem conjTranspose_nonsing_inv [Star α] [StarRing α] : A⁻¹ᴴ = Aᴴ⁻¹ := by
   rw [inv_def, inv_def, conjTranspose_smul, det_conjTranspose, adjugate_conjTranspose,
     Ring.inverse_star]
 

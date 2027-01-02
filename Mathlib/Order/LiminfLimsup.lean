@@ -111,6 +111,13 @@ lemma blimsup_eq_limsup {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x}) := by
   simp only [blimsup_eq, limsup_eq, eventually_inf_principal, mem_ofPred_eq]
 
+/-- If `p` eventually holds along `f`, then the `blimsup` bounded by `p` is the `limsup`. -/
+@[to_dual
+/-- If `p` eventually holds along `f`, then the `bliminf` bounded by `p` is the `liminf`. -/]
+lemma blimsup_eq_limsup_of_eventually {f : Filter β} {u : β → α} {p : β → Prop}
+    (h : ∀ᶠ x in f, p x) : blimsup u f p = limsup u f := by
+  rw [blimsup_eq_limsup, inf_eq_left.mpr (le_principal_iff.mpr h)]
+
 @[to_dual]
 theorem blimsup_eq_limsup_subtype {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup (u ∘ ((↑) : { x | p x } → β)) (comap (↑) f) := by
@@ -607,6 +614,19 @@ theorem exists_forall_mem_of_hasBasis_mem_blimsup' {l : Filter β} {b : ι → S
   obtain ⟨f, hf⟩ := exists_forall_mem_of_hasBasis_mem_blimsup hl hx
   exact ⟨fun i => f ⟨i, trivial⟩, fun i => hf ⟨i, trivial⟩⟩
 
+theorem limsup_eq_iInter_iUnion_of_nat {s : ℕ → Set α} :
+    limsup s atTop = ⋂ n, ⋃ k ≥ n, s k := by
+  simp only [limsup_eq_iInf_iSup_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
+
+theorem liminf_eq_iUnion_iInter_of_nat {s : ℕ → Set α} :
+    liminf s atTop = ⋃ n, ⋂ k ≥ n, s k := by
+  simp only [liminf_eq_iSup_iInf_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
+
+theorem preimage_limsup_preimage {s : Set α} {f : α → α} {n : ℕ} :
+    f^[n] ⁻¹' limsup (fun k ↦ f^[k] ⁻¹' s) atTop = limsup (fun k ↦ f^[k] ⁻¹' s) atTop := by
+  simp only [limsup_eq_iInter_iUnion_of_nat, preimage_iInter, preimage_iUnion₂, ← preimage_comp,
+    ← iterate_add, iInter_iUnion_ge_nat_add (f := fun n ↦ f^[n] ⁻¹' s)]
+
 end SetLattice
 
 section ConditionallyCompleteLinearOrder
@@ -903,8 +923,6 @@ theorem OrderIso.limsup_apply {γ} [ConditionallyCompleteLattice β] [Conditiona
 end Order
 
 section MinMax
-
-open Filter
 
 @[to_dual]
 theorem limsup_max [ConditionallyCompleteLinearOrder β] {f : Filter α} {u v : α → β}

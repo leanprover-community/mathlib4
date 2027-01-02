@@ -34,20 +34,20 @@ theorem up_star [Star R] (x : R) : up.{w} (star x) = star (up.{w} x) :=
 theorem down_star [Star R] (x : ULift.{w} R) : (star x).down = star x.down :=
   rfl
 
-instance [InvolutiveStar R] : InvolutiveStar (ULift.{w} R) :=
-  fast_instance% Equiv.ulift.injective.involutiveStar _ fun _ => rfl
+instance [Star R] [InvolutiveStar R] : InvolutiveStar (ULift.{w} R) :=
+  Equiv.ulift.injective.involutiveStar _ fun _ => rfl
 
 instance [Star R] [TrivialStar R] : TrivialStar (ULift.{w} R) where
   star_trivial _ := Equiv.ulift.injective (star_trivial _)
 
-instance [Mul R] [StarMul R] : StarMul (ULift.{w} R) :=
-  fast_instance% Equiv.ulift.injective.starMul _ (fun _ => rfl) fun _ _ => rfl
+instance [Mul R] [Star R] [StarMul R] : StarMul (ULift.{w} R) :=
+  Equiv.ulift.injective.starMul _ (fun _ => rfl) fun _ _ => rfl
 
-instance [AddMonoid R] [StarAddMonoid R] : StarAddMonoid (ULift.{w} R) :=
-  fast_instance% Equiv.ulift.injective.starAddMonoid _ (fun _ => rfl) fun _ _ => rfl
+instance [AddMonoid R] [Star R] [StarAddMonoid R] : StarAddMonoid (ULift.{w} R) :=
+  Equiv.ulift.injective.starAddMonoid _ (fun _ => rfl) fun _ _ => rfl
 
-instance [NonUnitalNonAssocSemiring R] [StarRing R] : StarRing (ULift.{w} R) :=
-  fast_instance% Equiv.ulift.injective.starRing _ (fun _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+instance [NonUnitalNonAssocSemiring R] [Star R] [StarRing R] : StarRing (ULift.{w} R) :=
+  Equiv.ulift.injective.starRing _ (fun _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 instance [Star R] [Star M] [SMul R M] [StarModule R M] : StarModule (ULift.{w} R) M where
   star_smul r x := star_smul r.down x

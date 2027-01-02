@@ -46,11 +46,11 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 -- Guard against import creep
 assert_not_exists InnerProductSpace
 
-open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
+open Filter TopologicalSpace Function Set
 
-open ENNReal Topology MeasureTheory NNReal
+open ENNReal Topology
 
-variable {α β X ι : Type*} [Countable ι]
+variable {α β X : Type*}
 
 namespace MeasureTheory
 
@@ -80,8 +80,6 @@ def FinStronglyMeasurable [Zero β]
   ∃ fs : ℕ → α →ₛ β, (∀ n, μ (support (fs n)) < ∞) ∧ ∀ x, Tendsto (fun n => fs n x) atTop (𝓝 (f x))
 
 end Definitions
-
-open MeasureTheory
 
 /-! ## Strongly measurable functions -/
 
@@ -501,8 +499,8 @@ protected theorem star {R : Type*} [MeasurableSpace α] [Star R] [TopologicalSpa
     [ContinuousStar R] (f : α → R) (hf : StronglyMeasurable f) : StronglyMeasurable (star f) :=
   ⟨fun n => star (hf.approx n), fun x => (hf.tendsto_approx x).star⟩
 
-protected theorem star_iff {R : Type*} [MeasurableSpace α] [InvolutiveStar R] [TopologicalSpace R]
-    [ContinuousStar R] {f : α → R} :
+protected theorem star_iff {R : Type*} [MeasurableSpace α] [Star R] [InvolutiveStar R]
+    [TopologicalSpace R] [ContinuousStar R] {f : α → R} :
     StronglyMeasurable (star f) ↔ StronglyMeasurable f :=
   ⟨fun h ↦ by simpa using h.star, fun h ↦ h.star⟩
 
@@ -574,8 +572,6 @@ end MulAction
 section Order
 
 variable [MeasurableSpace α] [TopologicalSpace β]
-
-open Filter
 
 @[to_fun (attr := fun_prop)]
 protected theorem sup [Max β] [ContinuousSup β] (hf : StronglyMeasurable f)

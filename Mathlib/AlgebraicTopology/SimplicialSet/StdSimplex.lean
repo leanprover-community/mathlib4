@@ -26,7 +26,8 @@ for their boundaries `∂Δ[n]` and horns `Λ[n, i]`.
 
 universe u
 
-open CategoryTheory Limits Simplicial Opposite
+open CategoryTheory Limits Opposite
+open scoped Simplicial
 
 namespace SSet
 
@@ -46,7 +47,7 @@ instance {n} : Inhabited (SSet.Truncated n) :=
 
 namespace stdSimplex
 
-open Finset Opposite SimplexCategory
+open SimplexCategory
 
 /-- The functor `stdSimplex : SimplexCategory ⥤ SSet` is fully faithful. -/
 abbrev fullyFaithful : stdSimplex.{u}.FullyFaithful :=
@@ -210,7 +211,7 @@ lemma yonedaEquiv_symm_stdSimplex_id (n : SimplexCategory) :
     yonedaEquiv.symm (SSet.stdSimplex.objEquiv.symm (β := n ⟶ _) (𝟙 n)) = 𝟙 (stdSimplex.obj n) :=
   yonedaEquiv.symm_apply_eq.mpr rfl
 
-open Finset Opposite SimplexCategory
+open Finset SimplexCategory
 
 @[simp]
 lemma yonedaEquiv_symm_app_objEquiv_symm {X : SSet.{u}} {n : SimplexCategory}
@@ -838,8 +839,6 @@ lemma mem_ofSimplex_obj_iff {X : SSet.{u}} {n m : ℕ} (x : X _⦋n⦌) (y : X _
 end stdSimplex
 
 section Examples
-
-open Simplicial
 
 /-- The simplicial circle. -/
 noncomputable def S1 : SSet :=

@@ -17,8 +17,6 @@ and the interaction of set unions with complete-lattice suprema and infima.
 
 public section
 
-open Function
-
 variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 /-! ## Intervals -/
@@ -67,6 +65,10 @@ theorem _root_.Antitone.iInter_nat_add {f : ℕ → Set α} (hf : Antitone f) (k
 theorem iUnion_iInter_ge_nat_add (f : ℕ → Set α) (k : ℕ) :
     ⋃ n, ⋂ i ≥ n, f (i + k) = ⋃ n, ⋂ i ≥ n, f i :=
   iSup_iInf_ge_nat_add f k
+
+theorem iInter_iUnion_ge_nat_add (f : ℕ → Set α) (k : ℕ) :
+    ⋂ n, ⋃ i ≥ n, f (i + k) = ⋂ n, ⋃ i ≥ n, f i :=
+  iInf_iSup_ge_nat_add f k
 
 theorem union_iUnion_nat_succ (u : ℕ → Set α) : (u 0 ∪ ⋃ i, u (i + 1)) = ⋃ i, u i :=
   sup_iSup_nat_succ u

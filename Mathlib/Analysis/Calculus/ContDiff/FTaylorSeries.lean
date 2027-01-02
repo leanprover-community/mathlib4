@@ -104,7 +104,8 @@ In this file, we denote `WithTop ℕ∞` with `ℕ∞ω`, `(⊤ : ℕ∞) : ℕ�
 
 noncomputable section
 
-open ENat Topology Filter Set Fin Filter Function
+open ENat Set Fin Function
+open scoped Topology
 
 /-- The type of smoothness exponents, consisting of all natural numbers and two special terms `∞`
 and `ω`.

@@ -16,8 +16,6 @@ import Mathlib.RingTheory.Finiteness.Basic
 
 public section
 
-open Function (Surjective)
-
 namespace Subalgebra
 
 open Submodule

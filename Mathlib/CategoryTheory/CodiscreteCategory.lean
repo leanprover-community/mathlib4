@@ -116,8 +116,6 @@ end
 def functorOfFun {A B : Type*} (f : A → B) : Codiscrete A ⥤ Codiscrete B :=
   functor (f ∘ Codiscrete.as)
 
-open Opposite
-
 /-- A codiscrete category is equivalent to its opposite category. -/
 def oppositeEquivalence (A : Type*) : (Codiscrete A)ᵒᵖ ≌ Codiscrete A where
   functor := functor (fun x ↦ Codiscrete.as x.unop)

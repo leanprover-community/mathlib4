@@ -63,13 +63,11 @@ local postfix:max "⋆" => star
 
 section
 
-open scoped Topology ENNReal
-
 open Filter ENNReal spectrum CStarRing NormedSpace
 
 section UnitarySpectrum
 
-variable {𝕜 : Type*} [NormedField 𝕜] {E : Type*} [NormedRing E] [StarRing E] [CStarRing E]
+variable {𝕜 : Type*} [NormedField 𝕜] {E : Type*} [NormedRing E] [Star E] [StarRing E] [CStarRing E]
   [NormedAlgebra 𝕜 E] [CompleteSpace E]
 
 theorem Unitary.spectrum_subset_circle (u : unitary E) :
@@ -317,10 +315,6 @@ end StarAlgEquiv
 end
 
 namespace WeakDual
-
-open Complex
-
-open scoped ComplexStarModule
 
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 

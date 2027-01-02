@@ -36,7 +36,7 @@ public section
 
 section
 
-variable {R S : Type*} [CommSemiring R] [CommSemiring S] {I J : Ideal R}
+variable {R S : Type*} [CommSemiring R] [CommSemiring S] {I : Ideal R}
 
 theorem Ideal.iUnion_minimalPrimes :
     ⋃ p ∈ I.minimalPrimes, p = { x | ∃ y ∉ I.radical, x * y ∈ I.radical } := by
@@ -130,7 +130,7 @@ end
 
 section
 
-variable {R S : Type*} [CommRing R] [CommRing S] {I J : Ideal R}
+variable {R S : Type*} [CommRing R] [CommRing S] {I : Ideal R}
 
 theorem Ideal.minimalPrimes_comap_of_surjective {f : R →+* S} (hf : Function.Surjective f)
     {I J : Ideal S} (h : J ∈ I.minimalPrimes) : J.comap f ∈ (I.comap f).minimalPrimes := by

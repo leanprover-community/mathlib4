@@ -65,8 +65,6 @@ class IsCMField (K : Type*) [Field K] [CharZero K] : Prop where
 
 namespace IsCMField
 
-open ComplexEmbedding
-
 variable (K : Type*) [Field K] [CharZero K] [IsCMField K]
 
 local notation3 "K⁺" => maximalRealSubfield K
@@ -217,11 +215,13 @@ protected theorem Units.complexConj_eq_self_iff (u : (𝓞 K)ˣ) :
     exact u.isUnit
   exact ⟨this.unit, by simp [hy]⟩
 
-noncomputable instance starRing : StarRing K where
+noncomputable instance instStar : Star K where
   star := complexConj K
+
+instance starRing : StarRing K where
   star_involutive _ := complexConj_apply_apply _ _
-  star_mul _ _ := by rw [map_mul, mul_comm]
-  star_add _ _ := by rw [map_add]
+  star_mul _ _ := (map_mul (complexConj K) _ _).trans (mul_comm _ _)
+  star_add _ _ := map_add (complexConj K) _ _
 
 /--
 A variant of the complex conjugation defined as an `AlgEquiv` on the ring of integers.
@@ -405,7 +405,7 @@ theorem closure_realFundSystem_sup_torsion :
     rintro - ⟨x, hx, rfl⟩
     exact MonoidHom.isOfFinOrder _ hx
   rw [realUnits, MonoidHom.range_eq_map, ← closure_fundSystem_sup_torsion_eq_top, Subgroup.map_sup,
-    sup_assoc, RingHom.toMonoidHom_eq_coe, sup_eq_right.mpr this, MonoidHom.map_closure]
+    sup_assoc, RingHom.toMonoidHom_eq_coe, sup_eq_right.mpr this, Subgroup.map_closure]
   congr; ext
   simp [realFundSystem, Equiv.exists_congr_left (finCongr (units_rank_eq_units_rank K).symm)]
 

@@ -65,7 +65,7 @@ It is separated to avoid extraneous imports in this file.
 noncomputable section
 
 open WithLp
-open scoped NNReal Matrix
+open scoped NNReal
 
 namespace Matrix
 
@@ -153,17 +153,18 @@ theorem norm_transpose (A : Matrix m n α) : ‖Aᵀ‖ = ‖A‖ :=
   congr($(nnNorm_transpose A))
 
 @[simp]
-theorem nnNorm_conjTranspose [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) :
+theorem nnNorm_conjTranspose [Star α] [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) :
     ‖Aᴴ‖₊ = ‖A‖₊ :=
   (nnNorm_map_eq _ _ nnNorm_star).trans A.nnNorm_transpose
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_conjTranspose := nnNorm_conjTranspose
 
 @[simp]
-theorem norm_conjTranspose [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) : ‖Aᴴ‖ = ‖A‖ :=
+theorem norm_conjTranspose [Star α] [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) :
+    ‖Aᴴ‖ = ‖A‖ :=
   congr($(nnNorm_conjTranspose A))
 
-instance [StarAddMonoid α] [NormedStarGroup α] : NormedStarGroup (Matrix m m α) :=
+instance [Star α] [StarAddMonoid α] [NormedStarGroup α] : NormedStarGroup (Matrix m m α) :=
   ⟨(le_of_eq <| norm_conjTranspose ·)⟩
 
 @[simp]
@@ -603,8 +604,6 @@ When the matrix is over the real or complex numbers, this norm is submultiplicat
 
 section frobenius
 
-open scoped Matrix
-
 /-- Seminormed group instance (using the Frobenius norm) for matrices over a seminormed group. Not
 declared as an instance because there are several natural choices for defining the norm of a
 matrix. -/
@@ -713,19 +712,19 @@ theorem frobenius_norm_transpose (A : Matrix m n α) : ‖Aᵀ‖ = ‖A‖ :=
   congr($(frobenius_nnNorm_transpose A))
 
 @[simp]
-theorem frobenius_nnNorm_conjTranspose [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) :
-    ‖Aᴴ‖₊ = ‖A‖₊ :=
+theorem frobenius_nnNorm_conjTranspose [Star α] [StarAddMonoid α] [NormedStarGroup α]
+    (A : Matrix m n α) : ‖Aᴴ‖₊ = ‖A‖₊ :=
   (frobenius_nnNorm_map_eq _ _ nnNorm_star).trans A.frobenius_nnNorm_transpose
 
 @[deprecated (since := "2026-10-31")]
 alias frobenius_nnnorm_conjTranspose := frobenius_nnNorm_conjTranspose
 
 @[simp]
-theorem frobenius_norm_conjTranspose [StarAddMonoid α] [NormedStarGroup α] (A : Matrix m n α) :
-    ‖Aᴴ‖ = ‖A‖ :=
+theorem frobenius_norm_conjTranspose [Star α] [StarAddMonoid α] [NormedStarGroup α]
+    (A : Matrix m n α) : ‖Aᴴ‖ = ‖A‖ :=
   congr($(frobenius_nnNorm_conjTranspose A))
 
-instance frobenius_normedStarGroup [StarAddMonoid α] [NormedStarGroup α] :
+instance frobenius_normedStarGroup [Star α] [StarAddMonoid α] [NormedStarGroup α] :
     NormedStarGroup (Matrix m m α) :=
   ⟨(le_of_eq <| frobenius_norm_conjTranspose ·)⟩
 
@@ -775,7 +774,7 @@ lemma frobenius_norm_diagonal [DecidableEq n] (v : n → α) : ‖diagonal v‖ 
 end SeminormedAddCommGroup
 
 theorem frobenius_nnNorm_one [DecidableEq n] [SeminormedAddCommGroup α] [One α] :
-    ‖(1 : Matrix n n α)‖₊ = .sqrt (Fintype.card n) * ‖(1 : α)‖₊ := by
+    ‖(1 : Matrix n n α)‖₊ = .sqrt (Fintype.card n) * ‖(1 : α)‖₊ :=
   calc
     ‖(diagonal 1 : Matrix n n α)‖₊
     _ = ‖toLp 2 (Function.const _ 1)‖₊ := frobenius_nnNorm_diagonal _

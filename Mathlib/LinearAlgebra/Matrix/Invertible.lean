@@ -26,8 +26,6 @@ in `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`.
 
 @[expose] public section
 
-open scoped Matrix
-
 variable {m n : Type*} {α : Type*}
 variable [Fintype n] [DecidableEq n]
 
@@ -81,7 +79,7 @@ protected theorem mul_right_eq_iff_eq_mul_invOf
   rw [eq_comm, ← Matrix.mul_invOf_eq_iff_eq_mul_right, eq_comm]
 
 section ConjTranspose
-variable [StarRing α] (A : Matrix n n α)
+variable [Star α] [StarRing α] (A : Matrix n n α)
 
 /-- The conjugate transpose of an invertible matrix is invertible. -/
 instance invertibleConjTranspose [Invertible A] : Invertible Aᴴ := Invertible.star _
@@ -147,7 +145,7 @@ variable [Fintype m] [DecidableEq m] [Ring α]
 -- No spaces around multiplication signs for better clarity
 set_option linter.style.whitespace false in
 lemma add_mul_mul_invOf_mul_eq_one :
-    (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A) = 1 := by
+    (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A) = 1 :=
   calc
     (A + U*C*V)*(⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)
     _ = A*⅟A - A*⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A + U*C*V*⅟A - U*C*V*⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A := by
@@ -168,7 +166,7 @@ lemma add_mul_mul_invOf_mul_eq_one :
 set_option linter.style.whitespace false in
 /-- Like `add_mul_mul_invOf_mul_eq_one`, but with multiplication reversed. -/
 lemma add_mul_mul_invOf_mul_eq_one' :
-    (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V) = 1 := by
+    (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V) = 1 :=
   calc
     (⅟A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A)*(A + U*C*V)
     _ = ⅟A*A - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A*A + ⅟A*U*C*V - ⅟A*U*⅟(⅟C + V*⅟A*U)*V*⅟A*U*C*V := by

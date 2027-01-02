@@ -64,13 +64,11 @@ then an `InnerProductSpace` over `ℂ`.
 
 @[expose] public section
 
-open scoped ComplexOrder RightActions
-
 /-- A _Hilbert C⋆-module_ is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
-class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
-    [Module ℂ A] [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
+class CStarModule (A E : Type*) [NonUnitalSemiring A] [Star A] [StarRing A] [Module ℂ A]
+    [AddCommGroup E] [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E]
     extends Inner A E where
   inner_add_right {x} {y} {z} : inner x (y + z) = inner x y + inner x z
   inner_self_nonneg {x} : 0 ≤ inner x x
@@ -87,7 +85,7 @@ namespace CStarModule
 
 section general
 
-variable {A E : Type*} [NonUnitalRing A] [StarRing A] [AddCommGroup E] [Module ℂ A]
+variable {A E : Type*} [NonUnitalRing A] [Star A] [StarRing A] [AddCommGroup E] [Module ℂ A]
   [Module ℂ E] [PartialOrder A] [SMul A E] [Norm A] [Norm E] [CStarModule A E]
 
 local notation "⟪" x ", " y "⟫" => inner A x y
@@ -243,13 +241,13 @@ lemma norm_inner_le {x y : E} : ‖⟪x, y⟫‖ ≤ ‖x‖ * ‖y‖ := by
     _ = ‖x‖ ^ 2 * ‖y‖ ^ 2 := by
                 simp [norm_eq_sqrt_norm_inner_self (A := A)]
     _ = (‖x‖ * ‖y‖) ^ 2 := by simp [mul_pow]
-  refine (pow_le_pow_iff_left₀ (norm_nonneg ⟪x, y⟫_A) ?_ (by simp)).mp this
+  refine (pow_le_pow_iff_left₀ (by positivity) ?_ (by simp)).mp this
   exact mul_nonneg (CStarModule.norm_nonneg A) (CStarModule.norm_nonneg A)
 
 include A in
 variable (A) in
 protected lemma norm_triangle (x y : E) : ‖x + y‖ ≤ ‖x‖ + ‖y‖ := by
-  have h : ‖x + y‖ ^ 2 ≤ (‖x‖ + ‖y‖) ^ 2 := by
+  have h : ‖x + y‖ ^ 2 ≤ (‖x‖ + ‖y‖) ^ 2 :=
     calc _ ≤ ‖⟪x, x⟫ + ⟪y, x⟫‖ + ‖⟪x, y⟫‖ + ‖⟪y, y⟫‖ := by
           simp only [norm_eq_sqrt_norm_inner_self (A := A), inner_add_right, inner_add_left,
             ← add_assoc, norm_nonneg, Real.sq_sqrt]

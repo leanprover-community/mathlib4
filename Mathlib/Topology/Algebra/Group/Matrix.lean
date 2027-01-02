@@ -23,7 +23,7 @@ topological ring `R`.
 
 public section
 
-open Matrix Topology
+open Topology
 
 variable {n R S : Type*} [Fintype n] [DecidableEq n]
   [CommRing R] [TopologicalSpace R] [CommRing S] [TopologicalSpace S] {f : R →+* S}
@@ -206,12 +206,12 @@ end Matrix.SpecialLinearGroup
 -/
 namespace Matrix
 
-lemma isClosed_specialUnitaryGroup [StarRing R] [ContinuousStar R] [IsTopologicalRing R]
+lemma isClosed_specialUnitaryGroup [Star R] [StarRing R] [ContinuousStar R] [IsTopologicalRing R]
     [T1Space R] : IsClosed (specialUnitaryGroup n R : Set (Matrix n n R)) :=
   isClosed_unitary.inter (isClosed_singleton.preimage continuous_id.matrix_det)
 
-instance [StarRing R] [ContinuousStar R] [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
-    CompactSpace (specialUnitaryGroup n R) :=
+instance [Star R] [StarRing R] [ContinuousStar R] [IsTopologicalRing R] [T1Space R]
+    [CompactSpace R] : CompactSpace (specialUnitaryGroup n R) :=
   isCompact_iff_compactSpace.mp isClosed_specialUnitaryGroup.isCompact
 
 end Matrix

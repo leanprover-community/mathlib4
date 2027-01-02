@@ -24,8 +24,6 @@ public section
 
 open MeasureTheory ProbabilityTheory
 
-open scoped ENNReal
-
 variable {X Y Z T : Type*} {mX : MeasurableSpace X} {mY : MeasurableSpace Y}
   {mZ : MeasurableSpace Z} {mT : MeasurableSpace T}
   {κ : Kernel X Y} {η : Kernel Z T}

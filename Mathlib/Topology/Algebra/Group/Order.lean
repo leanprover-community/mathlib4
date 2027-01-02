@@ -18,7 +18,8 @@ ordered topological groups.
 
 public section
 
-open Filter Topology Pointwise
+open Filter
+open scoped Topology Pointwise
 
 variable {H : Type*}
 

@@ -18,7 +18,7 @@ public section
 
 namespace Complex
 
-open Set Filter
+open Filter
 
 open scoped Real
 

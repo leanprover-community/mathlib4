@@ -59,7 +59,7 @@ variable {L : Language.{u, v}} {L' : Language}
 variable {M : Type w} {N P : Type*} [L.Structure M] [L.Structure N] [L.Structure P]
 variable {α : Type u'} {β : Type v'} {γ : Type*}
 
-open FirstOrder Cardinal
+open Cardinal
 
 open Structure Fin
 
@@ -956,7 +956,7 @@ theorem realize_exClosure_of_realize_equivSentence [DecidableEq α] [L[[α]].Str
 theorem exists_realize_equivSentence_iff_realize_exClosure
     [DecidableEq α] [Nonempty M] {φ : L.Formula α} :
     (∃ v : α → M,
-      letI := (constantsOn.structure v);
+      letI := (constantsOn.structure v)
       (Formula.equivSentence φ).Realize M) ↔ (φ.exClosure.Realize M) := by
   constructor
   · rintro ⟨v, hv⟩

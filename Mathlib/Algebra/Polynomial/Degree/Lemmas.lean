@@ -17,13 +17,13 @@ Some of the main results include
 
 public section
 
-open AddMonoidAlgebra Finset Polynomial
+open AddMonoidAlgebra
 
 namespace Polynomial
 
 universe u v w
 
-variable {R : Type u} {S : Type v} {ι : Type w} {a b : R} {m n : ℕ}
+variable {R : Type u} {S : Type v} {a : R} {m n : ℕ}
 
 section Semiring
 
@@ -38,7 +38,7 @@ theorem natDegree_comp_le : natDegree (p.comp q) ≤ natDegree p * natDegree q :
     WithBot.coe_le_coe.1 <|
       calc
         ↑(natDegree (p.comp q)) = degree (p.comp q) := (degree_eq_natDegree h0).symm
-        _ = _ := congr(degree $comp_eq_sum_left)
+        _ = _ := congr(degree $comp_eq_sum_coeff_left)
         _ ≤ _ := degree_sum_le _ _
         _ ≤ _ :=
           Finset.sup_le fun n hn =>

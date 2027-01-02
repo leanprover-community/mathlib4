@@ -59,7 +59,7 @@ open Function Module Set Submodule
 
 universe u' u
 
-variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*} {s : Set ι}
+variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*}
 variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
@@ -67,9 +67,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` is injective. -/
@@ -145,8 +142,6 @@ theorem LinearMap.iSupIndep_map (f : M →ₗ[R] M') (inj : Injective f) {m : ι
   simp_rw [← Submodule.map_iSup] at hx
   have ⟨y, hy, eq⟩ := hx
   simpa [← inj eq]
-
-variable (hv : LinearIndependent R v)
 
 /-- See also `iSupIndep_iff_linearIndependent_of_ne_zero`. -/
 theorem LinearIndependent.iSupIndep_span_singleton (hv : LinearIndependent R v) :
@@ -225,8 +220,8 @@ end Semiring
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 /-- A finite family of vectors `v i` is linear independent iff the linear map that sends
 `c : ι → R` to `∑ i, c i • v i` has the trivial kernel. -/
@@ -384,8 +379,8 @@ end Module
 section Module
 
 variable {v : ι → M}
-variable [Ring R] [AddCommGroup M] [AddCommGroup M']
-variable [Module R M] [Module R M']
+variable [Ring R] [AddCommGroup M]
+variable [Module R M]
 
 theorem linearIndepOn_id_iUnion_finite {f : ι → Set M} (hl : ∀ i, LinearIndepOn R id (f i))
     (hd : ∀ i, ∀ t : Set ι, t.Finite → i ∉ t → Disjoint (span R (f i)) (⨆ i ∈ t, span R (f i))) :
@@ -428,13 +423,11 @@ theorem linearIndependent_iUnion_finite {η : Type*} {ιs : η → Type*} {f : �
   rw [range_sigma_eq_iUnion_range]
   apply linearIndepOn_id_iUnion_finite (fun j => (hindep j).linearIndepOn_id) hd
 
-open LinearMap
-
 @[stacks 0CKM]
 lemma linearIndependent_algHom_toLinearMap
     (K M L) [CommSemiring K] [Semiring M] [Algebra K M] [CommRing L] [IsDomain L] [Algebra K L] :
     LinearIndependent L (AlgHom.toLinearMap : (M →ₐ[K] L) → M →ₗ[K] L) := by
-  apply LinearIndependent.of_comp (LinearMap.ltoFun K M L L)
+  apply LinearIndependent.of_comp (FunLike.coeLinearMap L (M →ₗ[K] L))
   exact (linearIndependent_monoidHom M L).comp
     (RingHom.toMonoidHom ∘ AlgHom.toRingHom)
     (fun _ _ e ↦ AlgHom.ext (DFunLike.congr_fun e :))
@@ -556,9 +549,9 @@ lemma LinearIndependent.update [DecidableEq ι] [CommRing R] [AddCommGroup M] [M
   intros l' hl'
   apply_fun (r • ·) at hl'
   simp_rw [Pi.update_eq_sub_add_single, ← bilinearCombination_apply _ (S := R), map_add, map_sub,
-    bilinearCombination_apply, LinearMap.add_apply, LinearMap.sub_apply,
-    linearCombination_single_index, smul_add, smul_sub, smul_zero, smul_comm r (l' i) m,
-    hg, ← LinearMap.map_smul, smul_smul, ← linearCombination_single, ← map_sub, ← map_add] at hl'
+    bilinearCombination_apply, add_apply, sub_apply, linearCombination_single_index, smul_add,
+    smul_sub, smul_zero, smul_comm r (l' i) m, hg, ← LinearMap.map_smul, smul_smul,
+    ← linearCombination_single, ← map_sub, ← map_add] at hl'
   replace hl' : ∀ j, (r * l' j - (single i (r * l' i)) j) + l' i * l j = 0 :=
     fun j ↦ congr($(hf _ hl') j)
   grind [mem_nonZeroDivisors_iff]
@@ -573,8 +566,6 @@ section Module
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 variable {v : ι → V} {s t : Set V} {x y : V}
-
-open Submodule
 
 /- TODO: some of the following proofs can generalized with a zero_ne_one predicate type class
 (instead of a data containing type class) -/
@@ -924,9 +915,9 @@ lemma LinearMap.BilinForm.exists_pos_and_pos_apply_sum_smul {R M ι : Type*} [Fi
   have hx : x = X + ∑ k, min (c k) 0 • v k := by
     simp only [x, X, ← Finset.sum_add_distrib, ← add_smul, max_add_min, add_zero]
   have : 0 < B x X := by
-    rw [hx, map_add, LinearMap.add_apply]
+    rw [hx, map_add, add_apply]
     refine add_pos_of_pos_of_nonneg (hB X hX) ?_
-    simp only [X, map_sum, map_smul, LinearMap.sum_apply, smul_eq_mul, Finset.mul_sum]
+    simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, Finset.mul_sum, X]
     refine Finset.sum_nonneg fun k _ ↦ Finset.sum_nonneg fun l _ ↦ ?_
     rcases eq_or_ne l k with rfl | hkl
     · simp [← mul_assoc]

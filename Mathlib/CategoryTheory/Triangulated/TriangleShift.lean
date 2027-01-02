@@ -28,7 +28,7 @@ universe v u
 
 namespace CategoryTheory
 
-open Category Preadditive
+open Category
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] [HasShift C ℤ]
   [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]

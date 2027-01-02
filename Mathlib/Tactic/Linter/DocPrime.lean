@@ -23,7 +23,7 @@ is possible.
 
 meta section
 
-open Lean Elab Linter
+open Lean Linter
 
 namespace Mathlib.Linter
 

@@ -68,7 +68,7 @@ theorem gelfandRadius_nonneg (a : A) : 0 ≤ gelfandRadius a :=
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 /-- The `positivity` extension which identifies expressions of the form `gelfandRadius a`. -/
 @[positivity gelfandRadius _]
 meta def evalGelfandRadius : PositivityExt where eval {u α} _ pα? e :=
@@ -168,7 +168,7 @@ theorem gelfandRadius_eq_of_norm_pow_eq {a : A} {b : B} (h : ∀ n, ‖a ^ n‖ 
     (gelfandRadius_le_of_norm_pow_le 1 (by simp [h]))
 
 @[simp]
-theorem gelfandRadius_star [StarRing A] [NormedStarGroup A] (a : A) :
+theorem gelfandRadius_star [Star A] [StarRing A] [NormedStarGroup A] (a : A) :
     gelfandRadius (star a) = gelfandRadius a :=
   gelfandRadius_eq_of_norm_pow_eq <| by simp [← star_pow]
 

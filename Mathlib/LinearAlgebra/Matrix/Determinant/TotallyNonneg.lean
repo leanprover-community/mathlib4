@@ -41,7 +41,7 @@ public section
 namespace Matrix
 
 variable {ι κ R : Type*} [PartialOrder ι] [PartialOrder κ] [CommRing R] [PartialOrder R]
-  {M : Matrix ι ι R} {i j : ι} {f g : κ → ι}
+  {M : Matrix ι ι R} {f g : κ → ι}
 
 /-- A matrix is totally nonnegative if all its finite minors have nonnegative determinant. -/
 @[expose]
@@ -65,11 +65,11 @@ protected lemma IsTotallyNonneg.transpose (hM : M.IsTotallyNonneg) :
 @[simp] theorem isTotallyNonneg_transpose_iff :
     Mᵀ.IsTotallyNonneg ↔ M.IsTotallyNonneg := ⟨(·.transpose), (·.transpose)⟩
 
-protected lemma IsTotallyNonneg.conjTranspose [StarRing R] [StarOrderedRing R]
+protected lemma IsTotallyNonneg.conjTranspose [Star R] [StarRing R] [StarOrderedRing R]
     (hM : M.IsTotallyNonneg) : Mᴴ.IsTotallyNonneg := fun _ _ _ hrows hcols ↦ by
   simp [← conjTranspose_submatrix, hM hcols hrows]
 
-@[simp] theorem isTotallyNonneg_conjTranspose_iff [StarRing R] [StarOrderedRing R] :
+@[simp] theorem isTotallyNonneg_conjTranspose_iff [Star R] [StarRing R] [StarOrderedRing R] :
     Mᴴ.IsTotallyNonneg ↔ M.IsTotallyNonneg := ⟨(by simpa using ·.conjTranspose), (·.conjTranspose)⟩
 
 variable [IsOrderedRing R]

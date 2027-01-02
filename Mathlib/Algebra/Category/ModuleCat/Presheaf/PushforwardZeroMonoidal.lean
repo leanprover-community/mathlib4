@@ -20,7 +20,7 @@ public section
 
 universe v u
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory
 
 namespace PresheafOfModules
 

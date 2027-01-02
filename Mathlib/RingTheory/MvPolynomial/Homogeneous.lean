@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Homogeneous polynomials
@@ -42,6 +43,7 @@ open Finsupp
 
 /-- A multivariate polynomial `φ` is homogeneous of degree `n`
 if all monomials occurring in `φ` have degree `n`. -/
+@[wikidata Q1474074]
 def IsHomogeneous [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :=
   IsWeightedHomogeneous 1 φ n
 
@@ -409,7 +411,8 @@ lemma exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux
     simp only [map_zero]
     rw [← Nat.sub_ne_zero_iff_lt] at hi
     exact hi.symm
-  simp_rw [eval_eq_eval_mv_eval, eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
+  simp_rw [eval_eq_eval_mv_eval, eval_one_map, Polynomial.eval_eq_sum_range'
+    (degree_le_natDegree.trans_lt <| mod_cast hdeg),
     eval_zero, one_pow, mul_one, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero aux, zero_add]
   contrapose hFn
   ext d
@@ -431,7 +434,8 @@ section IsDomain
 -- In this section we shadow the semiring `R` with a domain `R`.
 variable {R σ : Type*} [CommRing R] [IsDomain R] {F G : MvPolynomial σ R} {n : ℕ}
 
-open Cardinal Polynomial
+open Polynomial
+open scoped Cardinal
 
 private
 lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial (Fin N) R} {n : ℕ}
@@ -525,8 +529,6 @@ end IsHomogeneous
 
 noncomputable section
 
-open Finset
-
 /-- `homogeneousComponent n φ` is the part of `φ` that is homogeneous of degree `n`.
 See `sum_homogeneousComponent` for the statement that `φ` is equal to the sum
 of all its homogeneous components. -/
@@ -535,7 +537,7 @@ def homogeneousComponent (n : ℕ) : MvPolynomial σ R →ₗ[R] MvPolynomial σ
 
 section HomogeneousComponent
 
-open Finset Finsupp
+open Finset
 
 variable (n : ℕ) (φ : MvPolynomial σ R)
 

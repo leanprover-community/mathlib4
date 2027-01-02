@@ -34,8 +34,6 @@ two processes `martingalePart f ℱ μ` and `predictablePart f ℱ μ`.
 
 open Filter
 
-open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
-
 namespace MeasureTheory
 
 variable {Ω E : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup E]

@@ -231,3 +231,64 @@ $
 signs.
 -/
 example : Nat := 0
+
+-- Check that the `docString` linter also inspects docstrings that are parsed as Verso.
+section Verso
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/--
+warning: warning: this doc-string is empty
+
+Note: This linter can be disabled with `set_option linter.style.docString.empty false`
+-/
+#guard_msgs in
+/-- -/
+example : Nat := 0
+
+/--
+warning: error: doc-strings should start with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/--Missing space, *bold* -/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should end with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- Missing ending space, `code`-/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should not end with a comma
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- Ending in a comma, -/
+example : Nat := 1
+
+/--
+warning: error: doc-strings should start with a single space or newline
+
+Note: This linter can be disabled with `set_option linter.style.docString false`
+-/
+#guard_msgs in
+/-- The structure `Y`. -/
+structure Y where
+  /--  A field of `Y`.
+  -/
+  x : Unit
+  /--
+  A field of `Y`
+  spanning multiple lines.
+  -/
+  y : Unit
+
+end Verso

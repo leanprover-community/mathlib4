@@ -31,11 +31,9 @@ inner product space, Hilbert space, norm
 
 noncomputable section
 
-open RCLike Real Filter Topology Finsupp
+open RCLike Real
 
 open scoped ComplexConjugate
-
-open LinearMap (BilinForm)
 
 variable {𝕜 E F : Type*} [RCLike 𝕜]
 
@@ -81,7 +79,7 @@ theorem inner_re_symm (x y : E) : re ⟪x, y⟫ = re ⟪y, x⟫ := by rw [← in
 theorem inner_im_symm (x y : E) : im ⟪x, y⟫ = -im ⟪y, x⟫ := by rw [← inner_conj_symm, conj_im]
 
 section Algebra
-variable {𝕝 : Type*} [CommSemiring 𝕝] [StarRing 𝕝] [Algebra 𝕝 𝕜] [Module 𝕝 E]
+variable {𝕝 : Type*} [CommSemiring 𝕝] [Star 𝕝] [StarRing 𝕝] [Algebra 𝕝 𝕜] [Module 𝕝 E]
   [IsScalarTower 𝕝 𝕜 E] [StarModule 𝕝 𝕜]
 
 /-- See `inner_smul_left` for the common special when `𝕜 = 𝕝`. -/
@@ -672,7 +670,6 @@ open scoped InnerProductSpace
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-variable {ι : Type*}
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 

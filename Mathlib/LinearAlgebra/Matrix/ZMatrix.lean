@@ -49,7 +49,7 @@ public lemma sum_le_apply_of_mem {s : Finset ι} {k l : ι} (hk : k ∉ s) (hl :
     fun j hj _ ↦ hA k j (ne_of_mem_of_not_mem hj hk).symm
 
 open Finset in
-public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [TrivialStar R]
+public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [Star R] [StarRing R] [TrivialStar R]
     {d u : ι → R} (hd : ∀ i, 0 < d i) (hsymm : (diagonal d * A).IsSymm) (hu : ∀ i, 0 < u i)
     (hAu : ∀ i, 0 < (A *ᵥ u) i) :
     (diagonal d * A).PosDef := by
@@ -82,7 +82,7 @@ public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [Tr
       ⟨i, mem_univ i, mul_pos (hr' i) <| by positivity⟩
   linarith
 
-public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [StarRing R]
+public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [Star R] [StarRing R]
     [TrivialStar R] {u : ι → R} (h : A.IsPosSymmetrizable) (hu : ∀ i, 0 < u i)
     (hAu : ∀ i, 0 < (A *ᵥ u) i) :
     ∃ d, (∀ i, 0 < d i) ∧ (diagonal d * A).PosDef := by
@@ -93,8 +93,8 @@ end
 
 open Module.End
 
-variable [DecidableEq ι] [StarRing R] [TrivialStar R]
-  (d : ι → R) (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
+variable [DecidableEq ι] [Star R] [TrivialStar R] (d : ι → R)
+  (hA : (diagonal d * A).PosDef) (hD : ∀ i, 0 < d i)
 
 include hA hD
 
@@ -110,7 +110,7 @@ It is important because it applies to Cartan matrices, and shows that all (real)
 be strictly less than 4 (a fact which is necessary in the proof of
 `RootPairing.GeckConstruction.instIsIrreducible`).
 -/
-public lemma lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen
+public lemma lt_two_mul_of_mul_diagonal_posDef_of_for_le_of_hasEigen [StarRing R]
     (μ ρ : R) (hμ : ∀ i j, A i j ≤ if i = j then μ else 0) (hρ : HasEigenvalue A.mulVecLin ρ) :
     ρ < 2 * μ := by
   by_contra! contra

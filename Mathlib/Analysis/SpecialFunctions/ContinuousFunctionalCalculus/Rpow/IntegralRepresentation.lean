@@ -48,14 +48,14 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## References
 
-* {cite "carlen2010"}[E. A. Carlen,
-  _Trace inequalities and quantum entropies: An introductory course_] (see Lemma 2.8)
+* {cite "carlen2010"}[E. A. Carlen, _Trace inequalities and quantum entropies: An introductory
+  course_], Lemma 2.8
 -/
 
 @[expose] public section
 
 open MeasureTheory Set Filter
-open scoped NNReal Topology
+open scoped NNReal
 
 namespace Real
 
@@ -514,8 +514,8 @@ open Real
 
 section NonUnitalCFC
 
-variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A] [SMulCommClass ℝ A A]
-  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
+variable {A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma cfcₙ_rpowIntegrand₀₁_eq_cfcₙ_rpowIntegrand₀₁_one {p t : ℝ} (hp : p ∈ Ioo 0 1) (ht : 0 < t)
@@ -636,7 +636,7 @@ end NonUnitalCFC
 
 section UnitalCFC
 
-variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
+variable {A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
   [StarOrderedRing A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable (A) in

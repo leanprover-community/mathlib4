@@ -62,7 +62,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Category HomotopicalAlgebra Limits SmallObject
+open Category HomotopicalAlgebra Limits
 
 variable {C : Type u} [Category.{v} C] (I : MorphismProperty C)
 

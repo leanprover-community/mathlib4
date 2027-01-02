@@ -57,7 +57,7 @@ namespace IsLocalRing
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing S] [IsLocalRing R] [Module.Finite R S] [FaithfulSMul R S]
 
-open Polynomial IsLocalRing Algebra
+open Polynomial Algebra
 
 /-- When `β` generates `S` over `R`, the residue `β₀ = β mod m_S`
 generates `S/m_S` over `R/m_R`. -/

@@ -28,11 +28,12 @@ universe u v w
 
 variable {F : Type*} {X : Type u} {β : Type v} {γ : Type w} [TopologicalSpace X]
 
-open BoundedContinuousFunction Bornology
+open Bornology
+open scoped BoundedContinuousFunction
 
 open scoped Topology
 
-open Filter Metric
+open Filter
 
 /--
 `C₀(X, β)` is the type of continuous functions `X → β` which vanish at infinity from a
@@ -243,7 +244,7 @@ theorem smul_apply [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSM
 
 section AddMonoid
 
-variable [AddMonoid β] [ContinuousAdd β] (f g : C₀(X, β))
+variable [AddMonoid β] [ContinuousAdd β]
 
 instance instAddMonoid : AddMonoid C₀(X, β) := fast_instance% FunLike.addMonoid
 
@@ -404,8 +405,6 @@ theorem toBCF_injective : Function.Injective (toBCF : C₀(X, β) → X →ᵇ �
 
 end
 
-variable {f g : C₀(X, β)}
-
 /-- The type of continuous functions vanishing at infinity, with the uniform distance induced by the
 inclusion `ZeroAtInftyContinuousMap.toBCF`, is a pseudo-metric space. -/
 noncomputable instance instPseudoMetricSpace : PseudoMetricSpace C₀(X, β) := fast_instance%
@@ -530,7 +529,7 @@ The `StarAddMonoid` and `NormedStarGroup` classes on `C₀(X, β)` are inherited
 counterparts on `X →ᵇ β`. Ultimately, when `β` is a C⋆-ring, then so is `C₀(X, β)`.
 -/
 
-variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
+variable [TopologicalSpace β] [AddMonoid β] [Star β] [StarAddMonoid β] [ContinuousStar β]
 
 instance instStar : Star C₀(X, β) where
   star f :=
@@ -554,7 +553,7 @@ end Star
 
 section NormedStar
 
-variable [NormedAddCommGroup β] [StarAddMonoid β] [NormedStarGroup β]
+variable [NormedAddCommGroup β] [Star β] [StarAddMonoid β] [NormedStarGroup β]
 
 instance instNormedStarGroup : NormedStarGroup C₀(X, β) where
   norm_star_le f := (norm_star f.toBCF :).le
@@ -563,7 +562,7 @@ end NormedStar
 
 section StarModule
 
-variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [StarAddMonoid β] [TopologicalSpace β]
+variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [Star β] [StarAddMonoid β] [TopologicalSpace β]
   [ContinuousStar β] [SMulWithZero 𝕜 β] [ContinuousConstSMul 𝕜 β] [StarModule 𝕜 β]
 
 instance instStarModule : StarModule 𝕜 C₀(X, β) where
@@ -573,7 +572,7 @@ end StarModule
 
 section StarRing
 
-variable [NonUnitalSemiring β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
+variable [NonUnitalSemiring β] [Star β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
   [IsTopologicalSemiring β]
 
 instance instStarRing : StarRing C₀(X, β) :=
@@ -584,7 +583,8 @@ end StarRing
 
 section CStarRing
 
-instance instCStarRing [NonUnitalNormedRing β] [StarRing β] [CStarRing β] : CStarRing C₀(X, β) where
+instance instCStarRing [NonUnitalNormedRing β] [Star β] [StarRing β] [CStarRing β] :
+    CStarRing C₀(X, β) where
   norm_mul_self_le f := CStarRing.norm_mul_self_le (x := f.toBCF)
 
 end CStarRing

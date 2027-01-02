@@ -53,10 +53,10 @@ distributions, test function
 
 @[expose] public section
 
-open Function Set TopologicalSpace UniformSpace
-open scoped BoundedContinuousFunction NNReal Topology ContDiff
+open Set TopologicalSpace
+open scoped BoundedContinuousFunction ContDiff
 
-variable {𝕜 𝕂 : Type*} [NontriviallyNormedField 𝕜]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω Ω₁ Ω₂ : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedSpace 𝕜 F']
@@ -242,8 +242,6 @@ instance {R S} [Semiring R] [Semiring S] [Module R F] [Module S F] [SMulCommClas
     IsScalarTower R S 𝓓^{n}(Ω, F) := FunLike.isScalarTower
 
 end Module
-
-open ContDiffMapSupportedIn
 
 /-- The natural inclusion `𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)` when `K ⊆ Ω`. -/
 @[simps -fullyApplied]
@@ -767,8 +765,6 @@ variable {F₁ F₂ F₃ : Type*} [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] [NormedSpace ℝ F₃]
 
 section bilin
-
-open ContinuousLinearMap Finset
 
 /-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function. -/
