@@ -484,6 +484,13 @@ theorem second_derivative_symmetric [IsRCLikeNormedField 𝕜]
     (hf : ∀ y, HasFDerivAt f (f' y) y) (hx : HasFDerivAt f' f'' x) (v w : E) : f'' v w = f'' w v :=
   second_derivative_symmetric_of_eventually (Filter.Eventually.of_forall hf) hx v w
 
+/-- Over `ℝ` or `ℂ`, if a function is differentiable around `x` and its derivative is
+differentiable at `x`, then its second derivative at `x` is symmetric. -/
+theorem isSymmSndFDerivAt_of_eventually_differentiableAt [IsRCLikeNormedField 𝕜]
+    (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 f y) (hx : DifferentiableAt 𝕜 (fderiv 𝕜 f) x) :
+    IsSymmSndFDerivAt 𝕜 f x :=
+  second_derivative_symmetric_of_eventually (hf.mono fun _ hy ↦ hy.hasFDerivAt) hx.hasFDerivAt
+
 open scoped Classical in
 variable (𝕜) in
 /-- `minSmoothness 𝕜 n` is the minimal smoothness exponent larger than or equal to `n` for which
