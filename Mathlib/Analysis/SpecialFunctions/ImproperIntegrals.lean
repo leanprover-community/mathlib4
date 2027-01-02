@@ -309,6 +309,20 @@ theorem integral_univ_inv_one_add_mul_sq (b : ℝ) :
   rw [Measure.integral_comp_mul_left (fun x ↦ (1 + x ^ 2)⁻¹) b, integral_univ_inv_one_add_sq]
   simp [div_eq_inv_mul]
 
+/-- For `0 < a` and every real `b`, `∫ u in Ioi a, b / (u² + b²) = arctan (b / a)`. -/
+theorem integral_Ioi_div_sq_add_sq {a : ℝ} (ha : 0 < a) (b : ℝ) :
+    ∫ u in Ioi a, b / (u ^ 2 + b ^ 2) = arctan (b / a) := by
+  wlog hb : 0 < b generalizing b
+  · rcases (not_lt.1 hb).eq_or_lt with rfl | hb
+    · simp
+    simpa [neg_div, MeasureTheory.integral_neg] using this (-b) (by linarith)
+  have h := integral_comp_mul_left_Ioi (fun u ↦ b / (u ^ 2 + b ^ 2)) (a / b) hb
+  have hg (x : ℝ) : b / ((b * x) ^ 2 + b ^ 2) = b⁻¹ * (1 + x ^ 2)⁻¹ := by field_simp; ring
+  simp only [hg, MeasureTheory.integral_const_mul, integral_Ioi_inv_one_add_sq, smul_eq_mul,
+    mul_div_cancel₀ _ hb.ne'] at h
+  rw [← inv_div, arctan_inv_of_pos (div_pos ha hb)]
+  grind [inv_mul_cancel₀ hb.ne']
+
 theorem integrableOn_Ioi_zero_inv_mul_one_add_log_sq {b : ℝ} (hb : b ≠ 0) :
     IntegrableOn (fun t ↦ (t * (1 + (b * log t) ^ 2))⁻¹) (Ioi 0) := by
   have : (fun t ↦ (t * (1 + (b * log t) ^ 2))⁻¹) = fun t ↦ t⁻¹ • (1 + (b * log t) ^ 2)⁻¹ := by
