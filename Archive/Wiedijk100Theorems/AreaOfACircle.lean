@@ -10,6 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
 /-!
 # Freek № 9: The Area of a Circle
 
@@ -42,6 +44,9 @@ continues to develop, it should eventually become possible to redefine `disc` an
 to the n-ball.
 -/
 
+deprecated_module "These results exist in greater generality within \
+`MeasureTheory.Measure.Lebesgue.VolumeOfBalls" (since := "2026-12-30")
+
 @[expose] public section
 
 open Set Real MeasureTheory intervalIntegral
@@ -56,6 +61,7 @@ namespace Theorems100
   intentionally because `dist` in `ℝ × ℝ` is defined as the uniform norm, making the `Metric.ball`
   in `ℝ × ℝ` a square, not a disc.
   See the module docstring for an explanation of why we don't define the disc in Euclidean space. -/
+@[deprecated "deprecated module" (since := "2026-12-30")]
 def disc (r : ℝ) :=
   {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < r ^ 2}
 
@@ -63,6 +69,7 @@ variable (r : ℝ≥0)
 
 /-- A disc of radius `r` can be represented as the region between the two curves
   `fun x => - sqrt (r ^ 2 - x ^ 2)` and `fun x => sqrt (r ^ 2 - x ^ 2)`. -/
+@[deprecated "deprecated module" (since := "2026-12-30")]
 theorem disc_eq_regionBetween :
     disc r =
       regionBetween
@@ -78,10 +85,12 @@ theorem disc_eq_regionBetween :
     exact sq_lt.mpr h.2
 
 /-- The disc is a `MeasurableSet`. -/
+@[deprecated "deprecated module" (since := "2026-12-30")]
 theorem measurableSet_disc : MeasurableSet (disc r) := by
   apply measurableSet_lt <;> fun_prop
 
 /-- *Area of a Circle*: The area of a disc with radius `r` is `π * r ^ 2`. -/
+@[deprecated "deprecated module" (since := "2026-12-30")]
 theorem area_disc : volume (disc r) = NNReal.pi * r ^ 2 := by
   let f x := sqrt (r ^ 2 - x ^ 2)
   let F x := (r : ℝ) ^ 2 * arcsin (r⁻¹ * x) + x * sqrt (r ^ 2 - x ^ 2)
