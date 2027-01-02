@@ -35,10 +35,10 @@ the set of germs of `s` at points `x ∈ U` is an open set in the etale space.
   Then the projection from the etale space of `F` to the base is a covering map.
 -/
 
-public section
+@[expose] public section
 
 open Function Set CategoryTheory TopologicalSpace Opposite Filter
-open scoped Topology
+open scoped Topology AlgebraicGeometry
 
 namespace TopCat.Presheaf
 
@@ -59,7 +59,7 @@ instance (F : Presheaf C X) : TopologicalSpace F.EtaleSpace :=
   .generateFrom
     {{g | ∃ h, g.germ = F.germ U g.base h f} | (U : Opens X) (f : ToType (F.obj <| op U))}
 
-variable {F : Presheaf C X}
+variable {F G : Presheaf C X}
 
 /-- If `s` is a section of a presheaf `F` over `U` with germ at `g.base` equal to `g.germ`,
 then a neighborhood of `g` consists of germs of `s` at points `x ∈ U`. -/
@@ -70,6 +70,28 @@ protected theorem eventually_nhds (g : EtaleSpace F) {U : Opens X} (h : g.base �
   refine mem_iInf_of_mem _ <| mem_iInf_of_mem ?_ <| mem_iInf_of_mem U <| mem_iInf_of_mem s <|
     mem_iInf_of_mem rfl <| mem_principal_self _
   simp [*]
+
+/-- A morphism of presheaves induces a map between their etale spaces. -/
+@[simps]
+protected noncomputable def map (η : F ⟶ G) (s : EtaleSpace F) : EtaleSpace G where
+  base := s.base
+  germ := (stalkFunctor C s.base).map η s.germ
+
+@[simp]
+theorem map_mk (η : F ⟶ G) (x : X) (g : ToType (F.stalk x)) :
+    EtaleSpace.map η ⟨x, g⟩ = ⟨x, (stalkFunctor C x).map η g⟩ :=
+  rfl
+
+@[simp]
+theorem map_id : EtaleSpace.map (𝟙 F) = id := by
+  ext ⟨x, g⟩
+  simp
+
+@[simp]
+theorem map_comp {F G H : Presheaf C X} (η : F ⟶ G) (θ : G ⟶ H) :
+    EtaleSpace.map (η ≫ θ) = EtaleSpace.map θ ∘ EtaleSpace.map η := by
+  ext ⟨x, g⟩
+  simp
 
 variable [Limits.PreservesFilteredColimits (forget C)]
 
@@ -93,6 +115,26 @@ theorem exists_section_of_tendsto {α : Type*} {l : Filter α} {g : α → F.Eta
   use U, hU, s
   exact h.eventually <| g₀.eventually_nhds hU s hs
 
+@[fun_prop]
+theorem continuous_map (η : F ⟶ G) : Continuous (EtaleSpace.map η) := by
+  simp only [continuous_iff_continuousAt, ContinuousAt, nhds_generateFrom (α := G.EtaleSpace),
+    tendsto_iInf, mem_ofPred_eq, tendsto_principal]
+  rintro ⟨x, g⟩ - ⟨hg, U, sG, rfl⟩
+  simp only [map_mk, mem_ofPred_eq] at hg
+  rcases hg with ⟨hxU, hg⟩
+  rcases F.exists_germ_eq g with ⟨V, hxV, sF, rfl⟩
+  rw [stalkFunctor_map_germ_apply] at hg
+  -- `sG` and the image of `sF` agree on a neighborhood `W` of `x`
+  obtain ⟨W, hxW, iWV, iWU, hW⟩ := G.germ_eq x hxV hxU _ _ hg
+  filter_upwards [EtaleSpace.eventually_nhds _ hxW (F.map iWV.op sF)
+    (F.germ_res_apply iWV x hxW sF)]
+  rintro ⟨y, g⟩ ⟨hyW, hg⟩
+  replace hg : g = F.germ W y hyW (F.map iWV.op sF) := hg
+  have key : (stalkFunctor C y).map η g = G.germ U y (iWU.le hyW) sG := by
+    rw [hg, F.germ_res_apply, stalkFunctor_map_germ_apply, ← G.germ_res_apply iWV y hyW, hW,
+      G.germ_res_apply]
+  exact ⟨iWU.le hyW, key⟩
+
 /--
 Let `F` be a `C`-valued presheaf on `X`.
 Let `U` be an open set on `X` such that for each `x ∈ U`, the `germ` map is bijective, i.e.,
@@ -101,7 +143,7 @@ every germ can be extended to a unique section over `U`.
 Then for each `x ∈ U`, the preimage of `U` under `EtaleSpace.base`
 is homeomorphic to the product of `U` and the stalk of `F` at `x` with discrete topology.
 -/
-@[expose, simps apply_fst]
+@[simps apply_fst]
 noncomputable def homeomorph (U : Opens X)
     (hF_bij : ∀ (x : X) (hx : x ∈ U), Bijective (F.germ U x hx))
     (x : X) (hx : x ∈ U) :
@@ -162,5 +204,14 @@ theorem isCoveringMap_base
   simp
 
 end EtaleSpace
+
+/-- Etale space construction as a functor from presheaves to topological spaces. -/
+@[simps]
+noncomputable def etaleSpaceFunctor [Limits.PreservesFilteredColimits (forget C)] :
+    Presheaf C X ⥤ TopCat.{v} where
+  obj F := TopCat.of (EtaleSpace F)
+  map η := TopCat.ofHom ⟨EtaleSpace.map η, EtaleSpace.continuous_map η⟩
+  map_id F := by ext ⟨x, g⟩; simp
+  map_comp η θ := by ext ⟨x, g⟩; simp
 
 end TopCat.Presheaf
