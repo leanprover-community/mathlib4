@@ -321,6 +321,23 @@ theorem affine_of_mapsTo_ball_of_norm_dslope_eq_div [StrictConvexSpace ℝ E]
     simp [heq, SameRay.rfl.norm_add, heq_add]
   simp [← this]
 
+/-- Strict version of the *Schwarz Lemma* for the derivative at the center:
+if a complex analytic map `f` sends `ball c R₁` to `closedBall (f c) R₂`, `0 < R₂`,
+and `f` isn't injective on `ball c R₁`, then `‖deriv f c‖ < R₂ / R₁`. -/
+theorem norm_deriv_lt_div_of_mapsTo_ball_of_not_injOn [StrictConvexSpace ℝ E]
+    (hd : DifferentiableOn ℂ f (ball c R₁))
+    (h_maps : MapsTo f (ball c R₁) (closedBall (f c) R₂)) (h₁ : 0 < R₁) (h₂ : 0 < R₂)
+    (h_inj : ¬InjOn f (ball c R₁)) : ‖deriv f c‖ < R₂ / R₁ := by
+  refine (norm_deriv_le_div_of_mapsTo_ball hd h_maps h₁).lt_of_ne fun heq ↦ h_inj ?_
+  have hne : deriv f c ≠ 0 := by
+    rw [← norm_pos_iff, heq]
+    positivity
+  have haff := affine_of_mapsTo_ball_of_norm_dslope_eq_div hd h_maps (mem_ball_self h₁)
+    (by rwa [dslope_same])
+  intro z hz w hw hzw
+  rw [haff hz, haff hw] at hzw
+  simpa [hne] using hzw
+
 /-- Equality case in the *Schwarz Lemma*: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
 if there exists a point `z₀` in the ball such that `‖dslope f c z₀‖ = R₂ / R₁`,
 then the map `f` is affine with the absolute value of the slope equal to `R₂ / R₁`.
