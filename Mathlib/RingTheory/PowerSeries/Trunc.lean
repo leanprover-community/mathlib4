@@ -78,7 +78,7 @@ theorem trunc_succ (f : R⟦X⟧) (n : ℕ) :
 theorem natDegree_trunc_lt (f : R⟦X⟧) (n) : (trunc (n + 1) f).natDegree < n + 1 := by
   simp +contextual [natDegree_le_iff_coeff_eq_zero, coeff_trunc]
 
-@[simp] lemma trunc_zero {f : R⟦X⟧} : trunc 0 f = 0 := rfl
+@[simp] lemma trunc_zero {f : R⟦X⟧} : trunc 0 f = 0 := by simp [trunc_apply]
 
 @[deprecated (since := "2026-11-23")] alias trunc_zero' := PowerSeries.trunc_zero
 

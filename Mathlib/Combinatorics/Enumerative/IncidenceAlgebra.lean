@@ -577,8 +577,9 @@ set_option backward.isDefEq.respectTransparency false in
 O'Donnell. -/
 lemma moebius_inversion_bot (f g : α → 𝕜) (h : ∀ x, g x = ∑ y ∈ Iic x, f y) (x : α) :
     f x = ∑ y ∈ Iic x, mu 𝕜 y x * g y := by
-  convert! moebius_inversion_top (α := αᵒᵈ) f g h x using 3
-  rw [← mu_toDual]; rfl
+  refine (moebius_inversion_top (α := αᵒᵈ) (f ∘ ofDual) (g ∘ ofDual) (toDual.surjective.forall.2
+    fun x ↦ (h x).trans <| sum_equiv toDual (by simp) (by simp)) (toDual x)).trans <|
+    .symm <| sum_equiv toDual (by simp) (by simp)
 
 end InversionBot
 

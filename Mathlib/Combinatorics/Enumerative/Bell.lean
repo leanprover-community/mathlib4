@@ -212,12 +212,12 @@ theorem bell_zero : Nat.bell 0 = 1 := by
 
 @[simp]
 theorem bell_one : Nat.bell 1 = 1 := by
-  have : Finset.Iic 0 = {0} := Eq.symm (Finset.eq_of_veq rfl)
+  have : Finset.Iic 0 = {0} := by grind
   simp [Nat.bell, this]
 
 @[simp]
 theorem bell_two : Nat.bell 2 = 2 := by
-  have : Finset.Iic 1 = {0, 1} := Finset.eq_of_veq rfl
+  have : Finset.Iic 1 = {0, 1} := by grind
   simp [Nat.bell, this]
 
 theorem bell_eq_sum_erase {n : ℕ} (p : (n + 1).Partition) :

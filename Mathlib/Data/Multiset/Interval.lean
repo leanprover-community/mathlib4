@@ -44,7 +44,7 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (Multiset α) :=
 theorem Icc_eq :
     Finset.Icc s t = (Finset.Icc (toDFinsupp s) (toDFinsupp t)).map
       Multiset.equivDFinsupp.toEquiv.symm.toEmbedding :=
-  rfl
+  Icc_def ..
 
 theorem uIcc_eq :
     uIcc s t =

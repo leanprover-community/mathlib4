@@ -72,7 +72,7 @@ def Nat.disjointedRec {f : ℕ → α} {p : α → Sort*} (hdiff : ∀ ⦃t i⦄
     suffices H : ∀ k, p (f (n + 1) \ partialSups f k) from disjointed_add_one f n ▸ H n
     intro k
     induction k with
-    | zero => exact hdiff h
+    | zero => simpa only [partialSups_zero] using hdiff h
     | succ k ih => simpa only [partialSups_add_one, ← sdiff_sdiff_left] using hdiff ih
 
 @[simp]
