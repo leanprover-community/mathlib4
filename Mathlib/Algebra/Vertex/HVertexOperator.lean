@@ -60,21 +60,20 @@ open HahnModule
 theorem ext (A B : HVertexOperator Γ R V W) (h : ∀ v : V, A v = B v) :
     A = B := LinearMap.ext h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The coefficients of a heterogeneous vertex operator, viewed as a linear map to formal power
 series with coefficients in linear maps. -/
 @[simps]
 def coeff : HVertexOperator Γ R V W →ₗ[R] Γ → V →ₗ[R] W where
   toFun A n := {
-    toFun v := ((of R).symm (A v)).coeff n
+    toFun v := (A v).toHahnSeries.coeff n
     map_add' u v := by simp
     map_smul' r v := by simp }
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
 theorem isPWO_support_coeff (A : HVertexOperator Γ R V W) (v : V) :
-    ((of R).symm (A v)).coeff.support.IsPWO :=
-  ((of R).symm (A v)).isPWO_support'
+    (A v).toHahnSeries.coeff.support.IsPWO :=
+  (A v).toHahnSeries.isPWO_support'
 
 @[deprecated (since := "2026-09-17")] alias coeff_isPWOsupport := isPWO_support_coeff
 
@@ -84,13 +83,12 @@ theorem coeff_inj : Function.Injective (coeff : HVertexOperator Γ R V W →ₗ[
   ext v n
   congrm $h n v
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a coefficient function valued in linear maps satisfying a partially well-ordered support
 condition, we produce a heterogeneous vertex operator. -/
 @[simps]
 def ofCoeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f · x)).IsPWO) :
     HVertexOperator Γ R V W where
-  toFun x := (of R) { coeff := fun g => f g x, isPWO_support' := hf x }
+  toFun x := (ofHahnSeries R) { coeff := fun g => f g x, isPWO_support' := hf x }
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
@@ -98,7 +96,7 @@ def ofCoeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f �
 alias of_coeff := ofCoeff
 
 @[deprecated (since := "2026-12-21")]
-alias of_coeff_apply := ofCoeff_apply
+alias of_coeff_apply := ofCoeff_apply_toHahnSeries_coeff
 
 @[simp]
 theorem coeff_ofCoeff (f : Γ → V →ₗ[R] W)
@@ -125,39 +123,31 @@ variable {Γ Γ' : Type*} [PartialOrder Γ] [PartialOrder Γ'] {R : Type*}
 
 open HahnModule
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The composite of two heterogeneous vertex operators acting on a vector, as an iterated Hahn
 series. -/
 @[simps]
 def compHahnSeries (u : U) : HahnSeries Γ' (HahnSeries Γ W) where
-  coeff g' := A (coeff B g' u)
+  coeff g' := (A (coeff B g' u)).toHahnSeries
   isPWO_support' := by
-    refine Set.IsPWO.mono (((of R).symm (B u)).isPWO_support') ?_
-    simp only [coeff_apply_apply, Function.support_subset_iff, ne_eq, Function.mem_support]
+    refine Set.IsPWO.mono ((B u).toHahnSeries.isPWO_support') ?_
+    simp only [Function.support_subset_iff, ne_eq, Function.mem_support]
     intro g' hg' hAB
     exact hg' (by simp [hAB])
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem compHahnSeries_add (u v : U) :
     compHahnSeries A B (u + v) = compHahnSeries A B u + compHahnSeries A B v := by
-  ext
-  simp only [compHahnSeries_coeff, map_add, coeff_apply_apply, HahnSeries.coeff_add', Pi.add_apply]
-  rw [← HahnSeries.coeff_add]
+  ext; simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem compHahnSeries_smul (r : R) (u : U) :
     compHahnSeries A B (r • u) = r • compHahnSeries A B u := by
-  ext
-  simp only [compHahnSeries_coeff, map_smul, coeff_apply_apply, HahnSeries.coeff_smul]
-  rw [← HahnSeries.coeff_smul]
+  ext; simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The composite of two heterogeneous vertex operators, as a heterogeneous vertex operator. -/
 @[simps]
 def comp : HVertexOperator (Γ' ×ₗ Γ) R U W where
-  toFun u := HahnModule.of R (HahnSeries.ofIterate (compHahnSeries A B u))
+  toFun u := HahnModule.ofHahnSeries R (HahnSeries.ofIterate (compHahnSeries A B u))
   map_add' := by
     intro u v
     ext g
