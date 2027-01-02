@@ -27,8 +27,7 @@ and that `ℚ_[p]` is proper.
 
 ## References
 
-Gouvêa, F. Q. (2020) p-adic Numbers An Introduction. 3rd edition.
-  Cham, Springer International Publishing
+* {cite "gouvea2020"}[F. Q. Gouvêa, _p-adic Numbers: An Introduction_]
 -/
 
 public section

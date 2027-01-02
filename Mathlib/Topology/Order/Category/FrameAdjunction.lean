@@ -31,7 +31,7 @@ This adjunction provides a framework in which several Stone-type dualities fit.
 
 ## References
 
-* {cite "picado2011frames"}[J. Picado and A. Pultr, Frames and Locales: topology without points]
+* {cite "picado2012"}[J. Picado, A. Pultr, _Frames and Locales: Topology without points_]
 
 ## Tags
 

@@ -29,8 +29,7 @@ This file also establishes circle integrability of the function
 
 ## References
 
-See Section VI.2 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
-detailed discussion.
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_], Section VI.2
 -/
 
 public section

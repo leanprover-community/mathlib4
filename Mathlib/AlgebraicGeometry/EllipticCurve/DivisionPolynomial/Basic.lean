@@ -89,7 +89,7 @@ TODO: implementation notes for the definition of `ωₙ`.
 
 ## References
 
-{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

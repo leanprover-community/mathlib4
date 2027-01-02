@@ -27,10 +27,11 @@ matrix (like powers) into graph-theoretic properties of its quiver (like the exi
 * `Matrix.IsIrreducible A`: A matrix `A` is defined as irreducible if it is entrywise nonnegative
   and its associated quiver `toQuiver A` is strongly connected. The theorem
   `Matrix.isIrreducible_iff_exists_pow_pos` proves this graph-theoretic definition is equivalent
-  to the algebraic one in seneta2006 (Def 1.6, p.18): for every pair of indices `(i, j)`, there
-  exists a positive integer `k` such that `(A ^ k) i j > 0`.
+  to the algebraic one in {cite "seneta2006"}[Seneta 2006] (Def 1.6, p.18): for every pair of
+  indices `(i, j)`, there exists a positive integer `k` such that `(A ^ k) i j > 0`.
 * `Matrix.IsPrimitive A`: A matrix `A` is primitive if it is nonnegative and some power `A ^ k`
-  is strictly positive (all entries are `> 0`), (seneta2006, Definition 1.1, p.14).
+  is strictly positive (all entries are `> 0`)
+  ({cite "seneta2006"}[Seneta 2006], Definition 1.1, p.14).
 
 ## Main results
 
@@ -41,7 +42,7 @@ matrix (like powers) into graph-theoretic properties of its quiver (like the exi
   definition of irreducibility (strong connectivity) and the algebraic one (existence of a
   positive entry in some power).
 * `Matrix.IsPrimitive.to_IsIrreducible`: Proves that a primitive matrix is also irreducible
-  (Seneta, p.14).
+  ({cite "seneta2006"}[Seneta 2006], p.14).
 * `Matrix.IsIrreducible.transpose`: Shows that the irreducibility property is preserved under
   transposition.
 

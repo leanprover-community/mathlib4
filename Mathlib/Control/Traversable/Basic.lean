@@ -49,15 +49,10 @@ traversable iterator functor applicative
 
 ## References
 
-* "Applicative Programming with Effects", by Conor McBride and Ross Paterson,
-  Journal of Functional Programming 18:1 (2008) 1-13, online at
-  {url}`http://www.soi.city.ac.uk/~ross/papers/Applicative.html`
-* "The Essence of the Iterator Pattern", by Jeremy Gibbons and Bruno Oliveira,
-  in Mathematically-Structured Functional Programming, 2006, online at
-  {url}`http://web.comlab.ox.ac.uk/oucl/work/jeremy.gibbons/publications/#iterator`
-* "An Investigation of the Laws of Traversals", by Mauro Jaskelioff and Ondrej Rypacek,
-  in Mathematically-Structured Functional Programming, 2012,
-  online at {url}`http://arxiv.org/pdf/1202.2919`
+* {cite "mcbride_paterson2008"}[C. McBride, R. Paterson, _Applicative Programming with Effects_]
+* {cite "gibbons2009"}[J. Gibbons, B. C. d. S. Oliveira, _The Essence of the Iterator Pattern_]
+* {cite "jaskelioff_rypacek2012"}[M. Jaskelioff, O. Rypacek,
+  _An Investigation of the Laws of Traversals_]
 -/
 
 @[expose] public section

@@ -30,7 +30,7 @@ like `pairwise_intersections` and `equalizer_products`.
 
 ## References
 
-* This is the definition Lurie uses in {cite "LurieSAG"}[Spectral Algebraic Geometry].
+* {cite "LurieSAG"}[J. Lurie, _Spectral Algebraic Geometry_], which uses this definition
 -/
 
 @[expose] public section

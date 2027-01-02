@@ -23,7 +23,7 @@ The concept of uniform covers is used to define two further notions of covering:
 
 ## References
 
-{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], Section 4.2.
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_], Section 4.2
 -/
 
 @[expose] public section

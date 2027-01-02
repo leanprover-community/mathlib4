@@ -58,7 +58,7 @@ at the cost of including the assumption `[NeBot f]` in a number of lemmas and de
 
 ## References
 
-*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section

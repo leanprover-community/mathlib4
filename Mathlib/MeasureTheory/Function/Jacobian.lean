@@ -89,7 +89,7 @@ Change of variables in integrals
 
 ## References
 
-{cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)]
+* {cite "fremlin_vol2"}[D. H. Fremlin, _Measure Theory. Volume 2_]
 -/
 
 public section

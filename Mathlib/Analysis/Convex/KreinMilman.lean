@@ -48,7 +48,7 @@ matrices, permutation matrices being the extreme points.
 
 ## References
 
-See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
+* {cite "simon2011"}[B. Simon, _Convexity_], Chapter 8
 -/
 
 public section
