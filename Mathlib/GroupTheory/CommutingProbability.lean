@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2022 Thomas Browning. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Thomas Browning
+Authors: Thomas Browning, Seung-Hyeon Hyeon
 -/
 module
 
+public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 import Mathlib.Algebra.BigOperators.Fin
@@ -21,9 +22,24 @@ This file introduces the commuting probability of finite groups.
 
 * `commProb`: The commuting probability of a finite type with a multiplication operation.
 
+## Main statements
+
+* `MonoidHom.commProb_le_commProb_of_surjective`: The commuting probability does not decrease
+  along a surjective homomorphism.
+* `commProb_le_index_center`: An upper bound on the commuting probability in terms of the index
+  of the center.
+* `isMulCommutative_of_five_eighths_lt_commProb`: A finite group with commuting probability
+  greater than `5 / 8` is commutative.
+* `isNilpotent_of_one_half_lt_commProb`: A finite group with commuting probability greater than
+  `1 / 2` is nilpotent.
+
 ## TODO
 
 * Neumann's theorem.
+* The upper bound `commProb G ≤ (1 + 3 / Nat.card (commutator G)) / 4`, which implies both the
+  `5 / 8` bound and the `1 / 2` bound for groups with trivial center.
+* Golf the proof of `isNilpotent_of_one_half_lt_commProb` using the upper bound in terms of
+  `Nat.card (commutator G)`.
 -/
 
 @[expose] public section
@@ -32,7 +48,7 @@ assert_not_exists Ideal TwoSidedIdeal
 
 noncomputable section
 
-open Fintype
+open Fintype Group Subgroup
 
 variable (M : Type*) [Mul M]
 
@@ -43,6 +59,11 @@ def commProb : ℚ :=
 theorem commProb_def :
     commProb M = Nat.card { p : M × M // Commute p.1 p.2 } / (Nat.card M : ℚ) ^ 2 :=
   rfl
+
+theorem commProb_nonneg : 0 ≤ commProb M := by
+  apply div_nonneg
+  repeat
+  · apply Nat.cast_nonneg
 
 theorem commProb_prod (M' : Type*) [Mul M'] : commProb (M × M') = commProb M * commProb M' := by
   simp_rw [commProb_def, div_mul_div_comm, Nat.card_prod, Nat.cast_mul, mul_pow, ← Nat.cast_mul,
@@ -105,8 +126,55 @@ theorem commProb_def' : commProb G = Nat.card (ConjClasses G) / Nat.card G := by
   · rw [h, zero_mul, div_zero, div_zero]
   · exact mul_div_mul_right _ _ h
 
+open Equiv in
+theorem commProb_eq_sum_card_centralizer [Fintype G] :
+    commProb G = (∑ g : G, Nat.card (centralizer {g})) / Nat.card G ^ 2 := by
+  rw [commProb, ← Nat.card_sigma, Nat.card_congr]
+  exact (subtypeProdEquivSigmaSubtype Commute).trans <| sigmaCongrRight fun _ ↦
+    (subtypeEquivRight fun _ ↦ Commute.symm_iff.trans mem_centralizer_singleton_iff.symm)
+
+theorem commProb_eq_sum_inv_index_centralizer [Fintype G] :
+    commProb G = (∑ g : G, ((centralizer {g}).index : ℚ)⁻¹) / Nat.card G := by
+  rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, sq, ← div_div]
+  congr 1
+  rw [div_eq_mul_inv, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun g _ ↦ ?_
+  rw [← div_eq_mul_inv, ← (centralizer {g}).card_mul_index, Nat.cast_mul,
+    div_mul_cancel_left₀ (Nat.cast_ne_zero.mpr Nat.card_pos.ne')]
+
+theorem MonoidHom.commProb_le_commProb_of_surjective {G' : Type*} [Group G']
+    (f : G →* G') (hf : Function.Surjective f) : commProb G ≤ commProb G' := by
+  by_cases h : Finite G
+  · have : Finite G' := Finite.of_surjective f hf
+    let s := Function.surjInv hf
+    let g (x : G) : f.ker := ⟨(s (f x))⁻¹ * x, by simp [s, Function.surjInv_eq hf]⟩
+    have hg (x : G) : x = s (f x) * g x := by simp [g]
+    have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
+        Nat.card {p : G' × G' // Commute p.1 p.2} * (Nat.card f.ker * Nat.card f.ker) := by
+      rw [← Nat.card_prod, ← Nat.card_prod]
+      refine Nat.card_le_card_of_injective (fun p ↦ (⟨(f p.val.1, f p.val.2),
+        p.property.map f⟩, g p.val.1, g p.val.2)) fun p q hpq ↦ ?_
+      simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
+      ext
+      · rw [hg p.val.1, hg q.val.1, hpq.1.1, hpq.2.1]
+      · rw [hg p.val.2, hg q.val.2, hpq.1.2, hpq.2.2]
+    have hq : (0 : ℚ) < Nat.card G' := Nat.cast_pos.mpr Nat.card_pos
+    have hN : (0 : ℚ) < Nat.card f.ker := Nat.cast_pos.mpr Nat.card_pos
+    rw [commProb_def, commProb_def, ← Subgroup.card_ker_mul_card_of_surjective hf, Nat.cast_mul,
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    exact_mod_cast (Nat.mul_le_mul_right (Nat.card G' ^ 2) key).trans_eq (by ring)
+  · rw [not_finite_iff_infinite] at h
+    rw [commProb_eq_zero_of_infinite G]
+    apply commProb_nonneg
+
 variable {G}
-variable [Finite G] (H : Subgroup G)
+variable (H : Subgroup G)
+
+theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
+    commProb G ≤ commProb (G ⧸ H) :=
+  (QuotientGroup.mk' H).commProb_le_commProb_of_surjective _ QuotientGroup.mk_surjective
+
+variable [Finite G]
 
 theorem Subgroup.commProb_subgroup_le : commProb H ≤ commProb G * (H.index : ℚ) ^ 2 := by
   /- After rewriting with `commProb_def`, we reduce to showing that `G` has at least as many
@@ -135,7 +203,89 @@ theorem inv_card_commutator_le_commProb : (↑(Nat.card (commutator G)))⁻¹ �
   (inv_le_iff_one_le_mul₀ (Nat.cast_pos.mpr Finite.card_pos)).mpr
     (commProb_eq_one.ge.trans (commutator G).commProb_quotient_le)
 
--- Construction of group with commuting probability 1/n
+variable {G}
+
+/-- An upper bound on `commProb G` in terms of the index of the center: writing `p` for the
+smallest prime factor of `Nat.card G` and `i` for the index of the center,
+`commProb G ≤ 1 / i + (1 - 1 / i) / p`. -/
+theorem commProb_le_index_center :
+    commProb G ≤ 1 / (center G).index + (1 - 1 / (center G).index) / (Nat.card G).minFac := by
+  classical
+  have := Fintype.ofFinite G
+  set p := (Nat.card G).minFac
+  -- Central elements have centralizer `G`; the others have centralizer of index at least `p`.
+  have hC (g : G) : ((centralizer {g}).index : ℚ)⁻¹ ≤
+      (p : ℚ)⁻¹ + if g ∈ center G then 1 - (p : ℚ)⁻¹ else 0 := by
+    split_ifs with hg
+    · simp [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg)]
+    · rw [add_zero]
+      gcongr
+      · exact_mod_cast (Nat.card G).minFac_pos
+      exact Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
+        hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g))) (index_dvd_card _)
+  have hZ : (Nat.card (center G) : ℚ) / Nat.card G = 1 / (center G).index := by
+    rw [← (center G).card_mul_index, Nat.cast_mul, div_mul_cancel_left₀ (by simp), one_div]
+  rw [commProb_eq_sum_inv_index_centralizer, div_le_iff₀ (Nat.cast_pos.mpr Nat.card_pos)]
+  refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
+  simp only [Finset.sum_add_distrib, Finset.sum_ite, Finset.sum_const, nsmul_eq_mul,
+    Finset.card_univ, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card, mul_zero, add_zero]
+  rw [← hZ]
+  field_simp
+  ring
+
+theorem commProb_le_index_center' :
+    commProb G ≤ (1 + 1 / (center G).index) / 2 := by
+  by_cases hG : Nat.card G = 1
+  · have : Subsingleton G := (Nat.card_eq_one_iff_unique.mp hG).1
+    simpa [center_eq_top] using commProb_le_one G
+  grw [commProb_le_index_center, ← (Nat.minFac_prime hG).two_le]
+  · grind
+  · simp [inv_le_one_iff₀, show 1 ≤ (center G).index from index_pos]
+
+theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
+    IsMulCommutative G := by
+  by_cases hG : 4 ≤ (center G).index
+  · contrapose! h
+    grw [commProb_le_index_center', ← hG]
+    norm_num
+  · exact isMulCommutative_of_index_center_le_three G (by lia)
+
+theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G :=
+  ⟨isMulCommutative_of_five_eighths_lt_commProb, fun _ ↦ by rw [commProb_eq_one]; norm_num⟩
+
+theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by
+  induction hn : Nat.card G using Nat.strong_induction_on generalizing G with
+  | _ n ih =>
+  rcases subsingleton_or_nontrivial G with hG | hG
+  · infer_instance
+  -- A group with trivial center has commuting probability at most `1 / 2`.
+  have hZ : center G ≠ ⊥ := by
+    intro hZ
+    have hc := commProb_le_index_center (G := G)
+    rw [hZ, index_bot, commProb_def'] at hc
+    set m := Nat.card G
+    set k := Nat.card (ConjClasses G)
+    set p := m.minFac
+    have hm : 1 < m := Finite.one_lt_card
+    have hp : 2 ≤ p := (Nat.minFac_prime hm.ne').two_le
+    have hk : p * k + 1 ≤ m + p := by
+      have hm : (0 : ℚ) < m := by positivity
+      have hp : (0 : ℚ) < p := by positivity
+      field_simp at hc
+      exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ m + p)
+    rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by lia))] at h
+    have hlt : m < 2 * k := mod_cast (by linarith : (m : ℚ) < 2 * k)
+    rcases hp.eq_or_lt with h2 | h3
+    · obtain ⟨j, hj⟩ : 2 ∣ m := h2 ▸ Nat.minFac_dvd m
+      rw [← h2] at hk
+      lia
+    · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by lia : 3 ≤ p) (by lia : 2 ≤ m)]
+  refine of_quotient_center_nilpotent
+    (ih _ ?_ (h.trans_le (center G).commProb_le_commProb_quotient) rfl)
+  rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
+  exact lt_mul_of_one_lt_right Nat.card_pos ((center G).one_lt_card_iff_ne_bot.mpr hZ)
+
+-- Construction of group with commuting probability `1 / n`
 namespace DihedralGroup
 
 lemma commProb_odd {n : ℕ} (hn : Odd n) :
@@ -144,6 +294,12 @@ lemma commProb_odd {n : ℕ} (hn : Odd n) :
   qify [show 2 ∣ n + 3 by rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, Nat.odd_iff.mp hn]]
   rw [div_div, ← mul_assoc]
   congr
+  norm_num
+
+/-- The dihedral group of order `6` has commuting probability `1 / 2`. It is not nilpotent, so the
+bound in `isNilpotent_of_one_half_lt_commProb` is optimal. -/
+lemma commProb_three : commProb (DihedralGroup 3) = 1 / 2 := by
+  rw [commProb_odd (by decide)]
   norm_num
 
 /-- A list of Dihedral groups whose product will have commuting probability `1 / n`. -/
