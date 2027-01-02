@@ -370,6 +370,11 @@ variable [W.IsElliptic]
 
 lemma isUnit_Δ : IsUnit W.Δ := IsElliptic.isUnit
 
+/-- Over a field, a Weierstrass curve with nonzero discriminant is an elliptic curve. -/
+theorem isElliptic_of_Δ_ne_zero {K : Type*} [Field K] (W : WeierstrassCurve K)
+    (hΔ : W.Δ ≠ 0) : W.IsElliptic :=
+  ⟨isUnit_iff_ne_zero.mpr hΔ⟩
+
 /-- The discriminant `Δ'` of an elliptic curve over `R`, which is given as a unit in `R`.
 Note that to prove two equal elliptic curves have the same `Δ'`, you need to use `simp_rw`,
 as `rw` cannot transfer instance `WeierstrassCurve.IsElliptic` automatically. -/
@@ -401,6 +406,11 @@ lemma j_eq_zero_iff [IsReduced R] : W.j = 0 ↔ W.c₄ = 0 := by
 theorem j_eq {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] :
     W.j = W.Δ⁻¹ * W.c₄ ^ 3 := by
   rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ']
+
+/-- For a Weierstrass curve with invertible discriminant, `j = q` if and only if
+`c₄ ^ 3 = Δ * q`. -/
+theorem j_eq_iff {q : R} : W.j = q ↔ W.c₄ ^ 3 = W.Δ * q := by
+  rw [j, Units.inv_mul_eq_iff_eq_mul, coe_Δ']
 
 section CharTwo
 
