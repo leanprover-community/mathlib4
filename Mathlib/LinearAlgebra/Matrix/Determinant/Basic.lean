@@ -841,6 +841,16 @@ theorem det_fin_two (A : Matrix (Fin 2) (Fin 2) R) : det A = A 0 0 * A 1 1 - A 0
 theorem det_fin_two_of (a b c d : R) : Matrix.det !![a, b; c, d] = a * d - b * c :=
   det_fin_two _
 
+/-- The two-by-two determinant formula for a matrix indexed by a type of cardinality two. -/
+theorem det_of_card_eq_two (A : Matrix n n R) (hn : Fintype.card n = 2)
+    {i j : n} (hij : i ≠ j) :
+    A.det = A i i * A j j - A i j * A j i := by
+  let e : n ≃ Fin 2 := Fintype.equivFinOfCardEq hn
+  rw [← det_reindex_self e, det_fin_two]
+  obtain ⟨i, rfl⟩ := e.symm.surjective i
+  obtain ⟨j, rfl⟩ := e.symm.surjective j
+  fin_cases i <;> fin_cases j <;> simp <;> grind
+
 /-- Determinant of 3x3 matrix -/
 theorem det_fin_three (A : Matrix (Fin 3) (Fin 3) R) :
     det A =
