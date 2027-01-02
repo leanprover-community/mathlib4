@@ -126,6 +126,30 @@ theorem map_fun_id : P.map (fun x : α => x) = fun x => x := rfl
 
 theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
 
+/-- A version of `Functor.mapEquiv` for `PFunctor`, which is more universe-polymorphic. -/
+@[simps apply]
+def mapEquiv (f : α ≃ β) : P α ≃ P β where
+  toFun := P.map f
+  invFun := P.map f.symm
+  left_inv x := by rw [P.map_map, Equiv.symm_comp_self, P.map_id_apply]
+  right_inv x := by rw [P.map_map, Equiv.self_comp_symm, P.map_id_apply]
+
+@[simp]
+theorem coe_mapEquiv (f : α ≃ β) : P.mapEquiv f = P.map f := rfl
+
+@[simp]
+theorem mapEquiv_refl : P.mapEquiv (Equiv.refl α) = Equiv.refl (P α) := rfl
+
+@[simp]
+theorem symm_mapEquiv (f : α ≃ β) : (P.mapEquiv f).symm = P.mapEquiv f.symm := rfl
+
+@[simp]
+theorem coe_symm_mapEquiv (f : α ≃ β) : (P.mapEquiv f).symm = P.map f.symm := rfl
+
+@[simp]
+theorem trans_mapEquiv (f : α ≃ β) (g : β ≃ γ) :
+    (P.mapEquiv f).trans (P.mapEquiv g) = P.mapEquiv (f.trans g) := rfl
+
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
   id_map x := P.map_id_apply x
