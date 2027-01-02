@@ -5,6 +5,7 @@ Authors: Mario Carneiro, Wojciech Nawrocki
 -/
 module
 
+public import Mathlib.Basic.Unique
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Util.CompileInductive
 
@@ -54,6 +55,14 @@ variable {α : Type u}
 
 instance : Inhabited (BinaryTree α) :=
   ⟨nil⟩
+
+/-- There is only one binary tree of an empty type -/
+instance uniqueOfIsEmpty [IsEmpty α] : Unique (BinaryTree α) :=
+  { instInhabited with
+    uniq := fun t =>
+      match t with
+      | nil => rfl
+      | node v _ _ => isEmptyElim v }
 
 /--
 Do an action for every node of the tree.
