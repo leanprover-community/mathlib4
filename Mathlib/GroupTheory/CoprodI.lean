@@ -830,15 +830,14 @@ theorem lift_word_prod_nontrivial_of_other_i {i j k} (w : NeWord H i j) (hhead :
   obtain ⟨x, hx⟩ := hXnonempty k
   exact (hXdisj hhead).le_bot ⟨hx, this hx⟩
 
-variable [Nontrivial ι]
-
-theorem lift_word_prod_nontrivial_of_head_eq_last {i} (w : NeWord H i i) :
+theorem lift_word_prod_nontrivial_of_head_eq_last [Nontrivial ι] {i} (w : NeWord H i i) :
     lift f w.prod ≠ 1 := by
   obtain ⟨k, hk⟩ := exists_ne i
   exact lift_word_prod_nontrivial_of_other_i f X hXnonempty hXdisj hpp w hk hk
 
 theorem lift_word_prod_nontrivial_of_head_card {i j} (w : NeWord H i j)
     (hcard : 3 ≤ #(H i)) (hheadtail : i ≠ j) : lift f w.prod ≠ 1 := by
+  have := nontrivial_of_ne i j hheadtail
   obtain ⟨h, hn1, hnh⟩ := Cardinal.exists_ne_ne_of_three_le hcard 1 w.head⁻¹
   have hnot1 : h * w.head ≠ 1 := by
     rw [← div_inv_eq_mul]
@@ -851,6 +850,8 @@ theorem lift_word_prod_nontrivial_of_head_card {i j} (w : NeWord H i j)
   intro heq1
   apply hw'
   simp [w', heq1]
+
+variable [Nontrivial ι]
 
 include hcard in
 theorem lift_word_prod_nontrivial_of_not_empty {i j} (w : NeWord H i j) :
