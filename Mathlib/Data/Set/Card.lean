@@ -679,6 +679,11 @@ theorem fintypeCard_eq_ncard [Fintype s] : Fintype.card s = s.ncard := by
 lemma cast_ncard {s : Set α} (hs : s.Finite) :
     (s.ncard : Cardinal) = Cardinal.mk s := @Nat.cast_card _ hs
 
+theorem encard_eq_coe_iff_finite_ncard_eq {k : ℕ} : s.encard = k ↔ s.Finite ∧ s.ncard = k := by
+  refine ⟨fun h ↦ ⟨finite_of_encard_eq_coe h, ?_⟩, fun ⟨hs, hk⟩ ↦ ?_⟩
+  · simpa only [ncard_def, ENat.toNat_natCast] using congrArg ENat.toNat h
+  rw [← hs.cast_ncard_eq, hk]
+
 theorem encard_le_coe_iff_finite_ncard_le {k : ℕ} : s.encard ≤ k ↔ s.Finite ∧ s.ncard ≤ k := by
   rw [encard_le_coe_iff, and_congr_right_iff]
   exact fun hfin ↦ ⟨fun ⟨n₀, hn₀, hle⟩ ↦ by rwa [ncard_def, hn₀, ENat.toNat_natCast],
