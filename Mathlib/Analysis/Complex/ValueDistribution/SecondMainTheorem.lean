@@ -73,7 +73,6 @@ theorem exists_sum_posLog_inv_norm_sub_le (s : Finset 𝕜) :
         exact Set.le_edist_of_le_infsep ha hb hab le_rfl
     have hq2 : (2 : ℝ) ≤ #s := mod_cast hs.two_le_card
     have hlogq : 0 ≤ log #s := by positivity
-    have hposA : 0 ≤ log⁺ (2 * #s / δ) := posLog_nonneg
     refine ⟨#s * log⁺ (2 * #s / δ) + log #s, fun w ↦ ?_⟩
     by_cases! hfar : ∀ a ∈ s, δ / (2 * #s) ≤ ‖w - a‖
     · -- Case (i): `w` keeps distance `δ/(2 #s)` from every point of `s`; then already the
@@ -105,8 +104,8 @@ theorem exists_sum_posLog_inv_norm_sub_le (s : Finset 𝕜) :
       have hhead : log⁺ ‖w - a₀‖⁻¹ ≤ log #s + log⁺ ‖∑ a ∈ s, (w - a)⁻¹‖ := by
         rcases eq_or_ne w a₀ with rfl | hne
         -- At `w = a₀` the junk-value convention gives `log⁺ ‖w - a₀‖⁻¹ = log⁺ 0⁻¹ = 0`.
-        · simpa only [sub_self, norm_zero, inv_zero, posLog_zero]
-            using add_nonneg hlogq posLog_nonneg
+        · simp only [sub_self, norm_zero, inv_zero, posLog_zero]
+          positivity
         · have hpos : 0 < ‖w - a₀‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
           -- The singular term is large …
           have hlarge : 2 * #s / δ ≤ ‖w - a₀‖⁻¹ := by
