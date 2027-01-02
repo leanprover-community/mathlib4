@@ -10,9 +10,6 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse function theorem, the "easy half"
 

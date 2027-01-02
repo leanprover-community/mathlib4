@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Continuity of the continuous functional calculus in each variable
 
 The continuous functional calculus is a map which takes a pair `a : A` (`A` is a C⋆-algebra) and
@@ -64,8 +61,8 @@ results in the variable `a` come in two flavors: those for `RCLike 𝕜` and tho
 
 public section
 
-open scoped UniformConvergence NNReal
-open Filter Topology
+open scoped UniformConvergence NNReal Topology
+open Filter
 
 section Unital
 
@@ -73,9 +70,9 @@ section Left
 
 section Generic
 
-variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [TopologicalSpace A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
+variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
+    [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
 /-- If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and all
 these functions are continuous on the spectrum, then `fun x ↦ cfc (F x) a` tends
@@ -150,9 +147,9 @@ end Generic
 
 section Isometric
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [MetricSpace A] [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [Star A] [StarRing A] [MetricSpace A]
+    [Algebra R A] [IsometricContinuousFunctionalCalculus R A p]
 
 variable (R) in
 open UniformOnFun in
@@ -180,7 +177,7 @@ lemma lipschitzOnWith_cfc_fun_of_subset (a : A) {s : Set R} (hs : spectrum R a �
     LipschitzOnWith 1 (fun f ↦ cfc (toFun {s} f) a)
       {f | ContinuousOn (toFun {s} f) (s)} := by
   have h₁ := lipschitzOnWith_cfc_fun R a
-  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {spectrum R a}) (𝔗 := {s}) (β := R) (by simpa)
+  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {spectrum R a}) (𝔗 := {s}) (X := R) (by simpa)
   have h₃ := h₂.lipschitzOnWith (s := {f | ContinuousOn (toFun {s} f) (s)})
   simpa using! h₁.comp h₃ (fun f hf ↦ hf.mono hs)
 
@@ -191,7 +188,7 @@ end Left
 section Right
 section RCLike
 
-variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NormedRing A] [StarRing A]
+variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NormedRing A] [Star A] [StarRing A]
     [NormedAlgebra 𝕜 A] [IsometricContinuousFunctionalCalculus 𝕜 A p]
     [ContinuousStar A]
 
@@ -407,9 +404,9 @@ end RCLike
 
 section NNReal
 
-variable {X A : Type*} [NormedRing A] [StarRing A]
-    [NormedAlgebra ℝ A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    [ContinuousStar A] [PartialOrder A] [StarOrderedRing A]
+variable {X A : Type*} [NormedRing A] [Star A] [StarRing A] [NormedAlgebra ℝ A]
+    [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [ContinuousStar A] [PartialOrder A]
+    [StarOrderedRing A]
 
 variable (A) in
 /-- A version of `continuousOn_cfc` over `ℝ≥0` instead of `RCLike 𝕜`. -/
@@ -602,9 +599,9 @@ section Left
 
 section Generic
 
-variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R] [Nontrivial R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [TopologicalSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable {X R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [TopologicalSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalContinuousFunctionalCalculus R A p]
 
 /-- If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and all
@@ -691,9 +688,9 @@ end Generic
 
 section Isometric
 
-variable {R A : Type*} {p : A → Prop} [CommSemiring R] [StarRing R] [MetricSpace R] [Nontrivial R]
-    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
-    [MetricSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
+variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Star R] [StarRing R] [MetricSpace R]
+    [Nontrivial R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [Star A]
+    [StarRing A] [MetricSpace A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     [NonUnitalIsometricContinuousFunctionalCalculus R A p]
 
 variable (R) in
@@ -722,7 +719,7 @@ the quasispectrum and map zero to itself. -/
 lemma lipschitzOnWith_cfcₙ_fun_of_subset (a : A) {s : Set R} (hs : quasispectrum R a ⊆ s) :
     LipschitzOnWith 1 (fun f ↦ cfcₙ (toFun {s} f) a)
       {f | ContinuousOn (toFun {s} f) (s) ∧ f 0 = 0} := by
-  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {quasispectrum R a}) (𝔗 := {s}) (β := R)
+  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {quasispectrum R a}) (𝔗 := {s}) (X := R)
     (by simpa)
   have h₃ := h₂.lipschitzOnWith (s := {f | ContinuousOn (toFun {s} f) (s) ∧ f 0 = 0})
   simpa using! lipschitzOnWith_cfcₙ_fun R a |>.comp h₃ (fun f ↦ .imp_left fun hf ↦ hf.mono hs)
@@ -734,7 +731,7 @@ end Left
 section Right
 section RCLike
 
-variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A]
+variable {X 𝕜 A : Type*} {p : A → Prop} [RCLike 𝕜] [NonUnitalNormedRing A] [Star A] [StarRing A]
     [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [ContinuousStar A]
     [NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p]
 
@@ -960,8 +957,8 @@ end RCLike
 
 section NNReal
 
-variable {X A : Type*} [NonUnitalNormedRing A] [StarRing A]
-    [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [ContinuousStar A]
+variable {X A : Type*} [NonUnitalNormedRing A] [Star A] [StarRing A] [NormedSpace ℝ A]
+    [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [ContinuousStar A]
     [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [PartialOrder A] [StarOrderedRing A]
 

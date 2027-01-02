@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Matrix.Spectrum
 
 import Mathlib.Topology.ContinuousMap.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous Functional Calculus for Hermitian Matrices
 
@@ -41,10 +38,13 @@ open Topology Unitary
 
 namespace Matrix
 
-variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜}
+variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n]
 
 namespace IsHermitian
 
+section DecidableEq
+
+variable [DecidableEq n] {A : Matrix n n 𝕜}
 variable (hA : IsHermitian A)
 
 /-- The star algebra homomorphism underlying the instance of the continuous functional
@@ -159,6 +159,22 @@ lemma charpoly_cfc_eq (f : ℝ → ℝ) :
     (cfc f A).charpoly = ∏ i, (X - C (f (hA.eigenvalues i) : 𝕜)) := by
   rw [cfc_eq hA f, IsHermitian.cfc, conjStarAlgAut_apply, charpoly_mul_comm, ← mul_assoc]
   simp [charpoly_diagonal]
+
+end DecidableEq
+
+/-- Instance of the non-unital continuous functional calculus for a Hermitian matrix over `𝕜`
+with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
+instance instNonUnitalContinuousFunctionalCalculus :
+    NonUnitalContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
+  classical
+  infer_instance
+
+/-- Instance of the closed-embedding non-unital continuous functional calculus for a Hermitian
+matrix over `𝕜` with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
+instance instNonUnitalContinuousFunctionalCalculusIsClosedEmbedding :
+    NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
+  classical
+  infer_instance
 
 end IsHermitian
 end Matrix

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Zero objects
 
@@ -29,8 +26,6 @@ noncomputable section
 universe v u v' u'
 
 open CategoryTheory
-
-open CategoryTheory.Category
 
 variable {C : Type u} [Category.{v} C]
 variable {D : Type u'} [Category.{v'} D]
@@ -189,7 +184,7 @@ protected def HasZeroObject.zero' : Zero C where zero := HasZeroObject.zero.choo
 
 scoped[ZeroObject] attribute [instance] CategoryTheory.Limits.HasZeroObject.zero'
 
-open ZeroObject
+open scoped ZeroObject
 
 theorem isZero_zero : IsZero (0 : C) :=
   HasZeroObject.zero.choose_spec
@@ -199,7 +194,7 @@ instance hasZeroObject_op : HasZeroObject Cᵒᵖ :=
 
 end
 
-open ZeroObject
+open scoped ZeroObject
 
 theorem hasZeroObject_unop [HasZeroObject Cᵒᵖ] : HasZeroObject C :=
   ⟨⟨Opposite.unop 0, IsZero.unop (isZero_zero Cᵒᵖ)⟩⟩
@@ -280,10 +275,6 @@ instance (priority := 100) initialMonoClass : InitialMonoClass C :=
 end HasZeroObject
 
 end Limits
-
-open CategoryTheory.Limits
-
-open ZeroObject
 
 theorem Functor.isZero_iff [HasZeroObject D] (F : C ⥤ D) : IsZero F ↔ ∀ X, IsZero (F.obj X) :=
   ⟨fun hF X => hF.obj X, Functor.isZero _⟩

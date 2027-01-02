@@ -11,9 +11,6 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge density
 
@@ -267,8 +264,6 @@ theorem edgeDensity_comm [Std.Symm r] (s t : Finset α) :
 end Symmetric
 
 end Rel
-
-open Rel
 
 /-! ### Density of a graph -/
 

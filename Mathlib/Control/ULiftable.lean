@@ -12,9 +12,6 @@ public import Mathlib.Logic.Equiv.Functor
 
 import Mathlib.Control.Lawful
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Universe lifting for type families
 
@@ -115,8 +112,6 @@ theorem down_up {f : Type u₀ → Type u₁} {g : Type max u₀ v₀ → Type v
   (ULiftable.congr Equiv.ulift.symm).left_inv _
 
 end ULiftable
-
-open ULift
 
 instance instULiftableId : ULiftable Id Id where
   congr F := F

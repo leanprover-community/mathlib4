@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.Rel
 public import Mathlib.CategoryTheory.Types.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basics on the category of relations
 
@@ -25,7 +22,7 @@ By flipping the arguments to a relation, we construct an equivalence `opEquivale
 
 @[expose] public section
 
-open SetRel
+open scoped SetRel
 
 namespace CategoryTheory
 

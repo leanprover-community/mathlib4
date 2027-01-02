@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 public import Mathlib.Topology.Algebra.StarSubalgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Classes of C⋆-algebras
 
 This file defines classes for complex C⋆-algebras. These are (unital or non-unital, commutative or
@@ -29,16 +26,17 @@ public section
 noncomputable section
 
 /-- The class of non-unital (complex) C⋆-algebras. -/
-class NonUnitalCStarAlgebra (A : Type*) extends NonUnitalNormedRing A, StarRing A, CompleteSpace A,
-    CStarRing A, NormedSpace ℂ A, IsScalarTower ℂ A A, SMulCommClass ℂ A A, StarModule ℂ A where
+class NonUnitalCStarAlgebra (A : Type*) extends NonUnitalNormedRing A, Star A, StarRing A,
+    CompleteSpace A, CStarRing A, NormedSpace ℂ A, IsScalarTower ℂ A A, SMulCommClass ℂ A A,
+    StarModule ℂ A where
 
 /-- The class of non-unital commutative (complex) C⋆-algebras. -/
 class NonUnitalCommCStarAlgebra (A : Type*) extends
     NonUnitalNormedCommRing A, NonUnitalCStarAlgebra A
 
 /-- The class of unital (complex) C⋆-algebras. -/
-class CStarAlgebra (A : Type*) extends NormedRing A, StarRing A, CompleteSpace A, CStarRing A,
-    NormedAlgebra ℂ A, StarModule ℂ A where
+class CStarAlgebra (A : Type*) extends NormedRing A, Star A, StarRing A, CompleteSpace A,
+    CStarRing A, NormedAlgebra ℂ A, StarModule ℂ A where
 
 /-- The class of unital commutative (complex) C⋆-algebras. -/
 class CommCStarAlgebra (A : Type*) extends NormedCommRing A, CStarAlgebra A

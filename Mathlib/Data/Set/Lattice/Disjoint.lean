@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.BooleanAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disjoint indexed families of sets
 
@@ -31,7 +28,7 @@ variable {α β : Type*} {ι : Sort*} {κ : ι → Sort*}
 
 section Disjoint
 
-variable {s t : Set α}
+variable {t : Set α}
 
 namespace Set
 

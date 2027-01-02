@@ -5,16 +5,12 @@ Authors: Junyan Xu
 -/
 module
 
-public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 public import Mathlib.Data.Rat.Cast.Defs
 public import Mathlib.Order.DirectedInverseSystem
 
 import Mathlib.Tactic.SuppressCompilation
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Direct limit of algebraic structures
@@ -115,7 +111,7 @@ theorem lift_star (g : ∀ i, H i) (h) (x : DirectLimit G f) :
 end Star
 
 section InvolutiveStar
-variable [∀ i, InvolutiveStar (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
+variable [∀ i, Star (G i)] [∀ i, InvolutiveStar (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
 
 instance : InvolutiveStar (DirectLimit G f) where
   star_involutive := by
@@ -162,7 +158,7 @@ end AddMul
 
 section StarMul
 variable [∀ i, Mul (G i)] [∀ i j h, MulHomClass (T h) (G i) (G j)]
-variable [∀ i, StarMul (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
+variable [∀ i, Star (G i)] [∀ i, StarMul (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
 
 instance : StarMul (DirectLimit G f) where
   star_mul := DirectLimit.induction₂ _ fun i _ _ ↦ by simp_rw [mul_def, star_def, star_mul, mul_def]
@@ -246,7 +242,7 @@ end Monoid
 
 section StarAddMonoid
 variable [∀ i, AddMonoid (G i)] [∀ i j h, AddMonoidHomClass (T h) (G i) (G j)]
-variable [∀ i, StarAddMonoid (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
+variable [∀ i, Star (G i)] [∀ i, StarAddMonoid (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
 
 instance : StarAddMonoid (DirectLimit G f) where
   star_add := DirectLimit.induction₂ _ fun i _ _ ↦ by simp_rw [add_def, star_def, star_add, add_def]
@@ -442,7 +438,7 @@ instance [∀ i, NonUnitalNonAssocSemiring (G i)] [∀ i j h, NonUnitalRingHomCl
   mul_zero := mul_zero
 
 instance [∀ i, NonUnitalNonAssocSemiring (G i)] [∀ i j h, NonUnitalRingHomClass (T h) (G i) (G j)]
-    [∀ i, StarRing (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)] :
+    [∀ i, Star (G i)] [∀ i, StarRing (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)] :
     StarRing (DirectLimit G f) where
   star_add := star_add
 
@@ -710,7 +706,7 @@ variable [Nonempty ι]
 variable (G f) in
 /-- The canonical map from a component to the direct limit. -/
 @[simps]
-nonrec def of (i) : G i →ₙ+* DirectLimit G f where
+def of (i) : G i →ₙ+* DirectLimit G f where
   toFun x := ⟦⟨i, x⟩⟧
   map_mul' _ _ := (mul_def ..).symm
   map_zero' := (zero_def i).symm
@@ -757,7 +753,7 @@ variable [∀ i, NonAssocSemiring (G i)] [∀ i j h, RingHomClass (T h) (G i) (G
 variable (G f) in
 /-- The canonical map from a component to the direct limit. -/
 @[simps]
-nonrec def of (i) : G i →+* DirectLimit G f where
+def of (i) : G i →+* DirectLimit G f where
   __ := NonUnitalRing.of G f i
   toFun x := ⟦⟨i, x⟩⟧
   map_one' := (one_def i).symm
@@ -797,7 +793,7 @@ end Ring
 namespace NonUnitalStarRing
 
 variable [∀ i, NonUnitalNonAssocSemiring (G i)] [∀ i j h, NonUnitalRingHomClass (T h) (G i) (G j)]
-variable [∀ i, StarRing (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
+variable [∀ i, Star (G i)] [∀ i j h, StarHomClass (T h) (G i) (G j)]
 variable [Nonempty ι]
 
 variable (G f) in
@@ -810,7 +806,7 @@ noncomputable def of (i) : G i →⋆ₙ+* DirectLimit G f where
 
 lemma of_f {i j} (hij) (x) : of G f j (f i j hij x) = of G f i x := .symm <| eq_of_le ..
 
-variable (P : Type*) [NonUnitalNonAssocSemiring P] [StarRing P]
+variable (P : Type*) [NonUnitalNonAssocSemiring P] [Star P]
 variable (G f) in
 /-- The universal property of the direct limit: maps from the components to another StarRing
 that respect the directed system structure (i.e. make some diagram commute) give rise

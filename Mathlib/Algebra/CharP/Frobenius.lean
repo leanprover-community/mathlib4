@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.CharP.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Frobenius endomorphism
 
@@ -30,7 +27,7 @@ files forbidding to import algebra-related definitions (see `Mathlib/Algebra/Cha
 section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {S : Type*} [CommSemiring S]
-variable (f : R →* S) (g : R →+* S) (p m n : ℕ) [ExpChar R p] [ExpChar S p] (x y : R)
+variable (f : R →* S) (g : R →+* S) (p m n : ℕ) [ExpChar R p] [ExpChar S p] (x : R)
 
 lemma frobenius_def : frobenius R p x = x ^ p := rfl
 

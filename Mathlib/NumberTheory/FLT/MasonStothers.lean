@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Radical
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mason-Stothers theorem
 
@@ -17,7 +14,7 @@ This file states and proves the Mason-Stothers theorem, which is a polynomial ve
 ABC conjecture. For (pairwise) coprime polynomials `a, b, c` (over a field) with `a + b + c = 0`,
 we have `max {deg(a), deg(b), deg(c)} + 1 ≤ deg(rad(abc))` or `a' = b' = c' = 0`.
 
-Proof is based on this online note by Franz Lemmermeyer http://www.fen.bilkent.edu.tr/~franz/ag05/ag-02.pdf,
+Proof is based on this online note by Franz Lemmermeyer {url}`http://www.fen.bilkent.edu.tr/~franz/ag05/ag-02.pdf`,
 which is essentially based on Noah Snyder's paper "An Alternative Proof of Mason's Theorem",
 but slightly different.
 -/
@@ -36,7 +33,7 @@ private theorem abc_subcall {a b c w : k[X]} {hw : w ≠ 0} (wab : w = wronskian
   have abc_nz := mul_ne_zero ab_nz hc
   -- bound the degree of `divRadical (a * b * c)` using Wronskian `w`
   set abc_dr := divRadical (a * b * c)
-  have abc_dr_ndeg_lt : abc_dr.natDegree < a.natDegree + b.natDegree := by
+  have abc_dr_ndeg_lt : abc_dr.natDegree < a.natDegree + b.natDegree :=
     calc
       abc_dr.natDegree ≤ w.natDegree := Polynomial.natDegree_le_of_dvd abc_dr_dvd_w hw
       _ < a.natDegree + b.natDegree := by rw [wab] at hw ⊢; exact natDegree_wronskian_lt_add hw
@@ -53,7 +50,7 @@ private theorem abc_subcall {a b c w : k[X]} {hw : w ≠ 0} (wab : w = wronskian
     _ < a.natDegree + b.natDegree + abc_r.natDegree :=
       Nat.add_lt_add_right abc_dr_ndeg_lt _
 
-/-- **Polynomial ABC theorem.** -/
+/-- *Polynomial ABC theorem.* -/
 protected theorem Polynomial.abc
     {a b c : k[X]} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
     (hab : IsCoprime a b) (hsum : a + b + c = 0) :
@@ -91,7 +88,7 @@ protected theorem Polynomial.abc
   · right
     rw [hw] at wab wbc
     obtain ⟨ga, gb⟩ := hab.wronskian_eq_zero_iff.mp wab.symm
-    obtain ⟨_, gc⟩ := hbc.wronskian_eq_zero_iff.mp wbc.symm
+    obtain ⟨-, gc⟩ := hbc.wronskian_eq_zero_iff.mp wbc.symm
     exact ⟨ga, gb, gc⟩
   · left
     -- use `abc_subcall` three times, using the symmetry in `a, b, c`

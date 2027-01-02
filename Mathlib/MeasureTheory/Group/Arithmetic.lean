@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for measurability of operations
 
@@ -171,7 +168,7 @@ instance Monoid.measurablePow (M : Type*) [Monoid M] [MeasurableSpace M] [Measur
     MeasurablePow M ℕ :=
   ⟨measurable_from_prod_countable_left fun n => by
       induction n with
-      | zero => simp only [pow_zero, ← Pi.one_def, measurable_one]
+      | zero => simp [← Pi.one_def, measurable_one]
       | succ n ih =>
         simp only [pow_succ]
         exact ih.mul measurable_id⟩
@@ -526,7 +523,7 @@ instance Pi.instMeasurableConstSMul {ι : Type*} {α : ι → Type*} [∀ i, SMu
 /-- If a scalar is central, then its right action is measurable when its left action is. -/
 @[to_additive /-- If a vector is central, then its right action is measurable when its left
 action is. -/]
-nonrec instance MulOpposite.instMeasurableConstSMul [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α]
+instance MulOpposite.instMeasurableConstSMul [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α]
     [MeasurableConstSMul M α] : MeasurableConstSMul Mᵐᵒᵖ α where
   measurable_const_smul := by simpa using measurable_const_smul
 
@@ -578,7 +575,7 @@ instance AddMonoid.measurableSMul_nat₂ (M : Type*) [AddMonoid M] [MeasurableSp
     suffices Measurable fun p : M × ℕ => p.2 • p.1 by apply this.comp measurable_swap
     refine measurable_from_prod_countable_left fun n => ?_
     induction n with
-    | zero => simp only [zero_smul, ← Pi.zero_def, measurable_zero]
+    | zero => simp [← Pi.zero_def, measurable_zero]
     | succ n ih =>
       simp only [succ_nsmul]
       exact ih.add measurable_id⟩
@@ -623,7 +620,7 @@ theorem measurableSMul₂_iterateMulAct : MeasurableSMul₂ (IterateMulAct f) α
 end IterateMulAct
 
 section MulAction
-variable {G G₀ M β α : Type*} [MeasurableSpace β] [MeasurableSpace α] {f : α → β} {μ : Measure α}
+variable {G₀ M β α : Type*} [MeasurableSpace β] [MeasurableSpace α] {f : α → β} {μ : Measure α}
 
 section Group
 variable {G : Type*} [Group G] [MulAction G β] [MeasurableConstSMul G β]

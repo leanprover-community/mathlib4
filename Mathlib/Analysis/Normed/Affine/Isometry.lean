@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Algebra.AffineSubspace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine isometries
 
@@ -81,7 +78,7 @@ theorem coe_toAffineMap : ⇑f.toAffineMap = f := by
   rfl
 
 theorem toAffineMap_injective : Injective (toAffineMap : (P →ᵃⁱ[𝕜] P₂) → P →ᵃ[𝕜] P₂) := by
-  rintro ⟨f, _⟩ ⟨g, _⟩ rfl
+  rintro ⟨f, -⟩ ⟨g, -⟩ rfl
   rfl
 
 theorem coeFn_injective : @Injective (P →ᵃⁱ[𝕜] P₂) (P → P₂) (↑) :=
@@ -202,7 +199,7 @@ theorem toContinuousAffineMap_inj {f g : P →ᵃⁱ[𝕜] P₂} :
 theorem coe_toContinuousAffineMap : ⇑f.toContinuousAffineMap = f := rfl
 
 @[simp]
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] {g : α → P} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] {g : X → P} :
     Continuous (f ∘ g) ↔ Continuous g :=
   f.isometry.comp_continuous_iff
 
@@ -690,14 +687,14 @@ theorem ediam_image (s : Set P) : ediam (e '' s) = ediam s :=
 theorem diam_image (s : Set P) : Metric.diam (e '' s) = Metric.diam s :=
   e.isometry.diam_image s
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 @[simp]
-theorem comp_continuousOn_iff {f : α → P} {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {f : X → P} {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.isometry.comp_continuousOn_iff
 
 @[simp]
-theorem comp_continuous_iff {f : α → P} : Continuous (e ∘ f) ↔ Continuous f :=
+theorem comp_continuous_iff {f : X → P} : Continuous (e ∘ f) ↔ Continuous f :=
   e.isometry.comp_continuous_iff
 
 section Constructions

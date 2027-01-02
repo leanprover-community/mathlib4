@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Common
 import Batteries.Data.List.Perm
 import Mathlib.Tactic.Attr.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting in lists
 
@@ -24,8 +21,6 @@ elements of a list satisfying a predicate and equal to a given element respectiv
 public section
 
 assert_not_exists Monoid Set.range
-
-open Nat
 
 variable {α β : Type*}
 

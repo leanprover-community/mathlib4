@@ -9,9 +9,6 @@ public meta import Lean.Meta.Tactic.Apply
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coherence tactic
 
@@ -49,9 +46,9 @@ structure Normalize.Result where
   toNormalize : Mor₂Iso
   deriving Inhabited
 
-open Mor₂Iso MonadMor₂Iso
+open MonadMor₂Iso
 
-variable {ρ : Type} [Context ρ] [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
+variable {ρ : Type} [MonadMor₁ (CoherenceM ρ)] [MonadMor₂Iso (CoherenceM ρ)]
 
 /-- Meta version of `CategoryTheory.FreeBicategory.normalizeIso`. -/
 def normalize (p : NormalizedHom) (f : Mor₁) :

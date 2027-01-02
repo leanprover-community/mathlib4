@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.IsTensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic algebras are stable under base change
 
@@ -39,7 +36,7 @@ is a pushout.
 
 namespace QuadraticAlgebra
 
-open TensorProduct
+open scoped TensorProduct
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] (a b : R)
 

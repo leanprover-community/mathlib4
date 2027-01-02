@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Topology.Algebra.NonUnitalAlgebra
 public import Mathlib.Topology.Algebra.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-unital topological star (sub)algebras
 
@@ -52,6 +49,11 @@ def topologicalClosure (s : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgeb
   { s.toNonUnitalSubalgebra.topologicalClosure with
     star_mem' := fun h ↦ map_mem_closure continuous_star h fun _ ↦ star_mem
     carrier := _root_.closure (s : Set A) }
+
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalStarSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
 
 theorem le_topologicalClosure (s : NonUnitalStarSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
@@ -104,11 +106,22 @@ lemma topologicalClosure_map (hφ : IsClosedMap φ) (hφ' : Continuous φ) :
 open NonUnitalStarAlgebra in
 -- we have to shadow the variables because some things currently require `StarRing`
 lemma topologicalClosure_adjoin_le_centralizer_centralizer (R : Type*) {A : Type*}
-    [CommSemiring R] [StarRing R] [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A]
+    [CommSemiring R] [Star R] [TopologicalSpace A] [NonUnitalSemiring A] [Star A] [StarRing A]
     [Module R A] [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
-    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] [T2Space A] (s : Set A) :
-    (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    [T2Space A] (s : Set A) : (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal _ (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
+
+/-- A non-unital star subalgebra of a non-unital topological star algebra is dense if and only if
+its topological closure is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [Star R]
+    [TopologicalSpace A] [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A]
+    [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    {s : NonUnitalStarSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 end Semiring
 
@@ -147,7 +160,8 @@ namespace NonUnitalStarAlgebra
 
 open NonUnitalStarSubalgebra
 
-variable (R : Type*) {A : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [StarRing A]
+variable (R : Type*) {A : Type*} [CommSemiring R] [Star R] [NonUnitalSemiring A] [Star A]
+  [StarRing A]
 variable [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 variable [TopologicalSpace A] [IsSemitopologicalSemiring A] [ContinuousConstSMul R A]
 variable [ContinuousStar A]
@@ -183,7 +197,7 @@ instance isMulCommutative [T2Space A] (x : A) [IsStarNormal x] :
     IsMulCommutative (elemental R x) :=
   isMulCommutative_topologicalClosure _
 
-instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A] [StarRing A]
+instance {A : Type*} [UniformSpace A] [CompleteSpace A] [NonUnitalSemiring A] [Star A] [StarRing A]
     [IsSemitopologicalSemiring A] [ContinuousStar A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [StarModule R A] [ContinuousConstSMul R A] (x : A) :
     CompleteSpace (elemental R x) :=

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Over
 
 import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Yoneda embedding is dense
 

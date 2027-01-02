@@ -7,14 +7,11 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition in terms of an equalizer of products
 
 Here we set up the machinery for the "usual" definition of the sheaf condition,
-e.g. as in https://stacks.math.columbia.edu/tag/0072
+e.g. as in {url}`https://stacks.math.columbia.edu/tag/0072`
 in terms of an equalizer diagram where the two objects are
 `∏ᶜ F.obj (U i)` and `∏ᶜ F.obj (U i) ⊓ (U j)`.
 
@@ -182,7 +179,7 @@ to the "pairwise intersections" sheaf condition.
 
 namespace SheafConditionPairwiseIntersections
 
-open CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom
+open CategoryTheory.Pairwise
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
@@ -298,7 +295,6 @@ def coneEquivInverse :
         · dsimp
           rw [← f.w WalkingParallelPair.one, Category.assoc] }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps]
@@ -312,7 +308,7 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
         rcases j with ⟨⟩
         all_goals
           dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+          simp }
   inv :=
     { hom := 𝟙 _
       w := fun j => by
@@ -320,7 +316,7 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
         rcases j with ⟨⟩
         all_goals
           dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+          simp }
 
 set_option backward.defeqAttrib.useBackward true in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
@@ -361,7 +357,7 @@ def coneEquivCounitIso :
     fun {c d} f => by
     ext
     dsimp
-    simp only [Category.comp_id, Category.id_comp]
+    simp
 
 set_option backward.defeqAttrib.useBackward true in
 /--

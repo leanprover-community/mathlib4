@@ -12,9 +12,6 @@ public import Mathlib.Probability.Distributions.Gaussian.CharFun
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Measurable
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multivariate Gaussian distributions
 
@@ -41,7 +38,7 @@ multivariate Gaussian distribution
 
 @[expose] public section
 
-open MeasureTheory Matrix WithLp Module Complex
+open MeasureTheory Matrix WithLp Complex
 open scoped RealInnerProductSpace MatrixOrder Matrix.Norms.L2Operator
 
 namespace ProbabilityTheory

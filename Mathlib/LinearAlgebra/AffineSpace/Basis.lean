@@ -10,12 +10,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Pointwise
 public import Mathlib.LinearAlgebra.Basis.SMul
 
-import Mathlib.Algebra.Group.Action.FunLike
-import Mathlib.Algebra.Module.FunLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine bases and barycentric coordinates
 
@@ -56,7 +50,7 @@ open scoped Finset
 
 open Module Set
 
-open scoped Affine Pointwise
+open scoped Affine
 
 section Coordinates
 
@@ -187,8 +181,8 @@ noncomputable def coord (i : ι) : P →ᵃ[k] k where
   toFun q := 1 - (b.basisOf i).sumCoords (q -ᵥ b i)
   linear := -(b.basisOf i).sumCoords
   map_vadd' q v := by
-    rw [vadd_vsub_assoc, map_add, vadd_eq_add, LinearMap.neg_apply, sub_add_eq_sub_sub_swap,
-      add_comm, sub_eq_add_neg]
+    rw [vadd_vsub_assoc, map_add, vadd_eq_add, neg_apply, sub_add_eq_sub_sub_swap, add_comm,
+      sub_eq_add_neg]
 
 @[simp]
 theorem linear_eq_sumCoords (i : ι) : (b.coord i).linear = -(b.basisOf i).sumCoords :=

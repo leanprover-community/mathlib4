@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Local properties of smooth functions which depend on both the source and target
 
 In this file, we consider local properties of functions between manifolds, which depend on both the
@@ -42,7 +39,7 @@ local property of this form.
 
 public section
 
-open scoped Manifold Topology ContDiff
+open scoped ContDiff
 
 open Set
 

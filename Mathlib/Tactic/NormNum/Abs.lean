@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Tactic.NormNum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` plugin for `abs`
 
@@ -21,7 +18,7 @@ public meta section
 
 namespace Mathlib.Meta.NormNum
 
-open Lean.Meta Qq
+open Qq
 
 theorem isNat_abs_nonneg {α : Type*} [Ring α] [Lattice α] [IsOrderedRing α]
     {a : α} {na : ℕ} (pa : IsNat a na) : IsNat |a| na := by

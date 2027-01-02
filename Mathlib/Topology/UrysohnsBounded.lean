@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.UrysohnsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Urysohn's lemma for bounded continuous functions
 
@@ -25,11 +22,11 @@ Urysohn's lemma, normal topological space
 
 public section
 
-open BoundedContinuousFunction
+open scoped BoundedContinuousFunction
 
-open Set Function
+open Set
 
-/-- **Urysohn's lemma**: if `s` and `t` are two disjoint closed sets in a normal topological
+/-- *Urysohn's lemma*: if `s` and `t` are two disjoint closed sets in a normal topological
 space `X`, then there exists a continuous function `f : X → ℝ` such that
 
 * `f` equals zero on `s`;

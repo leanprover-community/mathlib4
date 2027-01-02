@@ -7,9 +7,6 @@ module
 
 public import Mathlib.ModelTheory.Equivalence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quantifier Complexity
 
@@ -42,7 +39,7 @@ namespace Language
 variable {L : Language.{u, v}} {M : Type w} [L.Structure M] {α : Type u'} {β : Type v'}
 variable {n l : ℕ} {φ : L.BoundedFormula α l}
 
-open FirstOrder Structure Fin
+open Fin
 
 namespace BoundedFormula
 
@@ -384,7 +381,7 @@ lemma IsQF.realize_embedding {φ : L.BoundedFormula α n} (hQF : φ.IsQF)
     | rel R ts =>
       simp only [realize_rel, ← Sum.comp_elim, HomClass.realize_term]
       exact StrongHomClass.map_rel f R (fun i => Term.realize (Sum.elim v xs) (ts i))
-  | imp _ _ ihφ ihψ => simp only [realize_imp, ihφ, ihψ]
+  | imp _ _ ihφ ihψ => simp [ihφ, ihψ]
 
 lemma IsUniversal.realize_embedding {φ : L.BoundedFormula α n} (hU : φ.IsUniversal)
     (f : F) {v : α → M} {xs : Fin n → M} :

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.Center
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-unital Star Subsemirings
 
@@ -24,8 +21,6 @@ This file is heavily inspired by `Mathlib/Algebra/Star/NonUnitalSubalgebra.lean`
 @[expose] public section
 
 universe v w w'
-
-variable {A : Type v}
 
 /-- A sub star semigroup is a subset of a magma which is closed under the `star`. -/
 structure SubStarSemigroup (M : Type v) [Mul M] [Star M] : Type v
@@ -57,13 +52,14 @@ instance instSetLike {R : Type v} [NonUnitalNonAssocSemiring R] [Star R] :
 
 initialize_simps_projections NonUnitalStarSubsemiring (carrier → coe, as_prefix coe)
 
-variable {R : Type v} [NonUnitalNonAssocSemiring R] [StarRing R]
+variable {R : Type v} [NonUnitalNonAssocSemiring R] [Star R]
 
 /-- The actual `NonUnitalStarSubsemiring` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass` and `StarMemClass`. -/
 @[simps]
-protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : NonUnitalStarSubsemiring R where
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [Star R] [SetLike S R]
+    [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) :
+    NonUnitalStarSubsemiring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -114,12 +110,11 @@ theorem copy_eq (S : NonUnitalStarSubsemiring R) (s : Set R) (hs : s = ↑S) : S
 
 section Center
 
-variable (R)
-
 /-- The center of a non-unital non-associative semiring `R` is the set of elements that
 commute and associate with everything in `R`, here realized as a non-unital star
 subsemiring. -/
-def center (R) [NonUnitalNonAssocSemiring R] [StarRing R] : NonUnitalStarSubsemiring R where
+def center (R) [NonUnitalNonAssocSemiring R] [Star R] [StarRing R] :
+    NonUnitalStarSubsemiring R where
   toNonUnitalSubsemiring := NonUnitalSubsemiring.center R
   star_mem' := Set.star_mem_center
 

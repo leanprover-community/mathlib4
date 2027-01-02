@@ -11,18 +11,17 @@ public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 public import Mathlib.RingTheory.Binomial
 
 import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # Binomial Series
 
 This file introduces the binomial series:
-$$
+$$`
 \sum_{k=0}^{\infty} \; \binom{a}{k} \; x^k = 1 + a x + \frac{a(a-1)}{2!} x^2 +
   \frac{a(a-1)(a-2)}{3!} x^3 + \cdots
-$$
-where $a$ is an element of a normed field $\mathbb{K}$,
-and $x$ is an element of a normed algebra over $\mathbb{K}$.
+`
+where `a` is an element of a normed field $`\mathbb{K}`,
+and `x` is an element of a normed algebra over $`\mathbb{K}`.
 
 ## Main Statements
 
@@ -43,7 +42,7 @@ lemma Complex.ofReal_choose (a : ℝ) (n : ℕ) :
     ↑(Ring.choose a n) = Ring.choose (a : ℂ) n :=
   Ring.map_choose (algebraMap ℝ ℂ) _ _
 
-/-- **Binomial series**: the (scalar) formal multilinear series with coefficients given
+/-- *Binomial series*: the (scalar) formal multilinear series with coefficients given
 by `Ring.choose a`. The sum of this series is `fun x ↦ (1 + x) ^ a` within the radius
 of convergence. -/
 noncomputable def binomialSeries {𝕂 : Type u} [Field 𝕂] [CharZero 𝕂] (𝔸 : Type v)

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maximal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The set of non-invertible elements of a monoid
 
@@ -65,7 +62,7 @@ theorem exists_max_ideal_of_mem_nonunits [CommSemiring α] (h : a ∈ nonunits �
   use I, Imax
   apply H
   apply Ideal.subset_span
-  exact Set.mem_singleton a
+  exact Set.mem_singleton_self a
 
 namespace Submonoid
 

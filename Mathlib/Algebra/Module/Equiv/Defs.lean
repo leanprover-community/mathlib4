@@ -8,11 +8,6 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 
-import Mathlib.Algebra.Group.IsApply
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Semi)linear equivalences
 
@@ -112,7 +107,7 @@ end
 namespace SemilinearEquivClass
 
 variable (F : Type*) [Semiring R] [Semiring S]
-variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂]
+variable [AddCommMonoid M] [AddCommMonoid M₂]
 variable [Module R M] [Module S M₂] {σ : R →+* S} {σ' : S →+* R}
 
 instance (priority := 100) [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
@@ -138,7 +133,7 @@ variable [Semiring R] [Semiring S]
 
 section
 
-variable [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂]
+variable [AddCommMonoid M] [AddCommMonoid M₂]
 -- See note [implicit instance arguments]
 variable {modM : Module R M} {modM₂ : Module S M₂} {σ : R →+* S} {σ' : S →+* R}
 variable [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
@@ -590,10 +585,10 @@ protected def cast {ι : Type*} {M : ι → Type*}
 @[simps]
 def _root_.RingEquiv.toSemilinearEquiv (f : R ≃+* S) :
     haveI := RingHomInvPair.of_ringEquiv f
-    haveI := RingHomInvPair.symm (↑f : R →+* S) (f.symm : S →+* R)
-    R ≃ₛₗ[(↑f : R →+* S)] S :=
+    haveI := RingHomInvPair.symm f.toRingHom f.symm.toRingHom
+    R ≃ₛₗ[f.toRingHom] S :=
   haveI := RingHomInvPair.of_ringEquiv f
-  haveI := RingHomInvPair.symm (↑f : R →+* S) (f.symm : S →+* R)
+  haveI := RingHomInvPair.symm f.toRingHom f.symm.toRingHom
   { f with
     toFun := f
     map_smul' := f.map_mul }

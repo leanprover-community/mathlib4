@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Characterization of positive continuous linear functionals on C⋆-algebras
 
 In this file we show that a continuous linear functional `f` on a non-unital C⋆-algebra is
@@ -21,7 +18,8 @@ the algebra is unital, `f` is monotone if and only if `‖f‖ = f 1`. -/
 
 public section
 
-open ComplexOrder Topology Filter Complex CStarRing
+open Filter Complex CStarRing
+open scoped ComplexOrder Topology
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 

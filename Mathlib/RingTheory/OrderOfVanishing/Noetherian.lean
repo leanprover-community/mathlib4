@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order of vanishing in Noetherian rings.
 
@@ -191,8 +188,6 @@ lemma ordFrac_irreducible
   simp [ordFrac_eq_valuation_inv, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
     IsDiscreteValuationRing.intValuation_maximalIdeal,
     IsDiscreteValuationRing.addVal_uniformizer hϖ, ← WithZero.exp_eq_coe_ofAdd]
-
-open IsDedekindDomain
 
 lemma isUnit_iff_ordFrac_one_of_isDiscreteValuationRing {x : R} :
     IsUnit x ↔ ordFrac R (algebraMap R K x) = 1 := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categories with finite (co)products
 
@@ -20,8 +17,6 @@ Typeclasses representing categories with (co)products over finite indexing types
 public section
 
 universe w v u
-
-open CategoryTheory
 
 namespace CategoryTheory.Limits
 

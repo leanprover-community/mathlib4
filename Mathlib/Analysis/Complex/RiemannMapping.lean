@@ -5,26 +5,17 @@ Authors: Yury Kudryashov
 -/
 module
 
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Complex.BranchLogRoot
-import Mathlib.Analysis.Complex.Order
-import Mathlib.CategoryTheory.Category.Init
-import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.ContinuousFunctionalCalculus
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Riemann mapping theorem
 
 This file contains partial results towards Riemann Mapping Theorem.
-A complete proof is available at https://github.com/leanprover-community/mathlib4/pull/33505,
+A complete proof is available at {url}`https://github.com/leanprover-community/mathlib4/pull/33505`,
 though it may fail to compile with the latest Mathlib.
 
 It is being brought up to Mathlib code standards and merged in a series of smaller PRs.
@@ -35,7 +26,7 @@ so they're private.
 set_option linter.privateModule false -- TODO: remove when we add the main theorem
 
 open Function Filter Metric Set
-open scoped Pointwise Topology
+open scoped Topology
 
 namespace Complex
 
@@ -99,7 +90,7 @@ theorem exists_injective_not_dense_image_deriv_ne_zero {U : Set ℂ} (hUo : IsOp
     -- because `f a = - f b` implies `a = (f a) ^ 2 = (- f b) ^ 2 = b`, hence `f a = f b = 0`,
     -- which is impossible.
     filter_upwards [this]
-    rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
+    rintro - ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
     obtain rfl : a = b := by
       rw [← hf_inv b, hab]
       simp [hf_inv a]

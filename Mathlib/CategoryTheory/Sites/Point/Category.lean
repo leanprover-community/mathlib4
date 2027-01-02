@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of points of a site
 
@@ -19,8 +16,8 @@ morphism `Φ₂.fiber ⟶ Φ₁.fiber` (SGA 4 IV 3.2).
 
 ## References
 
-* {cite "sga-4-tome-1"}[Alexander Grothendieck and Jean-Louis Verdier, _Exposé IV : Topos_,
-  SGA 4 IV 3.2]
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4 IV 3.2
 -/
 
 @[expose] public section
@@ -29,7 +26,7 @@ universe w v v' u u'
 
 namespace CategoryTheory
 
-open Limits Opposite
+open Limits
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 

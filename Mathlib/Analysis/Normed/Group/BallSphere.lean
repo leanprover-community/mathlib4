@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Uniform
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Negation on spheres and balls
 
@@ -19,14 +16,14 @@ closed balls in a seminormed group.
 
 public section
 
-open Metric Set Topology
+open Metric Topology
 
 variable {E : Type*} [i : SeminormedAddCommGroup E] {r : ℝ}
 
 /-- We equip the sphere, in a seminormed group, with a formal operation of negation, namely the
 antipodal map. -/
 instance : InvolutiveNeg (sphere (0 : E) r) where
-  neg := Subtype.map Neg.neg fun w => by simp
+  neg x := ⟨-x.val, by simp⟩
   neg_neg x := Subtype.ext <| neg_neg x.val
 
 @[simp]
@@ -38,7 +35,7 @@ instance : ContinuousNeg (sphere (0 : E) r) := IsInducing.subtypeVal.continuousN
 /-- We equip the ball, in a seminormed group, with a formal operation of negation, namely the
 antipodal map. -/
 instance {r : ℝ} : InvolutiveNeg (ball (0 : E) r) where
-  neg := Subtype.map Neg.neg fun w => by simp
+  neg x := ⟨-x.val, by cases x with | mk x hx => simpa using hx⟩
   neg_neg x := Subtype.ext <| neg_neg x.val
 
 @[simp] theorem coe_neg_ball {r : ℝ} (v : ball (0 : E) r) : ↑(-v) = (-v : E) := rfl
@@ -48,7 +45,7 @@ instance : ContinuousNeg (ball (0 : E) r) := IsInducing.subtypeVal.continuousNeg
 /-- We equip the closed ball, in a seminormed group, with a formal operation of negation, namely the
 antipodal map. -/
 instance {r : ℝ} : InvolutiveNeg (closedBall (0 : E) r) where
-  neg := Subtype.map Neg.neg fun w => by simp
+  neg x := ⟨-x, by cases x with | mk x hx => simpa using hx⟩
   neg_neg x := Subtype.ext <| neg_neg x.val
 
 @[simp] theorem coe_neg_closedBall {r : ℝ} (v : closedBall (0 : E) r) : ↑(-v) = (-v : E) := rfl

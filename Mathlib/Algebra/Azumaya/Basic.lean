@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Central.TensorProduct
 
 import Mathlib.Algebra.Central.End
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of Azumaya algebras
 
@@ -34,8 +31,6 @@ Noncommutative algebra, Azumaya algebra, Brauer Group
 public section
 
 open scoped TensorProduct
-
-open MulOpposite
 
 namespace IsAzumaya
 

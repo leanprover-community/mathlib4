@@ -9,9 +9,6 @@ public import Mathlib.Control.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Filter.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theorems about map and comap on filters.
 -/
@@ -20,14 +17,13 @@ set_option doc.verso.suggestions false
 
 assert_not_exists IsOrderedRing Fintype
 
-open Function Set Order
-open scoped symmDiff
+open Function Set
 
 universe u v w x y
 
 namespace Filter
 
-variable {α β γ δ : Type*} {ι : Sort*} {F : Filter α} {G : Filter β}
+variable {α β γ δ : Type*} {ι : Sort*}
 
 /-! ## Push-forwards, pull-backs, and the monad structure -/
 
@@ -304,8 +300,6 @@ theorem _root_.Function.Commute.filter_comap {f g : α → α} (h : Function.Com
 
 section
 
-open Filter
-
 theorem _root_.Function.LeftInverse.filter_map {f : α → β} {g : β → α} (hfg : LeftInverse g f) :
     LeftInverse (map g) (map f) := fun F ↦ by
   rw [map_map, hfg.comp_eq_id, map_id]
@@ -470,7 +464,7 @@ theorem map_comap (f : Filter β) (m : α → β) : (f.comap m).map m = f ⊓ �
   refine le_antisymm (le_inf map_comap_le <| le_principal_iff.2 range_mem_map) ?_
   rintro t' ⟨t, ht, sub⟩
   refine mem_inf_principal.2 (mem_of_superset ht ?_)
-  rintro _ hxt ⟨x, rfl⟩
+  rintro - hxt ⟨x, rfl⟩
   exact sub hxt
 
 theorem map_comap_setCoe_val (f : Filter β) (s : Set β) :
@@ -832,7 +826,7 @@ lemma generate_image_preimage_le_comap (U : Set (Set α)) (f : β → α) :
 section Applicative
 
 theorem singleton_mem_pure {a : α} : {a} ∈ (pure a : Filter α) :=
-  mem_singleton a
+  mem_singleton_self a
 
 theorem pure_injective : Injective (pure : α → Filter α) := fun a _ hab =>
   (Filter.ext_iff.1 hab { x | a = x }).1 rfl
@@ -995,7 +989,7 @@ end Bind
 
 end Filter
 
-open Filter
+open scoped Filter
 
 variable {α β : Type*} {F : Filter α} {G : Filter β}
 

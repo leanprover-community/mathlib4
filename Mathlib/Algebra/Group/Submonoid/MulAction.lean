@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Submonoid.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Actions by `Submonoid`s
 
@@ -46,8 +43,6 @@ instance (priority := low) [SMul M' α] [IsCancelSMul M' α] : IsCancelSMul s α
   right_cancel' _ _ _ eq := Subtype.ext <| IsCancelSMul.right_cancel _ _ _ eq
 
 section MulOneClass
-
-variable [MulOneClass M']
 
 @[to_additive]
 instance (priority := low) [SMul M' β] [SMul α β] [SMulCommClass M' α β] : SMulCommClass s α β :=

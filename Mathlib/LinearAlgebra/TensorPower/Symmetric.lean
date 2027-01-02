@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric tensor power of a semimodule over a commutative semiring
 
@@ -40,10 +37,11 @@ suppress_compilation
 
 universe u v w
 
-open TensorProduct Equiv
+open Equiv
+open scoped TensorProduct
 
 variable (R : Type u) (ι : Type w) [CommSemiring R] (M : Type v)
-  [AddCommMonoid M] [Module R M] (s : ι → M)
+  [AddCommMonoid M] [Module R M]
 
 /-- The relation on the `ι`-indexed tensor power of `M` where two tensors are equal
 if they are related by a permutation of `ι`. -/

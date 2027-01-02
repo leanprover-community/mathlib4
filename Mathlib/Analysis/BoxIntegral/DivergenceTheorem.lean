@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.BoxIntegral.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Divergence integral for Henstock-Kurzweil integral
 
@@ -44,11 +41,9 @@ Henstock-Kurzweil integral, integral, Stokes theorem, divergence theorem
 
 public section
 
-open scoped NNReal ENNReal Topology BoxIntegral
+open scoped NNReal Topology
 
-open ContinuousLinearMap (lsmul)
-
-open Filter Set Finset Metric
+open Set Finset Metric
 
 open BoxIntegral.IntegrationParams (GP gp_le)
 

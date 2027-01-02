@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Basic.Real.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The non-negative real numbers are a \*-ring, with the trivial \*-structure
 -/
@@ -21,7 +18,9 @@ assert_not_exists Finset
 
 open scoped NNReal
 
-instance : StarRing ℝ≥0 := starRingOfComm
+instance : Star ℝ≥0 := trivialStar
+
+instance : StarRing ℝ≥0 := starRing_trivialStar_of_comm
 
 instance : TrivialStar ℝ≥0 where
   star_trivial _ := rfl

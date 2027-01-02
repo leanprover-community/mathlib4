@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quasi-Measure-Preserving Functions
 
@@ -31,14 +28,16 @@ variable {α β γ δ : Type*}
 
 namespace MeasureTheory
 
-open Set Function ENNReal Measure
+open Set Function Measure
+open scoped ENNReal
 open Filter hiding map
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
   {μ ν : Measure α} {s : Set α}
 
 /-- A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. -/
+`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. Using
+`MeasureTheory.Measure.AbsolutelyContinuous.mk`, only measurable sets `s` may be considered. -/
 @[fun_prop]
 structure QuasiMeasurePreserving {m0 : MeasurableSpace α} (f : α → β)
   (μa : Measure α := by volume_tac)
@@ -83,6 +82,23 @@ theorem mono (ha : μa' ≪ μa) (hb : μb ≪ μb') (h : QuasiMeasurePreserving
     QuasiMeasurePreserving f μa' μb' :=
   (h.mono_left ha).mono_right hb
 
+theorem of_eq_ae {μ' ν' : Measure α} {f : α → α} (hf : QuasiMeasurePreserving f μ ν)
+    (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ' ν' :=
+  hf.mono hμ.ge.absolutelyContinuous_of_ae hν.le.absolutelyContinuous_of_ae
+
+theorem congr_ae {μ' ν' : Measure α} {f : α → α} (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ ν ↔ QuasiMeasurePreserving f μ' ν' :=
+  ⟨fun h ↦ h.of_eq_ae hμ hν, fun h ↦ h.of_eq_ae hμ.symm hν.symm⟩
+
+theorem congr_ae' {f : α → α} (h : ae μ = ae ν) :
+    QuasiMeasurePreserving f μ μ ↔ QuasiMeasurePreserving f ν ν :=
+  QuasiMeasurePreserving.congr_ae h h
+
+theorem of_eq_ae' {f : α → α} (hf : QuasiMeasurePreserving f μ μ) (h : ae μ = ae ν) :
+    QuasiMeasurePreserving f ν ν :=
+  (QuasiMeasurePreserving.congr_ae' h).1 hf
+
 @[fun_prop]
 protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserving g μb μc)
     (hf : QuasiMeasurePreserving f μa μb) : QuasiMeasurePreserving (g ∘ f) μa μc :=
@@ -95,7 +111,7 @@ protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserv
 protected theorem iterate {f : α → α} (hf : QuasiMeasurePreserving f μa μa) :
     ∀ n, QuasiMeasurePreserving f^[n] μa μa
   | 0 => QuasiMeasurePreserving.id μa
-  | n + 1 => (hf.iterate n).comp hf
+  | n + 1 => hf.comp (hf.iterate n)
 
 protected theorem congr (hf : QuasiMeasurePreserving f μa μb) {f' : α → β}
     (h : f =ᵐ[μa] f') : QuasiMeasurePreserving f' μa μb := by
@@ -254,8 +270,6 @@ theorem pairwise_aedisjoint_of_aedisjoint_forall_ne_one {G α : Type*} [Group G]
 
 end Pointwise
 
-open Measure
-
 theorem NullMeasurable.comp_quasiMeasurePreserving {ν : Measure β}
     {f : α → β} {g : β → γ} (hg : NullMeasurable g ν) (hf : QuasiMeasurePreserving f μ ν) :
     NullMeasurable (g ∘ f) μ := fun _s hs ↦ (hg hs).preimage hf
@@ -359,7 +373,7 @@ open MeasureTheory
 
 namespace MeasurableEquiv
 
-variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α}
+variable {_ : MeasurableSpace α} [MeasurableSpace β]
 
 theorem quasiMeasurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
     QuasiMeasurePreserving e.symm (μ.map e) μ :=
@@ -369,8 +383,6 @@ theorem quasiMeasurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
 end MeasurableEquiv
 
 namespace AEMeasurable
-
-open Measure
 
 variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
   {μa : Measure α} {μb : Measure β} {f : α → β}

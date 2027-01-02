@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Riemannian vector bundles
 
 Given a real vector bundle over a topological space whose fibers are all endowed with an inner
@@ -510,7 +507,7 @@ def ContinuousRiemannianMetric.toRiemannianMetric (g : ContinuousRiemannianMetri
 a `ContinuousRiemannianMetric`, then we make sure typeclass inference can infer automatically
 that the bundle is a continuous Riemannian bundle. -/
 instance (g : ContinuousRiemannianMetric F E) :
-    letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩;
+    letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
     IsContinuousRiemannianBundle F E := by
   let : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
   exact ⟨⟨g.inner, g.continuous, fun b v w ↦ rfl⟩⟩

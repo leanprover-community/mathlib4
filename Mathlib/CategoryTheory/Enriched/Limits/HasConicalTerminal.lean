@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Limits.HasConicalProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of conical terminal objects
 -/
@@ -20,7 +17,7 @@ universe w v' v u u'
 
 namespace CategoryTheory.Enriched
 
-open Limits HasConicalLimit
+open Limits
 
 /-- A category has a conical terminal object
 if it has a conical limit over the empty diagram. -/

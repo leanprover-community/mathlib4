@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Order.Hom.WithTopBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The extended real numbers
 
@@ -30,7 +27,8 @@ real, ereal, complete lattice
 
 @[expose] public section
 
-open Function ENNReal NNReal Set
+open Function Set
+open scoped ENNReal NNReal
 
 noncomputable section
 
@@ -104,6 +102,7 @@ instance : Coe ℝ≥0∞ EReal :=
 @[simp, norm_cast] lemma _root_.ENNReal.toEReal_zero : ((0 : ℝ≥0∞) : EReal) = 0 := rfl
 @[simp, norm_cast] lemma _root_.ENNReal.toEReal_one : ((1 : ℝ≥0∞) : EReal) = 1 := rfl
 
+@[simp, norm_cast]
 lemma _root_.ENNReal.toEReal_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : ℝ) : EReal) = ofNat(n) := rfl
 
@@ -904,7 +903,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open scoped Qq
 
 /-- Extension for the `positivity` tactic: cast from `ℝ` to `EReal`. -/
 @[positivity Real.toEReal _]

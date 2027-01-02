@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Projectivization.Constructions
 
 import Mathlib.Combinatorics.Hall.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Configurations of Points and lines
 
@@ -66,12 +63,12 @@ instance : Membership (Dual L) (Dual P) :=
   ⟨Function.swap (Membership.mem : L → P → Prop)⟩
 
 /-- A configuration is nondegenerate if:
-  1) there does not exist a line that passes through all of the points,
-  2) there does not exist a point that is on all of the lines,
-  3) there is at most one line through any two points,
-  4) any two lines have at most one intersection point.
+1) there does not exist a line that passes through all of the points,
+2) there does not exist a point that is on all of the lines,
+3) there is at most one line through any two points,
+4) any two lines have at most one intersection point.
 
-  Conditions 3 and 4 are equivalent. -/
+Conditions 3 and 4 are equivalent. -/
 class Nondegenerate : Prop where
   exists_point : ∀ l : L, ∃ p, p ∉ l
   exists_line : ∀ p, ∃ l : L, p ∉ l
@@ -232,7 +229,7 @@ theorem HasLines.card_le [HasLines P L] [Fintype P] [Fintype L] :
         refine sum_lt_sum_of_subset (subset_univ _) (mem_univ p) ?_ ?_ fun p _ _ ↦ zero_le
         · simpa only [Finset.mem_map, exists_prop, Finset.mem_univ, true_and]
         · rw [lineCount, Nat.card_eq_fintype_card, Fintype.card_pos_iff]
-          obtain ⟨l, _⟩ := @exists_line P L _ _ p
+          obtain ⟨l, -⟩ := @exists_line P L _ _ p
           exact
             let := not_exists.mp hp l
             ⟨⟨mkLine this, (mkLine_ax this).2⟩⟩
@@ -454,7 +451,7 @@ theorem card_points [Fintype P] [Finite L] : Fintype.card P = order P L ^ 2 + or
   classical
     have h1 : Fintype.card { q // q ≠ p } + 1 = Fintype.card P := by
       apply (eq_tsub_iff_add_eq_of_le (Nat.succ_le_of_lt (Fintype.card_pos_iff.mpr ⟨p⟩))).mp
-      convert (Fintype.card_subtype_compl _).trans (congr_arg _ (Fintype.card_subtype_eq p))
+      exact (Fintype.card_subtype_compl _).trans (congr_arg _ (Fintype.card_subtype_eq p))
     have h2 : ∀ l : { l : L // p ∈ l }, Fintype.card { q // q ∈ l.val ∧ q ≠ p } = order P L := by
       intro l
       rw [← Fintype.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ l.val) (· ≠ p)),

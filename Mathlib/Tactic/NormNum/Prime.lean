@@ -9,9 +9,6 @@ public meta import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Tactic.NormNum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` extensions on natural numbers
 
@@ -31,7 +28,8 @@ Note: `evalMinFac.aux` does not raise a stack overflow, which can be checked by 
 
 public meta section
 
-open Nat Qq Lean Meta
+open Nat Lean Meta
+open scoped Qq
 
 namespace Mathlib.Meta.NormNum
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of monic polynomials
 
@@ -23,17 +20,15 @@ noncomputable section
 
 open Finset
 
-open Polynomial
-
 namespace Polynomial
 
 universe u v y
 
-variable {R : Type u} {S : Type v} {a b : R} {m n : ℕ} {ι : Type y}
+variable {R : Type u} {S : Type v} {a : R} {n : ℕ} {ι : Type y}
 
 section Semiring
 
-variable [Semiring R] {p q r : R[X]}
+variable [Semiring R] {p q : R[X]}
 
 theorem monic_zero_iff_subsingleton : Monic (0 : R[X]) ↔ Subsingleton R :=
   subsingleton_iff_zero_eq_one
@@ -73,12 +68,12 @@ theorem monic_mul_C_of_leadingCoeff_mul_eq_one {b : R} (hp : p.leadingCoeff * b 
 theorem monic_X_pow_add {n : ℕ} (H : degree p < n) : Monic (X ^ n + p) :=
   monic_of_degree_le n
     (le_trans (degree_add_le _ _) (max_le (degree_X_pow_le _) (le_of_lt H)))
-    (by rw [coeff_add, coeff_X_pow, ite_eq_left rfl, coeff_eq_zero_of_degree_lt H, add_zero])
+    (by rw [coeff_add, coeff_X_pow_apply, ite_eq_left rfl, coeff_eq_zero_of_degree_lt H, add_zero])
 
 variable (a) in
 theorem monic_X_pow_add_C {n : ℕ} (h : n ≠ 0) : (X ^ n + C a).Monic :=
   monic_X_pow_add (lt_of_le_of_lt degree_C_le
-    (by simp only [Nat.cast_pos, Nat.pos_iff_ne_zero, ne_eq, h, not_false_eq_true]))
+    (by simp [Nat.pos_iff_ne_zero, h]))
 
 theorem monic_X_add_C (x : R) : Monic (X + C x) :=
   pow_one (X : R[X]) ▸ monic_X_pow_add_C x one_ne_zero
@@ -159,7 +154,7 @@ theorem natDegree_mul_comm (hp : p.Monic) (q : R[X]) : (p * q).natDegree = (q * 
   simpa [hp.leadingCoeff, leadingCoeff_ne_zero]
 
 theorem _root_.Polynomial.not_isUnit_X_add_C [Nontrivial R] (a : R) : ¬ IsUnit (X + C a) := by
-  rintro ⟨⟨_, g, hfg, hgf⟩, rfl⟩
+  rintro ⟨⟨-, g, hfg, hgf⟩, rfl⟩
   have h := (monic_X_add_C a).natDegree_mul' (right_ne_zero_of_mul_eq_one hfg)
   rw [hfg, natDegree_one, natDegree_X_add_C] at h
   grind
@@ -279,7 +274,7 @@ end Semiring
 
 section CommSemiring
 
-variable [CommSemiring R] {p : R[X]}
+variable [CommSemiring R]
 
 theorem monic_multiset_prod_of_monic (t : Multiset ι) (f : ι → R[X]) (ht : ∀ i ∈ t, Monic (f i)) :
     Monic (t.map f).prod := by
@@ -304,22 +299,19 @@ theorem monic_finprod_of_monic (α : Type*) (f : α → R[X])
 
 theorem Monic.nextCoeff_multiset_prod (t : Multiset ι) (f : ι → R[X]) (h : ∀ i ∈ t, Monic (f i)) :
     nextCoeff (t.map f).prod = (t.map fun i => nextCoeff (f i)).sum := by
-  revert h
-  refine Multiset.induction_on t ?_ fun a t ih ht => ?_
-  · simp only [Multiset.notMem_zero, forall_prop_of_true, forall_prop_of_false, Multiset.map_zero,
-      Multiset.prod_zero, Multiset.sum_zero, not_false_iff, forall_true_iff]
-    rw [← C_1]
-    rw [nextCoeff_C_eq_zero]
-  · rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
+  induction t using Multiset.induction_on with
+  | zero => simp [nextCoeff_eq_zero]
+  | cons a t ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
       Monic.nextCoeff_mul, ih]
-    exacts [fun i hi => ht i (Multiset.mem_cons_of_mem hi), ht a (Multiset.mem_cons_self _ _),
-      monic_multiset_prod_of_monic _ _ fun b bs => ht _ (Multiset.mem_cons_of_mem bs)]
+    exacts [fun i hi => h i (Multiset.mem_cons_of_mem hi), h a (Multiset.mem_cons_self _ _),
+      monic_multiset_prod_of_monic _ _ fun b bs => h _ (Multiset.mem_cons_of_mem bs)]
 
 theorem Monic.nextCoeff_prod (s : Finset ι) (f : ι → R[X]) (h : ∀ i ∈ s, Monic (f i)) :
     nextCoeff (∏ i ∈ s, f i) = ∑ i ∈ s, nextCoeff (f i) :=
   Monic.nextCoeff_multiset_prod s.val f h
 
-variable [NoZeroDivisors R] {p q : R[X]}
+variable [NoZeroDivisors R] {p : R[X]}
 
 lemma irreducible_of_monic (hp : p.Monic) (hp1 : p ≠ 1) :
     Irreducible p ↔ ∀ f g : R[X], f.Monic → g.Monic → f * g = p → f = 1 ∨ g = 1 := by
@@ -475,7 +467,7 @@ end Ring
 
 section NonzeroSemiring
 
-variable [Semiring R] [Nontrivial R] {p q : R[X]}
+variable [Semiring R] [Nontrivial R]
 
 @[simp]
 theorem not_monic_zero : ¬Monic (0 : R[X]) :=

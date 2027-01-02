@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.MeasureTheory.Covering.OneDim
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lebesgue Differentiation Theorem (Interval Version)
 
@@ -29,9 +26,7 @@ versions in this file.
 
 public section
 
-open MeasureTheory Set Filter Function IsUnifLocDoublingMeasure
-
-open scoped Topology
+open MeasureTheory Set IsUnifLocDoublingMeasure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 import Mathlib.Topology.Order.ProjIcc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse trigonometric functions.
 
@@ -25,7 +22,7 @@ Basic inequalities on trigonometric functions.
 
 noncomputable section
 
-open Filter Set Filter Real
+open Set
 
 open scoped Topology
 

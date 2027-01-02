@@ -9,9 +9,7 @@ public import Mathlib.Algebra.Group.NatPowAssoc
 public import Mathlib.Algebra.Group.PNatPowAssoc
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.Action
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 /-!
 # Poincaré disc
@@ -40,7 +38,7 @@ def UnitClosedDisc : Type :=
 @[inherit_doc] scoped[Complex.UnitDisc] notation "𝔻" => Complex.UnitDisc
 @[inherit_doc] scoped[Complex.UnitDisc] notation "𝕔𝔻" => Complex.UnitClosedDisc
 
-open UnitDisc
+open scoped UnitDisc
 
 namespace UnitDisc
 
@@ -69,6 +67,13 @@ theorem coe_inj {z w : 𝔻} : (z : ℂ) = w ↔ z = w := Subtype.val_inj
 
 @[fun_prop]
 theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : 𝔻 → ℂ) := .subtypeVal
+
+@[fun_prop]
+theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
+  isOpen_ball.isOpenEmbedding_subtypeVal
+
+@[simp]
+theorem range_coe : range ((↑) : 𝔻 → ℂ) = ball 0 1 := Subtype.range_coe
 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : 𝔻 → ℂ) := isEmbedding_coe.continuous
@@ -202,7 +207,7 @@ theorem tendsto_pow_atTop_nhds_zero (z : 𝔻) :
     Tendsto (fun n : ℕ+ ↦ z ^ n) atTop (𝓝 0) := by
   simp only [isEmbedding_coe.tendsto_nhds_iff, comp_def, coe_pow]
   exact tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.mpr z.norm_lt_one
-    |>.comp tendsto_PNat_val_atTop_atTop
+    |>.comp Pos.tendsto_val_atTop_atTop
 
 /-- Real part of a point of the unit disc. -/
 def re (z : 𝔻) : ℝ :=
@@ -255,6 +260,30 @@ instance : InvolutiveStar 𝔻 where
 
 instance : StarMul 𝔻 where
   star_mul z w := coe_injective <| by simp [mul_comm]
+
+section ofComplex
+
+/-- A section `ℂ → 𝔻` of the natural inclusion map, bundled as an `OpenPartialHomeomorph`. -/
+def ofComplex : OpenPartialHomeomorph ℂ 𝔻 := (isOpenEmbedding_coe.toOpenPartialHomeomorph _).symm
+
+@[simp]
+theorem ofComplex_coe (z : 𝔻) : ofComplex (z : ℂ) = z :=
+  isOpenEmbedding_coe.toOpenPartialHomeomorph_left_inv ..
+
+@[simp] lemma coe_symm_ofComplex : ⇑ofComplex.symm = UnitDisc.coe := rfl
+
+theorem ofComplex_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ofComplex z = mk z hz :=
+  ofComplex_coe (mk z hz)
+
+theorem coe_ofComplex {z : ℂ} (hz : ‖z‖ < 1) : (ofComplex z : ℂ) = z := by
+  rw [ofComplex_of_norm_lt_one hz, coe_mk]
+
+theorem coe_comp_ofComplex_eventuallyEq_id {z : ℂ} (hz : ‖z‖ < 1) :
+    UnitDisc.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
+  filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hz)] with w hw
+  exact coe_ofComplex (mem_ball_zero_iff.mp hw)
+
+end ofComplex
 
 end UnitDisc
 

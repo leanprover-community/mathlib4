@@ -34,8 +34,6 @@ public section
 
 assert_not_exists IsOrderedMonoid MonoidHom
 
-open Function
-
 universe u
 
 variable {R : Type u} {α : Type*}
@@ -293,7 +291,7 @@ theorem StrictAnti.mul_const_of_neg [ExistsAddOfLE R] [MulPosStrictMono R]
 
 end Monotone
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_le_mul_add_mul [ExistsAddOfLE R] [MulPosMono R]
     [AddLeftMono R] [AddLeftReflectLE R]
     (hab : a ≤ b) (hcd : c ≤ d) : a * d + b * c ≤ a * c + b * d := by
@@ -301,7 +299,7 @@ lemma mul_add_mul_le_mul_add_mul [ExistsAddOfLE R] [MulPosMono R]
   rw [mul_add, add_right_comm, mul_add, ← add_assoc]
   gcongr
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_le_mul_add_mul' [ExistsAddOfLE R] [MulPosMono R]
     [AddLeftMono R] [AddLeftReflectLE R]
     (hba : b ≤ a) (hdc : d ≤ c) : a * d + b * c ≤ a * c + b * d := by
@@ -309,7 +307,7 @@ lemma mul_add_mul_le_mul_add_mul' [ExistsAddOfLE R] [MulPosMono R]
 
 variable [AddLeftReflectLT R]
 
-/-- Binary strict **rearrangement inequality**. -/
+/-- Binary strict *rearrangement inequality*. -/
 lemma mul_add_mul_lt_mul_add_mul [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftStrictMono R]
     (hab : a < b) (hcd : c < d) : a * d + b * c < a * c + b * d := by
@@ -317,7 +315,7 @@ lemma mul_add_mul_lt_mul_add_mul [ExistsAddOfLE R] [MulPosStrictMono R]
   rw [mul_add, add_right_comm, mul_add, ← add_assoc]
   gcongr
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_lt_mul_add_mul' [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftStrictMono R]
     (hba : b < a) (hdc : d < c) : a * d + b * c < a * c + b * d := by
@@ -408,9 +406,8 @@ theorem mul_nonneg_iff_right_nonneg_of_pos [PosMulStrictMono R]
     (ha : 0 < a) : 0 ≤ a * b ↔ 0 ≤ b :=
   ⟨fun h => nonneg_of_mul_nonneg_right h ha, mul_nonneg ha.le⟩
 
-theorem mul_nonneg_iff_left_nonneg_of_pos [PosMulStrictMono R] [MulPosStrictMono R]
-    (hb : 0 < b) : 0 ≤ a * b ↔ 0 ≤ a :=
-  ⟨fun h => nonneg_of_mul_nonneg_left h hb, fun h => mul_nonneg h hb.le⟩
+@[deprecated (since := "2026-11-04")]
+alias mul_nonneg_iff_left_nonneg_of_pos := mul_nonneg_iff_of_pos_right
 
 theorem nonpos_of_mul_nonneg_left [PosMulStrictMono R]
     (h : 0 ≤ a * b) (hb : b < 0) : a ≤ 0 :=
@@ -636,10 +633,10 @@ instance (priority := 100) [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R] :
 section SumOfSquares
 
 variable [NoZeroDivisors R] [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R]
-/-- The sum of two terms of the form x * x is zero iff both elements are zero. -/
+/-- The sum of two terms of the form `x * x` is zero iff both elements are zero. -/
 lemma mul_self_add_mul_self_eq_zero :
     a * a + b * b = 0 ↔ a = 0 ∧ b = 0 := by
-  rw [add_eq_zero_iff_of_nonneg, mul_self_eq_zero (M₀ := R), mul_self_eq_zero (M₀ := R)] <;>
+  rw [add_eq_zero_iff_of_nonneg_left, mul_self_eq_zero (M₀ := R), mul_self_eq_zero (M₀ := R)] <;>
     apply mul_self_nonneg
 
 /-- The sum of two squares is zero iff both elements are zero -/
@@ -683,7 +680,7 @@ lemma max_mul_mul_le_max_mul_max [PosMulMono R] [MulPosMono R] (b c : R) (ha : 0
     mul_le_mul (le_max_right a c) (le_max_right b d) hd (le_trans ha (le_max_left a c))
   max_le (by simpa [mul_comm, max_comm] using ba) (by simpa [mul_comm, max_comm] using cd)
 
-/-- Binary, squared, and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary, squared, and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma two_mul_le_add_sq [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R]
@@ -693,11 +690,11 @@ lemma two_mul_le_add_sq [ExistsAddOfLE R] [MulPosStrictMono R]
 
 alias two_mul_le_add_pow_two := two_mul_le_add_sq
 
-/-- Binary, squared, and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary, squared, and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma four_mul_le_sq_add [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R]
-    (a b : R) : 4 * a * b ≤ (a + b) ^ 2 := by
+    (a b : R) : 4 * a * b ≤ (a + b) ^ 2 :=
   calc 4 * a * b
     _ = 2 * a * b + 2 * a * b := by rw [mul_assoc, two_add_two_eq_four.symm, add_mul, mul_assoc]
     _ ≤ a ^ 2 + b ^ 2 + 2 * a * b := by gcongr; exact two_mul_le_add_sq _ _
@@ -706,7 +703,7 @@ lemma four_mul_le_sq_add [ExistsAddOfLE R] [MulPosStrictMono R]
 
 alias four_mul_le_pow_two_add := four_mul_le_sq_add
 
-/-- Binary and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma two_mul_le_add_of_sq_le_mul [ExistsAddOfLE R] [MulPosStrictMono R] [PosMulStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R] {a b r : R}

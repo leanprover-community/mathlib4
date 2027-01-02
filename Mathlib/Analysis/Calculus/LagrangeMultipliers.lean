@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lagrange multipliers
 
@@ -33,9 +30,9 @@ lagrange multiplier, local extremum
 
 public section
 
-open Filter Set
+open Filter
 
-open scoped Topology Filter
+open scoped Topology
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F} {φ : E → ℝ} {x₀ : E}
@@ -76,9 +73,9 @@ theorem IsLocalExtrOn.exists_linear_map_of_hasStrictFDerivAt
   -- squeezed `simp [mul_comm]` to speed up elaboration
   simp only [smul_eq_mul, LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply,
     LinearEquiv.refl_apply, LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coprodEquiv_apply,
-    ContinuousLinearMap.coe_prod, LinearMap.coprod_comp_prod, LinearMap.add_apply,
-    LinearMap.coe_comp, ContinuousLinearMap.coe_coe, Function.comp_apply, LinearMap.coe_smulRight,
-    one_apply_eq_self, mul_comm, e]
+    ContinuousLinearMap.coe_prod, LinearMap.coprod_comp_prod, add_apply, LinearMap.coe_comp,
+    ContinuousLinearMap.coe_coe, Function.comp_apply, LinearMap.coe_smulRight, one_apply_eq_self,
+    mul_comm, e]
 
 /-- Lagrange multipliers theorem: if `φ : E → ℝ` has a local extremum on the set `{x | f x = f x₀}`
 at `x₀`, and both `f : E → ℝ` and `φ` are strictly differentiable at `x₀`, then there exist

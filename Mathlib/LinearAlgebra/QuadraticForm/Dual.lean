@@ -19,6 +19,11 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
   `f x`.
 * `QuadraticForm.toDualProd : (Q.prod <| -Q) →qᵢ QuadraticForm.dualProd R M` a form-preserving map
   from `(Q.prod <| -Q)` to `QuadraticForm.dualProd R M`.
+
+## References
+
+* {cite "hyman1973"}[H. Bass, _Unitary algebraic K-theory_]
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section
@@ -84,13 +89,12 @@ variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Modu
 def dualProd : QuadraticForm R (Module.Dual R M × M) where
   toFun p := p.1 p.2
   toFun_smul a p := by
-    rw [Prod.smul_fst, Prod.smul_snd, LinearMap.smul_apply, map_smul, smul_eq_mul,
-      smul_eq_mul, smul_eq_mul, mul_assoc]
+    rw [Prod.smul_fst, Prod.smul_snd, smul_apply, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+      mul_assoc]
   exists_companion' :=
     ⟨LinearMap.dualProd R M, fun p q => by
-      rw [LinearMap.dualProd_apply_apply, Prod.fst_add, Prod.snd_add, LinearMap.add_apply, map_add,
-        map_add, add_right_comm _ (q.1 q.2), add_comm (q.1 p.2) (p.1 q.2), ← add_assoc, ←
-        add_assoc]⟩
+      rw [LinearMap.dualProd_apply_apply, Prod.fst_add, Prod.snd_add, add_apply, map_add, map_add,
+        add_right_comm _ (q.1 q.2), add_comm (q.1 p.2) (p.1 q.2), ← add_assoc, ← add_assoc]⟩
 
 @[simp]
 theorem _root_.LinearMap.dualProd.toQuadraticForm :
@@ -126,7 +130,8 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The isometry sending `(Q.prod <| -Q)` to `(QuadraticForm.dualProd R M)`.
 
 This is `σ` from Proposition 4.8, page 84 of
-[_Hermitian K-Theory and Geometric Applications_][hyman1973]; though we swap the order of the pairs.
+{cite "hyman1973"}[_Hermitian K-Theory and Geometric Applications_]; though we swap the order of the
+pairs.
 -/
 @[simps!]
 def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :
@@ -135,12 +140,11 @@ def toDualProd (Q : QuadraticForm R M) [Invertible (2 : R)] :
     (Q.associated.comp (LinearMap.fst _ _ _) + Q.associated.comp (LinearMap.snd _ _ _))
     (LinearMap.fst _ _ _ - LinearMap.snd _ _ _)
   map_app' x := by
-    dsimp only [QuadraticMap.associated, QuadraticMap.associatedHom]
-    dsimp only [LinearMap.smul_apply, LinearMap.coe_mk, AddHom.coe_mk, AddHom.toFun_eq_coe,
-      LinearMap.coe_toAddHom, LinearMap.prod_apply, Function.prod_apply, LinearMap.add_apply,
-      LinearMap.coe_comp, Function.comp_apply, LinearMap.fst_apply, LinearMap.snd_apply,
-      LinearMap.sub_apply, dualProd_apply, polarBilin_apply_apply, QuadraticMap.prod_apply]
-    simp only [neg_apply, polar_sub_right, polar_self, nsmul_eq_mul, Nat.cast_ofNat,
+    simp only [QuadraticMap.associated, QuadraticMap.associatedHom, smul_apply, LinearMap.coe_mk,
+      AddHom.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.prod_apply,
+      Function.prod_apply, add_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.fst_apply,
+      LinearMap.snd_apply, sub_apply, dualProd_apply, polarBilin_apply_apply,
+      QuadraticMap.prod_apply, neg_apply, polar_sub_right, polar_self, nsmul_eq_mul, Nat.cast_ofNat,
       polar_comm _ x.1 x.2, smul_sub, Module.End.smul_def, sub_add_sub_cancel,
       ← sub_eq_add_neg (Q x.1) (Q x.2)]
     rw [← map_sub (⅟2 : Module.End R R), ← mul_sub, ← Module.End.smul_def]
@@ -158,7 +162,7 @@ end QuadraticForm
 /-- Vectors which subtend obtuse angles with each other and all lie in the same half-space are
 linearly independent.
 
-This is [serre1965](Ch. V, §9, Lemma 4). -/
+This is {cite "serre1965"}[Serre 1987], Ch. V, §9, Lemma 4. -/
 lemma LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero {ι R M : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M]
     (B : LinearMap.BilinForm R M) (hB : B.toQuadraticMap.PosDef)

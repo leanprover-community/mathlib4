@@ -11,9 +11,6 @@ public import Mathlib.Order.Atoms
 
 import Mathlib.Data.Finite.Perm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Subgroups of small index are normal
 
 * `Subgroup.normal_of_index_eq_smallest_prime_factor`: in a finite group `G`,
@@ -28,7 +25,7 @@ public section
 
 assert_not_exists Field
 
-open MulAction MonoidHom Nat
+open MulAction Nat
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 

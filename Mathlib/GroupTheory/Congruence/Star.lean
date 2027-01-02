@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.Basic
 public import Mathlib.GroupTheory.Congruence.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Helpers for working with star operators on quotients.
 
@@ -20,7 +17,7 @@ TODO: consider defining `Star` versions of `Con` and `AddCon`.
 public section
 
 section Mul
-variable {M : Type*} [Mul M] [StarMul M] {r : M → M → Prop}
+variable {M : Type*} [Mul M] [Star M] [StarMul M] {r : M → M → Prop}
 
 theorem ConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     ⦃a b : M⦄ : Rel r a b → Rel r (star a) (star b)
@@ -38,7 +35,7 @@ theorem conGen_star (hr : ∀ a b, r a b → r (star a) (star b)) ⦃a b : M⦄ 
 end Mul
 
 section Add
-variable {A : Type*} [AddMonoid A] [StarAddMonoid A] {r : A → A → Prop}
+variable {A : Type*} [AddMonoid A] [Star A] [StarAddMonoid A] {r : A → A → Prop}
 
 theorem AddConGen.Rel.star (hr : ∀ a b, r a b → r (star a) (star b))
     ⦃a b : A⦄ : Rel r a b → Rel r (star a) (star b)

@@ -8,18 +8,17 @@ module
 public import Mathlib.Algebra.Star.Basic
 public import Mathlib.Basic.Real.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The real numbers are a \*-ring, with the trivial \*-structure
 -/
 
 public section
 
+instance : Star ℝ := trivialStar
+
 /-- The real numbers are a \*-ring, with the trivial \*-structure. -/
 instance : StarRing ℝ :=
-  starRingOfComm
+  starRing_trivialStar_of_comm
 
 instance : TrivialStar ℝ :=
   ⟨fun _ => rfl⟩

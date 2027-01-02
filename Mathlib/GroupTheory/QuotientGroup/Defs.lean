@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Congruence.Hom
 public import Mathlib.GroupTheory.Coset.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of groups by normal subgroups
 
@@ -371,7 +368,6 @@ theorem map_comp_map {I : Type*} [Group I] (M : Subgroup H) (O : Subgroup I) [M.
   MonoidHom.ext (map_map N M O f g hf hg hgf)
 
 section Pointwise
-open Set
 
 @[to_additive (attr := simp)] lemma image_coe : ((↑) : G → Q) '' N = 1 :=
   congr($(map_mk'_self N))

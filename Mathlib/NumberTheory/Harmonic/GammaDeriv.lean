@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 import Mathlib.Analysis.Convex.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivative of Γ at positive integers
 
@@ -23,7 +20,7 @@ We prove the formula for the derivative of `Real.Gamma` at a positive integer:
 
 public section
 
-open Nat Set Filter Topology
+open Nat Set Filter
 
 local notation "γ" => Real.eulerMascheroniConstant
 

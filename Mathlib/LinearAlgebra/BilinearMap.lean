@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basics on bilinear maps
 
@@ -115,7 +112,7 @@ attribute [local instance] SMulCommClass.symm
 def flip (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) : N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P :=
   mk₂'ₛₗ σ₁₂ ρ₁₂ (fun n m => f m n) (fun _ _ m => (f m).map_add _ _)
     (fun _ _ m => (f m).map_smulₛₗ _ _)
-    (fun n m₁ m₂ => by simp only [map_add, LinearMap.add_apply])
+    (fun n m₁ m₂ => by simp)
     -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 changed `map_smulₛₗ` into `map_smulₛₗ _`.
     -- It looks like we now run out of assignable metavariables.
     (fun c n m => by simp)
@@ -232,8 +229,7 @@ theorem map_sum₂ {ι : Type*} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂]
 /-- Restricting a bilinear map in the second entry -/
 def domRestrict₂ (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (q : Submodule S N) : M →ₛₗ[ρ₁₂] q →ₛₗ[σ₁₂] P where
   toFun m := (f m).domRestrict q
-  map_add' m₁ m₂ := LinearMap.ext fun _ => by simp only [map_add, domRestrict_apply,
-    LinearMap.add_apply]
+  map_add' m₁ m₂ := LinearMap.ext fun _ => by simp
   map_smul' c m :=
     LinearMap.ext fun _ => by simp
 
@@ -307,8 +303,8 @@ section CommSemiring
 variable {A R R₁ R₂ : Type*} [Semiring A] [CommSemiring R] [Semiring R₁] [Semiring R₂]
 variable {M Mₗ N Nₗ Pₗ Qₗ Qₗ' : Type*} [AddCommMonoid M] [AddCommMonoid Mₗ] [AddCommMonoid N]
 variable [AddCommMonoid Nₗ] [AddCommMonoid Pₗ] [AddCommMonoid Qₗ] [AddCommMonoid Qₗ']
-variable [Module R M] [Module R Mₗ] [Module R₁ Mₗ] [Module R₂ N] [Module R Nₗ] [Module R Pₗ]
-variable [Module R₂ Pₗ] [Module R₁ Pₗ] [Module R Qₗ] [Module R₁ Qₗ] [Module R Qₗ'] [Module R₂ Qₗ']
+variable [Module R M] [Module R₁ Mₗ] [Module R₂ N] [Module R Nₗ] [Module R Pₗ]
+variable [Module R₂ Pₗ] [Module R₁ Pₗ] [Module R Qₗ] [Module R₁ Qₗ] [Module R₂ Qₗ']
 variable {Tₗ Tₗ' : Type*} [AddCommMonoid Tₗ] [AddCommMonoid Tₗ'] [Module R₁ Tₗ] [Module R₂ Tₗ']
 
 variable (R)
@@ -522,7 +518,7 @@ variable (R M)
 /-- Scalar multiplication as a bilinear map `R → M → M`. -/
 def lsmul : R →ₗ[R] M →ₗ[R] M :=
   mk₂ R (· • ·) add_smul (fun _ _ _ => mul_smul _ _ _) smul_add fun r s m => by
-    simp only [smul_smul, mul_comm]
+    simp [smul_smul, mul_comm]
 
 variable {R}
 
@@ -567,8 +563,6 @@ theorem ker_lsmul [IsTorsionFree R M] {a : R} (ha : a ≠ 0) :
 end AddCommGroup
 
 end CommRing
-
-open Function
 
 section restrictScalarsRange
 

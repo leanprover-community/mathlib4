@@ -11,8 +11,8 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 /-!
 # Contraction in Clifford Algebras
 
-This file contains some of the results from [grinberg_clifford_2016].
-The key result is `CliffordAlgebra.equivExterior`.
+This file contains some of the results from
+{cite "grinberg_clifford_2016"}[Grinberg 2016]. The key result is `CliffordAlgebra.equivExterior`.
 
 ## Main definitions
 
@@ -25,19 +25,26 @@ The key result is `CliffordAlgebra.equivExterior`.
 
 ## Implementation notes
 
-This file somewhat follows [grinberg_clifford_2016], although we are missing some of the induction
-principles needed to prove many of the results. Here, we avoid the quotient-based approach described
-in [grinberg_clifford_2016], instead directly constructing our objects using the universal
-property.
+This file somewhat follows {cite "grinberg_clifford_2016"}[Grinberg 2016], although we are missing
+some of the induction principles needed to prove many of the results. Here, we avoid
+the quotient-based approach described in {cite "grinberg_clifford_2016"}[Grinberg 2016], instead
+directly constructing our objects using the universal property.
 
-Note that [grinberg_clifford_2016] concludes that its contents are not novel, and are in fact just
-a rehash of parts of [bourbaki2007]; we should at some point consider swapping our references to
-refer to the latter.
+Note that {cite "grinberg_clifford_2016"}[Grinberg 2016]
+concludes that its contents are not novel, and are in fact just a rehash of parts of
+{cite "bourbaki2007"}[Bourbaki 2007]; we should at some point consider swapping
+our references to refer to the latter.
 
 Within this file, we use the local notation
 
 * `x ⌊ d` for `contractRight x d`
 * `d ⌋ x` for `contractLeft d x`
+
+## References
+
+* {cite "grinberg_clifford_2016"}[D. Grinberg,
+  _The Clifford algebra and the Chevalley map: a computational approach_]
+* {cite "bourbaki2007"}[N. Bourbaki, _Algèbre. Chapitre IX_]
 -/
 
 @[expose] public section
@@ -56,7 +63,6 @@ section contractLeft
 
 variable (d d' : Module.Dual R M)
 
-set_option backward.isDefEq.respectTransparency false in -- This is needed below
 /-- Auxiliary construction for `CliffordAlgebra.contractLeft` -/
 @[simps!]
 def contractLeftAux (d : Module.Dual R M) :
@@ -73,41 +79,37 @@ theorem contractLeftAux_contractLeftAux (v : M) (x : CliffordAlgebra Q) (fx : Cl
 
 variable {Q}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
 
-Note that $v ⌋ x$ is spelt `contractLeft (Q.associated v) x`.
+Note that `v ⌋ x` is spelt `contractLeft (Q.associated v) x`.
 
-This includes [grinberg_clifford_2016] Theorem 10.75 -/
+This includes {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 10.75 -/
 def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q where
   toFun d := foldr' Q (contractLeftAux Q d) (contractLeftAux_contractLeftAux Q d) 0
   map_add' d₁ d₂ :=
     LinearMap.ext fun x => by
-      rw [LinearMap.add_apply]
+      rw [add_apply]
       induction x using CliffordAlgebra.left_induction with
       | algebraMap => simp_rw [foldr'_algebraMap, smul_zero, zero_add]
       | add _ _ hx hy => rw [map_add, map_add, map_add, add_add_add_comm, hx, hy]
       | ι_mul _ _ hx =>
         rw [foldr'_ι_mul, foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [sub_add_sub_comm, mul_add, LinearMap.add_apply, add_smul]
+        simp [sub_add_sub_comm, mul_add, add_smul]
   map_smul' c d :=
     LinearMap.ext fun x => by
-      rw [LinearMap.smul_apply, RingHom.id_apply]
+      rw [smul_apply, RingHom.id_apply]
       induction x using CliffordAlgebra.left_induction with
       | algebraMap => simp_rw [foldr'_algebraMap, smul_zero]
       | add _ _ hx hy => rw [map_add, map_add, smul_add, hx, hy]
       | ι_mul _ _ hx =>
-        rw [foldr'_ι_mul, foldr'_ι_mul, hx]
-        dsimp only [contractLeftAux_apply_apply]
-        rw [LinearMap.smul_apply, smul_assoc, mul_smul_comm, smul_sub]
+        simp [foldr'_ι_mul, foldr'_ι_mul, hx, smul_sub, mul_smul]
 
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
 right.
 
-Note that $x ⌊ v$ is spelt `contractRight x (Q.associated v)`.
+Note that `x ⌊ v` is spelt `contractRight x (Q.associated v)`.
 
-This includes [grinberg_clifford_2016] Theorem 16.75 -/
+This includes {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 16.75 -/
 def contractRight : CliffordAlgebra Q →ₗ[R] Module.Dual R M →ₗ[R] CliffordAlgebra Q :=
   LinearMap.flip (LinearMap.compl₂ (LinearMap.compr₂ contractLeft reverse) reverse)
 
@@ -119,18 +121,18 @@ local infixl:70 "⌋" => contractLeft (R := R) (M := M)
 
 local infixl:70 "⌊" => contractRight (R := R) (M := M) (Q := Q)
 
-/-- This is [grinberg_clifford_2016] Theorem 6 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 6 -/
 theorem contractLeft_ι_mul (a : M) (b : CliffordAlgebra Q) :
     d⌋(ι Q a * b) = d a • b - ι Q a * (d⌋b) := by
 -- Porting note: Lean cannot figure out anymore the third argument
   refine foldr'_ι_mul _ _ ?_ _ _ _
   exact fun m x fx ↦ contractLeftAux_contractLeftAux Q d m x fx
 
-/-- This is [grinberg_clifford_2016] Theorem 12 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 12 -/
 theorem contractRight_mul_ι (a : M) (b : CliffordAlgebra Q) :
     b * ι Q a⌊d = d a • b - b⌊d * ι Q a := by
-  rw [contractRight_eq, reverse.map_mul, reverse_ι, contractLeft_ι_mul, map_sub, map_smul,
-    reverse_reverse, reverse.map_mul, reverse_ι, contractRight_eq]
+  rw [contractRight_eq, reverse_mul, reverse_ι, contractLeft_ι_mul, map_sub, map_smul,
+    reverse_reverse, reverse_mul, reverse_ι, contractRight_eq]
 
 theorem contractLeft_algebraMap_mul (r : R) (b : CliffordAlgebra Q) :
     d⌋(algebraMap _ _ r * b) = algebraMap _ _ r * (d⌋b) := by
@@ -160,7 +162,7 @@ theorem contractLeft_ι (x : M) : d⌋ι Q x = algebraMap R _ (d x) := by
 
 @[simp]
 theorem contractRight_ι (x : M) : ι Q x⌊d = algebraMap R _ (d x) := by
-  rw [contractRight_eq, reverse_ι, contractLeft_ι, reverse.commutes]
+  rw [contractRight_eq, reverse_ι, contractLeft_ι, reverse_algebraMap]
 
 @[simp]
 theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r = 0 := by
@@ -170,7 +172,7 @@ theorem contractLeft_algebraMap (r : R) : d⌋algebraMap R (CliffordAlgebra Q) r
 
 @[simp]
 theorem contractRight_algebraMap (r : R) : algebraMap R (CliffordAlgebra Q) r⌊d = 0 := by
-  rw [contractRight_eq, reverse.commutes, contractLeft_algebraMap, map_zero]
+  rw [contractRight_eq, reverse_algebraMap, contractLeft_algebraMap, map_zero]
 
 @[simp]
 theorem contractLeft_one : d⌋(1 : CliffordAlgebra Q) = 0 := by
@@ -182,7 +184,7 @@ theorem contractRight_one : (1 : CliffordAlgebra Q)⌊d = 0 := by
 
 variable {Q}
 
-/-- This is [grinberg_clifford_2016] Theorem 7 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 7 -/
 theorem contractLeft_contractLeft (x : CliffordAlgebra Q) : d⌋(d⌋x) = 0 := by
   induction x using CliffordAlgebra.left_induction with
   | algebraMap => simp_rw [contractLeft_algebraMap, map_zero]
@@ -190,11 +192,11 @@ theorem contractLeft_contractLeft (x : CliffordAlgebra Q) : d⌋(d⌋x) = 0 := b
   | ι_mul _ _ hx =>
     rw [contractLeft_ι_mul, map_sub, contractLeft_ι_mul, hx, map_smul, mul_zero, sub_zero, sub_self]
 
-/-- This is [grinberg_clifford_2016] Theorem 13 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 13 -/
 theorem contractRight_contractRight (x : CliffordAlgebra Q) : x⌊d⌊d = 0 := by
   rw [contractRight_eq, contractRight_eq, reverse_reverse, contractLeft_contractLeft, map_zero]
 
-/-- This is [grinberg_clifford_2016] Theorem 8 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 8 -/
 theorem contractLeft_comm (x : CliffordAlgebra Q) : d⌋(d'⌋x) = -(d'⌋(d⌋x)) := by
   induction x using CliffordAlgebra.left_induction with
   | algebraMap => simp_rw [contractLeft_algebraMap, map_zero, neg_zero]
@@ -203,7 +205,7 @@ theorem contractLeft_comm (x : CliffordAlgebra Q) : d⌋(d'⌋x) = -(d'⌋(d⌋x
     simp only [contractLeft_ι_mul, map_sub, map_smul]
     rw [neg_sub, sub_sub_eq_add_sub, hx, mul_neg, ← sub_eq_add_neg]
 
-/-- This is [grinberg_clifford_2016] Theorem 14 -/
+/-- This is {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 14 -/
 theorem contractRight_comm (x : CliffordAlgebra Q) : x⌊d⌊d' = -(x⌊d'⌊d) := by
   rw [contractRight_eq, contractRight_eq, contractRight_eq, contractRight_eq, reverse_reverse,
     reverse_reverse, contractLeft_comm, map_neg]
@@ -235,7 +237,7 @@ variable {Q' Q'' : QuadraticForm R M} {B B' : BilinForm R M}
 /-- Convert between two algebras of different quadratic forms, sending vectors to vectors, scalars
 to scalars, and adjusting products by a contraction term.
 
-This is $\lambda_B$ from [bourbaki2007] §9 Lemma 2. -/
+This is $`\lambda_B` from {cite "bourbaki2007"}[Bourbaki 2007], §9 Lemma 2. -/
 def changeForm (h : B.toQuadraticMap = Q' - Q) : CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q' :=
   foldr Q (changeFormAux Q' B)
     (fun m x =>
@@ -284,11 +286,11 @@ theorem changeForm_ι_mul_ι (m₁ m₂ : M) :
     changeForm h (ι Q m₁ * ι Q m₂) = ι Q' m₁ * ι Q' m₂ - algebraMap _ _ (B m₁ m₂) := by
   rw [changeForm_ι_mul, changeForm_ι, contractLeft_ι]
 
-/-- Theorem 23 of [grinberg_clifford_2016] -/
+/-- Theorem 23 of {cite "grinberg_clifford_2016"}[Grinberg 2016] -/
 theorem changeForm_contractLeft (d : Module.Dual R M) (x : CliffordAlgebra Q) :
     changeForm h (d⌋x) = d⌋(changeForm h x) := by
   induction x using CliffordAlgebra.left_induction with
-  | algebraMap => simp only [contractLeft_algebraMap, changeForm_algebraMap, map_zero]
+  | algebraMap => simp
   | add _ _ hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
   | ι_mul _ _ hx =>
     simp only [contractLeft_ι_mul, changeForm_ι_mul, map_sub, map_smul]
@@ -299,22 +301,21 @@ theorem changeForm_self_apply (x : CliffordAlgebra Q) : changeForm (Q' := Q)
   induction x using CliffordAlgebra.left_induction with
   | algebraMap => simp_rw [changeForm_algebraMap]
   | add _ _ hx hy => rw [map_add, hx, hy]
-  | ι_mul _ _ hx => rw [changeForm_ι_mul, hx, LinearMap.zero_apply, map_zero, LinearMap.zero_apply,
-      sub_zero]
+  | ι_mul _ _ hx => rw [changeForm_ι_mul, hx, zero_apply, map_zero, zero_apply, sub_zero]
 
 @[simp]
 theorem changeForm_self :
     changeForm changeForm.zero_proof = (LinearMap.id : CliffordAlgebra Q →ₗ[R] _) :=
   LinearMap.ext changeForm_self_apply
 
-/-- This is [bourbaki2007] §9 Lemma 3. -/
+/-- This is {cite "bourbaki2007"}[Bourbaki 2007], §9 Lemma 3. -/
 theorem changeForm_changeForm (x : CliffordAlgebra Q) :
     changeForm h' (changeForm h x) = changeForm (changeForm.add_proof h h') x := by
   induction x using CliffordAlgebra.left_induction with
   | algebraMap => simp_rw [changeForm_algebraMap]
   | add _ _ hx hy => rw [map_add, map_add, map_add, hx, hy]
   | ι_mul _ _ hx => rw [changeForm_ι_mul, map_sub, changeForm_ι_mul, changeForm_ι_mul, hx, sub_sub,
-      LinearMap.add_apply, map_add, LinearMap.add_apply, changeForm_contractLeft, hx,
+      add_apply, map_add, add_apply, changeForm_contractLeft, hx,
       add_comm (_ : CliffordAlgebra Q'')]
 
 theorem changeForm_comp_changeForm :
@@ -323,7 +324,7 @@ theorem changeForm_comp_changeForm :
 
 /-- Any two algebras whose quadratic forms differ by a bilinear form are isomorphic as modules.
 
-This is $\bar \lambda_B$ from [bourbaki2007] §9 Proposition 3. -/
+This is $`\bar \lambda_B` from {cite "bourbaki2007"}[Bourbaki 2007], §9 Proposition 3. -/
 @[simps apply]
 def changeFormEquiv : CliffordAlgebra Q ≃ₗ[R] CliffordAlgebra Q' :=
   { changeForm h with

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.SpectralObject
 public import Mathlib.CategoryTheory.Triangulated.TStructure.ETrunc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral objects attached to t-structures
 
@@ -35,7 +32,7 @@ triangulated category `C`, and this extends to a functor
 
 namespace CategoryTheory
 
-open Limits Pretriangulated ZeroObject Preadditive ComposableArrows
+open Limits Pretriangulated ComposableArrows
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

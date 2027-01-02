@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relative rank of subfields and intermediate fields
 

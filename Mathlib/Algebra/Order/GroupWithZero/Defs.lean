@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
 public import Mathlib.Util.Notation3
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Strict) monotonicity of multiplication by nonnegative (positive) elements
 
@@ -75,7 +72,7 @@ The following is local notation in this file:
 * `α≥0`: `{x : α // 0 ≤ x}`
 * `α>0`: `{x : α // 0 < x}`
 
-See https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/notation.20for.20positive.20elements
+See {url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/notation.20for.20positive.20elements`
 for a discussion about this notation, and whether to enable it globally (note that the notation is
 currently global but broken, hence actually only works locally).
 -/
@@ -83,8 +80,6 @@ currently global but broken, hence actually only works locally).
 public section
 
 assert_not_exists MulZeroClass
-
-open Function
 
 variable (α : Type*)
 

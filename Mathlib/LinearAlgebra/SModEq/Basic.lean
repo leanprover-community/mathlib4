@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # modular equivalence for submodule
 -/
@@ -21,7 +18,7 @@ set_option doc.verso.suggestions false
 
 open Submodule
 
-open Polynomial
+open scoped Polynomial
 
 variable {R : Type*} [Ring R]
 variable {S : Type*} [Ring S]
@@ -147,7 +144,7 @@ lemma sub (hxy₁ : x₁ ≡ y₁ [SMOD U]) (hxy₂ : x₂ ≡ y₂ [SMOD U]) : 
 theorem zero : x ≡ 0 [SMOD U] ↔ x ∈ U := by rw [SModEq.def, Submodule.Quotient.eq, sub_zero]
 
 theorem _root_.sub_smodEq_zero : x - y ≡ 0 [SMOD U] ↔ x ≡ y [SMOD U] := by
-  simp only [SModEq.sub_mem, sub_zero]
+  simp [SModEq.sub_mem]
 
 theorem map (hxy : x ≡ y [SMOD U]) (f : M →ₗ[R] N) : f x ≡ f y [SMOD U.map f] :=
   (Submodule.Quotient.eq _).2 <| f.map_sub x y ▸ mem_map_of_mem <| (Submodule.Quotient.eq _).1 hxy
@@ -159,7 +156,7 @@ theorem comap {f : M →ₗ[R] N} (hxy : f x ≡ f y [SMOD V]) : x ≡ y [SMOD V
 @[gcongr]
 theorem eval {R : Type*} [CommRing R] {I : Ideal R} {x y : R} (h : x ≡ y [SMOD I]) (f : R[X]) :
     f.eval x ≡ f.eval y [SMOD I] := by
-  simp_rw [Polynomial.eval_eq_sum, Polynomial.sum]
+  simp_rw [Polynomial.eval_eq_sum_coeff, Finsupp.sum]
   gcongr
 
 variable (S) in

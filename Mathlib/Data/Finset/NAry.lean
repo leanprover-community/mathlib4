@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Lattice.Prod
 
 import Mathlib.Data.Set.Lattice.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # N-ary images of finsets
 
@@ -37,7 +34,7 @@ variable {α α' β β' γ γ' δ δ' ε ε' ζ ζ' ν : Type*}
 namespace Finset
 
 variable [DecidableEq α'] [DecidableEq β'] [DecidableEq γ] [DecidableEq γ']
-  [DecidableEq δ'] [DecidableEq ε] [DecidableEq ε'] {f f' : α → β → γ} {g g' : α → β → γ → δ}
+  [DecidableEq δ'] [DecidableEq ε] [DecidableEq ε'] {f f' : α → β → γ}
   {s s' : Finset α} {t t' : Finset β} {u : Finset γ} {a : α} {b : β} {c : γ}
 
 /-- The image of a binary function `f : α → β → γ` as a function `Finset α → Finset β → Finset γ`.

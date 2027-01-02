@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
 public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The derived category of an abelian category
 
 In this file, we construct the derived category `DerivedCategory C` of an
@@ -57,8 +54,8 @@ instance should be obtained at the beginning of the proof, using the term
 
 ## References
 
-* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
-* {cite "hovey-2001"}[Mark Hovey, _Model category structures on chain complexes of sheaves_]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "hovey-2001"}[M. Hovey, _Model category structures on chain complexes of sheaves_]
 -/
 
 @[expose] public noncomputable section

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of module objects over a monoid object.
 -/
@@ -19,7 +16,8 @@ set_option doc.verso.suggestions false
 
 universe v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory MonObj
+open CategoryTheory MonoidalCategory
+open scoped MonObj
 
 namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
@@ -27,7 +25,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 
 section ModObj
 
-open MonObj AddMonObj
+open scoped AddMonObj
 
 open scoped MonoidalLeftAction
 
@@ -172,7 +170,7 @@ end ModObj
 
 end ModObj
 
-open scoped ModObj MonoidalLeftAction
+open scoped MonoidalLeftAction
 
 variable {M' N' : D}
 

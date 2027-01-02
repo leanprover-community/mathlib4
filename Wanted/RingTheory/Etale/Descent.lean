@@ -7,10 +7,7 @@ module
 
 public import Mathlib.RingTheory.Etale.Descent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
-open TensorProduct
+open scoped TensorProduct
 
 namespace Algebra
 

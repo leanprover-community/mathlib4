@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Translate.GuessName
 public import Mathlib.Tactic.Translate.Reorder
 public import Mathlib.Tactic.Translate.UnfoldBoundary
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Expression translation for the translation attribute.
 

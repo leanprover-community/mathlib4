@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.Reedy.Basic
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Reedy structure on the simplex category
 
@@ -21,7 +18,7 @@ is the degree map of a Reedy structure.
 
 ## References
 
-* {cite "RiehlVerity2022"}[Emily Riehl and Dominic Verity, _Elements of ∞-Category Theory_, C.4]
+* {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_], C.4
 -/
 
 @[expose] public section

@@ -10,9 +10,6 @@ public import Batteries.Util.LibraryNote -- For `library_note` command.
 public import Mathlib.Tactic.ExtendDoc
 public import Mathlib.Tactic.PPWithUniv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic tactics and utilities for tactic writing
 
@@ -29,7 +26,7 @@ This file defines some basic utilities for tactic writing, and also
 public meta section
 
 namespace Mathlib.Tactic
-open Lean Parser.Tactic Elab Command Elab.Tactic Meta
+open Lean Elab Command Elab.Tactic
 
 /-- Syntax for the `variables` command: this command is just a stub,
 and merely warns that it has been renamed to `variable` in Lean 4. -/

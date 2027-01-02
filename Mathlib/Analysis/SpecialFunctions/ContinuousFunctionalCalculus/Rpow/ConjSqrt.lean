@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conjugating by the square root of a positive element in a C⋆-algebra
 
@@ -26,7 +23,7 @@ open Ring
 
 public section ConjSqrt
 
-variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
+variable {A : Type*} [PartialOrder A] [Ring A] [Star A] [StarRing A] [TopologicalSpace A]
   [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [SeparatelyContinuousMul A]
 
@@ -77,8 +74,6 @@ lemma conjSqrt_ringInverse_conjSqrt (c a : A) (hc : IsStrictlyPositive c := by c
     conjSqrt c⁻¹ʳ (conjSqrt c a) = a := by
   grind [IsSelfAdjoint.commute_of_mul_eq_isSelfAdjoint _ (sqrt c) 1, Ring.inverse_mul_cancel,
          conjSqrt_apply] =>
-    have : sqrt c⁻¹ʳ * sqrt c = 1
-    have : Commute (sqrt c) (sqrt c⁻¹ʳ)
     finish
 
 @[grind =]

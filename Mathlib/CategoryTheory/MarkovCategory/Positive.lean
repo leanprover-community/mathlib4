@@ -36,9 +36,11 @@ deterministic process.
 
 ## References
 
-* [Fritz, _A synthetic approach to Markov kernels, conditional independence
-  and theorems on sufficient statistics_, Def. 11.22][fritz2020]
-* [Moss and Perrone, _A category-theoretic proof of the ergodic decomposition theorem_][moss2023]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_], Def. 11.22
+* {cite "moss2023"}[S. Moss, P. Perrone,
+  _A category-theoretic proof of the ergodic decomposition theorem_]
 -/
 
 public section
@@ -47,7 +49,7 @@ universe v u
 
 namespace CategoryTheory
 
-open MonoidalCategory CopyDiscardCategory ComonObj
+open scoped MonoidalCategory ComonObj
 
 /-- Markov category where copy is natural given deterministic composition of morphisms. -/
 class PositiveCategory (C : Type u) [Category.{v} C] [MonoidalCategory C] extends
@@ -64,7 +66,7 @@ namespace PositiveCategory
 variable [PositiveCategory C]
 
 instance {X Y : C} (f : X ⟶ Y) [IsIso f] : Deterministic f where
-  hom_comul := by
+  hom_comul :=
     calc
     _ = f ≫ Δ ≫ (inv f ⊗ₘ 𝟙 Y) ≫ (f ⊗ₘ 𝟙 Y) := by
       cat_disch
