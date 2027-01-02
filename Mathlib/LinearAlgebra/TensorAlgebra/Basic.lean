@@ -229,6 +229,9 @@ theorem range_lift {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) :
 def algebraMapInv : TensorAlgebra R M →ₐ[R] R :=
   lift R (0 : M →ₗ[R] R)
 
+@[simp]
+lemma algebraMapInv_ι (m : M) : algebraMapInv (ι R m) = 0 := lift_ι_apply _ m
+
 variable (M)
 
 theorem algebraMap_leftInverse :
