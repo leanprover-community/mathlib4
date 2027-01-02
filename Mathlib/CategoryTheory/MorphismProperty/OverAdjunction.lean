@@ -160,6 +160,18 @@ def Over.pullbackCompForgetIso {X Y : T} (f : X ⟶ Y) [HasPullbacksAlong f]
       Over.forget _ _ _ ⋙ CategoryTheory.Over.pullback f :=
   Iso.refl _
 
+lemma Over.hom_ext_of_isColimit {J : Type*} [Category* J] {F : J ⥤ P.Over ⊤ X} {c : Cocone F}
+    (hc : IsColimit c) (t : X ⟶ Y) [P.HasPullbacksAlong t] [P.IsStableUnderBaseChangeAlong t]
+    {A : P.Over ⊤ Y} {g h : c.pt.left ⟶ A.left} (hg : g ≫ A.hom = c.pt.hom ≫ t)
+    (hh : h ≫ A.hom = c.pt.hom ≫ t) (H : ∀ j, (c.ι.app j).left ≫ g = (c.ι.app j).left ≫ h) :
+    g = h := by
+  have : Over.homMk (B := (Over.pullback P ⊤ t).obj A) (pullback.lift g _ hg) (by simp) =
+      Over.homMk (B := (Over.pullback P ⊤ t).obj A) (pullback.lift h _ hh) (by simp) := by
+    refine hc.hom_ext fun j ↦ ?_
+    ext
+    apply pullback.hom_ext <;> simp [H]
+  simpa using congr($(this).left ≫ pullback.fst _ _)
+
 end Pullback
 
 section Adjunction
