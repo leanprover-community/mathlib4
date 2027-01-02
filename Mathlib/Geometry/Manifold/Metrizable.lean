@@ -30,5 +30,5 @@ theorem Manifold.metrizableSpace {E : Type*} [NormedAddCommGroup E] [NormedSpace
     MetrizableSpace M := by
   have := I.locallyCompactSpace; have := ChartedSpace.locallyCompactSpace H M
   have := I.secondCountableTopology
-  have := ChartedSpace.secondCountable_of_sigmaCompact H M
+  have := ChartedSpace.secondCountable_of_lindelofSpace H M
   exact metrizableSpace_of_t3_secondCountable M

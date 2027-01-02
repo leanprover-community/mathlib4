@@ -206,8 +206,9 @@ theorem SigmaCompactSpace.of_countable (S : Set (Set X)) (Hc : S.Countable)
   ⟨(exists_seq_cover_iff_countable ⟨_, isCompact_empty⟩).2 ⟨S, Hc, Hcomp, HU⟩⟩
 
 -- see Note [lower instance priority]
-instance (priority := 100) sigmaCompactSpace_of_locallyCompact_secondCountable
-    [LocallyCompactSpace X] [SecondCountableTopology X] : SigmaCompactSpace X := by
+/-- A weakly locally compact Lindelöf space is σ-compact. -/
+instance (priority := 100) SigmaCompactSpace.of_lindelofSpace
+    [WeaklyLocallyCompactSpace X] [LindelofSpace X] : SigmaCompactSpace X := by
   choose K hKc hxK using fun x : X => exists_compact_mem_nhds x
   rcases LindelofSpace.elim_nhds_subcover K hxK with ⟨s, hsc, hsU⟩
   refine SigmaCompactSpace.of_countable _ (hsc.image K) (forall_mem_image.2 fun x _ => hKc x) ?_
@@ -291,23 +292,6 @@ theorem IsClosed.sigmaCompactSpace {s : Set X} (hs : IsClosed s) : SigmaCompactS
 
 instance [SigmaCompactSpace Y] : SigmaCompactSpace (ULift.{u} Y) :=
   IsClosedEmbedding.uliftDown.sigmaCompactSpace
-
-/-- If `X` is a `σ`-compact space, then a locally finite family of nonempty sets of `X` can have
-only countably many elements, `Set.Countable` version. -/
-protected theorem LocallyFinite.countable_univ {f : ι → Set X} (hf : LocallyFinite f)
-    (hne : ∀ i, (f i).Nonempty) : (univ : Set ι).Countable := by
-  have := fun n => hf.finite_nonempty_inter_compact (isCompact_compactCovering X n)
-  refine (countable_iUnion fun n => (this n).countable).mono fun i _ => ?_
-  rcases hne i with ⟨x, hx⟩
-  rcases iUnion_eq_univ_iff.1 (iUnion_compactCovering X) x with ⟨n, hn⟩
-  exact mem_iUnion.2 ⟨n, x, hx, hn⟩
-
-/-- If `f : ι → Set X` is a locally finite covering of a σ-compact topological space by nonempty
-sets, then the index type `ι` is encodable. -/
-@[instance_reducible]
-protected noncomputable def LocallyFinite.encodable {ι : Type*} {f : ι → Set X}
-    (hf : LocallyFinite f) (hne : ∀ i, (f i).Nonempty) : Encodable ι :=
-  @Encodable.ofEquiv _ _ (hf.countable_univ hne).toEncodable (Equiv.Set.univ _).symm
 
 @[deprecated IsLindelof.elim_nhdsWithin_subcover +typeChanged
   (since := "2026-12-25")]
