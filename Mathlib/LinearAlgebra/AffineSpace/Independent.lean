@@ -287,6 +287,15 @@ theorem LinearIndependent.affineIndependent
   exact linearIndependent_iff'.mp hv s w hwv i hi
 
 variable {k} in
+/-- The affine span of a linearly independent family of vectors does not contain `0`. -/
+theorem LinearIndependent.zero_notMem_affineSpan [Nontrivial k] {v : ι → V}
+    (hv : LinearIndependent k v) : 0 ∉ affineSpan k (Set.range v) := by
+  intro h
+  obtain ⟨s, w, hw, h⟩ := eq_affineCombination_of_mem_affineSpan h
+  rw [s.affineCombination_eq_linear_combination _ _ hw] at h
+  simp [Finset.sum_congr rfl (linearIndependent_iff'.mp hv s w h.symm)] at hw
+
+variable {k} in
 /-- A linearly independent family of vectors, restricted to `s`, is also affinely independent. -/
 theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearIndepOn k v s) :
     AffineIndepOn k v s :=
@@ -896,6 +905,16 @@ section DivisionRing
 
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
+
+/-- A family of vectors is linearly independent if and only if it is affinely independent and its
+affine span does not contain `0`. -/
+theorem linearIndependent_iff_affineIndependent_and_zero_notMem_affineSpan {v : ι → V} :
+    LinearIndependent k v ↔ AffineIndependent k v ∧ 0 ∉ affineSpan k (Set.range v) := by
+  refine ⟨fun h ↦ ⟨h.affineIndependent, h.zero_notMem_affineSpan⟩, fun ⟨h, h0⟩ ↦ ?_⟩
+  refine linearIndependent_iff_notMem_span.mpr fun i hi ↦ h.notMem_affineSpan_sdiff i .univ ?_
+  rw [← affineSpan_insert_inf_of_notMem
+    ((Set.image_subset_range v _).trans (subset_affineSpan k _)) h0, affineSpan_insert_zero]
+  exact ⟨hi, mem_affineSpan k (Set.mem_range_self i)⟩
 
 /-- An affinely independent set of points can be extended to such a
 set that spans the whole space. -/
