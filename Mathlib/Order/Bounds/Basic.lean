@@ -1041,6 +1041,10 @@ theorem IsLeast.isLeast_iff_eq (Ha : IsLeast s a) : IsLeast s b ↔ a = b :=
 theorem IsLUB.unique (Ha : IsLUB s a) (Hb : IsLUB s b) : a = b :=
   IsLeast.unique Ha Hb
 
+@[to_dual]
+theorem IsLUB.isLUB_iff_eq (h : IsLUB s a) : IsLUB s b ↔ a = b :=
+  ⟨h.unique, (· ▸ h)⟩
+
 section OrderSupSet
 
 variable [OrderSupSet α]
