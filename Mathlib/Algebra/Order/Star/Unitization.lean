@@ -59,7 +59,7 @@ lemma of_mem_starOrder {x : Unitization R A} (hx : x ∈ starOrder (Unitization 
     simpa using add_nonneg (hx.2 h.1) (hy.2 h.2)
 
 lemma isPointed_starOrder : (starOrder (Unitization R A)).IsPointed := by
-  refine .of_mem_neg_mem fun x hx hx' ↦ ?_
+  refine .of_neg fun x hx hx' ↦ ?_
   obtain ⟨h₁, h₂⟩ := of_mem_starOrder hx
   obtain ⟨h₁', h₂'⟩ := of_mem_starOrder hx'
   have hfst : x.fst = 0 := le_antisymm (by simpa using h₁') h₁
