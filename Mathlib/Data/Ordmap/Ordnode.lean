@@ -74,7 +74,6 @@ This is a copy of `BinaryTree` with a cached `size` field for `BinaryTree.numNod
 inductive Ordnode (α : Type u) : Type u
   | nil : Ordnode α
   | node (size : ℕ) (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α
-compile_inductive% Ordnode
 
 namespace Ordnode
 
@@ -541,15 +540,13 @@ merge {1, 2} {3, 4} = {1, 2, 3, 4}
 merge {3, 4} {1, 2} = precondition violation
 ```
 -/
-def merge (l : Ordnode α) : Ordnode α → Ordnode α :=
-  (Ordnode.recOn (motive := fun _ => Ordnode α → Ordnode α) l fun r => r)
-    fun ls ll lx lr _ IHlr r =>
-      (Ordnode.recOn (motive := fun _ => Ordnode α) r (node ls ll lx lr))
-        fun rs rl rx rr IHrl _ =>
-          if delta * ls < rs then balanceL IHrl rx rr
-          else
-            if delta * rs < ls then balanceR ll lx (IHlr <| node rs rl rx rr)
-            else glue (node ls ll lx lr) (node rs rl rx rr)
+def merge : Ordnode α → Ordnode α → Ordnode α
+  | nil, r => r
+  | l@(node _ _ _ _), nil => l
+  | node ls ll lx lr, node rs rl rx rr =>
+    if delta * ls < rs then balanceL (merge (node ls ll lx lr) rl) rx rr
+    else if delta * rs < ls then balanceR ll lx (merge lr (node rs rl rx rr))
+    else glue (node ls ll lx lr) (node rs rl rx rr)
 
 /--
 O(log n). Insert an element above all the others, without any comparisons.
