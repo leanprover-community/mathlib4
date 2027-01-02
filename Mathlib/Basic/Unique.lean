@@ -196,19 +196,19 @@ theorem heq_const_of_unique [Unique α] {β : α → Sort v} (f : ∀ a, β a) :
     f ≍ Function.const α (f default) :=
   (Function.hfunext rfl) fun i _ _ ↦ by rw [Subsingleton.elim i default]; rfl
 
-instance Sum.unique_left {α β} [Unique α] [IsEmpty β] : Unique (α ⊕ β) where
+instance Sum.unique_inl {α β} [Unique α] [IsEmpty β] : Unique (α ⊕ β) where
   default := .inl default
   uniq := Sum.rec (fun _ ↦ by congr; exact (Unique.eq_default _)) isEmptyElim
 
-instance Sum.unique_right {α β} [IsEmpty α] [Unique β] : Unique (α ⊕ β) where
+instance Sum.unique_inr {α β} [IsEmpty α] [Unique β] : Unique (α ⊕ β) where
   default := .inr default
   uniq := Sum.rec isEmptyElim (fun _ ↦ by congr; exact (Unique.eq_default _))
 
-instance PSum.unique_left {α β} [Unique α] [IsEmpty β] : Unique (α ⊕' β) where
+instance PSum.unique_inl {α β} [Unique α] [IsEmpty β] : Unique (α ⊕' β) where
   default := .inl default
   uniq := PSum.rec (fun _ ↦ by congr; exact (Unique.eq_default _)) isEmptyElim
 
-instance PSum.unique_right {α β} [IsEmpty α] [Unique β] : Unique (α ⊕' β) where
+instance PSum.unique_inr {α β} [IsEmpty α] [Unique β] : Unique (α ⊕' β) where
   default := .inr default
   uniq := PSum.rec isEmptyElim (fun _ ↦ by congr; exact (Unique.eq_default _))
 
