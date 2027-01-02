@@ -22,8 +22,6 @@ discrete `Aut F`-sets is an equivalence of categories.
 
 universe u₂ u₁ w
 
-open CategoryTheory
-
 namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{u₂} C] {F : C ⥤ FintypeCat.{w}}

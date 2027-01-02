@@ -32,7 +32,7 @@ This file contains the conditional Jensen's inequality. We follow the proof in
 
 public section
 
-open MeasureTheory Function Set Filter
+open MeasureTheory Function Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {α : Type*} {f : α → E} {φ : E → ℝ} {m mα : MeasurableSpace α} {μ : Measure α} {s : Set E}
@@ -151,7 +151,7 @@ private theorem ConvexOn.map_condExp_le_of_isFiniteMeasure [IsFiniteMeasure μ] 
       refine (hφ_cvx.comp_linearMap Y.subtype).map_condExp_le_of_hereditarilyLindelofSpace
         (s := Y.subtypeL ⁻¹' s) hm ?_ ?_ ?_ hfY_int (Integrable.congr hφ_int lem3)
       · exact hφ_cont.comp (by fun_prop) fun x => by
-          #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+          #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
           (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
           goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem
           in the new canonicalizer; a minimization would help. The original proof was: `grind` -/

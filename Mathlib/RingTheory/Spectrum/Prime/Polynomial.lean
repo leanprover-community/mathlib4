@@ -30,7 +30,8 @@ Also see `AlgebraicGeometry/AffineSpace` for the affine space over arbitrary sch
 
 public section
 
-open Polynomial TensorProduct PrimeSpectrum
+open Polynomial PrimeSpectrum
+open scoped TensorProduct
 
 variable {R A} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -55,12 +56,12 @@ lemma isNilpotent_tensor_residueField_iff
   constructor
   · intro e i hi
     replace e := congr(($e).coeff i)
-    simpa only [Algebra.coe_lmul_eq_mul, coeff_map, coeff_X_pow, hi.ne, ↓reduceIte,
+    simpa only [Algebra.coe_lmul_eq_mul, coeff_map, coeff_X_pow_apply, hi.ne, ↓reduceIte,
       ← RingHom.mem_ker, Ideal.ker_algebraMap_residueField] using e
   · intro H
     ext i
     obtain (hi | hi) := eq_or_ne i ((LinearMap.mul R A) f).charpoly.natDegree
-    · simp only [Algebra.coe_lmul_eq_mul, hi, coeff_map, coeff_X_pow, ↓reduceIte]
+    · simp only [Algebra.coe_lmul_eq_mul, hi, coeff_map, coeff_X_pow_apply, ↓reduceIte]
       rw [← Polynomial.leadingCoeff, ((LinearMap.mul R A) f).charpoly_monic, map_one]
     obtain (hi | hi) := lt_or_gt_of_ne hi
     · simpa [hi.ne, ← RingHom.mem_ker, Ideal.ker_algebraMap_residueField] using H i hi
@@ -157,7 +158,7 @@ lemma isOpenMap_comap_C : IsOpenMap (comap (R := R) C) := by
   obtain ⟨S, hS, rfl⟩ := isTopologicalBasis_basic_opens.open_eq_sUnion hU
   rw [Set.image_sUnion]
   apply isOpen_sUnion
-  rintro _ ⟨t, ht, rfl⟩
+  rintro - ⟨t, ht, rfl⟩
   obtain ⟨r, rfl⟩ := hS ht
   simp only [image_comap_C_basicOpen]
   exact (isClosed_zeroLocus _).isOpen_compl
@@ -220,7 +221,7 @@ lemma isOpenMap_comap_C : IsOpenMap (comap (R := R) (C (σ := σ))) := by
   obtain ⟨S, hS, rfl⟩ := isTopologicalBasis_basic_opens.open_eq_sUnion hU
   rw [Set.image_sUnion]
   apply isOpen_sUnion
-  rintro _ ⟨t, ht, rfl⟩
+  rintro - ⟨t, ht, rfl⟩
   obtain ⟨r, rfl⟩ := hS ht
   simp only [image_comap_C_basicOpen]
   exact (isClosed_zeroLocus _).isOpen_compl

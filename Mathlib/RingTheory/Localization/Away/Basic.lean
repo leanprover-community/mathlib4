@@ -35,7 +35,7 @@ commutative ring, field of fractions
 
 section CommSemiring
 
-variable {R : Type*} [CommSemiring R] (M : Submonoid R) {S : Type*} [CommSemiring S]
+variable {R : Type*} [CommSemiring R] {S : Type*} [CommSemiring S]
 variable [Algebra R S] {P : Type*} [CommSemiring P]
 
 namespace IsLocalization
@@ -246,7 +246,6 @@ instance (x : R) [IsLocalization.Away (algebraMap R A x) Aₚ] :
     IsLocalization (Algebra.algebraMapSubmonoid A (.powers x)) Aₚ := by
   simpa
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given an algebra map `f : A →ₐ[R] B` and an element `a : A`, we may construct a map
 `Aₐ →ₐ[R] Bₐ`. -/
 noncomputable def mapₐ (f : A →ₐ[R] B) (a : A) [Away a Aₚ] [Away (f a) Bₚ] : Aₚ →ₐ[R] Bₚ where
@@ -338,8 +337,6 @@ end Away
 
 end Away
 
-variable [IsLocalization M S]
-
 section AtUnits
 
 variable (R) (S)
@@ -385,7 +382,7 @@ lemma Away.algebraMap_surjective_of_isIdempotentElem
     (e : R) (he : IsIdempotentElem e) [IsLocalization.Away e S] :
     Function.Surjective (algebraMap R S) := by
   intro x
-  obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers e) x
+  obtain ⟨x, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers e) x
   suffices ∃ a k, e ^ k * (a * e ^ n) = e ^ k * x by
     simpa [IsLocalization.eq_mk'_iff_mul_eq, ← map_pow, ← map_mul,
       IsLocalization.eq_iff_exists (.powers e), Submonoid.mem_powers_iff]
@@ -476,8 +473,6 @@ end IsLocalization
 namespace Localization
 
 open IsLocalization
-
-variable {M}
 
 /-- Given a map `f : R →+* S` and an element `r : R`, such that `f r` is invertible,
   we may construct a map `Rᵣ →+* S`. -/

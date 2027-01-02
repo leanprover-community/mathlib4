@@ -28,11 +28,12 @@ noncomputable section
 
 open Set hiding restrict restrict_apply
 
-open Filter ENNReal
+open Filter
 
 open Function (support)
 
-open NNReal ENNReal MeasureTheory
+open ENNReal MeasureTheory
+open scoped NNReal
 
 open scoped Topology
 
@@ -657,16 +658,16 @@ instance [Star β] : Star (α →ₛ β) where
 @[simp]
 lemma coe_star [Star β] {f : α →ₛ β} : ⇑(star f) = star ⇑f := rfl
 
-instance [InvolutiveStar β] : InvolutiveStar (α →ₛ β) where
+instance [Star β] [InvolutiveStar β] : InvolutiveStar (α →ₛ β) where
   star_involutive _ := ext fun _ ↦ star_star _
 
-instance [AddMonoid β] [StarAddMonoid β] : StarAddMonoid (α →ₛ β) where
+instance [AddMonoid β] [Star β] [StarAddMonoid β] : StarAddMonoid (α →ₛ β) where
   star_add _ _ := ext fun _ ↦ star_add ..
 
-instance [Mul β] [StarMul β] : StarMul (α →ₛ β) where
+instance [Mul β] [Star β] [StarMul β] : StarMul (α →ₛ β) where
   star_mul _ _ := ext fun _ ↦ star_mul ..
 
-instance [NonUnitalNonAssocSemiring β] [StarRing β] : StarRing (α →ₛ β) where
+instance [NonUnitalNonAssocSemiring β] [Star β] [StarRing β] : StarRing (α →ₛ β) where
   star_add _ _ := ext fun _ ↦ star_add ..
 
 end Star
@@ -899,7 +900,7 @@ lemma iSup_eapprox_apply (hf : Measurable f) (a : α) : ⨆ n, (eapprox f n : α
   rw [eapprox, iSup_approx_apply ennrealRatEmbed f a hf rfl]
   refine le_antisymm (iSup_le fun i => iSup_le fun hi => hi) (le_of_not_gt ?_)
   intro h
-  rcases ENNReal.lt_iff_exists_rat_btwn.1 h with ⟨q, _, lt_q, q_lt⟩
+  rcases ENNReal.lt_iff_exists_rat_btwn.1 h with ⟨q, -, lt_q, q_lt⟩
   have :
     (Real.toNNReal q : ℝ≥0∞) ≤ ⨆ (k : ℕ) (_ : ennrealRatEmbed k ≤ f a), ennrealRatEmbed k := by
     refine le_iSup_of_le (Encodable.encode q) ?_
@@ -1353,7 +1354,7 @@ end SimpleFunc
 
 end MeasureTheory
 
-open MeasureTheory MeasureTheory.SimpleFunc
+open MeasureTheory.SimpleFunc
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 

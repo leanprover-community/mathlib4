@@ -137,7 +137,7 @@ theorem measureReal_le_measureReal_union_right (h : μ s ≠ ∞ := by finitenes
 theorem measureReal_union_le (s₁ s₂ : Set α) : μ.real (s₁ ∪ s₂) ≤ μ.real s₁ + μ.real s₂ := by
   rcases eq_top_or_lt_top (μ (s₁ ∪ s₂)) with h | h
   · simp only [Measure.real, h, ENNReal.toReal_top]
-    exact add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+    positivity
   · have A : μ s₁ ≠ ∞ := measure_ne_top_of_subset subset_union_left h.ne
     have B : μ s₂ ≠ ∞ := measure_ne_top_of_subset subset_union_right h.ne
     simp only [Measure.real, ← ENNReal.toReal_add A B]
@@ -276,7 +276,7 @@ lemma measureReal_symmDiff_le (u : Set α)
     μ.real (s ∆ u) ≤ μ.real (s ∆ t) + μ.real (t ∆ u) := by
   rcases eq_top_or_lt_top (μ u) with hu | hu
   · simp only [measureReal_def, measure_symmDiff_eq_top h₁ hu, ENNReal.toReal_top]
-    exact add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+    positivity
   · exact le_trans (measureReal_mono (symmDiff_triangle s t u)
         (measure_union_ne_top (by finiteness) (by finiteness)))
       (measureReal_union_le (s ∆ t) (t ∆ u))
@@ -487,7 +487,7 @@ end MeasureTheory
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Meta
 
 /-- Extension for the `positivity` tactic: applications of `μ.real` are nonnegative. -/
 @[positivity MeasureTheory.Measure.real _ _]

@@ -40,7 +40,7 @@ the series and the relation to `NormedSpace.exp` are left to later files.
 * Ultrametric convergence: if `K` is a complete ultrametric normed field of characteristic zero
   then the series converges on the whole disc `‖x - 1‖ < 1` (no choice of prime is needed: the
   natural numbers of norm `< 1` form a prime ideal of `ℕ`, and if it is `pℕ` then
-  `‖n‖ = ‖p‖ ^ padicValNat p n`).
+  `‖n‖ = ‖p‖ ^ multiplicity p n`).
 * If moreover `‖(p : K)‖ < 1` for a prime `p`, Iwasawa's formula
   `log x = lim (x ^ p ^ k - 1) / p ^ k` gives `log (x * y) = log x + log y` on that disc, hence
   `log_inv`, `log_pow`, `log_zpow` etc.
@@ -156,7 +156,7 @@ theorem log_op [T2Space 𝔸] (x : 𝔸) : log (MulOpposite.op x) = MulOpposite.
     simp_rw [← MulOpposite.op_one, ← MulOpposite.op_sub, ← MulOpposite.op_pow,
       ← MulOpposite.op_smul, tsum_op]
 
-theorem star_log [T2Space 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (x : 𝔸) :
+theorem star_log [T2Space 𝔸] [Star 𝔸] [StarRing 𝔸] [ContinuousStar 𝔸] (x : 𝔸) :
     star (log x) = log (star x) := by
   obtain _ | ⟨⟨_⟩⟩ := isEmpty_or_nonempty (Algebra ℚ 𝔸)
   · simp

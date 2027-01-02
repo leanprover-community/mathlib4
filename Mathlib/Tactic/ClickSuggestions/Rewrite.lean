@@ -17,7 +17,7 @@ public meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean Meta ProofWidgets
+open Lean Meta
 
 /-- The structure for rewrite lemmas stored in the `RefinedDiscrTree`. -/
 structure RwLemma where

@@ -44,8 +44,7 @@ def radical : Submodule R M where
   add_mem' := fun {x y} hx hy ↦ by
     refine ⟨?_, by simp [hx.2, hy.2]⟩
     have := congr($(hx.2) y)
-    simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar,
-      LinearMap.zero_apply, sub_sub, sub_eq_zero] at this
+    simp only [polarBilin_apply_apply, polar, sub_sub, zero_apply, sub_eq_zero] at this
     rw [this, hx.1, hy.1, zero_add]
 
 variable {Q}
@@ -114,7 +113,7 @@ lemma radical_le_ker_polarBilin : Q.radical ≤ Q.polarBilin.ker := by
 
 variable (Q) in
 /--
-A quadratic map is said to be **nondegenerate** if its radical is 0,
+A quadratic map is said to be *nondegenerate* if its radical is 0,
 and the radical of its associated polar form has rank ≤ 1.
 (The second condition is automatic if 2 is invertible in `R`, but not in general.)
 
@@ -133,8 +132,8 @@ If `2` is invertible in the coefficient ring,
 the radical of a quadratic map is the kernel of its polar bilinear map. -/
 lemma radical_eq_ker_polarBilin : Q.radical = Q.polarBilin.ker := by
   ext m
-  simp only [mem_radical_iff, LinearMap.mem_ker, LinearMap.ext_iff, LinearMap.zero_apply,
-    QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar]
+  simp only [mem_radical_iff, LinearMap.mem_ker, LinearMap.ext_iff, polarBilin_apply_apply, polar,
+    zero_apply]
   refine ⟨by simp +contextual, fun h ↦ ?_⟩
   suffices Q m = 0 by grind
   specialize h m

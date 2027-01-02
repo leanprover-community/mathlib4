@@ -16,7 +16,7 @@ public import Mathlib.Algebra.Group.Hom.Defs
 
 assert_not_exists MonoidWithZero
 
-open Function (Injective Surjective)
+open Function (Surjective)
 
 variable {M N α : Type*}
 

@@ -111,6 +111,13 @@ lemma blimsup_eq_limsup {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x}) := by
   simp only [blimsup_eq, limsup_eq, eventually_inf_principal, mem_ofPred_eq]
 
+/-- If `p` eventually holds along `f`, then the `blimsup` bounded by `p` is the `limsup`. -/
+@[to_dual
+/-- If `p` eventually holds along `f`, then the `bliminf` bounded by `p` is the `liminf`. -/]
+lemma blimsup_eq_limsup_of_eventually {f : Filter β} {u : β → α} {p : β → Prop}
+    (h : ∀ᶠ x in f, p x) : blimsup u f p = limsup u f := by
+  rw [blimsup_eq_limsup, inf_eq_left.mpr (le_principal_iff.mpr h)]
+
 @[to_dual]
 theorem blimsup_eq_limsup_subtype {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup (u ∘ ((↑) : { x | p x } → β)) (comap (↑) f) := by
@@ -374,7 +381,7 @@ theorem limsup_eq_sInf_sSup {ι R : Type*} (F : Filter ι) [CompleteLattice R] (
     filter_upwards [I_mem_F] with i hi
     exact hI ▸ le_sSup (mem_image_of_mem _ hi)
   · refine le_sInf fun b hb => sInf_le_of_le (mem_image_of_mem _ hb) <| sSup_le ?_
-    rintro _ ⟨_, h, rfl⟩
+    rintro - ⟨_, h, rfl⟩
     exact h
 
 @[to_dual le_limsup_of_frequently_le']
@@ -607,6 +614,19 @@ theorem exists_forall_mem_of_hasBasis_mem_blimsup' {l : Filter β} {b : ι → S
   obtain ⟨f, hf⟩ := exists_forall_mem_of_hasBasis_mem_blimsup hl hx
   exact ⟨fun i => f ⟨i, trivial⟩, fun i => hf ⟨i, trivial⟩⟩
 
+theorem limsup_eq_iInter_iUnion_of_nat {s : ℕ → Set α} :
+    limsup s atTop = ⋂ n, ⋃ k ≥ n, s k := by
+  simp only [limsup_eq_iInf_iSup_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
+
+theorem liminf_eq_iUnion_iInter_of_nat {s : ℕ → Set α} :
+    liminf s atTop = ⋃ n, ⋂ k ≥ n, s k := by
+  simp only [liminf_eq_iSup_iInf_of_nat, iSup_eq_iUnion, iInf_eq_iInter]
+
+theorem preimage_limsup_preimage {s : Set α} {f : α → α} {n : ℕ} :
+    f^[n] ⁻¹' limsup (fun k ↦ f^[k] ⁻¹' s) atTop = limsup (fun k ↦ f^[k] ⁻¹' s) atTop := by
+  simp only [limsup_eq_iInter_iUnion_of_nat, preimage_iInter, preimage_iUnion₂, ← preimage_comp,
+    ← iterate_add, iInter_iUnion_ge_nat_add (f := fun n ↦ f^[n] ⁻¹' s)]
+
 end SetLattice
 
 section ConditionallyCompleteLinearOrder
@@ -733,7 +753,7 @@ lemma liminf_le_limsup_of_frequently_le {v : α → β} (h : ∃ᶠ x in f, u x 
     (h₁ : f.IsBoundedUnder (· ≥ ·) u := by isBoundedDefault)
     (h₂ : f.IsBoundedUnder (· ≤ ·) v := by isBoundedDefault) :
     liminf u f ≤ limsup v f := by
-  rcases f.eq_or_neBot with rfl | _
+  rcases f.eq_or_neBot with rfl | -
   · exact (frequently_bot h).rec
   have h₃ : f.IsCoboundedUnder (· ≥ ·) u := by
     obtain ⟨a, ha⟩ := h₂.eventually_le
@@ -904,8 +924,6 @@ end Order
 
 section MinMax
 
-open Filter
-
 @[to_dual]
 theorem limsup_max [ConditionallyCompleteLinearOrder β] {f : Filter α} {u v : α → β}
     (h₁ : f.IsCoboundedUnder (· ≤ ·) u := by isBoundedDefault)
@@ -919,7 +937,7 @@ theorem limsup_max [ConditionallyCompleteLinearOrder β] {f : Filter α} {u v : 
   · refine (limsup_le_iff cobddmax bddmax).2 (fun b hb ↦ ?_)
     have hu := eventually_lt_of_limsup_lt (lt_of_le_of_lt (le_max_left _ _) hb) h₃
     have hv := eventually_lt_of_limsup_lt (lt_of_le_of_lt (le_max_right _ _) hb) h₄
-    refine mem_of_superset (inter_mem hu hv) (fun _ ↦ by simp)
+    exact mem_of_superset (inter_mem hu hv) (fun _ ↦ by simp)
   · exact max_le (c := limsup (fun a ↦ max (u a) (v a)) f)
       (limsup_le_limsup (Eventually.of_forall (fun a : α ↦ le_max_left (u a) (v a))) h₁ bddmax)
       (limsup_le_limsup (Eventually.of_forall (fun a : α ↦ le_max_right (u a) (v a))) h₂ bddmax)

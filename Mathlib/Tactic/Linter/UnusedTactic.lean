@@ -55,7 +55,7 @@ Yet another linter copied from the `unreachableTactic` linter!
 
 meta section
 
-open Lean Elab Std Linter
+open Lean Elab Linter
 
 namespace Mathlib.Linter
 

@@ -36,7 +36,7 @@ namespace Limits
 
 namespace SingleObj
 
-variable {M G : Type v} [Monoid M] [Group G]
+variable {M : Type v} [Monoid M]
 
 /-- The induced `G`-action on the target of `J : SingleObj G ⥤ Type u`. -/
 instance (J : SingleObj M ⥤ Type u) : MulAction M (J.obj (SingleObj.star M)) where

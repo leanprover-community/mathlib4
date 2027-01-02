@@ -73,11 +73,11 @@ assert_not_exists InnerProductSpace
 
 noncomputable section
 
-open Set Filter TopologicalSpace ENNReal MeasureTheory Function
+open Filter TopologicalSpace MeasureTheory Function
 
 open scoped Topology
 
-variable {α β γ X : Type*} [MeasurableSpace α] {μ ν : Measure α}
+variable {α β γ X : Type*} [MeasurableSpace α] {μ : Measure α}
 
 namespace MeasureTheory
 
@@ -100,8 +100,6 @@ strongly measurable functions are equivalent if they agree almost everywhere, i.
 they differ on a set of measure `0`. -/
 def AEEqFun (μ : Measure α) : Type _ :=
   Quotient (μ.aeEqSetoid β)
-
-variable {α β}
 
 @[inherit_doc MeasureTheory.AEEqFun]
 notation:25 α " →ₘ[" μ "] " β => AEEqFun α β μ
@@ -908,7 +906,7 @@ instance instModule [Semiring 𝕜] [AddCommMonoid γ] [ContinuousAdd γ] [Modul
 
 end Module
 
-open ENNReal
+open scoped ENNReal
 
 /-- For `f : α → ℝ≥0∞`, define `∫ [f]` to be `∫ f` -/
 def lintegral (f : α →ₘ[μ] ℝ≥0∞) : ℝ≥0∞ :=
@@ -955,7 +953,7 @@ instance [Star R] [ContinuousStar R] : Star (α →ₘ[μ] R) where
 lemma coeFn_star [Star R] [ContinuousStar R] (f : α →ₘ[μ] R) : ↑(star f) =ᵐ[μ] (star f : α → R) :=
   coeFn_comp _ (continuous_star) f
 
-instance [InvolutiveStar R] [ContinuousStar R] : InvolutiveStar (α →ₘ[μ] R) where
+instance [Star R] [InvolutiveStar R] [ContinuousStar R] : InvolutiveStar (α →ₘ[μ] R) where
   star_involutive f := comp_comp _ _ _ _ f |>.trans <| by simp [star_involutive.comp_self]
 
 instance [Star R] [TrivialStar R] [ContinuousStar R] : TrivialStar (α →ₘ[μ] R) where
@@ -997,8 +995,6 @@ end AEEqFun
 end MeasureTheory
 
 namespace ContinuousMap
-
-open MeasureTheory
 
 variable [TopologicalSpace α] [BorelSpace α] (μ)
 variable [TopologicalSpace β] [SecondCountableTopologyEither α β] [PseudoMetrizableSpace β]

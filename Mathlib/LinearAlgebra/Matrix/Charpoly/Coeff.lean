@@ -46,7 +46,6 @@ open scoped Ring
 
 variable {R : Type u} [CommRing R]
 variable {n : Type v} [DecidableEq n] [Fintype n]
-variable {α : Type v} [DecidableEq α]
 variable {M : Matrix n n R}
 
 namespace Matrix
@@ -208,8 +207,9 @@ lemma det_one_add_smul (r : R) (M : Matrix n n R) :
       1 + trace M * r + (det (1 + (X : R[X]) • M.map C)).divX.divX.eval r * r ^ 2 := by
   simpa [eval_det, ← smul_eq_mul_diagonal] using congr(eval r $(Matrix.det_one_add_X_smul M))
 
-lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
+lemma charpoly_of_card_eq_two (hn : Fintype.card n = 2) :
     M.charpoly = X ^ 2 - C M.trace * X + C M.det := by
+  nontriviality R
   have : Nonempty n := by rw [← Fintype.card_pos_iff]; lia
   ext i
   by_cases hi : i ∈ Finset.range 3
@@ -224,7 +224,7 @@ lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
     apply coeff_eq_zero_of_natDegree_lt
     simpa [charpoly_natDegree_eq_dim, hn] using hi
 
-lemma charpoly_fin_two [Nontrivial R] (M : Matrix (Fin 2) (Fin 2) R) :
+lemma charpoly_fin_two (M : Matrix (Fin 2) (Fin 2) R) :
     M.charpoly = X ^ 2 - C M.trace * X + C M.det :=
   M.charpoly_of_card_eq_two <| Fintype.card_fin _
 
@@ -234,12 +234,13 @@ theorem matPolyEquiv_eq_X_pow_sub_C {K : Type*} (k : ℕ) [CommRing K] (M : Matr
     matPolyEquiv ((expand K k).toRingHom.mapMatrix (charmatrix (M ^ k))) =
       X ^ k - C (M ^ k) := by
   ext m i j
-  rw [coeff_sub, coeff_C, matPolyEquiv_coeff_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-    AlgHom.coe_toRingHom, coeff_X_pow]
+  rw [coeff_sub, coeff_C_apply, matPolyEquiv_coeff_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
+    AlgHom.coe_toRingHom, coeff_X_pow_apply]
   by_cases hij : i = j
-  · rw [hij, charmatrix_apply_eq, map_sub, expand_C, expand_X, coeff_sub, coeff_X_pow, coeff_C]
+  · rw [hij, charmatrix_apply_eq, map_sub, expand_C, expand_X, coeff_sub, coeff_X_pow_apply,
+      coeff_C_apply]
     split_ifs with mp m0 <;> simp
-  · rw [charmatrix_apply_ne _ _ _ hij, map_neg, expand_C, coeff_neg, coeff_C]
+  · rw [charmatrix_apply_ne _ _ _ hij, map_neg, expand_C, coeff_neg, coeff_C_apply]
     split_ifs with m0 mp <;> simp_all
 
 namespace Matrix
@@ -270,7 +271,7 @@ theorem coeff_charpoly_mem_ideal_pow {I : Ideal R} (h : ∀ i j, M i j ∈ I) (k
   have : ∑ x : n, 1 = Fintype.card n := by rw [Finset.sum_const, card_univ, smul_eq_mul, mul_one]
   rw [← this]
   apply coeff_prod_mem_ideal_pow_tsub
-  rintro i - (_ | k)
+  rintro i - (- | k)
   · rw [tsub_zero, pow_one, charmatrix_apply, coeff_sub, ← smul_one_eq_diagonal, Matrix.smul_apply,
       smul_eq_mul, coeff_X_mul_zero, coeff_C_zero, zero_sub, neg_mem_iff]
     exact h (c i) i

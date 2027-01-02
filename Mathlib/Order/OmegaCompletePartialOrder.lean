@@ -61,7 +61,7 @@ supremum helps define the meaning of recursive procedures.
 assert_not_exists IsOrderedMonoid
 
 universe u v
-variable {ι : Sort*} {α β γ δ : Type*}
+variable {α β γ δ : Type*}
 
 namespace OmegaCompletePartialOrder
 
@@ -778,7 +778,7 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
     rw [← this]
     apply le_ωSup
   · apply ωSup_le
-    rintro (_ | n)
+    rintro (- | n)
     · apply le_trans h
       change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0
         ≤ ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)

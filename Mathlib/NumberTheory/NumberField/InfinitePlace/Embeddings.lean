@@ -32,8 +32,6 @@ number field, embeddings
 
 @[expose] public section
 
-open scoped Finset
-
 namespace NumberField.Embeddings
 
 section Fintype
@@ -69,7 +67,7 @@ end Fintype
 
 section Roots
 
-open Set Polynomial
+open Set
 
 variable (K A : Type*) [Field K] [NumberField K] [Field A] [Algebra ℚ A] [IsAlgClosed A] (x : K)
 
@@ -119,7 +117,7 @@ theorem finite_of_norm_le (B : ℝ) : {x : K | IsIntegral ℤ x ∧ ∀ φ : K �
   refine (Eq.trans_le ?_ <| coeff_bdd_of_norm_le hx.2 i).trans (Nat.le_ceil _)
   rw [h_map_ℚ_minpoly, coeff_map, eq_intCast, Int.norm_cast_rat, Int.norm_eq_abs, Int.cast_abs]
 
-/-- **Kronecker's Theorem:** A non-zero algebraic integer whose conjugates are all inside the closed
+/-- *Kronecker's Theorem:* A non-zero algebraic integer whose conjugates are all inside the closed
 unit disk is a root of unity. -/
 theorem pow_eq_one_of_norm_le_one {x : K} (hx₀ : x ≠ 0) (hxi : IsIntegral ℤ x)
     (hx : ∀ φ : K →+* A, ‖φ x‖ ≤ 1) : ∃ (n : ℕ) (_ : 0 < n), x ^ n = 1 := by
@@ -132,7 +130,7 @@ theorem pow_eq_one_of_norm_le_one {x : K} (hx₀ : x ≠ 0) (hxi : IsIntegral �
   · exact this K A hx₀ hxi hx b a habne.symm h.symm (habne.lt_or_gt.resolve_right hlt)
   refine ⟨a - b, tsub_pos_of_lt hlt, ?_⟩
   rw [← Nat.sub_add_cancel hlt.le, pow_add, mul_left_eq_self₀] at h
-  refine h.resolve_right fun hp ↦ hx₀ (eq_zero_of_pow_eq_zero hp)
+  exact h.resolve_right fun hp ↦ hx₀ (eq_zero_of_pow_eq_zero hp)
 
 /-- An algebraic integer whose conjugates are all of norm one is a root of unity. -/
 theorem pow_eq_one_of_norm_eq_one {x : K} (hxi : IsIntegral ℤ x) (hx : ∀ φ : K →+* A, ‖φ x‖ = 1) :
@@ -161,7 +159,7 @@ end Place
 
 namespace NumberField.ComplexEmbedding
 
-open Complex NumberField
+open Complex
 
 open scoped ComplexConjugate
 
@@ -337,7 +335,7 @@ theorem not_isReal_of_not_isReal (h : ¬IsReal ψ) : ¬IsReal φ.val :=
 
 end Extension
 
-variable (K) {L ψ}
+variable (K) {L}
 
 /--
 If `L/K` and `φ : L →+* ℂ`, then `IsMixed K φ` if the image of `φ` is complex while the image
@@ -365,7 +363,7 @@ theorem IsUnmixed.isReal_iff_isReal {φ : L →+* ℂ} (h : IsUnmixed K φ) :
     IsReal (φ.comp (algebraMap K L)) ↔ IsReal φ := by
   aesop (add simp [IsReal.comp])
 
-variable {K} (L) (ψ)
+variable {K} (L)
 
 /-- The set of all complex embeddings of `L` that lie over `ψ` and are mixed. -/
 def mixedEmbeddingsOver : Set (L →+* ℂ) := { φ | ComplexEmbedding.LiesOver φ ψ ∧ IsMixed K φ }

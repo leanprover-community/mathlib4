@@ -70,9 +70,7 @@ namespace Language
 variable (L : Language.{u, v}) {L' : Language}
 variable {M : Type w} {α : Type u'} {β : Type v'} {γ : Type*}
 
-open FirstOrder
-
-open Structure Fin
+open Fin
 
 /-- A term on `α` is either a variable indexed by an element of `α` or a function symbol applied to
 simpler terms. -/
@@ -266,8 +264,6 @@ end Term
 scoped[FirstOrder] prefix:arg "&" => FirstOrder.Language.Term.var ∘ Sum.inr
 
 namespace LHom
-
-open Term
 
 /-- Maps a term's symbols along a language map. -/
 @[simp]
@@ -913,7 +909,7 @@ theorem distinctConstantsTheory_eq_iUnion (s : Set α) :
     refine ⟨fun h => ⟨{⟨i, h.1⟩, ⟨j, h.2⟩}, ⟨h.1, ?_⟩, ⟨h.2, ?_⟩⟩, ?_⟩
     · simp
     · simp
-    · rintro ⟨t, ⟨is, _⟩, ⟨js, _⟩⟩
+    · rintro ⟨t, ⟨is, -⟩, ⟨js, -⟩⟩
       exact ⟨is, js⟩
 
 end Cardinality

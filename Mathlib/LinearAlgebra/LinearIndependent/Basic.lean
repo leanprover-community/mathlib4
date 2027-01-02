@@ -58,9 +58,6 @@ section Semiring
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
-variable (R) (v)
-
-variable {R v}
 
 /--
 A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
@@ -241,7 +238,7 @@ theorem LinearIndependent.eq_of_smul_apply_eq_smul_apply {M : Type*} [AddCommMon
     (h : c • v i = d • v j) : i = j := by
   have h_single_eq : Finsupp.single i c = Finsupp.single j d :=
     li <| by simpa [Finsupp.linearCombination_apply] using h
-  rcases (Finsupp.single_eq_single_iff ..).mp h_single_eq with (⟨H, _⟩ | ⟨hc, _⟩)
+  rcases (Finsupp.single_eq_single_iff ..).mp h_single_eq with (⟨H, -⟩ | ⟨hc, -⟩)
   · exact H
   · contradiction
 
@@ -252,7 +249,7 @@ section Subtype
 theorem LinearIndependent.disjoint_span_image (hv : LinearIndependent R v) {s t : Set ι}
     (hs : Disjoint s t) : Disjoint (Submodule.span R <| v '' s) (Submodule.span R <| v '' t) := by
   simp only [disjoint_def, Finsupp.mem_span_image_iff_linearCombination]
-  rintro _ ⟨l₁, hl₁, rfl⟩ ⟨l₂, hl₂, H⟩
+  rintro - ⟨l₁, hl₁, rfl⟩ ⟨l₂, hl₂, H⟩
   rw [hv.finsuppLinearCombination_injective.eq_iff] at H; subst l₂
   have : l₁ = 0 := Submodule.disjoint_def.mp (Finsupp.disjoint_supported_supported hs) _ hl₁ hl₂
   simp [this]
@@ -503,8 +500,6 @@ theorem disjoint_span_of_linearIndepOn_id_union {s t : Set M} (hdj : Disjoint s 
     (hli : LinearIndepOn R id (s ∪ t)) : Disjoint (span R s) (span R t) :=
   ((linearIndepOn_id_union_iff hdj).mp hli).2.2
 
-open LinearMap
-
 theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
     (hs : LinearIndepOn R id s) (hf_inj : Disjoint (span R s) (LinearMap.ker f)) :
     LinearIndepOn R id (f '' s) :=
@@ -517,7 +512,6 @@ theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
 theorem linearIndependent_monoidHom (G : Type*) [MulOneClass G] (L : Type*) [CommRing L]
     [IsDomain L] : LinearIndependent L (M := G → L) (fun f => f : (G →* L) → G → L) := by
   let := Classical.decEq (G →* L)
-  let : MulAction L L := DistribMulAction.toMulAction
   -- We prove linear independence by showing that only the trivial linear combination vanishes.
   apply linearIndependent_iff'.2
   intro s

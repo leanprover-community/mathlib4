@@ -44,9 +44,10 @@ measurable functions, as a basis for the Bochner integral.
 
 @[expose] public section
 
-open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
+open Filter TopologicalSpace Function Set MeasureTheory.Measure
 
-open ENNReal Topology MeasureTheory NNReal
+open Topology
+open scoped ENNReal
 
 variable {α β X ι : Type*} [Countable ι]
 
@@ -401,7 +402,7 @@ protected theorem star {R : Type*} [TopologicalSpace R] [Star R] [ContinuousStar
   ⟨star (hf.mk f), hf.stronglyMeasurable_mk.star, hf.ae_eq_mk.star⟩
 
 @[simp] protected theorem star_iff
-    {R : Type*} [TopologicalSpace R] [InvolutiveStar R] [ContinuousStar R] {f : α → R} :
+    {R : Type*} [TopologicalSpace R] [Star R] [InvolutiveStar R] [ContinuousStar R] {f : α → R} :
     AEStronglyMeasurable (star f) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h ↦ by simpa using h.star, fun h ↦ h.star⟩
 
@@ -738,7 +739,7 @@ theorem _root_.exists_stronglyMeasurable_limit_of_tendsto_ae [PseudoMetrizableSp
     ∃ f_lim : α → β, StronglyMeasurable f_lim ∧
       ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (f_lim x)) := by
   borelize β
-  obtain ⟨g, _, hg⟩ :
+  obtain ⟨g, -, hg⟩ :
     ∃ g : α → β, Measurable g ∧ ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
     measurable_limit_of_tendsto_metrizable_ae (fun n => (hf n).aemeasurable) h_ae_tendsto
   have Hg : AEStronglyMeasurable g μ := aestronglyMeasurable_of_tendsto_ae _ hf hg

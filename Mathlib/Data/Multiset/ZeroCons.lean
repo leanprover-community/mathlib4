@@ -40,9 +40,9 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat
+open List Nat
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*} {β : Type v}
 
 namespace Multiset
 
@@ -218,7 +218,6 @@ theorem cons_ne_zero {a : α} {m : Multiset α} : a ::ₘ m ≠ 0 :=
 
 theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
     a ::ₘ as = b ::ₘ bs ↔ a = b ∧ as = bs ∨ a ≠ b ∧ ∃ cs, as = b ::ₘ cs ∧ bs = a ::ₘ cs := by
-  have : DecidableEq α := Classical.decEq α
   constructor
   · intro eq
     by_cases h : a = b
@@ -233,7 +232,7 @@ theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
       have : a ::ₘ as = a ::ₘ b ::ₘ cs := by rwa [cons_swap]
       simpa using this
   · intro h
-    rcases h with (⟨eq₁, eq₂⟩ | ⟨_, cs, eq₁, eq₂⟩)
+    rcases h with (⟨eq₁, eq₂⟩ | ⟨-, cs, eq₁, eq₂⟩)
     · simp [*]
     · simp [*, cons_swap a b]
 
@@ -500,7 +499,7 @@ inductive Rel (r : α → β → Prop) : Multiset α → Multiset β → Prop
   | zero : Rel r 0 0
   | cons {a b as bs} : r a b → Rel r as bs → Rel r (a ::ₘ as) (b ::ₘ bs)
 
-variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
+variable {r : α → β → Prop}
 
 private theorem rel_flip_aux {s t} (h : Rel r s t) : Rel (flip r) t s :=
   Rel.recOn h Rel.zero fun h₀ _h₁ ih => Rel.cons h₀ ih

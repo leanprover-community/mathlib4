@@ -30,30 +30,29 @@ open Module
 namespace StarMemClass
 
 /-- If a type carries an involutive star, then any star-closed subset does too. -/
-instance instInvolutiveStar {S R : Type*} [InvolutiveStar R] [SetLike S R] [StarMemClass S R]
-    (s : S) : InvolutiveStar s where
+instance instInvolutiveStar {S R : Type*} [Star R] [InvolutiveStar R] [SetLike S R]
+    [StarMemClass S R] (s : S) : InvolutiveStar s where
   star_involutive r := Subtype.ext <| star_star (r : R)
 
 /-- In a star magma (i.e., a multiplication with an antimultiplicative involutive star
 operation), any star-closed subset which is also closed under multiplication is itself a star
 magma. -/
-instance instStarMul {S R : Type*} [Mul R] [StarMul R] [SetLike S R]
-    [MulMemClass S R] [StarMemClass S R] (s : S) : StarMul s where
+instance instStarMul {S R : Type*} [Mul R] [Star R] [StarMul R] [SetLike S R] [MulMemClass S R]
+    [StarMemClass S R] (s : S) : StarMul s where
   star_mul _ _ := Subtype.ext <| star_mul _ _
 
 /-- In a `StarAddMonoid` (i.e., an additive monoid with an additive involutive star operation), any
 star-closed subset which is also closed under addition and contains zero is itself a
 `StarAddMonoid`. -/
-instance instStarAddMonoid {S R : Type*} [AddMonoid R] [StarAddMonoid R] [SetLike S R]
+instance instStarAddMonoid {S R : Type*} [AddMonoid R] [Star R] [StarAddMonoid R] [SetLike S R]
     [AddSubmonoidClass S R] [StarMemClass S R] (s : S) : StarAddMonoid s where
   star_add _ _ := Subtype.ext <| star_add _ _
 
 /-- In a star ring (i.e., a non-unital, non-associative, semiring with an additive,
 antimultiplicative, involutive star operation), a star-closed non-unital subsemiring is itself a
 star ring. -/
-instance instStarRing {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [SetLike S R]
-    [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : StarRing s :=
-  { StarMemClass.instStarMul s, StarMemClass.instStarAddMonoid s with }
+instance instStarRing {S R : Type*} [NonUnitalNonAssocSemiring R] [Star R] [StarRing R]
+    [SetLike S R] [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : StarRing s where
 
 /-- In a star `R`-module (i.e., `star (r • m) = (star r) • m`) any star-closed subset which is also
 closed under the scalar action by `R` is itself a star `R`-module. -/
@@ -516,7 +515,6 @@ namespace StarAlgEquiv
 variable [CommSemiring R]
   [NonUnitalSemiring A] [Module R A] [Star A]
   [NonUnitalSemiring B] [Module R B] [Star B]
-  [NonUnitalSemiring C] [Module R C] [Star C]
 
 /--
 Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
@@ -563,12 +561,12 @@ namespace NonUnitalSubalgebra
 
 open scoped Pointwise
 
-variable [CommSemiring R] [StarRing R]
-  [NonUnitalSemiring A] [StarRing A] [Module R A]
+variable [CommSemiring R] [Star R]
+  [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A]
   [StarModule R A]
 
 /-- The pointwise `star` of a non-unital subalgebra is a non-unital subalgebra. -/
-instance instInvolutiveStar : InvolutiveStar (NonUnitalSubalgebra R A) where
+instance instStar : Star (NonUnitalSubalgebra R A) where
   star S :=
     { carrier := star S.carrier
       mul_mem' := @fun x y hx hy => by simpa only [Set.mem_star, NonUnitalSubalgebra.mem_carrier]
@@ -578,6 +576,8 @@ instance instInvolutiveStar : InvolutiveStar (NonUnitalSubalgebra R A) where
       zero_mem' := Set.mem_star.mp ((star_zero A).symm ▸ zero_mem S : star (0 : A) ∈ S)
       smul_mem' := fun r x hx => by simpa only [Set.mem_star, NonUnitalSubalgebra.mem_carrier]
         using (star_smul r x).symm ▸ SMulMemClass.smul_mem (star r) hx }
+
+instance instInvolutiveStar : InvolutiveStar (NonUnitalSubalgebra R A) where
   star_involutive S := NonUnitalSubalgebra.ext fun x =>
       ⟨fun hx => star_star x ▸ hx, fun hx => ((star_star x).symm ▸ hx : star (star x) ∈ S)⟩
 
@@ -645,12 +645,13 @@ end NonUnitalSubalgebra
 
 namespace NonUnitalStarAlgebra
 
-variable [CommSemiring R] [StarRing R]
-  [NonUnitalSemiring A] [StarRing A] [Module R A]
-  [NonUnitalSemiring B] [StarRing B] [Module R B]
+variable [CommSemiring R] [Star R]
+  [NonUnitalSemiring A] [Star A] [Module R A]
+  [NonUnitalSemiring B] [Star B] [Module R B]
 
 section StarSubAlgebraA
 
+variable [StarRing A] [StarRing B]
 variable [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 
 open scoped Pointwise
@@ -746,7 +747,8 @@ lemma adjoin_eq_span (s : Set A) :
   rw [adjoin_toNonUnitalSubalgebra, NonUnitalAlgebra.adjoin_eq_span]
 
 @[simp]
-lemma span_eq_toSubmodule {R} [CommSemiring R] [Module R A] (s : NonUnitalStarSubalgebra R A) :
+lemma span_eq_toSubmodule {R A} [CommSemiring R] [NonUnitalSemiring A] [Star A] [Module R A]
+    (s : NonUnitalStarSubalgebra R A) :
     Submodule.span R (s : Set A) = s.toSubmodule := by
   simp [SetLike.ext'_iff, Submodule.coe_span_eq_self]
 
@@ -893,15 +895,17 @@ def toTop : A →⋆ₙₐ[R] (⊤ : NonUnitalStarSubalgebra R A) :=
 
 end StarSubAlgebraA
 
-theorem _root_.NonUnitalStarAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
-    [StarModule R B] (f : A →⋆ₙₐ[R] B) : f.range = ⊤ ↔ Function.Surjective f :=
+theorem _root_.NonUnitalStarAlgHom.range_eq_top [StarRing B] [IsScalarTower R B B]
+    [SMulCommClass R B B] [StarModule R B] (f : A →⋆ₙₐ[R] B) :
+    f.range = ⊤ ↔ Function.Surjective f :=
   NonUnitalStarAlgebra.eq_top_iff
 
 @[deprecated (since := "2026-12-18")]
 alias range_eq_top := _root_.NonUnitalStarAlgHom.range_eq_top
 
 @[simp]
-theorem map_top [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] (f : A →⋆ₙₐ[R] B) :
+theorem map_top [StarRing A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    (f : A →⋆ₙₐ[R] B) :
     (⊤ : NonUnitalStarSubalgebra R A).map f = NonUnitalStarAlgHom.range f :=
   SetLike.coe_injective Set.image_univ
 
@@ -912,8 +916,8 @@ namespace NonUnitalStarSubalgebra
 open NonUnitalStarAlgebra
 
 variable [CommSemiring R]
-  [NonUnitalSemiring A] [StarRing A] [Module R A]
-  [NonUnitalSemiring B] [StarRing B] [Module R B]
+  [NonUnitalSemiring A] [Star A] [Module R A]
+  [NonUnitalSemiring B] [Star B] [Module R B]
 variable (S : NonUnitalStarSubalgebra R A)
 
 section StarSubalgebra
@@ -957,19 +961,25 @@ theorem val_inclusion {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) (s : S) 
     (inclusion h s : A) = s :=
   rfl
 
-variable [StarRing R]
+variable [Star R] [StarRing A] [StarRing B]
 variable [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 variable [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
-lemma _root_.NonUnitalStarAlgHom.map_adjoin (f : A →⋆ₙₐ[R] B) (s : Set A) :
+lemma _root_.NonUnitalStarAlgebra.map_adjoin (f : A →⋆ₙₐ[R] B) (s : Set A) :
     map f (adjoin R s) = adjoin R (f '' s) :=
   Set.image_preimage.l_comm_of_u_comm (gc_map_comap f) NonUnitalStarAlgebra.gi.gc
     NonUnitalStarAlgebra.gi.gc fun _t => rfl
 
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalStarAlgHom.map_adjoin := NonUnitalStarAlgebra.map_adjoin
+
 @[simp]
-lemma _root_.NonUnitalStarAlgHom.map_adjoin_singleton (f : A →⋆ₙₐ[R] B) (x : A) :
+lemma _root_.NonUnitalStarAlgebra.map_adjoin_singleton (f : A →⋆ₙₐ[R] B) (x : A) :
     map f (adjoin R {x}) = adjoin R {f x} := by
-  simp [NonUnitalStarAlgHom.map_adjoin]
+  simp [map_adjoin]
+
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalStarAlgHom.map_adjoin_singleton := NonUnitalStarAlgebra.map_adjoin_singleton
 
 instance subsingleton_of_subsingleton [Subsingleton A] :
     Subsingleton (NonUnitalStarSubalgebra R A) :=
@@ -1015,7 +1025,7 @@ theorem prod_mono {S T : NonUnitalStarSubalgebra R A} {S₁ T₁ : NonUnitalStar
     S ≤ T → S₁ ≤ T₁ → prod S S₁ ≤ prod T T₁ :=
   Set.prod_mono
 
-variable [StarRing R]
+variable [Star R] [StarRing A] [StarRing B]
 variable [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 variable [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
@@ -1032,11 +1042,9 @@ end Prod
 section iSupLift
 
 variable {ι : Type*}
-variable [StarRing R] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+variable [Star R] [StarRing A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 
 section StarSubalgebraB
-
-variable [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
 theorem coe_iSup_of_directed [Nonempty ι] {S : ι → NonUnitalStarSubalgebra R A}
     (dir : Directed (· ≤ ·) S) : ↑(iSup S) = ⋃ i, (S i : Set A) :=
@@ -1148,7 +1156,7 @@ end iSupLift
 section Center
 
 variable (R A)
-variable [IsScalarTower R A A] [SMulCommClass R A A]
+variable [StarRing A] [StarRing B] [IsScalarTower R A A] [SMulCommClass R A A]
 
 /-- The center of a non-unital star algebra is the set of elements which commute with every element.
 They form a non-unital star subalgebra. -/
@@ -1166,8 +1174,9 @@ theorem center_toNonUnitalSubalgebra :
   rfl
 
 @[simp]
-theorem center_eq_top (A : Type*) [StarRing R] [NonUnitalCommSemiring A] [StarRing A] [Module R A]
-    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] : center R A = ⊤ :=
+theorem center_eq_top (A : Type*) [Star R] [NonUnitalCommSemiring A] [Star A] [StarRing A]
+    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] :
+    center R A = ⊤ :=
   SetLike.coe_injective (Set.center_eq_univ A)
 
 variable {R A}
@@ -1175,7 +1184,7 @@ variable {R A}
 instance instNonUnitalCommSemiring : NonUnitalCommSemiring (center R A) :=
   fast_instance% NonUnitalSubalgebra.center.instNonUnitalCommSemiring
 
-instance instNonUnitalCommRing {A : Type*} [NonUnitalRing A] [StarRing A] [Module R A]
+instance instNonUnitalCommRing {A : Type*} [NonUnitalRing A] [Star A] [StarRing A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] : NonUnitalCommRing (center R A) :=
   fast_instance% NonUnitalSubalgebra.center.instNonUnitalCommRing
 
@@ -1208,7 +1217,7 @@ section Centralizer
 open scoped Pointwise
 
 variable (R)
-variable [IsScalarTower R A A] [SMulCommClass R A A]
+variable [StarRing A] [IsScalarTower R A A] [SMulCommClass R A A]
 
 /-- The centralizer of the star-closure of a set as a non-unital star subalgebra. -/
 def centralizer (s : Set A) : NonUnitalStarSubalgebra R A :=
@@ -1249,7 +1258,8 @@ end NonUnitalStarSubalgebra
 open scoped Pointwise in
 /-- `s ∪ star s` commutes pairwise if and only if all elements of `s` are normal, elements of `s`
 commute pairwise, and distinct elements of `s` commute with the `star` of the other. -/
-lemma Set.Pairwise.commute_union_star_self_iff {R : Type*} [Mul R] [StarMul R] {s : Set R} :
+lemma Set.Pairwise.commute_union_star_self_iff {R : Type*} [Mul R] [Star R]
+    [StarMul R] {s : Set R} :
     (s ∪ star s).Pairwise Commute ↔
       s.Pairwise Commute ∧ s.Pairwise (Commute · <| star ·) ∧ ∀ x ∈ s, IsStarNormal x := by
   simp_rw [Set.pairwise_union_of_symm_of_refl, Set.Pairwise.commute_star_iff, Set.mem_star]
@@ -1259,8 +1269,8 @@ namespace NonUnitalStarAlgebra
 
 open NonUnitalStarSubalgebra
 
-variable [CommSemiring R] [StarRing R]
-variable [NonUnitalSemiring A] [StarRing A] [Module R A]
+variable [CommSemiring R] [Star R]
+variable [NonUnitalSemiring A] [Star A] [StarRing A] [Module R A]
 variable [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 
 variable (R) in

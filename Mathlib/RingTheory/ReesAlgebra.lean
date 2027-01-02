@@ -142,7 +142,7 @@ lemma adjoin_monomial_eq_reesAlgebra :
       reesAlgebra I.toGradedMonoid := by
   apply le_antisymm
   · apply Algebra.adjoin_le _
-    rintro _ ⟨r, hr, rfl⟩
+    rintro - ⟨r, hr, rfl⟩
     exact reesAlgebra.monomial_mem.mpr (by rwa [pow_one])
   · intro p hp
     rw [p.as_sum_support]

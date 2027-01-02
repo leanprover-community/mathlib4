@@ -671,8 +671,6 @@ theorem coe_inclusion {E F : IntermediateField K L} (hEF : E ≤ F) (e : E) :
     (inclusion hEF e : L) = e :=
   rfl
 
-variable {S}
-
 theorem toSubalgebra_injective : Function.Injective (toSubalgebra : IntermediateField K L → _) := by
   intro _ _ h
   ext
@@ -695,8 +693,6 @@ theorem map_injective (f : L →ₐ[K] L') : Function.Injective (map f) := by
   rwa [← toSubalgebra_injective.eq_iff, toSubalgebra_map, toSubalgebra_map,
     (Subalgebra.map_injective f.injective).eq_iff, toSubalgebra_inj] at h
 
-variable (S)
-
 theorem set_range_subset : Set.range (algebraMap K L) ⊆ S :=
   S.toSubalgebra.range_subset
 
@@ -713,8 +709,6 @@ theorem toSubalgebra_lt_toSubalgebra {S S' : IntermediateField K L} :
     S.toSubalgebra < S'.toSubalgebra ↔ S < S' :=
   Iff.rfl
 
-variable {S}
-
 section Tower
 
 /-- Lift an intermediate field of an intermediate field. -/
@@ -730,7 +724,7 @@ theorem lift_inj {F : IntermediateField K L} (E E' : IntermediateField K F) :
   (lift_injective F).eq_iff
 
 theorem lift_le {F : IntermediateField K L} (E : IntermediateField K F) : lift E ≤ F := by
-  rintro _ ⟨x, _, rfl⟩
+  rintro - ⟨x, -, rfl⟩
   exact x.property
 
 theorem mem_lift {F : IntermediateField K L} {E : IntermediateField K F} (x : F) :
@@ -946,8 +940,6 @@ end IntermediateField
 end ExtendScalars
 
 namespace IntermediateField
-
-variable {S}
 
 section Tower
 

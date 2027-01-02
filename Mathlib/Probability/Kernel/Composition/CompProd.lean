@@ -548,8 +548,6 @@ lemma comapRight_compProd_id_prod {δ : Type*} {mδ : MeasurableSpace δ}
 
 end CompositionProduct
 
-open scoped ProbabilityTheory
-
 section FstSnd
 
 /-- If `η` is a Markov kernel, use instead `fst_compProd` to get `(κ ⊗ₖ η).fst = κ`. -/

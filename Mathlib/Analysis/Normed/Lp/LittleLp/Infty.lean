@@ -22,7 +22,7 @@ When each `B i` is a normed ring, `lp B ∞` is one too.
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped ENNReal
 
 variable {𝕜 : Type*}
 
@@ -37,7 +37,7 @@ theorem _root_.Memℓp.infty_mul {f g : Π i, B i} (hf : Memℓp f ∞) (hg : Me
   rw [memℓp_infty_iff]
   obtain ⟨⟨Cf, hCf⟩, ⟨Cg, hCg⟩⟩ := hf.bddAbove, hg.bddAbove
   refine ⟨Cf * Cg, ?_⟩
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   calc
     ‖(f * g) i‖ ≤ ‖f i‖ * ‖g i‖ := norm_mul_le (f i) (g i)
     _ ≤ Cf * Cg :=
@@ -75,7 +75,7 @@ instance infty_smulCommClass {𝕜} [NormedRing 𝕜] [∀ i, Module 𝕜 (B i)]
 
 section StarRing
 
-variable [∀ i, StarRing (B i)] [∀ i, NormedStarGroup (B i)]
+variable [∀ i, Star (B i)] [∀ i, StarRing (B i)] [∀ i, NormedStarGroup (B i)]
 
 instance inftyStarRing : StarRing (lp B ∞) :=
   { lp.instStarAddMonoid with

@@ -47,7 +47,7 @@ variable {R S : Type*} [Semiring R] [TopologicalSpace R] [IsTopologicalSemiring 
 @[continuity, fun_prop]
 protected theorem continuous_eval₂ [Semiring S] (p : S[X]) (f : S →+* R) :
     Continuous fun x => p.eval₂ f x := by
-  simp only [eval₂_eq_sum]
+  simp only [eval₂_eq_sum_coeff]
   exact continuous_finsetSum _ fun c _ => continuous_const.mul (continuous_pow _)
 
 @[continuity, fun_prop]
@@ -152,7 +152,7 @@ theorem _root_.isClosedMap_pow [ProperSpace R] (n : ℕ) : IsClosedMap fun x : R
 
 section Roots
 
-open Polynomial NNReal
+open scoped NNReal
 
 variable {F K : Type*} [CommRing F] [SeminormedCommRing K] [IsDomain K]
 
@@ -192,7 +192,7 @@ theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 
       Nat.choose_symm hi, mul_comm, nsmul_eq_mul]
   intro r hr
   simp_rw [Multiset.mem_map] at hr
-  obtain ⟨_, ⟨s, hs, rfl⟩, rfl⟩ := hr
+  obtain ⟨-, ⟨s, hs, rfl⟩, rfl⟩ := hr
   rw [mem_powersetCard] at hs
   lift B to ℝ≥0 using hB
   grw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, Multiset.nnNorm_prod_le]

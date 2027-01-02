@@ -29,9 +29,9 @@ of the continuous functional calculus.
 section UnitalTransfer
 
 variable {R A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-  [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A]
-  [Ring B] [StarRing B] [Algebra R B]
+  [CommSemiring R] [Star R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+  [ContinuousStar R] [Ring A] [Star A] [StarRing A] [TopologicalSpace A] [Algebra R A]
+  [Ring B] [Star B] [Algebra R B]
   [instCFC : ContinuousFunctionalCalculus R A p]
 
 /-- Transfer `cfcHom` across a star algebra equivalence. -/
@@ -55,6 +55,8 @@ variable [TopologicalSpace B]
 lemma continuous_cfcHomTransfer (e : A ≃⋆ₐ[R] B) (hpq : ∀ x, p x ↔ q (e x))
     (b : B) (hb : q b) (he : Continuous e) : Continuous (cfcHomTransfer e hpq b hb) := by
   simpa [cfcHomTransfer, Function.comp_def] using by fun_prop
+
+variable [StarRing B]
 
 open ContinuousFunctionalCalculus in
 /-- Transfer a continuous functional calculus instance to a type synonym with
@@ -108,11 +110,11 @@ section NonUnitalTransfer
 open scoped ContinuousMapZero
 
 variable {R A B : Type*} {p : A → Prop} {q : B → Prop}
-  [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R]
+  [CommSemiring R] [Nontrivial R] [Star R] [StarRing R] [MetricSpace R]
   [IsTopologicalSemiring R] [ContinuousStar R]
-  [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
+  [NonUnitalRing A] [Star A] [StarRing A] [TopologicalSpace A]
   [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
-  [NonUnitalRing B] [StarRing B] [Module R B]
+  [NonUnitalRing B] [Star B] [Module R B]
   [instCFC : NonUnitalContinuousFunctionalCalculus R A p]
 
 /-- Transfer `cfcₙHom` across a star algebra equivalence. -/
@@ -138,7 +140,7 @@ lemma continuous_cfcₙHomTransfer (e : A ≃⋆ₐ[R] B) (hpq : ∀ x, p x ↔ 
     (b : B) (hb : q b) (he : Continuous e) : Continuous (cfcₙHomTransfer e hpq b hb) :=
   (he.comp <| cfcₙHom_continuous _).comp <| ContinuousMapZero.continuous_precomp _
 
-variable [IsScalarTower R B B] [SMulCommClass R B B]
+variable [StarRing B] [IsScalarTower R B B] [SMulCommClass R B B]
 
 open NonUnitalContinuousFunctionalCalculus in
 /-- Transfer a continuous functional calculus instance to a type synonym with

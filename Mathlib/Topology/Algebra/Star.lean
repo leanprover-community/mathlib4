@@ -80,7 +80,7 @@ end Star
 
 section InvolutiveStar
 
-variable [InvolutiveStar R] [ContinuousStar R]
+variable [Star R] [InvolutiveStar R] [ContinuousStar R]
 variable [TopologicalSpace α] {f : α → R} {s : Set α} {x : α}
 
 @[to_fun (attr := simp) continuous_fun_star_iff]
@@ -119,8 +119,8 @@ instance {C : ι → Type*} [∀ i, TopologicalSpace (C i)] [∀ i, Star (C i)]
 instance [Star R] [TopologicalSpace R] [ContinuousStar R] : ContinuousStar Rᵐᵒᵖ :=
   ⟨MulOpposite.continuous_op.comp MulOpposite.continuous_unop.star⟩
 
-instance [Monoid R] [StarMul R] [TopologicalSpace R] [ContinuousStar R] :
-    ContinuousStar Rˣ :=
+instance [Monoid R] [Star R] [StarMul R] [TopologicalSpace R]
+    [ContinuousStar R] : ContinuousStar Rˣ :=
   ⟨continuous_induced_rng.2 Units.continuous_embedProduct.star⟩
 
 end Instances

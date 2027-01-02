@@ -40,7 +40,7 @@ public section
 
 noncomputable section
 
-open intervalIntegral MeasureTheory.MeasureSpace Set Polynomial Real
+open intervalIntegral Set Polynomial Real
 open scoped Nat
 
 /-- The sequence of integrals used for Cartwright's proof of irrationality of `π`. -/
@@ -220,8 +220,8 @@ private lemma is_integer {p : ℤ[X]} (a b : ℤ) {k : ℕ} (hp : p.natDegree �
     · exact ⟨p.coeff 0, by simp⟩
     exact ⟨0, by simp [hk.ne']⟩
   refine ⟨∑ i ∈ p.support, p.coeff i * a ^ i * b ^ (k - i), ?_⟩
-  conv => lhs; rw [← sum_monomial_eq p]
-  rw [eval₂_sum, sum, Finset.sum_mul, Int.cast_sum]
+  conv => lhs; rw [← p.sum_coeff_monomial]
+  rw [eval₂_finsuppSum, Finsupp.sum, Finset.sum_mul, Int.cast_sum]
   simp only [eval₂_monomial, eq_intCast, div_pow, Int.cast_mul, Int.cast_pow]
   refine Finset.sum_congr rfl (fun i hi => ?_)
   have ik := (le_natDegree_of_mem_supp i hi).trans hp

@@ -41,9 +41,9 @@ is defined in `Mathlib/Analysis/Normed/Lp/LittleLp/Basic.lean`.
 
 noncomputable section
 
-open scoped NNReal ENNReal Function
+open scoped NNReal ENNReal
 
-variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
+variable {𝕜 : Type*} {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
 /-!
 ### `Memℓp` predicate
@@ -326,7 +326,7 @@ end Memℓp
 The space of elements of `Π i, E i` satisfying the predicate `Memℓp`.
 -/
 
-/-- **The (little) ℓᵖ space**: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
+/-- *The (little) ℓᵖ space*: the type of functions `f : Π i, E i` such that `Memℓp f p` (i.e.,
 `f` has finite `p`-norm). This is implemented as a structure bundling a function `Π i, E i` with a
 proof of `Memℓp f p`.
 

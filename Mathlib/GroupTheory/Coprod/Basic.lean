@@ -249,7 +249,7 @@ theorem clift_comp_mk (f : FreeMonoid (M ⊕ N) →* P) (hM₁ hN₁ hM hN) :
 @[to_additive (attr := simp)]
 theorem mclosure_range_inl_union_inr :
     Submonoid.closure (range (inl : M →* M ∗ N) ∪ range (inr : N →* M ∗ N)) = ⊤ := by
-  rw [← mrange_mk, MonoidHom.mrange_eq_map, ← closure_range_of, MonoidHom.map_mclosure,
+  rw [← mrange_mk, MonoidHom.mrange_eq_map, ← closure_range_of, Submonoid.map_closure,
     ← range_comp, Sum.range_eq]; rfl
 
 @[to_additive (attr := simp)] theorem mrange_inl_sup_mrange_inr :

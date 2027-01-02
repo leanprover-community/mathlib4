@@ -49,7 +49,8 @@ Hausdorff, discrete group, properly discontinuous, quotient space
 
 assert_not_exists IsOrderedRing
 
-open Topology Pointwise Filter Set TopologicalSpace
+open Topology Filter Set
+open scoped Pointwise
 
 /--
 Class `ContinuousConstSMul Γ T` says that the scalar multiplication `(•) : Γ → T → T`
@@ -319,8 +320,14 @@ lemma nhds_smul (c : G) (x : α) : 𝓝 (c • x) = c • 𝓝 x :=
 
 open scoped Pointwise in
 @[to_additive]
-lemma punctured_nhds_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  (Homeomorph.smul c).map_punctured_nhds_eq x |>.symm
+lemma nhdsNE_smul (c : G) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  (Homeomorph.smul c).map_nhdsNE_eq x |>.symm
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul := nhdsNE_smul
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_vadd := nhdsNE_vadd
 
 @[to_additive]
 theorem IsOpen.smul_left {s : Set G} {t : Set α} (ht : IsOpen t) : IsOpen (s • t) := by
@@ -434,8 +441,11 @@ lemma nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝 (c • x) = c • �
   nhds_smul (Units.mk0 c hc) x
 
 open scoped Pointwise in
-lemma punctured_nhds_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
-  punctured_nhds_smul (Units.mk0 c hc) x
+lemma nhdsNE_smul₀ {c : G₀} (hc : c ≠ 0) (x : α) : 𝓝[≠] (c • x) = c • 𝓝[≠] x :=
+  nhdsNE_smul (Units.mk0 c hc) x
+
+@[deprecated (since := "2026-12-19")]
+alias punctured_nhds_smul₀ := nhdsNE_smul₀
 
 /--
 `smul` is a closed map in the second argument.
@@ -584,7 +594,7 @@ variable [T2Space T] [LocallyCompactSpace T] [ContinuousConstSMul Γ T] (x : T)
   choose u v hu hv u_v_disjoint using fun γ : Γ₀ ↦ t2_separation_nhds γ.property.2
   refine ⟨V ∩ ⋂ γ : Γ₀, (γ.val • ·) ⁻¹' u γ ∩ v γ, inter_mem V_nhd (iInter_mem.mpr fun γ ↦
     inter_mem ((continuous_const_smul _).continuousAt <| hu γ) (hv γ)), fun γ hγ ↦ ?_⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hγz⟩ := hγ
+  obtain ⟨-, ⟨z, hz, rfl⟩, hγz⟩ := hγ
   by_contra h
   rw [mem_inter_iff, mem_iInter] at hz hγz
   let γ : Γ₀ := ⟨γ, ⟨_, ⟨z, hz.1, rfl⟩, hγz.1⟩, h⟩

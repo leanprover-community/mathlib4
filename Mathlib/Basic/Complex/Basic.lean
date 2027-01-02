@@ -451,11 +451,13 @@ lemma im_zsmul (n : ℤ) (z : ℂ) : (n • z).im = n • z.im := smul_im ..
 /-- This defines the complex conjugate as the `star` operation of the `StarRing ℂ`. It
 is recommended to use the ring endomorphism version `starRingEnd`, available under the
 notation `conj` in the scope `ComplexConjugate`. -/
-instance : StarRing ℂ where
+instance : Star ℂ where
   star z := ⟨z.re, -z.im⟩
-  star_involutive x := by simp
-  star_mul a b := by ext <;> simp [add_comm] <;> ring
-  star_add a b := by ext <;> simp [add_comm]
+
+instance : StarRing ℂ where
+  star_involutive x := by simp [star]
+  star_mul a b := by ext <;> simp [star, add_comm] <;> ring
+  star_add a b := by ext <;> simp [star, add_comm]
 
 @[simp]
 theorem conj_re (z : ℂ) : (conj z).re = z.re :=
@@ -849,7 +851,7 @@ lemma horizontalSegment_eq (a₁ a₂ b : ℝ) :
     simp [← hx₁', mem_preimage, mem_prod, hx₁]
   · intro hx
     obtain ⟨x₁, hx₁, hx₁', hx₁''⟩ := hx
-    refine ⟨x.re, x₁, by simp⟩
+    exact ⟨x.re, x₁, by simp⟩
 
 /-- A vertical segment `[b₁, b₂]` translated by `a` is the complex line segment. -/
 lemma verticalSegment_eq (a b₁ b₂ : ℝ) :
@@ -864,7 +866,7 @@ lemma verticalSegment_eq (a b₁ b₂ : ℝ) :
     simp only [equivRealProd_apply, singleton_prod, mem_image, Prod.mk.injEq,
       exists_eq_right_right, mem_preimage] at hx
     obtain ⟨x₁, hx₁, hx₁', hx₁''⟩ := hx
-    refine ⟨x.im, x₁, by simp⟩
+    exact ⟨x.im, x₁, by simp⟩
 
 end Segments
 

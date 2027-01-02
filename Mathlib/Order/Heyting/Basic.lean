@@ -43,7 +43,7 @@ use of `to_dual none`.
 
 ## References
 
-* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra 3_]
 
 ## Tags
 
@@ -54,7 +54,7 @@ Heyting, Brouwer, algebra, implication, negation, intuitionistic
 
 assert_not_exists RelIso
 
-open Function OrderDual
+open OrderDual
 
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp
@@ -250,7 +250,7 @@ theorem inf_himp_self (a b : α) : a ⊓ (a ⇨ b) = a ⊓ b :=
 @[to_dual (attr := simp)]
 theorem himp_inf_self (a b : α) : (a ⇨ b) ⊓ a = b ⊓ a := by rw [inf_comm, inf_himp_self, inf_comm]
 
-/-- The **deduction theorem** in the Heyting algebra model of intuitionistic logic:
+/-- The *deduction theorem* in the Heyting algebra model of intuitionistic logic:
 an implication holds iff the conclusion follows from the hypothesis. -/
 @[to_dual (attr := simp)]
 theorem himp_eq_top_iff : a ⇨ b = ⊤ ↔ a ≤ b := by rw [← top_le_iff, le_himp_iff, top_inf_eq]
@@ -384,7 +384,7 @@ end GeneralizedHeytingAlgebra
 
 section GeneralizedCoheytingAlgebra
 
-variable [GeneralizedCoheytingAlgebra α] {a b c d : α}
+variable [GeneralizedCoheytingAlgebra α] {a b c : α}
 
 @[to_dual none]
 theorem Disjoint.disjoint_sdiff_left (h : Disjoint a b) : Disjoint (a \ c) b :=
@@ -763,7 +763,7 @@ end HeytingAlgebra
 
 section CoheytingAlgebra
 
-variable [CoheytingAlgebra α] {a : α}
+variable [CoheytingAlgebra α]
 
 @[to_dual existing]
 instance Prod.instCoheytingAlgebra [CoheytingAlgebra β] : CoheytingAlgebra (α × β) where

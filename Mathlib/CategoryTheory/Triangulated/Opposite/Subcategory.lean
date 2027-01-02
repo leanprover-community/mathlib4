@@ -19,7 +19,8 @@ public section
 
 namespace CategoryTheory
 
-open Pretriangulated.Opposite Pretriangulated Limits
+open Pretriangulated Limits
+open scoped Pretriangulated.Opposite
 
 namespace ObjectProperty
 

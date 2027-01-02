@@ -61,8 +61,8 @@ local notation "𝓚" => algebraMap ℝ _
 /--
 This typeclass captures properties shared by ℝ and ℂ, with an API that closely matches that of ℂ.
 -/
-class RCLike (K : semiOutParam Type*) extends DenselyNormedField K, StarRing K,
-    NormedAlgebra ℝ K, CompleteSpace K where
+class RCLike (K : semiOutParam Type*) extends DenselyNormedField K, Star K,
+    StarRing K, NormedAlgebra ℝ K, CompleteSpace K where
   /-- The real part as an additive monoid homomorphism -/
   re : K →+ ℝ
   /-- The imaginary part as an additive monoid homomorphism -/
@@ -798,7 +798,8 @@ lemma I_mem_skewAdjoint : I ∈ skewAdjoint K := by simp [skewAdjoint.mem_iff]
 end RCLike
 
 section
-variable {A : Type*} [AddCommGroup A] [StarAddMonoid A] [Module K A] [StarModule K A] {a : A}
+variable {A : Type*} [AddCommGroup A] [Star A] [StarAddMonoid A] [Module K A] [StarModule K A]
+  {a : A}
 
 open RCLike
 
@@ -1038,7 +1039,7 @@ lemma instPosMulReflectLE : PosMulReflectLE K where
   elim a b c h := by
     obtain ⟨a', ha1, ha2⟩ := pos_iff_exists_ofReal.mp a.property
     rw [← sub_nonneg]
-    #adaptation_note /-- 2025-03-29 need beta reduce for https://github.com/leanprover/lean4/issues/7717 -/
+    #adaptation_note /-- 2025-03-29 need beta reduce for {url}`https://github.com/leanprover/lean4/issues/7717` -/
     beta_reduce at h
     rw [← ha2, ← sub_nonneg, ← mul_sub, le_iff_lt_or_eq] at h
     rcases h with h | h
@@ -1499,7 +1500,7 @@ noncomputable def RCLike.copyOfNormedField {𝕜 : Type*} (h : RCLike 𝕜) (hk 
   complete := by subst h''; exact h.complete
   lt_norm_lt := by subst h''; exact h.lt_norm_lt
   -- star fields
-  star := (@StarMul.toInvolutiveStar _ (_) (@StarRing.toStarMul _ (_) h.toStarRing)).star
+  star := h.toStar.star
   star_involutive := by subst h''; exact h.star_involutive
   star_mul := by subst h''; exact h.star_mul
   star_add := by subst h''; exact h.star_add

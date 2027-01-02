@@ -221,8 +221,8 @@ section Zero
 
 -- the `zero` requires extra type class assumptions because we need `star_zero`
 variable {R A B : Type*} [Monoid R]
-variable [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [StarAddMonoid A]
-variable [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [StarAddMonoid B]
+variable [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A]
+variable [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [Star B] [StarAddMonoid B]
 
 instance : Zero (A →⋆ₙₐ[R] B) :=
   ⟨{ (0 : NonUnitalAlgHom (MonoidHom.id R) A B) with map_star' := by simp }⟩
@@ -230,7 +230,7 @@ instance : Zero (A →⋆ₙₐ[R] B) :=
 instance : Inhabited (A →⋆ₙₐ[R] B) :=
   ⟨0⟩
 
-instance : MonoidWithZero (A →⋆ₙₐ[R] A) :=
+instance [StarAddMonoid A] : MonoidWithZero (A →⋆ₙₐ[R] A) :=
   { (inferInstance : Monoid (A →⋆ₙₐ[R] A)),
     (inferInstance : Zero (A →⋆ₙₐ[R] A)) with
     zero_mul := fun _ => ext fun _ => rfl
@@ -312,7 +312,7 @@ end StarAlgHomClass
 
 namespace StarAlgHom
 
-variable {F R A B C D : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Star A] [Semiring B]
+variable {R A B C D : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Star A] [Semiring B]
   [Algebra R B] [Star B] [Semiring C] [Algebra R C] [Star C] [Semiring D] [Algebra R D] [Star D]
 
 @[macro_inline]
@@ -400,8 +400,8 @@ theorem coe_id : ⇑(StarAlgHom.id R A) = id :=
 
 /-- `algebraMap R A` as a `StarAlgHom` when `A` is a star algebra over `R`. -/
 @[simps]
-def ofId (R A : Type*) [CommSemiring R] [StarRing R] [Semiring A] [StarMul A]
-    [Algebra R A] [StarModule R A] : R →⋆ₐ[R] A :=
+def ofId (R A : Type*) [CommSemiring R] [Star R] [Semiring A] [Star A]
+    [StarMul A] [Algebra R A] [StarModule R A] : R →⋆ₐ[R] A :=
   { Algebra.ofId R A with
     toFun := algebraMap R A
     map_star' := by simp [Algebra.algebraMap_eq_smul_one] }
@@ -539,7 +539,8 @@ end Pi
 section InlInr
 
 variable (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
-  [StarAddMonoid A] [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [StarAddMonoid B]
+  [Star A] [StarAddMonoid A] [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [Star B]
+  [StarAddMonoid B]
 
 /-- The left injection into a product is a non-unital algebra homomorphism. -/
 def inl : A →⋆ₙₐ[R] A × B :=
@@ -653,7 +654,7 @@ namespace StarAlgEquiv
 
 section Basic
 
-variable {F R A B C : Type*} [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B] [Star A]
+variable {R A B C : Type*} [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B] [Star A]
   [Star B] [Add C] [Mul C] [SMul R C] [Star C]
 
 @[macro_inline]

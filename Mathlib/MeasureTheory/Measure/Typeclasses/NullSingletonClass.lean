@@ -20,7 +20,8 @@ public section
 
 namespace MeasureTheory
 
-open Set Measure Filter TopologicalSpace
+open Set Measure TopologicalSpace
+open scoped Filter
 
 variable {α : Type*} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
 
@@ -148,8 +149,6 @@ theorem restrict_Ico_eq_restrict_Ioc : μ.restrict (Ico a b) = μ.restrict (Ioc 
   restrict_congr_set Ico_ae_eq_Ioc
 
 end
-
-open scoped Interval
 
 open scoped Interval in
 theorem uIoc_ae_eq_interval [LinearOrder α] {a b : α} : Ι a b =ᵐ[μ] [[a, b]] :=

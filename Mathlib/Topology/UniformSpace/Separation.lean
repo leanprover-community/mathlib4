@@ -77,7 +77,7 @@ These definitions were equal (but not definitionally equal)
 to `{x : X × X | Inseparable x.1 x.2}` and `SeparationQuotient X`, respectively,
 and were added to the library before their generalizations to topological spaces.
 
-In https://github.com/leanprover-community/mathlib4/pull/10644, we migrated from these definitions
+In {url}`https://github.com/leanprover-community/mathlib4/pull/10644`, we migrated from these definitions
 to more general `Inseparable` and `SeparationQuotient`.
 
 ## TODO
@@ -87,7 +87,7 @@ rely on `UniformSpace` structures in the domain and in the codomain.
 We should generalize them to topological spaces.
 This generalization will drop `UniformContinuous` assumptions in some lemmas,
 and add these assumptions in other lemmas,
-so it was not done in https://github.com/leanprover-community/mathlib4/pull/10644 to keep it reasonably sized.
+so it was not done in {url}`https://github.com/leanprover-community/mathlib4/pull/10644` to keep it reasonably sized.
 
 ## Tags
 
@@ -96,7 +96,7 @@ uniform space, separated space, Hausdorff space, separation quotient
 
 @[expose] public section
 
-open Filter Set Function SetRel
+open Filter Set Function
 
 open scoped Topology Uniformity
 
@@ -252,7 +252,7 @@ theorem isClosed_of_spaced_out [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀
 theorem isClosed_range_of_spaced_out {ι} [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀ ∈ 𝓤 X)
     {f : ι → X} (hf : Pairwise fun x y => (f x, f y) ∉ V₀) : IsClosed (range f) :=
   isClosed_of_spaced_out V₀_in <| by
-    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
+    rintro - ⟨x, rfl⟩ - ⟨y, rfl⟩ h
     exact hf (ne_of_apply_ne f h)
 
 /-- Consider two functions `f g : X → Y` from a topological space to a uniform space.
@@ -261,7 +261,7 @@ If `f x` isn't inseparable from `g x` for all `x ∈ s`,
 then there is an entourage in `Y` that separates them for all `x`.
 
 This is a version with a basis of entourages in the codomain.
- -/
+-/
 theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable
     {X : Type*} [TopologicalSpace X]
     {ι : Sort*} {p : ι → Prop} {U : ι → Set (Y × Y)} {f g : X → Y} {s : Set X}

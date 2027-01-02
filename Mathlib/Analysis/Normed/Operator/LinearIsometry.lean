@@ -168,7 +168,7 @@ theorem coe_mk (f : E →ₛₗ[σ₁₂] E₂) (hf) : ⇑(mk f hf) = f :=
   rfl
 
 theorem coe_injective : @Injective (E →ₛₗᵢ[σ₁₂] E₂) (E → E₂) (fun f => f) := by
-  rintro ⟨_⟩ ⟨_⟩
+  rintro ⟨-⟩ ⟨-⟩
   simp
 
 /-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
@@ -227,6 +227,10 @@ theorem isComplete_map_iff [RingHomSurjective σ₁₂] {p : Submodule R E} :
 instance completeSpace_map [RingHomSurjective σ₁₂] (p : Submodule R E) [CompleteSpace p] :
     CompleteSpace (p.map (f : E →ₛₗ[σ₁₂] E₂)) :=
   ((isComplete_map_iff f).2 <| completeSpace_coe_iff_isComplete.1 ‹_›).completeSpace_coe
+
+instance completeSpace_range [RingHomSurjective σ₁₂] [CompleteSpace E] :
+    CompleteSpace f.toLinearMap.range :=
+  f.isometry.isUniformInducing.isComplete_range.completeSpace_coe
 
 @[simp]
 theorem dist_map (x y : E) : dist (f x) (f y) = dist x y :=
@@ -1085,7 +1089,7 @@ theorem coe_prodAssoc_symm [Module R E₂] [Module R E₃] :
 def ofTop {R : Type*} [Ring R] [Module R E] (p : Submodule R E) (hp : p = ⊤) : p ≃ₗᵢ[R] E :=
   { p.subtypeₗᵢ with toLinearEquiv := LinearEquiv.ofTop p hp }
 
-variable {R E E₂ E₃} {R' : Type*} [Ring R']
+variable {E} {R' : Type*} [Ring R']
 variable [Module R' E] (p q : Submodule R' E)
 
 /-- `LinearEquiv.ofEq` as a `LinearIsometryEquiv`. -/

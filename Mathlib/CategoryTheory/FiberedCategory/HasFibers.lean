@@ -54,7 +54,7 @@ analogously to the standard fibers.
 
 universe v₃ u₃ v₂ u₂ v₁ u₁
 
-open CategoryTheory Functor Category IsCartesian IsHomLift Fiber
+open CategoryTheory Functor Category IsHomLift Fiber
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -213,7 +213,7 @@ end
 
 section
 
-variable [IsFibered p] {R S : 𝒮} {a : 𝒳} {b : Fib p R}
+variable [IsFibered p] {R S : 𝒮} {a : 𝒳}
 
 /-- Given `a : 𝒳`, `b : Fib p R`, and a diagram
 ```

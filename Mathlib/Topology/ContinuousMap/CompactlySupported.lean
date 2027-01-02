@@ -409,7 +409,7 @@ It is possible to equip `C_c(α, β)` with a pointwise `star` operation whenever
 The `StarAddMonoid` class on `C_c(α, β)` is inherited from their counterparts on `α →ᵇ β`.
 -/
 
-variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
+variable [TopologicalSpace β] [AddMonoid β] [Star β] [StarAddMonoid β] [ContinuousStar β]
 
 instance : Star C_c(α, β) where
   star f :=
@@ -441,7 +441,7 @@ end Star
 
 section StarModule
 
-variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [StarAddMonoid β] [TopologicalSpace β]
+variable {𝕜 : Type*} [Zero 𝕜] [Star 𝕜] [AddMonoid β] [Star β] [StarAddMonoid β] [TopologicalSpace β]
   [ContinuousStar β] [SMulWithZero 𝕜 β] [ContinuousConstSMul 𝕜 β] [StarModule 𝕜 β]
 
 instance : StarModule 𝕜 C_c(α, β) where
@@ -451,7 +451,7 @@ end StarModule
 
 section StarRing
 
-variable [NonUnitalSemiring β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
+variable [NonUnitalSemiring β] [Star β] [StarRing β] [TopologicalSpace β] [ContinuousStar β]
   [IsTopologicalSemiring β]
 
 instance : StarRing C_c(α, β) :=
@@ -647,7 +647,7 @@ namespace CompactlySupportedContinuousMapClass
 
 section Basic
 
-variable [Zero β] [TopologicalSpace β] [FunLike F α β] [CompactlySupportedContinuousMapClass F α β]
+variable [Zero β] [TopologicalSpace β]
 
 /-- A continuous function on a compact space has automatically compact support. This is not an
 instance to avoid type class loops. -/
@@ -685,7 +685,7 @@ end CompactlySupportedContinuousMapClass
 
 section NonnegativePart
 
-open NNReal
+open scoped NNReal
 
 namespace CompactlySupportedContinuousMap
 

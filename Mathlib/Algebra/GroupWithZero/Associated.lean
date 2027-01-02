@@ -407,8 +407,6 @@ def Associates (M : Type*) [Monoid M] : Type _ :=
 
 namespace Associates
 
-open Associated
-
 /-- The canonical quotient map from a monoid `M` into the `Associates` of `M` -/
 @[implicit_reducible]
 protected def mk {M : Type*} [Monoid M] (a : M) : Associates M :=

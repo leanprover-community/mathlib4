@@ -100,7 +100,7 @@ protected theorem add_le (x y : R) : abv (x + y) ≤ abv x + abv y :=
   abv.add_le' x y
 
 /-- The triangle inequality for an `AbsoluteValue` applied to a list. -/
-lemma listSum_le [AddLeftMono S] (l : List R) : abv l.sum ≤ (l.map abv).sum := by
+lemma listSum_le [IsOrderedAddMonoid S] (l : List R) : abv l.sum ≤ (l.map abv).sum := by
   induction l with
   | nil => simp
   | cons head tail ih => exact (abv.add_le ..).trans <| add_le_add_right ih (abv head)
@@ -259,7 +259,7 @@ instance [Nontrivial R] [IsDomain S] : MulRingNormClass (AbsoluteValue R S) R S 
 
 open Int in
 lemma apply_natAbs_eq (x : ℤ) : abv (natAbs x) = abv x := by
-  obtain ⟨_, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
+  obtain ⟨-, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
 
 open Int in
 /-- Values of an absolute value coincide on the image of `ℕ` in `R`

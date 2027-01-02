@@ -137,7 +137,7 @@ instance fullSubcategory (Z : ObjectProperty C) : Preadditive Z.FullSubcategory 
 def leftComp {P Q : C} (R : C) (f : P ⟶ Q) : (Q ⟶ R) →+ (P ⟶ R) :=
   mk' (fun g => f ≫ g) fun g g' => by simp
 
-variable {P Q R : C} (f f' : P ⟶ Q) (g g' : Q ⟶ R)
+variable {P Q R : C} (f f' : P ⟶ Q) (g : Q ⟶ R)
 
 /-- Composition as a bilinear group homomorphism -/
 def compHom : (P ⟶ Q) →+ (Q ⟶ R) →+ (P ⟶ R) :=
@@ -259,7 +259,7 @@ theorem comp_left_eq_zero [IsIso f] : f ≫ g = 0 ↔ g = 0 := by
 
 end IsIso
 
-open ZeroObject
+open scoped ZeroObject
 
 variable [HasZeroObject C]
 

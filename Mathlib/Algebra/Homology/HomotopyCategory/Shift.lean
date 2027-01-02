@@ -186,8 +186,6 @@ end CochainComplex
 
 namespace CategoryTheory
 
-open Category
-
 namespace Functor
 
 variable {C}

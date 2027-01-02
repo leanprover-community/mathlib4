@@ -38,7 +38,8 @@ integrable
 
 noncomputable section
 
-open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
+open ENNReal Filter MeasureTheory Set TopologicalSpace
+open scoped NNReal
 
 open scoped Topology
 
@@ -601,7 +602,7 @@ theorem Integrable.abs {β}
 
 -- TODO: generalise the following lemmas to eNorm classes
 
-/-- **Hölder's inequality for integrable functions**: the scalar multiplication of an integrable
+/-- *Hölder's inequality for integrable functions*: the scalar multiplication of an integrable
 vector-valued function by a scalar function with finite essential supremum is integrable. -/
 theorem Integrable.essSup_smul {R : Type*} [NormedRing R] [Module R β] [IsBoundedSMul R β]
     {f : α → β} (hf : Integrable f μ) {g : α → R}
@@ -1057,7 +1058,7 @@ end NormedSpaceOverCompleteField
 
 section NormedRing
 
-variable {𝕜 : Type*} [NormedRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.const_mul {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1115,7 +1116,7 @@ end NormedRing
 
 section NormedDivisionRing
 
-variable {𝕜 : Type*} [NormedDivisionRing 𝕜] {f : α → 𝕜}
+variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 
 @[fun_prop]
 theorem Integrable.div_const {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) :
@@ -1206,8 +1207,6 @@ end restrict
 end MeasureTheory
 
 section ContinuousLinearMap
-
-open MeasureTheory
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H]
   {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']

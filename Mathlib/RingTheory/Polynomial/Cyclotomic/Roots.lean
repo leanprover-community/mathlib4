@@ -105,7 +105,7 @@ theorem roots_cyclotomic_nodup [NeZero (n : R)] : (cyclotomic n R).roots.Nodup :
   obtain h | ⟨ζ, hζ⟩ := (cyclotomic n R).roots.empty_or_exists_mem
   · exact h.symm ▸ Multiset.nodup_zero
   rw [mem_roots <| cyclotomic_ne_zero n R, isRoot_cyclotomic_iff] at hζ
-  refine Multiset.nodup_of_le
+  exact Multiset.nodup_of_le
     (roots.le_of_dvd (X_pow_sub_C_ne_zero (NeZero.pos_of_neZero_natCast R) 1) <|
       cyclotomic.dvd_X_pow_sub_one n R) hζ.nthRoots_one_nodup
 
@@ -220,8 +220,8 @@ variable {p : ℕ} {ζ : K}
 /-- For a prime `p`, a ℚ-linear combination `∑_{i < p} αᵢ ζⁱ` vanishes if and only if all
 coefficients `αᵢ` are equal. This follows from the irreducibility of the `p`-th cyclotomic
 polynomial. See de Launey–Flannery, _Algebraic Design Theory_, Lemma 2.8.5. -/
-lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
-    ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j := by
+lemma sum_eq_zero_iff_isConst (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
+    ∑ i, α i * ζ ^ i.val = 0 ↔ Function.IsConst α := by
   have : Fact p.Prime := ⟨hp⟩
   let P : ℚ[X] := ∑ i, C (α i) * X ^ i.val
   have hP (i : Fin p) : α i = P.coeff i := by simp [P, ← Fin.ext_iff]
@@ -233,15 +233,27 @@ lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α 
   · rw [hc, degree_mul, degree_cyclotomic, Nat.totient_prime hp] at hP'
     have : c.degree ≤ 0 := (WithBot.add_le_add_iff_left (x := ↑(p - 1)) (by simp)).mp (by simpa)
     obtain ⟨c, rfl⟩ := natDegree_eq_zero.mp (natDegree_eq_zero_iff_degree_le_zero.mpr this)
-    simp [hP, hc, cyclotomic_prime]
+    intro i j
+    simp [Finsupp.single_apply, hP, hc, cyclotomic_prime]
   ext i
   by_cases h : i < p
-  · lift i to Fin p using h; simp [cyclotomic_prime, ← hP, H i 0]
-  · simp [cyclotomic_prime, P, h, Fin.forall_iff, @forall_comm _ (_ = _), Finset.sum_eq_zero]
+  · lift i to Fin p using h; simp [Finsupp.single_apply, cyclotomic_prime, ← hP, H i 0]
+  · simp [Finsupp.single_apply, cyclotomic_prime, P, h, Fin.forall_iff, @forall_comm _ (_ = _),
+      Finset.sum_eq_zero]
 
-/-- Variant of `sum_eq_zero_iff_forall_eq` with integer coefficients. -/
+@[deprecated sum_eq_zero_iff_isConst +typeChanged (since := "2026-12-29")]
+lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
+    ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
+  sum_eq_zero_iff_isConst hp hζ α
+
+/-- Variant of `sum_eq_zero_iff_isConst` with integer coefficients. -/
+lemma sum_eq_zero_iff_isConst_int (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℤ) :
+    ∑ i, α i * ζ ^ i.val = 0 ↔ Function.IsConst α := by
+  simpa [Function.IsConst] using sum_eq_zero_iff_isConst hp hζ (Int.cast ∘ α)
+
+@[deprecated sum_eq_zero_iff_isConst_int +typeChanged (since := "2026-12-29")]
 lemma sum_eq_zero_iff_forall_eq_int (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℤ) :
-    ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j := by
-  simpa using sum_eq_zero_iff_forall_eq hp hζ (Int.cast ∘ α)
+    ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
+  sum_eq_zero_iff_isConst_int hp hζ α
 
 end IsPrimitiveRoot

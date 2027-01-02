@@ -379,7 +379,7 @@ theorem algebraMap_snd (k : 𝕜) : (algebraMap 𝕜 𝓜(𝕜, A) k).snd = alge
 
 section Star
 
-variable [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [NormedStarGroup A]
+variable [Star 𝕜] [StarRing 𝕜] [Star A] [StarRing A] [StarModule 𝕜 A] [NormedStarGroup A]
 
 /-- The star operation on `a : 𝓜(𝕜, A)` is given by
 `(star a).toProd = (star ∘ a.snd ∘ star, star ∘ a.fst ∘ star)`. -/
@@ -404,8 +404,7 @@ theorem star_snd (a : 𝓜(𝕜, A)) (b : A) : (star a).snd b = star (a.fst (sta
   rfl
 
 instance instStarAddMonoid : StarAddMonoid 𝓜(𝕜, A) :=
-  { DoubleCentralizer.instStar with
-    star_involutive _ := by ext <;> simp
+  { star_involutive _ := by ext <;> simp
     star_add _ _ := by ext <;> simp }
 
 instance instStarRing : StarRing 𝓜(𝕜, A) :=
@@ -413,8 +412,7 @@ instance instStarRing : StarRing 𝓜(𝕜, A) :=
     star_mul _ _ := by ext <;> simp }
 
 instance instStarModule : StarModule 𝕜 𝓜(𝕜, A) :=
-  { DoubleCentralizer.instStarAddMonoid (𝕜 := 𝕜) (A := A) with
-    star_smul _ _ := by ext <;> exact star_smul _ _ }
+  { star_smul _ _ := by ext <;> exact star_smul _ _ }
 
 end Star
 
@@ -461,8 +459,8 @@ theorem coe_eq_algebraMap : (DoubleCentralizer.coe 𝕜 : 𝕜 → 𝓜(𝕜, �
 /-- The coercion of an algebra into its multiplier algebra as a non-unital star algebra
 homomorphism. -/
 @[simps]
-noncomputable def coeHom [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [NormedStarGroup A] :
-    A →⋆ₙₐ[𝕜] 𝓜(𝕜, A) where
+noncomputable def coeHom [Star 𝕜] [StarRing 𝕜] [Star A] [StarRing A] [StarModule 𝕜 A]
+    [NormedStarGroup A] : A →⋆ₙₐ[𝕜] 𝓜(𝕜, A) where
   toFun a := a
   map_smul' _ _ := ext _ _ _ _ <| Prod.ext (map_smul _ _ _) (map_smul _ _ _)
   map_zero' := ext _ _ _ _ <| Prod.ext (map_zero _) (map_zero _)
@@ -526,7 +524,7 @@ instance [CompleteSpace A] : CompleteSpace 𝓜(𝕜, A) := by
   simp only [range_toProdMulOpposite, Set.ofPred_forall]
   exact isClosed_iInter fun x ↦ isClosed_iInter fun y ↦ isClosed_eq (by fun_prop) (by fun_prop)
 
-variable [StarRing A] [CStarRing A]
+variable [Star A] [StarRing A] [CStarRing A]
 
 /-- For `a : 𝓜(𝕜, A)`, the norms of `a.fst` and `a.snd` coincide, and hence these
 also coincide with `‖a‖` which is `max (‖a.fst‖) (‖a.snd‖)`. -/
@@ -589,8 +587,8 @@ end NontriviallyNormed
 
 section DenselyNormed
 
-variable {𝕜 A : Type*} [DenselyNormedField 𝕜] [StarRing 𝕜]
-variable [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
+variable {𝕜 A : Type*} [DenselyNormedField 𝕜] [Star 𝕜] [StarRing 𝕜]
+variable [NonUnitalNormedRing A] [Star A] [StarRing A] [CStarRing A]
 variable [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A] [StarModule 𝕜 A]
 
 instance instCStarRing : CStarRing 𝓜(𝕜, A) where
@@ -631,7 +629,7 @@ instance instCStarRing : CStarRing 𝓜(𝕜, A) where
       · simp only [Set.mem_image, exists_exists_and_eq_and]
         have hr' : NNReal.sqrt r < ‖a‖₊ := ‖a‖₊.sqrt_mul_self ▸ NNReal.sqrt_lt_sqrt.2 hr
         simp_rw [← nnNorm_fst, ← sSup_unitClosedBall_eq_nnNorm] at hr'
-        obtain ⟨_, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
+        obtain ⟨-, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
         have hx' : ‖x‖₊ ≤ 1 := mem_closedBall_zero_iff.1 hx
         refine ⟨star x, mem_closedBall_zero_iff.2 ((nnNorm_star x).trans_le hx'), ?_⟩
         refine lt_csSup_of_lt ?_ ⟨x, hx, rfl⟩ ?_

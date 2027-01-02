@@ -34,7 +34,8 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 @[expose] public section
 
 noncomputable section
-open NNReal ENNReal Set Filter Bornology
+open ENNReal Set Filter Bornology
+open scoped NNReal
 
 open scoped Topology
 
@@ -395,8 +396,6 @@ lemma thickening_nonempty_iff_of_pos (hε : 0 < ε) :
 
 @[simp] lemma thickening_nonempty_iff : (thickening ε s).Nonempty ↔ 0 < ε ∧ s.Nonempty := by
   simp [← ne_empty_iff_nonempty]
-
-open ENNReal
 
 theorem _root_.Disjoint.exists_thickenings (hst : Disjoint s t) (hs : IsCompact s)
     (ht : IsClosed t) :

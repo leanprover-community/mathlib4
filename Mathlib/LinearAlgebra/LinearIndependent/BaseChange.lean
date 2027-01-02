@@ -21,7 +21,7 @@ This file is a place to collect base change results for linear independence.
 
 public section
 
-open Function Set TensorProduct
+open Function Set
 
 variable {ι ι' : Type*} [Finite ι']
 

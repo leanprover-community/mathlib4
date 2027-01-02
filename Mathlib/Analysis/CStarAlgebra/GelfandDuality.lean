@@ -31,7 +31,7 @@ C⋆algebras `F : Cpct → CommCStarAlg := X ↦ C(X, ℂ)` and
 
 Then `η₁ : id → F ∘ G := gelfandStarTransform` and
 `η₂ : id → G ∘ F := WeakDual.CharacterSpace.homeoEval` are the natural isomorphisms implementing
-**Gelfand Duality**, i.e., the (contravariant) equivalence of these categories.
+*Gelfand Duality*, i.e., the (contravariant) equivalence of these categories.
 
 ## Main definitions
 
@@ -54,7 +54,7 @@ Then `η₁ : id → F ∘ G := gelfandStarTransform` and
 ## TODO
 
 * After defining the category of commutative unital C⋆-algebras, bundle the existing unbundled
-  **Gelfand duality** into an actual equivalence (duality) of categories associated to the
+  *Gelfand duality* into an actual equivalence (duality) of categories associated to the
   functors `C(·, ℂ)` and `characterSpace ℂ ·` and the natural isomorphisms `gelfandStarTransform`
   and `WeakDual.CharacterSpace.homeoEval`.
 
@@ -67,7 +67,7 @@ Gelfand transform, character space, C⋆-algebra
 
 open WeakDual
 
-open scoped NNReal CStarAlgebra StarRing
+open scoped CStarAlgebra StarRing
 
 section ComplexBanachAlgebra
 
@@ -152,7 +152,6 @@ theorem gelfandTransform_isometry : Isometry (gelfandTransform ℂ A) := by
   simp only [ENNReal.coe_inj, CStarRing.nnNorm_star_mul_self, ← sq] at this
   simpa only [NNReal.sqrt_sq] using! congr((NNReal.sqrt $this : ℝ))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The Gelfand transform is bijective when the algebra is a C⋆-algebra over `ℂ`. -/
 theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A) := by
   refine ⟨(gelfandTransform_isometry A).injective, ?_⟩
@@ -381,9 +380,9 @@ namespace WeakDual
 namespace CharacterSpace
 
 variable {A B C 𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [StarRing A]
-variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [StarRing B]
-variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [StarRing C]
+variable [NormedRing A] [NormedAlgebra 𝕜 A] [CompleteSpace A] [Star A]
+variable [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B] [Star B]
+variable [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C] [Star C]
 
 /-- The functorial map taking `ψ : A →⋆ₐ[ℂ] B` to a continuous function
 `characterSpace ℂ B → characterSpace ℂ A` obtained by pre-composition with `ψ`. -/

@@ -18,8 +18,8 @@ We introduce the following typeclasses for measures:
 
 @[expose] public section
 
-open scoped NNReal Topology
-open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
+open scoped NNReal Topology Function
+open Set MeasureTheory Measure Filter MeasurableSpace ENNReal
 
 variable {α β X ι : Type*}
 
@@ -199,14 +199,14 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
     apply subset_antisymm _ (empty_subset _)
     intro x hx
     simp only [mem_iInter, mem_iUnion, exists_prop] at hx
-    obtain ⟨j, _, x_in_Es_j⟩ := hx 0
+    obtain ⟨j, -, x_in_Es_j⟩ := hx 0
     obtain ⟨k, k_gt_j, x_in_Es_k⟩ := hx (j + 1)
     have oops := (Es_disj (Nat.ne_of_lt k_gt_j)).ne_of_mem x_in_Es_j x_in_Es_k
     contradiction
   have key := tendsto_measure_iInter_atTop (μ := μ) (fun n ↦ by measurability)
     decr ⟨0, measure_ne_top _ _⟩
   simp only [nothing, measure_empty] at key
-  convert key
+  exact key
 
 open scoped symmDiff
 
@@ -535,7 +535,7 @@ theorem exists_open_superset_measure_lt_top' (h : IsCompact s)
   · rintro s t hst ⟨U, htU, hUo, hU⟩
     exact ⟨U, hst.trans htU, hUo, hU⟩
   · rintro s t ⟨U, hsU, hUo, hU⟩ ⟨V, htV, hVo, hV⟩
-    refine
+    exact
       ⟨U ∪ V, union_subset_union hsU htV, hUo.union hVo,
         (measure_union_le _ _).trans_lt <| ENNReal.add_lt_top.2 ⟨hU, hV⟩⟩
   · intro x hx
@@ -584,8 +584,6 @@ noncomputable def MeasureTheory.Measure.finiteSpanningSetsInCompact
   set_mem := isCompact_compactCovering α
   finite n := (isCompact_compactCovering α n).measure_lt_top
   spanning := iUnion_compactCovering α
-
-open TopologicalSpace
 
 private theorem exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ [TopologicalSpace α]
     [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :

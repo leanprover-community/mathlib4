@@ -21,7 +21,7 @@ We show that `Grp C` has limits.
 
 namespace CategoryTheory
 
-open CategoryTheory.Functor Grp Limits MonObj
+open CategoryTheory.Functor Grp Limits
 
 universe w v
 

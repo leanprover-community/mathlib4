@@ -46,7 +46,7 @@ For the finite version, we avoid the "obvious" definition
 
 @[expose] public section
 
-variable {α β ι ι' : Type*}
+variable {α ι ι' : Type*}
 
 /-! ### On lattices with a bottom element, via `Finset.sup` -/
 
@@ -426,7 +426,7 @@ theorem iSupIndep_ne_bot :
     bot_le]
 
 theorem iSupIndep.injOn (ht : iSupIndep t) : InjOn t {i | t i ≠ ⊥} := by
-  rintro i _ j (hj : t j ≠ ⊥) h
+  rintro i - j (hj : t j ≠ ⊥) h
   by_contra! contra
   apply hj
   suffices t j ≤ ⨆ (k) (_ : k ≠ i), t k by

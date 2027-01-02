@@ -228,7 +228,7 @@ theorem dlookup_map₂ {γ δ : α → Type*} {l : List (Σ a, γ a)} {f : ∀ a
 #adaptation_note /-- Before leanprover/lean4#13166
 the grind proof here worked, but after changes to the canonicalizer it now times out.
 Changes to grind attributes in Batteries in
-https://github.com/leanprover-community/batteries/pull/1744
+{url}`https://github.com/leanprover-community/batteries/pull/1744`
 may allow restoring the original proof:
 ```
   induction l with
@@ -339,7 +339,7 @@ theorem lookupAll_eq_dlookup (a : α) {l : List (Sigma β)} (h : l.NodupKeys) :
     lookupAll a l = (dlookup a l).toList := by
   rw [← head?_lookupAll]
   have h1 := lookupAll_length_le_one a h; revert h1
-  rcases lookupAll a l with (_ | ⟨b, _ | ⟨c, l⟩⟩) <;> intro h1 <;> try rfl
+  rcases lookupAll a l with (- | ⟨b, - | ⟨c, l⟩⟩) <;> intro h1 <;> try rfl
   exact absurd h1 (by simp)
 
 theorem lookupAll_nodup (a : α) {l : List (Sigma β)} (h : l.NodupKeys) : (lookupAll a l).Nodup := by

@@ -83,7 +83,7 @@ Ionescu-Tulcea theorem
 
 @[expose] public section
 
-open Filter Finset Function MeasurableEquiv MeasurableSpace MeasureTheory Preorder ProbabilityTheory
+open Filter Finset Function MeasurableEquiv MeasureTheory Preorder ProbabilityTheory
 
 open scoped ENNReal Topology
 
@@ -141,8 +141,6 @@ section ProjectiveFamily
 namespace MeasureTheory
 
 /-! ### Projective families indexed by `Finset ℕ` -/
-
-variable {μ : (n : ℕ) → Measure (Π i : Iic n, X i)}
 
 /-- To check that a measure `ν` is the projective limit of a projective family of measures indexed
 by `Finset ℕ`, it is enough to check on intervals of the form `Iic n`, where `n` is larger than
