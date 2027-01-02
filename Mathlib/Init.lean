@@ -104,7 +104,9 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.inSection
   linter.style.lambdaSyntax
   linter.style.longLine
-  linter.style.longFile
+  -- The `longFile` linter is disabled:
+  -- https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/long.20files/near/653823618
+  -- linter.style.longFile
   linter.style.multiGoal
   linter.style.openClassical
   linter.style.maxHeartbeats
