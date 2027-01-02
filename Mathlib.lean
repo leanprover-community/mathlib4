@@ -4792,6 +4792,7 @@ public import Mathlib.FieldTheory.Minpoly.Finite
 public import Mathlib.FieldTheory.Minpoly.IsConjRoot
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import Mathlib.FieldTheory.Minpoly.MinpolyDiv
+public import Mathlib.FieldTheory.Minpoly.Primitive
 public import Mathlib.FieldTheory.MvRatFunc.Rank
 public import Mathlib.FieldTheory.Normal.Basic
 public import Mathlib.FieldTheory.Normal.Closure
@@ -7331,6 +7332,7 @@ public import Mathlib.RingTheory.Polynomial.Morse
 public import Mathlib.RingTheory.Polynomial.Nilpotent
 public import Mathlib.RingTheory.Polynomial.Opposites
 public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.Polynomial.PrimitiveNormalization
 public import Mathlib.RingTheory.Polynomial.Quotient
 public import Mathlib.RingTheory.Polynomial.Radical
 public import Mathlib.RingTheory.Polynomial.RationalRoot
