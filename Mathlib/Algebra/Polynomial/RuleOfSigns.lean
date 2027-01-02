@@ -122,9 +122,9 @@ variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {P : Polyn
 @[simp]
 theorem signVariations_C_mul (P : Polynomial R) (hx : η ≠ 0) :
     signVariations (C η * P) = signVariations P := by
-  wlog! hx2 : 0 < η
+  wlog! hx2 : 0 < η replacing hx
   · simpa [lt_of_le_of_ne hx2, hx] using this (η := -η) (P := -P)
-  rw [signVariations, signVariations, coeffList_C_mul _ hx, List.signVariations_map]
+  rw [signVariations, signVariations, coeffList_C_mul _ hx2.ne', List.signVariations_map]
   intro x
   rw [sign_mul, sign_pos hx2, one_mul]
 

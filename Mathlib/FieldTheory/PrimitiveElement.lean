@@ -234,8 +234,8 @@ section FiniteIntermediateField
 -- TODO: show a more generalized result: [F⟮α⟯ : F⟮α ^ m⟯] = m if m > 0 and α transcendental.
 theorem isAlgebraic_of_adjoin_eq_adjoin {α : E} {m n : ℕ} (hneq : m ≠ n)
     (heq : F⟮α ^ m⟯ = F⟮α ^ n⟯) : IsAlgebraic F α := by
-  wlog hmn : m < n
-  · exact this F E hneq.symm heq.symm (hneq.lt_or_gt.resolve_left hmn)
+  wlog hmn : m < n replacing hneq
+  · exact this F E heq.symm (hneq.lt_or_gt.resolve_left hmn)
   by_cases hm : m = 0
   · rw [hm] at heq hmn
     simp only [pow_zero, adjoin_one] at heq
