@@ -303,6 +303,14 @@ restriction of `w` to `K`. -/
 class LiesOver (w : AbsoluteValue L S) (v : AbsoluteValue K S) : Prop where
   under_eq (w) (v) : w.under K = v
 
+theorem LiesOver.apply_algebraMap (w : AbsoluteValue L S) (v : AbsoluteValue K S)
+    [w.LiesOver v] (x : K) : w (algebraMap K L x) = v x := by
+  rw [← under_apply, under_eq w v]
+
+theorem LiesOver.apply_smul (w : AbsoluteValue L S) (v : AbsoluteValue K S)
+    [w.LiesOver v] (x : K) (y : L) : w (x • y) = v x * w y := by
+  rw [Algebra.smul_def, map_mul, apply_algebraMap w v]
+
 @[deprecated (since := "2026-08-08")] alias LiesOver.comp_eq := LiesOver.under_eq
 
 instance (w : AbsoluteValue L S) : w.LiesOver (w.under K) := ⟨rfl⟩
