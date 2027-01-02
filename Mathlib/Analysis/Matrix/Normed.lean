@@ -6,6 +6,7 @@ Authors: Heather Macbeth, Eric Wieser
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Group.Ultra
 
 /-!
 # Matrices as a normed space
@@ -208,6 +209,12 @@ theorem norm_diagonal [DecidableEq n] (v : n → α) : ‖diagonal v‖ = ‖v�
 instance [Nonempty n] [DecidableEq n] [One α] [NormOneClass α] : NormOneClass (Matrix n n α) :=
   ⟨(norm_diagonal _).trans norm_one⟩
 
+instance [IsUltrametricDist α] : IsUltrametricDist (Matrix m n α) := by
+  refine .isUltrametricDist_of_forall_norm_add_le_max_norm fun M N ↦ ?_
+  simp only [norm_eq_sup_sup_nnNorm, Matrix.add_apply]
+  grw [IsUltrametricDist.nnNorm_add_le_max]
+  simp [← Pi.sup_def, Finset.sup_sup]
+
 end SeminormedAddCommGroup
 
 /-- Normed group instance (using sup norm of sup norm) for matrices over a normed group.  Not
@@ -382,6 +389,22 @@ theorem linfty_opNorm_blockDiagonal [DecidableEq l] (M : l → Matrix m n α) :
 theorem linfty_opNorm_isometry_blockDiagonal [DecidableEq l] :
     Isometry (blockDiagonal : (l → Matrix m n α) → Matrix (m × l) (n × l) α) :=
   AddMonoidHomClass.isometry_of_norm (blockDiagonalAddMonoidHom m n l α) linfty_opNorm_blockDiagonal
+
+omit [Unique ι] in
+theorem linfty_opNNNorm_sum_le_card_mul_of_forall_le [IsUltrametricDist α]
+    {M : ι → Matrix m n α} {s : Finset ι} (B : ℝ≥0) (hM : ∀ k ∈ s, ‖M k‖₊ ≤ B) :
+    ‖∑ k ∈ s, M k‖₊ ≤ Fintype.card n * B := by
+  have h i j : ‖(∑ k ∈ s, M k) i j‖₊ ≤ B := by
+    grw [Matrix.sum_apply, s.nnNorm_sum_le_sup_nnNorm, nnNorm_apply_le_linfty_opNNNorm,
+      hM _ (by simpa), s.sup_const_le]
+  grw [linfty_opNNNorm_def, h]
+  simp
+
+omit [Unique ι] in
+theorem linfty_opNorm_sum_le_card_mul_of_forall_le [IsUltrametricDist α]
+    {M : ι → Matrix m n α} {s : Finset ι} (B : ℝ) (hB : 0 ≤ B) (hM : ∀ k ∈ s, ‖M k‖ ≤ B) :
+    ‖∑ k ∈ s, M k‖ ≤ Fintype.card n * B :=
+  linfty_opNNNorm_sum_le_card_mul_of_forall_le (NNReal.mk B hB) hM
 
 end SeminormedAddCommGroup
 
