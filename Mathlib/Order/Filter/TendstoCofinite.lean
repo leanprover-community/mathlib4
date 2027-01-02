@@ -99,17 +99,63 @@ the sum of `v x` over all `x` such that `f x = b`. -/
 noncomputable def mapDomain (v : α → M) : β → M :=
   fun i ↦ (finite_preimage_singleton f i).toFinset.sum v
 
-@[simp]
-lemma mapDomain_add (u v : α → M) : mapDomain f (u + v) = mapDomain f u + mapDomain f v := by
-  ext; simp [mapDomain, Finset.sum_add_distrib]
+lemma mapDomain_apply (h : α → M) (b : β) :
+    mapDomain f h b = ∑ a ∈ (finite_preimage_singleton f b).toFinset, h a := rfl
 
-@[simp]
+lemma mapDomain_add (u v : α → M) : mapDomain f (u + v) = mapDomain f u + mapDomain f v := by
+  ext; simp [mapDomain_apply, Finset.sum_add_distrib]
+
 lemma mapDomain_smul [DistribSMul R M] (r : R) (v : α → M) :
-    mapDomain f (r • v) = r • (mapDomain f v) := by ext; simp [mapDomain, Finset.smul_sum]
+    mapDomain f (r • v) = r • (mapDomain f v) := by
+  ext; simp [mapDomain_apply, Finset.smul_sum]
 
 theorem mapDomain_eq_zero (v : α → M) {i : β} (h' : i ∉ Set.range f) : mapDomain f v i = 0 := by
   rw [← Set.preimage_singleton_eq_empty] at h'
-  simp [mapDomain, Set.Finite.toFinset, h']
+  simp [mapDomain_apply, Set.Finite.toFinset, h']
+
+@[simp]
+lemma mapDomain_zero : mapDomain f (0 : α → M) = 0 := by ext; simp [mapDomain]
+
+@[simp]
+lemma mapDomain_single [DecidableEq α] [DecidableEq β] {a : α} {m : M} :
+    mapDomain f (Pi.single a m) = Pi.single (f a) m := by
+  ext; simp [mapDomain, Pi.single_apply, eq_comm]
+
+@[simp]
+lemma mapDomain_id {h : α → M} : mapDomain (_root_.id : α → α) h = h := by
+  ext; simp [mapDomain_apply]
+
+variable {f} in
+lemma mapDomain_injective (hf : Function.Injective f) :
+    Function.Injective (mapDomain (M := M) f) := by
+  intro u v h
+  ext a
+  have : (finite_preimage_singleton f (f a)).toFinset = {a} := by ext; simp [hf.eq_iff]
+  simpa [mapDomain_apply, this] using congrFun h (f a)
+
+@[simp]
+lemma mapDomain_comp [TendstoCofinite g] {h : α → M} :
+    mapDomain (g ∘ f) h = mapDomain g (mapDomain f h) := by
+  ext i
+  simp only [mapDomain_apply, Finset.sum_sigma']
+  refine Finset.sum_bij (fun a _ ↦ ⟨f a, a⟩) ?_ ?_ ?_ ?_
+  all_goals intros; simp_all [Sigma.ext_iff]
+
+lemma mapDomain_embedding_comp_self (e : α ↪ β) {x : β → M} (hh : x.support ⊆ Set.range e) :
+    mapDomain e (x ∘ e) = x := by
+  ext b
+  by_cases hb : b ∈ Set.range e
+  · obtain ⟨a, rfl⟩ := hb
+    have h : (finite_preimage_singleton e (e a)).toFinset = {a} := by ext; simp
+    simp [mapDomain_apply, h]
+  · exact (mapDomain_eq_zero e _ hb).trans (by grind)
+
+lemma mapDomain_equiv_apply (e : α ≃ β) {x : α → M} : mapDomain e x = x.comp e.symm := by
+  ext b
+  obtain ⟨a, rfl⟩ := e.surjective b
+  have h : (finite_preimage_singleton e (e a)).toFinset = {a} := by
+    simp [Finset.eq_singleton_iff_unique_mem]
+  simp [mapDomain_apply, h]
 
 end TendstoCofinite
 
