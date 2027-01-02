@@ -1141,3 +1141,6 @@ abbrev LocallyFiniteOrder.ofOrderIsoClass {F M N : Type*} [Preorder M] [Preorder
     simp [finset_mem_Ioc, EquivLike.inv_apply_eq, map_lt_map_iff]
   finset_mem_Ioo := by
     simp [finset_mem_Ioo, EquivLike.inv_apply_eq, map_lt_map_iff]
+
+instance ULift.instLocallyFiniteOrder [LocallyFiniteOrder α] : LocallyFiniteOrder (ULift α) :=
+  .ofOrderIsoClass ULift.orderIso
