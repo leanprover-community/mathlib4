@@ -538,6 +538,15 @@ theorem aleph0_le_mk (α : Type u) [Infinite α] : ℵ₀ ≤ #α :=
 theorem _root_.Infinite.of_cardinalMk_le {α β : Type u} [Infinite α] (h : #α ≤ #β) :
     Infinite β := infinite_iff.2 <| (aleph0_le_mk α).trans h
 
+instance _root_.Set.instUncountable [Infinite α] : Uncountable (Set α) := by
+  rw [← aleph0_lt_mk_iff, mk_set]
+  exact (aleph0_le_mk α).trans_lt <| cantor #α
+
+theorem _root_.Set.Infinite.powerset_uncountable {s : Set α} (h : s.Infinite) :
+    ¬(𝒫 s).Countable := by
+  rw [← le_aleph0_iff_set_countable, mk_powerset, not_le]
+  exact (aleph0_le_mk_set.2 h).trans_lt <| cantor _
+
 @[simp]
 theorem mk_eq_aleph0 (α : Type*) [Countable α] [Infinite α] : #α = ℵ₀ :=
   mk_le_aleph0.antisymm <| aleph0_le_mk _
