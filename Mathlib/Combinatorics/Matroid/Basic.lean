@@ -324,10 +324,6 @@ end exchange
 
 section aesop
 
--- This is necessary as `aesop` uses private lemmas for its proof terms: without this option,
--- the aesop proofs will not work, and any `aesop` auto-params will not fire.
-set_option backward.privateInPublic true
-
 /-- The `aesop_mat` tactic attempts to prove a set is contained in the ground set of a matroid.
   It uses a `[Matroid]` ruleset, and is allowed to fail. -/
 macro (name := aesop_mat) "aesop_mat" c:Aesop.tactic_clause* : tactic =>
@@ -338,48 +334,48 @@ macro (name := aesop_mat) "aesop_mat" c:Aesop.tactic_clause* : tactic =>
 /- We add a number of trivial lemmas (deliberately specialized to statements in terms of the
   ground set of a matroid) to the ruleset `Matroid` for `aesop`. -/
 
+namespace AesopMat
+
 variable {X Y : Set α} {e : α}
 
 @[aesop unsafe 5% (rule_sets := [Matroid])]
-private theorem inter_right_subset_ground (hX : X ⊆ M.E) :
+theorem inter_right_subset_ground (hX : X ⊆ M.E) :
     X ∩ Y ⊆ M.E := inter_subset_left.trans hX
 
 @[aesop unsafe 5% (rule_sets := [Matroid])]
-private theorem inter_left_subset_ground (hX : X ⊆ M.E) :
+theorem inter_left_subset_ground (hX : X ⊆ M.E) :
     Y ∩ X ⊆ M.E := inter_subset_right.trans hX
 
 @[aesop unsafe 5% (rule_sets := [Matroid])]
-private theorem sdiff_subset_ground (hX : X ⊆ M.E) : X \ Y ⊆ M.E :=
+theorem sdiff_subset_ground (hX : X ⊆ M.E) : X \ Y ⊆ M.E :=
   sdiff_subset.trans hX
 
-@[deprecated (since := "2026-06-03")] alias diff_subset_ground := sdiff_subset_ground
-
 @[aesop unsafe 10% (rule_sets := [Matroid])]
-private theorem ground_sdiff_subset_ground : M.E \ X ⊆ M.E :=
+theorem ground_sdiff_subset_ground : M.E \ X ⊆ M.E :=
   sdiff_subset_ground rfl.subset
 
-@[deprecated (since := "2026-06-03")] alias ground_diff_subset_ground := ground_sdiff_subset_ground
-
 @[aesop unsafe 10% (rule_sets := [Matroid])]
-private theorem singleton_subset_ground (he : e ∈ M.E) : {e} ⊆ M.E :=
+theorem singleton_subset_ground (he : e ∈ M.E) : {e} ⊆ M.E :=
   singleton_subset_iff.mpr he
 
 @[aesop unsafe 5% (rule_sets := [Matroid])]
-private theorem subset_ground_of_subset (hXY : X ⊆ Y) (hY : Y ⊆ M.E) : X ⊆ M.E :=
+theorem subset_ground_of_subset (hXY : X ⊆ Y) (hY : Y ⊆ M.E) : X ⊆ M.E :=
   hXY.trans hY
 
 @[aesop unsafe 5% (rule_sets := [Matroid])]
-private theorem mem_ground_of_mem_of_subset (hX : X ⊆ M.E) (heX : e ∈ X) : e ∈ M.E :=
+theorem mem_ground_of_mem_of_subset (hX : X ⊆ M.E) (heX : e ∈ X) : e ∈ M.E :=
   hX heX
 
 @[aesop safe (rule_sets := [Matroid])]
-private theorem insert_subset_ground {e : α} {X : Set α} {M : Matroid α}
+theorem insert_subset_ground {e : α} {X : Set α} {M : Matroid α}
     (he : e ∈ M.E) (hX : X ⊆ M.E) : insert e X ⊆ M.E :=
   insert_subset he hX
 
 @[aesop safe (rule_sets := [Matroid])]
-private theorem ground_subset_ground {M : Matroid α} : M.E ⊆ M.E :=
+theorem ground_subset_ground {M : Matroid α} : M.E ⊆ M.E :=
   rfl.subset
+
+end AesopMat
 
 attribute [aesop safe (rule_sets := [Matroid])] empty_subset union_subset iUnion_subset
 
