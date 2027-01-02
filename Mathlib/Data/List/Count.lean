@@ -61,4 +61,21 @@ theorem count_map_of_injective [BEq β] [LawfulBEq β] (l : List α) (f : α →
   unfold Function.comp
   simp only [hf.beq_eq]
 
+theorem Subperm.mem_of_length_lt_length_add_count {x : α} (hl : l₁ <+~ l₂)
+    (hx : l₂.length < l₁.length + l₂.count x) : x ∈ l₁ := by
+  by_contra h
+  have h₁ := length_eq_countP_add_countP (· == x) (l := l₁)
+  have h₂ := length_eq_countP_add_countP (· == x) (l := l₂)
+  have h₃ := hl.countP_le (fun a ↦ ¬(a == x))
+  rw [← count_eq_zero, count] at h
+  rw [count] at hx
+  lia
+
+/-- If `x` occurs at least twice in `l`, then `x` occurs in `l.tail`. -/
+theorem mem_tail_of_two_le_count {x : α} (h : 2 ≤ l.count x) : x ∈ l.tail :=
+  l.tail_sublist.subperm.mem_of_length_lt_length_add_count <| by grind
+
+theorem mem_eraseIdx_of_two_le_count {x : α} {i : ℕ} (h : 2 ≤ l.count x) : x ∈ l.eraseIdx i :=
+  (l.eraseIdx_sublist i).subperm.mem_of_length_lt_length_add_count <| by grind [length_eraseIdx]
+
 end List
