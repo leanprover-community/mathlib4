@@ -294,6 +294,51 @@ theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearInde
 
 variable {k}
 
+lemma AffineIndependent.affineCombination_eq_iff_indicator_eq_affineCoordWeightsOfMemAffineSpan
+    {p₁ : P} {p : ι → P} {w : ι → k} {s : Finset ι} (ha : AffineIndependent k p)
+    (hw : ∑ i ∈ s, w i = 1) (h : p₁ ∈ affineSpan k (Set.range p)) :
+    s.affineCombination k p w = p₁ ↔
+      Set.indicator s w = affineCoordWeightsOfMemAffineSpan p₁ p h := by
+  rw [affineIndependent_iff_indicator_eq_of_affineCombination_eq] at ha
+  constructor
+  · rintro rfl
+    rw [ha s (affineCoordFinsetOfMemAffineSpan (s.affineCombination k p w) p h) w
+          (affineCoordWeightsOfMemAffineSpan (s.affineCombination k p w) p h) hw
+          (sum_affineCoordWeightsOfMemAffineSpan h)
+          (affineCombination_affineCoordWeightsOfMemAffineSpan h).symm]
+    ext i
+    by_cases hi : i ∈ affineCoordFinsetOfMemAffineSpan (s.affineCombination k p w) p h
+    · simp [hi]
+    · simp [hi, affineCoordWeightsOfMemAffineSpan_eq_zero]
+  · intro hi
+    rw [affineCombination_indicator_subset w p (subset_refl s), hi]
+    refine affineCombination_affineCoordWeightsOfMemAffineSpan_of_subset h ?_
+    by_contra hn
+    rw [Finset.not_subset] at hn
+    obtain ⟨i, him, _⟩ := hn
+    have := congr($hi i)
+    have := affineCoordWeightsOfMemAffineSpan_ne_zero h him
+    simp_all
+
+lemma AffineIndependent.affineCoordWeightsOfMemAffineSpan_eq_indicator [Nontrivial k] {p : ι → P}
+    {w : ι → k} {s : Finset ι} (ha : AffineIndependent k p) (hw : ∑ i ∈ s, w i = 1) :
+    affineCoordWeightsOfMemAffineSpan (s.affineCombination k p w) p
+      (affineCombination_mem_affineSpan hw p) = Set.indicator s w :=
+  ((ha.affineCombination_eq_iff_indicator_eq_affineCoordWeightsOfMemAffineSpan hw
+    (affineCombination_mem_affineSpan hw p)).1 rfl).symm
+
+lemma AffineIndependent.affineCombination_eq_iff_eq_affineCoordWeightsOfMemAffineSpan_of_fintype
+    [Fintype ι] {p₁ : P} {p : ι → P} {w : ι → k} (ha : AffineIndependent k p)
+    (hw : ∑ i, w i = 1) (h : p₁ ∈ affineSpan k (Set.range p)) :
+    Finset.univ.affineCombination k p w = p₁ ↔ w = affineCoordWeightsOfMemAffineSpan p₁ p h := by
+  simp [ha.affineCombination_eq_iff_indicator_eq_affineCoordWeightsOfMemAffineSpan hw h]
+
+lemma AffineIndependent.affineCoordWeightsOfMemAffineSpan_eq_of_fintype [Nontrivial k] [Fintype ι]
+    {p : ι → P} {w : ι → k} (ha : AffineIndependent k p) (hw : ∑ i, w i = 1) :
+    affineCoordWeightsOfMemAffineSpan (Finset.univ.affineCombination k p w) p
+      (affineCombination_mem_affineSpan hw p) = w := by
+  simp [ha.affineCoordWeightsOfMemAffineSpan_eq_indicator hw]
+
 /--
 If we single out one member of an affine-independent family of points and affinely transport
 all others along the line joining them to this member, the resulting new family of points is affine-
@@ -394,6 +439,42 @@ theorem affineIndependent_equiv' {ι' : Type*} (e : ι ≃ ι') {f : ι' → P} 
 theorem affineIndepOn_equiv {ι' : Type*} (e : ι ≃ ι') {f : ι' → P} {s : Set ι} :
     AffineIndepOn k (f ∘ e) s ↔ AffineIndepOn k f (e '' s) :=
   affineIndependent_equiv' (e.image s) <| by simp [funext_iff]
+
+lemma AffineIndependent.affineCoordWeightsOfMemAffineSpan_comp_equiv {p₁ : P} {p : ι → P}
+    (ha : AffineIndependent k p) (h : p₁ ∈ affineSpan k (Set.range p)) {ι' : Type*} (e : ι' ≃ ι) :
+    affineCoordWeightsOfMemAffineSpan p₁ (p ∘ e) (by simpa using h) =
+      affineCoordWeightsOfMemAffineSpan p₁ p h ∘ e := by
+  have hc :
+    ((affineCoordFinsetOfMemAffineSpan p₁ p h).map e.symm.toEmbedding).affineCombination k (p ∘ e)
+      (affineCoordWeightsOfMemAffineSpan p₁ p h ∘ e) = p₁ := by
+    nth_rw 3 [← affineCombination_affineCoordWeightsOfMemAffineSpan h]
+    simp [affineCombination_map, comp_assoc]
+  rw [affineCombination_eq_iff_indicator_eq_affineCoordWeightsOfMemAffineSpan
+    ((affineIndependent_equiv e).2 ha) (by simpa using sum_affineCoordWeightsOfMemAffineSpan h)
+    (by simpa using h)] at hc
+  rw [← hc]
+  ext i
+  by_cases hi : e i ∈ affineCoordFinsetOfMemAffineSpan p₁ p h
+  · simp [hi]
+  · simp [hi, affineCoordWeightsOfMemAffineSpan_eq_zero h]
+
+lemma AffineIndependent.affineCoordFinsetOfMemAffineSpan_comp_equiv {p₁ : P} {p : ι → P}
+    (ha : AffineIndependent k p) (h : p₁ ∈ affineSpan k (Set.range p)) {ι' : Type*} (e : ι' ≃ ι) :
+    affineCoordFinsetOfMemAffineSpan p₁ (p ∘ e) (by simpa using h : p₁ ∈ affineSpan k _) =
+      (affineCoordFinsetOfMemAffineSpan p₁ p h).map e.symm.toEmbedding := by
+  ext i
+  simp only [mem_map_equiv, Equiv.symm_symm]
+  refine ⟨fun hi ↦ ?_, fun hi ↦ ?_⟩
+  · by_contra hn
+    replace hn := affineCoordWeightsOfMemAffineSpan_eq_zero h hn
+    replace hi := affineCoordWeightsOfMemAffineSpan_ne_zero (by simpa using h) hi
+    rw [affineCoordWeightsOfMemAffineSpan_comp_equiv (by simpa using ha) h] at hi
+    exact hi hn
+  · by_contra hn
+    replace hn := affineCoordWeightsOfMemAffineSpan_eq_zero (by simpa using h) hn
+    replace hi := affineCoordWeightsOfMemAffineSpan_ne_zero h hi
+    rw [affineCoordWeightsOfMemAffineSpan_comp_equiv ha h] at hn
+    exact hi hn
 
 @[simp]
 theorem affineIndepOn_univ_iff {p : ι → P} : AffineIndepOn k p Set.univ ↔ AffineIndependent k p :=
@@ -577,6 +658,48 @@ theorem AffineIndependent.map {p : ι → P} (hai : AffineIndependent k p) (f : 
   exact LinearIndependent.map' hai f.linear hf'
 
 @[deprecated (since := "2026-11-23")] alias AffineIndependent.map' := AffineIndependent.map
+
+lemma AffineIndependent.affineCoordWeightsOfMemAffineSpan_map {p₁ : P} {p : ι → P}
+    (ha : AffineIndependent k p) (h : p₁ ∈ affineSpan k (Set.range p)) (f : P →ᵃ[k] P₂)
+    (hf : Function.Injective f) :
+    affineCoordWeightsOfMemAffineSpan (f p₁) (f ∘ p)
+      (by rw [Set.range_comp, ← AffineSubspace.map_span]; exact AffineSubspace.mem_map_of_mem _ h) =
+      affineCoordWeightsOfMemAffineSpan p₁ p h := by
+  generalize_proofs h'
+  have h₁ := affineCombination_affineCoordWeightsOfMemAffineSpan h'
+  have h₂ := affineCombination_affineCoordWeightsOfMemAffineSpan h
+  apply_fun f at h₂
+  rw [map_affineCombination] at h₂
+  · rw [(ha.map f hf).affineCombination_eq_iff_indicator_eq_affineCoordWeightsOfMemAffineSpan
+      (sum_affineCoordWeightsOfMemAffineSpan h) h'] at h₂
+    ext i
+    replace h₂ := congr($h₂ i)
+    rw [← h₂]
+    by_cases hi : i ∈ affineCoordFinsetOfMemAffineSpan p₁ p h
+    · simp [hi]
+    · simp [hi, affineCoordWeightsOfMemAffineSpan_eq_zero h]
+  · exact (sum_affineCoordWeightsOfMemAffineSpan h)
+
+lemma AffineIndependent.affineCoordFinsetOfMemAffineSpan_map {p₁ : P} {p : ι → P}
+    (ha : AffineIndependent k p) (h : p₁ ∈ affineSpan k (Set.range p)) (f : P →ᵃ[k] P₂)
+    (hf : Function.Injective f) :
+    affineCoordFinsetOfMemAffineSpan (f p₁) (f ∘ p)
+      (by rw [Set.range_comp, ← AffineSubspace.map_span]; exact AffineSubspace.mem_map_of_mem _ h
+       : _ ∈ affineSpan k _) =
+      affineCoordFinsetOfMemAffineSpan p₁ p h := by
+  generalize_proofs h'
+  ext i
+  refine ⟨fun hi ↦ ?_, fun hi ↦ ?_⟩
+  · by_contra hn
+    replace hn := affineCoordWeightsOfMemAffineSpan_eq_zero h hn
+    replace hi := affineCoordWeightsOfMemAffineSpan_ne_zero h' hi
+    rw [ha.affineCoordWeightsOfMemAffineSpan_map h f hf] at hi
+    exact hi hn
+  · by_contra hn
+    replace hn := affineCoordWeightsOfMemAffineSpan_eq_zero h' hn
+    replace hi := affineCoordWeightsOfMemAffineSpan_ne_zero h hi
+    rw [ha.affineCoordWeightsOfMemAffineSpan_map h f hf] at hn
+    exact hi hn
 
 /-- The image of a set of points in affine space, under an injective affine transformation, is
 affine-independent. -/

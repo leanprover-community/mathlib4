@@ -312,54 +312,45 @@ lemma sign_signedInfDist_touchpoint_empty {i j : Fin (n + 1)} (hne : i ≠ j) :
 
 /-- The unique weights of the vertices in an affine combination equal to the given touchpoint. -/
 def touchpointWeights (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : Fin (n + 1) → ℝ :=
-  (eq_affineCombination_of_mem_affineSpan_of_fintype
-    (s.touchpoint_mem_affineSpan_simplex signs i)).choose
+  affineCoordWeightsOfMemAffineSpan (s.touchpoint signs i) s.points
+    (s.touchpoint_mem_affineSpan_simplex signs i)
 
 @[simp] lemma sum_touchpointWeights (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) :
     ∑ j, s.touchpointWeights signs i j = 1 :=
-  (eq_affineCombination_of_mem_affineSpan_of_fintype
-    (s.touchpoint_mem_affineSpan_simplex signs i)).choose_spec.1
+  sum_affineCoordWeightsOfMemAffineSpan_of_fintype _
 
 @[simp] lemma affineCombination_touchpointWeights (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) :
     Finset.univ.affineCombination ℝ s.points (s.touchpointWeights signs i) = s.touchpoint signs i :=
-  (eq_affineCombination_of_mem_affineSpan_of_fintype
-    (s.touchpoint_mem_affineSpan_simplex signs i)).choose_spec.2.symm
+  affineCombination_affineCoordWeightsOfMemAffineSpan_of_fintype _
 
 variable {s} in
 @[simp] lemma affineCombination_eq_touchpoint_iff {signs : Finset (Fin (n + 1))} {i : Fin (n + 1)}
     {w : Fin (n + 1) → ℝ} (hw : ∑ j, w j = 1) :
     Finset.univ.affineCombination ℝ s.points w = s.touchpoint signs i ↔
       w = s.touchpointWeights signs i := by
-  constructor
-  · rw [← s.affineCombination_touchpointWeights]
-    exact fun h ↦ (affineIndependent_iff_eq_of_fintype_affineCombination_eq ℝ s.points).1
-      s.independent _ _ hw (s.sum_touchpointWeights _ _) h
-  · rintro rfl
-    simp
+  rw [touchpointWeights,
+    s.independent.affineCombination_eq_iff_eq_affineCoordWeightsOfMemAffineSpan_of_fintype hw]
 
 lemma touchpointWeights_reindex (e : Fin (n + 1) ≃ Fin (m + 1)) (signs : Finset (Fin (m + 1)))
     (i : Fin (m + 1)) :
     (s.reindex e).touchpointWeights signs i =
       s.touchpointWeights (signs.map e.symm) (e.symm i) ∘ e.symm := by
-  rw [eq_comm, ← affineCombination_eq_touchpoint_iff]
-  · rw [touchpoint_reindex, ← affineCombination_touchpointWeights, reindex]
-    dsimp only
-    rw [← Equiv.coe_toEmbedding, ← Finset.affineCombination_map]
-    simp
-  · rw [Finset.sum_comp_equiv]
-    simp
+  simp_rw [touchpointWeights]
+  convert s.independent.affineCoordWeightsOfMemAffineSpan_comp_equiv
+    (s.touchpoint_mem_affineSpan_simplex (signs.map e.symm) (e.symm i)) e.symm using 2
+  · exact s.touchpoint_reindex _ _ _
+  · rfl
 
 variable {s} in
 @[simp] lemma ExcenterExists.touchpointWeights_map {signs : Finset (Fin (n + 1))}
     (h : s.ExcenterExists signs) (f : P →ᵃⁱ[ℝ] P₂) :
     (s.map f.toAffineMap f.injective).touchpointWeights signs = s.touchpointWeights signs := by
   ext i : 1
-  rw [← affineCombination_eq_touchpoint_iff
-    ((s.map f.toAffineMap f.injective).sum_touchpointWeights _ _)]
-  have hc := (s.map f.toAffineMap f.injective).affineCombination_touchpointWeights signs i
-  rwa [h.touchpoint_map, map_points, ← Finset.univ.map_affineCombination _ _
-    ((s.map f.toAffineMap f.injective).sum_touchpointWeights _ _), AffineIsometry.coe_toAffineMap,
-    AffineIsometry.map_eq_iff] at hc
+  simp_rw [touchpointWeights]
+  convert s.independent.affineCoordWeightsOfMemAffineSpan_map
+    (s.touchpoint_mem_affineSpan_simplex signs i) f.toAffineMap f.injective
+  · exact h.touchpoint_map f i
+  · rfl
 
 variable {s} in
 @[simp] lemma ExcenterExists.touchpointWeights_restrict {signs : Finset (Fin (n + 1))}

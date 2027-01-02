@@ -832,15 +832,121 @@ theorem eq_affineCombination_of_mem_affineSpan {p1 : P} {p : ι → P}
     · simp [Pi.add_apply, Finset.sum_add_distrib, hw0, h']
     · rw [add_comm, ← Finset.weightedVSub_vadd_affineCombination, hw0s, hs', vsub_vadd]
 
+private def affineCoordFinsetOfMemAffineSpanRaw (p₁ : P) (p : ι → P)
+    (h : p₁ ∈ affineSpan k (Set.range p)) : Finset ι :=
+  (eq_affineCombination_of_mem_affineSpan h).choose
+
+private lemma affineCoordFinsetOfMemAffineSpanRaw_spec {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    ∃ w : ι → k, ∑ i ∈ affineCoordFinsetOfMemAffineSpanRaw p₁ p h, w i = 1 ∧
+      p₁ = (affineCoordFinsetOfMemAffineSpanRaw p₁ p h).affineCombination k p w :=
+  (eq_affineCombination_of_mem_affineSpan h).choose_spec
+
+private def affineCoordWeightsOfMemAffineSpanRaw (p₁ : P) (p : ι → P)
+    (h : p₁ ∈ affineSpan k (Set.range p)) : ι → k :=
+  (affineCoordFinsetOfMemAffineSpanRaw_spec h).choose
+
+private lemma sum_affineCoordWeightsOfMemAffineSpanRaw {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    ∑ i ∈ affineCoordFinsetOfMemAffineSpanRaw p₁ p h,
+      affineCoordWeightsOfMemAffineSpanRaw p₁ p h i = 1:=
+  (affineCoordFinsetOfMemAffineSpanRaw_spec h).choose_spec.1
+
+private lemma affineCombination_affineCoordWeightsOfMemAffineSpanRaw {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    p₁ = (affineCoordFinsetOfMemAffineSpanRaw p₁ p h).affineCombination k p
+      (affineCoordWeightsOfMemAffineSpanRaw p₁ p h) :=
+  (affineCoordFinsetOfMemAffineSpanRaw_spec h).choose_spec.2
+
+open scoped Classical in
+/-- The `Finset` of indices for an affine combination equal to the given point. All weights in this
+`Finset` are nonzero; if the family is affinely independent, it is uniquely determined. -/
+@[no_expose] def affineCoordFinsetOfMemAffineSpan (p₁ : P) (p : ι → P)
+    (h : p₁ ∈ affineSpan k (Set.range p)) : Finset ι :=
+  {i ∈ affineCoordFinsetOfMemAffineSpanRaw p₁ p h |
+    affineCoordWeightsOfMemAffineSpanRaw p₁ p h i ≠ 0}
+
+/-- The weights for an affine combination equal to the given point. The weights in the corresponding
+`affineCoordFinsetOfMemAffineSpan` are nonzero and those outside it are zero; if the family is
+affinely independent, it is uniquely determined. -/
+@[no_expose] def affineCoordWeightsOfMemAffineSpan (p₁ : P) (p : ι → P)
+    (h : p₁ ∈ affineSpan k (Set.range p)) : ι → k :=
+  Set.indicator (affineCoordFinsetOfMemAffineSpanRaw p₁ p h)
+    (affineCoordWeightsOfMemAffineSpanRaw p₁ p h)
+
+lemma affineCoordWeightsOfMemAffineSpan_ne_zero {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) {i : ι}
+    (hi : i ∈ affineCoordFinsetOfMemAffineSpan p₁ p h) :
+    affineCoordWeightsOfMemAffineSpan p₁ p h i ≠ 0 := by
+  simp_all [affineCoordFinsetOfMemAffineSpan, affineCoordWeightsOfMemAffineSpan]
+
+lemma affineCoordWeightsOfMemAffineSpan_eq_zero {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) {i : ι}
+    (hi : i ∉ affineCoordFinsetOfMemAffineSpan p₁ p h) :
+    affineCoordWeightsOfMemAffineSpan p₁ p h i = 0 := by
+  simp_all [affineCoordFinsetOfMemAffineSpan, affineCoordWeightsOfMemAffineSpan]
+
+lemma sum_affineCoordWeightsOfMemAffineSpan {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    ∑ i ∈ affineCoordFinsetOfMemAffineSpan p₁ p h,
+      affineCoordWeightsOfMemAffineSpan p₁ p h i = 1 := by
+  rw [affineCoordFinsetOfMemAffineSpan, affineCoordWeightsOfMemAffineSpan,
+    ← sum_affineCoordWeightsOfMemAffineSpanRaw h, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun i hi ↦ ?_
+  simp_all
+
+lemma sum_affineCoordWeightsOfMemAffineSpan_of_subset {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) {s : Finset ι}
+    (hs : affineCoordFinsetOfMemAffineSpan p₁ p h ⊆ s) :
+    ∑ i ∈ s, affineCoordWeightsOfMemAffineSpan p₁ p h i = 1 := by
+  rw [← sum_affineCoordWeightsOfMemAffineSpan h]
+  exact (Finset.sum_subset hs fun _ _ hm ↦ affineCoordWeightsOfMemAffineSpan_eq_zero h hm).symm
+
+lemma sum_affineCoordWeightsOfMemAffineSpan_of_fintype [Fintype ι] {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    ∑ i, affineCoordWeightsOfMemAffineSpan p₁ p h i = 1 :=
+  sum_affineCoordWeightsOfMemAffineSpan_of_subset h (by simp)
+
+lemma affineCombination_affineCoordWeightsOfMemAffineSpan {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) :
+    (affineCoordFinsetOfMemAffineSpan p₁ p h).affineCombination k p
+      (affineCoordWeightsOfMemAffineSpan p₁ p h) = p₁ :=
+  calc
+    (affineCoordFinsetOfMemAffineSpan p₁ p h).affineCombination k p
+      (affineCoordWeightsOfMemAffineSpan p₁ p h) =
+      (affineCoordFinsetOfMemAffineSpanRaw p₁ p h).affineCombination k p
+        (affineCoordWeightsOfMemAffineSpan p₁ p h) := by
+      classical
+      rw [affineCoordFinsetOfMemAffineSpan]
+      refine Finset.affineCombination_filter_of_ne _ _ _ fun _ _ ↦ ?_
+      simp [affineCoordWeightsOfMemAffineSpan]
+    _ = (affineCoordFinsetOfMemAffineSpanRaw p₁ p h).affineCombination k p
+        (affineCoordWeightsOfMemAffineSpanRaw p₁ p h) := by
+      rw [affineCoordWeightsOfMemAffineSpan]
+      exact Finset.affineCombination_congr _ (by simp_all) (by simp)
+    _ = p₁ := (affineCombination_affineCoordWeightsOfMemAffineSpanRaw h).symm
+
+lemma affineCombination_affineCoordWeightsOfMemAffineSpan_of_subset {p₁ : P} {p : ι → P}
+    (h : p₁ ∈ affineSpan k (Set.range p)) {s : Finset ι}
+    (hs : affineCoordFinsetOfMemAffineSpan p₁ p h ⊆ s) :
+    s.affineCombination k p (affineCoordWeightsOfMemAffineSpan p₁ p h) = p₁ := by
+  nth_rw 2 [← affineCombination_affineCoordWeightsOfMemAffineSpan h]
+  rw [Finset.affineCombination_indicator_subset _ _ hs]
+  refine Finset.affineCombination_congr _ (fun i hi ↦ ?_) (by simp)
+  by_cases hi' : i ∈ affineCoordFinsetOfMemAffineSpan p₁ p h
+  · simp [hi']
+  · simp [hi', affineCoordWeightsOfMemAffineSpan_eq_zero]
+
+lemma affineCombination_affineCoordWeightsOfMemAffineSpan_of_fintype [Fintype ι] {p₁ : P}
+    {p : ι → P} (h : p₁ ∈ affineSpan k (Set.range p)) :
+    Finset.univ.affineCombination k p (affineCoordWeightsOfMemAffineSpan p₁ p h) = p₁ :=
+  affineCombination_affineCoordWeightsOfMemAffineSpan_of_subset h (by simp)
+
 theorem eq_affineCombination_of_mem_affineSpan_of_fintype [Fintype ι] {p1 : P} {p : ι → P}
     (h : p1 ∈ affineSpan k (Set.range p)) :
-    ∃ w : ι → k, ∑ i, w i = 1 ∧ p1 = Finset.univ.affineCombination k p w := by
-  classical
-    obtain ⟨s, w, hw, rfl⟩ := eq_affineCombination_of_mem_affineSpan h
-    refine
-      ⟨(s : Set ι).indicator w, ?_, Finset.affineCombination_indicator_subset w p s.subset_univ⟩
-    simp only [Finset.mem_coe, Set.indicator_apply, ← hw]
-    rw [Fintype.sum_extend_by_zero s w]
+    ∃ w : ι → k, ∑ i, w i = 1 ∧ p1 = Finset.univ.affineCombination k p w :=
+  ⟨affineCoordWeightsOfMemAffineSpan p1 p h, sum_affineCoordWeightsOfMemAffineSpan_of_fintype h,
+   (affineCombination_affineCoordWeightsOfMemAffineSpan_of_fintype h).symm⟩
 
 /-- A point in the `affineSpan` of a subset of an indexed family is an
 `affineCombination` with sum of weights 1, using only points in the given subset. -/
