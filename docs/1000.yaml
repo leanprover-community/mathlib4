@@ -2174,6 +2174,9 @@ Q2309760:
 
 Q2310718:
   title: Pitot theorem
+  decl: EuclideanGeometry.Sphere.dist_add_dist_eq_dist_add_dist_of_isTangentToSegment
+  authors: sysmemz
+  date: 2026-12-31
 
 Q2338929:
   title: Exchange theorem
