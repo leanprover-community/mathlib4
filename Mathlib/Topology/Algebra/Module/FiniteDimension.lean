@@ -287,37 +287,6 @@ lemma isModuleTopologyOfFiniteDimensional [T2Space E] [FiniteDimensional 𝕜 E]
         (A := (Basis.ofVectorSpaceIndex 𝕜 E) → 𝕜) (B := E) b.equivFun.symm }
   IsModuleTopology.iso continuousEquiv.symm
 
-lemma discreteTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [DiscreteTopology 𝕜]
-    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
-    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : DiscreteTopology E := by
-  nontriviality E
-  let : NormedAddCommGroup E := IsNormableSpace.toNormedAddCommGroup 𝕜 E
-  let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E
-  rw [discreteTopology_iff_isOpen_singleton_zero]
-  obtain ⟨x, hx⟩ := exists_ne (0 : E)
-  let S : Submodule 𝕜 E := 𝕜 ∙ x
-  have : DiscreteTopology S :=
-    (ContinuousLinearEquiv.toSpanNonzeroSingleton 𝕜 x hx).toHomeomorph.discreteTopology
-  have : IsClosed (S : Set E) := S.toAddSubgroup.isClosed_of_discreteTopology
-  have : Module.finrank 𝕜 (E ⧸ S) < Module.finrank 𝕜 E := by
-    rw [S.finrank_quotient, finrank_span_singleton hx]
-    simp [Module.finrank_pos]
-  have : DiscreteTopology (E ⧸ S) := discreteTopology_of_isNormableSpace 𝕜 (E ⧸ S)
-  have hS : IsOpen (S : Set E) := QuotientAddGroup.discreteTopology_iff.mp ‹_›
-  simpa using hS.isOpenMap_subtypeVal _ (isOpen_discrete {(0 : S)})
-termination_by Module.finrank 𝕜 E
-
-lemma isModuleTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [CompleteSpace 𝕜]
-    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
-    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : IsModuleTopology 𝕜 E := by
-  rcases NormedField.discreteTopology_or_nontriviallyNormedField 𝕜 with h | ⟨_, rfl⟩
-  · have : DiscreteTopology E := discreteTopology_of_isNormableSpace 𝕜 E
-    exact IsModuleTopology.of_continuous_id
-      (@continuous_of_discreteTopology E _ inferInstance E (moduleTopology 𝕜 E) id)
-  · let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
-    let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E
-    exact isModuleTopologyOfFiniteDimensional
-
 /-- Any linear map on a finite-dimensional space over a complete field is continuous. -/
 theorem LinearMap.continuous_of_finiteDimensional [T2Space E] [FiniteDimensional 𝕜 E]
     (f : E →ₗ[𝕜] F') : Continuous f :=
@@ -536,6 +505,34 @@ theorem _root_.Matrix.toLin_finTwoProd_toContinuousLinearMap (a b c d : 𝕜) :
 end ContinuousLinearMap
 
 end NormedField
+
+theorem discreteTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [DiscreteTopology 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
+    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : DiscreteTopology E := by
+  nontriviality E
+  let : NormedAddCommGroup E := IsNormableSpace.toNormedAddCommGroup 𝕜 E
+  let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E
+  obtain ⟨x, hx⟩ := exists_ne (0 : E)
+  let S : Submodule 𝕜 E := 𝕜 ∙ x
+  have : Module.finrank 𝕜 (E ⧸ S) < Module.finrank 𝕜 E := by
+    rw [S.finrank_quotient, finrank_span_singleton hx]
+    exact tsub_lt_self Module.finrank_pos one_pos
+  have hS : DiscreteTopology S :=
+    (ContinuousLinearEquiv.toSpanNonzeroSingleton 𝕜 x hx).toHomeomorph.discreteTopology
+  have : IsClosed (S : Set E) := S.toAddSubgroup.isClosed_of_discreteTopology
+  have : DiscreteTopology (E ⧸ S) := discreteTopology_of_isNormableSpace 𝕜 (E ⧸ S)
+  rw [discreteTopology_iff_isOpen_singleton_zero] at hS ⊢
+  simpa using hS.trans (QuotientAddGroup.discreteTopology_iff.mp ‹_›)
+termination_by Module.finrank 𝕜 E
+
+theorem isModuleTopology_of_isNormableSpace (𝕜 E : Type*) [NormedField 𝕜] [CompleteSpace 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E]
+    [IsNormableSpace 𝕜 E] [FiniteDimensional 𝕜 E] : IsModuleTopology 𝕜 E := by
+  rcases NormedField.discreteTopology_or_nontriviallyNormedField 𝕜 with h | ⟨_, rfl⟩
+  · have : DiscreteTopology E := discreteTopology_of_isNormableSpace 𝕜 E
+    infer_instance
+  · let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
+    exact isModuleTopologyOfFiniteDimensional
 
 section IsModuleTopology
 
