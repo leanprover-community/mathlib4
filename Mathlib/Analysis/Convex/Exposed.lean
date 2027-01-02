@@ -204,6 +204,22 @@ theorem mem_exposedPoints_iff_exposed_singleton : x ∈ A.exposedPoints 𝕜 ↔
 
 end OrderedRing
 
+section AddCommGroup
+
+variable {𝕜 E : Type*} [TopologicalSpace 𝕜] [Ring 𝕜] [PartialOrder 𝕜] [IsOrderedAddMonoid 𝕜]
+  [IsTopologicalAddGroup 𝕜] [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] {A : Set E}
+
+/-- If a continuous linear functional is bounded below by `a` on `A`, then the subset
+where it equals `a` is exposed in `A`. -/
+theorem ContinuousLinearMap.isExposed_inter_preimage_of_le (l : StrongDual 𝕜 E) {a : 𝕜}
+    (hl : ∀ x ∈ A, a ≤ l x) : IsExposed 𝕜 A (A ∩ l ⁻¹' {a}) := by
+  rintro ⟨w, hw, hlw : l w = a⟩
+  refine ⟨-l, Set.ext fun x ↦ and_congr_right fun hx ↦ ?_⟩
+  simp only [mem_preimage, mem_singleton_iff, neg_apply, neg_le_neg_iff]
+  exact ⟨fun h y hy ↦ h ▸ hl y hy, fun h ↦ (hlw ▸ h w hw).antisymm (hl x hx)⟩
+
+end AddCommGroup
+
 section LinearOrderedRing
 
 variable {𝕜 : Type*} {E : Type*} [TopologicalSpace 𝕜]
