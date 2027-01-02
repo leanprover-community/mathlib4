@@ -62,7 +62,7 @@ instance equivSetoid : Setoid (CategoryTheory.Bundled L.Structure) where
   r M N := Nonempty (M ≃[L] N)
   iseqv :=
     ⟨fun M => ⟨Equiv.refl L M⟩, fun {_ _} => Nonempty.map Equiv.symm, fun {_ _} _ =>
-      Nonempty.map2 fun MN NP => NP.comp MN⟩
+      Nonempty.map2 fun MN NP => MN.trans NP⟩
 
 variable (T : L.Theory)
 

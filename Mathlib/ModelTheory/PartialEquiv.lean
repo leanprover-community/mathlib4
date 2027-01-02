@@ -258,7 +258,7 @@ set_option linter.style.nameCheck false in
   as codomain, returns the corresponding equivalence. -/
 def toEquivOfEqTop {f : M ≃ₚ[L] N} (h_dom : f.dom = ⊤)
     (h_cod : f.cod = ⊤) : M ≃[L] N :=
-  (topEquiv (M := N)).comp ((h_dom ▸ h_cod ▸ f.toEquiv).comp (topEquiv (M := M)).symm)
+  (topEquiv (M := M)).symm.trans ((h_dom ▸ h_cod ▸ f.toEquiv).trans (topEquiv (M := N)))
 
 @[simp]
 theorem toEquivOfEqTop_toEmbedding {f : M ≃ₚ[L] N} (h_dom : f.dom = ⊤)
@@ -279,7 +279,7 @@ namespace Embedding
 
 /-- Given an embedding, returns the corresponding partial equivalence with `⊤` as domain. -/
 noncomputable def toPartialEquiv (f : M ↪[L] N) : M ≃ₚ[L] N :=
-  ⟨⊤, f.toHom.range, f.equivRange.comp (Substructure.topEquiv)⟩
+  ⟨⊤, f.toHom.range, Substructure.topEquiv.trans f.equivRange⟩
 
 theorem toPartialEquiv_injective :
     Function.Injective (fun f : M ↪[L] N ↦ f.toPartialEquiv) := by
@@ -329,17 +329,17 @@ noncomputable def partialEquivLimit : M ≃ₚ[L] N where
   cod := iSup (fun i ↦ (S i).cod)
   toEquiv :=
     (Equiv_iSup {
-      toFun := (fun i ↦ (S i).cod)
-      monotone' := monotone_cod.comp S.monotone }).comp
-      ((DirectLimit.equiv_lift L ι (fun i ↦ (S i).dom)
+        toFun := (fun i ↦ (S i).dom)
+        monotone' := monotone_dom.comp S.monotone }).symm.trans <|
+      (DirectLimit.equiv_lift L ι (fun i ↦ (S i).dom)
         (fun _ _ hij ↦ Substructure.inclusion (dom_le_dom (S.monotone hij)))
         (fun i ↦ (S i).cod)
         (fun _ _ hij ↦ Substructure.inclusion (cod_le_cod (S.monotone hij)))
         (fun i ↦ (S i).toEquiv)
-        (fun _ _ hij _ ↦ toEquiv_inclusion_apply (S.monotone hij) _)).comp
+        (fun _ _ hij _ ↦ toEquiv_inclusion_apply (S.monotone hij) _)).trans
         (Equiv_iSup {
-          toFun := (fun i ↦ (S i).dom)
-          monotone' := monotone_dom.comp S.monotone }).symm)
+          toFun := (fun i ↦ (S i).cod)
+          monotone' := monotone_cod.comp S.monotone })
 
 @[simp]
 theorem dom_partialEquivLimit : (partialEquivLimit S).dom = iSup (fun x ↦ (S x).dom) := rfl
@@ -352,7 +352,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma partialEquivLimit_comp_inclusion {i : ι} :
     (partialEquivLimit S).toEquiv.toEmbedding.comp (Substructure.inclusion (le_iSup _ i)) =
     (Substructure.inclusion (le_iSup _ i)).comp (S i).toEquiv.toEmbedding := by
-  simp only [partialEquivLimit, Equiv.comp_toEmbedding, Embedding.comp_assoc]
+  simp only [partialEquivLimit, Equiv.trans_toEmbedding, Embedding.comp_assoc]
   rw [Equiv_isup_symm_inclusion]
   congr
 
