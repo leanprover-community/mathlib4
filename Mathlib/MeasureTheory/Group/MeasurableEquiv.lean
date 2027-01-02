@@ -40,6 +40,13 @@ measurable, equivalence, group action
 
 open scoped Pointwise NNReal
 
+/-- Integer powers of a permutation are measurable,
+if both the permutation and its inverse are measurable. -/
+theorem Measurable.equivZPow {α : Type*} [MeasurableSpace α] {e : Equiv.Perm α}
+    (he : Measurable e) (hsymm : Measurable e.symm) : ∀ n : ℤ, Measurable (e ^ n)
+  | (n : ℕ) => he.iterate n
+  | .negSucc n => hsymm.iterate (n + 1)
+
 namespace MeasurableEquiv
 
 variable {G G₀ α : Type*} [MeasurableSpace α] [Group G] [GroupWithZero G₀] [MulAction G α]
