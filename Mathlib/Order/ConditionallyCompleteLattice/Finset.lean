@@ -66,9 +66,33 @@ theorem Finite.isGreatest_ciSup [Nonempty ι] [Finite ι] (f : ι → α) :
     IsGreatest (Set.range f) (⨆ i, f i) :=
   (isLUB_ciSup ((_root_.Set.finite_range f).bddAbove)).isGreatest (Finite.ciSup_mem f)
 
+@[to_dual csInf_le_iff]
+theorem Set.Finite.le_csSup_iff (hs : s.Finite) (h : s.Nonempty) : a ≤ sSup s ↔ ∃ b ∈ s, a ≤ b := by
+  simpa using (h.isGreatest_csSup hs).le_iff
+
 @[to_dual lt_csInf_iff]
-theorem Set.Finite.csSup_lt_iff (hs : s.Finite) (h : s.Nonempty) : sSup s < a ↔ ∀ x ∈ s, x < a :=
-  ⟨fun h _ hx => (le_csSup hs.bddAbove hx).trans_lt h, fun H => H _ <| h.csSup_mem hs⟩
+theorem Set.Finite.csSup_lt_iff (hs : s.Finite) (h : s.Nonempty) : sSup s < a ↔ ∀ b ∈ s, b < a := by
+  simpa using (h.isGreatest_csSup hs).lt_iff
+
+section OrderBot
+
+variable [OrderBot α]
+
+@[to_dual csInf_le_iff_of_ne_top]
+theorem Set.Finite.le_csSup_iff_of_ne_bot (hs : s.Finite) (ha : a ≠ ⊥) :
+    a ≤ sSup s ↔ ∃ b ∈ s, a ≤ b := by
+  by_cases s.Nonempty
+  · simp_all [hs.le_csSup_iff]
+  · simp_all [Set.not_nonempty_iff_eq_empty]
+
+@[to_dual lt_csInf_iff_of_ne_top]
+theorem Set.Finite.csSup_lt_iff_of_ne_bot (hs : s.Finite) (ha : a ≠ ⊥)
+    : sSup s < a ↔ ∀ b ∈ s, b < a := by
+  by_cases s.Nonempty
+  · simp_all [hs.csSup_lt_iff]
+  · simp_all [ha.bot_lt, Set.not_nonempty_iff_eq_empty]
+
+end OrderBot
 
 section ConditionallyCompletePartialOrderSup
 

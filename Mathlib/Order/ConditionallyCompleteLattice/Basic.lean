@@ -111,6 +111,14 @@ theorem csSup_le (h₁ : s.Nonempty) (h₂ : ∀ b ∈ s, b ≤ a) : sSup s ≤ 
 theorem le_csSup_of_le (hs : BddAbove s) (hb : b ∈ s) (h : a ≤ b) : a ≤ sSup s :=
   le_trans h (le_csSup hs hb)
 
+@[to_dual le_of_le_csInf]
+theorem le_of_csSup_le (hs : BddAbove s) (h : sSup s ≤ a) (hb : b ∈ s) : b ≤ a :=
+  (le_csSup hs hb).trans h
+
+@[to_dual lt_of_lt_csInf]
+theorem lt_of_csSup_lt (hs : BddAbove s) (h : sSup s < a) (hb : b ∈ s) : b < a :=
+  (le_csSup hs hb).trans_lt h
+
 @[to_dual (attr := gcongr low)]
 theorem csSup_le_csSup (ht : BddAbove t) (hs : s.Nonempty) (h : s ⊆ t) : sSup s ≤ sSup t :=
   csSup_le hs fun _ ha => le_csSup ht (h ha)
