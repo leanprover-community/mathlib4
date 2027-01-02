@@ -90,6 +90,11 @@ instance : (mulValuation.comap (algebraMap ℤ_[p] ℚ_[p])).Compatible := .ofVa
 instance : ValuativeExtension ℤ_[p] ℚ_[p] where
   vle_iff_vle := Iff.rfl
 
+instance : IsIntegerRing ℤ_[p] :=
+  isIntegerSMul_iff_forall_smul_one_vle_one.mpr fun x ↦ by
+    rw [smul_eq_mul, mul_one, Valuation.vle_one_iff (mulValuation.comap (algebraMap ℤ_[p] ℚ_[p]))]
+    exact mulValuation_le_one_iff_norm_le_one.mpr x.property
+
 instance : IsValuativeTopology ℤ_[p] :=
   .of_integers integers Topology.IsInducing.subtypeVal
 
